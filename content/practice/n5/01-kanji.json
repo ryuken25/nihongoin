@@ -69,7 +69,7 @@
       {"text": "学生"},
       {"text": "先週"},
       {"text": "先生"},
-      {"text": "生活"}
+      {"text": "先月"}
     ],
     "answerIndex": 2,
     "translation": "Saya berbicara dengan guru. Pilih tulisan kanji untuk kata dalam tanda kutip.",
@@ -77,12 +77,12 @@
     "whyWrong": [
       {"choiceIndex": 0, "reason": "学生 memakai 生 seperti jawaban, tetapi dibaca がくせい dan berarti pelajar, bukan せんせい."},
       {"choiceIndex": 1, "reason": "先週 diawali bunyi せん seperti せんせい, tetapi kanji keduanya 週 sehingga dibaca せんしゅう dan berarti minggu lalu."},
-      {"choiceIndex": 3, "reason": "生活 mengandung 生 dan bunyi せい, tetapi dibaca せいかつ dan berarti kehidupan, bukan pengajar."}
+      {"choiceIndex": 3, "reason": "先月 diawali 先 seperti 先生, tetapi dibaca せんげつ dan berarti bulan lalu, bukan せんせい."}
     ],
-    "evidence": "Orang yang diajak berbicara dalam kalimat ini adalah 先生, dibaca せんせい.",
+    "evidence": "Orang yang diajak berbicara dalam kalimat ini adalah 先生, dibaca せんせい. 先月 dibaca せんげつ sehingga tidak cocok.",
     "tags": ["kanji", "sekolah", "profesi"],
     "difficulty": 1,
-    "version": 3,
+    "version": 4,
     "status": "draft",
     "choiceMode": "text"
   },
@@ -238,25 +238,25 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 25,
-    "prompt": "昼にそばを「たべます」。漢字を選んでください。",
+    "prompt": "駅の前で友達を「まちます」。漢字を選んでください。",
     "choices": [
-      {"text": "食べます"},
-      {"text": "飲みます"},
-      {"text": "食べる"},
-      {"text": "食べません"}
+      {"text": "待ちます"},
+      {"text": "持ちます"},
+      {"text": "行きます"},
+      {"text": "休みます"}
     ],
     "answerIndex": 0,
-    "translation": "Saya makan soba saat makan siang. Pilih tulisan untuk kata dalam tanda kutip.",
-    "explanation": "食 adalah kanji untuk たべる. Bentuk sopan たべます ditulis 食べます.",
+    "translation": "Saya menunggu teman di depan stasiun. Pilih tulisan untuk kata dalam tanda kutip.",
+    "explanation": "待 adalah kanji untuk まつ. Bentuk sopan まちます ditulis 待ちます.",
     "whyWrong": [
-      {"choiceIndex": 1, "reason": "飲 mengandung komponen 食 seperti 食, tetapi 飲みます dibaca のみます dan berarti minum, bukan たべます."},
-      {"choiceIndex": 2, "reason": "食べる memakai kanji yang sama, tetapi dibaca たべる dan merupakan bentuk kamus, bukan bentuk ます yang ditanyakan."},
-      {"choiceIndex": 3, "reason": "食べません dibaca たべません dan menyatakan tidak makan. Akhiran ません tidak cocok dengan たべます."}
+      {"choiceIndex": 1, "reason": "持ちます memakai kanji 持 yang mirip 待, tetapi dibaca もちます dan berarti membawa atau memegang, bukan まちます."},
+      {"choiceIndex": 2, "reason": "行きます dibaca いきます dan berarti pergi. 行 memiliki bagian kiri yang sama dengan 待, tetapi bukan kanji untuk まちます."},
+      {"choiceIndex": 3, "reason": "休みます dibaca やすみます dan berarti beristirahat. Kanji 休 berbeda dari 待 yang dipakai untuk まちます."}
     ],
-    "evidence": "そばをたべます ditulis そばを食べます karena 食べます adalah bentuk sopan dari 食べる.",
-    "tags": ["kanji", "makanan", "kata-kerja"],
+    "evidence": "友達をまちます ditulis 友達を待ちます karena 待ちます adalah bentuk sopan dari 待つ, yang berarti menunggu.",
+    "tags": ["kanji", "teman", "kata-kerja"],
     "difficulty": 1,
-    "version": 2,
+    "version": 3,
     "status": "draft",
     "choiceMode": "text"
   },
@@ -267,25 +267,25 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 26,
-    "prompt": "このアパートは「あたらしい」です。漢字を選んでください。",
+    "prompt": "うちは駅に「ちかい」です。漢字を選んでください。",
     "choices": [
-      {"text": "親しい"},
-      {"text": "新しい"},
-      {"text": "新しく"},
-      {"text": "新しいです"}
+      {"text": "遠い"},
+      {"text": "近い"},
+      {"text": "速い"},
+      {"text": "遅い"}
     ],
     "answerIndex": 1,
-    "translation": "Apartemen ini baru. Pilih tulisan untuk kata dalam tanda kutip.",
-    "explanation": "Sifat baru dinyatakan dengan 新しい, dibaca あたらしい.",
+    "translation": "Rumah saya dekat stasiun. Pilih tulisan untuk kata dalam tanda kutip.",
+    "explanation": "近い dibaca ちかい dan berarti dekat. Kanji 近 dipakai untuk jarak yang dekat.",
     "whyWrong": [
-      {"choiceIndex": 0, "reason": "親しい berbentuk mirip 新しい dan sama-sama berakhir しい, tetapi dibaca したしい dan berarti akrab."},
-      {"choiceIndex": 2, "reason": "新しく memakai kanji 新 yang sama, tetapi dibaca あたらしく dan berbentuk adverb, bukan kata sifat あたらしい."},
-      {"choiceIndex": 3, "reason": "新しいです adalah frasa lengkap yang dibaca あたらしいです. Pilihan ini menambahkan です, sedangkan kata yang ditanyakan hanya あたらしい."}
+      {"choiceIndex": 0, "reason": "遠い sama-sama memakai komponen 辶, tetapi dibaca とおい dan berarti jauh, berlawanan dengan ちかい."},
+      {"choiceIndex": 2, "reason": "速い juga memakai 辶, tetapi dibaca はやい dan berarti cepat, bukan dekat."},
+      {"choiceIndex": 3, "reason": "遅い memakai 辶 seperti 近い, tetapi dibaca おそい dan berarti lambat atau terlambat, bukan ちかい."}
     ],
-    "evidence": "Sifat apartemen yang baru dinyatakan dengan 新しいです, dibaca あたらしいです.",
+    "evidence": "うちは駅にちかいです ditulis うちは駅に近いです karena 近い berarti dekat dan dibaca ちかい.",
     "tags": ["kanji", "rumah", "kata-sifat"],
     "difficulty": 1,
-    "version": 2,
+    "version": 3,
     "status": "draft",
     "choiceMode": "text"
   },
@@ -299,22 +299,22 @@
     "prompt": "わからないことを先生に「ききます」。漢字を選んでください。",
     "choices": [
       {"text": "開きます"},
-      {"text": "問います"},
+      {"text": "間に合います"},
       {"text": "聞きます"},
-      {"text": "閉めます"}
+      {"text": "開けます"}
     ],
     "answerIndex": 2,
     "translation": "Saya bertanya kepada guru tentang hal yang tidak saya pahami. Pilih tulisan untuk kata dalam tanda kutip.",
     "explanation": "Perbuatan bertanya kepada guru dinyatakan dengan 聞きます, dibaca ききます.",
     "whyWrong": [
       {"choiceIndex": 0, "reason": "開きます sama-sama memakai bingkai 門, tetapi dibaca あきます atau ひらきます dan berarti membuka, bukan ききます."},
-      {"choiceIndex": 1, "reason": "問います juga memakai bingkai 門 dan berkaitan dengan pertanyaan, tetapi dibaca といます, bukan ききます."},
-      {"choiceIndex": 3, "reason": "閉めます memiliki bingkai 門 seperti 聞きます, tetapi dibaca しめます dan berarti menutup."}
+      {"choiceIndex": 1, "reason": "間に合います memakai 間 yang juga berbingkai 門, tetapi dibaca まにあいます dan berarti sempat atau tiba tepat waktu, bukan bertanya."},
+      {"choiceIndex": 3, "reason": "開けます memakai 開 seperti 開きます, tetapi dibaca あけます dan berarti membuka sesuatu, bukan ききます."}
     ],
-    "evidence": "先生にききます ditulis 先生に聞きます ketika maksudnya bertanya kepada guru.",
+    "evidence": "先生にききます ditulis 先生に聞きます ketika maksudnya bertanya kepada guru. 聞 dibaca き, sedangkan 間 dan 開 memiliki bacaan berbeda.",
     "tags": ["kanji", "sekolah", "komunikasi"],
     "difficulty": 1,
-    "version": 2,
+    "version": 3,
     "status": "draft",
     "choiceMode": "text"
   }
