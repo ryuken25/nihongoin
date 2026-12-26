@@ -6,6 +6,7 @@ import {
   isQuestionTypeAllowedForExam,
   type QuestionType,
 } from "@/config/exams";
+import { LESSON_THEMES, lessonIdSchema } from "@/config/lessons";
 import { PEMERAN_IDS } from "@/config/pemeran";
 import { isValidFuriganaSyntax } from "@/lib/furigana";
 
@@ -128,6 +129,8 @@ const baseQuestionShape = {
   version: z.number().int().min(1),
   status: questionStatusSchema,
   review: reviewSchema.optional(),
+  lessonIds: z.array(lessonIdSchema).min(1).max(20).optional(),
+  themes: z.array(z.enum(LESSON_THEMES)).min(1).max(LESSON_THEMES.length).optional(),
   choiceMode: choiceModeSchema.default("text"),
   audioSegments: z.array(audioSegmentSchema).default([]),
 };
@@ -226,6 +229,22 @@ function checkReview(
 }
 
 export const questionSchema = questionUnion.superRefine((question, ctx) => {
+  if (question.lessonIds && new Set(question.lessonIds).size !== question.lessonIds.length) {
+    ctx.addIssue({
+      code: "custom",
+      message: "lessonIds tidak boleh ganda",
+      path: ["lessonIds"],
+    });
+  }
+
+  if (question.themes && new Set(question.themes).size !== question.themes.length) {
+    ctx.addIssue({
+      code: "custom",
+      message: "themes tidak boleh ganda",
+      path: ["themes"],
+    });
+  }
+
   if (!isQuestionTypeAllowedForExam(question.type, question.exam)) {
     ctx.addIssue({
       code: "custom",

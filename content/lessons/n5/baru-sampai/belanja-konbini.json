@@ -1,0 +1,175 @@
+{
+  "id": "n5/baru-sampai/belanja-konbini",
+  "exam": "n5",
+  "chapterId": "baru-sampai",
+  "levelId": "belanja-konbini",
+  "title": "Belanja di konbini",
+  "goal": "Bisa meminta barang, menanyakan harga dan stok, serta menjawab tawaran kantong di konbini.",
+  "themes": ["konbini"],
+  "prerequisites": [],
+  "version": 1,
+  "status": "draft",
+  "cards": [
+    {
+      "id": "kata-di-kasir",
+      "type": "term",
+      "title": "Lima kata yang sering muncul",
+      "note": "これ untuk barang yang dekat denganmu. それ untuk barang yang dekat dengan lawan bicara. いくら dipakai untuk menanyakan harga.",
+      "audioSegments": [
+        { "speaker": "raka", "script": "これをください。", "reading": "これをください。" },
+        { "speaker": "raka", "script": "それはいくらですか。", "reading": "それはいくらですか。" },
+        { "speaker": "tanaka", "script": "ふくろはいりますか。", "reading": "ふくろはいりますか。" }
+      ],
+      "terms": [
+        {
+          "id": "kore",
+          "word": "これ",
+          "reading": "これ",
+          "meaning": "ini, untuk benda dekat pembicara",
+          "example": { "japanese": "これをください。", "translation": "Tolong yang ini." },
+          "audioSegments": [
+            { "speaker": "raka", "script": "これ。", "reading": "これ。" }
+          ]
+        },
+        {
+          "id": "sore",
+          "word": "それ",
+          "reading": "それ",
+          "meaning": "itu, untuk benda dekat lawan bicara",
+          "example": { "japanese": "それはいくらですか。", "translation": "Berapa harga itu?" },
+          "audioSegments": [
+            { "speaker": "raka", "script": "それ。", "reading": "それ。" }
+          ]
+        },
+        {
+          "id": "ikura",
+          "word": "いくら",
+          "reading": "いくら",
+          "meaning": "berapa harganya",
+          "example": { "japanese": "これはいくらですか。", "translation": "Berapa harga ini?" },
+          "audioSegments": [
+            { "speaker": "raka", "script": "いくら。", "reading": "いくら。" }
+          ]
+        },
+        {
+          "id": "fukuro",
+          "word": "ふくろ",
+          "reading": "ふくろ",
+          "meaning": "kantong",
+          "example": { "japanese": "ふくろはいりますか。", "translation": "Perlu kantong?" },
+          "audioSegments": [
+            { "speaker": "tanaka", "script": "ふくろ。", "reading": "ふくろ。" }
+          ]
+        },
+        {
+          "id": "ohashi",
+          "word": "おはし",
+          "reading": "おはし",
+          "meaning": "sumpit",
+          "example": { "japanese": "おはしをください。", "translation": "Tolong sumpitnya." },
+          "audioSegments": [
+            { "speaker": "raka", "script": "おはし。", "reading": "おはし。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minta-barang",
+      "type": "pattern",
+      "conceptId": "wo-kudasai",
+      "title": "Minta barang dengan 〜をください",
+      "pattern": "〜をください",
+      "form": "kata benda + をください",
+      "whenToUse": "Pakai ini saat meminta barang kepada kasir atau pelayan. を menandai barang yang kamu minta.",
+      "examples": [
+        { "japanese": "おにぎりをください。", "translation": "Tolong onigirinya." },
+        { "japanese": "おちゃをください。", "translation": "Tolong tehnya." }
+      ],
+      "indonesianDifference": "Dalam bahasa Indonesia kita bisa bilang \"Onigiri, ya\" saat memesan. Dalam bahasa Jepang, おにぎりです hanya berarti ini onigiri. Kalau mau meminta, sebut をください.",
+      "audioSegments": [
+        { "speaker": "raka", "script": "おにぎりをください。", "reading": "おにぎりをください。" },
+        { "speaker": "raka", "script": "おちゃをください。", "reading": "おちゃをください。" }
+      ]
+    },
+    {
+      "id": "tanya-stok",
+      "type": "pattern",
+      "conceptId": "wa-arimasu-ka",
+      "title": "Tanya barangnya ada atau tidak",
+      "pattern": "〜はありますか",
+      "form": "kata benda + はありますか",
+      "whenToUse": "Pakai ini untuk menanyakan apakah toko punya atau menyediakan suatu barang.",
+      "examples": [
+        { "japanese": "おはしはありますか。", "translation": "Apakah ada sumpit?" },
+        { "japanese": "みずはありますか。", "translation": "Apakah ada air?" }
+      ],
+      "indonesianDifference": "Bahasa Indonesia memakai ada untuk benda dan orang. Bahasa Jepang memakai あります untuk benda, sedangkan います untuk orang atau hewan. Di pola tanya stok ini, pakai あります.",
+      "audioSegments": [
+        { "speaker": "raka", "script": "おはしはありますか。", "reading": "おはしはありますか。" },
+        { "speaker": "raka", "script": "みずはありますか。", "reading": "みずはありますか。" }
+      ]
+    },
+    {
+      "id": "jangan-salah-jawab",
+      "type": "mistake",
+      "title": "Jangan sampai maksudmu kebalik",
+      "mistakes": [
+        {
+          "conceptIds": ["wo-kudasai", "desu-request"],
+          "context": "Kamu ingin meminta onigiri, bukan memberi tahu nama barangnya.",
+          "wrong": "おにぎりです。",
+          "reason": "Kalimat itu berarti ini onigiri. Untuk meminta barang, をください harus ada.",
+          "correction": "おにぎりをください。"
+        },
+        {
+          "conceptIds": ["irimasu", "irimasen", "fukuro-response"],
+          "context": "Kasir bertanya ふくろはいりますか, padahal kamu tidak mau memakai kantong.",
+          "wrong": "はい。",
+          "reason": "はい berarti ya, jadi kasir akan mengira kamu perlu kantong. Kalau tidak mau, jawab いりません.",
+          "correction": "いりません。"
+        },
+        {
+          "conceptIds": ["irimasu", "imasu"],
+          "context": "Kamu ingin menanyakan apakah kantong itu perlu.",
+          "wrong": "ふくろはいますか。",
+          "reason": "いります berarti perlu. います menyatakan keberadaan orang atau hewan, jadi jangan tertukar meski bunyinya mirip.",
+          "correction": "ふくろはいりますか。"
+        }
+      ],
+      "audioSegments": [
+        { "speaker": "tanaka", "script": "ふくろはいりますか。", "reading": "ふくろはいりますか。" },
+        { "speaker": "raka", "script": "いりません。", "reading": "いりません。" },
+        { "speaker": "raka", "script": "いります。", "reading": "いります。" }
+      ]
+    },
+    {
+      "id": "coba-jawab",
+      "type": "check",
+      "title": "Coba jawab kasirnya",
+      "prompt": "Kasir bertanya ふくろはいりますか. Kamu tidak mau memakai kantong. Apa jawaban yang tepat?",
+      "choices": ["いりません。", "いります。", "います。"],
+      "answerIndex": 0,
+      "explanation": "いりません berarti tidak perlu. いります berarti perlu, sedangkan います dipakai untuk keberadaan orang atau hewan.",
+      "scored": false,
+      "audioSegments": [
+        { "speaker": "tanaka", "script": "ふくろはいりますか。", "reading": "ふくろはいりますか。" },
+        { "speaker": "raka", "script": "いりません。", "reading": "いりません。" }
+      ]
+    },
+    {
+      "id": "ringkasan-kasir",
+      "type": "recap",
+      "title": "Tiga bekal sebelum latihan",
+      "points": [
+        "これ berarti ini, それ berarti itu, dan いくら dipakai untuk menanyakan harga.",
+        "Minta barang dengan 〜をください. Tanyakan stok dengan 〜はありますか.",
+        "Jawab いります kalau perlu dan いりません kalau tidak. いります berarti perlu, bukan います yang menyatakan keberadaan orang atau hewan."
+      ],
+      "audioSegments": [
+        { "speaker": "raka", "script": "これをください。", "reading": "これをください。" },
+        { "speaker": "raka", "script": "おはしはありますか。", "reading": "おはしはありますか。" },
+        { "speaker": "raka", "script": "ふくろはいりません。", "reading": "ふくろはいりません。" }
+      ]
+    }
+  ]
+}

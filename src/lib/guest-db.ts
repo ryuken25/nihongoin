@@ -5,7 +5,7 @@ import {
 } from "@/lib/guest";
 
 const DB_NAME = "nihongoin-guest";
-const DB_VERSION = 1;
+const DB_VERSION = GUEST_SCHEMA_VERSION;
 const STORE_NAME = "guest";
 const STATE_KEY = "state";
 let databasePromise: Promise<IDBDatabase> | null = null;
@@ -16,10 +16,21 @@ function openGuestDatabase(): Promise<IDBDatabase> {
   }
   databasePromise = new Promise((resolve, reject) => {
     const request = indexedDB.open(DB_NAME, DB_VERSION);
-    request.onupgradeneeded = () => {
+    request.onupgradeneeded = (event) => {
       const database = request.result;
       if (!database.objectStoreNames.contains(STORE_NAME)) {
         database.createObjectStore(STORE_NAME);
+      }
+      if (event.oldVersion < 2 && request.transaction) {
+        const legacy = request.transaction.objectStore(STORE_NAME).get(STATE_KEY);
+        legacy.onsuccess = () => {
+          if (legacy.result !== undefined) {
+            request.transaction?.objectStore(STORE_NAME).put(
+              normalizeGuestState(legacy.result),
+              STATE_KEY,
+            );
+          }
+        };
       }
     };
     request.onsuccess = () => {

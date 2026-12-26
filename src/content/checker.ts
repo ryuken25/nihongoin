@@ -27,6 +27,11 @@ import {
   type Question,
   type Stimulus,
 } from "@/content/schema";
+import {
+  lessonConceptIds,
+  lessonLevelSchema,
+  type LessonLevel,
+} from "@/content/lesson-schema";
 
 export type IssueCode =
   | "SKEMA_SALAH"
@@ -50,6 +55,8 @@ export type IssueCode =
   | "SUSUN_KALIMAT_TIDAK_VALID"
   | "AUDIO_BELUM_ADA"
   | "NASKAH_AUDIO_BOCOR"
+  | "MATERI_TIDAK_DIKENAL"
+  | "MATERI_DI_LUAR_CAKUPAN"
   | "FIXTURE_SUITE_GAGAL";
 
 export interface ValidationIssue {
@@ -166,6 +173,19 @@ interface RawDocument {
   data: unknown;
 }
 
+interface RawLessonDocument {
+  folderExam: string;
+  folderChapter: string;
+  folderLevel: string;
+  file: string;
+  data: unknown;
+}
+
+interface LoadedLesson {
+  file: string;
+  lesson: LessonLevel;
+}
+
 function toPosix(value: string): string {
   return value.split(path.sep).join("/");
 }
@@ -238,6 +258,61 @@ function readJsonDocuments(
   }
 
   return docs;
+}
+
+function readLessonDocuments(
+  rootDir: string,
+  issues: ValidationIssue[],
+  exams?: readonly ExamId[],
+): RawLessonDocument[] {
+  const lessonsDir = path.join(rootDir, "lessons");
+  if (!existsSync(lessonsDir)) return [];
+  const documents: RawLessonDocument[] = [];
+  const examEntries = readdirSync(lessonsDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .sort((left, right) => left.name.localeCompare(right.name));
+
+  for (const examEntry of examEntries) {
+    if (exams && !exams.includes(examEntry.name as ExamId)) continue;
+    const examDir = path.join(lessonsDir, examEntry.name);
+    const chapterEntries = readdirSync(examDir, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .sort((left, right) => left.name.localeCompare(right.name));
+    for (const chapterEntry of chapterEntries) {
+      const chapterDir = path.join(examDir, chapterEntry.name);
+      const files = readdirSync(chapterDir, { withFileTypes: true })
+        .filter((entry) => entry.isFile() && entry.name.endsWith(".json"))
+        .sort((left, right) => left.name.localeCompare(right.name));
+      for (const file of files) {
+        const filePath = path.join(chapterDir, file.name);
+        const displayFile = relativeFile(rootDir, filePath);
+        if (!EXAM_IDS.includes(examEntry.name as ExamId)) {
+          issues.push({
+            code: "FOLDER_TIDAK_DIKENAL",
+            file: displayFile,
+            message: `Folder ujian ${examEntry.name} tidak dikenal`,
+          });
+          continue;
+        }
+        try {
+          documents.push({
+            folderExam: examEntry.name,
+            folderChapter: chapterEntry.name,
+            folderLevel: file.name.slice(0, -".json".length),
+            file: displayFile,
+            data: JSON.parse(readFileSync(filePath, "utf8")),
+          });
+        } catch (error) {
+          issues.push({
+            code: "SKEMA_SALAH",
+            file: displayFile,
+            message: `JSON materi tidak bisa dibaca: ${error instanceof Error ? error.message : String(error)}`,
+          });
+        }
+      }
+    }
+  }
+  return documents;
 }
 
 function mapSchemaIssues(
@@ -508,6 +583,118 @@ export function checkPracticeQuotas(
   return issues;
 }
 
+function lessonConceptClosure(
+  lessonId: string,
+  lessons: Map<string, LoadedLesson>,
+  cache: Map<string, Set<string>>,
+  visiting = new Set<string>(),
+): Set<string> {
+  const cached = cache.get(lessonId);
+  if (cached) return cached;
+  const lesson = lessons.get(lessonId)?.lesson;
+  if (!lesson || visiting.has(lessonId)) return new Set();
+  const nextVisiting = new Set(visiting).add(lessonId);
+  const concepts = lessonConceptIds(lesson);
+  for (const prerequisite of lesson.prerequisites) {
+    for (const concept of lessonConceptClosure(prerequisite, lessons, cache, nextVisiting)) {
+      concepts.add(concept);
+    }
+  }
+  cache.set(lessonId, concepts);
+  return concepts;
+}
+
+function validateLessonPrerequisites(
+  lessons: Map<string, LoadedLesson>,
+  issues: ValidationIssue[],
+) {
+  for (const { lesson, file } of lessons.values()) {
+    for (const prerequisite of lesson.prerequisites) {
+      const required = lessons.get(prerequisite)?.lesson;
+      if (!required) {
+        issues.push({
+          code: "MATERI_TIDAK_DIKENAL",
+          file,
+          message: `Prasyarat ${prerequisite} tidak ditemukan`,
+        });
+      } else if (required.exam !== lesson.exam) {
+        issues.push({
+          code: "EXAM_TIDAK_SESUAI",
+          file,
+          message: `Prasyarat ${prerequisite} berasal dari ujian lain`,
+        });
+      }
+    }
+
+    const visiting = new Set<string>();
+    const visit = (id: string): boolean => {
+      if (visiting.has(id)) return true;
+      const current = lessons.get(id)?.lesson;
+      if (!current) return false;
+      visiting.add(id);
+      const cyclic = current.prerequisites.some(visit);
+      visiting.delete(id);
+      return cyclic;
+    };
+    if (visit(lesson.id)) {
+      issues.push({
+        code: "MATERI_DI_LUAR_CAKUPAN",
+        file,
+        message: "Prasyarat materi membentuk siklus",
+      });
+    }
+  }
+}
+
+function validateQuestionLessons(
+  item: LoadedQuestion,
+  lessons: Map<string, LoadedLesson>,
+  conceptCache: Map<string, Set<string>>,
+  issues: ValidationIssue[],
+) {
+  const { question, file } = item;
+  if (!question.lessonIds) return;
+  const concepts = question.tags
+    .filter((tag) => tag.startsWith("concept:"))
+    .map((tag) => tag.slice("concept:".length));
+  if (concepts.length === 0) {
+    issues.push({
+      code: "MATERI_DI_LUAR_CAKUPAN",
+      file,
+      message: `Soal ${question.id} terhubung ke materi tetapi tidak punya tag concept:`,
+    });
+  }
+
+  for (const lessonId of question.lessonIds) {
+    const loaded = lessons.get(lessonId);
+    if (!loaded) {
+      issues.push({
+        code: "MATERI_TIDAK_DIKENAL",
+        file,
+        message: `Materi ${lessonId} untuk soal ${question.id} tidak ditemukan`,
+      });
+      continue;
+    }
+    if (loaded.lesson.exam !== question.exam) {
+      issues.push({
+        code: "EXAM_TIDAK_SESUAI",
+        file,
+        message: `Materi ${lessonId} dan soal ${question.id} berasal dari ujian berbeda`,
+      });
+    }
+    if (concepts.length === 0) continue;
+    const allowed = lessonConceptClosure(lessonId, lessons, conceptCache);
+    const outside = concepts.filter((concept) => !allowed.has(concept));
+    if (outside.length > 0) {
+      issues.push({
+        code: "MATERI_DI_LUAR_CAKUPAN",
+        file,
+        message: `Soal ${question.id} menguji ${outside.join(", ")} di luar materi ${lessonId} dan prasyaratnya`,
+      });
+    }
+  }
+}
+
 export function checkContentRoot(
   rootDir: string,
   options: ContentCheckOptions,
@@ -517,6 +704,42 @@ export function checkContentRoot(
   const rawPractice = readJsonDocuments(rootDir, "practice", issues, options.exams);
   const rawMock = readJsonDocuments(rootDir, "mock", issues, options.exams);
   const rawDocs = [...rawPractice, ...rawMock];
+
+  const lessons = new Map<string, LoadedLesson>();
+  for (const doc of readLessonDocuments(rootDir, issues, options.exams)) {
+    const parsed = lessonLevelSchema.safeParse(doc.data);
+    if (!parsed.success) {
+      issues.push(...mapSchemaIssues(parsed.error, doc.file));
+      continue;
+    }
+    const lesson = parsed.data;
+    const expectedId = `${doc.folderExam}/${doc.folderChapter}/${doc.folderLevel}`;
+    if (lesson.id !== expectedId) {
+      issues.push({
+        code: "MATERI_TIDAK_DIKENAL",
+        file: doc.file,
+        message: `Materi ${lesson.id} tidak cocok dengan lokasi ${expectedId}`,
+      });
+    }
+    if (lesson.exam !== doc.folderExam) {
+      issues.push({
+        code: "EXAM_TIDAK_SESUAI",
+        file: doc.file,
+        message: `exam ${lesson.exam} tidak sama dengan folder ${doc.folderExam}`,
+      });
+    }
+    if (lessons.has(lesson.id)) {
+      issues.push({
+        code: "ID_GANDA",
+        file: doc.file,
+        message: `Id materi ${lesson.id} ganda`,
+      });
+    } else {
+      lessons.set(lesson.id, { file: doc.file, lesson });
+    }
+  }
+  validateLessonPrerequisites(lessons, issues);
+  const lessonConceptCache = new Map<string, Set<string>>();
 
   const stimuli = new Map<string, LoadedStimulus>();
   const questions: LoadedQuestion[] = [];
@@ -636,6 +859,7 @@ export function checkContentRoot(
       options.publicDir,
       issues,
     );
+    validateQuestionLessons(item, lessons, lessonConceptCache, issues);
     if (
       item.question.exam === "jft" &&
       getQuestionInstruction(item.question.type, "id") === null &&

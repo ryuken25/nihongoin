@@ -1,0 +1,27 @@
+{
+  "id": "n5-konbini-fixture",
+  "exam": "n5",
+  "type": "grammar_form",
+  "timedSection": "grammar_reading",
+  "scoringSection": "language_reading",
+  "order": 20,
+  "prompt": "おにぎり ＿＿＿ ください。＿＿＿に 入る 言葉を 一つ 選んでください。",
+  "choices": [{ "text": "は" }, { "text": "が" }, { "text": "に" }, { "text": "を" }],
+  "answerIndex": 3,
+  "translation": "Tolong onigirinya. Pilih satu kata yang tepat.",
+  "explanation": "Barang yang diminta diberi partikel を sebelum ください.",
+  "whyWrong": [
+    { "choiceIndex": 0, "reason": "は menandai topik, bukan objek pada pola permintaan ini." },
+    { "choiceIndex": 1, "reason": "が menandai subjek, bukan barang yang diminta." },
+    { "choiceIndex": 2, "reason": "に menandai tujuan atau waktu, bukan objek permintaan." }
+  ],
+  "evidence": "おにぎりをください adalah pola meminta onigiri.",
+  "tags": ["konbini", "concept:wo-kudasai"],
+  "lessonIds": ["n5/baru-sampai/belanja-konbini"],
+  "themes": ["konbini"],
+  "difficulty": 1,
+  "version": 1,
+  "status": "draft",
+  "choiceMode": "text",
+  "audioSegments": []
+}

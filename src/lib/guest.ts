@@ -1,7 +1,7 @@
 import type { ExamId } from "@/config/exams";
 import type { ReviewRecord } from "@/lib/review";
 
-export const GUEST_SCHEMA_VERSION = 1;
+export const GUEST_SCHEMA_VERSION = 2;
 
 export type OnboardingStep =
   | "welcome"
@@ -86,6 +86,18 @@ export interface QuestionReport {
   createdAt: string;
 }
 
+export interface LessonProgress {
+  cardIndex: number;
+  updatedAt: string;
+  completedAt: string | null;
+}
+
+export interface EarnedStamp {
+  id: string;
+  lessonId: string;
+  earnedAt: string;
+}
+
 export interface GuestState {
   schemaVersion: typeof GUEST_SCHEMA_VERSION;
   onboarding: {
@@ -111,6 +123,8 @@ export interface GuestState {
   savedQuestions: string[];
   reports: QuestionReport[];
   practiceAttempts: PracticeAttempt[];
+  lessonProgress: Record<string, LessonProgress>;
+  stamps: Record<string, EarnedStamp>;
   accountPromptSeen: boolean;
   accountOwnerId: string | null;
   savedQuestionChanges: Record<string, SavedQuestionChange>;
@@ -140,6 +154,8 @@ export function createDefaultGuestState(): GuestState {
     savedQuestions: [],
     reports: [],
     practiceAttempts: [],
+    lessonProgress: {},
+    stamps: {},
     accountPromptSeen: false,
     accountOwnerId: null,
     savedQuestionChanges: {},
@@ -151,8 +167,10 @@ export function normalizeGuestState(value: unknown): GuestState {
   if (typeof value !== "object" || value === null) {
     return createDefaultGuestState();
   }
-  const candidate = value as Partial<GuestState>;
-  if (candidate.schemaVersion !== GUEST_SCHEMA_VERSION) {
+  const candidate = value as Omit<Partial<GuestState>, "schemaVersion"> & {
+    schemaVersion?: number;
+  };
+  if (candidate.schemaVersion !== 1 && candidate.schemaVersion !== GUEST_SCHEMA_VERSION) {
     return createDefaultGuestState();
   }
   const defaults = createDefaultGuestState();
@@ -184,6 +202,8 @@ export function normalizeGuestState(value: unknown): GuestState {
     savedQuestions,
     reports: candidate.reports ?? [],
     practiceAttempts: candidate.practiceAttempts ?? [],
+    lessonProgress: candidate.lessonProgress ?? {},
+    stamps: candidate.stamps ?? {},
     accountPromptSeen: candidate.accountPromptSeen ?? false,
     accountOwnerId: candidate.accountOwnerId ?? null,
     savedQuestionChanges,

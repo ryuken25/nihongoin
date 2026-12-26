@@ -1,0 +1,79 @@
+{
+  "id": "malam-pertama-di-konbini",
+  "lessonId": "n5/baru-sampai/belanja-konbini",
+  "title": "Malam pertama di konbini",
+  "opening": {
+    "speaker": "narator",
+    "text": "Raka baru sampai di Jepang. Lapar, bingung, dan kasirnya sudah nanya sesuatu."
+  },
+  "reactions": [
+    {
+      "id": "benar-raka-jawab-duluan",
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Nah, aku juga mau jawab itu. Untung kamu duluan."
+    },
+    {
+      "id": "benar-tanaka-onigiri-selamat",
+      "outcome": "correct",
+      "speaker": "tanaka",
+      "text": "「はい、どうぞ。」",
+      "translation": "Silakan. Onigirinya selamat."
+    },
+    {
+      "id": "benar-raka-catat-di-tangan",
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Aku catat ya. Di tangan. Bukunya ketinggalan."
+    },
+    {
+      "id": "benar-tanaka-bagus",
+      "outcome": "correct",
+      "speaker": "tanaka",
+      "text": "「いいですね。」",
+      "translation": "Bagus."
+    },
+    {
+      "id": "benar-raka-kita-aman",
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Kasirnya senyum. Kayaknya kita aman."
+    },
+    {
+      "id": "belum-raka-selamat-pagi",
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Tenang, tadi aku bilang selamat pagi. Ini jam sembilan malam."
+    },
+    {
+      "id": "belum-tanaka-tidak-apa",
+      "outcome": "incorrect",
+      "speaker": "tanaka",
+      "text": "「だいじょうぶですよ。」",
+      "translation": "Tidak apa-apa."
+    },
+    {
+      "id": "belum-raka-lihat-pembahasan",
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Aku kira juga itu. Yuk lihat pembahasannya."
+    },
+    {
+      "id": "belum-raka-ulang-nanti",
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Yang ini kita ulang nanti, sekalian aku hafalin."
+    }
+  ],
+  "closing": {
+    "speaker": "narator",
+    "text": "Raka pulang bawa onigiri, teh, dan tiga pasang sumpit. Makannya sendirian."
+  },
+  "stamp": {
+    "id": "hanko-konbini",
+    "shape": "circle",
+    "motif": "onigiri",
+    "label": "コンビニ",
+    "inkColor": "#B5443C"
+  }
+}

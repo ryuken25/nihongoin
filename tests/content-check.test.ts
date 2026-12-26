@@ -54,6 +54,8 @@ const expectedRules: Record<string, IssueCode> = {
   "penutur-tidak-dikenal": "PENUTUR_TIDAK_DIKENAL",
     "pemeran-tidak-diizinkan": "PEMERAN_TIDAK_DIIZINKAN",
     "susun-kalimat-tidak-valid": "SUSUN_KALIMAT_TIDAK_VALID",
+    "materi-di-luar-cakupan": "MATERI_DI_LUAR_CAKUPAN",
+    "materi-tidak-dikenal": "MATERI_TIDAK_DIKENAL",
 };
 
 describe("pemeriksa konten", () => {
@@ -64,7 +66,7 @@ describe("pemeriksa konten", () => {
     });
     expect(result.issues).toEqual([]);
     expect(result.counts).toEqual({
-      practice: 9,
+      practice: 10,
       mock: 3,
       stimuli: 1,
     });

@@ -1,0 +1,99 @@
+{
+  "id": "n5/baru-sampai/belanja-konbini",
+  "exam": "n5",
+  "chapterId": "baru-sampai",
+  "levelId": "belanja-konbini",
+  "title": "Belanja di konbini",
+  "goal": "Bisa meminta barang di konbini.",
+  "themes": ["konbini"],
+  "prerequisites": [],
+  "version": 1,
+  "status": "draft",
+  "cards": [
+    {
+      "id": "kata",
+      "type": "term",
+      "title": "Kata di toko",
+      "note": "これ untuk benda dekat pembicara dan それ untuk benda dekat lawan bicara.",
+      "audioSegments": [{ "speaker": "raka", "script": "これをください。", "reading": "これをください。" }],
+      "terms": [
+        {
+          "id": "kore",
+          "word": "これ",
+          "reading": "これ",
+          "meaning": "ini",
+          "example": { "japanese": "これをください。", "translation": "Tolong ini." },
+          "audioSegments": [{ "speaker": "raka", "script": "これ。", "reading": "これ。" }]
+        },
+        {
+          "id": "sore",
+          "word": "それ",
+          "reading": "それ",
+          "meaning": "itu",
+          "example": { "japanese": "それをください。", "translation": "Tolong itu." },
+          "audioSegments": [{ "speaker": "raka", "script": "それ。", "reading": "それ。" }]
+        },
+        {
+          "id": "ikura",
+          "word": "いくら",
+          "reading": "いくら",
+          "meaning": "berapa harga",
+          "example": { "japanese": "これはいくらですか。", "translation": "Berapa harga ini?" },
+          "audioSegments": [{ "speaker": "raka", "script": "いくら。", "reading": "いくら。" }]
+        }
+      ]
+    },
+    {
+      "id": "minta",
+      "type": "pattern",
+      "conceptId": "wo-kudasai",
+      "title": "Meminta barang",
+      "pattern": "〜をください",
+      "form": "kata benda + をください",
+      "whenToUse": "Dipakai saat meminta barang.",
+      "examples": [
+        { "japanese": "おにぎりをください。", "translation": "Tolong onigiri." },
+        { "japanese": "おちゃをください。", "translation": "Tolong teh." }
+      ],
+      "indonesianDifference": "Jangan mengganti をください dengan です saat meminta barang.",
+      "audioSegments": [{ "speaker": "raka", "script": "おにぎりをください。", "reading": "おにぎりをください。" }]
+    },
+    {
+      "id": "salah",
+      "type": "mistake",
+      "title": "Jawaban kantong",
+      "mistakes": [
+        {
+          "conceptIds": ["irimasen"],
+          "context": "Kasir menawarkan kantong dan kamu tidak membutuhkannya.",
+          "wrong": "はい。",
+          "reason": "はい membuat kasir mengira kamu perlu kantong.",
+          "correction": "いりません。"
+        }
+      ],
+      "audioSegments": [{ "speaker": "raka", "script": "いりません。", "reading": "いりません。" }]
+    },
+    {
+      "id": "cek",
+      "type": "check",
+      "title": "Coba jawab",
+      "prompt": "Kamu tidak perlu kantong. Apa jawabannya?",
+      "choices": ["いりません。", "いります。"],
+      "answerIndex": 0,
+      "explanation": "いりません berarti tidak perlu.",
+      "scored": false,
+      "audioSegments": [{ "speaker": "raka", "script": "いりません。", "reading": "いりません。" }]
+    },
+    {
+      "id": "ringkas",
+      "type": "recap",
+      "title": "Ringkasan",
+      "points": [
+        "これ berarti ini.",
+        "Minta barang dengan 〜をください.",
+        "Tolak kantong dengan いりません."
+      ],
+      "audioSegments": [{ "speaker": "raka", "script": "これをください。", "reading": "これをください。" }]
+    }
+  ]
+}
