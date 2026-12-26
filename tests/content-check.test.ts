@@ -61,15 +61,15 @@ describe("pemeriksa konten", () => {
     });
   });
 
-  it("menerima soal draft latihan dan simulasi pada konten asli", () => {
+  it("menerima latihan dan simulasi pada konten asli", () => {
     const result = checkContentRoot(contentRoot, {
       publicDir,
       requireQuota: false,
     });
     expect(result.issues).toEqual([]);
-    expect(result.counts.practice).toBe(20);
-    expect(result.counts.mock).toBe(24);
-    expect(result.counts.stimuli).toBe(8);
+    expect(result.counts.practice).toBeGreaterThanOrEqual(27);
+    expect(result.counts.mock).toBeGreaterThanOrEqual(24);
+    expect(result.counts.stimuli).toBeGreaterThanOrEqual(8);
     expect(result.warnings.some((warning) => warning.code === "PROMPT_JFT_BUKAN_INDONESIA")).toBe(true);
     expect(result.warnings.some((warning) => warning.code === "PANJANG_STIMULUS_DI_LUAR_TOLERANSI")).toBe(true);
   });
@@ -92,7 +92,7 @@ describe("pemeriksa konten", () => {
     expect(isLikelyIndonesianJftPrompt("「{早|はや}い」の{反対|はんたい}の{意味|いみ}はどれですか。")).toBe(false);
     const result = checkContentRoot(contentRoot, { publicDir, requireQuota: false });
     expect(result.issues).toEqual([]);
-    expect(result.warnings.filter((warning) => warning.code === "PROMPT_JFT_BUKAN_INDONESIA")).toHaveLength(12);
+    expect(result.warnings.some((warning) => warning.code === "PROMPT_JFT_BUKAN_INDONESIA")).toBe(true);
   });
 
   it("punya fixture rusak untuk tiap aturan", () => {

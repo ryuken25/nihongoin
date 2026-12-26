@@ -1,5 +1,8 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
+import { PEMERAN } from "@/config/pemeran";
+import { loadPracticeContent } from "@/content/practice-reader";
+import type { Question } from "@/content/schema";
 import {
   answerAndContinue,
   answerAndContinueWithKeyboard,
@@ -7,6 +10,21 @@ import {
   startBasicOnboarding,
   waitForProgressSaved,
 } from "./helpers";
+
+const practiceContent = loadPracticeContent("n5");
+
+async function currentPracticeQuestion(page: Page): Promise<Question> {
+  await expect(page).toHaveURL(/\/latihan\/sesi$/);
+  await expect(page.getByRole("button", { name: "Cek jawaban" })).toBeVisible();
+  const prompt = await page.locator("h1").first().evaluate((heading) => {
+    const clone = heading.cloneNode(true) as HTMLElement;
+    clone.querySelectorAll("rt, rp").forEach((element) => element.remove());
+    return clone.textContent?.replace(/\s+/gu, " ").trim();
+  });
+  const matches = practiceContent.questions.filter((question) => question.prompt.replace(/\s+/gu, " ").trim() === prompt);
+  expect(matches, `Prompt soal tidak dikenali: ${prompt}`).toHaveLength(1);
+  return matches[0]!;
+}
 
 test("tamu menyelesaikan sambutan sampai latihan pertama", async ({ page }) => {
   await startBasicOnboarding(page);
@@ -65,14 +83,22 @@ test("audio development memakai penanda dan inisial tanpa transkrip sebelum dice
   await page.getByLabel("Jenis soal").selectOption("listening_quick_response");
   await page.getByRole("button", { name: "Mulai latihan" }).click();
 
+  const question = await currentPracticeQuestion(page);
+  const progress = page.getByRole("progressbar", { name: "Progres sesi latihan" });
+  const total = Number(await progress.getAttribute("aria-valuemax"));
+  expect(total).toBeGreaterThan(0);
   await expect(page.getByText(/Placeholder audio development/)).toBeVisible();
-  await expect(page.getByLabel("Inisial Misaki")).toBeVisible();
+  for (const segment of question.audioSegments) {
+    await expect(page.getByLabel(`Inisial ${PEMERAN[segment.speaker].name}`)).toBeVisible();
+  }
   await expect(page.getByText("Transkrip dan bacaan audio")).toHaveCount(0);
-  await page.locator('[role="group"][aria-label="Pilihan jawaban"] button').first().click();
-  await page.getByRole("button", { name: "Cek jawaban" }).click();
-  await expect(page.getByText("Transkrip dan bacaan audio")).toBeVisible();
-  await page.getByRole("button", { name: "Lihat hasil" }).click();
-  await expect(page.getByRole("heading", { name: /dari 1 benar/ })).toBeVisible();
+  for (let index = 0; index < total; index += 1) {
+    await page.locator('[role="group"][aria-label="Pilihan jawaban"] button').first().click();
+    await page.getByRole("button", { name: "Cek jawaban" }).click();
+    if (index === 0) await expect(page.getByText("Transkrip dan bacaan audio")).toBeVisible();
+    await page.getByRole("button", { name: /Soal berikutnya|Lihat hasil/ }).click();
+  }
+  await expect(page.getByRole("heading", { name: new RegExp(`dari ${total} benar`) })).toBeVisible();
 });
 
 test("status simpan menunggu adanya progres", async ({ page }) => {
@@ -90,12 +116,16 @@ test("panel memperlihatkan pilihan dan kedua jawaban saat salah", async ({ page 
   await expect(page.locator("[data-genkouyoushi]")).toBeVisible();
 
   const choices = page.locator('[role="group"][aria-label="Pilihan jawaban"] button');
-  await choices.nth(1).click();
+  const question = await currentPracticeQuestion(page);
+  const wrongIndex = question.choices.findIndex((_, index) => index !== question.answerIndex);
+  const correctText = question.choices[question.answerIndex]!.text!;
+  const wrongText = question.choices[wrongIndex]!.text!;
+  await choices.nth(wrongIndex).click();
   await page.getByRole("button", { name: "Cek jawaban" }).click();
   const panel = page.getByRole("dialog", { name: "Pembahasan" });
   await expect(panel).toBeVisible();
-  await expect(panel).toContainText("Belum tepat. Yang benar まいあさ.");
-  await expect(panel).toContainText("Jawabanmu まいにち.");
+  await expect(panel).toContainText(`Belum tepat. Yang benar ${correctText}`);
+  await expect(panel).toContainText(`Jawabanmu ${wrongText}`);
   await expect(progress).toHaveAttribute("aria-valuenow", "1");
   await expect.poll(async () => {
     const choice = await choices.nth(1).boundingBox();
@@ -141,10 +171,18 @@ test("jawaban bertitik Jepang tidak mendapat titik kedua", async ({ page }) => {
   await page.goto("/latihan");
   await page.getByLabel("Jenis soal").selectOption("reading_short");
   await page.getByRole("button", { name: "Mulai latihan" }).click();
+  let question = await currentPracticeQuestion(page);
+  const readingCount = practiceContent.questions.filter((item) => item.type === "reading_short").length;
+  for (let index = 0; index < readingCount && !question.choices[question.answerIndex]!.text?.endsWith("。"); index += 1) {
+    await answerAndContinue(page);
+    question = await currentPracticeQuestion(page);
+  }
+  const correctText = question.choices[question.answerIndex]!.text!;
+  expect(correctText).toMatch(/。$/u);
   await page.locator('[role="group"][aria-label="Pilihan jawaban"] button').first().click();
   await page.getByRole("button", { name: "Cek jawaban" }).click();
   const panel = page.getByRole("dialog", { name: "Pembahasan" });
-  await expect(panel).toContainText("Yang benar 妹と行きます。");
+  await expect(panel).toContainText(`Yang benar ${correctText}`);
   await expect(panel).not.toContainText("。.");
 });
 

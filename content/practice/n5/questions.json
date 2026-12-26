@@ -1,41 +1,5 @@
 [
   {
-    "id": "n5-draft-001", "exam": "n5", "type": "kanji_reading", "timedSection": "vocabulary", "scoringSection": "language_reading", "order": 1,
-    "prompt": "毎朝、水を飲みます。「毎朝」の読み方を選んでください。",
-    "choices": [{"text":"まいあさ"},{"text":"まいにち"},{"text":"ごぜん"},{"text":"あさって"}], "answerIndex": 0,
-    "translation": "Setiap pagi saya minum air. Pilih cara baca 毎朝.",
-    "explanation": "毎朝 dibaca まいあさ dan berarti setiap pagi.",
-    "whyWrong": [{"choiceIndex":1,"reason":"まいにち berarti setiap hari dan ditulis 毎日."},{"choiceIndex":2,"reason":"ごぜん berarti pagi hari atau a.m., bukan bacaan 毎朝."},{"choiceIndex":3,"reason":"あさって berarti lusa."}],
-    "evidence": "毎 terbaca まい dan 朝 terbaca あさ dalam kata 毎朝.", "tags": ["kanji","waktu"], "difficulty": 1, "version": 1, "status": "draft"
-  },
-  {
-    "id": "n5-draft-002", "exam": "n5", "type": "kanji_reading", "timedSection": "vocabulary", "scoringSection": "language_reading", "order": 2,
-    "prompt": "駅の前で会いましょう。「駅」の読み方を選んでください。",
-    "choices": [{"text":"くに"},{"text":"えき"},{"text":"みせ"},{"text":"まち"}], "answerIndex": 1,
-    "translation": "Mari bertemu di depan stasiun. Pilih cara baca 駅.",
-    "explanation": "駅 dibaca えき dan berarti stasiun.",
-    "whyWrong": [{"choiceIndex":0,"reason":"くに berarti negara dan ditulis 国."},{"choiceIndex":2,"reason":"みせ berarti toko dan ditulis 店."},{"choiceIndex":3,"reason":"まち berarti kota dan ditulis 町."}],
-    "evidence": "駅 adalah kanji untuk えき, tempat naik kereta.", "tags": ["kanji","tempat"], "difficulty": 1, "version": 1, "status": "draft"
-  },
-  {
-    "id": "n5-draft-003", "exam": "n5", "type": "kanji_writing", "timedSection": "vocabulary", "scoringSection": "language_reading", "order": 3,
-    "prompt": "せんせいに 聞きます。「せんせい」の漢字を選んでください。",
-    "choices": [{"text":"学生"},{"text":"先週"},{"text":"先生"},{"text":"生活"}], "answerIndex": 2,
-    "translation": "Saya bertanya kepada guru. Pilih kanji untuk せんせい.",
-    "explanation": "せんせい ditulis 先生 dan berarti guru.",
-    "whyWrong": [{"choiceIndex":0,"reason":"学生 dibaca がくせい dan berarti pelajar."},{"choiceIndex":1,"reason":"先週 dibaca せんしゅう dan berarti minggu lalu."},{"choiceIndex":3,"reason":"生活 dibaca せいかつ dan berarti kehidupan."}],
-    "evidence": "Kata せんせい untuk pengajar ditulis 先生.", "tags": ["kanji","sekolah"], "difficulty": 1, "version": 1, "status": "draft"
-  },
-  {
-    "id": "n5-draft-004", "exam": "n5", "type": "kanji_writing", "timedSection": "vocabulary", "scoringSection": "language_reading", "order": 4,
-    "prompt": "あしたの あさ、でんしゃに のります。「でんしゃ」の漢字を選んでください。",
-    "choices": [{"text":"自動車"},{"text":"電気"},{"text":"電話"},{"text":"電車"}], "answerIndex": 3,
-    "translation": "Besok pagi saya naik kereta. Pilih kanji untuk でんしゃ.",
-    "explanation": "でんしゃ ditulis 電車 dan berarti kereta listrik.",
-    "whyWrong": [{"choiceIndex":0,"reason":"自動車 dibaca じどうしゃ dan berarti mobil."},{"choiceIndex":1,"reason":"電気 dibaca でんき dan berarti listrik atau lampu."},{"choiceIndex":2,"reason":"電話 dibaca でんわ dan berarti telepon."}],
-    "evidence": "Kendaraan rel でんしゃ ditulis dengan 電 dan 車.", "tags": ["kanji","transportasi"], "difficulty": 1, "version": 1, "status": "draft"
-  },
-  {
     "id": "n5-draft-005", "exam": "n5", "type": "vocabulary_context", "timedSection": "vocabulary", "scoringSection": "language_reading", "order": 5,
     "prompt": "のどが かわいたので、＿＿＿を 飲みたいです。",
     "choices": [{"text":"パン"},{"text":"みず"},{"text":"ほん"},{"text":"くつ"}], "answerIndex": 1,

@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import { PGLiteSocketServer } from "@electric-sql/pglite-socket";
 import postgres from "postgres";
@@ -13,9 +11,7 @@ import {
   applyMockAction,
   createMockSession,
   toPublicMockSession,
-  type MockContent,
 } from "@/server/mock/service";
-import { questionSchema, stimulusSchema, type Question, type Stimulus } from "@/content/schema";
 import {
   requestEmailCode,
   verifyEmailCode,
@@ -23,6 +19,7 @@ import {
 } from "@/server/auth/email";
 import { mergeProgress, accountExport } from "@/server/progress";
 import { deleteAccount } from "@/server/auth/accounts";
+import { mockContent as content } from "./fixtures/mock-content";
 
 const NOW = new Date("2032-01-01T00:00:00.000Z").getTime();
 const SECRET = "socket-test-secret-that-is-long-enough";
@@ -55,15 +52,6 @@ afterAll(async () => {
   await server?.stop();
   await pglite?.close();
 });
-
-function content(exam: "n5" | "jft"): MockContent {
-  const directory = path.join(process.cwd(), "content", "mock", exam);
-  const questions = (JSON.parse(readFileSync(path.join(directory, "questions.json"), "utf8")) as unknown[])
-    .map((item) => questionSchema.parse(item)) as Question[];
-  const stimuli = (JSON.parse(readFileSync(path.join(directory, "stimuli.json"), "utf8")) as unknown[])
-    .map((item) => stimulusSchema.parse(item)) as Stimulus[];
-  return { questions, stimuli };
-}
 
 class Sender {
   code = "";

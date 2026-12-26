@@ -1,16 +1,11 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { questionSchema, type Question } from "@/content/schema";
 import { MemoryMockSessionStore } from "@/server/mock/store";
 import { createMockSession, toPublicMockSession } from "@/server/mock/service";
 import { assertSafePreSubmission, scanMockSecretMarkers } from "../scripts/mock-secret-scan";
+import { mockContent } from "./fixtures/mock-content";
 
-const questions = (["n5", "jft"] as const).flatMap((exam) => {
-  const raw: unknown = JSON.parse(readFileSync(path.join(process.cwd(), "content", "mock", exam, "questions.json"), "utf8"));
-  return (raw as unknown[]).map((item) => questionSchema.parse(item));
-}) as Question[];
+const questions = (["n5", "jft"] as const).flatMap((exam) => mockContent(exam).questions);
 
 describe("proyeksi rahasia simulasi", () => {
   it("tidak memakai awalan internal pada pembahasan yang terlihat pengguna", () => {
@@ -23,7 +18,7 @@ describe("proyeksi rahasia simulasi", () => {
     const view = toPublicMockSession(session, { questions: examQuestions, stimuli: [] }, 1000);
     expect(() => assertSafePreSubmission(view, questions)).not.toThrow();
     expect(view.questions[0]).toEqual({
-      id: "mock-n5-draft-001",
+      id: examQuestions[0]!.id,
       questionIndex: 0,
       type: "kanji_reading",
       timedSection: "vocabulary",

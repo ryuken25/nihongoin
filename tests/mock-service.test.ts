@@ -1,8 +1,5 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { questionSchema, stimulusSchema, type Question, type Stimulus } from "@/content/schema";
 import type { MockAction, MockSessionRecord } from "@/lib/mock/types";
 import { MemoryMockSessionStore } from "@/server/mock/store";
 import {
@@ -14,17 +11,10 @@ import {
   miniSectionDurationMs,
   toPublicMockSession,
 } from "@/server/mock/service";
+import { mockContent as content } from "./fixtures/mock-content";
 
 const START = new Date("2030-01-02T03:04:05.000Z").getTime();
 const OWNER = "pemilik-a";
-
-function content(exam: "n5" | "jft") {
-  const directory = path.join(process.cwd(), "content", "mock", exam);
-  const readArray = (name: string): unknown[] => JSON.parse(readFileSync(path.join(directory, name), "utf8")) as unknown[];
-  const stimuli = readArray("stimuli.json").map((item) => stimulusSchema.parse(item)) as Stimulus[];
-  const questions = readArray("questions.json").map((item) => questionSchema.parse(item)) as Question[];
-  return { questions, stimuli };
-}
 
 async function makeSession(exam: "n5" | "jft" = "n5") {
   const store = new MemoryMockSessionStore();
@@ -245,7 +235,7 @@ describe("sesi simulasi server dengan jam palsu", () => {
     const next = await action(store, session, data, { type: "finishSection" });
     const grammar = toPublicMockSession(next, data, START + 1000);
     expect(grammar.questions.map((question) => question.id)).toEqual(data.questions.slice(4, 8).map((question) => question.id));
-    expect(grammar.stimuli.map((stimulus) => stimulus.id)).toEqual(["mock-n5-stim-ren", "mock-n5-stim-jadwal"]);
+    expect(grammar.stimuli.map((stimulus) => stimulus.id)).toEqual(data.stimuli.map((stimulus) => stimulus.id));
     expect(grammar.unansweredCount).toBe(12);
   });
 

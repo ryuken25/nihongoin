@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 
@@ -10,9 +10,17 @@ import { finishFirstPractice, startBasicOnboarding } from "./helpers";
 test.use({ extraHTTPHeaders: { Origin: "http://127.0.0.1:3100" } });
 
 const questions = (["n5", "jft"] as const).flatMap((exam) => {
-  const raw: unknown = JSON.parse(readFileSync(path.join(process.cwd(), "content", "mock", exam, "questions.json"), "utf8"));
-  return (raw as unknown[]).map((item) => questionSchema.parse(item));
+  const directory = path.join(process.cwd(), "content", "mock", exam);
+  return readdirSync(directory).filter((file) => file.endsWith(".json")).sort().flatMap((file) => {
+    const raw: unknown = JSON.parse(readFileSync(path.join(directory, file), "utf8"));
+    return (Array.isArray(raw) ? raw : [raw]).flatMap((item) => {
+      if (typeof item === "object" && item !== null && "kind" in item && item.kind === "stimulus") return [];
+      return [questionSchema.parse(item)];
+    });
+  });
 }) as Question[];
+const n5Questions = questions.filter((question) => question.exam === "n5").sort((a, b) => a.order - b.order);
+const jftQuestions = questions.filter((question) => question.exam === "jft").sort((a, b) => a.order - b.order);
 
 async function openMock(page: Page, exam: "n5" | "jft") {
   await startBasicOnboarding(page);
@@ -40,7 +48,7 @@ async function choose(page: Page, answerIndex: number | null) {
 test("alur penuh N5 bertahan setelah refresh dan menyimpan riwayat perangkat", async ({ page }) => {
   test.setTimeout(120_000);
   await openMock(page, "n5");
-  const answers = [0, null, 1, 3, 1, 2, 2, 0, 3, 0, 2, 1];
+  const answers = n5Questions.map((question, index) => index === 1 ? null : question.answerIndex);
   for (let index = 0; index < answers.length; index += 1) {
     if (index === 0) {
       await page.getByRole("button", { name: "Tandai untuk dilihat lagi" }).click();
@@ -49,12 +57,13 @@ test("alur penuh N5 bertahan setelah refresh dan menyimpan riwayat perangkat", a
     await choose(page, answers[index]!);
     if (index === 0) {
       await page.reload();
-      await expect(page.locator('[role="group"][aria-label="Pilihan jawaban simulasi"] button').first()).toHaveAttribute("aria-pressed", "true");
+      await expect(page.locator('[role="group"][aria-label="Pilihan jawaban simulasi"] button').nth(n5Questions[0]!.answerIndex)).toHaveAttribute("aria-pressed", "true");
       await expect(page.getByRole("button", { name: "Ditandai untuk dilihat lagi" })).toBeVisible();
     }
-    if (index === 3 || index === 7) {
+    const nextQuestion = n5Questions[index + 1];
+    if (nextQuestion && nextQuestion.timedSection !== n5Questions[index]!.timedSection) {
       await page.getByRole("button", { name: "Selesaikan blok" }).click();
-    } else if (index < 11) {
+    } else if (nextQuestion) {
       await page.getByRole("button", { name: "Berikutnya" }).click();
     }
   }
@@ -63,47 +72,56 @@ test("alur penuh N5 bertahan setelah refresh dan menyimpan riwayat perangkat", a
   await page.getByRole("button", { name: "Batal" }).click();
   await page.getByRole("button", { name: "Kumpulkan simulasi", exact: true }).click();
   await page.getByRole("button", { name: "Ya, kumpulkan" }).click();
-  await expect(page.getByRole("heading", { name: "11 dari 12 benar" })).toBeVisible();
+  const correct = answers.filter((answer, index) => answer === n5Questions[index]!.answerIndex).length;
+  await expect(page.getByRole("heading", { name: `${correct} dari ${n5Questions.length} benar` })).toBeVisible();
   await expect(page.getByText("Ini hasil soal latihan, bukan nilai resmi atau prediksi kelulusan.")).toBeVisible();
-  await expect(page.locator("article")).toHaveCount(12);
-  await expect(page.locator("body")).toContainText("TRANSKRIP_UNIK_MOCK_N5_009");
+  await expect(page.locator("article")).toHaveCount(n5Questions.length);
+  const transcript = n5Questions.flatMap((question) => question.audioSegments).find((segment) => segment.script.includes("TRANSKRIP_UNIK_"))?.script;
+  expect(transcript).toBeTruthy();
+  await expect(page.locator("body")).toContainText(transcript!);
   await page.getByRole("button", { name: "Kembali ke Ujian" }).click();
-  await expect(page.getByText("11 dari 12 benar (92%)")).toBeVisible();
+  const percentage = Math.round((correct / n5Questions.length) * 100);
+  await expect(page.getByText(`${correct} dari ${n5Questions.length} benar (${percentage}%)`)).toBeVisible();
   await expect(page.getByText("Riwayat tamu ini hanya tersimpan di perangkatmu.")).toBeVisible();
 });
 
 test("alur penuh JFT menjaga navigasi linear, refresh, dan dua putaran audio", async ({ page }) => {
   test.setTimeout(120_000);
   await openMock(page, "jft");
-  const answers = [0, 1, 2, 3, 0, 2, 1, 3, 0, 2, 3, 1];
+  const answers = jftQuestions.map((question) => question.answerIndex);
+  const firstListeningIndex = jftQuestions.findIndex((question) => question.timedSection === "listening");
+  const listeningCount = jftQuestions.filter((question) => question.timedSection === "listening").length;
   for (let index = 0; index < answers.length; index += 1) {
-    if (index === 6) {
-      await expect(page.getByRole("button", { name: "Soal 3", exact: true })).toBeDisabled();
+    if (index === firstListeningIndex) {
+      await expect(page.getByRole("button", { name: `Soal ${listeningCount}`, exact: true })).toBeDisabled();
       await page.getByRole("button", { name: /Putar audio/ }).click();
       await expect(page.getByRole("button", { name: /Putar audio/ })).toContainText("(1/2)");
       await page.getByRole("button", { name: /Putar audio/ }).click();
       await expect(page.getByRole("button", { name: "Batas putar tercapai" })).toBeDisabled();
     }
     await choose(page, answers[index]!);
-    if (index === 6) {
+    if (index === firstListeningIndex) {
       await page.reload();
       await expect(page.getByRole("button", { name: "Batas putar tercapai" })).toContainText("(2/2)");
     }
-    if (index >= 6 && index <= 8) {
+    if (jftQuestions[index]!.timedSection === "listening") {
       await expect(page.getByRole("button", { name: "Sebelumnya" })).toBeDisabled();
     }
-    if (index === 2 || index === 5 || index === 8) {
+    const nextQuestion = jftQuestions[index + 1];
+    if (nextQuestion && nextQuestion.timedSection !== jftQuestions[index]!.timedSection) {
       await page.getByRole("button", { name: "Selesaikan bagian" }).click();
-    } else if (index < 11) {
+    } else if (nextQuestion) {
       await page.getByRole("button", { name: "Berikutnya" }).click();
     }
   }
   await page.getByRole("button", { name: "Kumpulkan simulasi", exact: true }).click();
   await expect(page.getByRole("alertdialog")).toContainText("0 soal kosong");
   await page.getByRole("button", { name: "Ya, kumpulkan" }).click();
-  await expect(page.getByRole("heading", { name: "12 dari 12 benar" })).toBeVisible();
-  await expect(page.locator("article")).toHaveCount(12);
-  await expect(page.locator("body")).toContainText("TRANSKRIP_UNIK_MOCK_JFT_009");
+  await expect(page.getByRole("heading", { name: `${jftQuestions.length} dari ${jftQuestions.length} benar` })).toBeVisible();
+  await expect(page.locator("article")).toHaveCount(jftQuestions.length);
+  const transcript = jftQuestions.flatMap((question) => question.audioSegments).find((segment) => segment.script.includes("TRANSKRIP_UNIK_"))?.script;
+  expect(transcript).toBeTruthy();
+  await expect(page.locator("body")).toContainText(transcript!);
 });
 
 test("timer total JFT tetap saat pindah bagian dan waktu habis langsung mengumpulkan", async ({ page }) => {
@@ -112,11 +130,13 @@ test("timer total JFT tetap saat pindah bagian dan waktu habis langsung mengumpu
   await expect(timer).toBeVisible();
   await expect(timer).toHaveText(/^(?:12:00|11:59)$/);
 
-  await choose(page, 0);
+  const firstQuestion = jftQuestions[0]!;
+  const wrongIndex = (firstQuestion.answerIndex + 1) % firstQuestion.choices.length;
+  await choose(page, wrongIndex);
   await page.getByRole("button", { name: "Berikutnya" }).click();
   await expect(page.getByRole("button", { name: "Sebelumnya" })).toBeEnabled();
   await page.getByRole("button", { name: "Sebelumnya" }).click();
-  await choose(page, 1);
+  await choose(page, wrongIndex);
 
   const before = await (await page.request.get("/api/mock/session")).json() as {
     serverNow: number;
@@ -138,14 +158,14 @@ test("timer total JFT tetap saat pindah bagian dan waktu habis langsung mengumpu
   expect(new Set(current.sections.map((section) => section.deadlineAt)).size).toBe(1);
   await page.request.post("/api/dev/mock-clock", { data: { advanceMs: current.deadlineAt - current.serverNow + 100 } });
   await page.reload();
-  await expect(page.getByRole("heading", { name: "0 dari 12 benar" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: `0 dari ${jftQuestions.length} benar` })).toBeVisible();
   await expect(page.getByText("Waktu habis, jadi simulasi dikumpulkan otomatis.")).toBeVisible();
 });
 
 test("waktu habis memindahkan blok lalu mengumpulkan otomatis", async ({ page }) => {
   test.setTimeout(90_000);
   await openMock(page, "n5");
-  await choose(page, 0);
+  await choose(page, n5Questions[0]!.answerIndex);
   const before = await page.request.get("/api/mock/session");
   const view = await before.json() as { serverNow: number; sections: Array<{ deadlineAt: number | null }> };
   const deadline = view.sections[0]!.deadlineAt!;
@@ -155,7 +175,7 @@ test("waktu habis memindahkan blok lalu mengumpulkan otomatis", async ({ page })
   await expect(page.getByText("Blok 2 dari 3")).toBeVisible();
   await page.request.post("/api/dev/mock-clock", { data: { advanceMs: 700_000 } });
   await page.reload();
-  await expect(page.getByRole("heading", { name: "1 dari 12 benar" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: `1 dari ${n5Questions.length} benar` })).toBeVisible();
   await expect(page.getByText("Waktu habis, jadi simulasi dikumpulkan otomatis.")).toBeVisible();
 });
 
@@ -209,42 +229,53 @@ test("cookie sesi acak httpOnly dan tamu lain tidak bisa membaca sesi", async ({
 
 test("API hanya membuka blok aktif dan menolak aksi listening JFT di luar soal aktif", async ({ page }) => {
   await openMock(page, "jft");
+  const sectionIds = [...new Set(jftQuestions.map((question) => question.timedSection))];
+  const listeningSectionIndex = sectionIds.indexOf("listening");
+  const firstSection = jftQuestions[0]!.timedSection;
+  const firstSectionQuestions = jftQuestions.filter((question) => question.timedSection === firstSection);
+  const secondSectionFirst = jftQuestions.find((question) => question.timedSection !== firstSection)!;
+  const listeningQuestions = jftQuestions.filter((question) => question.timedSection === "listening");
+  const firstListeningIndex = jftQuestions.findIndex((question) => question.timedSection === "listening");
+  expect(listeningQuestions.length).toBeGreaterThanOrEqual(3);
   const initial = await (await page.request.get("/api/mock/session")).json() as {
     questions: Array<{ id: string }>;
     totalQuestionCount: number;
   };
-  expect(initial.questions).toHaveLength(3);
-  expect(initial.totalQuestionCount).toBe(12);
-  expect(initial.questions.some((question) => question.id === "mock-jft-draft-004")).toBe(false);
+  expect(initial.questions).toHaveLength(firstSectionQuestions.length);
+  expect(initial.totalQuestionCount).toBe(jftQuestions.length);
+  expect(initial.questions.some((question) => question.id === secondSectionFirst.id)).toBe(false);
 
-  await page.request.patch("/api/mock/session", { data: { type: "finishSection" } });
-  const listeningResponse = await page.request.patch("/api/mock/session", { data: { type: "finishSection" } });
-  expect(listeningResponse.ok()).toBe(true);
-  const listening = await listeningResponse.json() as {
+  let listeningResponse: Awaited<ReturnType<typeof page.request.patch>> | undefined;
+  for (let index = 0; index < listeningSectionIndex; index += 1) {
+    listeningResponse = await page.request.patch("/api/mock/session", { data: { type: "finishSection" } });
+  }
+  expect(listeningResponse).toBeDefined();
+  expect(listeningResponse!.ok()).toBe(true);
+  const listening = await listeningResponse!.json() as {
     activeSectionIndex: number;
     questions: Array<{ id: string }>;
   };
-  expect(listening.activeSectionIndex).toBe(2);
-  expect(listening.questions.map((question) => question.id)).toEqual(["mock-jft-draft-007"]);
+  expect(listening.activeSectionIndex).toBe(listeningSectionIndex);
+  expect(listening.questions.map((question) => question.id)).toEqual([listeningQuestions[0]!.id]);
 
   const earlyFinish = await page.request.patch("/api/mock/session", { data: { type: "finishSection" } });
   expect(earlyFinish.status()).toBe(409);
   expect(await earlyFinish.json()).toMatchObject({ code: "SECTION_NOT_FINISHED" });
   for (const action of [
-    { type: "answer", questionId: "mock-jft-draft-008", choiceIndex: 0 },
-    { type: "mark", questionId: "mock-jft-draft-008", marked: true },
-    { type: "playAudio", questionId: "mock-jft-draft-008" },
+    { type: "answer", questionId: listeningQuestions[1]!.id, choiceIndex: 0 },
+    { type: "mark", questionId: listeningQuestions[1]!.id, marked: true },
+    { type: "playAudio", questionId: listeningQuestions[1]!.id },
   ]) {
     const response = await page.request.patch("/api/mock/session", { data: action });
     expect(response.status()).toBe(409);
     expect(await response.json()).toMatchObject({ code: "QUESTION_NOT_ACTIVE" });
   }
 
-  const next = await page.request.patch("/api/mock/session", { data: { type: "navigate", questionIndex: 7 } });
+  const next = await page.request.patch("/api/mock/session", { data: { type: "navigate", questionIndex: firstListeningIndex + 1 } });
   expect(next.ok()).toBe(true);
   const nextView = await next.json() as { questions: Array<{ id: string }> };
-  expect(nextView.questions.map((question) => question.id)).toEqual(["mock-jft-draft-007", "mock-jft-draft-008"]);
-  expect(nextView.questions.some((question) => question.id === "mock-jft-draft-009")).toBe(false);
+  expect(nextView.questions.map((question) => question.id)).toEqual(listeningQuestions.slice(0, 2).map((question) => question.id));
+  expect(nextView.questions.some((question) => question.id === listeningQuestions[2]!.id)).toBe(false);
 });
 
 test("struktur simulasi level lain menampilkan Masih disiapkan", async ({ page }) => {

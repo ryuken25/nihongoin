@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import { generateKeyPairSync, sign } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
@@ -12,8 +10,6 @@ import {
   toPublicMockSession,
   MockRuleError,
 } from "@/server/mock/service";
-import { questionSchema, stimulusSchema, type Question, type Stimulus } from "@/content/schema";
-import type { MockContent } from "@/server/mock/service";
 import {
   createAuthSession,
   deleteAccount,
@@ -36,6 +32,7 @@ import {
 } from "@/server/progress";
 import { deriveProgress, type ProgressSyncInput } from "@/lib/progress";
 import { completeGoogleLogin } from "@/server/auth/google";
+import { mockContent } from "./fixtures/mock-content";
 
 const NOW = new Date("2031-01-01T00:00:00.000Z").getTime();
 const SECRET = "test-only-secret-that-is-long-enough";
@@ -51,15 +48,6 @@ beforeAll(async () => {
 afterAll(async () => {
   await close();
 });
-
-function mockContent(exam: "n5" | "jft"): MockContent {
-  const directory = path.join(process.cwd(), "content", "mock", exam);
-  const questions = (JSON.parse(readFileSync(path.join(directory, "questions.json"), "utf8")) as unknown[])
-    .map((item) => questionSchema.parse(item)) as Question[];
-  const stimuli = (JSON.parse(readFileSync(path.join(directory, "stimuli.json"), "utf8")) as unknown[])
-    .map((item) => stimulusSchema.parse(item)) as Stimulus[];
-  return { questions, stimuli };
-}
 
 class CaptureSender {
   readonly messages: EmailMessage[] = [];
@@ -144,7 +132,7 @@ describe("Postgres lewat SQL asli di PGlite", () => {
     const serialized = JSON.stringify(view);
     expect(serialized).not.toContain(created.id);
     expect(view).not.toHaveProperty("sessionId");
-    for (const forbidden of ["answerIndex", "correctOrder", "explanation", "whyWrong", "evidence", "script", "TRANSKRIP_UNIK_MOCK_"]) {
+    for (const forbidden of ["answerIndex", "correctOrder", "explanation", "whyWrong", "evidence", "script", "TRANSKRIP_UNIK_"]) {
       expect(serialized).not.toContain(forbidden);
     }
   });

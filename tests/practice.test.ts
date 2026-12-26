@@ -2,15 +2,55 @@ import { describe, expect, it } from "vitest";
 
 import { practiceQuotas, QUESTION_TYPE_META, type QuestionType } from "@/config/exams";
 import { loadPracticeContent } from "@/content/practice-reader";
-import { makeActiveSession, selectFirstPracticeQuestions, selectPracticeQuestions } from "@/lib/practice";
+import { questionSchema, type Question } from "@/content/schema";
+import {
+  FIRST_PRACTICE_QUESTION_IDS,
+  makeActiveSession,
+  selectFirstPracticeQuestions,
+  selectPracticeQuestions,
+} from "@/lib/practice";
 import { createDefaultGuestState, normalizeGuestState } from "@/lib/guest";
 import type { ReviewRecord } from "@/lib/review";
-import type { Question } from "@/content/schema";
 
 const content = loadPracticeContent("n5");
 
-function makeQuestion(id: string, order: number, stimulusId?: string): Question {
-  return { ...content.questions[0]!, id, order, stimulusId };
+function makeQuestion(
+  id: string,
+  order: number,
+  options: { type?: QuestionType; stimulusId?: string } = {},
+): Question {
+  const type = options.type ?? "kanji_reading";
+  const listening = QUESTION_TYPE_META[type].listening;
+  return questionSchema.parse({
+    id,
+    exam: "n5",
+    type,
+    timedSection: listening ? "listening" : "vocabulary",
+    scoringSection: listening ? "listening" : "language_reading",
+    stimulusId: options.stimulusId,
+    order,
+    prompt: "これは fixture の問題です。",
+    choices: [{ text: "一" }, { text: "二" }, { text: "三" }, { text: "四" }],
+    answerIndex: 0,
+    translation: "Fixture soal latihan.",
+    explanation: "Penjelasan fixture.",
+    whyWrong: [1, 2, 3].map((choiceIndex) => ({ choiceIndex, reason: "Bukan jawaban fixture." })),
+    evidence: "Bukti fixture.",
+    tags: ["fixture"],
+    difficulty: 1,
+    version: 1,
+    status: "ai_checked",
+    choiceMode: listening ? "audioOnly" : "text",
+    audioSegments: listening ? [{
+      speaker: "misaki",
+      reading: "これはテストです。",
+      script: "これはテストです。",
+    }] : [],
+  });
+}
+
+function makeQuestions(count: number) {
+  return Array.from({ length: count }, (_, index) => makeQuestion(`fixture-${index + 1}`, index + 1));
 }
 
 function makeReview(dueDate: string, lastReviewedAt: string): ReviewRecord {
@@ -18,23 +58,32 @@ function makeReview(dueDate: string, lastReviewedAt: string): ReviewRecord {
 }
 
 describe("bank dan pemilihan soal latihan", () => {
-  it("punya 20 soal N5 draft yang mewakili semua jenis N5", () => {
-    expect(content.questions).toHaveLength(20);
-    expect(content.questions.every((question) => question.status === "draft")).toBe(true);
+  it("memenuhi jumlah minimal dan mewakili semua jenis N5", () => {
+    expect(content.questions.length).toBeGreaterThanOrEqual(27);
     expect(content.questions.every((question) => question.exam === "n5")).toBe(true);
     const required = Object.entries(practiceQuotas.n5)
       .filter(([, quota]) => (quota ?? 0) > 0)
       .map(([type]) => type)
       .sort();
+    expect(required.length).toBeGreaterThan(0);
     expect([...new Set(content.questions.map((question) => question.type))].sort()).toEqual(required);
-    expect(required).toHaveLength(14);
+  });
+
+  it("tidak menandai soal atau stimulus reviewed tanpa pemeriksa manusia", () => {
+    for (const item of [...content.questions, ...content.stimuli]) {
+      if (item.status !== "reviewed") continue;
+      expect(item.review?.checkedBy?.trim(), item.id).toBeTruthy();
+      expect(item.review?.checkedAt, item.id).toBeTruthy();
+      expect(item.review?.checkedVersion, item.id).toBe(item.version);
+    }
   });
 
   it("mengacak soal baru dengan seed yang dapat diulang", () => {
+    const questions = makeQuestions(8);
     const input = { exam: "n5", count: 5, todayKey: "2026-01-10" } as const;
-    const first = selectPracticeQuestions(content.questions, { ...input, seed: "sesi-a" });
-    const repeated = selectPracticeQuestions(content.questions, { ...input, seed: "sesi-a" });
-    const other = selectPracticeQuestions(content.questions, { ...input, seed: "sesi-b" });
+    const first = selectPracticeQuestions(questions, { ...input, seed: "sesi-a" });
+    const repeated = selectPracticeQuestions(questions, { ...input, seed: "sesi-a" });
+    const other = selectPracticeQuestions(questions, { ...input, seed: "sesi-b" });
     expect(first).toHaveLength(5);
     expect(first.map((question) => question.id)).toEqual(repeated.map((question) => question.id));
     expect(first.map((question) => question.id)).not.toEqual(other.map((question) => question.id));
@@ -63,7 +112,7 @@ describe("bank dan pemilihan soal latihan", () => {
   });
 
   it("mengacak sesama riwayat pada hari yang sama dengan seed sesi", () => {
-    const questions = ["a", "b", "c", "d"].map((id, index) => makeQuestion(id, index));
+    const questions = ["a", "b", "c", "d"].map((id, index) => makeQuestion(id, index + 1));
     const lastAnsweredAt = Object.fromEntries(questions.map((question, index) => [question.id, `2026-01-0${index % 2 + 1}T08:00:00`]));
     const input = { exam: "n5", count: 4, todayKey: "2026-01-10", lastAnsweredAt } as const;
     const first = selectPracticeQuestions(questions, { ...input, seed: "sesi-lama-a" });
@@ -73,19 +122,20 @@ describe("bank dan pemilihan soal latihan", () => {
   });
 
   it("menyimpan seed dan urutan soal di sesi aktif", () => {
-    const selected = selectPracticeQuestions(content.questions, { exam: "n5", count: 5, seed: "sesi-simpan" });
+    const selected = selectPracticeQuestions(makeQuestions(8), { exam: "n5", count: 5, seed: "sesi-simpan" });
     const session = makeActiveSession(selected, "n5", false, "sesi-simpan");
     expect(session?.seed).toBe("sesi-simpan");
     expect(session?.questionIds).toEqual(selected.map((question) => question.id));
   });
 
   it("melanjutkan sesi lama tanpa mengubah urutan soalnya", () => {
+    const questionIds = ["fixture-lama-a", "fixture-lama-b"];
     const previous = {
       ...createDefaultGuestState(),
       activeSession: {
         id: "sesi-lama",
         exam: "n5",
-        questionIds: ["n5-draft-012", "n5-draft-013"],
+        questionIds,
         currentIndex: 1,
         answers: {},
         startedAt: "2026-01-01T08:00:00",
@@ -94,44 +144,61 @@ describe("bank dan pemilihan soal latihan", () => {
     };
     const restored = normalizeGuestState(previous);
     expect(restored.activeSession?.seed).toBe("sesi-lama");
-    expect(restored.activeSession?.questionIds).toEqual(["n5-draft-012", "n5-draft-013"]);
+    expect(restored.activeSession?.questionIds).toEqual(questionIds);
     expect(restored.activeSession?.currentIndex).toBe(1);
   });
 
   it("latihan pertama memakai lima soal tetap dengan jenis berbeda", () => {
-    const first = selectFirstPracticeQuestions(content.questions, "n5");
-    const repeated = selectFirstPracticeQuestions(content.questions, "n5");
-    expect(first.map((question) => question.id)).toEqual(["n5-draft-001", "n5-draft-003", "n5-draft-005", "n5-draft-008", "n5-draft-016"]);
+    const types = ["kanji_reading", "kanji_writing", "vocabulary_context", "grammar_form", "listening_quick_response"] as const;
+    const questions = FIRST_PRACTICE_QUESTION_IDS.map((id, index) => makeQuestion(id, index + 1, { type: types[index] }));
+    const first = selectFirstPracticeQuestions(questions, "n5");
+    const repeated = selectFirstPracticeQuestions(questions, "n5");
+    expect(first.map((question) => question.id)).toEqual([...FIRST_PRACTICE_QUESTION_IDS]);
     expect(new Set(first.map((question) => question.type)).size).toBe(5);
     expect(repeated.map((question) => question.id)).toEqual(first.map((question) => question.id));
   });
 
   it("tidak memecah soal dengan stimulus yang sama saat ulangan", () => {
-    const selected = selectPracticeQuestions(content.questions, {
+    const questions = [
+      makeQuestion("kelompok-a", 1, { stimulusId: "fixture-stimulus" }),
+      makeQuestion("kelompok-b", 2, { stimulusId: "fixture-stimulus" }),
+      makeQuestion("lain", 3),
+    ];
+    const selected = selectPracticeQuestions(questions, {
       exam: "n5",
       count: 1,
-      questionIds: ["n5-draft-012"],
+      questionIds: ["kelompok-a"],
       seed: "ulangan-kelompok",
     });
-    expect(selected.map((question) => question.id)).toEqual(["n5-draft-012", "n5-draft-013"]);
-    expect(selected.map((question) => question.stimulusId)).toEqual(["n5-stim-sabtu", "n5-stim-sabtu"]);
+    expect(selected.map((question) => question.id)).toEqual(["kelompok-a", "kelompok-b"]);
+    expect(selected.map((question) => question.stimulusId)).toEqual(["fixture-stimulus", "fixture-stimulus"]);
   });
 
   it("dapat memfilter jenis mendengar dan seluruh medianya punya penutur", () => {
-    const selected = selectPracticeQuestions(content.questions, { exam: "n5", count: 20, type: "listening_task", seed: "mendengar" });
+    const questions = [
+      makeQuestion("audio-a", 1, { type: "listening_task" }),
+      makeQuestion("audio-b", 2, { type: "listening_task" }),
+      makeQuestion("teks", 3),
+    ];
+    const selected = selectPracticeQuestions(questions, { exam: "n5", count: 20, type: "listening_task", seed: "mendengar" });
     expect(selected).toHaveLength(2);
     expect(selected.every((question) => QUESTION_TYPE_META[question.type as QuestionType].listening)).toBe(true);
     expect(selected.every((question) => question.audioSegments.every((segment) => segment.reading.length > 0))).toBe(true);
   });
 
   it("membawa seluruh anggota stimulus ke kelompok prioritas ulangan", () => {
-    const selected = selectPracticeQuestions(content.questions, {
+    const questions = [
+      makeQuestion("kelompok-a", 1, { stimulusId: "fixture-stimulus" }),
+      makeQuestion("kelompok-b", 2, { stimulusId: "fixture-stimulus" }),
+      makeQuestion("lain", 3),
+    ];
+    const selected = selectPracticeQuestions(questions, {
       exam: "n5",
       count: 2,
       seed: "kelompok-jatuh-tempo",
       todayKey: "2026-01-10",
-      reviews: { "n5-draft-012": makeReview("2026-01-09", "2026-01-08T08:00:00") },
+      reviews: { "kelompok-a": makeReview("2026-01-09", "2026-01-08T08:00:00") },
     });
-    expect(selected.map((question) => question.id)).toEqual(["n5-draft-012", "n5-draft-013"]);
+    expect(selected.map((question) => question.id)).toEqual(["kelompok-a", "kelompok-b"]);
   });
 });

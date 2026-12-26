@@ -1,6 +1,4 @@
 import { randomUUID } from "node:crypto";
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import type { DbClient } from "@/server/db/types";
@@ -15,7 +13,7 @@ import { createMockSession } from "@/server/mock/service";
 import { requestEmailCode, verifyEmailCode, type EmailMessage } from "@/server/auth/email";
 import { consumeRateLimit } from "@/server/security/rate-limit";
 import { PostgresMockSessionStore } from "@/server/mock/store";
-import { questionSchema, stimulusSchema, type Question, type Stimulus } from "@/content/schema";
+import { mockContent } from "./fixtures/mock-content";
 
 let database: DbClient;
 let close: () => Promise<void>;
@@ -36,20 +34,11 @@ class Sender {
   }
 }
 
-function mockContent() {
-  const directory = path.join(process.cwd(), "content", "mock", "n5");
-  const questions = (JSON.parse(readFileSync(path.join(directory, "questions.json"), "utf8")) as unknown[])
-    .map((item) => questionSchema.parse(item)) as Question[];
-  const stimuli = (JSON.parse(readFileSync(path.join(directory, "stimuli.json"), "utf8")) as unknown[])
-    .map((item) => stimulusSchema.parse(item)) as Stimulus[];
-  return { questions, stimuli };
-}
-
 describe("siklus data akun dan retensi", () => {
   it("menautkan simulasi yang dibuat saat login dan menghapusnya bersama akun", async () => {
     const user = await upsertEmailUser(database, "mock-owner@example.test", NOW);
     const store = new PostgresMockSessionStore(database);
-    const session = await createMockSession(store, mockContent(), "n5", "mock-owner-cookie", "mock-owned-by-account", NOW, user.id);
+    const session = await createMockSession(store, mockContent("n5"), "n5", "mock-owner-cookie", "mock-owned-by-account", NOW, user.id);
     expect((await database.query<{ user_id: string | null }>("SELECT user_id FROM mock_sessions WHERE id = $1", [session.id]))[0]?.user_id).toBe(user.id);
     await deleteAccount(database, user.id);
     expect(await database.query("SELECT id FROM mock_sessions WHERE id = $1", [session.id])).toHaveLength(0);

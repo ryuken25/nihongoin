@@ -1,0 +1,321 @@
+[
+  {
+    "id": "n5-draft-001",
+    "exam": "n5",
+    "type": "kanji_reading",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 1,
+    "prompt": "毎朝、六時に「起きます」。読み方を選んでください。",
+    "choices": [
+      {"text": "おきます"},
+      {"text": "おきる"},
+      {"text": "おぎます"},
+      {"text": "おおきます"}
+    ],
+    "answerIndex": 0,
+    "translation": "Setiap pagi saya bangun pukul enam. Pilih cara baca kata dalam tanda kutip.",
+    "explanation": "起きます dibaca おきます. Kanji 起 dipakai untuk menyatakan bangun atau berdiri.",
+    "whyWrong": [
+      {"choiceIndex": 1, "reason": "おきる adalah cara baca bentuk kamus 起きる. Kata pada prompt memakai bentuk ます, sehingga dibaca おきます."},
+      {"choiceIndex": 2, "reason": "おぎます memberi dakuten pada き sehingga menjadi ぎ. 起きます dibaca おきます tanpa dakuten."},
+      {"choiceIndex": 3, "reason": "おおきます memanjangkan bunyi awal menjadi おお. 起きます diawali お pendek dan dibaca おきます."}
+    ],
+    "evidence": "Bentuk ます dari 起きる adalah 起きます, dibaca おきます.",
+    "tags": ["kanji", "waktu", "rutinitas"],
+    "difficulty": 1,
+    "version": 3,
+    "status": "draft",
+    "choiceMode": "text"
+  },
+  {
+    "id": "n5-draft-002",
+    "exam": "n5",
+    "type": "kanji_reading",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 2,
+    "prompt": "ここが私の「会社」です。読み方を選んでください。",
+    "choices": [
+      {"text": "がいしゃ"},
+      {"text": "かいしゃ"},
+      {"text": "かいじゃ"},
+      {"text": "えしゃ"}
+    ],
+    "answerIndex": 1,
+    "translation": "Di sinilah perusahaan tempat saya bekerja. Pilih cara baca kata dalam tanda kutip.",
+    "explanation": "会社 dibaca かいしゃ. Dalam kata ini, 会 terbaca かい dan 社 terbaca しゃ.",
+    "whyWrong": [
+      {"choiceIndex": 0, "reason": "がいしゃ memakai bunyi bersuara がい pada awal. 会 dalam 会社 dibaca かい tanpa dakuten."},
+      {"choiceIndex": 2, "reason": "かいじゃ mengubah しゃ menjadi じゃ. 社 dalam 会社 dibaca しゃ, bukan じゃ."},
+      {"choiceIndex": 3, "reason": "会 memang dapat terbaca え dalam kata lain, tetapi gabungan 会社 dibaca かいしゃ, bukan えしゃ."}
+    ],
+    "evidence": "会 dibaca かい dan 社 dibaca しゃ dalam kata 会社.",
+    "tags": ["kanji", "tempat", "kerja"],
+    "difficulty": 1,
+    "version": 3,
+    "status": "draft",
+    "choiceMode": "text"
+  },
+  {
+    "id": "n5-draft-003",
+    "exam": "n5",
+    "type": "kanji_writing",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 3,
+    "prompt": "「せんせい」と話します。漢字を選んでください。",
+    "choices": [
+      {"text": "学生"},
+      {"text": "先週"},
+      {"text": "先生"},
+      {"text": "生活"}
+    ],
+    "answerIndex": 2,
+    "translation": "Saya berbicara dengan guru. Pilih tulisan kanji untuk kata dalam tanda kutip.",
+    "explanation": "Pengajar yang disebut せんせい ditulis 先生.",
+    "whyWrong": [
+      {"choiceIndex": 0, "reason": "学生 memakai 生 seperti jawaban, tetapi dibaca がくせい dan berarti pelajar, bukan せんせい."},
+      {"choiceIndex": 1, "reason": "先週 diawali bunyi せん seperti せんせい, tetapi kanji keduanya 週 sehingga dibaca せんしゅう dan berarti minggu lalu."},
+      {"choiceIndex": 3, "reason": "生活 mengandung 生 dan bunyi せい, tetapi dibaca せいかつ dan berarti kehidupan, bukan pengajar."}
+    ],
+    "evidence": "Orang yang diajak berbicara dalam kalimat ini adalah 先生, dibaca せんせい.",
+    "tags": ["kanji", "sekolah", "profesi"],
+    "difficulty": 1,
+    "version": 3,
+    "status": "draft",
+    "choiceMode": "text"
+  },
+  {
+    "id": "n5-draft-004",
+    "exam": "n5",
+    "type": "kanji_writing",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 4,
+    "prompt": "あしたの朝、「でんしゃ」に乗ります。漢字を選んでください。",
+    "choices": [
+      {"text": "自動車"},
+      {"text": "電気"},
+      {"text": "電話"},
+      {"text": "電車"}
+    ],
+    "answerIndex": 3,
+    "translation": "Besok pagi saya naik kereta listrik. Pilih tulisan kanji untuk kata dalam tanda kutip.",
+    "explanation": "Kendaraan rel yang disebut でんしゃ ditulis 電車.",
+    "whyWrong": [
+      {"choiceIndex": 0, "reason": "自動車 berakhir dengan 車 dan bunyi しゃ, tetapi dibaca じどうしゃ dan berarti mobil, bukan でんしゃ."},
+      {"choiceIndex": 1, "reason": "電気 berbunyi mirip でんき, tetapi kanji keduanya 気 dan kata ini berarti listrik, bukan kendaraan でんしゃ."},
+      {"choiceIndex": 2, "reason": "電話 juga diawali 電 dan bunyi でん, tetapi dibaca でんわ dan berarti telepon, bukan でんしゃ."}
+    ],
+    "evidence": "Kendaraan yang dinaiki di rel adalah 電車, dibaca でんしゃ.",
+    "tags": ["kanji", "transportasi"],
+    "difficulty": 1,
+    "version": 3,
+    "status": "draft",
+    "choiceMode": "text"
+  },
+  {
+    "id": "n5-kr-001",
+    "exam": "n5",
+    "type": "kanji_reading",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 21,
+    "prompt": "この「店」は七時に開きます。読み方を選んでください。",
+    "choices": [
+      {"text": "てん"},
+      {"text": "みぜ"},
+      {"text": "みせ"},
+      {"text": "みせえ"}
+    ],
+    "answerIndex": 2,
+    "translation": "Toko ini buka pukul tujuh. Pilih cara baca kanji dalam tanda kutip.",
+    "explanation": "店 yang berdiri sendiri sebagai kata benda dibaca みせ.",
+    "whyWrong": [
+      {"choiceIndex": 0, "reason": "てん adalah bacaan on 店 yang dipakai dalam kata seperti 店員. Pada この店, kanji itu berdiri sendiri dan dibaca みせ."},
+      {"choiceIndex": 1, "reason": "みぜ memberi dakuten pada せ sehingga menjadi ぜ. Bacaan kun 店 adalah みせ tanpa dakuten."},
+      {"choiceIndex": 3, "reason": "みせえ menambahkan え sehingga vokal akhirnya panjang. 店 dibaca みせ dengan え pendek."}
+    ],
+    "evidence": "Kata benda 店 yang berdiri sendiri dalam この店は dibaca みせ.",
+    "tags": ["kanji", "toko", "bacaan-kunyomi"],
+    "difficulty": 2,
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "text"
+  },
+  {
+    "id": "n5-kr-002",
+    "exam": "n5",
+    "type": "kanji_reading",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 22,
+    "prompt": "病院は「右」にあります。読み方を選んでください。",
+    "choices": [
+      {"text": "みき"},
+      {"text": "ゆう"},
+      {"text": "みけ"},
+      {"text": "みぎ"}
+    ],
+    "answerIndex": 3,
+    "translation": "Rumah sakit ada di sebelah kanan. Pilih cara baca kanji dalam tanda kutip.",
+    "explanation": "Arah kanan ditulis 右 dan dibaca みぎ.",
+    "whyWrong": [
+      {"choiceIndex": 0, "reason": "みき menghilangkan dakuten pada ぎ. Arah kanan dibaca みぎ dengan bunyi bersuara, bukan みき."},
+      {"choiceIndex": 1, "reason": "ゆう adalah bacaan on 右 dalam kata majemuk seperti 左右. Kanji 右 yang berdiri sendiri untuk arah dibaca みぎ."},
+      {"choiceIndex": 2, "reason": "みけ mengganti ぎ dengan け sekaligus menghilangkan dakuten. Bacaan yang tepat adalah みぎ."}
+    ],
+    "evidence": "Petunjuk 右にあります berarti berada di sebelah kanan dan 右 dibaca みぎ.",
+    "tags": ["kanji", "arah", "tempat"],
+    "difficulty": 1,
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "text"
+  },
+  {
+    "id": "n5-kr-003",
+    "exam": "n5",
+    "type": "kanji_reading",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 23,
+    "prompt": "妹は「外国」にいます。読み方を選んでください。",
+    "choices": [
+      {"text": "がいこく"},
+      {"text": "がいごく"},
+      {"text": "かいこく"},
+      {"text": "がいくに"}
+    ],
+    "answerIndex": 0,
+    "translation": "Adik perempuan saya berada di luar negeri. Pilih cara baca kata dalam tanda kutip.",
+    "explanation": "外国 dibaca がいこく. Kedua kanjinya memakai bacaan on dalam kata ini.",
+    "whyWrong": [
+      {"choiceIndex": 1, "reason": "がいごく memberi dakuten pada こく. 国 dalam 外国 dibaca こく, bukan ごく."},
+      {"choiceIndex": 2, "reason": "かいこく menghilangkan dakuten pada awal kata. 外 dalam 外国 dibaca がい, bukan かい."},
+      {"choiceIndex": 3, "reason": "国 yang berdiri sendiri dapat dibaca くに, tetapi sebagai bagian kata majemuk 外国 dibaca こく. Karena itu がいくに tidak tepat."}
+    ],
+    "evidence": "外 dibaca がい dan 国 dibaca こく dalam kata 外国.",
+    "tags": ["kanji", "negara", "keluarga"],
+    "difficulty": 1,
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "text"
+  },
+  {
+    "id": "n5-kr-004",
+    "exam": "n5",
+    "type": "kanji_reading",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 24,
+    "prompt": "今、ホテルに「電話」します。読み方を選んでください。",
+    "choices": [
+      {"text": "でんは"},
+      {"text": "でんわ"},
+      {"text": "てんわ"},
+      {"text": "でんば"}
+    ],
+    "answerIndex": 1,
+    "translation": "Saya akan menelepon hotel sekarang. Pilih cara baca kata dalam tanda kutip.",
+    "explanation": "電話 dibaca でんわ. 電 terbaca でん dan 話 terbaca わ dalam kata ini.",
+    "whyWrong": [
+      {"choiceIndex": 0, "reason": "でんは mengganti わ dengan は. Dalam 電話, kanji 話 dibaca わ, bukan は."},
+      {"choiceIndex": 2, "reason": "てんわ menghilangkan dakuten pada でん. 電 dalam 電話 dibaca でん dengan bunyi bersuara."},
+      {"choiceIndex": 3, "reason": "でんば mengganti わ dengan ば. Bagian akhir 電話 dibaca わ tanpa dakuten."}
+    ],
+    "evidence": "Kata untuk menelepon hotel adalah 電話します, dengan 電話 dibaca でんわ.",
+    "tags": ["kanji", "komunikasi", "hotel"],
+    "difficulty": 1,
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "text"
+  },
+  {
+    "id": "n5-kw-001",
+    "exam": "n5",
+    "type": "kanji_writing",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 25,
+    "prompt": "昼にそばを「たべます」。漢字を選んでください。",
+    "choices": [
+      {"text": "食べます"},
+      {"text": "飲みます"},
+      {"text": "食べる"},
+      {"text": "食べません"}
+    ],
+    "answerIndex": 0,
+    "translation": "Saya makan soba saat makan siang. Pilih tulisan untuk kata dalam tanda kutip.",
+    "explanation": "食 adalah kanji untuk たべる. Bentuk sopan たべます ditulis 食べます.",
+    "whyWrong": [
+      {"choiceIndex": 1, "reason": "飲 mengandung komponen 食 seperti 食, tetapi 飲みます dibaca のみます dan berarti minum, bukan たべます."},
+      {"choiceIndex": 2, "reason": "食べる memakai kanji yang sama, tetapi dibaca たべる dan merupakan bentuk kamus, bukan bentuk ます yang ditanyakan."},
+      {"choiceIndex": 3, "reason": "食べません dibaca たべません dan menyatakan tidak makan. Akhiran ません tidak cocok dengan たべます."}
+    ],
+    "evidence": "そばをたべます ditulis そばを食べます karena 食べます adalah bentuk sopan dari 食べる.",
+    "tags": ["kanji", "makanan", "kata-kerja"],
+    "difficulty": 1,
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "text"
+  },
+  {
+    "id": "n5-kw-002",
+    "exam": "n5",
+    "type": "kanji_writing",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 26,
+    "prompt": "このアパートは「あたらしい」です。漢字を選んでください。",
+    "choices": [
+      {"text": "親しい"},
+      {"text": "新しい"},
+      {"text": "新しく"},
+      {"text": "新しいです"}
+    ],
+    "answerIndex": 1,
+    "translation": "Apartemen ini baru. Pilih tulisan untuk kata dalam tanda kutip.",
+    "explanation": "Sifat baru dinyatakan dengan 新しい, dibaca あたらしい.",
+    "whyWrong": [
+      {"choiceIndex": 0, "reason": "親しい berbentuk mirip 新しい dan sama-sama berakhir しい, tetapi dibaca したしい dan berarti akrab."},
+      {"choiceIndex": 2, "reason": "新しく memakai kanji 新 yang sama, tetapi dibaca あたらしく dan berbentuk adverb, bukan kata sifat あたらしい."},
+      {"choiceIndex": 3, "reason": "新しいです adalah frasa lengkap yang dibaca あたらしいです. Pilihan ini menambahkan です, sedangkan kata yang ditanyakan hanya あたらしい."}
+    ],
+    "evidence": "Sifat apartemen yang baru dinyatakan dengan 新しいです, dibaca あたらしいです.",
+    "tags": ["kanji", "rumah", "kata-sifat"],
+    "difficulty": 1,
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "text"
+  },
+  {
+    "id": "n5-kw-003",
+    "exam": "n5",
+    "type": "kanji_writing",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 27,
+    "prompt": "わからないことを先生に「ききます」。漢字を選んでください。",
+    "choices": [
+      {"text": "開きます"},
+      {"text": "問います"},
+      {"text": "聞きます"},
+      {"text": "閉めます"}
+    ],
+    "answerIndex": 2,
+    "translation": "Saya bertanya kepada guru tentang hal yang tidak saya pahami. Pilih tulisan untuk kata dalam tanda kutip.",
+    "explanation": "Perbuatan bertanya kepada guru dinyatakan dengan 聞きます, dibaca ききます.",
+    "whyWrong": [
+      {"choiceIndex": 0, "reason": "開きます sama-sama memakai bingkai 門, tetapi dibaca あきます atau ひらきます dan berarti membuka, bukan ききます."},
+      {"choiceIndex": 1, "reason": "問います juga memakai bingkai 門 dan berkaitan dengan pertanyaan, tetapi dibaca といます, bukan ききます."},
+      {"choiceIndex": 3, "reason": "閉めます memiliki bingkai 門 seperti 聞きます, tetapi dibaca しめます dan berarti menutup."}
+    ],
+    "evidence": "先生にききます ditulis 先生に聞きます ketika maksudnya bertanya kepada guru.",
+    "tags": ["kanji", "sekolah", "komunikasi"],
+    "difficulty": 1,
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "text"
+  }
+]

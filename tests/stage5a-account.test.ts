@@ -1,9 +1,6 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { upsertEmailUser, type UserRecord } from "@/server/auth/accounts";
-import { questionSchema, stimulusSchema, type Question, type Stimulus } from "@/content/schema";
 import type { MockHistoryEntry } from "@/lib/guest";
 import { localOnlyMockHistory } from "@/lib/mock/history";
 import { accountMockExport, accountMockHistory } from "@/server/mock/history";
@@ -11,11 +8,16 @@ import {
   applyMockAction,
   createMockSession,
   loadOwnedSession,
-  type MockContent,
 } from "@/server/mock/service";
 import { PostgresMockSessionStore } from "@/server/mock/store";
 import type { DbClient } from "@/server/db/types";
 import { createTestDatabase } from "./helpers/pglite";
+import { mockContent as content } from "./fixtures/mock-content";
+
+vi.mock("@/content/mock-reader", async () => {
+  const { mockContent } = await import("./fixtures/mock-content");
+  return { readMockContent: async (exam: "n5" | "jft") => mockContent(exam) };
+});
 
 const NOW = Date.parse("2032-03-01T00:00:00.000Z");
 let database: DbClient;
@@ -23,15 +25,6 @@ let close: () => Promise<void>;
 let userA: UserRecord;
 let userB: UserRecord;
 let userC: UserRecord;
-
-function content(): MockContent {
-  const directory = path.join(process.cwd(), "content", "mock", "n5");
-  const questions = (JSON.parse(readFileSync(path.join(directory, "questions.json"), "utf8")) as unknown[])
-    .map((item) => questionSchema.parse(item)) as Question[];
-  const stimuli = (JSON.parse(readFileSync(path.join(directory, "stimuli.json"), "utf8")) as unknown[])
-    .map((item) => stimulusSchema.parse(item)) as Stimulus[];
-  return { questions, stimuli };
-}
 
 beforeAll(async () => {
   const test = await createTestDatabase();
@@ -47,32 +40,32 @@ afterAll(async () => close());
 describe("kepemilikan, riwayat, dan ekspor simulasi akun", () => {
   it("cookie pemilik lama tidak mengalahkan user_id pada GET maupun PATCH", async () => {
     const store = new PostgresMockSessionStore(database);
-    const session = await createMockSession(store, content(), "n5", "owner-a", "stage5a-owned-a", NOW, userA.id);
-    await expect(loadOwnedSession(store, content(), "owner-a", session.id, NOW, userB.id))
+    const session = await createMockSession(store, content("n5"), "n5", "owner-a", "stage5a-owned-a", NOW, userA.id);
+    await expect(loadOwnedSession(store, content("n5"), "owner-a", session.id, NOW, userB.id))
       .rejects.toMatchObject({ code: "SESSION_NOT_FOUND", status: 404 });
-    await expect(applyMockAction(store, content(), "owner-a", session.id, {
+    await expect(applyMockAction(store, content("n5"), "owner-a", session.id, {
       type: "answer",
       questionId: session.questionIds[0]!,
       choiceIndex: 0,
     }, NOW, userB.id)).rejects.toMatchObject({ code: "SESSION_NOT_FOUND", status: 404 });
-    await expect(loadOwnedSession(store, content(), "owner-a", session.id, NOW, userA.id))
+    await expect(loadOwnedSession(store, content("n5"), "owner-a", session.id, NOW, userA.id))
       .resolves.toMatchObject({ id: session.id });
 
-    const guest = await createMockSession(store, content(), "n5", "owner-guest", "stage5a-guest", NOW);
-    await expect(loadOwnedSession(store, content(), "owner-guest", guest.id, NOW))
+    const guest = await createMockSession(store, content("n5"), "n5", "owner-guest", "stage5a-guest", NOW);
+    await expect(loadOwnedSession(store, content("n5"), "owner-guest", guest.id, NOW))
       .resolves.toMatchObject({ id: guest.id, userId: null });
   });
 
   it("riwayat hanya berisi yang dikumpulkan, menyelesaikan yang kedaluwarsa, dan ekspor bersih", async () => {
     const store = new PostgresMockSessionStore(database);
-    const submitted = await createMockSession(store, content(), "n5", "owner-history-1", "stage5a-history-submitted", NOW, userC.id);
+    const submitted = await createMockSession(store, content("n5"), "n5", "owner-history-1", "stage5a-history-submitted", NOW, userC.id);
     submitted.answers[submitted.questionIds[0]!] = { choiceIndex: 0, answeredAt: NOW + 1000 };
     submitted.status = "submitted";
     submitted.submittedAt = NOW + 2000;
     await store.put(submitted, userC.id);
-    await createMockSession(store, content(), "n5", "owner-history-2", "stage5a-history-active", NOW, userC.id);
-    await createMockSession(store, content(), "n5", "owner-history-3", "stage5a-history-expired", NOW, userC.id);
-    await createMockSession(store, content(), "n5", "owner-history-b", "stage5a-history-other-user", NOW, userB.id);
+    await createMockSession(store, content("n5"), "n5", "owner-history-2", "stage5a-history-active", NOW, userC.id);
+    await createMockSession(store, content("n5"), "n5", "owner-history-3", "stage5a-history-expired", NOW, userC.id);
+    await createMockSession(store, content("n5"), "n5", "owner-history-b", "stage5a-history-other-user", NOW, userB.id);
 
     const early = await accountMockHistory(database, userC.id, NOW + 3000);
     expect(early.map((entry) => entry.id)).toEqual([`mock-n5-${NOW}`]);
