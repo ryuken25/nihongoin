@@ -1,32 +1,5 @@
 [
   {
-    "id": "n5-draft-005", "exam": "n5", "type": "vocabulary_context", "timedSection": "vocabulary", "scoringSection": "language_reading", "order": 5,
-    "prompt": "のどが かわいたので、＿＿＿を 飲みたいです。",
-    "choices": [{"text":"パン"},{"text":"みず"},{"text":"ほん"},{"text":"くつ"}], "answerIndex": 1,
-    "translation": "Karena haus, saya ingin minum air.",
-    "explanation": "みず adalah benda yang diminum saat haus.",
-    "whyWrong": [{"choiceIndex":0,"reason":"パン berarti roti dan dimakan, bukan diminum."},{"choiceIndex":2,"reason":"ほん berarti buku dan dibaca."},{"choiceIndex":3,"reason":"くつ berarti sepatu dan dipakai."}],
-    "evidence": "Kata kerja 飲みたい membutuhkan minuman.", "tags": ["kosakata","kebutuhan"], "difficulty": 1, "version": 1, "status": "draft"
-  },
-  {
-    "id": "n5-draft-006", "exam": "n5", "type": "vocabulary_context", "timedSection": "vocabulary", "scoringSection": "language_reading", "order": 6,
-    "prompt": "雨ですから、＿＿＿を 持って 行きます。",
-    "choices": [{"text":"とけい"},{"text":"かばん"},{"text":"かさ"},{"text":"めがね"}], "answerIndex": 2,
-    "translation": "Karena hujan, saya membawa payung.",
-    "explanation": "かさ dipakai atau dibawa saat hujan.",
-    "whyWrong": [{"choiceIndex":0,"reason":"とけい adalah jam, tidak khusus dipakai saat hujan."},{"choiceIndex":1,"reason":"かばん adalah tas, bukan pelindung dari hujan."},{"choiceIndex":3,"reason":"めがね adalah kacamata, bukan pelindung dari hujan."}],
-    "evidence": "Konteks 雨 menunjukkan benda untuk melindungi diri dari hujan.", "tags": ["kosakata","cuaca"], "difficulty": 1, "version": 1, "status": "draft"
-  },
-  {
-    "id": "n5-draft-007", "exam": "n5", "type": "vocabulary_paraphrase", "timedSection": "vocabulary", "scoringSection": "language_reading", "order": 7,
-    "prompt": "「この店は 安いです」と同じ意味の文を選んでください。",
-    "choices": [{"text":"この店は 新しいです。"},{"text":"この店は 広いです。"},{"text":"この店は 高くないです。"},{"text":"この店は 静かです。"}], "answerIndex": 3,
-    "translation": "Pilih kalimat yang maknanya sama dengan toko ini murah.",
-    "explanation": "安い berarti murah, sepadan dengan 高くない atau tidak mahal.",
-    "whyWrong": [{"choiceIndex":0,"reason":"新しい berarti baru, bukan murah."},{"choiceIndex":1,"reason":"広い berarti luas, bukan murah."},{"choiceIndex":2,"reason":"静か berarti tenang, bukan murah."}],
-    "evidence": "Antonim 安い adalah 高い, sehingga 高くない memiliki makna setara.", "tags": ["kosakata","padanan"], "difficulty": 1, "version": 1, "status": "draft"
-  },
-  {
     "id": "n5-draft-008", "exam": "n5", "type": "grammar_form", "timedSection": "grammar_reading", "scoringSection": "language_reading", "order": 8,
     "prompt": "昨日、友達＿＿＿映画を 見ました。",
     "choices": [{"text":"と"},{"text":"を"},{"text":"が"},{"text":"の"}], "answerIndex": 0,
