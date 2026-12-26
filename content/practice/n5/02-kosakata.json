@@ -8,25 +8,51 @@
     "order": 5,
     "prompt": "熱が ありますから、今日は 会社を＿＿＿。＿＿＿に 入る 言葉を 一つ 選んでください。",
     "choices": [
-      {"text": "働きます"},
-      {"text": "休みます"},
-      {"text": "勉強します"},
-      {"text": "行きます"}
+      {
+        "text": "働きます"
+      },
+      {
+        "text": "休みます"
+      },
+      {
+        "text": "勉強します"
+      },
+      {
+        "text": "行きます"
+      }
     ],
     "answerIndex": 1,
     "translation": "Karena demam, hari ini saya tidak masuk kerja. Pilih satu kata yang tepat untuk bagian kosong.",
     "explanation": "会社を休みます adalah ungkapan untuk tidak masuk kerja sementara. Demam menjadi alasan untuk beristirahat.",
     "whyWrong": [
-      {"choiceIndex": 0, "reason": "働きます berarti bekerja. Tempat kerja dinyatakan dengan 会社で働きます, bukan 会社を働きます."},
-      {"choiceIndex": 2, "reason": "勉強します berarti belajar. Yang diberi partikel を adalah hal yang dipelajari, sedangkan tempat belajar memakai で."},
-      {"choiceIndex": 3, "reason": "行きます berarti pergi. Tujuannya dinyatakan dengan 会社へ行きます, dan makna ini juga bertentangan dengan alasan demam."}
+      {
+        "choiceIndex": 0,
+        "reason": "働きます berarti bekerja. Tempat kerja dinyatakan dengan 会社で働きます, bukan 会社を働きます."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "勉強します berarti belajar. Yang diberi partikel を adalah hal yang dipelajari, sedangkan tempat belajar memakai で."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "行きます berarti pergi. Tujuannya dinyatakan dengan 会社へ行きます, dan makna ini juga bertentangan dengan alasan demam."
+      }
     ],
     "evidence": "会社を休みます adalah kombinasi yang alami untuk menyatakan tidak masuk kerja. Tiga pilihan lain memerlukan partikel tempat atau tujuan yang berbeda.",
-    "tags": ["kosakata", "kesehatan", "pekerjaan"],
+    "tags": [
+      "kosakata",
+      "kesehatan",
+      "pekerjaan"
+    ],
     "difficulty": 1,
     "version": 2,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T14:12:15.953Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-draft-006",
@@ -37,25 +63,51 @@
     "order": 6,
     "prompt": "果物屋で、店の人に「りんごを 三つ＿＿＿」と 言いました。＿＿＿に 入る 言葉は どれですか。",
     "choices": [
-      {"text": "あります"},
-      {"text": "いります"},
-      {"text": "なります"},
-      {"text": "ください"}
+      {
+        "text": "あります"
+      },
+      {
+        "text": "いります"
+      },
+      {
+        "text": "なります"
+      },
+      {
+        "text": "ください"
+      }
     ],
     "answerIndex": 3,
     "translation": "Di toko buah, saya berkata kepada penjaga toko, 'Tolong tiga apel.' Pilih satu kata yang tepat untuk bagian kosong.",
     "explanation": "三つください dipakai untuk meminta tiga buah saat berbelanja. ください mengikuti jumlah barang yang diminta.",
     "whyWrong": [
-      {"choiceIndex": 0, "reason": "あります menyatakan keberadaan benda, bukan permintaan kepada penjaga toko. Barang yang ada biasanya ditandai が, bukan を."},
-      {"choiceIndex": 1, "reason": "いります berarti perlu. Pola yang wajar adalah りんごが三ついります, sedangkan kalimat ini adalah permintaan langsung kepada penjaga."},
-      {"choiceIndex": 2, "reason": "なります berarti menjadi. Kata ini tidak membentuk ungkapan meminta barang dan tidak cocok setelah りんごを三つ."}
+      {
+        "choiceIndex": 0,
+        "reason": "あります menyatakan keberadaan benda, bukan permintaan kepada penjaga toko. Barang yang ada biasanya ditandai が, bukan を."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "いります berarti perlu. Pola yang wajar adalah りんごが三ついります, sedangkan kalimat ini adalah permintaan langsung kepada penjaga."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "なります berarti menjadi. Kata ini tidak membentuk ungkapan meminta barang dan tidak cocok setelah りんごを三つ."
+      }
     ],
     "evidence": "Ungkapan りんごを三つください adalah permintaan yang wajar kepada penjaga toko. Pilihan lain bukan bentuk permintaan dengan partikel dan jumlah tersebut.",
-    "tags": ["kosakata", "berbelanja", "jumlah"],
+    "tags": [
+      "kosakata",
+      "berbelanja",
+      "jumlah"
+    ],
     "difficulty": 1,
     "version": 2,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T14:12:15.953Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-draft-007",
@@ -66,25 +118,51 @@
     "order": 7,
     "prompt": "「この 文は 難しく ありません」と 同じ 意味の 文を 選んでください。",
     "choices": [
-      {"text": "この 文は 長いです。"},
-      {"text": "この 文は おもしろいです。"},
-      {"text": "この 文は 易しいです。"},
-      {"text": "この 文は 短いです。"}
+      {
+        "text": "この 文は 長いです。"
+      },
+      {
+        "text": "この 文は おもしろいです。"
+      },
+      {
+        "text": "この 文は 易しいです。"
+      },
+      {
+        "text": "この 文は 短いです。"
+      }
     ],
     "answerIndex": 2,
     "translation": "Pilih kalimat yang bermakna sama dengan 'Kalimat ini tidak sulit'.",
     "explanation": "難しくありません menyatakan bahwa kalimatnya tidak sulit. Untuk sebuah 文, padanannya adalah 易しい, yaitu mudah dipahami.",
     "whyWrong": [
-      {"choiceIndex": 0, "reason": "長いです hanya menyatakan bahwa kalimatnya panjang. Kalimat panjang belum tentu sulit atau mudah."},
-      {"choiceIndex": 1, "reason": "おもしろいです berarti menarik. Daya tarik tidak menyatakan tingkat kesulitan kalimat."},
-      {"choiceIndex": 3, "reason": "短いです berarti pendek. Kalimat pendek tetap bisa sulit, jadi maknanya tidak sama dengan tidak sulit."}
+      {
+        "choiceIndex": 0,
+        "reason": "長いです hanya menyatakan bahwa kalimatnya panjang. Kalimat panjang belum tentu sulit atau mudah."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "おもしろいです berarti menarik. Daya tarik tidak menyatakan tingkat kesulitan kalimat."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "短いです berarti pendek. Kalimat pendek tetap bisa sulit, jadi maknanya tidak sama dengan tidak sulit."
+      }
     ],
     "evidence": "難しい berlawanan dengan 易しい. Bentuk negatif 難しくありません menyatakan hal yang sama dengan 易しい untuk tingkat kesulitan sebuah kalimat.",
-    "tags": ["kosakata", "padanan", "sifat"],
+    "tags": [
+      "kosakata",
+      "padanan",
+      "sifat"
+    ],
     "difficulty": 1,
     "version": 2,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T14:12:15.953Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-vc-001",
@@ -95,25 +173,51 @@
     "order": 28,
     "prompt": "料理を 作りますから、にんじんを 小さく＿＿＿。＿＿＿に 入る 言葉を 一つ 選んでください。",
     "choices": [
-      {"text": "切ります"},
-      {"text": "洗います"},
-      {"text": "使います"},
-      {"text": "食べます"}
+      {
+        "text": "切ります"
+      },
+      {
+        "text": "洗います"
+      },
+      {
+        "text": "使います"
+      },
+      {
+        "text": "食べます"
+      }
     ],
     "answerIndex": 0,
     "translation": "Karena saya akan memasak, saya memotong wortel menjadi kecil-kecil. Pilih satu kata yang tepat untuk bagian kosong.",
     "explanation": "小さく切ります berarti memotong menjadi kecil-kecil. Inilah tindakan yang mengubah ukuran wortel untuk memasak.",
     "whyWrong": [
-      {"choiceIndex": 1, "reason": "洗います berarti mencuci. Mencuci membersihkan wortel, tetapi tidak membuat ukurannya kecil."},
-      {"choiceIndex": 2, "reason": "使います berarti memakai. Untuk menyatakan jumlah yang sedikit dipakai 少なく使います, bukan 小さく使います."},
-      {"choiceIndex": 3, "reason": "食べます berarti makan. Wortel perlu dipotong dengan 小さく切ります, bukan 小さく食べます."}
+      {
+        "choiceIndex": 1,
+        "reason": "洗います berarti mencuci. Mencuci membersihkan wortel, tetapi tidak membuat ukurannya kecil."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "使います berarti memakai. Untuk menyatakan jumlah yang sedikit dipakai 少なく使います, bukan 小さく使います."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "食べます berarti makan. Wortel perlu dipotong dengan 小さく切ります, bukan 小さく食べます."
+      }
     ],
     "evidence": "小さく切ります adalah ungkapan alami untuk memotong bahan menjadi kecil. Pilihan lain tidak menyatakan perubahan ukuran tersebut.",
-    "tags": ["kosakata", "memasak", "tindakan"],
+    "tags": [
+      "kosakata",
+      "memasak",
+      "tindakan"
+    ],
     "difficulty": 1,
     "version": 1,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T14:12:15.953Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-vc-002",
@@ -124,25 +228,51 @@
     "order": 29,
     "prompt": "部屋が まだ 暗いですから、電気を＿＿＿。＿＿＿に 入る 言葉を 一つ 選んでください。",
     "choices": [
-      {"text": "消します"},
-      {"text": "読みます"},
-      {"text": "書きます"},
-      {"text": "つけます"}
+      {
+        "text": "消します"
+      },
+      {
+        "text": "読みます"
+      },
+      {
+        "text": "書きます"
+      },
+      {
+        "text": "つけます"
+      }
     ],
     "answerIndex": 3,
     "translation": "Karena kamar masih gelap, saya menyalakan lampu. Pilih satu kata yang tepat untuk bagian kosong.",
     "explanation": "Karena ruangan masih gelap, tindakan yang sesuai adalah menyalakan lampu. 電気をつけます menyatakan tindakan itu.",
     "whyWrong": [
-      {"choiceIndex": 0, "reason": "消します berarti mematikan. Mematikan lampu justru membuat ruangan gelap, bertentangan dengan 部屋がまだ暗いですから."},
-      {"choiceIndex": 1, "reason": "読みます berarti membaca. Objeknya berupa tulisan seperti 本や文, bukan 電気."},
-      {"choiceIndex": 2, "reason": "書きます berarti menulis. Objeknya berupa hal yang ditulis seperti 名前や手紙, bukan 電気."}
+      {
+        "choiceIndex": 0,
+        "reason": "消します berarti mematikan. Mematikan lampu justru membuat ruangan gelap, bertentangan dengan 部屋がまだ暗いですから."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "読みます berarti membaca. Objeknya berupa tulisan seperti 本や文, bukan 電気."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "書きます berarti menulis. Objeknya berupa hal yang ditulis seperti 名前や手紙, bukan 電気."
+      }
     ],
     "evidence": "電気をつけます berarti menyalakan lampu dan langsung menjawab keadaan ruangan yang masih gelap.",
-    "tags": ["kosakata", "rumah", "listrik"],
+    "tags": [
+      "kosakata",
+      "rumah",
+      "listrik"
+    ],
     "difficulty": 1,
     "version": 1,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T14:12:15.953Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-vc-003",
@@ -153,25 +283,51 @@
     "order": 30,
     "prompt": "隣の 部屋の 人が 寝て いますから、ラジオの＿＿＿を 小さく します。＿＿＿に 入る 言葉を 一つ 選んでください。",
     "choices": [
-      {"text": "いろ"},
-      {"text": "おと"},
-      {"text": "なまえ"},
-      {"text": "ねだん"}
+      {
+        "text": "いろ"
+      },
+      {
+        "text": "おと"
+      },
+      {
+        "text": "なまえ"
+      },
+      {
+        "text": "ねだん"
+      }
     ],
     "answerIndex": 1,
     "translation": "Karena orang di kamar sebelah sedang tidur, saya mengecilkan suara radio. Pilih satu kata yang tepat untuk bagian kosong.",
     "explanation": "Yang dikecilkan agar tidak membangunkan orang adalah suara. 音を小さくします adalah ungkapan untuk mengecilkan suara.",
     "whyWrong": [
-      {"choiceIndex": 0, "reason": "いろ berarti warna. Warna radio tidak mengeluarkan bunyi dan tidak diubah dengan 小さくします."},
-      {"choiceIndex": 2, "reason": "なまえ berarti nama. Nama radio tidak berkaitan dengan bunyi yang dapat mengganggu orang tidur."},
-      {"choiceIndex": 3, "reason": "ねだん berarti harga. Harga diturunkan dengan 下げます atau dibuat murah dengan 安くします, bukan 小さくします."}
+      {
+        "choiceIndex": 0,
+        "reason": "いろ berarti warna. Warna radio tidak mengeluarkan bunyi dan tidak diubah dengan 小さくします."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "なまえ berarti nama. Nama radio tidak berkaitan dengan bunyi yang dapat mengganggu orang tidur."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "ねだん berarti harga. Harga diturunkan dengan 下げます atau dibuat murah dengan 安くします, bukan 小さくします."
+      }
     ],
     "evidence": "音を小さくします adalah kombinasi yang tepat untuk mengurangi bunyi radio agar orang yang tidur tidak terganggu.",
-    "tags": ["kosakata", "tetangga", "suara"],
+    "tags": [
+      "kosakata",
+      "tetangga",
+      "suara"
+    ],
     "difficulty": 1,
     "version": 1,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T14:12:15.953Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-vc-004",
@@ -182,25 +338,51 @@
     "order": 31,
     "prompt": "電車が 来るまで、ここで＿＿＿。＿＿＿に 入る 言葉を 一つ 選んでください。",
     "choices": [
-      {"text": "降ります"},
-      {"text": "乗ります"},
-      {"text": "待ちます"},
-      {"text": "終わります"}
+      {
+        "text": "降ります"
+      },
+      {
+        "text": "乗ります"
+      },
+      {
+        "text": "待ちます"
+      },
+      {
+        "text": "終わります"
+      }
     ],
     "answerIndex": 2,
     "translation": "Saya menunggu di sini sampai kereta datang. Pilih satu kata yang tepat untuk bagian kosong.",
     "explanation": "来るまで menunjukkan batas waktu sampai kereta tiba. Selama itu, tindakan yang tepat adalah 待ちます.",
     "whyWrong": [
-      {"choiceIndex": 0, "reason": "降ります berarti turun dari kendaraan. Orang baru bisa turun setelah berada di kereta, bukan saat menanti kereta datang."},
-      {"choiceIndex": 1, "reason": "乗ります berarti naik kendaraan. Naik dilakukan setelah kereta datang sehingga pola waktunya 来てから, bukan 来るまで."},
-      {"choiceIndex": 3, "reason": "終わります berarti berakhir. Kata ini memerlukan kegiatan atau peristiwa yang berakhir dan tidak menyatakan tindakan menunggu kereta."}
+      {
+        "choiceIndex": 0,
+        "reason": "降ります berarti turun dari kendaraan. Orang baru bisa turun setelah berada di kereta, bukan saat menanti kereta datang."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "乗ります berarti naik kendaraan. Naik dilakukan setelah kereta datang sehingga pola waktunya 来てから, bukan 来るまで."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "終わります berarti berakhir. Kata ini memerlukan kegiatan atau peristiwa yang berakhir dan tidak menyatakan tindakan menunggu kereta."
+      }
     ],
     "evidence": "電車が来るまでここで待ちます secara wajar menyatakan bahwa penutur menunggu di tempat itu sampai kereta tiba.",
-    "tags": ["kosakata", "stasiun", "waktu"],
+    "tags": [
+      "kosakata",
+      "stasiun",
+      "waktu"
+    ],
     "difficulty": 1,
     "version": 1,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T14:12:15.953Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-vp-001",
@@ -211,25 +393,51 @@
     "order": 32,
     "prompt": "「あれは 自動車です」と 同じ 意味の 文を 選んでください。",
     "choices": [
-      {"text": "あれは 車です。"},
-      {"text": "あれは 自転車です。"},
-      {"text": "あれは 電車です。"},
-      {"text": "あれは 飛行機です。"}
+      {
+        "text": "あれは 車です。"
+      },
+      {
+        "text": "あれは 自転車です。"
+      },
+      {
+        "text": "あれは 電車です。"
+      },
+      {
+        "text": "あれは 飛行機です。"
+      }
     ],
     "answerIndex": 0,
     "translation": "Pilih kalimat yang bermakna sama dengan 'Itu mobil'.",
     "explanation": "自動車 dan 車 sama-sama dapat berarti mobil. 車 adalah sebutan yang lebih umum dalam percakapan.",
     "whyWrong": [
-      {"choiceIndex": 1, "reason": "自転車 adalah sepeda yang digerakkan dengan pedal, bukan 自動車."},
-      {"choiceIndex": 2, "reason": "電車 adalah kereta listrik yang berjalan di rel, bukan 自動車."},
-      {"choiceIndex": 3, "reason": "飛行機 adalah pesawat yang terbang, sedangkan 自動車 berjalan di darat."}
+      {
+        "choiceIndex": 1,
+        "reason": "自転車 adalah sepeda yang digerakkan dengan pedal, bukan 自動車."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "電車 adalah kereta listrik yang berjalan di rel, bukan 自動車."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "飛行機 adalah pesawat yang terbang, sedangkan 自動車 berjalan di darat."
+      }
     ],
     "evidence": "車 adalah padanan umum 自動車 untuk mobil. Tiga pilihan lain menyebut jenis kendaraan yang berbeda.",
-    "tags": ["kosakata", "padanan", "kendaraan"],
+    "tags": [
+      "kosakata",
+      "padanan",
+      "kendaraan"
+    ],
     "difficulty": 1,
     "version": 1,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T14:12:15.953Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-vp-002",
@@ -240,24 +448,50 @@
     "order": 33,
     "prompt": "「私の 家族は みんな 眼鏡を かけて います」と 同じ 意味の 文を 選んでください。",
     "choices": [
-      {"text": "私の 家族は だれも 眼鏡を かけて いません。"},
-      {"text": "私の 家族で 眼鏡を かけて いるのは 一人だけです。"},
-      {"text": "私の 家族は 時々 眼鏡を かけます。"},
-      {"text": "私の 家族に 眼鏡を かけて いない 人は いません。"}
+      {
+        "text": "私の 家族は だれも 眼鏡を かけて いません。"
+      },
+      {
+        "text": "私の 家族で 眼鏡を かけて いるのは 一人だけです。"
+      },
+      {
+        "text": "私の 家族は 時々 眼鏡を かけます。"
+      },
+      {
+        "text": "私の 家族に 眼鏡を かけて いない 人は いません。"
+      }
     ],
     "answerIndex": 3,
     "translation": "Pilih kalimat yang bermakna sama dengan 'Semua anggota keluarga saya memakai kacamata'.",
     "explanation": "みんな berarti semua anggota keluarga. Jadi, tidak ada satu pun anggota yang tidak memakai kacamata.",
     "whyWrong": [
-      {"choiceIndex": 0, "reason": "だれもかけていません berarti tidak ada seorang pun yang memakai kacamata. Ini berlawanan dengan みんなかけています."},
-      {"choiceIndex": 1, "reason": "一人だけです membatasi pemakai kacamata hanya satu orang, padahal kalimat awal menyatakan semua anggota keluarga."},
-      {"choiceIndex": 2, "reason": "時々かけます berarti hanya memakai kacamata kadang-kadang. Ini tidak menyatakan bahwa semua anggota sedang memakainya."}
+      {
+        "choiceIndex": 0,
+        "reason": "だれもかけていません berarti tidak ada seorang pun yang memakai kacamata. Ini berlawanan dengan みんなかけています."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "一人だけです membatasi pemakai kacamata hanya satu orang, padahal kalimat awal menyatakan semua anggota keluarga."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "時々かけます berarti hanya memakai kacamata kadang-kadang. Ini tidak menyatakan bahwa semua anggota sedang memakainya."
+      }
     ],
     "evidence": "Pernyataan みんな眼鏡をかけています setara dengan tidak adanya anggota keluarga yang 眼鏡をかけていません.",
-    "tags": ["kosakata", "padanan", "keluarga"],
+    "tags": [
+      "kosakata",
+      "padanan",
+      "keluarga"
+    ],
     "difficulty": 2,
     "version": 1,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T14:12:15.953Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   }
 ]
