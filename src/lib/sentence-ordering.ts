@@ -4,6 +4,7 @@ export interface SentenceOrderingData {
   answerIndex: number;
   starPosition: number;
   correctOrder: number[];
+  status?: "draft" | "ai_checked" | "reviewed";
   review?: { starOrderChecks?: string[] };
 }
 
@@ -58,21 +59,23 @@ export function checkSentenceOrdering(question: SentenceOrderingData): string[] 
     issues.push("answerIndex tidak cocok dengan posisi ★ pada prompt dan correctOrder");
   }
 
-  const expectedChecks = new Set(
-    permutations.map((order) => {
-      const key = order.join(",");
-      return `${key}:${key === expectedOrder ? "diterima" : "ditolak"}`;
-    }),
-  );
-  const actualChecks = question.review?.starOrderChecks ?? [];
-  if (
-    actualChecks.length !== expectedChecks.size ||
-    new Set(actualChecks).size !== actualChecks.length ||
-    actualChecks.some((check) => !expectedChecks.has(check))
-  ) {
-    issues.push(
-      `starOrderChecks harus memeriksa ${expectedChecks.size} permutasi dan hanya menerima correctOrder`,
+  if (question.status !== "draft" || question.review?.starOrderChecks !== undefined) {
+    const expectedChecks = new Set(
+      permutations.map((order) => {
+        const key = order.join(",");
+        return `${key}:${key === expectedOrder ? "diterima" : "ditolak"}`;
+      }),
     );
+    const actualChecks = question.review?.starOrderChecks ?? [];
+    if (
+      actualChecks.length !== expectedChecks.size ||
+      new Set(actualChecks).size !== actualChecks.length ||
+      actualChecks.some((check) => !expectedChecks.has(check))
+    ) {
+      issues.push(
+        `starOrderChecks harus memeriksa ${expectedChecks.size} permutasi dan hanya menerima correctOrder`,
+      );
+    }
   }
   return issues;
 }

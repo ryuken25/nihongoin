@@ -17,7 +17,7 @@ describe("pemeriksaan semua urutan susun kalimat", () => {
   });
 
   it("menghitung ★ sebagai slot ketiga pada prompt empat slot", () => {
-    expect(starPositionFromPrompt("私は ＿＿ ＿＿ ★ ＿＿。正しい並びで★に入るものを選んでください。")).toBe(3);
+    expect(starPositionFromPrompt("私は ＿＿ ＿＿ ★ ＿＿。")).toBe(3);
     expect(starPositionFromPrompt("私は ★ ＿＿ ＿＿ ＿＿。")).toBe(1);
     expect(starPositionFromPrompt("私は ＿＿ ＿＿ ＿＿ ＿＿。")).toBeNull();
   });
@@ -61,5 +61,13 @@ describe("pemeriksaan semua urutan susun kalimat", () => {
     const checks = [...review.starOrderChecks!];
     checks[1] = "0,1,3,2:diterima";
     expect(checkSentenceOrdering({ ...question, review: { ...review, starOrderChecks: checks } })).not.toEqual([]);
+  });
+
+  it("membolehkan draf tanpa catatan pemeriksaan urutan", () => {
+    expect(checkSentenceOrdering({
+      ...practiceSentenceOrdering,
+      status: "draft",
+      review: undefined,
+    })).toEqual([]);
   });
 });

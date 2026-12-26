@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { Furigana } from "@/components/Furigana";
 import {
   getFuriganaReading,
+  getMarkedWords,
   isValidFuriganaSyntax,
   parseFurigana,
   stripFurigana,
@@ -30,6 +31,17 @@ describe("parser furigana", () => {
     expect(getFuriganaReading("{漢字|かんじ}を{書|か}く")).toBe("かんじをかく");
   });
 
+  it("memecah kata bertanda bersama furigana", () => {
+    expect(parseFurigana("この[[{店|みせ}]]へ行く")).toEqual([
+      { type: "text", value: "この" },
+      { type: "target", value: "{店|みせ}" },
+      { type: "text", value: "へ行く" },
+    ]);
+    expect(stripFurigana("この[[{店|みせ}]]へ行く")).toBe("この店へ行く");
+    expect(getFuriganaReading("この[[{店|みせ}]]へ行く")).toBe("このみせへ行く");
+    expect(getMarkedWords("この[[{店|みせ}]]と[[家]]")).toEqual(["店", "家"]);
+  });
+
   it("menolak sintaks furigana rusak", () => {
     expect(isValidFuriganaSyntax("{漢字|かんじ}")).toBe(true);
     expect(isValidFuriganaSyntax("plain")).toBe(true);
@@ -38,6 +50,10 @@ describe("parser furigana", () => {
     expect(isValidFuriganaSyntax("漢字|かんじ")).toBe(false);
     expect(isValidFuriganaSyntax("{|かんじ}")).toBe(false);
     expect(isValidFuriganaSyntax("{漢字|}")).toBe(false);
+    expect(isValidFuriganaSyntax("[[{漢字|かんじ}]]")).toBe(true);
+    expect(isValidFuriganaSyntax("[[漢字")).toBe(false);
+    expect(isValidFuriganaSyntax("漢字]]")).toBe(false);
+    expect(isValidFuriganaSyntax("[[]]")).toBe(false);
   });
 
   it("membiarkan input aneh sebagai teks tanpa error", () => {
@@ -77,5 +93,17 @@ describe("komponen Furigana", () => {
     expect(html).not.toContain("<script>");
     expect(html).toContain("&lt;script&gt;");
     expect(html).toContain("<ruby>漢字");
+  });
+
+  it("menggarisbawahi kata bertanda tanpa membacakan tandanya", () => {
+    const html = renderToStaticMarkup(
+      <Furigana text="この[[{店|みせ}]]へ行く" />,
+    );
+    expect(html).toContain("data-tested-word");
+    expect(html).toContain("role=\"mark\"");
+    expect(html).toContain("underline");
+    expect(html).toContain("<ruby>店");
+    expect(html).not.toContain("[[");
+    expect(html).not.toContain("]]");
   });
 });

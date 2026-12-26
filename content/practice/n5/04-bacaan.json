@@ -22,7 +22,7 @@
     "scoringSection": "language_reading",
     "stimulusId": "n5-stim-catatan-ren",
     "order": 11,
-    "prompt": "父は 海が 好きです。( 1 )、母は 山のほうが 好きです。( 1 )に 入る 言葉を 一つ 選んでください。",
+    "prompt": "父は 海が 好きです。( 1 )、母は 山のほうが 好きです。",
     "choices": [
       {
         "text": "だから"
@@ -61,14 +61,9 @@
       "pertentangan"
     ],
     "difficulty": 2,
-    "version": 5,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:29.665Z",
-      "checkedVersion": 5,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 6,
+    "status": "draft",
+    "choiceMode": "text"
   },
   {
     "id": "n5-gt-001",
@@ -78,7 +73,7 @@
     "scoringSection": "language_reading",
     "stimulusId": "n5-stim-catatan-ren",
     "order": 42,
-    "prompt": "楽しかったですから、来月も 家族と 海へ 行き( 2 )です。( 2 )に 入る 言葉を 一つ 選んでください。",
+    "prompt": "楽しかったですから、来月も 家族と 海へ 行き( 2 )です。",
     "choices": [
       {
         "text": "たい"
@@ -117,14 +112,9 @@
       "keinginan"
     ],
     "difficulty": 2,
-    "version": 3,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:29.665Z",
-      "checkedVersion": 3,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 4,
+    "status": "draft",
+    "choiceMode": "text"
   },
   {
     "id": "n5-gt-002",
@@ -134,7 +124,7 @@
     "scoringSection": "language_reading",
     "stimulusId": "n5-stim-catatan-ren",
     "order": 43,
-    "prompt": "母は「いいですね。来月は 朝七時( 3 )うちを 出ましょう」と 言いました。( 3 )に 入る 言葉を 一つ 選んでください。",
+    "prompt": "母は「いいですね。来月は 朝七時( 3 )うちを 出ましょう」と 言いました。",
     "choices": [
       {
         "text": "を"
@@ -173,14 +163,9 @@
       "waktu"
     ],
     "difficulty": 2,
-    "version": 3,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:29.665Z",
-      "checkedVersion": 3,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 4,
+    "status": "draft",
+    "choiceMode": "text"
   },
   {
     "kind": "stimulus",

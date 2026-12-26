@@ -132,7 +132,7 @@ test("panel memperlihatkan pilihan dan kedua jawaban saat salah", async ({ page 
   await startBasicOnboarding(page);
   const progress = page.getByRole("progressbar", { name: "Progres sesi latihan" });
   await expect(progress).toHaveAttribute("aria-valuenow", "0");
-  await expect(page.locator("[data-genkouyoushi]")).toBeVisible();
+  await expect(page.locator("[data-genkouyoushi]")).toHaveCount(0);
 
   const choices = page.locator('[role="group"][aria-label="Pilihan jawaban"] button');
   const question = await currentPracticeQuestion(page);
@@ -143,6 +143,7 @@ test("panel memperlihatkan pilihan dan kedua jawaban saat salah", async ({ page 
   await page.getByRole("button", { name: "Cek jawaban" }).click();
   const panel = page.getByRole("dialog", { name: "Pembahasan" });
   await expect(panel).toBeVisible();
+  await expect(panel.locator("[data-genkouyoushi]")).toBeVisible();
   await expect(panel).toContainText(`Belum tepat. Yang benar ${correctText}`);
   await expect(panel).toContainText(`Jawabanmu ${wrongText}`);
   await expect(progress).toHaveAttribute("aria-valuenow", "1");
@@ -215,7 +216,7 @@ test("footer sambutan sejajar dengan isi pada lebar 1280", async ({ page }) => {
   expect(Math.abs(heading!.x - footer!.x)).toBeLessThanOrEqual(1);
 });
 
-test("hasil memakai genkouyoushi, hanamaru tinta, dan footer sejajar", async ({ page }) => {
+test("hasil tanpa genkouyoushi memakai hanamaru tinta dan footer sejajar", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await startBasicOnboarding(page);
   for (const answerIndex of [0, 2, 1, 0, 0]) {
@@ -224,7 +225,7 @@ test("hasil memakai genkouyoushi, hanamaru tinta, dan footer sejajar", async ({ 
     await page.getByRole("button", { name: /Soal berikutnya|Lihat hasil/ }).click();
   }
   await expect(page.getByText("Latihan selesai", { exact: true })).toBeVisible();
-  await expect(page.locator("[data-genkouyoushi]")).toBeVisible();
+  await expect(page.locator("[data-genkouyoushi]")).toHaveCount(0);
   const hanamaru = page.getByRole("img", { name: "Hanamaru" });
   await expect(hanamaru).toBeVisible();
   await expect(hanamaru).toHaveAttribute("fill", "none");

@@ -4,19 +4,18 @@ import { Check, X } from "lucide-react";
 
 import { Button } from "@/components/Button";
 import { Furigana } from "@/components/Furigana";
-import { Genkouyoushi } from "@/components/Genkouyoushi";
 import { PEMERAN } from "@/config/pemeran";
 import type { MockResult } from "@/lib/mock/types";
 
 export function MockResultView({ result, furigana, onDone }: { result: MockResult; furigana: boolean; onDone: () => void }) {
   return (
     <div className="flex min-w-0 flex-col gap-6 pb-6">
-      <Genkouyoushi className="w-full p-5">
+      <div>
         <p className="text-sm font-medium text-action">Simulasi selesai</p>
         <h1 className="mt-1 font-display text-3xl font-bold">{result.correct} dari {result.total} benar</h1>
         <p className="mt-2 text-xl text-ink/75">{result.percentage}% jawaban benar</p>
         {result.automatic ? <p className="mt-2 text-sm text-ink/70">Waktu habis, jadi simulasi dikumpulkan otomatis.</p> : null}
-      </Genkouyoushi>
+      </div>
       <p className="text-sm font-medium">Ini hasil soal latihan, bukan nilai resmi atau prediksi kelulusan.</p>
       <section aria-labelledby="nilai-bagian">
         <h2 id="nilai-bagian" className="font-display text-xl font-bold">Persentase per kelompok nilai</h2>

@@ -147,7 +147,7 @@ describe("alat pemeriksaan buta", () => {
       expect(raw).not.toContain(forbidden);
     }
     const blind = JSON.parse(raw) as Array<Record<string, unknown>>;
-    const allowedTop = new Set(["nomor", "ujian", "jenis", "prompt", "stimulus", "pilihan", "posisiBintang", "segmenAudio"]);
+    const allowedTop = new Set(["nomor", "ujian", "jenis", "perintah", "prompt", "stimulus", "pilihan", "posisiBintang", "segmenAudio"]);
     for (const item of blind) {
       expect(Object.keys(item).every((key) => allowedTop.has(key))).toBe(true);
       expect(item.nomor).toMatch(/^B-[A-Za-z0-9_-]{16}$/);
@@ -160,8 +160,13 @@ describe("alat pemeriksaan buta", () => {
     }
     const reading = blind.find((item) => item.jenis === "reading_short")!;
     expect(Object.keys(reading.stimulus as object).sort()).toEqual(["judul", "teks"]);
+    expect(reading.perintah).toBeNull();
+    expect(blind.find((item) => item.jenis === "grammar_form")?.perintah).toBe("＿＿＿に入る言葉を選んでください。");
     expect(existsSync(generated.instructionsFile)).toBe(true);
-    expect(readFileSync(generated.instructionsFile, "utf8")).toContain("Buka hanya folder ini");
+    const instructions = readFileSync(generated.instructionsFile, "utf8");
+    expect(instructions).toContain("Buka hanya folder ini");
+    expect(instructions).toContain("[[...]]");
+    expect(instructions).toContain("perintah");
     expect(generated.mapFile).toBe(path.join(mapRoot, "uji.json"));
     expect(generated.mapFile.startsWith(`${generated.checkerDir}${path.sep}`)).toBe(false);
     expect(readFileSync(generated.mapFile, "utf8")).toContain("soal-a");

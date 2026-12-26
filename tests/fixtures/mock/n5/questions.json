@@ -5,7 +5,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 1,
-    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "prompt": "これは fixture の問題です。[[漢字]]を読みます。",
     "choices": [
       {
         "text": "選択肢一"
@@ -55,7 +55,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 2,
-    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "prompt": "これは fixture の問題です。[[漢字]]を読みます。",
     "choices": [
       {
         "text": "選択肢一"
@@ -105,7 +105,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 3,
-    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "prompt": "これは fixture の問題です。[[漢字]]を読みます。",
     "choices": [
       {
         "text": "選択肢一"
@@ -155,7 +155,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 4,
-    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "prompt": "これは fixture の問題です。[[漢字]]を読みます。",
     "choices": [
       {
         "text": "選択肢一"
@@ -205,7 +205,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 5,
-    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "prompt": "これは fixture の問題です。[[漢字]]を読みます。",
     "choices": [
       {
         "text": "選択肢一"
@@ -255,7 +255,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 6,
-    "prompt": "私は ＿＿ ＿＿ ★ ＿＿。正しい並びで★に入るものを選んでください。",
+    "prompt": "私は ＿＿ ＿＿ ★ ＿＿。",
     "choices": [
       {
         "text": "兄が"
@@ -343,7 +343,7 @@
     "scoringSection": "language_reading",
     "stimulusId": "fixture-n5-stim-ren",
     "order": 7,
-    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "prompt": "これは fixture の問題です。[[漢字]]を読みます。",
     "choices": [
       {
         "text": "選択肢一"
@@ -394,7 +394,7 @@
     "scoringSection": "language_reading",
     "stimulusId": "fixture-n5-stim-jadwal",
     "order": 8,
-    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "prompt": "これは fixture の問題です。[[漢字]]を読みます。",
     "choices": [
       {
         "text": "選択肢一"
@@ -444,7 +444,7 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 9,
-    "prompt": "音声を聞いて、正しい答えを選んでください。",
+    "prompt": "正しい答えはどれですか。",
     "choices": [
       {
         "text": "選択肢一"
@@ -501,7 +501,7 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 10,
-    "prompt": "音声を聞いて、正しい答えを選んでください。",
+    "prompt": "正しい答えはどれですか。",
     "choices": [
       {
         "text": "選択肢一"
@@ -558,7 +558,7 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 11,
-    "prompt": "音声を聞いて、正しい答えを選んでください。",
+    "prompt": "正しい答えはどれですか。",
     "choices": [
       {
         "text": "選択肢一"
@@ -615,7 +615,7 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 12,
-    "prompt": "音声を聞いて、正しい答えを選んでください。",
+    "prompt": "正しい答えはどれですか。",
     "choices": [
       {
         "text": "選択肢一"

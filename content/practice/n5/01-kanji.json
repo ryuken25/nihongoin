@@ -6,7 +6,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 1,
-    "prompt": "毎朝、六時に「起きます」。読み方を選んでください。",
+    "prompt": "毎朝、六時に[[起きます]]。",
     "choices": [
       {
         "text": "おきます"
@@ -45,14 +45,9 @@
       "rutinitas"
     ],
     "difficulty": 1,
-    "version": 3,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:28.012Z",
-      "checkedVersion": 3,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 4,
+    "status": "draft",
+    "choiceMode": "text"
   },
   {
     "id": "n5-draft-002",
@@ -61,7 +56,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 2,
-    "prompt": "ここが私の「会社」です。読み方を選んでください。",
+    "prompt": "ここが私の[[会社]]です。",
     "choices": [
       {
         "text": "がいしゃ"
@@ -100,14 +95,9 @@
       "kerja"
     ],
     "difficulty": 1,
-    "version": 3,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:28.012Z",
-      "checkedVersion": 3,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 4,
+    "status": "draft",
+    "choiceMode": "text"
   },
   {
     "id": "n5-draft-003",
@@ -116,7 +106,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 3,
-    "prompt": "「せんせい」と話します。漢字を選んでください。",
+    "prompt": "[[せんせい]]と話します。",
     "choices": [
       {
         "text": "学生"
@@ -155,14 +145,9 @@
       "profesi"
     ],
     "difficulty": 1,
-    "version": 4,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:28.012Z",
-      "checkedVersion": 4,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 5,
+    "status": "draft",
+    "choiceMode": "text"
   },
   {
     "id": "n5-draft-004",
@@ -171,7 +156,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 4,
-    "prompt": "あしたの朝、「でんしゃ」に乗ります。漢字を選んでください。",
+    "prompt": "あしたの朝、[[でんしゃ]]に乗ります。",
     "choices": [
       {
         "text": "自動車"
@@ -209,14 +194,9 @@
       "transportasi"
     ],
     "difficulty": 1,
-    "version": 3,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:28.012Z",
-      "checkedVersion": 3,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 4,
+    "status": "draft",
+    "choiceMode": "text"
   },
   {
     "id": "n5-kr-001",
@@ -225,7 +205,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 21,
-    "prompt": "この「店」は七時に開きます。読み方を選んでください。",
+    "prompt": "この[[店]]は七時に開きます。",
     "choices": [
       {
         "text": "てん"
@@ -264,14 +244,9 @@
       "bacaan-kunyomi"
     ],
     "difficulty": 2,
-    "version": 2,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:28.012Z",
-      "checkedVersion": 2,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 3,
+    "status": "draft",
+    "choiceMode": "text"
   },
   {
     "id": "n5-kr-002",
@@ -280,7 +255,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 22,
-    "prompt": "病院は「右」にあります。読み方を選んでください。",
+    "prompt": "病院は[[右]]にあります。",
     "choices": [
       {
         "text": "みき"
@@ -319,14 +294,9 @@
       "tempat"
     ],
     "difficulty": 1,
-    "version": 2,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:28.012Z",
-      "checkedVersion": 2,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 3,
+    "status": "draft",
+    "choiceMode": "text"
   },
   {
     "id": "n5-kr-003",
@@ -335,7 +305,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 23,
-    "prompt": "妹は「外国」にいます。読み方を選んでください。",
+    "prompt": "妹は[[外国]]にいます。",
     "choices": [
       {
         "text": "がいこく"
@@ -374,14 +344,9 @@
       "keluarga"
     ],
     "difficulty": 1,
-    "version": 2,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:28.012Z",
-      "checkedVersion": 2,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 3,
+    "status": "draft",
+    "choiceMode": "text"
   },
   {
     "id": "n5-kr-004",
@@ -390,7 +355,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 24,
-    "prompt": "今、ホテルに「電話」します。読み方を選んでください。",
+    "prompt": "今、ホテルに[[電話]]します。",
     "choices": [
       {
         "text": "でんは"
@@ -429,14 +394,9 @@
       "hotel"
     ],
     "difficulty": 1,
-    "version": 2,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:28.012Z",
-      "checkedVersion": 2,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 3,
+    "status": "draft",
+    "choiceMode": "text"
   },
   {
     "id": "n5-kw-001",
@@ -445,7 +405,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 25,
-    "prompt": "駅の前で友達を「まちます」。漢字を選んでください。",
+    "prompt": "駅の前で友達を[[まちます]]。",
     "choices": [
       {
         "text": "待ちます"
@@ -484,14 +444,9 @@
       "kata-kerja"
     ],
     "difficulty": 1,
-    "version": 3,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:28.012Z",
-      "checkedVersion": 3,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 4,
+    "status": "draft",
+    "choiceMode": "text"
   },
   {
     "id": "n5-kw-002",
@@ -500,7 +455,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 26,
-    "prompt": "うちは駅に「ちかい」です。漢字を選んでください。",
+    "prompt": "うちは駅に[[ちかい]]です。",
     "choices": [
       {
         "text": "遠い"
@@ -539,14 +494,9 @@
       "kata-sifat"
     ],
     "difficulty": 1,
-    "version": 3,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:28.012Z",
-      "checkedVersion": 3,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 4,
+    "status": "draft",
+    "choiceMode": "text"
   },
   {
     "id": "n5-kw-003",
@@ -555,7 +505,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 27,
-    "prompt": "わからないことを先生に「ききます」。漢字を選んでください。",
+    "prompt": "わからないことを先生に[[ききます]]。",
     "choices": [
       {
         "text": "開きます"
@@ -594,13 +544,8 @@
       "komunikasi"
     ],
     "difficulty": 1,
-    "version": 4,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:28.012Z",
-      "checkedVersion": 4,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 5,
+    "status": "draft",
+    "choiceMode": "text"
   }
 ]

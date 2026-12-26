@@ -21,7 +21,7 @@ function makeSentenceOrderingFixture(kind: "practice" | "mock"): SentenceOrderin
     timedSection: "grammar_reading",
     scoringSection: "language_reading",
     order: practice ? 10 : 6,
-    prompt: "私は ＿＿ ＿＿ ★ ＿＿。正しい並びで★に入るものを選んでください。",
+    prompt: "私は ＿＿ ＿＿ ★ ＿＿。",
     choices: practice
       ? [{ text: "妹が" }, { text: "読んでいる" }, { text: "本を" }, { text: "借りました" }]
       : [{ text: "兄が" }, { text: "作った" }, { text: "弁当を" }, { text: "食べました" }],

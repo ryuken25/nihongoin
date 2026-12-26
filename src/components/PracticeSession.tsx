@@ -13,13 +13,16 @@ import { Genkouyoushi } from "@/components/Genkouyoushi";
 import { Lulu } from "@/components/Lulu";
 import { PracticeAudio } from "@/components/PracticeAudio";
 import { ProgressBar } from "@/components/ProgressBar";
+import { QuestionPrompt } from "@/components/QuestionPrompt";
 import { SaveStatus } from "@/components/SaveStatus";
 import { useGuest } from "@/components/GuestProvider";
 import { changeSavedQuestion } from "@/lib/progress";
 import { QUESTION_TYPE_META } from "@/config/exams";
 import { PEMERAN } from "@/config/pemeran";
+import { getQuestionInstruction } from "@/config/question-instructions";
 import type { Question, Stimulus } from "@/content/schema";
 import type { CompletedSession } from "@/lib/guest";
+import { getMarkedWords, stripFurigana } from "@/lib/furigana";
 import { scheduleReview, toLocalDateKey } from "@/lib/review";
 import { stimulusForQuestion } from "@/lib/practice";
 
@@ -29,7 +32,6 @@ interface PracticeSessionProps {
 }
 
 const noFuriganaBeforeAnswer = new Set(["kanji_reading", "kanji_writing", "vocabulary_paraphrase"]);
-const kanjiQuestionTypes = new Set(["kanji_reading", "kanji_writing"]);
 
 function sentenceEnd(text: string | undefined): string {
   return text && /[。．.!！?？]$/u.test(text) ? "" : ".";
@@ -114,12 +116,12 @@ export function PracticeSession({ questions, stimuli }: PracticeSessionProps) {
     const percentage = result.total > 0 ? Math.round((result.correct / result.total) * 100) : 0;
     return (
       <div className="mx-auto flex w-full max-w-3xl flex-col items-start gap-5 px-4 py-8">
-        <Genkouyoushi className="w-full p-5">
+        <div className="w-full">
           <div className="flex flex-col items-start gap-4">
             {percentage >= 80 ? <Hanamaru /> : <Lulu scene="hasil" />}
             <div><p className="text-sm font-medium text-action">Latihan selesai</p><h1 className="mt-1 font-display text-3xl font-bold">{result.correct} dari {result.total} benar</h1><p className="mt-2 text-xl text-ink/75">{percentage}% jawaban benar</p></div>
           </div>
-        </Genkouyoushi>
+        </div>
         <section className="w-full rounded-[10px] border border-line bg-surface p-4"><h2 className="font-display text-lg font-bold">Bagian yang perlu dilatih</h2>{resultWrongTypes.length > 0 ? <ul className="mt-2 list-disc pl-5 text-ink/75">{resultWrongTypes.map((label) => <li key={label}>{label}</li>)}</ul> : <p className="mt-2 text-sm text-ink/70">Tidak ada bagian yang perlu dilatih dari sesi ini.</p>}</section>
         <p className="text-sm text-ink/70">Ini hasil soal latihan, bukan nilai resmi atau prediksi kelulusan.</p>
         <SaveStatus />
@@ -139,8 +141,13 @@ export function PracticeSession({ questions, stimuli }: PracticeSessionProps) {
   const reported = state.reports.some((report) => report.questionId === question.id);
   const isCorrect = existingAnswer?.correct ?? selected === question.answerIndex;
   const selectedChoice = selected === null ? undefined : question.choices[selected];
+  const kanjiPanelText = question.type === "kanji_reading"
+    ? getMarkedWords(question.prompt)[0]
+    : question.type === "kanji_writing"
+      ? stripFurigana(answerChoice?.text ?? "")
+      : undefined;
   const promptContent = <>
-    <h1 ref={headingRef} tabIndex={-1} className="font-display text-xl font-bold leading-9 focus:outline-none"><Furigana text={question.prompt} enabled={checked ? state.settings.furigana : furiganaBeforeAnswer} /></h1>
+    <QuestionPrompt headingRef={headingRef} prompt={question.prompt} instruction={getQuestionInstruction(question.type, "id")} furigana={checked ? state.settings.furigana : furiganaBeforeAnswer} />
     {question.type === "sentence_ordering" ? <p className="mt-2 text-sm text-ink/70">Bintang ★ ada di posisi {question.starPosition}.</p> : null}
   </>;
 
@@ -223,7 +230,7 @@ export function PracticeSession({ questions, stimuli }: PracticeSessionProps) {
       <div className="flex flex-1 flex-col gap-5 py-6" style={{ paddingBottom: checked ? panelHeight : undefined }}>
         {stimulus ? <section className="rounded-[10px] border border-line bg-surface p-4"><h2 className="font-display text-lg font-bold" lang="ja">{stimulus.title}</h2><p className="mt-3 leading-8"><Furigana text={stimulus.text} enabled={state.settings.furigana} /></p></section> : null}
         {question.audioSegments.length > 0 ? <PracticeAudio key={question.id} segments={question.audioSegments} /> : null}
-        {kanjiQuestionTypes.has(question.type) ? <Genkouyoushi className="p-4">{promptContent}</Genkouyoushi> : <div className={noFuriganaBeforeAnswer.has(question.type) ? "rounded-[10px] border border-line bg-surface p-4" : undefined}>{promptContent}</div>}
+        {promptContent}
         <div ref={choicesRef} className="flex flex-col gap-3" role="group" aria-label="Pilihan jawaban">
           {question.choices.map((choice, index) => {
             const status = checked && index === question.answerIndex ? "correct" : checked && index === selected ? "wrong" : undefined;
@@ -242,6 +249,7 @@ export function PracticeSession({ questions, stimuli }: PracticeSessionProps) {
         <div className="flex min-w-0 flex-col gap-4">
           <p className={`flex items-start gap-2 font-medium ${isCorrect ? "text-correct" : "text-wrong"}`}>{isCorrect ? <Check aria-hidden className="shrink-0" /> : <X aria-hidden className="shrink-0" />}<span>{isCorrect ? "Benar." : "Belum tepat."} Yang benar <Furigana text={answerChoice?.text ?? answerChoice?.imageAlt ?? ""} enabled={state.settings.furigana} />{sentenceEnd(answerChoice?.text ?? answerChoice?.imageAlt)}</span></p>
           {!isCorrect ? <p className="text-sm text-ink/75">Jawabanmu <Furigana text={selectedChoice?.text ?? selectedChoice?.imageAlt ?? ""} enabled={state.settings.furigana} />{sentenceEnd(selectedChoice?.text ?? selectedChoice?.imageAlt)}</p> : null}
+          {kanjiPanelText ? <div><h3 className="font-medium">{question.type === "kanji_writing" ? "Jawaban kanji" : "Kata yang diuji"}</h3><Genkouyoushi text={kanjiPanelText} className="mt-2" /></div> : null}
           <div><h3 className="font-medium">Arti kalimat</h3><p className="mt-1 text-sm text-ink/75">{question.translation}</p></div>
           <div><h3 className="font-medium">Alasan</h3><p className="mt-1 text-sm text-ink/75">{question.explanation}</p></div>
           <details className="border-t border-line pt-3"><summary className="min-h-11 cursor-pointer py-2 text-sm font-medium text-action">Kenapa pilihan lain salah</summary><ul className="flex flex-col gap-3 pt-2">{question.whyWrong.map((entry) => <li key={entry.choiceIndex} className="text-sm text-ink/75"><span className="font-medium text-ink">{entry.choiceIndex + 1}. <Furigana text={question.choices[entry.choiceIndex]?.text ?? ""} enabled={state.settings.furigana} /></span><p className="mt-1">{entry.reason}</p></li>)}</ul></details>

@@ -6,7 +6,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 5,
-    "prompt": "熱が ありますから、今日は 会社を＿＿＿。＿＿＿に 入る 言葉を 一つ 選んでください。",
+    "prompt": "熱が ありますから、今日は 会社を＿＿＿。",
     "choices": [
       {
         "text": "働きます"
@@ -45,14 +45,9 @@
       "pekerjaan"
     ],
     "difficulty": 1,
-    "version": 2,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:45.935Z",
-      "checkedVersion": 2,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 3,
+    "status": "draft",
+    "choiceMode": "text"
   },
   {
     "id": "n5-draft-006",
@@ -61,7 +56,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 6,
-    "prompt": "果物屋で、店の人に「りんごを 三つ＿＿＿」と 言いました。＿＿＿に 入る 言葉は どれですか。",
+    "prompt": "果物屋で、店の人に「りんごを 三つ＿＿＿」と 言いました。",
     "choices": [
       {
         "text": "あります"
@@ -100,14 +95,9 @@
       "jumlah"
     ],
     "difficulty": 1,
-    "version": 2,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:45.935Z",
-      "checkedVersion": 2,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 3,
+    "status": "draft",
+    "choiceMode": "text"
   },
   {
     "id": "n5-draft-007",
@@ -116,7 +106,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 7,
-    "prompt": "「この 文は 難しく ありません」と 同じ 意味の 文を 選んでください。",
+    "prompt": "この 文は 難しく ありません。",
     "choices": [
       {
         "text": "この 文は 長いです。"
@@ -155,14 +145,9 @@
       "sifat"
     ],
     "difficulty": 1,
-    "version": 2,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:45.935Z",
-      "checkedVersion": 2,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 3,
+    "status": "draft",
+    "choiceMode": "text"
   },
   {
     "id": "n5-vc-001",
@@ -171,7 +156,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 28,
-    "prompt": "料理を 作りますから、にんじんを 小さく＿＿＿。＿＿＿に 入る 言葉を 一つ 選んでください。",
+    "prompt": "料理を 作りますから、にんじんを 小さく＿＿＿。",
     "choices": [
       {
         "text": "切ります"
@@ -210,14 +195,9 @@
       "tindakan"
     ],
     "difficulty": 1,
-    "version": 1,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:45.935Z",
-      "checkedVersion": 1,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "text"
   },
   {
     "id": "n5-vc-002",
@@ -226,7 +206,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 29,
-    "prompt": "部屋が まだ 暗いですから、電気を＿＿＿。＿＿＿に 入る 言葉を 一つ 選んでください。",
+    "prompt": "部屋が まだ 暗いですから、電気を＿＿＿。",
     "choices": [
       {
         "text": "消します"
@@ -265,14 +245,9 @@
       "listrik"
     ],
     "difficulty": 1,
-    "version": 1,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:45.935Z",
-      "checkedVersion": 1,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "text"
   },
   {
     "id": "n5-vc-003",
@@ -281,7 +256,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 30,
-    "prompt": "隣の 部屋の 人が 寝て いますから、ラジオの＿＿＿を 小さく します。＿＿＿に 入る 言葉を 一つ 選んでください。",
+    "prompt": "隣の 部屋の 人が 寝て いますから、ラジオの＿＿＿を 小さく します。",
     "choices": [
       {
         "text": "いろ"
@@ -320,14 +295,9 @@
       "suara"
     ],
     "difficulty": 1,
-    "version": 1,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:45.935Z",
-      "checkedVersion": 1,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "text"
   },
   {
     "id": "n5-vc-004",
@@ -336,7 +306,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 31,
-    "prompt": "電車が 来るまで、ここで＿＿＿。＿＿＿に 入る 言葉を 一つ 選んでください。",
+    "prompt": "電車が 来るまで、ここで＿＿＿。",
     "choices": [
       {
         "text": "降ります"
@@ -375,14 +345,9 @@
       "waktu"
     ],
     "difficulty": 1,
-    "version": 1,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:45.935Z",
-      "checkedVersion": 1,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "text"
   },
   {
     "id": "n5-vp-001",
@@ -391,7 +356,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 32,
-    "prompt": "「あれは 自動車です」と 同じ 意味の 文を 選んでください。",
+    "prompt": "あれは 自動車です。",
     "choices": [
       {
         "text": "あれは 車です。"
@@ -430,14 +395,9 @@
       "kendaraan"
     ],
     "difficulty": 1,
-    "version": 1,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:45.935Z",
-      "checkedVersion": 1,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "text"
   },
   {
     "id": "n5-vp-002",
@@ -446,7 +406,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 33,
-    "prompt": "「私の 家族は みんな 眼鏡を かけて います」と 同じ 意味の 文を 選んでください。",
+    "prompt": "私の 家族は みんな 眼鏡を かけて います。",
     "choices": [
       {
         "text": "私の 家族は だれも 眼鏡を かけて いません。"
@@ -485,13 +445,8 @@
       "keluarga"
     ],
     "difficulty": 2,
-    "version": 1,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:45.935Z",
-      "checkedVersion": 1,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "text"
   }
 ]

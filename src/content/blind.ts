@@ -10,6 +10,7 @@ import path from "node:path";
 import { z } from "zod";
 
 import { EXAM_IDS, QUESTION_TYPE_META } from "@/config/exams";
+import { getQuestionInstruction } from "@/config/question-instructions";
 import {
   questionSchema,
   stimulusSchema,
@@ -215,6 +216,8 @@ Buka hanya folder ini. Jangan membuka folder lain, berkas sumber, peta pengacaka
 
 Kerjakan setiap soal di \`soal.json\`. Pilihan sudah diacak dan \`nomor\` adalah nomor buatan, bukan id soal. Indeks pilihan dimulai dari 0. Untuk setiap pilihan selain jawaban utama, pikirkan alasan terkuat mengapa pilihan itu mungkin benar; tandai \`bisaDiterima: true\` hanya jika menurutmu pilihan itu benar-benar dapat diterima.
 
+Pada \`prompt\`, penanda \`[[...]]\` menunjukkan kata yang diuji. Di aplikasi, bagian itu tampil bergaris bawah dan tanda kurungnya tidak ditampilkan. Kolom \`perintah\` berisi perintah Jepang untuk mengerjakan soal; nilai \`null\` berarti prompt sudah berupa pertanyaan utuh.
+
 Tulis \`jawaban.json\` di folder ini sebagai larik objek dengan bentuk berikut. Semua kolom wajib ada pada setiap objek.
 
 \`\`\`json
@@ -277,6 +280,7 @@ export function generateBlindSet(options: BlindGenerateOptions) {
       nomor,
       ujian: question.exam,
       jenis: question.type,
+      perintah: getQuestionInstruction(question.type, "ja"),
       prompt: question.prompt,
       stimulus: stimulus ? {
         ...(stimulus.title ? { judul: stimulus.title } : {}),

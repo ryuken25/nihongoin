@@ -88,6 +88,25 @@ describe("pemeriksa konten", () => {
   it("menghitung huruf Jepang tanpa furigana, tanda baca, dan spasi", () => {
     expect(countJapaneseLetters("{漢字|かんじ}、 スーパー〜 アイウ")).toBe(9);
     expect(countJapaneseLetters("{東京|とうきょう}。１２３")).toBe(2);
+    expect(countJapaneseLetters("この[[{漢字|かんじ}]]です")).toBe(6);
+  });
+
+  it("menolak penanda kata yang tidak punya pasangan", () => {
+    const fixtureRoot = mkdtempSync(path.join(tmpdir(), "nihongoin-penanda-"));
+    try {
+      cpSync(validRoot, fixtureRoot, { recursive: true });
+      const questionPath = path.join(fixtureRoot, "practice", "n5", "text.json");
+      const question = JSON.parse(readFileSync(questionPath, "utf8")) as { prompt: string };
+      question.prompt = "この[[{漢字|かんじ}を読みます。";
+      writeFileSync(questionPath, `${JSON.stringify(question, null, 2)}\n`);
+
+      const result = checkContentRoot(fixtureRoot, { publicDir, requireQuota: false });
+      expect(result.issues).toEqual(expect.arrayContaining([
+        expect.objectContaining({ code: "FURIGANA_TIDAK_VALID" }),
+      ]));
+    } finally {
+      rmSync(fixtureRoot, { recursive: true, force: true });
+    }
   });
 
   it("memakai toleransi 15 persen dari batas tabel panduan", () => {

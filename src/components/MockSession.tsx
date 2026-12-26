@@ -10,8 +10,10 @@ import { Button } from "@/components/Button";
 import { Furigana } from "@/components/Furigana";
 import { MockAudio } from "@/components/MockAudio";
 import { MockResultView } from "@/components/MockResultView";
+import { QuestionPrompt } from "@/components/QuestionPrompt";
 import { useGuest } from "@/components/GuestProvider";
 import { QUESTION_TYPE_META, type ExamId } from "@/config/exams";
+import { getQuestionInstruction } from "@/config/question-instructions";
 import { mockHistoryId, type MockAction, type PublicMockSession } from "@/lib/mock/types";
 
 function formatClock(milliseconds: number): string {
@@ -225,7 +227,7 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
       <MockAudio question={question} plays={view.audioPlays[question.id] ?? 0} maxPlays={section.maxAudioPlays} disabled={busy} onPlay={() => act({ type: "playAudio", questionId: question.id })} />
       <section aria-labelledby="pertanyaan-simulasi">
         <p className="text-sm text-ink/65">{QUESTION_TYPE_META[question.type].label}</p>
-        <h2 id="pertanyaan-simulasi" className="mt-2 font-display text-xl font-bold leading-9"><Furigana text={question.prompt} enabled={state.settings.furigana} /></h2>
+        <QuestionPrompt as="h2" headingId="pertanyaan-simulasi" headingClassName="mt-2" prompt={question.prompt} instruction={getQuestionInstruction(question.type, view.exam === "jft" ? "id" : "ja")} instructionLanguage={view.exam === "jft" ? "id" : "ja"} furigana={state.settings.furigana} />
         {question.starPosition ? <p className="mt-2 text-sm text-ink/70">Bintang ★ ada di posisi {question.starPosition}.</p> : null}
       </section>
       <div className="flex flex-col gap-3" role="group" aria-label="Pilihan jawaban simulasi">{question.choices.map((choice, index) => <AnswerChoice key={index} marker={String(index + 1)} selected={selected === index} disabled={busy} onSelect={() => void act({ type: "answer", questionId: question.id, choiceIndex: index })}>{choice.imageSrc ? <Image src={choice.imageSrc} alt={choice.imageAlt ?? ""} width={140} height={105} unoptimized /> : <Furigana text={choice.text ?? ""} enabled={state.settings.furigana} />}</AnswerChoice>)}</div>

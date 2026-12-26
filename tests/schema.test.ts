@@ -41,7 +41,7 @@ function makeQuestion(type: QuestionType): Record<string, unknown> {
     order: 1,
     prompt:
       type === "sentence_ordering"
-        ? "私は ★ ＿＿ ＿＿ ＿＿。正しい並びで★に入るものを選んでください。"
+        ? "私は ★ ＿＿ ＿＿ ＿＿。"
         : "{毎朝|まいあさ}、水を飲みます。",
     choices: [
       { text: "pilihan satu" },

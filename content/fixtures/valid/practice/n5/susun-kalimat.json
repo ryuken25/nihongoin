@@ -10,7 +10,7 @@
   "timedSection": "grammar_reading",
   "scoringSection": "language_reading",
   "order": 4,
-  "prompt": "私は ★ ＿＿ ＿＿ ＿＿。正しい並びで★に入るものを選んでください。",
+  "prompt": "私は ★ ＿＿ ＿＿ ＿＿。",
   "choices": [
     {
       "text": "兄が"

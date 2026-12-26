@@ -5,7 +5,7 @@
     "timedSection": "letters_vocabulary",
     "scoringSection": "scale",
     "order": 1,
-    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "prompt": "これは fixture の問題です。[[漢字]]を読みます。",
     "choices": [
       {
         "text": "選択肢一"
@@ -55,7 +55,7 @@
     "timedSection": "letters_vocabulary",
     "scoringSection": "scale",
     "order": 2,
-    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "prompt": "これは fixture の問題です。[[漢字]]を読みます。",
     "choices": [
       {
         "text": "選択肢一"
@@ -105,7 +105,7 @@
     "timedSection": "letters_vocabulary",
     "scoringSection": "scale",
     "order": 3,
-    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "prompt": "これは fixture の問題です。[[漢字]]を読みます。",
     "choices": [
       {
         "text": "選択肢一"
@@ -155,7 +155,7 @@
     "timedSection": "conversation_expressions",
     "scoringSection": "scale",
     "order": 4,
-    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "prompt": "これは fixture の問題です。[[漢字]]を読みます。",
     "choices": [
       {
         "text": "選択肢一"
@@ -205,7 +205,7 @@
     "timedSection": "conversation_expressions",
     "scoringSection": "scale",
     "order": 5,
-    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "prompt": "これは fixture の問題です。[[漢字]]を読みます。",
     "choices": [
       {
         "text": "選択肢一"
@@ -255,7 +255,7 @@
     "timedSection": "conversation_expressions",
     "scoringSection": "scale",
     "order": 6,
-    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "prompt": "これは fixture の問題です。[[漢字]]を読みます。",
     "choices": [
       {
         "text": "選択肢一"
@@ -305,7 +305,7 @@
     "timedSection": "listening",
     "scoringSection": "scale",
     "order": 7,
-    "prompt": "音声を聞いて、正しい答えを選んでください。",
+    "prompt": "正しい答えはどれですか。",
     "choices": [
       {
         "text": "選択肢一"
@@ -362,7 +362,7 @@
     "timedSection": "listening",
     "scoringSection": "scale",
     "order": 8,
-    "prompt": "音声を聞いて、正しい答えを選んでください。",
+    "prompt": "正しい答えはどれですか。",
     "choices": [
       {
         "text": "選択肢一"
@@ -419,7 +419,7 @@
     "timedSection": "listening",
     "scoringSection": "scale",
     "order": 9,
-    "prompt": "音声を聞いて、正しい答えを選んでください。",
+    "prompt": "正しい答えはどれですか。",
     "choices": [
       {
         "text": "選択肢一"
@@ -477,7 +477,7 @@
     "scoringSection": "scale",
     "stimulusId": "fixture-jft-stim-pesan",
     "order": 10,
-    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "prompt": "これは fixture の問題です。[[漢字]]を読みます。",
     "choices": [
       {
         "text": "選択肢一"
@@ -528,7 +528,7 @@
     "scoringSection": "scale",
     "stimulusId": "fixture-jft-stim-toko",
     "order": 11,
-    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "prompt": "これは fixture の問題です。[[漢字]]を読みます。",
     "choices": [
       {
         "text": "選択肢一"
@@ -579,7 +579,7 @@
     "scoringSection": "scale",
     "stimulusId": "fixture-jft-stim-pesan",
     "order": 12,
-    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "prompt": "これは fixture の問題です。[[漢字]]を読みます。",
     "choices": [
       {
         "text": "選択肢一"

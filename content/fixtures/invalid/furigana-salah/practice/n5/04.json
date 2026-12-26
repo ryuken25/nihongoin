@@ -10,7 +10,7 @@
   "timedSection": "grammar_reading",
   "scoringSection": "language_reading",
   "order": 4,
-  "prompt": "{漢字|かんじ、{学校|がっこう}へ行きます。",
+  "prompt": "[[{漢字|かんじ}、{学校|がっこう}へ行きます。",
   "choices": [
     {
       "text": "見ますでした"

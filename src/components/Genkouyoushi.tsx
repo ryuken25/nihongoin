@@ -1,36 +1,31 @@
-import type { ReactNode } from "react";
-
 import { cn } from "@/lib/cn";
+import { stripFurigana } from "@/lib/furigana";
 
 interface GenkouyoushiProps {
-  children: ReactNode;
+  text: string;
   className?: string;
 }
 
-export function Genkouyoushi({ children, className }: GenkouyoushiProps) {
+export function Genkouyoushi({ text, className }: GenkouyoushiProps) {
+  const plainText = stripFurigana(text);
+  const letters = Array.from(plainText);
+
   return (
     <div
       data-genkouyoushi
-      className={cn(
-        "relative isolate overflow-hidden rounded-[10px] border border-line bg-surface",
-        className,
-      )}
+      role="img"
+      aria-label={plainText}
+      className={cn("inline-flex w-fit gap-1", className)}
     >
-      <svg
-        aria-hidden="true"
-        className="absolute inset-0 h-full w-full text-line opacity-60"
-        viewBox="0 0 400 160"
-        preserveAspectRatio="none"
-      >
-        <path
-          d="M50 0V160M100 0V160M150 0V160M200 0V160M250 0V160M300 0V160M350 0V160M0 40H400M0 80H400M0 120H400"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1"
-          vectorEffect="non-scaling-stroke"
-        />
-      </svg>
-      <div className="relative">{children}</div>
+      {letters.map((letter, index) => (
+        <span
+          key={`${letter}-${index}`}
+          aria-hidden="true"
+          className="flex aspect-square w-[1.25em] shrink-0 items-center justify-center border border-line bg-surface font-display text-2xl leading-none"
+        >
+          {letter}
+        </span>
+      ))}
     </div>
   );
 }

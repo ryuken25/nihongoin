@@ -6,7 +6,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 8,
-    "prompt": "私は 昨日、友達＿＿＿映画を 見ました。＿＿＿に 入る 言葉を 一つ 選んでください。",
+    "prompt": "私は 昨日、友達＿＿＿映画を 見ました。",
     "choices": [
       {
         "text": "と"
@@ -45,14 +45,9 @@
       "kegiatan-bersama"
     ],
     "difficulty": 1,
-    "version": 2,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:29.109Z",
-      "checkedVersion": 2,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 3,
+    "status": "draft",
+    "choiceMode": "text"
   },
   {
     "id": "n5-draft-009",
@@ -61,7 +56,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 9,
-    "prompt": "日曜日に 本を 読んだり、音楽を ＿＿＿ します。＿＿＿に 入る 言葉を 一つ 選んでください。",
+    "prompt": "日曜日に 本を 読んだり、音楽を ＿＿＿ します。",
     "choices": [
       {
         "text": "聞いて"
@@ -100,14 +95,9 @@
       "waktu-luang"
     ],
     "difficulty": 2,
-    "version": 3,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:29.109Z",
-      "checkedVersion": 3,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 4,
+    "status": "draft",
+    "choiceMode": "text"
   },
   {
     "id": "n5-draft-010",
@@ -116,7 +106,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 10,
-    "prompt": "＿＿ ★ ＿＿ ＿＿を食べました。正しい並びで★に入るものを選んでください。",
+    "prompt": "＿＿ ★ ＿＿ ＿＿を食べました。",
     "choices": [
       {
         "text": "作った"
@@ -155,8 +145,8 @@
       "keluarga"
     ],
     "difficulty": 2,
-    "version": 3,
-    "status": "ai_checked",
+    "version": 4,
+    "status": "draft",
     "choiceMode": "text",
     "starPosition": 2,
     "correctOrder": [
@@ -164,39 +154,7 @@
       1,
       0,
       3
-    ],
-    "review": {
-      "checkedAt": "2026-12-26T21:10:29.109Z",
-      "checkedVersion": 3,
-      "method": "Semua 24 permutasi diuji pada prompt lengkap dengan predikat を食べました yang tetap di akhir, termasuk kemungkinan perpindahan objek. Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis.",
-      "notes": "Hanya 2,1,0,3 yang wajar. 母が作った harus menerangkan ケーキ, sedangkan 私は menjadi topik di awal.",
-      "starOrderChecks": [
-        "0,1,2,3:ditolak",
-        "0,1,3,2:ditolak",
-        "0,2,1,3:ditolak",
-        "0,2,3,1:ditolak",
-        "0,3,1,2:ditolak",
-        "0,3,2,1:ditolak",
-        "1,0,2,3:ditolak",
-        "1,0,3,2:ditolak",
-        "1,2,0,3:ditolak",
-        "1,2,3,0:ditolak",
-        "1,3,0,2:ditolak",
-        "1,3,2,0:ditolak",
-        "2,0,1,3:ditolak",
-        "2,0,3,1:ditolak",
-        "2,1,0,3:diterima",
-        "2,1,3,0:ditolak",
-        "2,3,0,1:ditolak",
-        "2,3,1,0:ditolak",
-        "3,0,1,2:ditolak",
-        "3,0,2,1:ditolak",
-        "3,1,0,2:ditolak",
-        "3,1,2,0:ditolak",
-        "3,2,0,1:ditolak",
-        "3,2,1,0:ditolak"
-      ]
-    }
+    ]
   },
   {
     "id": "n5-gf-001",
@@ -205,7 +163,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 34,
-    "prompt": "母は 駅の 前の パン屋＿＿＿ パンを 買います。＿＿＿に 入る 言葉を 一つ 選んでください。",
+    "prompt": "母は 駅の 前の パン屋＿＿＿ パンを 買います。",
     "choices": [
       {
         "text": "に"
@@ -244,14 +202,9 @@
       "toko-roti"
     ],
     "difficulty": 1,
-    "version": 1,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:29.109Z",
-      "checkedVersion": 1,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "text"
   },
   {
     "id": "n5-gf-002",
@@ -260,7 +213,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 35,
-    "prompt": "この かばんは 軽いです。あの かばん＿＿＿ 軽いです。＿＿＿に 入る 言葉を 一つ 選んでください。",
+    "prompt": "この かばんは 軽いです。あの かばん＿＿＿ 軽いです。",
     "choices": [
       {
         "text": "を"
@@ -299,14 +252,9 @@
       "perbandingan-barang"
     ],
     "difficulty": 1,
-    "version": 1,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:29.109Z",
-      "checkedVersion": 1,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "text"
   },
   {
     "id": "n5-gf-003",
@@ -315,7 +263,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 36,
-    "prompt": "すみません、この 部屋で スマホを＿＿＿ いいですか。＿＿＿に 入る 言葉を 一つ 選んでください。",
+    "prompt": "すみません、この 部屋で スマホを＿＿＿ いいですか。",
     "choices": [
       {
         "text": "使っても"
@@ -354,14 +302,9 @@
       "temo-ii"
     ],
     "difficulty": 2,
-    "version": 1,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:29.109Z",
-      "checkedVersion": 1,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "text"
   },
   {
     "id": "n5-gf-004",
@@ -370,7 +313,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 37,
-    "prompt": "先週の 旅行は 天気が 悪かったですから、あまり＿＿＿。＿＿＿に 入る 言葉を 一つ 選んでください。",
+    "prompt": "先週の 旅行は 天気が 悪かったですから、あまり＿＿＿。",
     "choices": [
       {
         "text": "楽しいです"
@@ -409,14 +352,9 @@
       "lampau-negatif"
     ],
     "difficulty": 2,
-    "version": 1,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:29.109Z",
-      "checkedVersion": 1,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "text"
   },
   {
     "id": "n5-gf-005",
@@ -425,7 +363,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 38,
-    "prompt": "佐藤さんは 今、庭で 花に 水を やって＿＿＿。＿＿＿に 入る 言葉を 一つ 選んでください。",
+    "prompt": "佐藤さんは 今、庭で 花に 水を やって＿＿＿。",
     "choices": [
       {
         "text": "いります"
@@ -464,14 +402,9 @@
       "berkebun"
     ],
     "difficulty": 1,
-    "version": 1,
-    "status": "ai_checked",
-    "choiceMode": "text",
-    "review": {
-      "checkedAt": "2026-12-26T21:10:29.109Z",
-      "checkedVersion": 1,
-      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
-    }
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "text"
   },
   {
     "id": "n5-so-001",
@@ -480,7 +413,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 39,
-    "prompt": "私は ＿＿ ＿＿ ★ ＿＿。正しい並びで★に入るものを選んでください。",
+    "prompt": "私は ＿＿ ＿＿ ★ ＿＿。",
     "choices": [
       {
         "text": "飲んだ"
@@ -519,8 +452,8 @@
       "koto-ga-aru"
     ],
     "difficulty": 2,
-    "version": 2,
-    "status": "ai_checked",
+    "version": 3,
+    "status": "draft",
     "choiceMode": "text",
     "starPosition": 3,
     "correctOrder": [
@@ -528,39 +461,7 @@
       0,
       3,
       1
-    ],
-    "review": {
-      "checkedAt": "2026-12-26T21:10:29.109Z",
-      "checkedVersion": 2,
-      "method": "Semua 24 permutasi diuji pada prompt lengkap dengan perhatian khusus pada syarat 飲んだことがあります. Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis.",
-      "notes": "Hanya 2,0,3,1 yang wajar. Objek harus mendahului 飲んだ dan ことがあります tidak boleh terpisah dari bentuk lampau itu.",
-      "starOrderChecks": [
-        "0,1,2,3:ditolak",
-        "0,1,3,2:ditolak",
-        "0,2,1,3:ditolak",
-        "0,2,3,1:ditolak",
-        "0,3,1,2:ditolak",
-        "0,3,2,1:ditolak",
-        "1,0,2,3:ditolak",
-        "1,0,3,2:ditolak",
-        "1,2,0,3:ditolak",
-        "1,2,3,0:ditolak",
-        "1,3,0,2:ditolak",
-        "1,3,2,0:ditolak",
-        "2,0,1,3:ditolak",
-        "2,0,3,1:diterima",
-        "2,1,0,3:ditolak",
-        "2,1,3,0:ditolak",
-        "2,3,0,1:ditolak",
-        "2,3,1,0:ditolak",
-        "3,0,1,2:ditolak",
-        "3,0,2,1:ditolak",
-        "3,1,0,2:ditolak",
-        "3,1,2,0:ditolak",
-        "3,2,0,1:ditolak",
-        "3,2,1,0:ditolak"
-      ]
-    }
+    ]
   },
   {
     "id": "n5-so-002",
@@ -569,7 +470,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 40,
-    "prompt": "私は ＿＿ ＿＿ ★ ＿＿。正しい並びで★に入るものを選んでください。",
+    "prompt": "私は ＿＿ ＿＿ ★ ＿＿。",
     "choices": [
       {
         "text": "家へ帰ります"
@@ -608,8 +509,8 @@
       "pulang-sekolah"
     ],
     "difficulty": 2,
-    "version": 2,
-    "status": "ai_checked",
+    "version": 3,
+    "status": "draft",
     "choiceMode": "text",
     "starPosition": 3,
     "correctOrder": [
@@ -617,39 +518,7 @@
       3,
       2,
       0
-    ],
-    "review": {
-      "checkedAt": "2026-12-26T21:10:29.109Z",
-      "checkedVersion": 2,
-      "method": "Semua 24 permutasi diuji pada prompt lengkap, termasuk perpindahan 学校を dan 家へ帰ります. Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis.",
-      "notes": "Hanya 1,3,2,0 yang wajar. 学校を harus mendahului 出, てから mengikuti 出, dan 家へ帰ります menjadi predikat utama.",
-      "starOrderChecks": [
-        "0,1,2,3:ditolak",
-        "0,1,3,2:ditolak",
-        "0,2,1,3:ditolak",
-        "0,2,3,1:ditolak",
-        "0,3,1,2:ditolak",
-        "0,3,2,1:ditolak",
-        "1,0,2,3:ditolak",
-        "1,0,3,2:ditolak",
-        "1,2,0,3:ditolak",
-        "1,2,3,0:ditolak",
-        "1,3,0,2:ditolak",
-        "1,3,2,0:diterima",
-        "2,0,1,3:ditolak",
-        "2,0,3,1:ditolak",
-        "2,1,0,3:ditolak",
-        "2,1,3,0:ditolak",
-        "2,3,0,1:ditolak",
-        "2,3,1,0:ditolak",
-        "3,0,1,2:ditolak",
-        "3,0,2,1:ditolak",
-        "3,1,0,2:ditolak",
-        "3,1,2,0:ditolak",
-        "3,2,0,1:ditolak",
-        "3,2,1,0:ditolak"
-      ]
-    }
+    ]
   },
   {
     "id": "n5-so-003",
@@ -658,7 +527,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 41,
-    "prompt": "電車のほうが ★ ＿＿ ＿＿ ＿＿。正しい並びで★に入るものを選んでください。",
+    "prompt": "電車のほうが ★ ＿＿ ＿＿ ＿＿。",
     "choices": [
       {
         "text": "速い"
@@ -698,8 +567,8 @@
       "transportasi"
     ],
     "difficulty": 2,
-    "version": 2,
-    "status": "ai_checked",
+    "version": 3,
+    "status": "draft",
     "choiceMode": "text",
     "starPosition": 1,
     "correctOrder": [
@@ -707,38 +576,6 @@
       3,
       0,
       2
-    ],
-    "review": {
-      "checkedAt": "2026-12-26T21:10:29.109Z",
-      "checkedVersion": 2,
-      "method": "Semua 24 permutasi diuji pada prompt lengkap dengan memeriksa kedudukan バスより dan predikat 速いです. Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis.",
-      "notes": "Hanya 1,3,0,2 yang wajar. より harus mengikuti バス, lalu 速いです menutup perbandingan setelah 電車のほうが.",
-      "starOrderChecks": [
-        "0,1,2,3:ditolak",
-        "0,1,3,2:ditolak",
-        "0,2,1,3:ditolak",
-        "0,2,3,1:ditolak",
-        "0,3,1,2:ditolak",
-        "0,3,2,1:ditolak",
-        "1,0,2,3:ditolak",
-        "1,0,3,2:ditolak",
-        "1,2,0,3:ditolak",
-        "1,2,3,0:ditolak",
-        "1,3,0,2:diterima",
-        "1,3,2,0:ditolak",
-        "2,0,1,3:ditolak",
-        "2,0,3,1:ditolak",
-        "2,1,0,3:ditolak",
-        "2,1,3,0:ditolak",
-        "2,3,0,1:ditolak",
-        "2,3,1,0:ditolak",
-        "3,0,1,2:ditolak",
-        "3,0,2,1:ditolak",
-        "3,1,0,2:ditolak",
-        "3,1,2,0:ditolak",
-        "3,2,0,1:ditolak",
-        "3,2,1,0:ditolak"
-      ]
-    }
+    ]
   }
 ]
