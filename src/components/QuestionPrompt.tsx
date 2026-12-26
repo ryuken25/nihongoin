@@ -12,6 +12,7 @@ interface QuestionPromptProps {
   as?: "h1" | "h2";
   headingId?: string;
   headingRef?: Ref<HTMLHeadingElement>;
+  promptLanguage?: "id" | "ja";
   className?: string;
   headingClassName?: string;
 }
@@ -24,6 +25,7 @@ export function QuestionPrompt({
   as: Heading = "h1",
   headingId,
   headingRef,
+  promptLanguage = "ja",
   className,
   headingClassName,
 }: QuestionPromptProps) {
@@ -37,13 +39,14 @@ export function QuestionPrompt({
       <Heading
         ref={headingRef}
         id={headingId}
+        lang={promptLanguage}
         tabIndex={Heading === "h1" ? -1 : undefined}
         className={cn(
           "font-display text-xl font-bold leading-9 focus:outline-none",
           headingClassName,
         )}
       >
-        <Furigana text={prompt} enabled={furigana} />
+        {promptLanguage === "id" ? prompt : <Furigana text={prompt} enabled={furigana} />}
       </Heading>
     </div>
   );

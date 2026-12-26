@@ -152,7 +152,7 @@ export function BottomPanel({
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
         className={cn(
-          "relative flex max-h-[60dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-[10px] border border-b-0 border-line bg-surface p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-ink focus:outline-none",
+          "relative flex max-h-[75dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-[10px] border border-b-0 border-line bg-surface p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-ink focus:outline-none",
           className,
         )}
       >

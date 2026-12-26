@@ -29,9 +29,11 @@ import type { LessonStory } from "@/content/story-schema";
 import type { ActiveSession, CompletedSession, SessionAnswer } from "@/lib/guest";
 import { getMarkedWords, stripFurigana } from "@/lib/furigana";
 import { completeLessonLevel } from "@/lib/lesson-progress";
+import { lessonConceptNames } from "@/lib/lesson-concepts";
 import { recordStorySessionAnswer } from "@/lib/lesson-session";
-import { buildLightweightActivities, type TapSentenceActivity } from "@/lib/light-activities";
+import { buildLightweightActivities } from "@/lib/light-activities";
 import { makePlannedSession } from "@/lib/planned-session";
+import { isSentenceOrderingScaffold, practiceProgress, sentenceEnd, sentenceFromTokenOrder } from "@/lib/practice-display";
 import { changeSavedQuestion } from "@/lib/progress";
 import { scheduleReview, toLocalDateKey } from "@/lib/review";
 import { stimulusForQuestion } from "@/lib/practice";
@@ -59,18 +61,6 @@ interface ResultDetails {
 }
 
 const noFuriganaBeforeAnswer = new Set(["kanji_reading", "kanji_writing", "vocabulary_paraphrase"]);
-const conceptNames: Record<string, string> = {
-  irimasu: "いります",
-  irimasen: "いりません",
-  imasu: "います",
-  irimasu_vs_imasu: "いります dan います",
-  desu_request: "meminta barang dengan です",
-  fukuro_response: "menjawab tawaran kantong",
-};
-
-function sentenceEnd(text: string | undefined): string {
-  return text && /[。．.!！?？]$/u.test(text) ? "" : ".";
-}
 
 function answerFor(session: ActiveSession, questionId: string, index: number): SessionAnswer | undefined {
   const originalCount = session.questionIds.length - (session.retryQueuedIds?.length ?? 0);
@@ -79,22 +69,6 @@ function answerFor(session: ActiveSession, questionId: string, index: number): S
 
 function sameOrder(left: readonly number[], right: readonly number[]): boolean {
   return left.length === right.length && left.every((value, index) => value === right[index]);
-}
-
-function activitySentence(activity: TapSentenceActivity, order: readonly number[]): string {
-  return order.map((choiceIndex) => activity.tokens.find((token) => token.choiceIndex === choiceIndex)?.text ?? "").join(" ");
-}
-
-function lessonConceptNames(lesson: LessonLevel): Record<string, string> {
-  const names = { ...conceptNames };
-  for (const card of lesson.cards) {
-    if (card.type === "term") {
-      for (const term of card.terms) names[term.id] = term.word;
-    } else if (card.type === "pattern") {
-      names[card.conceptId] = card.pattern;
-    }
-  }
-  return names;
 }
 
 function relatedLessonCard(lesson: LessonLevel, question: Question): LessonCard | null {
@@ -303,8 +277,8 @@ export function PracticeSession({ questions, stimuli, lessons = [], stories = []
     : question.type === "kanji_writing"
       ? stripFurigana(answerChoice?.text ?? "")
       : undefined;
-  const correctAnswerText = tapActivity ? activitySentence(tapActivity, tapActivity.correctOrder) : answerChoice?.text ?? answerChoice?.imageAlt ?? "";
-  const selectedAnswerText = tapActivity ? activitySentence(tapActivity, responseOrder) : selectedChoice?.text ?? selectedChoice?.imageAlt ?? "";
+  const correctAnswerText = tapActivity ? sentenceFromTokenOrder(tapActivity, tapActivity.correctOrder) : answerChoice?.text ?? answerChoice?.imageAlt ?? "";
+  const selectedAnswerText = tapActivity ? sentenceFromTokenOrder(tapActivity, responseOrder) : selectedChoice?.text ?? selectedChoice?.imageAlt ?? "";
   const canCheck = tapActivity ? responseOrder.length === tapActivity.correctOrder.length : selected !== null;
   const materialCard = questionLesson ? relatedLessonCard(questionLesson, question) : null;
   const starPosition = question.type === "sentence_ordering" ? question.starPosition : 1;
@@ -313,9 +287,22 @@ export function PracticeSession({ questions, stimuli, lessons = [], stories = []
     ? story?.reactions.find((reaction) => reaction.id === storyReactionId) ?? null
     : null;
   const answeredCount = Object.keys(session.answers).length + Object.keys(session.retryAnswers ?? {}).length;
+  const progress = practiceProgress({
+    currentIndex,
+    originalCount,
+    retryCount: session.retryQueuedIds?.length ?? 0,
+    answeredCount,
+  });
+  const scaffoldOnlyPrompt = question.type === "sentence_ordering" && isSentenceOrderingScaffold(question.prompt);
   const promptContent = <>
-    <QuestionPrompt headingRef={headingRef} prompt={question.prompt} instruction={getQuestionInstruction(question.type, "id")} furigana={checked ? state.settings.furigana : furiganaBeforeAnswer} />
-    {question.type === "sentence_ordering" ? <p className="mt-2 text-sm text-ink/70">Bintang ★ ada di posisi {question.starPosition}.</p> : null}
+    <QuestionPrompt
+      headingRef={headingRef}
+      promptLanguage={tapActivity && scaffoldOnlyPrompt ? "id" : "ja"}
+      prompt={tapActivity && scaffoldOnlyPrompt ? tapActivity.prompt : question.prompt}
+      instruction={tapActivity ? (scaffoldOnlyPrompt ? null : tapActivity.prompt) : getQuestionInstruction(question.type, "id")}
+      furigana={checked ? state.settings.furigana : furiganaBeforeAnswer}
+    />
+    {question.type === "sentence_ordering" && !tapActivity ? <p className="mt-2 text-sm text-ink/70">Bintang ★ ada di posisi {question.starPosition}.</p> : null}
   </>;
 
   function checkAnswer() {
@@ -430,10 +417,10 @@ export function PracticeSession({ questions, stimuli, lessons = [], stories = []
       const names = new Set<string>();
       for (const wrong of wrongQuestions) {
         const wrongLesson = lessons.find((item) => wrong.lessonIds?.includes(item.id));
-        const labels = wrongLesson ? lessonConceptNames(wrongLesson) : conceptNames;
+        const labels = wrongLesson ? lessonConceptNames(wrongLesson) : {};
         for (const tag of wrong.tags.filter((item) => item.startsWith("concept:"))) {
           const id = tag.slice(8);
-          names.add(labels[id] ?? id.replaceAll("-", " "));
+          names.add(labels[id] ?? "Bagian dari materi ini");
         }
         if (wrong.tags.every((tag) => !tag.startsWith("concept:"))) names.add(QUESTION_TYPE_META[wrong.type].label);
       }
@@ -465,7 +452,7 @@ export function PracticeSession({ questions, stimuli, lessons = [], stories = []
   return (
     <div data-question-id={question.id} data-session-mode={session.mode ?? "classic"} className="mx-auto flex min-h-dvh w-full max-w-2xl min-w-0 flex-col px-4 pt-4">
       <div className="flex items-center justify-between gap-3"><Button variant="ghost" className="px-2" onClick={() => router.push(session.firstPractice ? "/" : session.mode ? "/belajar" : "/latihan")}>Simpan dan keluar</Button><span className="text-sm text-ink/70">{isRetry ? "Ulangan di sesi ini" : QUESTION_TYPE_META[question.type].label}</span></div>
-      <div className="mt-3"><ProgressBar value={answeredCount} max={sessionQuestions.length} label={`Soal ${currentIndex + 1} dari ${sessionQuestions.length}`} ariaLabel="Progres sesi latihan" /></div>
+      <div className="mt-3"><ProgressBar value={progress.value} max={progress.max} label={progress.label} ariaLabel="Progres sesi latihan" /></div>
       <SaveStatus />
       <div className="flex flex-1 flex-col gap-5 py-6" style={{ paddingBottom: checked ? panelHeight : undefined }}>
         {stimulus ? <section className="rounded-[10px] border border-line bg-surface p-4"><h2 className="font-display text-lg font-bold" lang="ja">{stimulus.title}</h2><p className="mt-3 leading-8"><Furigana text={stimulus.text} enabled={state.settings.furigana} /></p></section> : null}
@@ -498,12 +485,12 @@ export function PracticeSession({ questions, stimuli, lessons = [], stories = []
         ) : (
           <div className="flex min-w-0 flex-col gap-4">
             {storyReaction ? <StoryLineView line={storyReaction} /> : null}
-            {!isCorrect && state.settings.story && session.mode === "level" && story ? <Lulu scene="pembahasan" className="h-20 w-20" /> : null}
+            {!storyReaction && !isCorrect && state.settings.story && session.mode === "level" && story ? <Lulu scene="pembahasan" className="h-20 w-20" /> : null}
             <p className={`flex items-start gap-2 font-medium ${isCorrect ? "text-correct" : "text-wrong"}`}>{isCorrect ? <Check aria-hidden className="shrink-0" /> : <X aria-hidden className="shrink-0" />}<span>{isCorrect ? "Benar. " : "Belum tepat. Yang benar "}<Furigana text={correctAnswerText} enabled={state.settings.furigana} />{sentenceEnd(correctAnswerText)}</span></p>
             {!isCorrect ? <p className="text-sm text-ink/75">Jawabanmu <Furigana text={selectedAnswerText} enabled={state.settings.furigana} />{sentenceEnd(selectedAnswerText)}</p> : null}
             {kanjiPanelText ? <div><h3 className="font-medium">{question.type === "kanji_writing" ? "Jawaban kanji" : "Kata yang diuji"}</h3><Genkouyoushi text={kanjiPanelText} className="mt-2" /></div> : null}
+            <div data-explanation><h3 className="font-medium">Alasan</h3><p className="mt-1 text-sm text-ink/75">{question.explanation}</p></div>
             <div><h3 className="font-medium">Arti kalimat</h3><p className="mt-1 text-sm text-ink/75">{question.translation}</p></div>
-            <div><h3 className="font-medium">Alasan</h3><p className="mt-1 text-sm text-ink/75">{question.explanation}</p></div>
             {materialCard ? <button ref={materialLinkRef} type="button" onClick={() => setReferenceCardId(materialCard.id)} className="min-h-11 self-start px-0 text-left font-medium text-action underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">Lihat lagi materinya</button> : null}
             <details className="border-t border-line pt-3"><summary className="min-h-11 cursor-pointer py-2 text-sm font-medium text-action">Kenapa pilihan lain salah</summary><ul className="flex flex-col gap-3 pt-2">{question.whyWrong.map((entry) => <li key={entry.choiceIndex} className="text-sm text-ink/75"><span className="font-medium text-ink">{entry.choiceIndex + 1}. <Furigana text={question.choices[entry.choiceIndex]?.text ?? ""} enabled={state.settings.furigana} /></span><p className="mt-1">{entry.reason}</p></li>)}</ul></details>
             {question.audioSegments.some((segment) => segment.audioSrc) ? <details className="border-t border-line pt-3"><summary className="min-h-11 cursor-pointer py-2 text-sm font-medium text-action">Transkrip dan bacaan audio</summary><div className="flex flex-col gap-3 pt-2">{question.audioSegments.map((segment, index) => <div key={index}><p className="text-sm font-medium">{PEMERAN[segment.speaker].name}</p><p lang="ja" className="mt-1 text-sm text-ink/75">{segment.reading}</p><p className="mt-1 text-sm"><Furigana text={segment.script} enabled={state.settings.furigana} /></p></div>)}</div></details> : null}

@@ -63,11 +63,13 @@ describe("pemeriksaan semua urutan susun kalimat", () => {
     expect(checkSentenceOrdering({ ...question, review: { ...review, starOrderChecks: checks } })).not.toEqual([]);
   });
 
-  it("membolehkan draf tanpa catatan pemeriksaan urutan", () => {
-    expect(checkSentenceOrdering({
-      ...practiceSentenceOrdering,
-      status: "draft",
-      review: undefined,
-    })).toEqual([]);
+  it("membolehkan soal yang belum reviewed tanpa catatan pemeriksaan urutan", () => {
+    for (const status of ["draft", "ai_checked"] as const) {
+      expect(checkSentenceOrdering({
+        ...practiceSentenceOrdering,
+        status,
+        review: undefined,
+      })).toEqual([]);
+    }
   });
 });

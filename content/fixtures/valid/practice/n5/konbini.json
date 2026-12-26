@@ -8,7 +8,7 @@
   "prompt": "おにぎり ＿＿＿ ください。＿＿＿に 入る 言葉を 一つ 選んでください。",
   "choices": [{ "text": "は" }, { "text": "が" }, { "text": "に" }, { "text": "を" }],
   "answerIndex": 3,
-  "translation": "Tolong onigirinya. Pilih satu kata yang tepat.",
+  "translation": "Tolong onigirinya.",
   "explanation": "Barang yang diminta diberi partikel を sebelum ください.",
   "whyWrong": [
     { "choiceIndex": 0, "reason": "は menandai topik, bukan objek pada pola permintaan ini." },

@@ -28,6 +28,7 @@ describe("format ringan", () => {
     );
     expect(first.sentenceTaps).toHaveLength(2);
     for (const activity of first.sentenceTaps) {
+      expect(activity.prompt).toBe("Susun potongan katanya jadi kalimat yang benar.");
       expect(activity.tokens).toHaveLength(4);
       expect(new Set(activity.tokens.map((token) => token.id)).size).toBe(4);
       expect([...activity.correctOrder].sort()).toEqual([0, 1, 2, 3]);

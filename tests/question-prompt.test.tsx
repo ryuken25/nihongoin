@@ -20,6 +20,19 @@ describe("tampilan prompt soal", () => {
     expect(html.indexOf("Pilih cara baca")).toBeLessThan(html.indexOf("毎朝"));
   });
 
+  it("dapat memakai perintah Indonesia sebagai isi h1", () => {
+    const html = renderToStaticMarkup(
+      <QuestionPrompt
+        prompt="Susun potongan katanya jadi kalimat yang benar."
+        promptLanguage="id"
+        furigana={false}
+      />,
+    );
+    expect(html).toContain('<h1 lang="id"');
+    expect(html).toContain(">Susun potongan katanya jadi kalimat yang benar.</h1>");
+    expect(html).not.toContain("＿＿");
+  });
+
   it("menggambar satu kotak persegi untuk setiap huruf jawaban", () => {
     const html = renderToStaticMarkup(<Genkouyoushi text="{漢字|かんじ}" />);
     expect(html).toContain("role=\"img\" aria-label=\"漢字\"");

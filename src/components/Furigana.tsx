@@ -12,7 +12,14 @@ interface FuriganaProps {
 function renderTokens(tokens: FuriganaToken[], enabled: boolean): ReactNode {
   return tokens.map((token, index) => {
     if (token.type === "text") {
-      return <Fragment key={index}>{token.value}</Fragment>;
+      const parts = token.value.split(/(＿{2,}|_{2,})/gu);
+      return (
+        <Fragment key={index}>
+          {parts.map((part, partIndex) => /^(?:＿{2,}|_{2,})$/u.test(part) ? (
+            <span key={partIndex} data-sentence-blank className="inline-block whitespace-nowrap">{part}</span>
+          ) : <Fragment key={partIndex}>{part}</Fragment>)}
+        </Fragment>
+      );
     }
 
     if (token.type === "target") {

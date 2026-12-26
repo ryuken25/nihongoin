@@ -59,7 +59,7 @@ export function checkSentenceOrdering(question: SentenceOrderingData): string[] 
     issues.push("answerIndex tidak cocok dengan posisi ★ pada prompt dan correctOrder");
   }
 
-  if (question.status !== "draft" || question.review?.starOrderChecks !== undefined) {
+  if (question.status === "reviewed" || question.review?.starOrderChecks !== undefined) {
     const expectedChecks = new Set(
       permutations.map((order) => {
         const key = order.join(",");

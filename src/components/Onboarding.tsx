@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { Button } from "@/components/Button";
+import { Furigana } from "@/components/Furigana";
 import { Lulu } from "@/components/Lulu";
 import { useGuest } from "@/components/GuestProvider";
 import { useAccount } from "@/components/AccountProvider";
@@ -113,7 +114,7 @@ export function Onboarding({ questions }: { questions: Question[] }) {
           }
         }}><ArrowLeft aria-hidden size={18} /> Kembali</Button>
         <p className="text-sm text-ink/70">Cek level, soal {index + 1} dari {LEVEL_CHECK_QUESTIONS.length}</p>
-        <h1 className="font-display text-xl font-bold" lang="ja">{question.prompt}</h1>
+        <h1 className="font-display text-xl font-bold"><Furigana text={question.prompt} enabled={false} /></h1>
         <div className="flex flex-col gap-2" role="group" aria-label="Pilihan cek level">
           {question.choices.map((choice, choiceIndex) => (
             <button key={choice} type="button" aria-pressed={selected === choiceIndex} onClick={() => updateGuest((current) => {

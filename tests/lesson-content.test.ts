@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 
 import { checkSentenceOrdering } from "@/lib/sentence-ordering";
 import { isQuestionReadyForSession } from "@/lib/lesson-session";
-import { listLessonChapters, loadLessonLevel } from "@/content/lesson-reader";
+import { lessonConceptNames } from "@/lib/lesson-concepts";
+import { lessonConceptIds } from "@/content/lesson-schema";
+import { listLessonChapters, loadLessons, loadLessonLevel } from "@/content/lesson-reader";
 import { loadPracticeContent } from "@/content/practice-reader";
 import { loadStoryForLesson } from "@/content/story-reader";
 
@@ -60,6 +62,15 @@ describe("materi konbini", () => {
     const serialized = JSON.stringify(questions);
     expect(serialized).not.toMatch(/ば|たら|てもらう|までに|ことができます/);
     expect(serialized).not.toMatch(/買える|行ける|読める|食べられる|見られる|来られる/);
+  });
+
+  it("memberi nama yang enak dibaca untuk setiap concept id materi", () => {
+    for (const item of loadLessons("n5")) {
+      const names = lessonConceptNames(item);
+      const unnamed = [...lessonConceptIds(item)].filter((id) => !names[id]?.trim());
+      expect(unnamed, `Konsep tanpa nama di ${item.id}`).toEqual([]);
+    }
+    expect(lessonConceptNames(lesson)["fukuro-response"]).toBe("menjawab tawaran kantong");
   });
 
   it("memeriksa seluruh permutasi susun kalimat dan menahan soal tanpa audio", () => {

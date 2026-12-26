@@ -1,4 +1,4 @@
-import { brand } from "@/config/brand";
+import { brand, contactEmailAvailable } from "@/config/brand";
 
 export const metadata = { title: "Privasi" };
 
@@ -15,6 +15,6 @@ export default function PrivacyPage() {
     <p>Hapus akun menghapus progres, laporan, sesi simulasi yang dibuat saat login, kode email, dan batas laju email jangka pendek. Satu baris batas verifikasi harian berbentuk HMAC email dapat disisakan untuk mencegah penyalahgunaan; baris itu memenuhi syarat dihapus setelah jendelanya berusia 48 jam. Sesi login kedaluwarsa, kode email yang sudah kedaluwarsa lebih dari 24 jam, dan jendela batas laju yang sudah berusia lebih dari 48 jam dibersihkan dengan perintah <code>npm run db:cleanup</code>.</p>
     <p>Tab Aku menyediakan unduhan data JSON, keluar, keluar dari semua perangkat, dan hapus akun. Simulasi memakai cookie tamu acak agar jawaban, waktu, dan jumlah putar audio dapat disimpan di server. File audio simulasi tidak disajikan sebagai file publik.</p>
     <p>Riwayat simulasi tamu hanya ada di perangkat. Riwayat simulasi akun diambil dari server setelah dikumpulkan, termasuk saat waktu habis, sehingga tetap tersedia setelah login di perangkat lain. Unduhan akun memuat waktu, jawaban, dan hasil simulasi tanpa ID sesi, owner_id, atau hash. Keluar, keluar dari semua perangkat, dan hapus akun menghapus cookie simulasi di perangkat ini. Sesi simulasi milik akun juga memeriksa pemilik akun di server, bukan hanya cookie lama.</p>
-    <p>Pertanyaan privasi dapat dikirim ke <a className="text-action underline" href={`mailto:${brand.contactEmail}`}>{brand.contactEmail}</a>.</p>
+    {contactEmailAvailable ? <p>Pertanyaan privasi dapat dikirim ke <a className="text-action underline" href={`mailto:${brand.contactEmail}`}>{brand.contactEmail}</a>.</p> : null}
   </article>;
 }

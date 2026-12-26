@@ -208,6 +208,7 @@ function canAppendTypeRun(current: Question[], candidate: Question[]): boolean {
 
 function arrangeUnits(units: QuestionUnit[], seed: string): Question[] | null {
   if (units.length === 0) return null;
+  if (units.some((unit) => hasTypeRunOverTwo(unit.questions))) return null;
   const easyFirst = shuffleWithSeed(units, `${seed}:mudah`).sort(
     (left, right) => left.minimumDifficulty - right.minimumDifficulty,
   );

@@ -106,4 +106,13 @@ describe("komponen Furigana", () => {
     expect(html).not.toContain("[[");
     expect(html).not.toContain("]]");
   });
+
+  it("menjaga setiap garis kosong sebagai satu unit yang tidak terpotong", () => {
+    const html = renderToStaticMarkup(
+      <Furigana text="おにぎり ＿＿＿ ください。 ___" enabled={false} />,
+    );
+    expect(html.match(/data-sentence-blank/g)).toHaveLength(2);
+    expect(html).toContain('data-sentence-blank="true" class="inline-block whitespace-nowrap">＿＿＿</span>');
+    expect(html).toContain('data-sentence-blank="true" class="inline-block whitespace-nowrap">___</span>');
+  });
 });

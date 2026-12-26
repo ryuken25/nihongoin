@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { Button } from "@/components/Button";
 import type { TapSentenceActivity, WordPairActivity } from "@/lib/light-activities";
+import { sentenceFromTokenOrder } from "@/lib/practice-display";
 
 export function TapSentenceInput({
   activity,
@@ -16,7 +17,7 @@ export function TapSentenceInput({
   disabled: boolean;
   onChange: (order: number[]) => void;
 }) {
-  const sentence = value.map((choiceIndex) => activity.tokens.find((token) => token.choiceIndex === choiceIndex)?.text ?? "").join(" ");
+  const sentence = sentenceFromTokenOrder(activity, value);
   return (
     <div className="flex min-w-0 flex-col gap-4">
       <div className="min-h-14 border-y border-line py-3" aria-live="polite" aria-label="Susunan kalimatmu">

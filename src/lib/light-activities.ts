@@ -94,7 +94,7 @@ export function buildTapSentenceActivities(
       kind: "tap_sentence" as const,
       id: `${question.id}/susun-ketuk`,
       sourceQuestionId: question.id,
-      prompt: "Ketuk potongan kata sesuai urutan kalimat yang benar.",
+      prompt: "Susun potongan katanya jadi kalimat yang benar.",
       tokens: shuffleWithSeed(
         question.choices.map((choice, choiceIndex) => ({
           id: `${question.id}:token-${choiceIndex}`,

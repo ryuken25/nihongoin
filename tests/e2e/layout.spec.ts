@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 import {
   expectNoHorizontalOverflow,
   finishFirstPractice,
+  seedCompletedGuest,
 } from "./helpers";
 
 for (const width of [360, 1280]) {
@@ -71,12 +72,15 @@ for (const width of [360, 1280]) {
         await page.goto(path);
         await expect(page.getByRole("heading", { name: heading })).toBeVisible();
         await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+        await expect(page.locator("footer")).toBeVisible();
+        await expect(page.getByText("Ada masukan?", { exact: false })).toHaveCount(0);
         await expectNoHorizontalOverflow(page);
       }
 
       await page.goto("/latihan");
       await page.getByRole("button", { name: "Mulai latihan" }).click();
       await expect(page.getByRole("button", { name: "Cek jawaban" })).toBeVisible();
+      await expect(page.locator("footer")).toHaveCount(0);
       await expectNoHorizontalOverflow(page);
       await page.locator('[role="group"][aria-label="Pilihan jawaban"] button').first().click();
       await page.getByRole("button", { name: "Cek jawaban" }).click();
@@ -85,3 +89,49 @@ for (const width of [360, 1280]) {
     });
   }
 }
+
+test("footer hanya ada di halaman utama, Tentang, dan Privasi tanpa kontak contoh", async ({ page }) => {
+  await seedCompletedGuest(page);
+  for (const path of ["/tentang", "/privasi"]) {
+    await page.goto(path);
+    await expect(page.locator("footer")).toBeVisible();
+  }
+  await expect(page.locator("body")).not.toContainText("Ada masukan?");
+  await expect(page.locator("body")).not.toContainText("halo@nihongoin.example");
+  await expect(page.locator("body")).not.toContainText("Pertanyaan privasi dapat dikirim");
+
+  await page.goto("/belajar/n5/baru-sampai/belanja-konbini");
+  await expect(page.getByRole("heading", { name: "Belanja di konbini" })).toBeVisible();
+  await expect(page.locator("footer")).toHaveCount(0);
+  await page.getByRole("button", { name: "Baca materi dulu" }).click();
+  await expect(page.getByRole("button", { name: "Keluar dari materi" })).toBeVisible();
+  await expect(page.locator("footer")).toHaveCount(0);
+});
+
+test("garis kosong tetap utuh pada lebar ponsel", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await seedCompletedGuest(page, {
+    activeSession: {
+      id: "garis-kosong",
+      seed: "garis-kosong",
+      exam: "n5",
+      questionIds: ["n5-konbini-001"],
+      currentIndex: 0,
+      answers: {},
+      startedAt: "2026-01-10T08:00:00.000Z",
+      firstPractice: false,
+    },
+  });
+  await page.goto("/latihan/sesi");
+  const blanks = page.locator("[data-sentence-blank]");
+  await expect(blanks.first()).toBeVisible();
+  for (const blank of await blanks.all()) {
+    await expect(blank).toHaveCSS("white-space", "nowrap");
+    await expect(blank).toHaveCSS("display", "inline-block");
+    expect(await blank.evaluate((element) => {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      return range.getClientRects().length;
+    })).toBe(1);
+  }
+});

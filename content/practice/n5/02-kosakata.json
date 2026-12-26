@@ -22,7 +22,7 @@
       }
     ],
     "answerIndex": 1,
-    "translation": "Karena demam, hari ini saya tidak masuk kerja. Pilih satu kata yang tepat untuk bagian kosong.",
+    "translation": "Karena demam, hari ini saya tidak masuk kerja.",
     "explanation": "「会社を休みます」 dipakai kalau nggak masuk kerja, misalnya karena demam. を setelah 会社 adalah penanda perusahaan yang diliburkan.",
     "whyWrong": [
       {
@@ -77,7 +77,7 @@
       }
     ],
     "answerIndex": 3,
-    "translation": "Di toko buah, saya berkata kepada penjaga toko, 'Tolong tiga apel.' Pilih satu kata yang tepat untuk bagian kosong.",
+    "translation": "Di toko buah, saya berkata kepada penjaga toko, 'Tolong tiga apel.'",
     "explanation": "「三つください」（みっつください） dipakai buat meminta tiga buah. Jadi, 「りんごを三つください」 berarti tolong tiga apel.",
     "whyWrong": [
       {
@@ -132,7 +132,7 @@
       }
     ],
     "answerIndex": 2,
-    "translation": "Pilih kalimat yang bermakna sama dengan 'Kalimat ini tidak sulit'.",
+    "translation": "Kalimat ini tidak sulit.",
     "explanation": "「難しくありません」（むずかしくありません） berarti tidak sulit. 「易しい」（やさしい） adalah kebalikan 難しい, jadi maknanya sama di sini.",
     "whyWrong": [
       {
@@ -187,7 +187,7 @@
       }
     ],
     "answerIndex": 0,
-    "translation": "Karena saya akan memasak, saya memotong wortel menjadi kecil-kecil. Pilih satu kata yang tepat untuk bagian kosong.",
+    "translation": "Karena saya akan memasak, saya memotong wortel menjadi kecil-kecil.",
     "explanation": "「小さく切ります」（ちいさくきります） berarti memotong jadi kecil-kecil. Kata 「小さく」（ちいさく） yang memberi tahu ukuran hasilnya.",
     "whyWrong": [
       {
@@ -242,7 +242,7 @@
       }
     ],
     "answerIndex": 3,
-    "translation": "Karena kamar masih gelap, saya menyalakan lampu. Pilih satu kata yang tepat untuk bagian kosong.",
+    "translation": "Karena kamar masih gelap, saya menyalakan lampu.",
     "explanation": "Kamar masih gelap, jadi lampunya perlu dinyalakan. Polanya 「電気をつけます」（でんきをつけます）.",
     "whyWrong": [
       {
@@ -297,7 +297,7 @@
       }
     ],
     "answerIndex": 1,
-    "translation": "Karena orang di kamar sebelah sedang tidur, saya mengecilkan suara radio. Pilih satu kata yang tepat untuk bagian kosong.",
+    "translation": "Karena orang di kamar sebelah sedang tidur, saya mengecilkan suara radio.",
     "explanation": "Orang di sebelah sedang tidur, jadi suara radionya perlu dikecilkan. 「音を小さくします」（おとをちいさくします） berarti mengecilkan suara.",
     "whyWrong": [
       {
@@ -352,7 +352,7 @@
       }
     ],
     "answerIndex": 2,
-    "translation": "Saya menunggu di sini sampai kereta datang. Pilih satu kata yang tepat untuk bagian kosong.",
+    "translation": "Saya menunggu di sini sampai kereta datang.",
     "explanation": "「来るまで」（くるまで） berarti sampai datang. Jadi, kegiatannya 「待ちます」（まちます） atau menunggu sampai kereta tiba.",
     "whyWrong": [
       {
@@ -407,7 +407,7 @@
       }
     ],
     "answerIndex": 0,
-    "translation": "Pilih kalimat yang bermakna sama dengan 'Itu mobil'.",
+    "translation": "Itu mobil.",
     "explanation": "「自動車」（じどうしゃ） dan 「車」（くるま） sama-sama bisa berarti mobil. Pilihan lain beda jenis kendaraannya.",
     "whyWrong": [
       {
@@ -462,7 +462,7 @@
       }
     ],
     "answerIndex": 3,
-    "translation": "Pilih kalimat yang bermakna sama dengan 'Semua anggota keluarga saya memakai kacamata'.",
+    "translation": "Semua anggota keluarga saya memakai kacamata.",
     "explanation": "「みんな眼鏡（めがね）をかけています」 berarti semua anggota memakai kacamata. Simpelnya, nggak ada satu pun anggota yang nggak berkacamata.",
     "whyWrong": [
       {

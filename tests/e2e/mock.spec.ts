@@ -25,6 +25,7 @@ async function openMock(page: Page, exam: "n5" | "jft") {
   await page.getByRole("button", { name: "Mulai simulasi mini" }).click();
   await page.getByRole("button", { name: "Mulai simulasi", exact: true }).click();
   await expect(page.getByText("Tersimpan di server", { exact: true })).toBeVisible();
+  await expect(page.locator("footer")).toHaveCount(0);
 }
 
 async function choose(page: Page, answerIndex: number | null) {

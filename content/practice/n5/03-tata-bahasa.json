@@ -22,7 +22,7 @@
       }
     ],
     "answerIndex": 0,
-    "translation": "Kemarin saya menonton film bersama teman. Pilih satu kata yang tepat untuk bagian kosong.",
+    "translation": "Kemarin saya menonton film bersama teman.",
     "explanation": "Lihat 友達 sebelum bagian kosong: dia orang yang diajak menonton, jadi pakai と. Pola orang と kegiatan berarti melakukan kegiatan bersama.",
     "whyWrong": [
       {
@@ -77,7 +77,7 @@
       }
     ],
     "answerIndex": 1,
-    "translation": "Pada hari Minggu saya antara lain membaca buku dan mendengarkan musik. Pilih satu kata yang tepat untuk bagian kosong.",
+    "translation": "Pada hari Minggu saya antara lain membaca buku dan mendengarkan musik.",
     "explanation": "Ada 読んだり sebelum koma, jadi pasangannya adalah 聞いたり. Pola ～たり、～たりします dipakai untuk menyebut contoh kegiatan.",
     "whyWrong": [
       {
@@ -132,7 +132,7 @@
       }
     ],
     "answerIndex": 1,
-    "translation": "Saya makan kue buatan ibu. Pilih potongan yang masuk pada tanda bintang.",
+    "translation": "Saya makan kue buatan ibu.",
     "explanation": "Hasil susunannya adalah 私は母が作ったケーキを食べました。私は menjadi topik di awal, 母が作った menerangkan ケーキ, lalu ケーキを diikuti 食べました.",
     "whyWrong": [
       {
@@ -220,7 +220,7 @@
       }
     ],
     "answerIndex": 2,
-    "translation": "Ibu membeli roti di toko roti depan stasiun. Pilih satu kata yang tepat untuk bagian kosong.",
+    "translation": "Ibu membeli roti di toko roti depan stasiun.",
     "explanation": "Kata 買います berarti 'membeli', jadi tempat kegiatannya pakai で. Hasilnya パン屋でパンを買います, 'membeli roti di toko roti'.",
     "whyWrong": [
       {
@@ -275,7 +275,7 @@
       }
     ],
     "answerIndex": 3,
-    "translation": "Tas ini ringan. Tas itu juga ringan. Pilih satu kata yang tepat untuk bagian kosong.",
+    "translation": "Tas ini ringan. Tas itu juga ringan.",
     "explanation": "Tas kedua punya sifat yang sama dengan tas pertama, jadi petunjuknya adalah 'juga'. Pakai も: あのかばんも軽いです.",
     "whyWrong": [
       {
@@ -330,7 +330,7 @@
       }
     ],
     "answerIndex": 0,
-    "translation": "Permisi, bolehkah saya memakai ponsel di ruangan ini? Pilih satu kata yang tepat untuk bagian kosong.",
+    "translation": "Permisi, bolehkah saya memakai ponsel di ruangan ini?",
     "explanation": "Akhir いいですか adalah petunjuk untuk meminta izin lewat pola ～てもいいですか. Jadi, 使っても menghasilkan 使ってもいいですか, 'bolehkah memakai'.",
     "whyWrong": [
       {
@@ -385,7 +385,7 @@
       }
     ],
     "answerIndex": 1,
-    "translation": "Karena cuaca buruk saat perjalanan minggu lalu, saya tidak terlalu menikmatinya. Pilih satu kata yang tepat untuk bagian kosong.",
+    "translation": "Karena cuaca buruk saat perjalanan minggu lalu, saya tidak terlalu menikmatinya.",
     "explanation": "Perhatikan あまり dan 先週: jawabannya harus negatif dan lampau. Karena itu, pakai 楽しくありませんでした.",
     "whyWrong": [
       {
@@ -440,7 +440,7 @@
       }
     ],
     "answerIndex": 2,
-    "translation": "Sato sedang menyiram bunga di taman sekarang. Pilih satu kata yang tepat untuk bagian kosong.",
+    "translation": "Sato sedang menyiram bunga di taman sekarang.",
     "explanation": "Karena ada 今, kegiatan menyiramnya sedang berlangsung dan perlu ～ています. Bentuk te やって harus diikuti います.",
     "whyWrong": [
       {
@@ -495,7 +495,7 @@
       }
     ],
     "answerIndex": 3,
-    "translation": "Saya pernah minum teh Jepang. Pilih potongan yang masuk pada tanda bintang.",
+    "translation": "Saya pernah minum teh Jepang.",
     "explanation": "Susunan yang benar adalah 私は日本のお茶を飲んだことがあります。日本のお茶を dipakai sebelum 飲んだ, lalu 飲んだ menempel pada ことがあります untuk makna 'pernah minum'.",
     "whyWrong": [
       {
@@ -583,7 +583,7 @@
       }
     ],
     "answerIndex": 2,
-    "translation": "Setelah keluar dari sekolah, saya pulang ke rumah. Pilih potongan yang masuk pada tanda bintang.",
+    "translation": "Setelah keluar dari sekolah, saya pulang ke rumah.",
     "explanation": "Urutan potongannya menghasilkan 私は学校を出てから家へ帰ります。学校を出てから berarti 'setelah keluar dari sekolah', lalu 家へ帰ります menjadi kegiatan utama.",
     "whyWrong": [
       {
@@ -671,7 +671,7 @@
       }
     ],
     "answerIndex": 1,
-    "translation": "Kereta lebih cepat daripada bus. Pilih potongan yang masuk pada tanda bintang.",
+    "translation": "Kereta lebih cepat daripada bus.",
     "explanation": "Untuk perbandingan ini, kalimat lengkapnya adalah 電車のほうがバスより速いです。バスより adalah pembandingnya, lalu 速いです menutup kalimat.",
     "whyWrong": [
       {

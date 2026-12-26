@@ -347,7 +347,7 @@
       }
     ],
     "answerIndex": 2,
-    "translation": "Pilih balasan yang tepat untuk permintaan agar berbicara lebih pelan.",
+    "translation": "Tolong bicara sedikit lebih pelan.",
     "explanation": "Tangkap dulu bahwa もう少しゆっくり話してください adalah permintaan untuk berbicara lebih pelan. Balasan yang pas cukup mengatakan bahwa kamu mengerti.",
     "whyWrong": [
       {
@@ -403,7 +403,7 @@
       }
     ],
     "answerIndex": 0,
-    "translation": "Pilih balasan yang tepat untuk pertanyaan tentang izin memotret di sini.",
+    "translation": "Bolehkah saya memotret di sini?",
     "explanation": "てもいいですか dipakai untuk meminta izin. Di sini jawabannya justru larangan, yaitu ここではとってはいけません.",
     "whyWrong": [
       {
@@ -459,7 +459,7 @@
       }
     ],
     "answerIndex": 1,
-    "translation": "Pilih balasan yang tepat untuk pertanyaan tentang kesibukan sekarang.",
+    "translation": "Apakah kamu sibuk sekarang?",
     "explanation": "Kata 今 membatasi pertanyaannya pada keadaan sekarang. いいえ、ひまです menjawab bahwa penutur sedang tidak sibuk.",
     "whyWrong": [
       {
@@ -515,7 +515,7 @@
       }
     ],
     "answerIndex": 2,
-    "translation": "Pilih balasan yang tepat untuk pertanyaan tentang pemilik mantel.",
+    "translation": "Apakah mantel ini milikmu?",
     "explanation": "Pertanyaan あなたのですか menanyakan siapa pemiliknya, bukan warna atau tempatnya. 姉のです berarti mantel itu milik kakak perempuan.",
     "whyWrong": [
       {

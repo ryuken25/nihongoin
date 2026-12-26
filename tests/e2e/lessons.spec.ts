@@ -3,6 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { loadLessonLevel } from "@/content/lesson-reader";
 import { loadPracticeContent } from "@/content/practice-reader";
 import type { Question } from "@/content/schema";
+import type { ActiveSession } from "@/lib/guest";
 import {
   activateWithKeyboard,
   expectNoHorizontalOverflow,
@@ -20,11 +21,38 @@ async function openLevel(page: Page) {
   await page.getByRole("link", { name: /Belanja di konbini/ }).click();
   await expect(page).toHaveURL(new RegExp(`${levelPath}$`));
   await expect(page.getByRole("heading", { name: lesson.title, exact: true })).toBeVisible();
+  await expect(page.locator("footer")).toHaveCount(0);
 }
 
 async function startLevelPractice(page: Page) {
   await openLevel(page);
   await page.getByRole("button", { name: "Langsung latihan" }).click();
+  await expect(page.locator("[data-question-id]")).toBeVisible();
+  await expect(page.locator("[data-session-mode]")).toHaveAttribute("data-session-mode", "level");
+}
+
+function seededLevelSession(questionIds: string[], seed: string): ActiveSession {
+  return {
+    id: `sesi-${seed}`,
+    seed,
+    exam: "n5",
+    questionIds,
+    currentIndex: 0,
+    answers: {},
+    startedAt: "2026-01-10T08:00:00.000Z",
+    firstPractice: false,
+    mode: "level",
+    lessonId: lesson.id,
+    retryQueuedIds: [],
+    retryAnswers: {},
+    usedReactionIds: [],
+    storyReactions: {},
+  };
+}
+
+async function startSeededLevelPractice(page: Page, questionIds: string[], seed: string) {
+  await seedCompletedGuest(page, { activeSession: seededLevelSession(questionIds, seed) });
+  await page.goto("/latihan/sesi");
   await expect(page.locator("[data-question-id]")).toBeVisible();
   await expect(page.locator("[data-session-mode]")).toHaveAttribute("data-session-mode", "level");
 }
@@ -173,7 +201,8 @@ test("materi dari pembahasan kembali ke soal dan tautan semula", async ({ page }
   await startLevelPractice(page);
   const questionId = await page.locator("[data-question-id]").getAttribute("data-question-id");
   await answerCurrent(page, false);
-  await expect(page.locator('img[src="/lulu/review.webp"]')).toBeVisible();
+  await expect(page.locator('img[src="/lulu/review.webp"]')).toHaveCount(0);
+  await expect(page.getByRole("dialog", { name: "Pembahasan" }).locator('img[src^="/pemeran/"]')).toBeVisible();
   const link = page.getByRole("button", { name: "Lihat lagi materinya" });
   await link.click();
   const dialog = page.getByRole("dialog", { name: "Materi terkait" });
@@ -184,6 +213,99 @@ test("materi dari pembahasan kembali ke soal dan tautan semula", async ({ page }
   await expect(page.getByRole("dialog", { name: "Pembahasan" })).toBeVisible();
   await expect(link).toBeFocused();
   await expect(page.locator("[data-question-id]")).toHaveAttribute("data-question-id", questionId!);
+});
+
+test("pembahasan pilihan biasa memperlihatkan alasan tanpa menggulir di ponsel", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await startSeededLevelPractice(page, ["n5-konbini-001"], "alasan-ponsel");
+  await answerCurrent(page, false);
+  const panel = page.getByRole("dialog", { name: "Pembahasan" });
+  const reason = panel.locator("[data-explanation]");
+  await expect(reason.getByRole("heading", { name: "Alasan" })).toBeVisible();
+  const fits = await reason.evaluate((element) => {
+    const scroll = element.closest("[data-panel-scroll]");
+    if (!scroll) return false;
+    const reasonRect = element.getBoundingClientRect();
+    const scrollRect = scroll.getBoundingClientRect();
+    return scroll.scrollTop === 0 && reasonRect.top >= scrollRect.top && reasonRect.bottom <= scrollRect.bottom + 1;
+  });
+  expect(fits).toBe(true);
+});
+
+test("hasil memakai nama konsep yang enak dibaca", async ({ page }) => {
+  test.setTimeout(120000);
+  await startSeededLevelPractice(page, ["n5-konbini-001", "n5-konbini-002", "n5-konbini-011"], "nama-konsep");
+  let answeredWrong = false;
+  for (let guard = 0; guard < 12; guard += 1) {
+    if (await page.locator("[data-session-result]").count()) break;
+    const id = await page.locator("[data-question-id]").getAttribute("data-question-id");
+    const wrong = id === "n5-konbini-011" && !answeredWrong;
+    if (wrong) answeredWrong = true;
+    await answerCurrent(page, !wrong);
+    await continueAfterAnswer(page, false);
+  }
+  await expect(page.locator("[data-session-result]")).toBeVisible();
+  expect(answeredWrong).toBe(true);
+  const review = page.getByRole("heading", { name: "Bagian yang perlu diulang" }).locator("..");
+  await expect(review).toContainText("menjawab tawaran kantong");
+  await expect(review).not.toContainText("fukuro response");
+  await expect(review).not.toContainText("fukuro-response");
+});
+
+test("soal utama dan ulangan memakai penomoran sendiri dengan progres yang tidak mundur", async ({ page }) => {
+  test.setTimeout(120000);
+  await startLevelPractice(page);
+  const progress = page.getByRole("progressbar", { name: "Progres sesi latihan" });
+  let previousValue = 0;
+  for (let index = 0; index < 2; index += 1) {
+    await answerCurrent(page, false);
+    await expect(progress).toHaveAttribute("aria-valuemax", "10");
+    const currentValue = Number(await progress.getAttribute("aria-valuenow"));
+    expect(currentValue).toBeGreaterThanOrEqual(previousValue);
+    previousValue = currentValue;
+    await continueAfterAnswer(page, false);
+    await expect(page.getByText(`Soal ${index + 2} dari 10`, { exact: true })).toBeVisible();
+    await expect(page.getByText(`Soal ${index + 2} dari 11`, { exact: true })).toHaveCount(0);
+  }
+
+  const retryLabels: string[] = [];
+  for (let guard = 0; guard < 15; guard += 1) {
+    if (await page.locator("[data-session-result]").count()) break;
+    if (await page.getByText("Ulangan di sesi ini", { exact: true }).count()) {
+      retryLabels.push(await page.getByText(/^Ulangan \d+ dari \d+$/).innerText());
+    }
+    await answerCurrent(page, true);
+    await expect(progress).toHaveAttribute("aria-valuemax", "10");
+    const currentValue = Number(await progress.getAttribute("aria-valuenow"));
+    expect(currentValue).toBeGreaterThanOrEqual(previousValue);
+    previousValue = currentValue;
+    await continueAfterAnswer(page, false);
+  }
+  await expect(page.locator("[data-session-result]")).toBeVisible();
+  expect(retryLabels).toEqual(["Ulangan 1 dari 2", "Ulangan 2 dari 2"]);
+});
+
+test("susun ketuk memakai perintah khusus dan kalimat tanpa spasi atau tanda baca ganda", async ({ page }) => {
+  test.setTimeout(120000);
+  await startSeededLevelPractice(page, ["n5-konbini-007"], "susun-ketuk");
+  const question = questionMap.get("n5-konbini-007");
+  if (!question || question.type !== "sentence_ordering") throw new Error("Soal susun ketuk tidak dikenal");
+  await expect(page.getByRole("heading", { name: "Susun potongan katanya jadi kalimat yang benar.", exact: true })).toBeVisible();
+  await expect(page.getByText(/Bintang ★ ada di posisi/)).toHaveCount(0);
+  await expect(page.locator("h1")).not.toContainText("＿＿");
+
+  const commaIndex = question.choices.findIndex((choice) => choice.text?.endsWith("、"));
+  expect(commaIndex).toBeGreaterThanOrEqual(0);
+  const wrongOrder = [...question.correctOrder.filter((index) => index !== commaIndex), commaIndex];
+  await chooseTokens(page, question, wrongOrder, false);
+  const composed = wrongOrder.map((index) => question.choices[index]!.text).join("");
+  await expect(page.getByLabel("Susunan kalimatmu")).toHaveText(composed);
+  await page.getByRole("button", { name: "Cek jawaban", exact: true }).click();
+  const panel = page.getByRole("dialog", { name: "Pembahasan" });
+  await expect(panel).toContainText(composed);
+  await expect(panel).not.toContainText("、.");
+  const correctSentence = question.correctOrder.map((index) => question.choices[index]!.text).join("");
+  await expect(panel).toContainText(correctSentence);
 });
 
 test("latihan acak mengulang jawaban salah sekali dan hasilnya tetap sepuluh soal", async ({ page }) => {
