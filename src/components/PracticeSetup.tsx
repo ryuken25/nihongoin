@@ -8,7 +8,8 @@ import { Button } from "@/components/Button";
 import { useGuest } from "@/components/GuestProvider";
 import { EXAM_INFO, QUESTION_TYPE_META, practiceQuotas, timedSections, type ExamId, type QuestionType } from "@/config/exams";
 import type { Question } from "@/content/schema";
-import { makeActiveSession, selectPracticeQuestions } from "@/lib/practice";
+import { createSessionSeed, makeActiveSession, selectPracticeQuestions } from "@/lib/practice";
+import { toLocalDateKey } from "@/lib/review";
 
 export function PracticeSetup({ questions }: { questions: Question[] }) {
   const { state } = useGuest();
@@ -21,17 +22,23 @@ function PracticeSetupForm({ questions, exam }: { questions: Question[]; exam: E
   const [section, setSection] = useState("all");
   const [type, setType] = useState("all");
   const [count, setCount] = useState(5);
+  const [seed] = useState(createSessionSeed);
+  const todayKey = toLocalDateKey(new Date());
 
   const selected = useMemo(() => selectPracticeQuestions(questions, {
     exam,
     count,
     section: section === "all" ? undefined : section,
     type: type === "all" ? undefined : (type as QuestionType),
-  }), [count, exam, questions, section, type]);
+    seed,
+    todayKey,
+    reviews: state.reviews,
+    lastAnsweredAt: state.lastAnsweredAt,
+  }), [count, exam, questions, section, type, seed, todayKey, state.reviews, state.lastAnsweredAt]);
   const types = Object.entries(practiceQuotas[exam]).filter(([, quota]) => (quota ?? 0) > 0);
 
   function start() {
-    const session = makeActiveSession(selected, exam);
+    const session = makeActiveSession(selected, exam, false, seed);
     if (!session) return;
     updateGuest((current) => ({ ...current, activeSession: session }));
     router.push("/latihan/sesi");

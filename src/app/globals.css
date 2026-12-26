@@ -13,6 +13,8 @@
   --c-accent: #f26b3a;
   --c-correct: #1f7a4d;
   --c-wrong: #b92f27;
+  --c-overlay: rgb(7 11 23 / 0.62);
+  --c-hanamaru: #d14b43;
   color-scheme: light;
 }
 
@@ -26,6 +28,8 @@
   --c-accent: #f26b3a;
   --c-correct: #5bc793;
   --c-wrong: #f08a80;
+  --c-overlay: rgb(3 6 16 / 0.7);
+  --c-hanamaru: #f27a70;
   color-scheme: dark;
 }
 
@@ -39,6 +43,8 @@
   --color-accent: var(--c-accent);
   --color-correct: var(--c-correct);
   --color-wrong: var(--c-wrong);
+  --color-overlay: var(--c-overlay);
+  --color-hanamaru: var(--c-hanamaru);
   --radius-card: 10px;
   --font-display: var(--font-mplus), "M PLUS Rounded 1c", sans-serif;
   --font-sans: var(--font-noto), "Noto Sans JP", sans-serif;

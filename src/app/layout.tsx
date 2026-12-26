@@ -39,8 +39,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <GuestProvider>
           <div className="flex min-h-dvh min-w-0 flex-1 flex-col">
             <main className="min-w-0 flex-1">{children}</main>
-            <footer className="border-t border-line bg-surface px-4 py-5 text-sm text-ink/70">
-              <div className="mx-auto flex w-full max-w-3xl flex-col gap-2">
+            <footer className="border-t border-line bg-surface py-5 text-sm text-ink/70">
+              <div className="mx-auto flex w-full max-w-3xl flex-col gap-2 px-4">
                 <p className="break-words">
                   {brand.name} tidak terafiliasi dengan Japan Foundation atau
                   JEES.

@@ -12,6 +12,7 @@ interface BottomPanelProps {
   children: ReactNode;
   inline?: boolean;
   className?: string;
+  onHeightChange?: (height: number) => void;
 }
 
 export function BottomPanel({
@@ -21,6 +22,7 @@ export function BottomPanel({
   children,
   inline = false,
   className,
+  onHeightChange,
 }: BottomPanelProps) {
   const titleId = useId();
   const panelRef = useRef<HTMLElement>(null);
@@ -66,6 +68,23 @@ export function BottomPanel({
       previous?.focus();
     };
   }, [open, inline, onClose]);
+
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!open || inline || !panel) {
+      onHeightChange?.(0);
+      return;
+    }
+
+    const reportHeight = () => onHeightChange?.(panel.getBoundingClientRect().height);
+    reportHeight();
+    const observer = new ResizeObserver(reportHeight);
+    observer.observe(panel);
+    return () => {
+      observer.disconnect();
+      onHeightChange?.(0);
+    };
+  }, [inline, onHeightChange, open]);
 
   if (!open) {
     return null;
@@ -115,12 +134,13 @@ export function BottomPanel({
         <button
           type="button"
           aria-label="Tutup panel"
+          data-panel-overlay
           tabIndex={-1}
           onClick={onClose}
-          className="absolute inset-0 bg-ink/40"
+          className="absolute inset-0 bg-overlay"
         />
       ) : (
-        <div aria-hidden className="absolute inset-0 bg-ink/40" />
+        <div aria-hidden data-panel-overlay className="absolute inset-0 bg-overlay" />
       )}
       <section
         ref={panelRef}
@@ -129,7 +149,7 @@ export function BottomPanel({
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
         className={cn(
-          "relative max-h-[85dvh] w-full max-w-2xl overflow-y-auto rounded-t-[10px] border border-b-0 border-line bg-surface p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-ink focus:outline-none",
+          "relative max-h-[60dvh] w-full max-w-2xl overflow-y-auto rounded-t-[10px] border border-b-0 border-line bg-surface p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-ink focus:outline-none",
           className,
         )}
       >

@@ -74,3 +74,63 @@ test("audio development memakai penanda dan inisial tanpa transkrip sebelum dice
   await page.getByRole("button", { name: "Lihat hasil" }).click();
   await expect(page.getByRole("heading", { name: /dari 1 benar/ })).toBeVisible();
 });
+
+test("status simpan menunggu adanya progres", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByText("Progres tersimpan", { exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "Mulai belajar" }).click();
+  await waitForProgressSaved(page);
+});
+
+test("panel memperlihatkan pilihan dan kedua jawaban saat salah", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await startBasicOnboarding(page);
+  const progress = page.getByRole("progressbar", { name: "Progres sesi latihan" });
+  await expect(progress).toHaveAttribute("aria-valuenow", "0");
+  await expect(page.locator("[data-genkouyoushi]")).toBeVisible();
+
+  const choices = page.locator('[role="group"][aria-label="Pilihan jawaban"] button');
+  await choices.nth(1).click();
+  await page.getByRole("button", { name: "Cek jawaban" }).click();
+  const panel = page.getByRole("dialog", { name: "Pembahasan" });
+  await expect(panel).toBeVisible();
+  await expect(panel).toContainText("Belum tepat. Yang benar まいあさ.");
+  await expect(panel).toContainText("Jawabanmu まいにち.");
+  await expect(progress).toHaveAttribute("aria-valuenow", "1");
+  await expect.poll(async () => {
+    const choice = await choices.nth(1).boundingBox();
+    const panelBox = await panel.boundingBox();
+    return Boolean(choice && panelBox && choice.y >= 0 && choice.y + choice.height <= panelBox.y);
+  }).toBe(true);
+  await expect.poll(() => panel.evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true);
+
+  const overlay = page.locator("[data-panel-overlay]");
+  await expect(overlay).toHaveCSS("background-color", "rgba(7, 11, 23, 0.62)");
+  await page.evaluate(() => { document.documentElement.dataset.theme = "dark"; });
+  await expect(overlay).toHaveCSS("background-color", "rgba(3, 6, 16, 0.7)");
+});
+
+test("hasil memakai genkouyoushi, hanamaru tinta, dan footer sejajar", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await startBasicOnboarding(page);
+  for (const answerIndex of [0, 2, 1, 0, 0]) {
+    await page.locator('[role="group"][aria-label="Pilihan jawaban"] button').nth(answerIndex).click();
+    await page.getByRole("button", { name: "Cek jawaban" }).click();
+    await page.getByRole("button", { name: /Soal berikutnya|Lihat hasil/ }).click();
+  }
+  await expect(page.getByText("Latihan selesai", { exact: true })).toBeVisible();
+  await expect(page.locator("[data-genkouyoushi]")).toBeVisible();
+  const hanamaru = page.getByRole("img", { name: "Hanamaru" });
+  await expect(hanamaru).toBeVisible();
+  await expect(hanamaru).toHaveAttribute("fill", "none");
+  await expect(hanamaru).toHaveCSS("color", "rgb(209, 75, 67)");
+  await expect(hanamaru.locator("path")).toHaveCount(2);
+  await expect(hanamaru.locator("circle, ellipse")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Kembali ke Belajar" }).click();
+  const heading = await page.getByRole("heading", { name: "Mau belajar apa hari ini?" }).boundingBox();
+  const footerText = await page.getByText(/Nihongoin tidak terafiliasi dengan Japan Foundation/).boundingBox();
+  expect(heading).not.toBeNull();
+  expect(footerText).not.toBeNull();
+  expect(Math.abs(heading!.x - footerText!.x)).toBeLessThanOrEqual(1);
+});

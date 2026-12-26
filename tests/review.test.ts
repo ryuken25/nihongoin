@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   addDaysToDateKey,
+  formatReviewDue,
   isReviewDue,
   scheduleReview,
   toLocalDateKey,
@@ -68,5 +69,12 @@ describe("jadwal ulangan", () => {
     expect(addDaysToDateKey("2025-12-31", 1)).toBe("2026-01-01");
     expect(addDaysToDateKey("2024-02-28", 1)).toBe("2024-02-29");
     expect(addDaysToDateKey("2026-03-08", 1)).toBe("2026-03-09");
+  });
+
+  it("menulis tanggal ulangan dalam bahasa yang ringkas", () => {
+    const now = new Date(2026, 0, 1, 23, 30);
+    expect(formatReviewDue("2026-01-01", now)).toBe("Muncul lagi hari ini");
+    expect(formatReviewDue("2026-01-02", now)).toBe("Muncul lagi besok");
+    expect(formatReviewDue("2026-01-04", now)).toBe("Muncul lagi 3 hari lagi");
   });
 });

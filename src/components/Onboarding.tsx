@@ -15,7 +15,7 @@ import {
 } from "@/config/level-check";
 import type { Question } from "@/content/schema";
 import type { DailyTarget } from "@/lib/guest";
-import { makeActiveSession, selectPracticeQuestions } from "@/lib/practice";
+import { makeActiveSession, selectFirstPracticeQuestions } from "@/lib/practice";
 
 const examChoices: Array<{ id: ExamId | "unknown"; label: string }> = [
   ...EXAM_IDS.map((id) => ({ id, label: EXAM_INFO[id].name })),
@@ -38,7 +38,7 @@ export function Onboarding({ questions }: { questions: Question[] }) {
   }
 
   function startFirstPractice(exam: ExamId) {
-    const selected = selectPracticeQuestions(questions, { exam, count: 5 });
+    const selected = selectFirstPracticeQuestions(questions, exam);
     const session = makeActiveSession(selected, exam, true);
     if (!session) {
       setNotice("Bank soal level ini belum tersedia. Kamu bisa memakai N5 untuk latihan pertama.");

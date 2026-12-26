@@ -22,6 +22,7 @@ export interface SessionAnswer {
 
 export interface ActiveSession {
   id: string;
+  seed: string;
   exam: ExamId;
   questionIds: string[];
   currentIndex: number;
@@ -67,6 +68,7 @@ export interface GuestState {
     theme: Theme;
   };
   reviews: Record<string, ReviewRecord>;
+  lastAnsweredAt: Record<string, string>;
   activity: Record<string, ActivityDay>;
   activeSession: ActiveSession | null;
   completedSessions: CompletedSession[];
@@ -90,6 +92,7 @@ export function createDefaultGuestState(): GuestState {
     },
     settings: { furigana: true, theme: "light" },
     reviews: {},
+    lastAnsweredAt: {},
     activity: {},
     activeSession: null,
     completedSessions: [],
@@ -115,6 +118,11 @@ export function normalizeGuestState(value: unknown): GuestState {
     onboarding: { ...defaults.onboarding, ...candidate.onboarding },
     settings: { ...defaults.settings, ...candidate.settings },
     reviews: candidate.reviews ?? {},
+    lastAnsweredAt: candidate.lastAnsweredAt ?? {},
+    activeSession: candidate.activeSession ? {
+      ...candidate.activeSession,
+      seed: candidate.activeSession.seed ?? candidate.activeSession.id,
+    } : null,
     activity: candidate.activity ?? {},
     completedSessions: candidate.completedSessions ?? [],
     mockHistory: candidate.mockHistory ?? [],

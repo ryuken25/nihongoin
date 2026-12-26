@@ -10,7 +10,7 @@ import { useGuest } from "@/components/GuestProvider";
 import { EXAM_INFO } from "@/config/exams";
 import type { Question } from "@/content/schema";
 import { addDaysToDateKey, isReviewDue, toLocalDateKey } from "@/lib/review";
-import { makeActiveSession, selectPracticeQuestions } from "@/lib/practice";
+import { createSessionSeed, makeActiveSession, selectPracticeQuestions } from "@/lib/practice";
 
 export function HomeDashboard({ questions }: { questions: Question[] }) {
   const router = useRouter();
@@ -30,8 +30,17 @@ export function HomeDashboard({ questions }: { questions: Question[] }) {
   const studyDays = weekDays.filter((day) => (state.activity[day]?.answered ?? 0) > 0).length;
 
   function start(count: number, questionIds?: string[]) {
-    const selected = selectPracticeQuestions(questions, { exam, count, questionIds });
-    const session = makeActiveSession(selected, exam);
+    const seed = createSessionSeed();
+    const selected = selectPracticeQuestions(questions, {
+      exam,
+      count,
+      questionIds,
+      seed,
+      todayKey: today,
+      reviews: state.reviews,
+      lastAnsweredAt: state.lastAnsweredAt,
+    });
+    const session = makeActiveSession(selected, exam, false, seed);
     if (!session) return;
     updateGuest((current) => ({ ...current, activeSession: session }));
     router.push("/latihan/sesi");

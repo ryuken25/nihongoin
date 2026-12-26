@@ -56,3 +56,17 @@ export function scheduleReview(
 export function isReviewDue(review: ReviewRecord, todayKey: string): boolean {
   return review.dueDate <= todayKey;
 }
+
+export function formatReviewDue(
+  dueDate: string,
+  now = new Date(),
+): string {
+  const toUtcDay = (dateKey: string) => {
+    const [year, month, day] = dateKey.split("-").map(Number);
+    return Date.UTC(year!, month! - 1, day!);
+  };
+  const days = Math.round((toUtcDay(dueDate) - toUtcDay(toLocalDateKey(now))) / 86400000);
+  if (days <= 0) return "Muncul lagi hari ini";
+  if (days === 1) return "Muncul lagi besok";
+  return `Muncul lagi ${days} hari lagi`;
+}

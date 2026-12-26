@@ -9,6 +9,7 @@ import { AnswerChoice } from "@/components/AnswerChoice";
 import { BottomPanel } from "@/components/BottomPanel";
 import { Button } from "@/components/Button";
 import { Furigana } from "@/components/Furigana";
+import { Genkouyoushi } from "@/components/Genkouyoushi";
 import { Lulu } from "@/components/Lulu";
 import { PracticeAudio } from "@/components/PracticeAudio";
 import { ProgressBar } from "@/components/ProgressBar";
@@ -27,15 +28,15 @@ interface PracticeSessionProps {
 }
 
 const noFuriganaBeforeAnswer = new Set(["kanji_reading", "kanji_writing", "vocabulary_paraphrase"]);
+const kanjiQuestionTypes = new Set(["kanji_reading", "kanji_writing"]);
 
 function Hanamaru() {
   return (
-    <svg role="img" aria-label="Hanamaru" viewBox="0 0 120 120" className="h-28 w-28 text-correct">
-      <g fill="none" stroke="currentColor" strokeWidth="4">
-        <circle cx="60" cy="60" r="18" />
-        {[0, 60, 120, 180, 240, 300].map((angle) => <ellipse key={angle} cx="60" cy="25" rx="15" ry="22" transform={`rotate(${angle} 60 60)`} />)}
+    <svg role="img" aria-label="Hanamaru" viewBox="0 0 120 120" className="h-28 w-28 text-hanamaru" fill="none">
+      <g stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M61 55 C56 51 49 55 50 62 C51 70 62 73 68 67 C77 58 70 45 59 44 C45 43 37 55 40 68 C43 82 58 88 71 82 C80 78 84 68 81 59" />
+        <path d="M59 17 C67 12 75 20 79 27 C87 24 98 27 99 37 C101 45 94 49 98 57 C105 64 106 74 98 80 C91 85 84 80 80 88 C77 98 68 103 59 98 C51 94 49 88 41 92 C31 97 23 90 24 80 C25 72 18 70 15 63 C11 53 18 45 27 43 C32 41 29 32 35 26 C42 18 50 23 59 17 Z" />
       </g>
-      <path d="m49 60 8 8 16-19" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -51,7 +52,9 @@ export function PracticeSession({ questions, stimuli }: PracticeSessionProps) {
   } | null>(null);
   const [result, setResult] = useState<CompletedSession | null>(null);
   const [resultWrongTypes, setResultWrongTypes] = useState<string[]>([]);
+  const [panelHeight, setPanelHeight] = useState(0);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const choicesRef = useRef<HTMLDivElement>(null);
 
   const sessionQuestions = useMemo(() => {
     if (!session) return [];
@@ -79,12 +82,24 @@ export function PracticeSession({ questions, stimuli }: PracticeSessionProps) {
   const checked = interaction !== null && interaction.questionId === question?.id
     ? interaction.checked
     : Boolean(existingAnswer);
+  const questionId = question?.id;
 
   useEffect(() => {
     if (!loading && !session && !result) {
       router.replace(state.onboarding.step === "first_practice" ? "/" : "/latihan");
     }
   }, [loading, result, router, session, state.onboarding.step]);
+
+  useEffect(() => {
+    if (!checked) return;
+    const frame = requestAnimationFrame(() => {
+      const selectedChoice = choicesRef.current?.querySelector<HTMLElement>('[aria-pressed="true"]');
+      if (!selectedChoice) return;
+      const top = selectedChoice.getBoundingClientRect().top + window.scrollY - 16;
+      window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [checked, panelHeight, questionId]);
 
   if (loading) {
     return <p className="mx-auto max-w-xl px-4 py-10">Memuat sesi…</p>;
@@ -94,8 +109,12 @@ export function PracticeSession({ questions, stimuli }: PracticeSessionProps) {
     const percentage = result.total > 0 ? Math.round((result.correct / result.total) * 100) : 0;
     return (
       <div className="mx-auto flex w-full max-w-xl flex-col items-start gap-5 px-4 py-8">
-        {percentage >= 80 ? <Hanamaru /> : <Lulu scene="hasil" />}
-        <div><p className="text-sm font-medium text-action">Latihan selesai</p><h1 className="mt-1 font-display text-3xl font-bold">{result.correct} dari {result.total} benar</h1><p className="mt-2 text-xl text-ink/75">{percentage}% jawaban benar</p></div>
+        <Genkouyoushi className="w-full p-5">
+          <div className="flex flex-col items-start gap-4">
+            {percentage >= 80 ? <Hanamaru /> : <Lulu scene="hasil" />}
+            <div><p className="text-sm font-medium text-action">Latihan selesai</p><h1 className="mt-1 font-display text-3xl font-bold">{result.correct} dari {result.total} benar</h1><p className="mt-2 text-xl text-ink/75">{percentage}% jawaban benar</p></div>
+          </div>
+        </Genkouyoushi>
         <section className="w-full rounded-[10px] border border-line bg-surface p-4"><h2 className="font-display text-lg font-bold">Bagian yang perlu dilatih</h2>{resultWrongTypes.length > 0 ? <ul className="mt-2 list-disc pl-5 text-ink/75">{resultWrongTypes.map((label) => <li key={label}>{label}</li>)}</ul> : <p className="mt-2 text-sm text-ink/70">Tidak ada bagian yang perlu dilatih dari sesi ini.</p>}</section>
         <p className="text-sm text-ink/70">Ini hasil soal latihan, bukan nilai resmi atau prediksi kelulusan.</p>
         <Button size="lg" onClick={() => router.push("/belajar")}>Kembali ke Belajar</Button>
@@ -112,6 +131,12 @@ export function PracticeSession({ questions, stimuli }: PracticeSessionProps) {
   const furiganaBeforeAnswer = state.settings.furigana && !noFuriganaBeforeAnswer.has(question.type);
   const saved = state.savedQuestions.includes(question.id);
   const reported = state.reports.some((report) => report.questionId === question.id);
+  const isCorrect = existingAnswer?.correct ?? selected === question.answerIndex;
+  const selectedChoice = selected === null ? undefined : question.choices[selected];
+  const promptContent = <>
+    <h1 ref={headingRef} tabIndex={-1} className="font-display text-xl font-bold leading-9 focus:outline-none"><Furigana text={question.prompt} enabled={checked ? state.settings.furigana : furiganaBeforeAnswer} /></h1>
+    {question.type === "sentence_ordering" ? <p className="mt-2 text-sm text-ink/70">Bintang ★ ada di posisi {question.starPosition}.</p> : null}
+  </>;
 
   function checkAnswer() {
     if (selected === null || checked || !question || !session) return;
@@ -129,6 +154,7 @@ export function PracticeSession({ questions, stimuli }: PracticeSessionProps) {
         ...current,
         activeSession: { ...current.activeSession, answers: { ...current.activeSession.answers, [question.id]: { choiceIndex: selected, correct } } },
         reviews,
+        lastAnsweredAt: { ...current.lastAnsweredAt, [question.id]: now.toISOString() },
         activity: { ...current.activity, [today]: { answered: previousActivity.answered + 1, correct: previousActivity.correct + (correct ? 1 : 0), minutes: previousActivity.minutes + 1 } },
       };
     });
@@ -163,18 +189,15 @@ export function PracticeSession({ questions, stimuli }: PracticeSessionProps) {
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-2xl min-w-0 flex-col px-4 pt-4">
       <div className="flex items-center justify-between gap-3"><Button variant="ghost" className="px-2" onClick={() => router.push(session.firstPractice ? "/" : "/latihan")}>Simpan dan keluar</Button><span className="text-sm text-ink/70">{QUESTION_TYPE_META[question.type].label}</span></div>
-      <div className="mt-3"><ProgressBar value={currentIndex + 1} max={sessionQuestions.length} label={`Soal ${currentIndex + 1} dari ${sessionQuestions.length}`} ariaLabel="Progres sesi latihan" /></div>
+      <div className="mt-3"><ProgressBar value={Object.keys(session.answers).length} max={sessionQuestions.length} label={`Soal ${currentIndex + 1} dari ${sessionQuestions.length}`} ariaLabel="Progres sesi latihan" /></div>
       <div className="mt-2 flex justify-end"><SaveStatus /></div>
       {process.env.NODE_ENV !== "production" && question.status === "draft" ? <p className="mt-3 text-xs font-medium text-ink/60">Soal draft untuk development</p> : null}
       {question.status === "ai_checked" ? <p className="mt-3 text-xs font-medium text-ink/60">Belum dicek pengajar</p> : null}
-      <div className="flex flex-1 flex-col gap-5 py-6">
+      <div className="flex flex-1 flex-col gap-5 py-6" style={{ paddingBottom: checked ? panelHeight : undefined }}>
         {stimulus ? <section className="rounded-[10px] border border-line bg-surface p-4"><h2 className="font-display text-lg font-bold" lang="ja">{stimulus.title}</h2><p className="mt-3 leading-8"><Furigana text={stimulus.text} enabled={state.settings.furigana} /></p></section> : null}
         {question.audioSegments.length > 0 ? <PracticeAudio key={question.id} segments={question.audioSegments} /> : null}
-        <div className={noFuriganaBeforeAnswer.has(question.type) ? "rounded-[10px] border border-line bg-surface p-4" : undefined}>
-          <h1 ref={headingRef} tabIndex={-1} className="font-display text-xl font-bold leading-9 focus:outline-none"><Furigana text={question.prompt} enabled={checked ? state.settings.furigana : furiganaBeforeAnswer} /></h1>
-          {question.type === "sentence_ordering" ? <p className="mt-2 text-sm text-ink/70">Bintang ★ ada di posisi {question.starPosition}.</p> : null}
-        </div>
-        <div className="flex flex-col gap-3" role="group" aria-label="Pilihan jawaban">
+        {kanjiQuestionTypes.has(question.type) ? <Genkouyoushi className="p-4">{promptContent}</Genkouyoushi> : <div className={noFuriganaBeforeAnswer.has(question.type) ? "rounded-[10px] border border-line bg-surface p-4" : undefined}>{promptContent}</div>}
+        <div ref={choicesRef} className="flex flex-col gap-3" role="group" aria-label="Pilihan jawaban">
           {question.choices.map((choice, index) => {
             const status = checked && index === question.answerIndex ? "correct" : checked && index === selected ? "wrong" : undefined;
             return <AnswerChoice key={index} marker={String(index + 1)} selected={selected === index} status={status} disabled={checked} onSelect={() => setInteraction({ questionId: question.id, choiceIndex: index, checked: false })}>{choice.imageSrc ? <Image src={choice.imageSrc} alt={choice.imageAlt ?? ""} width={140} height={105} unoptimized className="max-w-full rounded-[10px]" /> : <Furigana text={choice.text ?? ""} enabled={state.settings.furigana} />}</AnswerChoice>;
@@ -183,9 +206,10 @@ export function PracticeSession({ questions, stimuli }: PracticeSessionProps) {
         <Button variant="ghost" className="self-start px-2" aria-pressed={saved} onClick={() => updateGuest((current) => ({ ...current, savedQuestions: saved ? current.savedQuestions.filter((id) => id !== question.id) : [...current.savedQuestions, question.id] }))}>{saved ? <BookmarkCheck aria-hidden size={19} /> : <Bookmark aria-hidden size={19} />}{saved ? "Tersimpan" : "Simpan soal"}</Button>
       </div>
       {!checked ? <div className="sticky bottom-0 border-t border-line bg-paper py-4 pb-[calc(1rem+env(safe-area-inset-bottom))]"><Button size="lg" className="w-full" disabled={selected === null} onClick={checkAnswer}>Cek jawaban</Button></div> : null}
-      <BottomPanel open={checked} title="Pembahasan">
+      <BottomPanel open={checked} title="Pembahasan" onHeightChange={setPanelHeight}>
         <div className="flex min-w-0 flex-col gap-4">
-          <p className={`flex items-start gap-2 font-medium ${existingAnswer?.correct || selected === question.answerIndex ? "text-correct" : "text-wrong"}`}>{existingAnswer?.correct || selected === question.answerIndex ? <Check aria-hidden className="shrink-0" /> : <X aria-hidden className="shrink-0" />}<span>{existingAnswer?.correct || selected === question.answerIndex ? "Benar." : "Belum tepat."} Yang benar <Furigana text={answerChoice?.text ?? answerChoice?.imageAlt ?? ""} enabled={state.settings.furigana} />.</span></p>
+          <p className={`flex items-start gap-2 font-medium ${isCorrect ? "text-correct" : "text-wrong"}`}>{isCorrect ? <Check aria-hidden className="shrink-0" /> : <X aria-hidden className="shrink-0" />}<span>{isCorrect ? "Benar." : "Belum tepat."} Yang benar <Furigana text={answerChoice?.text ?? answerChoice?.imageAlt ?? ""} enabled={state.settings.furigana} />.</span></p>
+          {!isCorrect ? <p className="text-sm text-ink/75">Jawabanmu <Furigana text={selectedChoice?.text ?? selectedChoice?.imageAlt ?? ""} enabled={state.settings.furigana} />.</p> : null}
           <div><h3 className="font-medium">Arti kalimat</h3><p className="mt-1 text-sm text-ink/75">{question.translation}</p></div>
           <div><h3 className="font-medium">Alasan</h3><p className="mt-1 text-sm text-ink/75">{question.explanation}</p></div>
           <details className="border-t border-line pt-3"><summary className="min-h-11 cursor-pointer py-2 text-sm font-medium text-action">Kenapa pilihan lain salah</summary><ul className="flex flex-col gap-3 pt-2">{question.whyWrong.map((entry) => <li key={entry.choiceIndex} className="text-sm text-ink/75"><span className="font-medium text-ink">{entry.choiceIndex + 1}. <Furigana text={question.choices[entry.choiceIndex]?.text ?? ""} enabled={state.settings.furigana} /></span><p className="mt-1">{entry.reason}</p></li>)}</ul></details>
