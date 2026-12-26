@@ -1,23 +1,5 @@
 [
   {
-    "id": "n5-draft-014", "exam": "n5", "type": "reading_medium", "timedSection": "grammar_reading", "scoringSection": "language_reading", "stimulusId": "n5-stim-kelas", "order": 14,
-    "prompt": "来週から火曜日のクラスはどうなりますか。",
-    "choices": [{"text":"週に一回だけになります。"},{"text":"駅から遠くなります。"},{"text":"七時から八時半までになります。"},{"text":"宿題がなくなります。"}], "answerIndex": 2,
-    "translation": "Bagaimana jadwal kelas hari Selasa mulai minggu depan?",
-    "explanation": "Kalimat terakhir menyebut kelas berlangsung pukul tujuh sampai setengah sembilan.",
-    "whyWrong": [{"choiceIndex":0,"reason":"Bacaan tetap menyebut belajar dua kali seminggu."},{"choiceIndex":1,"reason":"Lokasi kelas tetap dekat stasiun."},{"choiceIndex":3,"reason":"Bacaan tidak mengatakan pekerjaan rumah dihapus."}],
-    "evidence": "Teks berbunyi 火曜日のクラスは７時から８時３０分までになります.", "tags": ["membaca","jadwal"], "difficulty": 2, "version": 1, "status": "draft"
-  },
-  {
-    "id": "n5-draft-015", "exam": "n5", "type": "reading_information", "timedSection": "grammar_reading", "scoringSection": "language_reading", "stimulusId": "n5-stim-pengumuman-toko", "order": 15,
-    "prompt": "今日、午後六時に買い物をしたいです。どうすればいいですか。",
-    "choices": [{"text":"今日の五時前に来ます。"},{"text":"今日の十時まで待ちます。"},{"text":"明日の五時に来ます。"},{"text":"明日の七時半に来ます。"}], "answerIndex": 0,
-    "translation": "Jika ingin berbelanja hari ini pukul enam sore, apa yang harus dilakukan?",
-    "explanation": "Hari ini toko tutup pukul lima sore, jadi pembeli harus datang sebelum pukul lima.",
-    "whyWrong": [{"choiceIndex":1,"reason":"Toko sudah buka sejak pukul sepuluh pagi, jadi menunggu sampai pukul sepuluh malam tidak tepat."},{"choiceIndex":2,"reason":"Besok pukul lima bisa berbelanja, tetapi tidak memenuhi keinginan berbelanja hari ini."},{"choiceIndex":3,"reason":"Besok toko sudah tutup pukul tujuh, sehingga pukul tujuh lewat tiga puluh terlambat."}],
-    "evidence": "Pengumuman berbunyi 今日だけ、午後５時に閉まります.", "tags": ["membaca","cari-informasi"], "difficulty": 2, "version": 1, "status": "draft"
-  },
-  {
     "id": "n5-draft-016", "exam": "n5", "type": "listening_task", "timedSection": "listening", "scoringSection": "listening", "order": 16,
     "prompt": "音声を聞いて、男の人は相手に何を持って来るように言いますか。",
     "choices": [{"text":"かさ"},{"text":"本"},{"text":"かばん"},{"text":"時計"}], "answerIndex": 0,
