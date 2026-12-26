@@ -1,0 +1,1402 @@
+[
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-ld-001",
+    "exam": "jft",
+    "title": "{開店|かいてん}{前|まえ}の{仕事|しごと}",
+    "text": "アオイ「ラカさん、{開店|かいてん}の{前|まえ}にテーブルを{拭|ふ}いてください。{皿|さら}は{私|わたし}が{洗|あら}います。」\nラカ「はい。スープも{作|つく}りましょうか。」\nアオイ「スープはもうできました。{注文|ちゅうもん}はお{客|きゃく}さんが{来|き}てから{取|と}ります。」\nラカ「わかりました。{今|いま}テーブルを{拭|ふ}きます。」",
+    "translation": "Aoi meminta Raka mengelap meja sebelum toko buka, sedangkan Aoi mencuci piring. Sup sudah jadi dan pesanan baru dicatat setelah pelanggan datang. Raka menyanggupi tugas mengelap meja.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-ld-001",
+    "exam": "jft",
+    "type": "jft_listening_daily",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-dengar-03",
+    "stimulusId": "jft-stim-ld-001",
+    "order": 1,
+    "prompt": "Apa yang akan dilakukan Raka lebih dahulu?",
+    "choices": [
+      {
+        "text": "{皿|さら}を{洗|あら}います。"
+      },
+      {
+        "text": "スープを{作|つく}ります。"
+      },
+      {
+        "text": "テーブルを{拭|ふ}きます。"
+      },
+      {
+        "text": "{注文|ちゅうもん}を{取|と}ります。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Apa tugas pertama Raka sebelum toko buka?",
+    "explanation": "Tugas pertama Raka terlihat dari jawaban terakhirnya, yaitu mengelap meja. Sup sudah jadi, piring bagian Aoi, dan pesanan dicatat setelah pelanggan datang.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "皿を洗います berarti mencuci piring, tetapi Aoi berkata 私が洗います, jadi itu tugas Aoi."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "スープを作ります berarti membuat sup, tetapi もうできました berarti supnya sudah jadi."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "注文を取ります berarti mencatat pesanan, tetapi pekerjaan itu baru dilakukan setelah pelanggan datang."
+      }
+    ],
+    "evidence": "開店の前にテーブルを拭いてください adalah tugas pertama untuk Raka, lalu ia menjawab 今テーブルを拭きます.",
+    "tags": [
+      "mendengar",
+      "harian",
+      "pembagian-tugas"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "aoi",
+        "reading": "ラカさん、かいてんのまえにテーブルをふいてください。さらはわたしがあらいます。",
+        "script": "ラカさん、{開店|かいてん}の{前|まえ}にテーブルを{拭|ふ}いてください。{皿|さら}は{私|わたし}が{洗|あら}います。"
+      },
+      {
+        "speaker": "raka",
+        "reading": "はい。スープもつくりましょうか。",
+        "script": "はい。スープも{作|つく}りましょうか。"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "スープはもうできました。ちゅうもんはおきゃくさんがきてからとります。",
+        "script": "スープはもうできました。{注文|ちゅうもん}はお{客|きゃく}さんが{来|き}てから{取|と}ります。"
+      },
+      {
+        "speaker": "raka",
+        "reading": "わかりました。いまテーブルをふきます。",
+        "script": "わかりました。{今|いま}テーブルを{拭|ふ}きます。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-ld-002",
+    "exam": "jft",
+    "title": "ごみを{出|だ}す{日|ひ}",
+    "text": "サトウ「レンさん、プラスチックごみは{水曜日|すいようび}の{朝|あさ}です。{朝七時|あさしちじ}から{八時|はちじ}までに、ごみ{置|お}き{場|ば}へ{出|だ}してください。」\nレン「{今日|きょう}は{火曜日|かようび}ですね。{今夜|こんや}{出|だ}してもいいですか。」\nサトウ「{前|まえ}の{日|ひ}の{夜|よる}はだめですよ。{木曜日|もくようび}は{燃|も}えるごみの{日|ひ}です。」\nレン「あしたは{水曜日|すいようび}ですね。{七時半|しちじはん}に{出|だ}します。{八時半|はちじはん}では{遅|おそ}いですか。」\nサトウ「はい、{遅|おそ}いです。{八時|はちじ}までです。」",
+    "translation": "Sato menjelaskan bahwa sampah plastik dibuang Rabu pagi antara pukul 07.00 dan 08.00. Membuangnya Selasa malam tidak boleh, sedangkan Kamis adalah jadwal sampah terbakar. Ren akan membuang sampah plastik pukul 07.30 karena pukul 08.30 terlambat.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-ld-002",
+    "exam": "jft",
+    "type": "jft_listening_daily",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-dengar-03",
+    "stimulusId": "jft-stim-ld-002",
+    "order": 2,
+    "prompt": "Apa yang akan dilakukan Ren besok pagi?",
+    "choices": [
+      {
+        "text": "{水曜日|すいようび}の{午前七時半|ごぜんしちじはん}にプラスチックごみを{出|だ}します。"
+      },
+      {
+        "text": "{火曜日|かようび}の{夜|よる}にプラスチックごみを{出|だ}します。"
+      },
+      {
+        "text": "{木曜日|もくようび}の{朝|あさ}に{燃|も}えるごみを{出|だ}します。"
+      },
+      {
+        "text": "{水曜日|すいようび}の{午前八時半|ごぜんはちじはん}にプラスチックごみを{出|だ}します。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Apa rencana Ren untuk jadwal membuang sampah berikutnya?",
+    "explanation": "Besok adalah Rabu, dan Ren sendiri bilang akan membuang sampah plastik pukul 07.30. Batasnya pukul 08.00, jadi waktu itu masih bisa.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "火曜日の夜にプラスチックごみを出します berarti membuang sampah plastik Selasa malam, tetapi Sato melarang membuang pada malam sebelumnya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "木曜日の朝に燃えるごみを出します berarti membuang sampah terbakar Kamis pagi, padahal besok adalah Rabu dan jadwalnya sampah plastik."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "水曜日の午前八時半にプラスチックごみを出します berarti membuang sampah plastik Rabu pukul 08.30, tetapi batas pengumpulan adalah pukul 08.00."
+      }
+    ],
+    "evidence": "あしたは水曜日ですね。七時半に出します menunjukkan hari dan jam yang dipilih Ren. Sato menegaskan 八時までです.",
+    "tags": [
+      "mendengar",
+      "harian",
+      "jadwal-sampah"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "sato",
+        "reading": "レンさん、プラスチックごみはすいようびのあさです。あさしちじからはちじまでに、ごみおきばへだしてください。",
+        "script": "レンさん、プラスチックごみは{水曜日|すいようび}の{朝|あさ}です。{朝七時|あさしちじ}から{八時|はちじ}までに、ごみ{置|お}き{場|ば}へ{出|だ}してください。"
+      },
+      {
+        "speaker": "ren",
+        "reading": "きょうはかようびですね。こんやだしてもいいですか。",
+        "script": "{今日|きょう}は{火曜日|かようび}ですね。{今夜|こんや}{出|だ}してもいいですか。"
+      },
+      {
+        "speaker": "sato",
+        "reading": "まえのひのよるはだめですよ。もくようびはもえるごみのひです。",
+        "script": "{前|まえ}の{日|ひ}の{夜|よる}はだめですよ。{木曜日|もくようび}は{燃|も}えるごみの{日|ひ}です。"
+      },
+      {
+        "speaker": "ren",
+        "reading": "あしたはすいようびですね。しちじはんにだします。はちじはんではおそいですか。",
+        "script": "あしたは{水曜日|すいようび}ですね。{七時半|しちじはん}に{出|だ}します。{八時半|はちじはん}では{遅|おそ}いですか。"
+      },
+      {
+        "speaker": "sato",
+        "reading": "はい、おそいです。はちじまでです。",
+        "script": "はい、{遅|おそ}いです。{八時|はちじ}までです。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-ld-003",
+    "exam": "jft",
+    "title": "クリニックへの{電話|でんわ}",
+    "text": "{受付|うけつけ}「はい、あおぞらクリニックです。」\nタナカ「タナカです。{今日|きょう}の{午後四時|ごごよじ}の{予約|よやく}がありますが、{仕事|しごと}が{終|お}わりません。{六時|ろくじ}に{変|か}えたいです。」\n{受付|うけつけ}「{今日|きょう}の{六時|ろくじ}はいっぱいです。{明日|あした}の{七時|しちじ}なら{空|あ}いています。」\nタナカ「{明日|あした}はだめです。{今日|きょう}の{七時|しちじ}はどうですか。」\n{受付|うけつけ}「{今日|きょう}の{七時|しちじ}は{空|あ}いています。」\nタナカ「では、{今日|きょう}の{七時|しちじ}に{変|か}えてください。」",
+    "translation": "Tanaka ingin mengubah janji dari pukul 16.00 karena pekerjaannya belum selesai. Pukul 18.00 sudah penuh dan ia tidak bisa datang besok pukul 19.00. Akhirnya ia memilih hari ini pukul 19.00 yang masih kosong.",
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-ld-003",
+    "exam": "jft",
+    "type": "jft_listening_daily",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-dengar-03",
+    "stimulusId": "jft-stim-ld-003",
+    "order": 3,
+    "prompt": "Kapan Tanaka akan datang ke klinik?",
+    "choices": [
+      {
+        "text": "{今日|きょう}の{午後四時|ごごよじ}。"
+      },
+      {
+        "text": "{明日|あした}の{午後七時|ごごしちじ}。"
+      },
+      {
+        "text": "{今日|きょう}の{午後六時|ごごろくじ}。"
+      },
+      {
+        "text": "{今日|きょう}の{午後七時|ごごしちじ}。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Kapan janji baru Tanaka setelah berbicara dengan petugas klinik?",
+    "explanation": "Tanaka akhirnya meminta janji diubah ke hari ini pukul 19.00 setelah petugas bilang jam itu kosong. Pukul 16.00 adalah jadwal lama, sedangkan pukul 18.00 sudah penuh.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "今日の午後四時 berarti hari ini pukul 16.00, tetapi itu jadwal lama yang ingin diubah karena Tanaka belum selesai bekerja."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "明日の午後七時 berarti besok pukul 19.00, tetapi Tanaka menolak jadwal besok meskipun petugas menawarkannya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "今日の午後六時 berarti hari ini pukul 18.00, tetapi petugas bilang jadwal pada jam itu sudah penuh."
+      }
+    ],
+    "evidence": "Kalimat terakhir Tanaka adalah 今日の七時に変えてください, jadi janji barunya hari ini pukul 19.00.",
+    "tags": [
+      "mendengar",
+      "harian",
+      "janji-klinik"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "misaki",
+        "reading": "はい、あおぞらクリニックです。",
+        "script": "はい、あおぞらクリニックです。"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "タナカです。きょうのごごよじのよやくがありますが、しごとがおわりません。ろくじにかえたいです。",
+        "script": "タナカです。{今日|きょう}の{午後四時|ごごよじ}の{予約|よやく}がありますが、{仕事|しごと}が{終|お}わりません。{六時|ろくじ}に{変|か}えたいです。"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "きょうのろくじはいっぱいです。あしたのしちじならあいています。",
+        "script": "{今日|きょう}の{六時|ろくじ}はいっぱいです。{明日|あした}の{七時|しちじ}なら{空|あ}いています。"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "あしたはだめです。きょうのしちじはどうですか。",
+        "script": "{明日|あした}はだめです。{今日|きょう}の{七時|しちじ}はどうですか。"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "きょうのしちじはあいています。",
+        "script": "{今日|きょう}の{七時|しちじ}は{空|あ}いています。"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "では、きょうのしちじにかえてください。",
+        "script": "では、{今日|きょう}の{七時|しちじ}に{変|か}えてください。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-ld-004",
+    "exam": "jft",
+    "title": "キャンプの{道具|どうぐ}を{借|か}りる",
+    "text": "レン「ミサキさん、{来週|らいしゅう}キャンプへ{行|い}きます。{大|おお}きいリュックを{貸|か}してください。」\nミサキ「リュックは{穴|あな}があります。テントなら{貸|か}せますよ。」\nレン「テントはともだちのがあります。ライトは{使|つか}えますか。」\nミサキ「{電池|でんち}がありませんが、{新|あたら}しい{電池|でんち}を{入|い}れれば{使|つか}えますよ。」\nレン「じゃ、{電池|でんち}は{私|わたし}が{買|か}います。ライトを{貸|か}してください。」\nミサキ「はい、どうぞ。ボトルもありますよ。」\nレン「ボトルはもうあります。」",
+    "translation": "Ren ingin meminjam perlengkapan berkemah dari Misaki. Ranselnya berlubang, sedangkan tenda dan botol sudah ada. Ren akhirnya meminjam lampu dan akan membeli baterai baru sendiri.",
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-ld-004",
+    "exam": "jft",
+    "type": "jft_listening_daily",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-dengar-03",
+    "stimulusId": "jft-stim-ld-004",
+    "order": 4,
+    "prompt": "Apa yang akan dipinjam Ren dari Misaki?",
+    "choices": [
+      {
+        "text": "テントです。"
+      },
+      {
+        "text": "ライトです。"
+      },
+      {
+        "text": "リュックです。"
+      },
+      {
+        "text": "ボトルです。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Barang apa yang akhirnya dipilih Ren untuk dipinjam?",
+    "explanation": "Ren akhirnya meminta lampu, bukan ransel yang berlubang. Ia akan membeli baterai sendiri supaya lampunya bisa dipakai.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "テントです berarti tenda, tetapi Ren sudah bisa memakai tenda milik temannya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "リュックです berarti ransel, tetapi ransel Misaki berlubang dan Ren tidak jadi meminjamnya."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "ボトルです berarti botol, tetapi Ren menjawab ボトルはもうあります karena ia sudah punya."
+      }
+    ],
+    "evidence": "電池は私が買います。ライトを貸してください memastikan Ren memilih lampu dan menyiapkan baterainya sendiri.",
+    "tags": [
+      "mendengar",
+      "harian",
+      "meminjam-barang"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "ren",
+        "reading": "ミサキさん、らいしゅうキャンプへいきます。おおきいリュックをかしてください。",
+        "script": "ミサキさん、{来週|らいしゅう}キャンプへ{行|い}きます。{大|おお}きいリュックを{貸|か}してください。"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "リュックはあながあります。テントならかせますよ。",
+        "script": "リュックは{穴|あな}があります。テントなら{貸|か}せますよ。"
+      },
+      {
+        "speaker": "ren",
+        "reading": "テントはともだちのがあります。ライトはつかえますか。",
+        "script": "テントはともだちのがあります。ライトは{使|つか}えますか。"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "でんちがありませんが、あたらしいでんちをいれればつかえますよ。",
+        "script": "{電池|でんち}がありませんが、{新|あたら}しい{電池|でんち}を{入|い}れれば{使|つか}えますよ。"
+      },
+      {
+        "speaker": "ren",
+        "reading": "じゃ、でんちはわたしがかいます。ライトをかしてください。",
+        "script": "じゃ、{電池|でんち}は{私|わたし}が{買|か}います。ライトを{貸|か}してください。"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "はい、どうぞ。ボトルもありますよ。",
+        "script": "はい、どうぞ。ボトルもありますよ。"
+      },
+      {
+        "speaker": "ren",
+        "reading": "ボトルはもうあります。",
+        "script": "ボトルはもうあります。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-lp-001",
+    "exam": "jft",
+    "title": "{靴|くつ}の{交換|こうかん}",
+    "text": "{客|きゃく}「すみません、この{靴|くつ}は{小|ちい}さいです。{大|おお}きいのと{交換|こうかん}したいです。」\n{店員|てんいん}「{交換|こうかん}にはレシートが{必要|ひつよう}です。{靴|くつ}と{箱|はこ}も{持|も}ってきてください。」\n{客|きゃく}「レシートは{家|いえ}です。ポイントカードやクレジットカードでもいいですか。」\n{店員|てんいん}「いいえ、レシートを{持|も}ってきてください。{袋|ふくろ}はいりません。」",
+    "translation": "Seorang pelanggan ingin menukar sepatu yang terlalu kecil. Petugas meminta struk, sepatu, dan kotaknya. Kartu poin atau kartu kredit tidak bisa menggantikan struk, sedangkan tas belanja tidak perlu dibawa.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-lp-001",
+    "exam": "jft",
+    "type": "jft_listening_public",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-dengar-03",
+    "stimulusId": "jft-stim-lp-001",
+    "order": 5,
+    "prompt": "Selain sepatu dan kotaknya, apa yang wajib dibawa pelanggan?",
+    "choices": [
+      {
+        "text": "ポイントカードです。"
+      },
+      {
+        "text": "レシートです。"
+      },
+      {
+        "text": "{袋|ふくろ}です。"
+      },
+      {
+        "text": "クレジットカードです。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Dokumen apa yang harus dibawa pelanggan untuk menukar sepatu?",
+    "explanation": "Petugas dua kali meminta pelanggan membawa struk. Kartu poin dan kartu kredit tidak bisa dipakai sebagai penggantinya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ポイントカードです berarti kartu poin, tetapi petugas menolaknya sebagai pengganti struk."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "袋です berarti tas belanja, tetapi 袋はいりません berarti tas itu tidak perlu dibawa."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "クレジットカードです berarti kartu kredit, tetapi petugas tetap meminta struk, bukan kartu pembayaran."
+      }
+    ],
+    "evidence": "交換にはレシートが必要です menyebut syaratnya. Setelah pelanggan menawarkan kartu lain, petugas mengulang レシートを持ってきてください.",
+    "tags": [
+      "mendengar",
+      "layanan-umum",
+      "penukaran-barang"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "kakek",
+        "reading": "すみません、このくつはちいさいです。おおきいのとこうかんしたいです。",
+        "script": "すみません、この{靴|くつ}は{小|ちい}さいです。{大|おお}きいのと{交換|こうかん}したいです。"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "こうかんにはレシートがひつようです。くつとはこをもってきてください。",
+        "script": "{交換|こうかん}にはレシートが{必要|ひつよう}です。{靴|くつ}と{箱|はこ}も{持|も}ってきてください。"
+      },
+      {
+        "speaker": "kakek",
+        "reading": "レシートはいえです。ポイントカードやクレジットカードでもいいですか。",
+        "script": "レシートは{家|いえ}です。ポイントカードやクレジットカードでもいいですか。"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "いいえ、レシートをもってきてください。ふくろはいりません。",
+        "script": "いいえ、レシートを{持|も}ってきてください。{袋|ふくろ}はいりません。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-lp-002",
+    "exam": "jft",
+    "title": "みどり{市役所|しやくしょ}の{窓口|まどぐち}",
+    "text": "{来庁者|らいちょうしゃ}「すみません、{住民票|じゅうみんひょう}を{二通|につう}お{願|ねが}いします。」\n{職員|しょくいん}「{一通|いっつう}{三百円|さんびゃくえん}です。{二通|につう}で{六百円|ろっぴゃくえん}です。」\n{来庁者|らいちょうしゃ}「{千円|せんえん}しかありません。」\n{職員|しょくいん}「はい、{千円|せんえん}お{預|あず}かりします。{四百円|よんひゃくえん}のおつりです。」",
+    "translation": "Seorang pengunjung kantor kota Midori meminta dua surat keterangan domisili. Biayanya 300 yen per surat sehingga totalnya 600 yen. Pengunjung membayar 1.000 yen dan menerima kembalian 400 yen.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-lp-002",
+    "exam": "jft",
+    "type": "jft_listening_public",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-dengar-03",
+    "stimulusId": "jft-stim-lp-002",
+    "order": 6,
+    "prompt": "Berapa yen yang harus dibayar untuk dua surat domisili?",
+    "choices": [
+      {
+        "text": "{六百円|ろっぴゃくえん}です。"
+      },
+      {
+        "text": "{三百円|さんびゃくえん}です。"
+      },
+      {
+        "text": "{四百円|よんひゃくえん}です。"
+      },
+      {
+        "text": "{千円|せんえん}です。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Berapa total biaya dua surat keterangan domisili di kantor kota?",
+    "explanation": "Petugas menyebut 300 yen per surat dan langsung menghitung total dua surat sebesar 600 yen. Uang 1.000 yen hanya yang diserahkan, sedangkan 400 yen adalah kembaliannya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "三百円です berarti 300 yen, tetapi itu biaya satu surat, bukan total dua surat."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "四百円です berarti 400 yen, tetapi itu uang kembalian dari pembayaran 1.000 yen."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "千円です berarti 1.000 yen, tetapi itu uang yang diserahkan pengunjung, bukan biaya dokumennya."
+      }
+    ],
+    "evidence": "Petugas berkata 二通で六百円です, jadi total untuk dua surat tepat 600 yen.",
+    "tags": [
+      "mendengar",
+      "layanan-umum",
+      "biaya-dokumen"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "nenek",
+        "reading": "すみません、じゅうみんひょうをにつうおねがいします。",
+        "script": "すみません、{住民票|じゅうみんひょう}を{二通|につう}お{願|ねが}いします。"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "いっつうさんびゃくえんです。につうでろっぴゃくえんです。",
+        "script": "{一通|いっつう}{三百円|さんびゃくえん}です。{二通|につう}で{六百円|ろっぴゃくえん}です。"
+      },
+      {
+        "speaker": "nenek",
+        "reading": "せんえんしかありません。",
+        "script": "{千円|せんえん}しかありません。"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "はい、せんえんおあずかりします。よんひゃくえんのおつりです。",
+        "script": "はい、{千円|せんえん}お{預|あず}かりします。{四百円|よんひゃくえん}のおつりです。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-lp-003",
+    "exam": "jft",
+    "title": "さくら{図書館|としょかん}の{貸出|かしだし}",
+    "text": "{利用者|りようしゃ}「この{本|ほん}を{借|か}りたいです。{何日|なんにち}{借|か}りられますか。」\n{司書|ししょ}「{本|ほん}は{二週間|にしゅうかん}です。{雑誌|ざっし}は{一週間|いっしゅうかん}、DVDは{三日|みっか}です。」\n{利用者|りようしゃ}「{一か月|いっかげつ}{借|か}りることはできませんか。」\n{司書|ししょ}「できません。{今日|きょう}は{月曜日|げつようび}ですから、その{本|ほん}は{二週間後|にしゅうかんご}の{月曜日|げつようび}までです。」",
+    "translation": "Di perpustakaan Sakura, buku dapat dipinjam selama dua minggu, majalah satu minggu, dan DVD tiga hari. Permintaan meminjam selama satu bulan ditolak. Karena hari ini Senin, buku itu harus kembali pada Senin dua minggu lagi.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-lp-003",
+    "exam": "jft",
+    "type": "jft_listening_public",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-dengar-03",
+    "stimulusId": "jft-stim-lp-003",
+    "order": 7,
+    "prompt": "Kapan buku itu harus dikembalikan?",
+    "choices": [
+      {
+        "text": "{一週間後|いっしゅうかんご}の{月曜日|げつようび}です。"
+      },
+      {
+        "text": "{三日後|みっかご}です。"
+      },
+      {
+        "text": "{一か月後|いっかげつご}です。"
+      },
+      {
+        "text": "{二週間後|にしゅうかんご}の{月曜日|げつようび}です。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Kapan batas pengembalian buku yang dipinjam hari ini?",
+    "explanation": "Batas untuk buku adalah dua minggu, dan petugas mengulangnya sebagai Senin dua minggu lagi. Satu minggu untuk majalah, sedangkan tiga hari untuk DVD.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "一週間後の月曜日です berarti Senin satu minggu lagi, tetapi jangka satu minggu berlaku untuk majalah."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "三日後です berarti tiga hari lagi, tetapi jangka tiga hari berlaku untuk DVD, bukan buku."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "一か月後です berarti satu bulan lagi, tetapi petugas menjawab できません saat pengunjung meminta jangka satu bulan."
+      }
+    ],
+    "evidence": "Petugas menutup dengan その本は二週間後の月曜日までです, jadi batas bukunya Senin dua minggu lagi.",
+    "tags": [
+      "mendengar",
+      "layanan-umum",
+      "peminjaman-buku"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "ren",
+        "reading": "このほんをかりたいです。なんにちかりられますか。",
+        "script": "この{本|ほん}を{借|か}りたいです。{何日|なんにち}{借|か}りられますか。"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "ほんはにしゅうかんです。ざっしはいっしゅうかん、DVDはみっかです。",
+        "script": "{本|ほん}は{二週間|にしゅうかん}です。{雑誌|ざっし}は{一週間|いっしゅうかん}、DVDは{三日|みっか}です。"
+      },
+      {
+        "speaker": "ren",
+        "reading": "いっかげつかりることはできませんか。",
+        "script": "{一か月|いっかげつ}{借|か}りることはできませんか。"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "できません。きょうはげつようびですから、そのほんはにしゅうかんごのげつようびまでです。",
+        "script": "できません。{今日|きょう}は{月曜日|げつようび}ですから、その{本|ほん}は{二週間後|にしゅうかんご}の{月曜日|げつようび}までです。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-lp-004",
+    "exam": "jft",
+    "title": "{大阪|おおさか}への{荷物|にもつ}",
+    "text": "{客|きゃく}「この{荷物|にもつ}を{大阪|おおさか}へ{送|おく}りたいです。ケーキが{入|はい}っています。」\n{局員|きょくいん}「クール{便|びん}は{今日|きょう}は{使|つか}えません。{普通|ふつう}と{速達|そくたつ}があります。{普通|ふつう}は{明後日|あさって}、{速達|そくたつ}は{明日|あした}の{午前|ごぜん}に{届|とど}きます。」\n{客|きゃく}「{今日|きょう}の{夕方|ゆうがた}に{届|とど}きますか。」\n{局員|きょくいん}「いいえ、{今日|きょう}の{便|びん}はもう{出|で}ました。{速達|そくたつ}は{午前|ごぜん}だけです。{午後|ごご}はありません。」\n{客|きゃく}「じゃ、{速達|そくたつ}でお{願|ねが}いします。」",
+    "translation": "Seorang pelanggan ingin mengirim kue ke Osaka. Layanan biasa tiba lusa, sedangkan layanan cepat tiba besok pagi. Pengiriman sore ini tidak mungkin dan layanan cepat tidak tersedia untuk besok sore. Pelanggan memilih layanan cepat.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-lp-004",
+    "exam": "jft",
+    "type": "jft_listening_public",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-dengar-03",
+    "stimulusId": "jft-stim-lp-004",
+    "order": 8,
+    "prompt": "Kapan paket itu akan tiba?",
+    "choices": [
+      {
+        "text": "{明後日|あさって}です。"
+      },
+      {
+        "text": "{今日|きょう}の{夕方|ゆうがた}です。"
+      },
+      {
+        "text": "{明日|あした}の{午前|ごぜん}です。"
+      },
+      {
+        "text": "{明日|あした}の{午後|ごご}です。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Kapan paket ke Osaka tiba dengan layanan yang dipilih pelanggan?",
+    "explanation": "Pelanggan memilih layanan cepat, jadi paket tiba besok pagi. Lusa adalah jadwal layanan biasa yang tidak dipilih.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "明後日です berarti lusa, tetapi itu jadwal layanan biasa, sedangkan pelanggan memilih layanan cepat."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "今日の夕方です berarti sore ini, tetapi petugas bilang pengiriman hari ini sudah berangkat."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "明日の午後です berarti besok sore, tetapi layanan cepat hanya tiba pada pagi hari."
+      }
+    ],
+    "evidence": "速達は明日の午前に届きます memberi jadwal layanan cepat. Pelanggan lalu memilihnya lewat 速達でお願いします.",
+    "tags": [
+      "mendengar",
+      "layanan-umum",
+      "pengiriman-paket"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "raka",
+        "reading": "このにもつをおおさかへおくりたいです。ケーキがはいっています。",
+        "script": "この{荷物|にもつ}を{大阪|おおさか}へ{送|おく}りたいです。ケーキが{入|はい}っています。"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "クールびんはきょうはつかえません。ふつうとそくたつがあります。ふつうはあさって、そくたつはあしたのごぜんにとどきます。",
+        "script": "クール{便|びん}は{今日|きょう}は{使|つか}えません。{普通|ふつう}と{速達|そくたつ}があります。{普通|ふつう}は{明後日|あさって}、{速達|そくたつ}は{明日|あした}の{午前|ごぜん}に{届|とど}きます。"
+      },
+      {
+        "speaker": "raka",
+        "reading": "きょうのゆうがたにとどきますか。",
+        "script": "{今日|きょう}の{夕方|ゆうがた}に{届|とど}きますか。"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "いいえ、きょうのびんはもうでました。そくたつはごぜんだけです。ごごはありません。",
+        "script": "いいえ、{今日|きょう}の{便|びん}はもう{出|で}ました。{速達|そくたつ}は{午前|ごぜん}だけです。{午後|ごご}はありません。"
+      },
+      {
+        "speaker": "raka",
+        "reading": "じゃ、そくたつでおねがいします。",
+        "script": "じゃ、{速達|そくたつ}でお{願|ねが}いします。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-la-001",
+    "exam": "jft",
+    "title": "{西岡|にしおか}{行|ゆ}きの{遅延|ちえん}",
+    "text": "{駅|えき}の{放送|ほうそう}「{西岡|にしおか}へ{行|い}かれるお{客様|きゃくさま}にお{知|し}らせします。{大雨|おおあめ}のため、{普通電車|ふつうでんしゃ}は{十五分|じゅうごふん}{遅|おく}れています。{特急|とっきゅう}は{五分|ごふん}、{快速|かいそく}は{十分|じゅっぷん}{遅|おく}れています。{次|つぎ}の{普通電車|ふつうでんしゃ}は{二十分後|にじゅっぷんご}です。」",
+    "translation": "Pengumuman untuk penumpang yang menuju Nishioka menyampaikan keterlambatan akibat hujan deras. Kereta lokal terlambat 15 menit, kereta ekspres terbatas 5 menit, dan kereta cepat 10 menit. Kereta lokal berikutnya tersedia 20 menit lagi.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-la-001",
+    "exam": "jft",
+    "type": "jft_listening_announcement",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-dengar-03",
+    "stimulusId": "jft-stim-la-001",
+    "order": 9,
+    "prompt": "Berapa menit kereta lokal ke Nishioka terlambat?",
+    "choices": [
+      {
+        "text": "{五分|ごふん}です。"
+      },
+      {
+        "text": "{十分|じゅっぷん}です。"
+      },
+      {
+        "text": "{二十分|にじゅっぷん}です。"
+      },
+      {
+        "text": "{十五分|じゅうごふん}です。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Berapa lama keterlambatan kereta lokal yang menuju Nishioka?",
+    "explanation": "Yang ditanya kereta lokal, bukan waktu tunggu kereta berikutnya. Kereta lokal terlambat 15 menit, sedangkan 20 menit adalah waktu sampai kereta lokal berikutnya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "五分です berarti lima menit, tetapi itu keterlambatan kereta ekspres terbatas, bukan kereta lokal."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "十分です berarti sepuluh menit, tetapi itu keterlambatan kereta cepat."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "二十分です berarti dua puluh menit, tetapi itu waktu sampai kereta lokal berikutnya, bukan lama keterlambatannya."
+      }
+    ],
+    "evidence": "普通電車は十五分遅れています secara khusus memberi keterlambatan kereta lokal, yaitu 15 menit.",
+    "tags": [
+      "mendengar",
+      "pengumuman",
+      "keterlambatan-kereta"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "stasiun",
+        "reading": "にしおかへいかれるおきゃくさまにおしらせします。おおあめのため、ふつうでんしゃはじゅうごふんおくれています。",
+        "script": "{西岡|にしおか}へ{行|い}かれるお{客様|きゃくさま}にお{知|し}らせします。{大雨|おおあめ}のため、{普通電車|ふつうでんしゃ}は{十五分|じゅうごふん}{遅|おく}れています。"
+      },
+      {
+        "speaker": "stasiun",
+        "reading": "とっきゅうはごふん、かいそくはじゅっぷんおくれています。つぎのふつうでんしゃはにじゅっぷんごです。",
+        "script": "{特急|とっきゅう}は{五分|ごふん}、{快速|かいそく}は{十分|じゅっぷん}{遅|おく}れています。{次|つぎ}の{普通電車|ふつうでんしゃ}は{二十分後|にじゅっぷんご}です。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-la-002",
+    "exam": "jft",
+    "title": "プールの{利用|りよう}{中止|ちゅうし}",
+    "text": "{館内|かんない}{放送|ほうそう}「{中央|ちゅうおう}スポーツセンターのお{客様|きゃくさま}へ。{水漏|みずも}れのため、プールは{今日|きょう}の{午後三時|ごごさんじ}から{使|つか}えません。{修理|しゅうり}は{午後六時|ごごろくじ}に{終|お}わりますが、{安全|あんぜん}の{確認|かくにん}がありますから、{今夜|こんや}は{開|あ}けません。{明日|あした}は{午前九時|ごぜんくじ}から{使|つか}えます。トレーニングルームは{今夜|こんや}{八時|はちじ}まで{開|あ}いています。」",
+    "translation": "Pengumuman pusat olahraga Chuo menyampaikan bahwa kolam renang ditutup mulai pukul 15.00 karena kebocoran air. Perbaikan selesai pukul 18.00, tetapi kolam tidak dibuka malam ini karena masih ada pemeriksaan keamanan. Kolam dapat dipakai lagi besok pukul 09.00, sedangkan ruang latihan buka sampai pukul 20.00.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-la-002",
+    "exam": "jft",
+    "type": "jft_listening_announcement",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-dengar-03",
+    "stimulusId": "jft-stim-la-002",
+    "order": 10,
+    "prompt": "Kapan kolam renang dapat digunakan lagi?",
+    "choices": [
+      {
+        "text": "{今日|きょう}の{午後六時|ごごろくじ}です。"
+      },
+      {
+        "text": "{明日|あした}の{午前九時|ごぜんくじ}です。"
+      },
+      {
+        "text": "{今日|きょう}の{午後八時|ごごはちじ}です。"
+      },
+      {
+        "text": "{今日|きょう}の{午後三時|ごごさんじ}です。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Kapan pengunjung dapat memakai kolam renang itu kembali?",
+    "explanation": "Kolam baru bisa dipakai besok pukul 09.00. Perbaikan memang selesai pukul 18.00, tetapi kolam tetap ditutup malam ini untuk pemeriksaan keamanan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "今日の午後六時です berarti hari ini pukul 18.00, tetapi itu waktu perbaikan selesai dan kolam belum dibuka setelahnya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "今日の午後八時です berarti hari ini pukul 20.00, tetapi itu batas buka ruang latihan, bukan jadwal kolam dibuka lagi."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "今日の午後三時です berarti hari ini pukul 15.00, tetapi pada jam itu kolam justru mulai tidak dapat dipakai."
+      }
+    ],
+    "evidence": "Setelah menjelaskan penutupan malam ini, pengumuman berkata 明日は午前九時から使えます. Itulah jadwal kolam dapat dipakai lagi.",
+    "tags": [
+      "mendengar",
+      "pengumuman",
+      "penutupan-fasilitas"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "narator",
+        "reading": "ちゅうおうスポーツセンターのおきゃくさまへ。みずもれのため、プールはきょうのごごさんじからつかえません。",
+        "script": "{中央|ちゅうおう}スポーツセンターのお{客様|きゃくさま}へ。{水漏|みずも}れのため、プールは{今日|きょう}の{午後三時|ごごさんじ}から{使|つか}えません。"
+      },
+      {
+        "speaker": "narator",
+        "reading": "しゅうりはごごろくじにおわりますが、あんぜんのかくにんがありますから、こんやはあけません。あしたはごぜんくじからつかえます。トレーニングルームはこんやはちじまであいています。",
+        "script": "{修理|しゅうり}は{午後六時|ごごろくじ}に{終|お}わりますが、{安全|あんぜん}の{確認|かくにん}がありますから、{今夜|こんや}は{開|あ}けません。{明日|あした}は{午前九時|ごぜんくじ}から{使|つか}えます。トレーニングルームは{今夜|こんや}{八時|はちじ}まで{開|あ}いています。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-la-003",
+    "exam": "jft",
+    "title": "{断水|だんすい}のお{知|し}らせ",
+    "text": "{管理人|かんりにん}「{光|ひかり}コーポの{皆様|みなさま}へ。{配管|はいかん}の{修理|しゅうり}のため、{今日|きょう}の{午前十時|ごぜんじゅうじ}から{午後一時|ごごいちじ}まで{水|みず}が{使|つか}えません。{九時半|くじはん}までに、{必要|ひつよう}な{水|みず}を{用意|ようい}しておいてください。{飲|の}み{水|みず}は{一階|いっかい}の{事務所|じむしょ}で、{十一時|じゅういちじ}と{十二時|じゅうにじ}に{配|くば}ります。」",
+    "translation": "Pengelola Hikari Corp mengumumkan penghentian air dari pukul 10.00 sampai 13.00 untuk perbaikan pipa. Warga diminta menyiapkan air yang diperlukan sebelum pukul 09.30. Air minum dibagikan di kantor lantai satu pada pukul 11.00 dan 12.00.",
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-la-003",
+    "exam": "jft",
+    "type": "jft_listening_announcement",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-dengar-03",
+    "stimulusId": "jft-stim-la-003",
+    "order": 11,
+    "prompt": "Apa yang diminta kepada warga sebelum air dimatikan?",
+    "choices": [
+      {
+        "text": "{十一時|じゅういちじ}に{事務所|じむしょ}へ{行|い}きます。"
+      },
+      {
+        "text": "{十二時|じゅうにじ}に{飲|の}み{水|みず}をもらいます。"
+      },
+      {
+        "text": "{九時半|くじはん}までに{水|みず}を{用意|ようい}します。"
+      },
+      {
+        "text": "{午前十時|ごぜんじゅうじ}から{水|みず}を{使|つか}います。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Apa yang harus dilakukan warga sebelum penghentian air dimulai?",
+    "explanation": "Batas sebelum penghentian adalah pukul 09.30, dan warga diminta menyiapkan air yang diperlukan. Air minum dibagikan dua kali, pukul 11.00 dan 12.00, setelah air dimatikan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "十一時に事務所へ行きます berarti pergi ke kantor pukul 11.00, tetapi itu jadwal pengambilan air minum setelah penghentian dimulai."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "十二時に飲み水をもらいます berarti menerima air minum pukul 12.00, tetapi itu waktu pembagian setelah penghentian dimulai, bukan persiapan sebelumnya."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "午前十時から水を使います berarti memakai air mulai pukul 10.00, padahal justru pada jam itu air tidak dapat dipakai."
+      }
+    ],
+    "evidence": "Permintaannya adalah 九時半までに、必要な水を用意しておいてください, jadi warga harus menyiapkan air sebelum pukul 09.30.",
+    "tags": [
+      "mendengar",
+      "pengumuman",
+      "penghentian-air"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "narator",
+        "reading": "ひかりコーポのみなさまへ。はいかんのしゅうりのため、きょうのごぜんじゅうじからごごいちじまでみずがつかえません。",
+        "script": "{光|ひかり}コーポの{皆様|みなさま}へ。{配管|はいかん}の{修理|しゅうり}のため、{今日|きょう}の{午前十時|ごぜんじゅうじ}から{午後一時|ごごいちじ}まで{水|みず}が{使|つか}えません。"
+      },
+      {
+        "speaker": "narator",
+        "reading": "くじはんまでに、ひつようなみずをよういしておいてください。のみみずはいっかいのじむしょで、じゅういちじとじゅうにじにくばります。",
+        "script": "{九時半|くじはん}までに、{必要|ひつよう}な{水|みず}を{用意|ようい}しておいてください。{飲|の}み{水|みず}は{一階|いっかい}の{事務所|じむしょ}で、{十一時|じゅういちじ}と{十二時|じゅうにじ}に{配|くば}ります。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-la-004",
+    "exam": "jft",
+    "title": "{卵|たまご}のセール",
+    "text": "{店員|てんいん}「あおばストアです。{開店|かいてん}{五周年|ごしゅうねん}のセールをしています。{今日|きょう}の{午後四時|ごごよじ}から{六時|ろくじ}まで、{会員|かいいん}カードのある{方|かた}は、{卵|たまご}{一パック|いっぱっく}{百円|ひゃくえん}です。{二パック|にぱっく}で{二百円|にひゃくえん}です。{会員|かいいん}カードがない{方|かた}は、{一パック|いっぱっく}{百五十円|ひゃくごじゅうえん}、{二パック|にぱっく}{三百円|さんびゃくえん}です。お{一人|ひとり}{二パック|にぱっく}までです。」",
+    "translation": "Aoba Store mengadakan obral lima tahun pembukaan dari pukul 16.00 sampai 18.00. Pemegang kartu anggota membayar 100 yen untuk satu pak telur atau 200 yen untuk dua pak. Tanpa kartu, harganya 150 yen per pak atau 300 yen untuk dua pak. Setiap orang dibatasi dua pak.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-la-004",
+    "exam": "jft",
+    "type": "jft_listening_announcement",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-dengar-03",
+    "stimulusId": "jft-stim-la-004",
+    "order": 12,
+    "prompt": "Berapa yen yang dibayar pemegang kartu anggota untuk dua pak telur?",
+    "choices": [
+      {
+        "text": "{二百円|にひゃくえん}です。"
+      },
+      {
+        "text": "{百円|ひゃくえん}です。"
+      },
+      {
+        "text": "{百五十円|ひゃくごじゅうえん}です。"
+      },
+      {
+        "text": "{三百円|さんびゃくえん}です。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Berapa total harga dua pak telur bagi pelanggan yang memiliki kartu anggota?",
+    "explanation": "Harga untuk pemegang kartu adalah 100 yen per pak dan 200 yen untuk dua pak. Pilihan lain mencampur harga satu pak atau harga pelanggan tanpa kartu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "百円です berarti 100 yen, tetapi itu harga satu pak bagi pemegang kartu, bukan dua pak."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "百五十円です berarti 150 yen, tetapi itu harga satu pak bagi pelanggan tanpa kartu."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "三百円です berarti 300 yen, tetapi itu harga dua pak bagi pelanggan tanpa kartu."
+      }
+    ],
+    "evidence": "会員カードのある方は telur menjadi 100 yen per pak, lalu dipertegas 二パックで二百円です untuk dua pak.",
+    "tags": [
+      "mendengar",
+      "pengumuman",
+      "harga-obral"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "yamada",
+        "reading": "あおばストアです。かいてんごしゅうねんのセールをしています。きょうのごごよじからろくじまで、かいいんカードのあるかたは、たまごいっぱっくひゃくえんです。にぱっくでにひゃくえんです。",
+        "script": "あおばストアです。{開店|かいてん}{五周年|ごしゅうねん}のセールをしています。{今日|きょう}の{午後四時|ごごよじ}から{六時|ろくじ}まで、{会員|かいいん}カードのある{方|かた}は、{卵|たまご}{一パック|いっぱっく}{百円|ひゃくえん}です。{二パック|にぱっく}で{二百円|にひゃくえん}です。"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "かいいんカードがないかたは、いっぱっくひゃくごじゅうえん、にぱっくさんびゃくえんです。おひとりにぱっくまでです。",
+        "script": "{会員|かいいん}カードがない{方|かた}は、{一パック|いっぱっく}{百五十円|ひゃくごじゅうえん}、{二パック|にぱっく}{三百円|さんびゃくえん}です。お{一人|ひとり}{二パック|にぱっく}までです。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-ld-005",
+    "exam": "jft",
+    "title": "{来週|らいしゅう}のシフト{変更|へんこう}",
+    "text": "{同僚|どうりょう}「{来週|らいしゅう}の{火曜日|かようび}の{朝|あさ}、{用事|ようじ}があります。あなたの{水曜日|すいようび}の{夜|よる}の{班|はん}と{変|か}わってください。」\n{男性|だんせい}「はい、{火曜日|かようび}の{朝|あさ}に{働|はたら}きます。あなたは{水曜日|すいようび}の{夜|よる}ですね。」\n{同僚|どうりょう}「はい。{水曜日|すいようび}の{朝|あさ}は{二人|ふたり}とも{休|やす}みです。{木曜日|もくようび}の{夜|よる}はいつもの{班|はん}です。」\n{男性|だんせい}「わかりました。」",
+    "translation": "Seorang pekerja meminta rekan laki-lakinya menukar shift Selasa pagi dengan shift Rabu malam. Rekannya setuju bekerja Selasa pagi sebagai pengganti. Keduanya libur Rabu pagi dan tetap menjalani shift biasa pada Kamis malam.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-ld-005",
+    "exam": "jft",
+    "type": "jft_listening_daily",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-dengar-03",
+    "stimulusId": "jft-stim-ld-005",
+    "order": 13,
+    "prompt": "Kapan laki-laki itu bekerja sebagai pengganti?",
+    "choices": [
+      {
+        "text": "{水曜日|すいようび}の{夜|よる}です。"
+      },
+      {
+        "text": "{火曜日|かようび}の{朝|あさ}です。"
+      },
+      {
+        "text": "{木曜日|もくようび}の{夜|よる}です。"
+      },
+      {
+        "text": "{水曜日|すいようび}の{朝|あさ}です。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Kapan laki-laki itu menggantikan shift rekan kerjanya?",
+    "explanation": "Laki-laki itu menggantikan rekan kerjanya pada Selasa pagi. Rekannya pindah ke Rabu malam, sedangkan Kamis malam tetap shift biasa.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "水曜日の夜です berarti Rabu malam, tetapi itu jadwal baru rekan perempuannya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "木曜日の夜です berarti Kamis malam, tetapi itu shift biasa, bukan jadwal pengganti."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "水曜日の朝です berarti Rabu pagi, tetapi keduanya libur pada waktu itu."
+      }
+    ],
+    "evidence": "Laki-laki itu menyetujui perubahan lewat はい、火曜日の朝に働きます, jadi ia bekerja sebagai pengganti pada Selasa pagi.",
+    "tags": [
+      "mendengar",
+      "harian",
+      "tukar-shift"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "aoi",
+        "reading": "らいしゅうのかようびのあさ、ようじがあります。あなたのすいようびのよるのはんとかわってください。",
+        "script": "{来週|らいしゅう}の{火曜日|かようび}の{朝|あさ}、{用事|ようじ}があります。あなたの{水曜日|すいようび}の{夜|よる}の{班|はん}と{変|か}わってください。"
+      },
+      {
+        "speaker": "raka",
+        "reading": "はい、かようびのあさにはたらきます。あなたはすいようびのよるですね。",
+        "script": "はい、{火曜日|かようび}の{朝|あさ}に{働|はたら}きます。あなたは{水曜日|すいようび}の{夜|よる}ですね。"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "はい。すいようびのあさはふたりともやすみです。もくようびのよるはいつものはんです。",
+        "script": "はい。{水曜日|すいようび}の{朝|あさ}は{二人|ふたり}とも{休|やす}みです。{木曜日|もくようび}の{夜|よる}はいつもの{班|はん}です。"
+      },
+      {
+        "speaker": "raka",
+        "reading": "わかりました。",
+        "script": "わかりました。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-lp-005",
+    "exam": "jft",
+    "title": "{薬局|やっきょく}での{説明|せつめい}",
+    "text": "{薬剤師|やくざいし}「{白|しろ}い{薬|くすり}は、{朝|あさ}と{夜|よる}の{食事|しょくじ}の{後|あと}に{飲|の}んでください。」\n{客|きゃく}「{食事|しょくじ}の{前|まえ}ではありませんか。」\n{薬剤師|やくざいし}「いいえ、{後|あと}です。この{粉|こな}{薬|ぐすり}は{寝|ね}る{前|まえ}に{飲|の}んでください。」\n{客|きゃく}「{頭痛|ずつう}の{時|とき}も{白|しろ}い{薬|くすり}ですか。」\n{薬剤師|やくざいし}「いいえ、{頭痛|ずつう}の{時|とき}は{黄色|きいろ}い{薬|くすり}です。」",
+    "translation": "Apoteker menjelaskan bahwa obat putih diminum setelah makan pagi dan makan malam. Obat bubuk diminum sebelum tidur. Untuk sakit kepala, pelanggan harus memakai obat kuning, bukan obat putih.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-lp-005",
+    "exam": "jft",
+    "type": "jft_listening_public",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-dengar-03",
+    "stimulusId": "jft-stim-lp-005",
+    "order": 14,
+    "prompt": "Kapan obat putih harus diminum?",
+    "choices": [
+      {
+        "text": "{食事|しょくじ}の{前|まえ}です。"
+      },
+      {
+        "text": "{寝|ね}る{前|まえ}です。"
+      },
+      {
+        "text": "{頭痛|ずつう}の{時|とき}だけです。"
+      },
+      {
+        "text": "{朝|あさ}と{夜|よる}の{食事|しょくじ}の{後|あと}です。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Kapan pelanggan harus meminum obat berwarna putih?",
+    "explanation": "Obat putih dipakai setelah makan pagi dan makan malam. Obat sebelum tidur adalah obat bubuk, sedangkan obat kuning khusus saat sakit kepala.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "食事の前です berarti sebelum makan, tetapi apoteker menegaskan obat putih diminum setelah makan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "寝る前です berarti sebelum tidur, tetapi itu jadwal untuk obat bubuk."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "頭痛の時だけです berarti hanya saat sakit kepala, tetapi obat untuk keadaan itu adalah obat kuning."
+      }
+    ],
+    "evidence": "白い薬は、朝と夜の食事の後に飲んでください memberi waktu minum obat putih, yaitu setelah makan pagi dan makan malam.",
+    "tags": [
+      "mendengar",
+      "layanan-umum",
+      "aturan-minum-obat"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "yamada",
+        "reading": "しろいくすりは、あさとよるのしょくじのあとにのんでください。",
+        "script": "{白|しろ}い{薬|くすり}は、{朝|あさ}と{夜|よる}の{食事|しょくじ}の{後|あと}に{飲|の}んでください。"
+      },
+      {
+        "speaker": "kakek",
+        "reading": "しょくじのまえではありませんか。",
+        "script": "{食事|しょくじ}の{前|まえ}ではありませんか。"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "いいえ、あとです。このこなぐすりはねるまえにのんでください。",
+        "script": "いいえ、{後|あと}です。この{粉|こな}{薬|ぐすり}は{寝|ね}る{前|まえ}に{飲|の}んでください。"
+      },
+      {
+        "speaker": "kakek",
+        "reading": "ずつうのときもしろいくすりですか。",
+        "script": "{頭痛|ずつう}の{時|とき}も{白|しろ}い{薬|くすり}ですか。"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "いいえ、ずつうのときはきいろいくすりです。",
+        "script": "いいえ、{頭痛|ずつう}の{時|とき}は{黄色|きいろ}い{薬|くすり}です。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-la-005",
+    "exam": "jft",
+    "title": "{空港|くうこう}{行|ゆ}きバスの{案内|あんない}",
+    "text": "バスターミナルの{放送|ほうそう}「みなとバスをご{利用|りよう}のお{客様|きゃくさま}へ。{道路|どうろ}{工事|こうじ}のため、{今日|きょう}の{空港|くうこう}{行|ゆ}きは{南口|みなみぐち}から{出|で}ます。{空港|くうこう}{行|ゆ}きの{次|つぎ}のバスは{午後五時四十五分|ごごごじよんじゅうごふん}、{最終|さいしゅう}は{午後六時三十分|ごごろくじさんじゅっぷん}です。{市役所|しやくしょ}{行|ゆ}きの{最終|さいしゅう}は{午後七時|ごごしちじ}、{駅前|えきまえ}{行|ゆ}きは{午後八時|ごごはちじ}です。」",
+    "translation": "Pengumuman terminal menjelaskan bahwa bus ke bandara berangkat dari pintu selatan hari ini karena pekerjaan jalan. Bus berikutnya ke bandara berangkat pukul 17.45 dan bus terakhir pukul 18.30. Bus terakhir ke kantor kota pukul 19.00, sedangkan yang menuju depan stasiun pukul 20.00.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-la-005",
+    "exam": "jft",
+    "type": "jft_listening_announcement",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-dengar-03",
+    "stimulusId": "jft-stim-la-005",
+    "order": 15,
+    "prompt": "Jam berapa bus terakhir ke bandara berangkat?",
+    "choices": [
+      {
+        "text": "{午後六時三十分|ごごろくじさんじゅっぷん}です。"
+      },
+      {
+        "text": "{午後五時四十五分|ごごごじよんじゅうごふん}です。"
+      },
+      {
+        "text": "{午後七時|ごごしちじ}です。"
+      },
+      {
+        "text": "{午後八時|ごごはちじ}です。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Jam berapa keberangkatan bus terakhir yang menuju bandara?",
+    "explanation": "Bus terakhir ke bandara berangkat pukul 18.30. Pukul 17.45 adalah bus berikutnya, sedangkan dua jam lainnya untuk tujuan berbeda.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "午後五時四十五分です berarti pukul 17.45, tetapi itu jadwal bus berikutnya ke bandara, bukan bus terakhir."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "午後七時です berarti pukul 19.00, tetapi itu bus terakhir menuju kantor kota."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "午後八時です berarti pukul 20.00, tetapi itu bus terakhir menuju depan stasiun."
+      }
+    ],
+    "evidence": "空港行きの最終は午後六時三十分です memastikan bus terakhir ke bandara berangkat pukul 18.30.",
+    "tags": [
+      "mendengar",
+      "pengumuman",
+      "jadwal-bus"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "narator",
+        "reading": "みなとバスをごりようのおきゃくさまへ。どうろこうじのため、きょうのくうこうゆきはみなみぐちからでます。",
+        "script": "みなとバスをご{利用|りよう}のお{客様|きゃくさま}へ。{道路|どうろ}{工事|こうじ}のため、{今日|きょう}の{空港|くうこう}{行|ゆ}きは{南口|みなみぐち}から{出|で}ます。"
+      },
+      {
+        "speaker": "narator",
+        "reading": "くうこうゆきのつぎのバスはごごごじよんじゅうごふん、さいしゅうはごごろくじさんじゅっぷんです。しやくしょゆきのさいしゅうはごごしちじ、えきまえゆきはごごはちじです。",
+        "script": "{空港|くうこう}{行|ゆ}きの{次|つぎ}のバスは{午後五時四十五分|ごごごじよんじゅうごふん}、{最終|さいしゅう}は{午後六時三十分|ごごろくじさんじゅっぷん}です。{市役所|しやくしょ}{行|ゆ}きの{最終|さいしゅう}は{午後七時|ごごしちじ}、{駅前|えきまえ}{行|ゆ}きは{午後八時|ごごはちじ}です。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.775Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  }
+]

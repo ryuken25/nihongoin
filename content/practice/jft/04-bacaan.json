@@ -1,0 +1,1067 @@
+[
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-tc-001",
+    "exam": "jft",
+    "title": "カギを{取|と}ります",
+    "text": "マヤ「ユスフさん、あなたの{部屋|へや}のカギは、アパートの{管理人|かんりにん}の{部屋|へや}にあります。あしたの{午前|ごぜん}９時から１０時までに{取|と}りに{来|き}てください。{管理人|かんりにん}は１０時に{出|で}かけます。」",
+    "translation": "Maya memberi tahu Yusuf bahwa kunci kamarnya ada di ruang pengelola apartemen. Yusuf harus mengambilnya besok antara pukul 09.00 dan 10.00 karena pengelola pergi pukul 10.00.",
+    "version": 3,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 3,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-tc-001",
+    "exam": "jft",
+    "type": "jft_text_comprehension",
+    "timedSection": "reading",
+    "scoringSection": "scale",
+    "groupId": "jft-04-bacaan",
+    "stimulusId": "jft-stim-tc-001",
+    "order": 1,
+    "prompt": "Apa yang harus dilakukan Yusuf?",
+    "choices": [
+      {
+        "text": "{夜|よる}にマヤの{家|いえ}へ{行|い}く。"
+      },
+      {
+        "text": "{午前|ごぜん}９{時|じ}から１０{時|じ}までにカギを{取|と}りに{行|い}く。"
+      },
+      {
+        "text": "{午前|ごぜん}９{時|じ}から１０{時|じ}までにカギを{置|お}きに{行|い}く。"
+      },
+      {
+        "text": "{昼|ひる}にマヤへ{電話|でんわ}する。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Apa yang perlu dilakukan Yusuf setelah membaca pesan Maya?",
+    "explanation": "Pukul 09.00 sampai 10.00 adalah waktu untuk mengambil kunci. Pengelola pergi setelah itu, jadi siang atau malam tidak bisa.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "夜にマヤの家へ行く berarti pergi ke rumah Maya pada malam hari, padahal kuncinya ada di ruang pengelola dan harus diambil pagi hari."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "カギを置きに行く berarti pergi untuk menaruh kunci, sedangkan Yusuf harus mengambil kunci yang sudah ada di sana."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "昼にマヤへ電話する berarti menelepon Maya pada siang hari, tetapi pesan itu meminta Yusuf mengambil kunci sebelum pukul 10.00."
+      }
+    ],
+    "evidence": "午前９時から１０時までに取りに来てください adalah waktu yang diminta untuk mengambil kunci.",
+    "tags": [
+      "membaca",
+      "pesan",
+      "kunci"
+    ],
+    "difficulty": 2,
+    "version": 3,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 3,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-tc-002",
+    "exam": "jft",
+    "title": "{病院|びょういん}に{行|い}く{時間|じかん}",
+    "text": "デウィさん、６月１２日に{医者|いしゃ}に{見|み}てもらう{時間|じかん}は、午後３時から午後４時半に{変|か}わりました。{医者|いしゃ}が３時に{来|こ}られないからです。{病院|びょういん}には４時１５分までに{来|き}てください。{保険証|ほけんしょう}とこのメールを{持|も}ってきてください。",
+    "translation": "Untuk Dewi, waktu bertemu dokter pada 12 Juni berubah dari pukul 15.00 menjadi pukul 16.30 karena dokter tidak dapat datang pukul 15.00. Ia harus tiba di rumah sakit sebelum pukul 16.15 serta membawa kartu asuransi dan email ini.",
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-tc-002",
+    "exam": "jft",
+    "type": "jft_text_comprehension",
+    "timedSection": "reading",
+    "scoringSection": "scale",
+    "groupId": "jft-04-bacaan",
+    "stimulusId": "jft-stim-tc-002",
+    "order": 2,
+    "prompt": "Paling lambat pukul berapa Dewi harus tiba di klinik?",
+    "choices": [
+      {
+        "text": "午後３時"
+      },
+      {
+        "text": "午後４時半"
+      },
+      {
+        "text": "午後３時１５分"
+      },
+      {
+        "text": "午後４時１５分"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Jam berapa batas terakhir Dewi tiba di rumah sakit?",
+    "explanation": "病院には４時１５分までに来てください berarti ia harus tiba paling lambat pukul 16.15. Pukul 16.30 adalah waktu bertemu dokter.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "午後３時 berarti pukul 15.00, tetapi itu waktu lama dan bukan batas terakhir untuk tiba."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "午後４時半 berarti pukul 16.30, sedangkan pendaftaran harus selesai lima belas menit sebelumnya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "午後３時１５分 berarti pukul 15.15, satu jam lebih awal dari batas kedatangan yang disebut dalam email."
+      }
+    ],
+    "evidence": "病院には４時１５分までに来てください menunjukkan batas terakhir kedatangan Dewi.",
+    "tags": [
+      "membaca",
+      "email",
+      "klinik"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-tc-003",
+    "exam": "jft",
+    "title": "お{弁当|べんとう}の{電話|でんわ}",
+    "text": "{中村|なかむら}「ビマさん、１０時に{届|とど}くお{弁当|べんとう}の{数|かず}が{変|か}わりました。{店|みせ}が{数|かず}を{聞|き}きたいと{言|い}っています。{店|みせ}に{電話|でんわ}して、{新|あたら}しい{数|かず}を{言|い}ってください。{私|わたし}はこれから{車|くるま}を{運転|うんてん}します。」",
+    "translation": "Nakamura memberi tahu Bima bahwa jumlah bekal yang akan tiba pukul 10.00 berubah. Toko ingin mengetahui jumlah barunya, jadi Bima diminta menelepon. Nakamura akan mengemudi.",
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-tc-003",
+    "exam": "jft",
+    "type": "jft_text_comprehension",
+    "timedSection": "reading",
+    "scoringSection": "scale",
+    "groupId": "jft-04-bacaan",
+    "stimulusId": "jft-stim-tc-003",
+    "order": 3,
+    "prompt": "Mengapa Bima perlu menelepon toko?",
+    "choices": [
+      {
+        "text": "お{弁当|べんとう}の{数|かず}が{変|か}わったからです。"
+      },
+      {
+        "text": "{届|とど}く{時間|じかん}が{変|か}わったからです。"
+      },
+      {
+        "text": "{店|みせ}が{休|やす}みだからです。"
+      },
+      {
+        "text": "お{弁当|べんとう}を{作|つく}りたいからです。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Apa alasan Bima harus menelepon toko?",
+    "explanation": "Jumlah bekalnya berubah dan toko ingin tahu jumlah yang baru. Karena itu Bima perlu memberi tahu toko lewat telepon.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "届く時間が変わった berarti waktu tiba berubah, padahal pesan hanya menyebut perubahan jumlah bekal."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "店が休みだ berarti toko sedang tutup, tetapi toko justru meminta Bima menelepon."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "お弁当を作りたい berarti ingin membuat bekal, sedangkan Bima diminta memberi tahu jumlah baru kepada toko."
+      }
+    ],
+    "evidence": "お弁当の数が変わりました dan 新しい数を言ってください menjelaskan alasan telepon itu.",
+    "tags": [
+      "membaca",
+      "chat",
+      "pekerjaan"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-tc-004",
+    "exam": "jft",
+    "title": "{傘|かさ}が{見|み}つかりました",
+    "text": "アニ「リオさん、あなたの{傘|かさ}は{駅|えき}の{前|まえ}の{交番|こうばん}にあります。きのう{誰|だれ}かが{見|み}つけました。{傘|かさ}にリオさんの{名前|なまえ}が{書|か}いてありました。{今日|きょう}の{午後|ごご}６時までそこにあります。{取|と}りに{行|い}けないときは、{私|わたし}に{言|い}ってください。」",
+    "translation": "Ani memberi tahu Rio bahwa payungnya ada di pos polisi depan stasiun setelah seseorang menemukannya kemarin. Nama Rio tertulis di payung itu. Payung disimpan di sana sampai pukul 18.00 hari ini, dan Rio diminta memberi tahu Ani jika tidak dapat mengambilnya.",
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-tc-004",
+    "exam": "jft",
+    "type": "jft_text_comprehension",
+    "timedSection": "reading",
+    "scoringSection": "scale",
+    "groupId": "jft-04-bacaan",
+    "stimulusId": "jft-stim-tc-004",
+    "order": 4,
+    "prompt": "Apa yang harus dilakukan Rio jika tidak bisa mengambil payungnya?",
+    "choices": [
+      {
+        "text": "アニの{家|いえ}に{傘|かさ}を{取|と}りに{行|い}く。"
+      },
+      {
+        "text": "{学校|がっこう}に{電話|でんわ}する。"
+      },
+      {
+        "text": "アニに{言|い}う。"
+      },
+      {
+        "text": "{新|あたら}しい{傘|かさ}を{買|か}う。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Apa yang perlu dilakukan Rio kalau ia tidak dapat mengambil payungnya?",
+    "explanation": "取りに行けないときは、私に言ってください berarti Rio harus memberi tahu penulis pesan. Penulisnya adalah Ani.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "アニの家に傘を取りに行く berarti mengambil payung di rumah Ani, padahal payungnya ada di pos polisi dan Rio hanya perlu memberi tahu Ani."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "学校に電話する berarti menelepon sekolah, sedangkan orang yang perlu diberi tahu adalah Ani."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "新しい傘を買う berarti membeli payung baru, padahal payung Rio sudah ditemukan dan ia bisa meminta bantuan Ani."
+      }
+    ],
+    "evidence": "取りに行けないときは、私に言ってください adalah tindakan yang diminta Ani.",
+    "tags": [
+      "membaca",
+      "pesan",
+      "barang-hilang"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-tc-005",
+    "exam": "jft",
+    "title": "{水|みず}が{使|つか}えません",
+    "text": "７月３日は、アパートの{工事|こうじ}があります。午前９時から昼の１２時まで、{水|みず}が{使|つか}えません。{工事|こうじ}が{早|はや}く{終|お}わっても、１２時までは{使|つか}わないでください。{前|まえ}の{日|ひ}に、{水|みず}をたくさん{買|か}っておいてください。{飲|の}み{水|みず}と{手|て}を{洗|あら}う{水|みず}が{必要|ひつよう}です。ディアより",
+    "translation": "Pada 3 Juli akan ada pekerjaan bangunan di apartemen. Air tidak dapat digunakan pukul 09.00 sampai 12.00, bahkan jika pekerjaan selesai lebih cepat. Penghuni diminta membeli banyak air sehari sebelumnya untuk diminum dan mencuci tangan. Pesan ini dari Dia.",
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-tc-005",
+    "exam": "jft",
+    "type": "jft_text_comprehension",
+    "timedSection": "reading",
+    "scoringSection": "scale",
+    "groupId": "jft-04-bacaan",
+    "stimulusId": "jft-stim-tc-005",
+    "order": 5,
+    "prompt": "Apa yang diminta kepada penghuni apartemen?",
+    "choices": [
+      {
+        "text": "{工事|こうじ}の{間|あいだ}に{水|みず}を{使|つか}う。"
+      },
+      {
+        "text": "昼の１２時にディアへ{電話|でんわ}する。"
+      },
+      {
+        "text": "{前|まえ}の{日|ひ}に{水|みず}を{買|か}っておく。"
+      },
+      {
+        "text": "{午前|ごぜん}９{時|じ}にアパートを{出|で}る。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Tindakan apa yang harus dilakukan penghuni sebelum air dimatikan?",
+    "explanation": "前の日に、水を買っておいてください adalah permintaan kepada penghuni. Air perlu dibeli sebelum tanggal 3 Juli.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "工事の間に水を使う berarti memakai air selama pekerjaan berlangsung, padahal air tidak boleh dipakai sampai pukul 12.00."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "昼の１２時にディアへ電話する berarti menelepon Dia pada pukul 12.00, tetapi tidak ada permintaan seperti itu."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "午前９時にアパートを出る berarti keluar apartemen pukul 09.00, sedangkan penghuni diminta membeli air sehari sebelumnya."
+      }
+    ],
+    "evidence": "前の日に、水をたくさん買っておいてください adalah tindakan yang harus dilakukan penghuni.",
+    "tags": [
+      "membaca",
+      "pengumuman",
+      "apartemen"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-tc-006",
+    "exam": "jft",
+    "title": "{本|ほん}を{返|かえ}します",
+    "text": "リサ「アリさん、この{前|まえ}{貸|か}した{日本語|にほんご}の{本|ほん}を{来週|らいしゅう}、{学校|がっこう}で{使|つか}います。{金曜日|きんようび}の{夕方|ゆうがた}に、{駅|えき}の{前|まえ}で{返|かえ}してもらえませんか。{金曜日|きんようび}が{難|むずか}しければ、{土曜日|どようび}の{午前|ごぜん}でもいいです。」",
+    "translation": "Lisa akan memakai buku bahasa Jepang yang dipinjam Ari di sekolah minggu depan. Ia meminta buku dikembalikan pada Jumat sore di depan stasiun. Jika Jumat sulit, Sabtu pagi juga boleh.",
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-tc-006",
+    "exam": "jft",
+    "type": "jft_text_comprehension",
+    "timedSection": "reading",
+    "scoringSection": "scale",
+    "groupId": "jft-04-bacaan",
+    "stimulusId": "jft-stim-tc-006",
+    "order": 6,
+    "prompt": "Kapan Lisa ingin bukunya dikembalikan?",
+    "choices": [
+      {
+        "text": "{金曜日|きんようび}の{夕方|ゆうがた}"
+      },
+      {
+        "text": "{来週|らいしゅう}の{金曜日|きんようび}の{夕方|ゆうがた}"
+      },
+      {
+        "text": "{土曜日|どようび}の{午後|ごご}"
+      },
+      {
+        "text": "{金曜日|きんようび}の{朝|あさ}"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Kapan waktu yang diinginkan Lisa untuk menerima kembali bukunya?",
+    "explanation": "Dalam pesannya, Lisa meminta buku dikembalikan pada Jumat sore di depan stasiun. Sabtu pagi hanya pilihan kalau Jumat sulit.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "来週の金曜日の夕方 berarti Jumat sore minggu depan, sedangkan yang diminta adalah Jumat sore sebelum buku itu dipakai."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "土曜日の午後 berarti Sabtu sore, sedangkan waktu lain yang disebut adalah Sabtu pagi."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "金曜日の朝 berarti Jumat pagi, sedangkan waktu yang diminta Lisa adalah Jumat sore."
+      }
+    ],
+    "evidence": "金曜日の夕方に、駅の前で返してもらえませんか adalah waktu yang diminta Lisa.",
+    "tags": [
+      "membaca",
+      "chat",
+      "pinjam-meminjam"
+    ],
+    "difficulty": 2,
+    "version": 3,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 3,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-tc-007",
+    "exam": "jft",
+    "title": "{受|う}け{取|と}る{時間|じかん}",
+    "text": "ナディアさん、{買|か}った{物|もの}は、{今日|きょう}の午後２時から{駅|えき}の{前|まえ}の{青空|あおぞら}スーパーで{受|う}け{取|と}れます。午後２時{前|まえ}は、まだ{受|う}け{取|と}れません。{入口|いりぐち}の{横|よこ}のカウンターへ{行|い}ってください。レジの{人|ひと}に{名前|なまえ}を{言|い}ってください。",
+    "translation": "Barang yang dibeli Nadia dapat diambil di Supermarket Aozora depan stasiun mulai pukul 14.00 hari ini. Sebelum pukul 14.00 barang belum dapat diambil. Nadia perlu pergi ke konter di samping pintu masuk dan memberi tahu namanya kepada petugas kasir.",
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-tc-007",
+    "exam": "jft",
+    "type": "jft_text_comprehension",
+    "timedSection": "reading",
+    "scoringSection": "scale",
+    "groupId": "jft-04-bacaan",
+    "stimulusId": "jft-stim-tc-007",
+    "order": 7,
+    "prompt": "Kapan Nadia dapat mulai mengambil barangnya?",
+    "choices": [
+      {
+        "text": "{今日|きょう}の{午前|ごぜん}９{時|じ}"
+      },
+      {
+        "text": "{今日|きょう}の{午後|ごご}１{時|じ}"
+      },
+      {
+        "text": "{明日|あした}の{午後|ごご}２{時|じ}"
+      },
+      {
+        "text": "{今日|きょう}の{午後|ごご}２{時|じ}"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Kapan Nadia mulai dapat mengambil barang yang dibelinya?",
+    "explanation": "Email menyebut 今日の午後２時から受け取れます. Jadi barang sudah bisa diambil hari ini mulai pukul 14.00.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "今日の午前９時 berarti pukul 09.00 hari ini, tetapi barang baru dapat diambil mulai pukul 14.00."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "今日の午後１時 berarti pukul 13.00 hari ini, satu jam sebelum waktu pengambilan dimulai."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "明日の午後２時 berarti pukul 14.00 besok, sedangkan email menyebut hari ini."
+      }
+    ],
+    "evidence": "今日の午後２時から受け取れます adalah waktu mulai pengambilan barang.",
+    "tags": [
+      "membaca",
+      "email",
+      "belanja"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-tc-008",
+    "exam": "jft",
+    "title": "{遠足|えんそく}の{日|ひ}",
+    "text": "１０月５日の{遠足|えんそく}は、{雨|あめ}が{降|ふ}るかもしれません。{動物園|どうぶつえん}には{行|い}きません。{映画|えいが}を{見|み}に{行|い}きます。午前８時２０分に、１{年|ねん}１{組|くみ}の{教室|きょうしつ}に{来|き}てください。{傘|かさ}はいりません。{飲|の}み{物|もの}と{昼|ひる}ごはんを{持|も}ってきてください。",
+    "translation": "Pada 5 Oktober mungkin turun hujan saat kegiatan sekolah. Peserta tidak pergi ke kebun binatang, tetapi pergi menonton film. Mereka harus datang ke kelas 1-1 pukul 08.20 serta membawa minum dan makan siang. Payung tidak diperlukan.",
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-tc-008",
+    "exam": "jft",
+    "type": "jft_text_comprehension",
+    "timedSection": "reading",
+    "scoringSection": "scale",
+    "groupId": "jft-04-bacaan",
+    "stimulusId": "jft-stim-tc-008",
+    "order": 8,
+    "prompt": "Apa yang berubah karena kemungkinan hujan?",
+    "choices": [
+      {
+        "text": "{集|あつ}まる{場所|ばしょ}が{駅|えき}に{変|か}わった。"
+      },
+      {
+        "text": "{動物園|どうぶつえん}ではなく、{映画|えいが}を{見|み}に{行|い}く。"
+      },
+      {
+        "text": "{午後|ごご}に{出|で}かけることになった。"
+      },
+      {
+        "text": "{遠足|えんそく}が{来月|らいげつ}になった。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Perubahan apa yang terjadi karena kemungkinan turun hujan?",
+    "explanation": "動物園には行きません lalu diikuti 映画を見に行きます. Jadi kebun binatang diganti dengan kegiatan menonton film.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "集まる場所が駅に変わった berarti tempat berkumpul berubah ke stasiun, padahal peserta harus datang ke kelas 1-1."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "午後に出かけることになった berarti akan berangkat pada siang hari, tetapi waktu berkumpul tetap pukul 08.20."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "遠足が来月になった berarti kegiatan dipindah ke bulan depan, sedangkan tanggal yang tertulis tetap 5 Oktober."
+      }
+    ],
+    "evidence": "動物園には行きません dan 映画を見に行きます menunjukkan kegiatan penggantinya.",
+    "tags": [
+      "membaca",
+      "pengumuman",
+      "sekolah"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-is-001",
+    "exam": "jft",
+    "title": "ごみの{日|ひ}",
+    "text": "【{中央区|ちゅうおうく}のごみ】{月曜日|げつようび}は{燃|も}えるごみの{日|ひ}です。{火曜日|かようび}は{燃|も}えないごみの{日|ひ}です。{水曜日|すいようび}は{缶|かん}と{瓶|びん}の{日|ひ}です。{木曜日|もくようび}は{新聞紙|しんぶんし}の{日|ひ}です。ペットボトルは{金曜日|きんようび}に{出|だ}してください。ふたと{貼|は}ってある{紙|かみ}を{取|と}ってください。{中|なか}を{洗|あら}ってください。{中|なか}が{見|み}える{袋|ふくろ}に{入|い}れてください。{朝|あさ}８時までに{出|だ}してください。",
+    "translation": "Di Distrik Chuo, sampah yang dapat dibakar dibuang Senin dan sampah yang tidak dapat dibakar dibuang Selasa. Kaleng dan botol kaca dibuang Rabu, koran Kamis, serta botol PET Jumat. Lepaskan tutup dan kertas yang ditempel pada botol, cuci bagian dalamnya, lalu masukkan ke kantong yang terlihat isinya. Keluarkan sebelum pukul 08.00.",
+    "version": 3,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 3,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-is-001",
+    "exam": "jft",
+    "type": "jft_information_search",
+    "timedSection": "reading",
+    "scoringSection": "scale",
+    "groupId": "jft-04-bacaan",
+    "stimulusId": "jft-stim-is-001",
+    "order": 9,
+    "prompt": "Seorang warga ingin membuang botol PET sesuai aturan. Apa yang harus dilakukan?",
+    "choices": [
+      {
+        "text": "ふたと{貼|は}ってある{紙|かみ}を{取|と}り、{中|なか}を{洗|あら}って{中|なか}が{見|み}える{袋|ふくろ}に{入|い}れて{金曜日|きんようび}の{朝|あさ}８時までに{出|だ}す。"
+      },
+      {
+        "text": "{洗|あら}わずに{水曜日|すいようび}に{出|だ}す。"
+      },
+      {
+        "text": "{燃|も}えるごみと{月曜日|げつようび}に{出|だ}す。"
+      },
+      {
+        "text": "{黒|くろ}い{袋|ふくろ}に{入|い}れて{木曜日|もくようび}に{出|だ}す。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Bagaimana cara membuang botol PET yang benar menurut pengumuman?",
+    "explanation": "Tutup dan kertas yang ditempel harus dilepas, lalu bagian dalam botol dicuci. Botol dimasukkan ke kantong yang terlihat isinya dan dikeluarkan pada Jumat sebelum pukul 08.00.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "洗わずに水曜日に出す berarti membuang tanpa dicuci pada Rabu, sedangkan botol PET harus dicuci dan dikeluarkan Jumat."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "燃えるごみと月曜日に出す berarti membuang bersama sampah yang dapat dibakar pada Senin, padahal botol PET dikeluarkan Jumat."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "黒い袋に入れて木曜日に出す berarti memasukkan ke kantong hitam dan membuang Kamis, sedangkan kantongnya harus terlihat isinya dan hari yang benar adalah Jumat."
+      }
+    ],
+    "evidence": "ペットボトルは金曜日に出してください dan 中を洗ってください memberi hari serta cara membuangnya.",
+    "tags": [
+      "cari-informasi",
+      "sampah",
+      "aturan"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-is-002",
+    "exam": "jft",
+    "title": "{自転車|じてんしゃ}を{置|お}きます",
+    "text": "【{駅|えき}の{前|まえ}の{自転車|じてんしゃ}{置|お}き{場|ば}】{自転車|じてんしゃ}を１{回|かい}だけ{置|お}く{人|ひと}は、１５０{円|えん}です。{出|で}るときに、{機械|きかい}で{払|はら}ってください。１か{月|げつ}の{券|けん}を{買|か}う{人|ひと}は、{市役所|しやくしょ}へ{来|き}てください。{紙|かみ}に{名前|なまえ}と{住所|じゅうしょ}を{書|か}いてください。{写真|しゃしん}があるカードを{見|み}せてください。{学生|がくせい}は１か{月|げつ}８００{円|えん}です。{学生|がくせい}ではない{人|ひと}は１，２００{円|えん}です。{払|はら}うときは、{現金|げんきん}を{使|つか}ってください。",
+    "translation": "Parkir sepeda sekali di depan stasiun berharga 150 yen dan dibayar di mesin saat keluar. Pembeli tiket bulanan harus datang ke balai kota, menulis nama dan alamat pada formulir, serta menunjukkan kartu berfoto. Harganya 800 yen untuk pelajar dan 1.200 yen untuk orang lain, dengan pembayaran tunai.",
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-is-002",
+    "exam": "jft",
+    "type": "jft_information_search",
+    "timedSection": "reading",
+    "scoringSection": "scale",
+    "groupId": "jft-04-bacaan",
+    "stimulusId": "jft-stim-is-002",
+    "order": 10,
+    "prompt": "Pengguna umum ingin membeli tiket bulanan. Berapa biayanya?",
+    "choices": [
+      {
+        "text": "８００{円|えん}"
+      },
+      {
+        "text": "１，０００{円|えん}"
+      },
+      {
+        "text": "１，２００{円|えん}"
+      },
+      {
+        "text": "１５０{円|えん}"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Berapa harga tiket bulanan untuk orang yang bukan pelajar?",
+    "explanation": "学生ではない人は１，２００円です adalah bagian yang perlu dilihat. Jadi tiket bulanan untuk pengguna umum berharga 1.200 yen.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "８００円 berarti 800 yen, tetapi itu harga untuk pelajar."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "１，０００円 berarti 1.000 yen, jumlah ini tidak tercantum pada papan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "１５０円 berarti 150 yen, tetapi itu harga parkir untuk satu kali, bukan satu bulan."
+      }
+    ],
+    "evidence": "学生ではない人は１，２００円です adalah harga untuk pengguna umum.",
+    "tags": [
+      "cari-informasi",
+      "sepeda",
+      "pembayaran"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-is-003",
+    "exam": "jft",
+    "title": "{図書館|としょかん}のカード",
+    "text": "【{緑|みどり}{図書館|としょかん}のカード】はじめてカードを{作|つく}る{人|ひと}は、{住所|じゅうしょ}が{書|か}いてあるものを{持|も}ってきてください。{学生|がくせい}は{学生証|がくせいしょう}だけで{作|つく}れます。{古|ふる}いカードを{新|あたら}しくしたい{人|ひと}は、{図書館|としょかん}へ{来|き}てください。サイトでもできます。サイトで{新|あたら}しくすると、{次|つぎ}の{日|ひ}から{使|つか}えます。{図書館|としょかん}では、すぐ{新|あたら}しいカードをもらえます。{古|ふる}いカードを{新|あたら}しくするのは０{円|えん}です。カードをなくしたときは、３００{円|えん}でもう{一度|いちど}{作|つく}ります。",
+    "translation": "Pembuat kartu pertama di Perpustakaan Midori perlu membawa sesuatu yang memuat alamat, sedangkan pelajar cukup membawa kartu pelajar. Pembaruan kartu dapat dilakukan di perpustakaan atau situs. Jika lewat situs, kartu dapat digunakan keesokan hari; jika di perpustakaan, kartu langsung diberikan. Pembaruan gratis, sedangkan membuat lagi kartu yang hilang berharga 300 yen.",
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-is-003",
+    "exam": "jft",
+    "type": "jft_information_search",
+    "timedSection": "reading",
+    "scoringSection": "scale",
+    "groupId": "jft-04-bacaan",
+    "stimulusId": "jft-stim-is-003",
+    "order": 11,
+    "prompt": "Kartu Rina hilang dan ia membutuhkan kartu pengganti hari itu juga. Apa yang harus dilakukan?",
+    "choices": [
+      {
+        "text": "サイトでカードを{新|あたら}しくする。"
+      },
+      {
+        "text": "{図書館|としょかん}で３００{円|えん}を{払|はら}い、もう{一度|いちど}{作|つく}ってもらう。"
+      },
+      {
+        "text": "{住所|じゅうしょ}が{書|か}いてあるものを{見|み}せて、{次|つぎ}の{日|ひ}にもらう。"
+      },
+      {
+        "text": "{学生証|がくせいしょう}を{見|み}せて、０{円|えん}で{作|つく}ってもらう。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Bagaimana Rina mendapatkan pengganti kartu yang hilang pada hari yang sama?",
+    "explanation": "Kartu hilang harus dibuat lagi, bukan diperbarui lewat situs. Rina perlu datang ke perpustakaan dan membayar 300 yen agar mendapat kartu hari itu juga.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "サイトでカードを新しくする berarti memperbarui kartu lewat situs, tetapi kartu baru baru dapat dipakai keesokan hari."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "住所が書いてあるものを見せて、次の日にもらう berarti menunjukkan bukti alamat dan menerima kartu keesokan hari, sedangkan Rina membutuhkannya hari itu juga."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "学生証を見せて、０円で作ってもらう berarti menunjukkan kartu pelajar agar dibuatkan kartu gratis, tetapi itu berlaku untuk kartu pertama, bukan kartu hilang."
+      }
+    ],
+    "evidence": "カードをなくしたときは、３００円でもう一度作ります dan 図書館では、すぐ新しいカードをもらえます menjelaskan cara dan waktunya.",
+    "tags": [
+      "cari-informasi",
+      "perpustakaan",
+      "kartu"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-is-004",
+    "exam": "jft",
+    "title": "{二|ふた}つのアパート",
+    "text": "【アパートの{案内|あんない}】{桜荘|さくらそう}は{駅|えき}から{歩|ある}いて５{分|ふん}です。{家賃|やちん}は１か{月|げつ}６{万|まん}５{千|せん}{円|えん}です。{部屋|へや}は２{階|かい}です。エレベーターはありません。{小|ちい}さい{犬|いぬ}は{飼|か}えますが、{猫|ねこ}は{飼|か}えません。{青葉荘|あおばそう}は{駅|えき}から{歩|ある}いて１２{分|ふん}です。{家賃|やちん}は１か{月|げつ}６{万|まん}{円|えん}です。{部屋|へや}は１{階|かい}です。{犬|いぬ}も{猫|ねこ}も{飼|か}えます。どちらも、{電気|でんき}と{水|みず}のお{金|かね}は{別|べつ}です。",
+    "translation": "Sakura-so berjarak lima menit berjalan kaki dari stasiun dengan sewa 65.000 yen per bulan. Kamarnya di lantai dua tanpa lift, hanya anjing kecil yang diperbolehkan, dan kucing dilarang. Aoba-so berjarak dua belas menit dengan sewa 60.000 yen, kamarnya di lantai satu, serta memperbolehkan anjing dan kucing. Biaya listrik dan air dibayar terpisah pada keduanya.",
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-is-004",
+    "exam": "jft",
+    "type": "jft_information_search",
+    "timedSection": "reading",
+    "scoringSection": "scale",
+    "groupId": "jft-04-bacaan",
+    "stimulusId": "jft-stim-is-004",
+    "order": 12,
+    "prompt": "Nina ingin memelihara kucing dan tinggal di lantai satu. Apartemen mana yang cocok?",
+    "choices": [
+      {
+        "text": "{桜荘|さくらそう}。{駅|えき}から{近|ちか}いから。"
+      },
+      {
+        "text": "{桜荘|さくらそう}。{小|ちい}さい{犬|いぬ}を{飼|か}えるから。"
+      },
+      {
+        "text": "どちらも{猫|ねこ}を{飼|か}えない。"
+      },
+      {
+        "text": "{青葉荘|あおばそう}。１{階|かい}で{猫|ねこ}を{飼|か}えるから。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Apartemen mana yang memiliki kamar lantai satu dan memperbolehkan kucing?",
+    "explanation": "Nina membutuhkan kamar lantai satu dan izin memelihara kucing. Aoba-so memenuhi keduanya, sedangkan Sakura-so tidak memperbolehkan kucing.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "桜荘。駅から近いから berarti memilih Sakura-so karena dekat stasiun, tetapi kucing tidak diperbolehkan dan kamarnya di lantai dua."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "桜荘。小さい犬を飼えるから berarti memilih Sakura-so karena anjing kecil diperbolehkan, sedangkan Nina ingin memelihara kucing."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "どちらも猫を飼えない berarti keduanya tidak memperbolehkan kucing, padahal Aoba-so memperbolehkan kucing."
+      }
+    ],
+    "evidence": "青葉荘の部屋は１階です dan 犬も猫も飼えます memenuhi dua kebutuhan Nina.",
+    "tags": [
+      "cari-informasi",
+      "kontrakan",
+      "hewan"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-is-005",
+    "exam": "jft",
+    "title": "{日本語|にほんご}のクラス",
+    "text": "【{市民|しみん}{日本語|にほんご}{教室|きょうしつ}】{火曜日|かようび}のクラスは{午前|ごぜん}１０時から昼の１２時までです。{仕事|しごと}の{会話|かいわ}を{勉強|べんきょう}します。{木曜日|もくようび}のクラスは{午後|ごご}７時から８時{半|はん}までです。{漢字|かんじ}を{読|よ}んだり{書|か}いたりします。{土曜日|どようび}のクラスは{午後|ごご}２時から４時までです。はじめての{人|ひと}が{日本語|にほんご}で{話|はな}します。{場所|ばしょ}は{市民館|しみんかん}の３{階|かい}です。お{金|かね}はどのクラスも１か{月|げつ}１，０００{円|えん}です。クラスが{始|はじ}まる{前|まえ}の{月|つき}の２０{日|にち}までに、{市民館|しみんかん}で{名前|なまえ}を{書|か}いてください。",
+    "translation": "Kelas Selasa berlangsung pukul 10.00 sampai 12.00 untuk percakapan kerja. Kelas Kamis pukul 19.00 sampai 20.30 untuk membaca dan menulis kanji. Kelas Sabtu pukul 14.00 sampai 16.00 untuk orang yang baru belajar berbicara bahasa Jepang. Semua kelas diadakan di lantai tiga balai warga dengan biaya 1.000 yen per bulan. Nama harus didaftarkan di balai warga sebelum tanggal 20 pada bulan sebelum kelas dimulai.",
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-is-005",
+    "exam": "jft",
+    "type": "jft_information_search",
+    "timedSection": "reading",
+    "scoringSection": "scale",
+    "groupId": "jft-04-bacaan",
+    "stimulusId": "jft-stim-is-005",
+    "order": 13,
+    "prompt": "Joko bekerja sampai sore pada hari kerja dan ingin belajar kanji. Kegiatan apa yang harus dipilih?",
+    "choices": [
+      {
+        "text": "{火曜日|かようび}の{会話|かいわ}のクラス"
+      },
+      {
+        "text": "{土曜日|どようび}のはじめての{人|ひと}のクラス"
+      },
+      {
+        "text": "{火曜日|かようび}の{漢字|かんじ}のクラス"
+      },
+      {
+        "text": "{木曜日|もくようび}の{漢字|かんじ}を{読|よ}んだり{書|か}いたりするクラス"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Kelas mana yang sesuai dengan waktu luang dan tujuan belajar Joko?",
+    "explanation": "Joko memerlukan kelas malam yang mengajarkan kanji. Kelas Kamis mulai pukul 19.00 dan berisi latihan membaca serta menulis kanji.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "火曜日の会話のクラス berarti kelas percakapan Selasa, tetapi waktunya pagi dan materinya bukan kanji."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "土曜日のはじめての人のクラス berarti kelas Sabtu untuk orang yang baru belajar, tetapi isinya berbicara bahasa Jepang, bukan kanji."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "火曜日の漢字のクラス berarti kelas kanji Selasa, padahal kelas Selasa berisi percakapan kerja."
+      }
+    ],
+    "evidence": "木曜日のクラスは午後７時から８時半までです dan 漢字を読んだり書いたりします sesuai dengan kebutuhan Joko.",
+    "tags": [
+      "cari-informasi",
+      "kelas",
+      "jadwal"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-is-006",
+    "exam": "jft",
+    "title": "{空港|くうこう}までのバス",
+    "text": "【{中央駅|ちゅうおうえき}から{空港|くうこう}までのバス】１{番|ばん}のバスは{駅|えき}を{朝|あさ}５時４０{分|ふん}に{出|で}ます。{空港|くうこう}には{朝|あさ}６時５０{分|ふん}に{着|つ}きます。２{番|ばん}のバスは{朝|あさ}７時１０{分|ふん}に{出|で}ます。{空港|くうこう}には８時２０{分|ふん}に{着|つ}きます。３{番|ばん}のバスは{朝|あさ}９時に{出|で}ます。ほかのバス{停|てい}には{止|と}まりません。{空港|くうこう}には９時５０{分|ふん}に{着|つ}きます。バスの{切符|きっぷ}は、{出|で}る１０{分前|ぷんまえ}までに{買|か}ってください。３{番|ばん}のバスに{乗|の}る{人|ひと}は、{前|まえ}の{日|ひ}に{電話|でんわ}してください。",
+    "translation": "Dari Stasiun Chuo, bus nomor 1 berangkat pukul 05.40 dan tiba di bandara pukul 06.50. Bus nomor 2 berangkat pukul 07.10 dan tiba pukul 08.20. Bus nomor 3 berangkat pukul 09.00 dan tiba pukul 09.50 tanpa berhenti di halte lain. Tiket dibeli sepuluh menit sebelum berangkat, dan calon penumpang bus nomor 3 harus menelepon sehari sebelumnya.",
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-is-006",
+    "exam": "jft",
+    "type": "jft_information_search",
+    "timedSection": "reading",
+    "scoringSection": "scale",
+    "groupId": "jft-04-bacaan",
+    "stimulusId": "jft-stim-is-006",
+    "order": 14,
+    "prompt": "Sinta ingin tiba di bandara paling lambat pukul 07.00. Bus apa yang dapat dipilih?",
+    "choices": [
+      {
+        "text": "３{番|ばん}のバス。{一番早|いちばんはや}く{着|つ}くから。"
+      },
+      {
+        "text": "１{番|ばん}のバス。６時５０{分|ふん}に{着|つ}くから。"
+      },
+      {
+        "text": "２{番|ばん}のバス。{電話|でんわ}しなくていいから。"
+      },
+      {
+        "text": "どのバスでもいい。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Bus mana yang membuat Sinta tiba di bandara sebelum batas waktunya?",
+    "explanation": "Batas tibanya pukul 07.00. Hanya bus nomor 1 yang tiba sebelum waktu itu, yaitu pukul 06.50.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "３番のバス。一番早く着くから berarti memilih bus nomor 3 karena tiba paling awal, padahal bus itu tiba pukul 09.50."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "２番のバス。電話しなくていいから berarti memilih bus nomor 2 karena tidak perlu menelepon, tetapi bus itu baru tiba pukul 08.20."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "どのバスでもいい berarti semua bus dapat dipilih, padahal hanya bus nomor 1 yang tiba sebelum pukul 07.00."
+      }
+    ],
+    "evidence": "１番のバスは空港には朝６時５０分に着きます adalah satu-satunya jadwal sebelum pukul 07.00.",
+    "tags": [
+      "cari-informasi",
+      "bus",
+      "bandara"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-is-007",
+    "exam": "jft",
+    "title": "{市民|しみん}プール",
+    "text": "【{市民|しみん}プール】{大人|おとな}は１{回|かい}５００{円|えん}です。{中学生|ちゅうがくせい}と、それより{小|ちい}さい{子|こ}どもは２００{円|えん}です。この{市|し}に{住|す}む６５{歳|さい}{以上|いじょう}の{人|ひと}は、{住所|じゅうしょ}と{誕生日|たんじょうび}が{書|か}いてあるカードを{見|み}せてください。お{金|かね}はいりません。ほかの{市|し}に{住|す}む６５{歳|さい}{以上|いじょう}の{人|ひと}は５００{円|えん}です。{泳|およ}ぐときの{服|ふく}とタオルを{持|も}ってきてください。{泳|およ}ぐ{前|まえ}にシャワーを{浴|あ}びてください。{服|ふく}を{着替|きが}える{所|ところ}では、{写真|しゃしん}を{撮|と}らないでください。{受付|うけつけ}は{午後|ごご}７時{半|はん}までです。",
+    "translation": "Tiket kolam berharga 500 yen untuk dewasa dan 200 yen untuk siswa SMP serta anak yang lebih kecil. Penduduk kota berusia 65 tahun ke atas gratis dengan menunjukkan kartu yang memuat alamat dan tanggal lahir, sedangkan usia yang sama dari kota lain membayar 500 yen. Pengunjung membawa pakaian berenang dan handuk, mandi sebelum berenang, serta tidak memotret di tempat ganti pakaian. Resepsionis tutup pukul 19.30.",
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-is-007",
+    "exam": "jft",
+    "type": "jft_information_search",
+    "timedSection": "reading",
+    "scoringSection": "scale",
+    "groupId": "jft-04-bacaan",
+    "stimulusId": "jft-stim-is-007",
+    "order": 15,
+    "prompt": "Seorang warga kota berusia 67 tahun ingin masuk kolam. Apa yang diperlukan agar gratis?",
+    "choices": [
+      {
+        "text": "{泳|およ}ぐときの{服|ふく}とタオルを{見|み}せる。"
+      },
+      {
+        "text": "{午後|ごご}７時{半|はん}までに{受付|うけつけ}をする。"
+      },
+      {
+        "text": "{住所|じゅうしょ}と{誕生日|たんじょうび}が{書|か}いてあるカードを{見|み}せる。"
+      },
+      {
+        "text": "{中学生|ちゅうがくせい}と{一緒|いっしょ}に{入|はい}る。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Apa syarat gratis masuk bagi penduduk kota berusia 67 tahun?",
+    "explanation": "Penduduk kota berusia 65 tahun ke atas tidak perlu membayar. Mereka hanya perlu menunjukkan kartu yang memuat alamat dan tanggal lahir.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "泳ぐときの服とタオルを見せる berarti menunjukkan pakaian berenang dan handuk, tetapi keduanya adalah barang yang dibawa, bukan syarat gratis."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "午後７時半までに受付をする berarti mendaftar sebelum pukul 19.30, tetapi batas waktu itu tidak membuat tiket menjadi gratis."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "中学生と一緒に入る berarti masuk bersama siswa SMP, sedangkan gratis ditentukan oleh tempat tinggal dan umur pengunjung."
+      }
+    ],
+    "evidence": "住所と誕生日が書いてあるカードを見せてください dan お金はいりません menjelaskan syarat gratisnya.",
+    "tags": [
+      "cari-informasi",
+      "kolam",
+      "fasilitas-umum"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:24.422Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  }
+]

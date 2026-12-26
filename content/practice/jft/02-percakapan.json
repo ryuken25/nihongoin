@@ -1,0 +1,867 @@
+[
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-002",
+    "exam": "jft",
+    "title": "Percakapan dan ungkapan sehari-hari",
+    "text": "{会話|かいわ}の{流|なが}れに合うことばと、{場面|ばめん}に合う{表現|ひょうげん}の{練習|れんしゅう}です。",
+    "translation": "Latihan kata yang sesuai dengan alur percakapan dan ungkapan yang sesuai dengan situasi.",
+    "version": 1,
+    "status": "draft"
+  },
+  {
+    "id": "jft-cg-001",
+    "exam": "jft",
+    "type": "jft_conversation_grammar",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-02-percakapan",
+    "order": 1,
+    "prompt": "Ａ「{来週|らいしゅう}の{勤務|きんむ}は{何時|なんじ}からですか。」Ｂ「{店長|てんちょう}が{決|き}めたので、{来週|らいしゅう}から＿＿＿。」",
+    "choices": [
+      {
+        "text": "{勤務|きんむ}は７時に{始|はじ}まることにしました"
+      },
+      {
+        "text": "{勤務|きんむ}は７時に{始|はじ}まりません"
+      },
+      {
+        "text": "{勤務|きんむ}は７時に{始|はじ}まることになりました"
+      },
+      {
+        "text": "{勤務|きんむ}は７時に{始|はじ}まったことがあります"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Berdasarkan keputusan kepala toko, jadwal kerja mulai minggu depan akan dimulai pukul tujuh.",
+    "explanation": "店長が決めたので menegaskan bahwa yang memutuskan adalah kepala toko, bukan pembicara. Karena perubahan itu datang dari pihak lain, ことになりました yang pas.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "勤務は７時に始まることにしました berarti pembicara memutuskan jadwal itu sendiri, padahal yang memutuskan adalah kepala toko."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "勤務は７時に始まりません berarti jadwal tidak mulai pukul tujuh, jadi jelas menyangkal keputusan kepala toko."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "勤務は７時に始まったことがあります berarti pernah mulai pukul tujuh, tetapi 来週から membicarakan jadwal mendatang dan bukan pengalaman lampau."
+      }
+    ],
+    "evidence": "店長が決めたので dan 来週から menunjukkan keputusan pihak lain tentang jadwal mendatang, sehingga ことになりました tepat.",
+    "tags": [
+      "jft",
+      "latihan",
+      "percakapan",
+      "jadwal-kerja"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.099Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-cg-002",
+    "exam": "jft",
+    "type": "jft_conversation_grammar",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-02-percakapan",
+    "order": 2,
+    "prompt": "Ａ「あしたは{回収日|かいしゅうび}だから、{生|なま}ごみを{今夜|こんや}{出|だ}してもいいですか。」Ｂ「いいえ、ここでは{前日|ぜんじつ}の{晩|ばん}に＿＿＿。」",
+    "choices": [
+      {
+        "text": "{出|だ}してはいけません"
+      },
+      {
+        "text": "{出|だ}してもかまいません"
+      },
+      {
+        "text": "{出|だ}すことにしました"
+      },
+      {
+        "text": "{出|だ}さなければなりません"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Besok adalah hari pengambilan sampah, tetapi di sini sampah tidak boleh dikeluarkan pada malam sebelumnya.",
+    "explanation": "Jawaban diawali いいえ dan ada aturan khusus untuk malam sebelum pengambilan. 出してはいけません berarti tidak boleh mengeluarkan, jadi kamu harus menunggu waktu yang ditentukan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "出してもかまいません berarti boleh mengeluarkan, jadi pilihan ini malah mengizinkan hal yang baru saja ditolak."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "出すことにしました berarti memutuskan untuk mengeluarkan, bukan menjelaskan larangan yang berlaku di tempat itu."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "出さなければなりません berarti wajib mengeluarkan, padahal aturan di sini justru melarangnya pada malam itu."
+      }
+    ],
+    "evidence": "Penolakan いいえ dan keterangan 前日の晩に menuntut larangan 出してはいけません.",
+    "tags": [
+      "jft",
+      "latihan",
+      "percakapan",
+      "sampah"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.099Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-cg-003",
+    "exam": "jft",
+    "type": "jft_conversation_grammar",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-02-percakapan",
+    "order": 3,
+    "prompt": "Ａ「{薬剤師|やくざいし}さん、この{薬|くすり}は{食事|しょくじ}の{前|まえ}とあと、どちらがいいですか。」Ｂ「{必|かなら}ず{食事|しょくじ}の{前|まえ}に＿＿＿。」",
+    "choices": [
+      {
+        "text": "{飲|の}みました"
+      },
+      {
+        "text": "{飲|の}むつもりです"
+      },
+      {
+        "text": "{飲|の}んでいます"
+      },
+      {
+        "text": "{飲|の}んでください"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Apoteker meminta pasien selalu meminum obat itu sebelum makan.",
+    "explanation": "Yang bertanya adalah pasien dan yang menjawab adalah apoteker, jadi jawabannya perlu berupa instruksi. 必ず juga menegaskan bahwa obat harus diminum sebelum makan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "飲みました berarti sudah meminum, jadi itu laporan kegiatan lampau dan bukan petunjuk untuk pasien."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "飲むつもりです berarti berniat meminum, padahal apoteker sedang memberi instruksi dan bukan membicarakan niatnya sendiri."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "飲んでいます berarti sedang atau rutin meminum, sehingga bukan bentuk perintah yang dibutuhkan pasien."
+      }
+    ],
+    "evidence": "Kontes apoteker dan pasien serta kata 必ず membuat instruksi 飲んでください menjadi satu-satunya jawaban yang sesuai.",
+    "tags": [
+      "jft",
+      "latihan",
+      "percakapan",
+      "apotek"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.099Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-cg-004",
+    "exam": "jft",
+    "type": "jft_conversation_grammar",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-02-percakapan",
+    "order": 4,
+    "prompt": "Ａ「この{書類|しょるい}、{私|わたし}の{代|か}わりに{出|だ}してもらえますか。」Ｂ「すみません、{本人|ほんにん}の{確認|かくにん}が{必要|ひつよう}なので、＿＿＿。」",
+    "choices": [
+      {
+        "text": "お{預|あず}かりします"
+      },
+      {
+        "text": "お{預|あず}かりすることができません"
+      },
+      {
+        "text": "お{預|あず}かりしてもいいです"
+      },
+      {
+        "text": "お{預|あず}かりしてください"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Petugas tidak dapat menerima berkas yang diserahkan sebagai wakil karena pemiliknya harus diperiksa sendiri.",
+    "explanation": "本人の確認が必要なので memberi alasan petugas tidak bisa menerima berkas dari orang lain. することができません dipakai saat suatu tindakan tidak dapat dilakukan karena aturan itu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "お預かりします berarti akan menerima dan menyimpan berkas, padahal petugas sedang meminta maaf karena tidak dapat menerimanya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "お預かりしてもいいです berarti boleh menitipkan berkas, jadi pilihan ini memberi izin yang justru tidak dapat diberikan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "お預かりしてください berarti tolong simpan berkas, sedangkan petugas seharusnya menolak titipan dan bukan meminta orang lain menyimpannya."
+      }
+    ],
+    "evidence": "Alasan 本人の確認が必要 dan ucapan すみません mengarah pada penolakan お預かりすることができません.",
+    "tags": [
+      "jft",
+      "latihan",
+      "percakapan",
+      "loket-layanan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.099Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-cg-005",
+    "exam": "jft",
+    "type": "jft_conversation_grammar",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-02-percakapan",
+    "order": 5,
+    "prompt": "Ａ「{電車|でんしゃ}が１０{分|ぷん}{遅|おく}れていますね。」Ｂ「このままだと、{会社|かいしゃ}に＿＿＿。」",
+    "choices": [
+      {
+        "text": "{遅|おく}れそうです"
+      },
+      {
+        "text": "{遅|おく}れたことがあります"
+      },
+      {
+        "text": "{遅|おく}れるつもりです"
+      },
+      {
+        "text": "{遅|おく}れたはずです"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Kalau keterlambatan kereta ini berlanjut, saya sepertinya akan terlambat tiba di kantor.",
+    "explanation": "このままだと memberi petunjuk tentang akibat yang mungkin terjadi setelah ini. 遅れそうです berarti sepertinya akan terlambat, pas untuk perkiraan akibat keterlambatan kereta.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "遅れたことがあります berarti pernah terlambat, padahal yang dibicarakan adalah kemungkinan terlambat hari ini."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "遅れるつもりです berarti berniat terlambat, sedangkan keterlambatan ini disebabkan oleh kereta dan bukan niat pembicara."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "遅れたはずです berarti seharusnya sudah terlambat, sehingga waktunya lampau dan tidak mengikuti perkiraan setelah このままだと."
+      }
+    ],
+    "evidence": "Keterlambatan kereta dan このままだと menunjukkan perkiraan akibat yang akan terjadi, yaitu 遅れそうです.",
+    "tags": [
+      "jft",
+      "latihan",
+      "percakapan",
+      "kereta"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.099Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-cg-006",
+    "exam": "jft",
+    "type": "jft_conversation_grammar",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-02-percakapan",
+    "order": 6,
+    "prompt": "Ａ「{掃除|そうじ}と{音楽|おんがく}、どっちを{先|さき}にするの？」Ｂ「どっちもいっしょ。{音楽|おんがく}を＿＿＿{掃除|そうじ}するよ。」",
+    "choices": [
+      {
+        "text": "{聞|き}いてから"
+      },
+      {
+        "text": "{聞|き}くので"
+      },
+      {
+        "text": "{聞|き}きながら"
+      },
+      {
+        "text": "{聞|き}いたら"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Saya membersihkan sambil mendengarkan musik, jadi keduanya dilakukan bersamaan.",
+    "explanation": "どっちもいっしょ berarti dua kegiatan itu dikerjakan bersamaan. 聞きながら掃除する pas karena kamu membersihkan sambil mendengarkan musik.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "聞いてから berarti setelah mendengarkan, jadi musik dikerjakan lebih dulu dan tidak sejalan dengan どっちもいっしょ."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "聞くので berarti karena mendengarkan, jadi itu hubungan sebab dan bukan cara melakukan keduanya bersamaan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "聞いたら berarti setelah atau ketika mendengarkan, jadi kegiatan berikutnya baru dimulai setelah musik dan bukan bersamaan."
+      }
+    ],
+    "evidence": "どっちもいっしょ menegaskan dua kegiatan berlangsung bersamaan, jadi 聞きながら掃除する adalah jawabannya.",
+    "tags": [
+      "jft",
+      "latihan",
+      "percakapan",
+      "bersih-bersih"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.099Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-ex-001",
+    "exam": "jft",
+    "type": "jft_expression",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-02-percakapan",
+    "order": 7,
+    "prompt": "Di restoran, kamu sudah selesai makan dan ingin membayar. Apa yang kamu katakan kepada pelayan?",
+    "choices": [
+      {
+        "text": "ごゆっくりどうぞ。"
+      },
+      {
+        "text": "お{会計|かいけい}をお{願|ねが}いします。"
+      },
+      {
+        "text": "お{待|ま}たせいたしました。"
+      },
+      {
+        "text": "ご{注文|ちゅうもん}はお{決|き}まりですか。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Tolong berikan tagihannya.",
+    "explanation": "Karena sudah selesai makan, kamu perlu meminta tagihan. お会計をお願いします adalah ungkapan sopan untuk meminta bon kepada pelayan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ごゆっくりどうぞ berarti silakan bersantai dan biasanya diucapkan pelayan kepada pelanggan, bukan untuk meminta tagihan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "お待たせいたしました berarti terima kasih sudah menunggu dan biasanya diucapkan pelayan saat menyajikan pesanan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "ご注文はお決まりですか berarti apakah sudah siap memesan, padahal kamu justru sudah selesai makan."
+      }
+    ],
+    "evidence": "Keinginan membayar setelah makan ditujukan kepada pelayan dengan permintaan お会計をお願いします.",
+    "tags": [
+      "jft",
+      "latihan",
+      "ungkapan",
+      "restoran"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.099Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-ex-002",
+    "exam": "jft",
+    "type": "jft_expression",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-02-percakapan",
+    "order": 8,
+    "prompt": "Di konbini, kasir bertanya 「{袋|ふくろ}をお{付|つ}けしましょうか」. Kamu tidak membutuhkan kantong. Apa jawabanmu?",
+    "choices": [
+      {
+        "text": "はい、お{願|ねが}いします。"
+      },
+      {
+        "text": "どうぞ。"
+      },
+      {
+        "text": "{少々|しょうしょう}お{待|ま}ちください。"
+      },
+      {
+        "text": "いいえ、{結構|けっこう}です。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Tidak, tidak perlu kantong.",
+    "explanation": "Kamu perlu menolak tawaran kantong dengan sopan. いいえ、結構です berarti tidak perlu dan langsung menjawab pertanyaan kasir.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "はい、お願いします berarti ya, tolong berikan, sehingga kamu justru menerima kantong yang tidak dibutuhkan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "どうぞ berarti silakan, jadi kasir dapat memahaminya sebagai izin untuk memberikan kantong."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "少々お待ちください berarti silakan tunggu sebentar dan biasanya diucapkan petugas, bukan jawaban pelanggan atas tawaran kantong."
+      }
+    ],
+    "evidence": "Kalimat Kamu tidak membutuhkan kantong menuntut penolakan sopan いいえ、結構です.",
+    "tags": [
+      "jft",
+      "latihan",
+      "ungkapan",
+      "konbini"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.099Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-ex-003",
+    "exam": "jft",
+    "type": "jft_expression",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-02-percakapan",
+    "order": 9,
+    "prompt": "Di kelas, murid baru berkata 「はじめまして。{佐藤|さとう}です」. Apa balasanmu?",
+    "choices": [
+      {
+        "text": "こちらこそ、よろしくお{願|ねが}いします。"
+      },
+      {
+        "text": "ごちそうさまでした。"
+      },
+      {
+        "text": "さようなら。"
+      },
+      {
+        "text": "またあした。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Sama-sama, senang berkenalan denganmu.",
+    "explanation": "はじめまして menandai perkenalan pertama. Kamu bisa membalas dengan こちらこそ、よろしくお願いします untuk menyambut perkenalan itu dengan sopan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "ごちそうさまでした berarti terima kasih atas makanannya dan diucapkan setelah makan, bukan saat berkenalan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "さようなら berarti selamat tinggal, jadi ungkapan perpisahan ini tidak menjawab perkenalan murid baru."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "またあした berarti sampai jumpa besok dan dipakai ketika berpisah, bukan ketika menerima perkenalan."
+      }
+    ],
+    "evidence": "Perkenalan はじめまして dibalas dengan sapaan perkenalan こちらこそ、よろしくお願いします.",
+    "tags": [
+      "jft",
+      "latihan",
+      "ungkapan",
+      "perkenalan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.099Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-ex-004",
+    "exam": "jft",
+    "type": "jft_expression",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-02-percakapan",
+    "order": 10,
+    "prompt": "Teman serumah berkata 「{駅|えき}まで{行|い}ってきます」. Apa balasanmu sebelum dia pergi?",
+    "choices": [
+      {
+        "text": "ただいま。"
+      },
+      {
+        "text": "おかえりなさい。"
+      },
+      {
+        "text": "いってらっしゃい。"
+      },
+      {
+        "text": "おやすみなさい。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Silakan pergi, hati-hati.",
+    "explanation": "Ucapan 行ってきます dipakai orang yang akan pergi dan berniat kembali. Balasannya いってらっしゃい, yang berarti silakan pergi atau hati-hati.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ただいま berarti saya sudah pulang dan diucapkan oleh orang yang baru tiba, bukan oleh orang yang mengantar kepergian."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "おかえりなさい berarti selamat datang kembali dan dipakai setelah orang pulang, bukan sebelum dia berangkat."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "おやすみなさい berarti selamat tidur, jadi tidak cocok untuk mengantar teman pergi ke stasiun."
+      }
+    ],
+    "evidence": "行ってきます diucapkan sebelum pergi, sehingga balasan yang sesuai adalah いってらっしゃい.",
+    "tags": [
+      "jft",
+      "latihan",
+      "ungkapan",
+      "keberangkatan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.099Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-ex-005",
+    "exam": "jft",
+    "type": "jft_expression",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-02-percakapan",
+    "order": 11,
+    "prompt": "Di kantor pos, pelanggan berkata 「この{荷物|にもつ}を{東京|とうきょう}へ{送|おく}りたいです」. Apa ucapan petugas saat menerima permintaan itu?",
+    "choices": [
+      {
+        "text": "お{先|さき}にどうぞ。"
+      },
+      {
+        "text": "ご{遠慮|えんりょ}ください。"
+      },
+      {
+        "text": "お{気|き}をつけて。"
+      },
+      {
+        "text": "かしこまりました。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Baik, saya terima permintaan pengirimannya.",
+    "explanation": "Petugas perlu menanggapi permintaan pelanggan dengan menerima layanan. かしこまりました berarti baik atau dimengerti dan terdengar sopan di loket layanan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "お先にどうぞ berarti silakan mendahului dan dipakai untuk mempersilakan orang lain lebih dulu, bukan menerima permintaan kirim barang."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "ご遠慮ください berarti mohon jangan melakukan sesuatu, padahal petugas sedang menerima permintaan pengiriman yang wajar."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "お気をつけて berarti hati-hati dan diucapkan saat mengantar seseorang pergi, bukan saat menerima paket untuk dikirim."
+      }
+    ],
+    "evidence": "Permintaan mengirim paket biasa ke Tokyo diterima petugas dengan ungkapan sopan かしこまりました.",
+    "tags": [
+      "jft",
+      "latihan",
+      "ungkapan",
+      "kantor-pos"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.099Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-ex-006",
+    "exam": "jft",
+    "type": "jft_expression",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-02-percakapan",
+    "order": 12,
+    "prompt": "Temanmu berkata 「{運転免許|うんてんめんきょ}に{合格|ごうかく}しました」. Apa ucapanmu untuk merayakan kabar itu?",
+    "choices": [
+      {
+        "text": "お{大事|だいじ}になさってください。"
+      },
+      {
+        "text": "おめでとうございます。"
+      },
+      {
+        "text": "お{世話|せわ}さまでした。"
+      },
+      {
+        "text": "ご{苦労|くろう}さまでした。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Selamat atas kelulusan ujian surat izin mengemudi.",
+    "explanation": "合格しました adalah kabar baik tentang keberhasilan. おめでとうございます dipakai untuk memberi selamat atas hasil yang menggembirakan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "お大事になさってください berarti semoga lekas sembuh dan diucapkan kepada orang sakit, bukan untuk merayakan kelulusan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "お世話さまでした berarti terima kasih atas bantuan atau layanan selama ini, bukan ucapan selamat atas keberhasilan teman."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "ご苦労さまでした berarti terima kasih atas kerja keras dan tidak langsung memberi selamat atas kabar kelulusan yang dirayakan."
+      }
+    ],
+    "evidence": "Kabar 合格しました dirayakan dengan ucapan selamat おめでとうございます.",
+    "tags": [
+      "jft",
+      "latihan",
+      "ungkapan",
+      "kelulusan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.099Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-cg-007",
+    "exam": "jft",
+    "type": "jft_conversation_grammar",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-02-percakapan",
+    "order": 13,
+    "prompt": "Ａ「このスーパー、{休業日|きゅうぎょうび}がわからなくて。」Ｂ「{入口|いりぐち}のガラスをよく見て。{予定表|よていひょう}を＿＿＿よ。」",
+    "choices": [
+      {
+        "text": "{貼|は}っておきます"
+      },
+      {
+        "text": "{貼|は}ってあります"
+      },
+      {
+        "text": "{貼|は}ってみます"
+      },
+      {
+        "text": "{貼|は}ってはいけません"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Lihat baik-baik kaca pintu masuk. Jadwalnya sudah ditempel di sana.",
+    "explanation": "よく見て menunjukkan bahwa jadwal itu sudah bisa dilihat sekarang. 貼ってあります berarti sudah ditempel dan hasilnya masih ada di kaca pintu masuk.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "貼っておきます berarti akan menempel untuk persiapan, jadi bukan keadaan jadwal yang sudah terpasang dan bisa dilihat sekarang."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "貼ってみます berarti akan mencoba menempel, padahal pembicara menyuruh temannya melihat jadwal yang sudah ada."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "貼ってはいけません berarti tidak boleh menempel, jadi pilihan ini tidak mungkin menunjukkan jadwal yang bisa dilihat di kaca."
+      }
+    ],
+    "evidence": "Permintaan 入口のガラスをよく見て menunjukkan jadwal sudah terpasang, sehingga 貼ってあります yang sesuai.",
+    "tags": [
+      "jft",
+      "latihan",
+      "percakapan",
+      "supermarket"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.099Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-cg-008",
+    "exam": "jft",
+    "type": "jft_conversation_grammar",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-02-percakapan",
+    "order": 14,
+    "prompt": "Ａ「{来月|らいげつ}の{家賃|やちん}から{銀行|ぎんこう}{振込|ふりこみ}です。{口座|こうざ}が{必要|ひつよう}ですよ。」Ｂ「そうですか。では、{今月|こんげつ}のうちに{口座|こうざ}を＿＿＿。」",
+    "choices": [
+      {
+        "text": "{作|つく}ってはいけません"
+      },
+      {
+        "text": "{作|つく}らなくてもいいです"
+      },
+      {
+        "text": "{作|つく}ったことがあります"
+      },
+      {
+        "text": "{作|つく}る{必要|ひつよう}があります"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Karena pembayaran sewa bulan depan memakai transfer bank, saya perlu membuka rekening bulan ini.",
+    "explanation": "A sudah bilang 口座が必要ですよ, jadi B paham bahwa rekening perlu dibuat. 作る必要があります berarti perlu membuat atau membuka sesuatu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "作ってはいけません berarti tidak boleh membuka rekening, padahal rekening justru diperlukan untuk membayar sewa."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "作らなくてもいいです berarti tidak perlu membuka rekening, padahal rekening justru diperlukan untuk transfer bank."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "作ったことがあります berarti pernah membuka rekening, jadi itu pengalaman lampau dan bukan sesuatu yang perlu dilakukan bulan ini."
+      }
+    ],
+    "evidence": "銀行振込 dan 口座が必要ですよ menjelaskan kebutuhan membuka rekening, jadi 作る必要があります tepat.",
+    "tags": [
+      "jft",
+      "latihan",
+      "percakapan",
+      "kontrakan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.099Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-ex-007",
+    "exam": "jft",
+    "type": "jft_expression",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-02-percakapan",
+    "order": 15,
+    "prompt": "Di jalan, orang di depanmu menjatuhkan kartu tanpa sadar. Apa yang kamu katakan sambil menunjukkan kartunya?",
+    "choices": [
+      {
+        "text": "お{気|き}になさらないでください。"
+      },
+      {
+        "text": "ご{自由|じゆう}にどうぞ。"
+      },
+      {
+        "text": "すみません、これ、{落|お}ちましたよ。"
+      },
+      {
+        "text": "お{待|ま}ちしております。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Permisi, ini jatuh.",
+    "explanation": "Orang itu belum sadar kartunya jatuh, jadi kamu perlu memanggil dan memberi tahunya. これ、落ちましたよ berarti ini jatuh dan pas diucapkan sambil menunjukkan kartunya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "お気になさらないでください berarti jangan khawatir dan dipakai untuk menenangkan seseorang, bukan memberi tahu bahwa kartunya jatuh."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "ご自由にどうぞ berarti silakan bebas melakukan sesuatu, jadi tidak memberi tahu pemilik tentang kartu yang terjatuh."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "お待ちしております berarti saya atau kami menunggu kedatanganmu, bukan ucapan untuk memanggil orang yang kehilangan kartu."
+      }
+    ],
+    "evidence": "Kartu yang jatuh perlu ditunjukkan sambil memberi tahu pemiliknya dengan これ、落ちましたよ.",
+    "tags": [
+      "jft",
+      "latihan",
+      "ungkapan",
+      "barang-jatuh"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:23.099Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  }
+]
