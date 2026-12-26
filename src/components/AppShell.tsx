@@ -11,6 +11,7 @@ import { Button } from "@/components/Button";
 import { brand } from "@/config/brand";
 import { EXAM_IDS, EXAM_INFO, type ExamId } from "@/config/exams";
 import { cn } from "@/lib/cn";
+import { isOnboardingComplete } from "@/lib/guest";
 
 const tabs = [
   { href: "/belajar", label: "Belajar", icon: BookOpen },
@@ -25,7 +26,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { state, loading, storageError, updateGuest } = useGuest();
   const { user, capabilities, loading: accountLoading } = useAccount();
   const [accountPromptOpen, setAccountPromptOpen] = useState(false);
-  const complete = state.onboarding.step === "complete";
+  const complete = isOnboardingComplete(state);
   const productionExamNotice = process.env.NODE_ENV === "production" && pathname.startsWith("/ujian");
 
   useEffect(() => {

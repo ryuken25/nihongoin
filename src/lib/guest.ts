@@ -171,6 +171,10 @@ export function createDefaultGuestState(): GuestState {
   };
 }
 
+export function isOnboardingComplete(state: GuestState): boolean {
+  return state.onboarding.step === "complete" || state.onboarding.targetMinutes !== null;
+}
+
 export function normalizeGuestState(value: unknown): GuestState {
   if (typeof value !== "object" || value === null) {
     return createDefaultGuestState();
@@ -192,11 +196,15 @@ export function normalizeGuestState(value: unknown): GuestState {
       changeId: `legacy:${questionId}`,
     };
   }
+  const onboarding = { ...defaults.onboarding, ...candidate.onboarding };
+  if (onboarding.step === "first_practice") {
+    onboarding.step = "complete";
+  }
   return {
     ...defaults,
     ...candidate,
     schemaVersion: GUEST_SCHEMA_VERSION,
-    onboarding: { ...defaults.onboarding, ...candidate.onboarding },
+    onboarding,
     settings: { ...defaults.settings, ...candidate.settings },
     reviews: candidate.reviews ?? {},
     lastAnsweredAt: candidate.lastAnsweredAt ?? {},

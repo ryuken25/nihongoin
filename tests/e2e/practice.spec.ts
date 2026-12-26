@@ -4,10 +4,13 @@ import { PEMERAN } from "@/config/pemeran";
 import { loadPracticeContent } from "@/content/practice-reader";
 import type { Question } from "@/content/schema";
 import { stripFurigana } from "@/lib/furigana";
+import { createDefaultGuestState } from "@/lib/guest";
+import { FIRST_PRACTICE_QUESTION_IDS } from "@/lib/practice";
 import {
   answerAndContinue,
   answerAndContinueWithKeyboard,
   finishFirstPractice,
+  seedCompletedGuest,
   startBasicOnboarding,
   waitForProgressSaved,
 } from "./helpers";
@@ -84,6 +87,78 @@ test("tamu menutup lalu melanjutkan onboarding dan sesi latihan", async ({ conte
   }
   await expect(page.getByText("Latihan selesai", { exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: /dari 5 benar/ })).toBeVisible();
+});
+
+test("tamu bisa langsung melihat isi app dan membuka tab lain", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Mulai belajar" }).click();
+  await page.getByRole("button", { name: "JLPT N5" }).click();
+  await page.getByRole("button", { name: "10 menit", exact: true }).click();
+  await page.goto("/belajar");
+  await expect(page.getByRole("heading", { name: "Mau belajar apa hari ini?" })).toBeVisible();
+
+  await page.goto("/");
+  await page.getByRole("button", { name: /Lewati dulu, lihat isi app/ }).click();
+  await expect(page).toHaveURL(/\/belajar$/);
+  await page.getByRole("link", { name: "Aku", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Progres dan pengaturan" })).toBeVisible();
+});
+
+test("latihan pertama bisa ditinggalkan lalu dilanjutkan dari Belajar", async ({ page }) => {
+  await startBasicOnboarding(page);
+  await answerAndContinue(page);
+  await expect(page.getByText("Soal 2 dari 5", { exact: true })).toBeVisible();
+  await waitForProgressSaved(page);
+  await page.getByRole("button", { name: "Simpan dan keluar" }).click();
+  await expect(page).toHaveURL(/\/belajar$/);
+  await expect(page.getByRole("heading", { name: "Sesi masih tersimpan" })).toBeVisible();
+  await page.reload();
+  await page.getByRole("button", { name: /Lanjutkan sesi/ }).click();
+  await expect(page).toHaveURL(/\/latihan\/sesi$/);
+  await expect(page.getByText("Soal 2 dari 5", { exact: true })).toBeVisible();
+});
+
+test("cek level bisa ditinggalkan tanpa mengunci tab lain", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Mulai belajar" }).click();
+  await page.getByRole("button", { name: "JLPT N5" }).click();
+  await page.getByRole("button", { name: "10 menit", exact: true }).click();
+  await page.getByRole("button", { name: /Cek level/ }).click();
+  await page.locator('[role="group"][aria-label="Pilihan cek level"] button').first().click();
+  await page.getByRole("button", { name: "Soal berikutnya" }).click();
+  await expect(page.getByText("Cek level, soal 2 dari 12", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Simpan dan keluar" }).click();
+  await expect(page).toHaveURL(/\/belajar$/);
+  await page.goto("/aku");
+  await expect(page.getByRole("heading", { name: "Progres dan pengaturan" })).toBeVisible();
+});
+
+test("data tamu lama langsung terbuka dengan sesi yang sama", async ({ page }) => {
+  const initial = createDefaultGuestState();
+  await seedCompletedGuest(page, {
+    onboarding: {
+      ...initial.onboarding,
+      step: "first_practice",
+      targetMinutes: 10,
+      startMode: "basic",
+    },
+    activeSession: {
+      id: "sesi-pertama-lama",
+      seed: "sesi-pertama-lama",
+      exam: "n5",
+      questionIds: [...FIRST_PRACTICE_QUESTION_IDS],
+      currentIndex: 1,
+      answers: { [FIRST_PRACTICE_QUESTION_IDS[0]!]: { choiceIndex: 0, correct: true } },
+      startedAt: "2026-01-01T08:00:00",
+      firstPractice: true,
+    },
+  });
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/belajar$/);
+  await expect(page.getByRole("heading", { name: "Sesi masih tersimpan" })).toBeVisible();
+  await expect(page.getByText("Sesi belum selesai", { exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: /Lanjutkan sesi/ }).click();
+  await expect(page.getByText("Soal 2 dari 5", { exact: true })).toBeVisible();
 });
 
 test("seluruh sesi latihan dapat diselesaikan dengan keyboard saja", async ({ page }) => {

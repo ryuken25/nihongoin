@@ -2,6 +2,7 @@
 
 import { useGuest } from "@/components/GuestProvider";
 import { brand, contactEmailAvailable } from "@/config/brand";
+import { isOnboardingComplete } from "@/lib/guest";
 import { usePathname } from "next/navigation";
 
 const footerPaths = new Set(["/belajar", "/latihan", "/ujian", "/aku", "/tentang", "/privasi"]);
@@ -9,7 +10,7 @@ const footerPaths = new Set(["/belajar", "/latihan", "/ujian", "/aku", "/tentang
 export function SiteFooter() {
   const { state, loading } = useGuest();
   const pathname = usePathname();
-  if (loading || state.onboarding.step !== "complete" || !footerPaths.has(pathname)) return null;
+  if (loading || !isOnboardingComplete(state) || !footerPaths.has(pathname)) return null;
 
   return (
     <footer className="border-t border-line bg-surface py-5 text-sm text-ink/70">

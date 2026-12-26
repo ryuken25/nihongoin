@@ -29,7 +29,7 @@ export function Onboarding({ questions }: { questions: Question[] }) {
   const { state, updateGuest } = useGuest();
   const { capabilities, loading: accountLoading, user } = useAccount();
   const [notice, setNotice] = useState<string | null>(null);
-  const { onboarding, activeSession } = state;
+  const { onboarding } = state;
   const step = onboarding.step;
 
   function goBack(target: "welcome" | "exam" | "target" | "start") {
@@ -38,6 +38,14 @@ export function Onboarding({ questions }: { questions: Question[] }) {
       ...current,
       onboarding: { ...current.onboarding, step: target },
     }));
+  }
+
+  function leaveForDashboard() {
+    updateGuest((current) => ({
+      ...current,
+      onboarding: { ...current.onboarding, step: "complete" },
+    }));
+    router.push("/belajar");
   }
 
   function startFirstPractice(exam: ExamId) {
@@ -49,29 +57,10 @@ export function Onboarding({ questions }: { questions: Question[] }) {
     }
     updateGuest((current) => ({
       ...current,
-      onboarding: { ...current.onboarding, exam, step: "first_practice" },
+      onboarding: { ...current.onboarding, exam, step: "start" },
       activeSession: session,
     }));
     router.push("/latihan/sesi");
-  }
-
-  if (step === "first_practice") {
-    return (
-      <div className="mx-auto flex w-full max-w-3xl flex-col gap-5 px-4 py-10">
-        <p className="text-sm font-medium text-action">Latihan pertama</p>
-        <h1 className="font-display text-3xl font-bold">Sesi belum selesai</h1>
-        <p className="text-ink/75">Jawaban dan posisimu sudah tersimpan. Lanjutkan dari soal terakhir yang dibuka.</p>
-        {activeSession ? (
-          <Button size="lg" onClick={() => router.push("/latihan/sesi")}>
-            Lanjutkan latihan <ArrowRight aria-hidden size={20} />
-          </Button>
-        ) : (
-          <Button size="lg" onClick={() => startFirstPractice(onboarding.exam)}>
-            Mulai ulang latihan pertama
-          </Button>
-        )}
-      </div>
-    );
   }
 
   if (step === "level_check") {
@@ -88,6 +77,7 @@ export function Onboarding({ questions }: { questions: Question[] }) {
           <Button size="lg" onClick={() => startFirstPractice("n5")}>
             Mulai latihan pertama <ArrowRight aria-hidden size={20} />
           </Button>
+          <Button variant="secondary" onClick={leaveForDashboard}>Simpan dan keluar</Button>
           <Button variant="ghost" onClick={() => updateGuest((current) => ({
             ...current,
             onboarding: { ...current.onboarding, suggestedExam: null, levelCheckIndex: LEVEL_CHECK_QUESTIONS.length - 1 },
@@ -106,13 +96,16 @@ export function Onboarding({ questions }: { questions: Question[] }) {
     const selected = onboarding.levelCheckAnswers[index];
     return (
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-5 px-4 py-8">
-        <Button variant="ghost" className="self-start" onClick={() => {
-          if (index === 0) {
-            goBack("start");
-          } else {
-            updateGuest((current) => ({ ...current, onboarding: { ...current.onboarding, levelCheckIndex: index - 1 } }));
-          }
-        }}><ArrowLeft aria-hidden size={18} /> Kembali</Button>
+        <div className="flex items-center justify-between gap-3">
+          <Button variant="ghost" className="px-2" onClick={() => {
+            if (index === 0) {
+              goBack("start");
+            } else {
+              updateGuest((current) => ({ ...current, onboarding: { ...current.onboarding, levelCheckIndex: index - 1 } }));
+            }
+          }}><ArrowLeft aria-hidden size={18} /> Kembali</Button>
+          <Button variant="ghost" className="px-2" onClick={leaveForDashboard}>Simpan dan keluar</Button>
+        </div>
         <p className="text-sm text-ink/70">Cek level, soal {index + 1} dari {LEVEL_CHECK_QUESTIONS.length}</p>
         <h1 className="font-display text-xl font-bold"><Furigana text={question.prompt} enabled={false} /></h1>
         <div className="flex flex-col gap-2" role="group" aria-label="Pilihan cek level">
@@ -200,6 +193,9 @@ export function Onboarding({ questions }: { questions: Question[] }) {
             </button>
             <button type="button" onClick={() => updateGuest((current) => ({ ...current, onboarding: { ...current.onboarding, startMode: "check", step: "level_check", levelCheckIndex: 0, levelCheckAnswers: [], suggestedExam: null } }))} className="flex min-h-20 items-start gap-3 rounded-[10px] border border-line bg-surface p-4 text-left hover:border-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">
               <ArrowRight aria-hidden className="mt-1 shrink-0 text-action" size={22} /><span><span className="block font-display text-lg font-bold">Cek level</span><span className="mt-1 block text-sm text-ink/70">Jawab 12 soal tetap untuk mendapat saran level.</span></span>
+            </button>
+            <button type="button" onClick={leaveForDashboard} className="flex min-h-20 items-start gap-3 rounded-[10px] border border-line bg-surface p-4 text-left hover:border-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">
+              <ArrowRight aria-hidden className="mt-1 shrink-0 text-action" size={22} /><span><span className="block font-display text-lg font-bold">Lewati dulu, lihat isi app</span><span className="mt-1 block text-sm text-ink/70">Buka Belajar tanpa memulai latihan.</span></span>
             </button>
           </div>
           {onboarding.exam !== "n5" ? <Button variant="secondary" onClick={() => startFirstPractice("n5")}>Pakai N5 untuk latihan pertama</Button> : null}

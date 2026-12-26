@@ -159,9 +159,9 @@ export function PracticeSession({ questions, stimuli, lessons = [], stories = []
 
   useEffect(() => {
     if (!loading && !session && !result) {
-      router.replace(state.onboarding.step === "first_practice" ? "/" : "/latihan");
+      router.replace("/latihan");
     }
-  }, [loading, result, router, session, state.onboarding.step]);
+  }, [loading, result, router, session]);
 
   useEffect(() => {
     if (!checked || referenceCardId) return;
@@ -452,7 +452,7 @@ export function PracticeSession({ questions, stimuli, lessons = [], stories = []
 
   return (
     <div data-question-id={question.id} data-session-mode={session.mode ?? "classic"} className="mx-auto flex min-h-dvh w-full max-w-2xl min-w-0 flex-col px-4 pt-4">
-      <div className="flex items-center justify-between gap-3"><Button variant="ghost" className="px-2" onClick={() => router.push(session.firstPractice ? "/" : session.mode ? "/belajar" : "/latihan")}>Simpan dan keluar</Button><span className="text-sm text-ink/70">{isRetry ? "Ulangan di sesi ini" : QUESTION_TYPE_META[question.type].label}</span></div>
+      <div className="flex items-center justify-between gap-3"><Button variant="ghost" className="px-2" onClick={() => router.push(session.firstPractice || session.mode ? "/belajar" : "/latihan")}>Simpan dan keluar</Button><span className="text-sm text-ink/70">{isRetry ? "Ulangan di sesi ini" : QUESTION_TYPE_META[question.type].label}</span></div>
       <div className="mt-3"><ProgressBar value={progress.value} max={progress.max} label={progress.label} ariaLabel="Progres sesi latihan" /></div>
       <SaveStatus />
       <div className="flex flex-1 flex-col gap-5 py-6" style={{ paddingBottom: checked ? panelHeight : undefined }}>

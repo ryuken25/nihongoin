@@ -9,7 +9,7 @@ import {
   selectFirstPracticeQuestions,
   selectPracticeQuestions,
 } from "@/lib/practice";
-import { createDefaultGuestState, normalizeGuestState } from "@/lib/guest";
+import { createDefaultGuestState, isOnboardingComplete, normalizeGuestState } from "@/lib/guest";
 import type { ReviewRecord } from "@/lib/review";
 
 const content = loadPracticeContent("n5");
@@ -149,6 +149,42 @@ describe("bank dan pemilihan soal latihan", () => {
     expect(restored.activeSession?.seed).toBe("sesi-lama");
     expect(restored.activeSession?.questionIds).toEqual(questionIds);
     expect(restored.activeSession?.currentIndex).toBe(1);
+  });
+
+  it("membuka aplikasi setelah ujian dan target dipilih", () => {
+    const initial = createDefaultGuestState();
+    expect(isOnboardingComplete(initial)).toBe(false);
+    const selected = {
+      ...initial,
+      onboarding: { ...initial.onboarding, step: "start" as const, targetMinutes: 10 as const },
+    };
+    expect(isOnboardingComplete(selected)).toBe(true);
+  });
+
+  it("membuka data tamu lama dan mempertahankan sesi latihan pertamanya", () => {
+    const initial = createDefaultGuestState();
+    const previous = {
+      ...initial,
+      onboarding: { ...initial.onboarding, step: "first_practice" as const, targetMinutes: 10 as const },
+      activeSession: {
+        id: "sesi-pertama-lama",
+        seed: "sesi-pertama-lama",
+        exam: "n5" as const,
+        questionIds: ["soal-a", "soal-b", "soal-c", "soal-d", "soal-e"],
+        currentIndex: 2,
+        answers: { "soal-a": { choiceIndex: 1, correct: true } },
+        startedAt: "2026-01-01T08:00:00",
+        firstPractice: true,
+      },
+    };
+    const restored = normalizeGuestState(previous);
+    expect(restored.onboarding.step).toBe("complete");
+    expect(restored.activeSession).toMatchObject({
+      id: "sesi-pertama-lama",
+      currentIndex: 2,
+      questionIds: previous.activeSession.questionIds,
+      answers: previous.activeSession.answers,
+    });
   });
 
   it("latihan pertama memakai lima soal tetap dengan jenis berbeda", () => {
