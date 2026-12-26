@@ -66,8 +66,8 @@ export const QUESTION_INSTRUCTIONS: Record<QuestionType, QuestionInstruction> = 
     japanese: "下線の言葉の意味を選んでください。",
   },
   jft_word_usage: {
-    indonesia: "Pilih penggunaan kata yang tepat.",
-    japanese: "言葉の正しい使い方を選んでください。",
+    indonesia: "Pilih kata yang cocok untuk mengisi bagian kosong.",
+    japanese: "＿＿＿に入る言葉を選んでください。",
   },
   jft_kanji_reading: {
     indonesia: "Pilih cara baca kata yang digarisbawahi.",

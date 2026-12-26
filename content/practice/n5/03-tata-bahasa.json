@@ -46,8 +46,13 @@
     ],
     "difficulty": 1,
     "version": 3,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:21.000Z",
+      "checkedVersion": 3,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-draft-009",
@@ -96,8 +101,13 @@
     ],
     "difficulty": 2,
     "version": 4,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:21.000Z",
+      "checkedVersion": 4,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-draft-010",
@@ -146,7 +156,7 @@
     ],
     "difficulty": 2,
     "version": 4,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "text",
     "starPosition": 2,
     "correctOrder": [
@@ -154,7 +164,12 @@
       1,
       0,
       3
-    ]
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T22:05:21.000Z",
+      "checkedVersion": 4,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-gf-001",
@@ -203,8 +218,13 @@
     ],
     "difficulty": 1,
     "version": 2,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:21.000Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-gf-002",
@@ -253,8 +273,13 @@
     ],
     "difficulty": 1,
     "version": 2,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:21.000Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-gf-003",
@@ -303,8 +328,13 @@
     ],
     "difficulty": 2,
     "version": 2,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:21.000Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-gf-004",
@@ -353,8 +383,13 @@
     ],
     "difficulty": 2,
     "version": 2,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:21.000Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-gf-005",
@@ -403,8 +438,13 @@
     ],
     "difficulty": 1,
     "version": 2,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:21.000Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-so-001",
@@ -453,7 +493,7 @@
     ],
     "difficulty": 2,
     "version": 3,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "text",
     "starPosition": 3,
     "correctOrder": [
@@ -461,7 +501,12 @@
       0,
       3,
       1
-    ]
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T22:05:21.000Z",
+      "checkedVersion": 3,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-so-002",
@@ -510,7 +555,7 @@
     ],
     "difficulty": 2,
     "version": 3,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "text",
     "starPosition": 3,
     "correctOrder": [
@@ -518,7 +563,12 @@
       3,
       2,
       0
-    ]
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T22:05:21.000Z",
+      "checkedVersion": 3,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-so-003",
@@ -568,7 +618,7 @@
     ],
     "difficulty": 2,
     "version": 3,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "text",
     "starPosition": 1,
     "correctOrder": [
@@ -576,6 +626,11 @@
       3,
       0,
       2
-    ]
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T22:05:21.000Z",
+      "checkedVersion": 3,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   }
 ]

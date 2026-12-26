@@ -9,7 +9,7 @@
     "version": 4,
     "status": "ai_checked",
     "review": {
-      "checkedAt": "2026-12-26T21:10:29.665Z",
+      "checkedAt": "2026-12-26T22:05:21.697Z",
       "checkedVersion": 4,
       "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
     }
@@ -62,8 +62,13 @@
     ],
     "difficulty": 2,
     "version": 6,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:21.697Z",
+      "checkedVersion": 6,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-gt-001",
@@ -113,8 +118,13 @@
     ],
     "difficulty": 2,
     "version": 4,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:21.697Z",
+      "checkedVersion": 4,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-gt-002",
@@ -164,8 +174,13 @@
     ],
     "difficulty": 2,
     "version": 4,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:05:21.697Z",
+      "checkedVersion": 4,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "kind": "stimulus",
@@ -177,7 +192,7 @@
     "version": 2,
     "status": "ai_checked",
     "review": {
-      "checkedAt": "2026-12-26T21:10:29.665Z",
+      "checkedAt": "2026-12-26T22:05:21.697Z",
       "checkedVersion": 2,
       "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
     }
@@ -233,7 +248,7 @@
     "status": "ai_checked",
     "choiceMode": "text",
     "review": {
-      "checkedAt": "2026-12-26T21:10:29.665Z",
+      "checkedAt": "2026-12-26T22:05:21.697Z",
       "checkedVersion": 2,
       "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
     }
@@ -248,7 +263,7 @@
     "version": 2,
     "status": "ai_checked",
     "review": {
-      "checkedAt": "2026-12-26T21:10:29.665Z",
+      "checkedAt": "2026-12-26T22:05:21.697Z",
       "checkedVersion": 2,
       "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
     }
@@ -304,7 +319,7 @@
     "status": "ai_checked",
     "choiceMode": "text",
     "review": {
-      "checkedAt": "2026-12-26T21:10:29.665Z",
+      "checkedAt": "2026-12-26T22:05:21.697Z",
       "checkedVersion": 3,
       "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
     }
@@ -319,7 +334,7 @@
     "version": 2,
     "status": "ai_checked",
     "review": {
-      "checkedAt": "2026-12-26T21:10:29.665Z",
+      "checkedAt": "2026-12-26T22:05:21.697Z",
       "checkedVersion": 2,
       "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
     }
@@ -375,7 +390,7 @@
     "status": "ai_checked",
     "choiceMode": "text",
     "review": {
-      "checkedAt": "2026-12-26T21:10:29.665Z",
+      "checkedAt": "2026-12-26T22:05:21.697Z",
       "checkedVersion": 2,
       "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
     }
@@ -390,7 +405,7 @@
     "version": 2,
     "status": "ai_checked",
     "review": {
-      "checkedAt": "2026-12-26T21:10:29.665Z",
+      "checkedAt": "2026-12-26T22:05:21.697Z",
       "checkedVersion": 2,
       "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
     }
@@ -446,7 +461,7 @@
     "status": "ai_checked",
     "choiceMode": "text",
     "review": {
-      "checkedAt": "2026-12-26T21:10:29.665Z",
+      "checkedAt": "2026-12-26T22:05:21.697Z",
       "checkedVersion": 2,
       "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
     }
