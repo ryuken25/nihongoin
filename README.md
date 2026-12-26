@@ -21,7 +21,6 @@ Di development, soal berstatus `draft` ikut dibaca. Di production, hanya soal da
 ## Yang belum tersedia
 
 - Rekaman audio asli. Audio yang ada adalah berkas contoh untuk development dan test.
-- Gambar tokoh asli. Antarmuka masih memakai inisial ketika berkas potret tidak ditemukan.
 - Bank latihan untuk N4, N3, N2, N1, dan JFT-Basic.
 - Simulasi penuh. Yang diimplementasikan adalah simulasi mini 12 soal.
 - Deployment. Belum ada konfigurasi atau proses deploy yang dijalankan dari repo ini.

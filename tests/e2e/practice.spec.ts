@@ -75,7 +75,7 @@ test("seluruh sesi latihan dapat diselesaikan dengan keyboard saja", async ({ pa
   await expect(page.getByRole("heading", { name: /dari 5 benar/ })).toBeVisible();
 });
 
-test("audio development memakai penanda dan inisial tanpa transkrip sebelum dicek", async ({ page }) => {
+test("audio development memakai penanda dan potret tanpa transkrip sebelum dicek", async ({ page }) => {
   await startBasicOnboarding(page);
   await finishFirstPractice(page);
   await page.getByRole("button", { name: "Kembali ke Belajar" }).click();
@@ -89,7 +89,7 @@ test("audio development memakai penanda dan inisial tanpa transkrip sebelum dice
   expect(total).toBeGreaterThan(0);
   await expect(page.getByText(/Placeholder audio development/)).toBeVisible();
   for (const segment of question.audioSegments) {
-    await expect(page.getByLabel(`Inisial ${PEMERAN[segment.speaker].name}`)).toBeVisible();
+    await expect(page.getByRole("img", { name: `Potret ${PEMERAN[segment.speaker].name}` })).toBeVisible();
   }
   await expect(page.getByText("Transkrip dan bacaan audio")).toHaveCount(0);
   for (let index = 0; index < total; index += 1) {
