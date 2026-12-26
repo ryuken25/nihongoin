@@ -1,0 +1,63 @@
+[
+  {
+    "kind": "stimulus",
+    "id": "n5-stim-catatan-ren",
+    "exam": "n5",
+    "title": "レンの一日",
+    "text": "レンさんは{毎朝|まいあさ}７{時|じ}に{起|お}きます。{朝|あさ}ご{飯|はん}を{食|た}べてから、{日本語|にほんご}を３０{分|ぷん}{勉強|べんきょう}します。{今日|きょう}は{雨|あめ}ですから、かさを＿＿＿{家|いえ}を{出|で}ます。",
+    "translation": "Ren bangun pukul tujuh setiap pagi. Setelah makan pagi, ia belajar bahasa Jepang selama 30 menit. Hari ini hujan, jadi ia membawa payung saat keluar rumah.",
+    "version": 1,
+    "status": "draft"
+  },
+  {
+    "id": "n5-draft-011",
+    "exam": "n5",
+    "type": "grammar_in_text",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n5-stim-catatan-ren",
+    "order": 11,
+    "prompt": "今日は 雨ですから、かさを ＿＿＿ 家を 出ます。＿＿＿に 入る 言葉を 一つ 選んでください。",
+    "choices": [
+      {
+        "text": "持つ"
+      },
+      {
+        "text": "持った"
+      },
+      {
+        "text": "持ちます"
+      },
+      {
+        "text": "持って"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Karena hari ini hujan, saya membawa payung lalu keluar rumah. Pilih satu kata yang tepat untuk bagian kosong.",
+    "explanation": "Bentuk 持って menghubungkan membawa payung dengan tindakan berikutnya, keluar rumah.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "持つ adalah bentuk kamus. 持つ家を出ます tidak memiliki penghubung untuk menyatakan dua tindakan berurutan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "持った adalah bentuk lampau. Bentuk ini tidak dapat langsung diikuti 家を出ます untuk menyatakan tindakan sebelum keluar rumah."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "持ちます adalah predikat sopan yang sudah lengkap. Menaruhnya sebelum 家を出ます membuat dua predikat bertabrakan tanpa penghubung."
+      }
+    ],
+    "evidence": "Bentuk te 持って menghubungkan tindakan membawa payung dengan 家を出ます dan menyatakan urutan tindakan yang wajar.",
+    "tags": [
+      "tata-bahasa",
+      "bentuk-te",
+      "cuaca"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "text"
+  }
+]

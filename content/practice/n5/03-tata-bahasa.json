@@ -1,0 +1,700 @@
+[
+  {
+    "id": "n5-draft-008",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 8,
+    "prompt": "私は 昨日、友達＿＿＿映画を 見ました。＿＿＿に 入る 言葉を 一つ 選んでください。",
+    "choices": [
+      {
+        "text": "と"
+      },
+      {
+        "text": "を"
+      },
+      {
+        "text": "が"
+      },
+      {
+        "text": "で"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Kemarin saya menonton film bersama teman. Pilih satu kata yang tepat untuk bagian kosong.",
+    "explanation": "Partikel と menandakan orang yang melakukan kegiatan bersama.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "を menandai objek langsung. Film sudah menjadi objek yang ditonton, sedangkan teman adalah orang yang ikut menonton."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "が menandai pelaku atau subjek. Kalimat ini sudah memiliki topik 私は, sehingga 友達が映画を見ました tidak dapat ditempelkan begitu saja tanpa klausa tambahan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "で dapat menandai tempat atau alat kegiatan. 友達 adalah orang yang ikut menonton, bukan tempat maupun alat, jadi yang tepat adalah と."
+      }
+    ],
+    "evidence": "Pola orang と kegiatan berarti melakukan kegiatan bersama orang tersebut, sehingga 友達と映画を見ました adalah kalimat yang wajar.",
+    "tags": [
+      "tata-bahasa",
+      "partikel",
+      "kegiatan-bersama"
+    ],
+    "difficulty": 1,
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "text"
+  },
+  {
+    "id": "n5-draft-009",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 9,
+    "prompt": "日曜日に 本を 読んだり、音楽を ＿＿＿ します。＿＿＿に 入る 言葉を 一つ 選んでください。",
+    "choices": [
+      {
+        "text": "聞いて"
+      },
+      {
+        "text": "聞いたり"
+      },
+      {
+        "text": "聞きます"
+      },
+      {
+        "text": "聞くなら"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Pada hari Minggu saya antara lain membaca buku dan mendengarkan musik. Pilih satu kata yang tepat untuk bagian kosong.",
+    "explanation": "Pola ～たり、～たりします mendaftar beberapa kegiatan sebagai contoh.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "聞いて adalah bentuk te untuk menghubungkan tindakan. Bagian pertama memakai 読んだり, sehingga kegiatan kedua juga harus berbentuk たり."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "聞きます adalah predikat sopan yang sudah lengkap. Bentuk ini tidak sejajar dengan 読んだり dan bertabrakan dengan します di akhir."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "聞くなら menyatakan syarat jika mendengarkan. Kalimat ini mendaftar kegiatan hari Minggu, bukan mengajukan syarat."
+      }
+    ],
+    "evidence": "Kegiatan pertama memakai 読んだり, sehingga kegiatan kedua memakai 聞いたり untuk membentuk daftar contoh kegiatan.",
+    "tags": [
+      "tata-bahasa",
+      "tari",
+      "waktu-luang"
+    ],
+    "difficulty": 2,
+    "version": 3,
+    "status": "draft",
+    "choiceMode": "text"
+  },
+  {
+    "id": "n5-draft-010",
+    "exam": "n5",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 10,
+    "prompt": "私は ＿＿ ★ ＿＿ ＿＿。正しい並びで★に入るものを選んでください。",
+    "choices": [
+      {
+        "text": "歌い"
+      },
+      {
+        "text": "ながら"
+      },
+      {
+        "text": "歌を"
+      },
+      {
+        "text": "料理を作ります"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Saya memasak sambil bernyanyi. Pilih potongan yang masuk pada tanda bintang.",
+    "explanation": "歌を歌いながら berarti sambil bernyanyi. ながら mengikuti bentuk pangkal 歌い, lalu 料理を作ります menjadi tindakan utama.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "ながら berada pada slot ketiga setelah 歌い. Pada ★ kedua, potongan ini memisahkan 歌い dari 歌を dan belum memiliki bentuk pangkal sebelumnya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "歌を adalah objek dari 歌い dan berada pada slot pertama. Kalau diletakkan pada ★, objek itu terpisah dari ながら oleh 歌い."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "料理を作ります adalah predikat utama pada slot keempat. Bentuk ます ini tidak dapat berada di antara 歌を dan 歌いながら."
+      }
+    ],
+    "evidence": "Urutan 2,0,1,3 membentuk 私は歌を歌いながら料理を作ります. ★ kedua berisi 歌い, yaitu pilihan 0.",
+    "tags": [
+      "susun-kalimat",
+      "nagara",
+      "memasak-sambil-bernyanyi"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "text",
+    "starPosition": 2,
+    "correctOrder": [
+      2,
+      0,
+      1,
+      3
+    ],
+    "review": {
+      "method": "Semua 24 permutasi diuji pada prompt lengkap dengan memeriksa sambungan 歌いながら dan posisi kedua objek.",
+      "notes": "Hanya 2,0,1,3 yang wajar. 歌い harus langsung diikuti ながら dan 料理を作ります harus menjadi predikat utama di akhir.",
+      "starOrderChecks": [
+        "0,1,2,3:ditolak",
+        "0,1,3,2:ditolak",
+        "0,2,1,3:ditolak",
+        "0,2,3,1:ditolak",
+        "0,3,1,2:ditolak",
+        "0,3,2,1:ditolak",
+        "1,0,2,3:ditolak",
+        "1,0,3,2:ditolak",
+        "1,2,0,3:ditolak",
+        "1,2,3,0:ditolak",
+        "1,3,0,2:ditolak",
+        "1,3,2,0:ditolak",
+        "2,0,1,3:diterima",
+        "2,0,3,1:ditolak",
+        "2,1,0,3:ditolak",
+        "2,1,3,0:ditolak",
+        "2,3,0,1:ditolak",
+        "2,3,1,0:ditolak",
+        "3,0,1,2:ditolak",
+        "3,0,2,1:ditolak",
+        "3,1,0,2:ditolak",
+        "3,1,2,0:ditolak",
+        "3,2,0,1:ditolak",
+        "3,2,1,0:ditolak"
+      ]
+    }
+  },
+  {
+    "id": "n5-gf-001",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 34,
+    "prompt": "母は 駅の 前の パン屋＿＿＿ パンを 買います。＿＿＿に 入る 言葉を 一つ 選んでください。",
+    "choices": [
+      {
+        "text": "に"
+      },
+      {
+        "text": "を"
+      },
+      {
+        "text": "で"
+      },
+      {
+        "text": "へ"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Ibu membeli roti di toko roti depan stasiun. Pilih satu kata yang tepat untuk bagian kosong.",
+    "explanation": "Kegiatan membeli berlangsung di toko roti, jadi tempat kegiatannya memakai で.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "に dapat menandai tujuan atau lokasi keberadaan. Untuk menyatakan tempat berlangsungnya tindakan membeli, partikelnya adalah で."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "を menandai objek yang dikenai tindakan. Objek yang dibeli sudah disebut パンを, sedangkan パン屋 adalah tempat kegiatan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "へ menandai arah tujuan. パン屋へパンを買います tidak menyatakan membeli di toko roti karena tindakan pergi tidak disebut."
+      }
+    ],
+    "evidence": "パン屋でパンを買います adalah pola yang tepat untuk menyatakan bahwa kegiatan membeli roti berlangsung di toko roti.",
+    "tags": [
+      "tata-bahasa",
+      "partikel-de",
+      "toko-roti"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "text"
+  },
+  {
+    "id": "n5-gf-002",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 35,
+    "prompt": "この かばんは 軽いです。あの かばん＿＿＿ 軽いです。＿＿＿に 入る 言葉を 一つ 選んでください。",
+    "choices": [
+      {
+        "text": "を"
+      },
+      {
+        "text": "の"
+      },
+      {
+        "text": "に"
+      },
+      {
+        "text": "も"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Tas ini ringan. Tas itu juga ringan. Pilih satu kata yang tepat untuk bagian kosong.",
+    "explanation": "も menambahkan tas kedua sebagai sesuatu yang juga ringan, sama seperti tas pertama.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "を menandai objek kata kerja transitif. 軽いです adalah kata sifat dan tas di sini menjadi hal yang dibicarakan, bukan objek."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "の menghubungkan nomina dengan nomina sesudahnya. Setelah bagian kosong langsung ada 軽いです, jadi tidak ada nomina yang dapat diterangkan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "に menandai tujuan, waktu, atau sasaran. Partikel ini tidak menyatakan bahwa tas kedua juga memiliki sifat ringan."
+      }
+    ],
+    "evidence": "あのかばんも軽いです menyatakan bahwa tas kedua juga ringan, sesuai sifat tas pertama pada kalimat sebelumnya.",
+    "tags": [
+      "tata-bahasa",
+      "partikel-mo",
+      "perbandingan-barang"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "text"
+  },
+  {
+    "id": "n5-gf-003",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 36,
+    "prompt": "すみません、この 部屋で スマホを＿＿＿ いいですか。＿＿＿に 入る 言葉を 一つ 選んでください。",
+    "choices": [
+      {
+        "text": "使っても"
+      },
+      {
+        "text": "使った"
+      },
+      {
+        "text": "使う"
+      },
+      {
+        "text": "使い"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Permisi, bolehkah saya memakai ponsel di ruangan ini? Pilih satu kata yang tepat untuk bagian kosong.",
+    "explanation": "Pola ～てもいいですか dipakai untuk meminta izin melakukan sesuatu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "使った adalah bentuk lampau. 使ったいいですか bukan pola izin yang sah karena いいですか tidak langsung mengikuti bentuk た."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "使う adalah bentuk kamus. 使ういいですか tidak membentuk ungkapan izin; bentuk yang diperlukan adalah 使っても."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "使い adalah pangkal bentuk ます. Pangkal ini tidak dapat langsung diikuti いいですか untuk meminta izin."
+      }
+    ],
+    "evidence": "スマホを使ってもいいですか adalah ungkapan yang wajar untuk menanyakan izin memakai ponsel.",
+    "tags": [
+      "tata-bahasa",
+      "izin",
+      "temo-ii"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "text"
+  },
+  {
+    "id": "n5-gf-004",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 37,
+    "prompt": "先週の 旅行は 天気が 悪かったですから、あまり＿＿＿。＿＿＿に 入る 言葉を 一つ 選んでください。",
+    "choices": [
+      {
+        "text": "楽しいです"
+      },
+      {
+        "text": "楽しくありませんでした"
+      },
+      {
+        "text": "楽しくありません"
+      },
+      {
+        "text": "楽しかったです"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Karena cuaca buruk saat perjalanan minggu lalu, saya tidak terlalu menikmatinya. Pilih satu kata yang tepat untuk bagian kosong.",
+    "explanation": "あまり dipakai bersama bentuk negatif. Karena waktunya minggu lalu, bentuk negatif lampau yang tepat adalah 楽しくありませんでした.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "楽しいです berbentuk positif nonlampau. Bentuk ini tidak cocok dengan あまり dan tidak meneruskan penilaian tentang perjalanan minggu lalu."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "楽しくありません memang negatif dan cocok dengan あまり, tetapi waktunya nonlampau. 先週の旅行 memerlukan penilaian lampau."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "楽しかったです sudah lampau tetapi bermakna positif. あまり memerlukan bentuk negatif dan cuaca buruk mendukung penilaian yang kurang menyenangkan."
+      }
+    ],
+    "evidence": "あまり楽しくありませんでした menyatakan penilaian negatif lampau, sesuai 先週 dan alasan 天気が悪かったです.",
+    "tags": [
+      "tata-bahasa",
+      "kata-sifat",
+      "lampau-negatif"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "text"
+  },
+  {
+    "id": "n5-gf-005",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 38,
+    "prompt": "佐藤さんは 今、庭で 花に 水を やって＿＿＿。＿＿＿に 入る 言葉を 一つ 選んでください。",
+    "choices": [
+      {
+        "text": "いります"
+      },
+      {
+        "text": "です"
+      },
+      {
+        "text": "います"
+      },
+      {
+        "text": "なります"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Sato sedang menyiram bunga di taman sekarang. Pilih satu kata yang tepat untuk bagian kosong.",
+    "explanation": "Pola ～ています menyatakan tindakan yang sedang berlangsung. 今 memperjelas bahwa kegiatan menyiram sedang terjadi.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "いります berarti membutuhkan dan bukan bantu untuk bentuk te. やっていります tidak membentuk ungkapan tindakan berlangsung."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "です mengikuti nomina atau kata sifat, bukan bentuk te kata kerja. やってです bukan susunan yang sah."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "なります berarti menjadi. やってなります tidak dapat dipakai untuk menyatakan Sato sedang menyiram bunga."
+      }
+    ],
+    "evidence": "水をやっています adalah pola yang tepat untuk tindakan menyiram yang sedang berlangsung sekarang.",
+    "tags": [
+      "tata-bahasa",
+      "teimasu",
+      "berkebun"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "text"
+  },
+  {
+    "id": "n5-so-001",
+    "exam": "n5",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 39,
+    "prompt": "私は ＿＿ ＿＿ ★ ＿＿。正しい並びで★に入るものを選んでください。",
+    "choices": [
+      {
+        "text": "飲んだ"
+      },
+      {
+        "text": "あります"
+      },
+      {
+        "text": "日本のお茶を"
+      },
+      {
+        "text": "ことが"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Saya pernah minum teh Jepang. Pilih potongan yang masuk pada tanda bintang.",
+    "explanation": "Pola pengalaman dibentuk dari bentuk lampau 飲んだ, lalu ことが, dan ditutup あります.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "飲んだ berada pada slot kedua, langsung setelah objeknya dan sebelum ことが. Pada ★ ketiga, bentuk lampau ini menggantikan ことが sehingga pola 飲んだことがあります tidak terbentuk."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "あります adalah predikat penutup pada slot keempat. Pada ★ ketiga, あります mendahului ことが dan membalik susunan ことがあります."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "日本のお茶を adalah objek dari 飲んだ dan berada pada slot pertama. Pada ★ ketiga, objek ini muncul setelah 飲んだ dan memutus pola pengalaman."
+      }
+    ],
+    "evidence": "Urutan 2,0,3,1 membentuk 私は日本のお茶を飲んだことがあります. ★ ketiga berisi ことが, yaitu pilihan 3.",
+    "tags": [
+      "susun-kalimat",
+      "pengalaman",
+      "koto-ga-aru"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "text",
+    "starPosition": 3,
+    "correctOrder": [
+      2,
+      0,
+      3,
+      1
+    ],
+    "review": {
+      "method": "Semua 24 permutasi diuji pada prompt lengkap dengan perhatian khusus pada syarat 飲んだことがあります.",
+      "notes": "Hanya 2,0,3,1 yang wajar. Objek harus mendahului 飲んだ dan ことがあります tidak boleh terpisah dari bentuk lampau itu.",
+      "starOrderChecks": [
+        "0,1,2,3:ditolak",
+        "0,1,3,2:ditolak",
+        "0,2,1,3:ditolak",
+        "0,2,3,1:ditolak",
+        "0,3,1,2:ditolak",
+        "0,3,2,1:ditolak",
+        "1,0,2,3:ditolak",
+        "1,0,3,2:ditolak",
+        "1,2,0,3:ditolak",
+        "1,2,3,0:ditolak",
+        "1,3,0,2:ditolak",
+        "1,3,2,0:ditolak",
+        "2,0,1,3:ditolak",
+        "2,0,3,1:diterima",
+        "2,1,0,3:ditolak",
+        "2,1,3,0:ditolak",
+        "2,3,0,1:ditolak",
+        "2,3,1,0:ditolak",
+        "3,0,1,2:ditolak",
+        "3,0,2,1:ditolak",
+        "3,1,0,2:ditolak",
+        "3,1,2,0:ditolak",
+        "3,2,0,1:ditolak",
+        "3,2,1,0:ditolak"
+      ]
+    }
+  },
+  {
+    "id": "n5-so-002",
+    "exam": "n5",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 40,
+    "prompt": "弟は ★ ＿＿ ＿＿ ＿＿。正しい並びで★に入るものを選んでください。",
+    "choices": [
+      {
+        "text": "磨か"
+      },
+      {
+        "text": "ないで"
+      },
+      {
+        "text": "歯を"
+      },
+      {
+        "text": "寝ました"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Adik laki-laki saya tidur tanpa menggosok gigi. Pilih potongan yang masuk pada tanda bintang.",
+    "explanation": "磨か dan ないで bersatu menjadi 磨かないで, berarti tanpa menggosok. 歯を adalah objeknya dan 寝ました menjadi tindakan utama.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "磨か berada pada slot kedua setelah 歯を dan sebelum ないで. Pada ★ pertama, bentuk negatifnya kehilangan objek dan pangkal katanya belum lengkap."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "ないで berada pada slot ketiga untuk melengkapi 磨か. Pada ★ pertama, ないで tidak memiliki bentuk ない yang mendahuluinya."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "寝ました adalah predikat utama pada slot keempat. Menaruhnya pada ★ membuat sisa potongan muncul setelah predikat lampau tanpa susunan yang sah."
+      }
+    ],
+    "evidence": "Urutan 2,0,1,3 membentuk 弟は歯を磨かないで寝ました. ★ pertama berisi 歯を, yaitu pilihan 2.",
+    "tags": [
+      "susun-kalimat",
+      "naide",
+      "rutinitas-malam"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "text",
+    "starPosition": 1,
+    "correctOrder": [
+      2,
+      0,
+      1,
+      3
+    ],
+    "review": {
+      "method": "Semua 24 permutasi diuji pada prompt lengkap, termasuk kemungkinan 寝ました sebagai klausa relatif.",
+      "notes": "Hanya 2,0,1,3 yang wajar. 磨か harus langsung diikuti ないで, objeknya 歯を, dan predikat utamanya 寝ました.",
+      "starOrderChecks": [
+        "0,1,2,3:ditolak",
+        "0,1,3,2:ditolak",
+        "0,2,1,3:ditolak",
+        "0,2,3,1:ditolak",
+        "0,3,1,2:ditolak",
+        "0,3,2,1:ditolak",
+        "1,0,2,3:ditolak",
+        "1,0,3,2:ditolak",
+        "1,2,0,3:ditolak",
+        "1,2,3,0:ditolak",
+        "1,3,0,2:ditolak",
+        "1,3,2,0:ditolak",
+        "2,0,1,3:diterima",
+        "2,0,3,1:ditolak",
+        "2,1,0,3:ditolak",
+        "2,1,3,0:ditolak",
+        "2,3,0,1:ditolak",
+        "2,3,1,0:ditolak",
+        "3,0,1,2:ditolak",
+        "3,0,2,1:ditolak",
+        "3,1,0,2:ditolak",
+        "3,1,2,0:ditolak",
+        "3,2,0,1:ditolak",
+        "3,2,1,0:ditolak"
+      ]
+    }
+  },
+  {
+    "id": "n5-so-003",
+    "exam": "n5",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 41,
+    "prompt": "この 漢字は ＿＿ ＿＿ ★ ＿＿。正しい並びで★に入るものを選んでください。",
+    "choices": [
+      {
+        "text": "ください"
+      },
+      {
+        "text": "読むか"
+      },
+      {
+        "text": "何と"
+      },
+      {
+        "text": "教えて"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Tolong beri tahu saya cara membaca kanji ini. Pilih potongan yang masuk pada tanda bintang.",
+    "explanation": "何と読むか berarti bagaimana cara membacanya. Pertanyaan tidak langsung ini diikuti 教えてください untuk meminta penjelasan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ください berada pada slot keempat setelah 教えて. Pada ★ ketiga, potongan ini memisahkan 教えて dari akhir ungkapan permintaannya."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "読むか berada pada slot kedua setelah 何と. Jika diletakkan pada ★, 何と kehilangan kata kerja yang seharusnya mengikutinya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "何と berada pada slot pertama untuk membentuk 何と読むか. Pada ★ setelah bagian lain, kata tanya ini tidak lagi mendahului 読むか."
+      }
+    ],
+    "evidence": "Urutan 2,1,3,0 membentuk この漢字は何と読むか教えてください. ★ ketiga berisi 教えて, yaitu pilihan 3.",
+    "tags": [
+      "susun-kalimat",
+      "pertanyaan-tidak-langsung",
+      "permintaan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "text",
+    "starPosition": 3,
+    "correctOrder": [
+      2,
+      1,
+      3,
+      0
+    ],
+    "review": {
+      "method": "Semua 24 permutasi diuji pada prompt lengkap dengan memeriksa urutan 何と読むか dan 教えてください.",
+      "notes": "Hanya 2,1,3,0 yang wajar. Kata tanya harus mendahului 読むか dan ください harus langsung mengikuti 教えて.",
+      "starOrderChecks": [
+        "0,1,2,3:ditolak",
+        "0,1,3,2:ditolak",
+        "0,2,1,3:ditolak",
+        "0,2,3,1:ditolak",
+        "0,3,1,2:ditolak",
+        "0,3,2,1:ditolak",
+        "1,0,2,3:ditolak",
+        "1,0,3,2:ditolak",
+        "1,2,0,3:ditolak",
+        "1,2,3,0:ditolak",
+        "1,3,0,2:ditolak",
+        "1,3,2,0:ditolak",
+        "2,0,1,3:ditolak",
+        "2,0,3,1:ditolak",
+        "2,1,0,3:ditolak",
+        "2,1,3,0:diterima",
+        "2,3,0,1:ditolak",
+        "2,3,1,0:ditolak",
+        "3,0,1,2:ditolak",
+        "3,0,2,1:ditolak",
+        "3,1,0,2:ditolak",
+        "3,1,2,0:ditolak",
+        "3,2,0,1:ditolak",
+        "3,2,1,0:ditolak"
+      ]
+    }
+  }
+]

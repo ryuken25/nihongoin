@@ -1,43 +1,5 @@
 [
   {
-    "id": "n5-draft-008", "exam": "n5", "type": "grammar_form", "timedSection": "grammar_reading", "scoringSection": "language_reading", "order": 8,
-    "prompt": "昨日、友達＿＿＿映画を 見ました。",
-    "choices": [{"text":"と"},{"text":"を"},{"text":"が"},{"text":"の"}], "answerIndex": 0,
-    "translation": "Kemarin saya menonton film bersama teman.",
-    "explanation": "Partikel と menandakan orang yang melakukan kegiatan bersama.",
-    "whyWrong": [{"choiceIndex":1,"reason":"を menandai objek langsung, bukan teman melakukan kegiatan."},{"choiceIndex":2,"reason":"が menandai subjek dan tidak menyatakan bersama."},{"choiceIndex":3,"reason":"の menandai kepemilikan atau hubungan nomina."}],
-    "evidence": "Pola orang と kegiatan berarti melakukan kegiatan bersama orang tersebut.", "tags": ["tata-bahasa","partikel"], "difficulty": 1, "version": 1, "status": "draft"
-  },
-  {
-    "id": "n5-draft-009", "exam": "n5", "type": "grammar_form", "timedSection": "grammar_reading", "scoringSection": "language_reading", "order": 9,
-    "prompt": "日曜日に 本を 読んだり、音楽を ＿＿＿、します。",
-    "choices": [{"text":"聞いて"},{"text":"聞いたり"},{"text":"聞きます"},{"text":"聞くなら"}], "answerIndex": 1,
-    "translation": "Pada hari Minggu saya antara lain membaca buku dan mendengarkan musik.",
-    "explanation": "Pola ～たり、～たりします mendaftar beberapa kegiatan sebagai contoh.",
-    "whyWrong": [{"choiceIndex":0,"reason":"聞いて adalah bentuk te dan tidak membentuk pola ～たり."},{"choiceIndex":2,"reason":"聞きます tidak sejajar dengan 読んだり dalam pola ini."},{"choiceIndex":3,"reason":"聞くなら menyatakan syarat, bukan daftar kegiatan."}],
-    "evidence": "Kegiatan pertama memakai 読んだり, sehingga kegiatan kedua memakai 聞いたり.", "tags": ["tata-bahasa","tari"], "difficulty": 2, "version": 1, "status": "draft"
-  },
-  {
-    "id": "n5-draft-010", "exam": "n5", "type": "sentence_ordering", "timedSection": "grammar_reading", "scoringSection": "language_reading", "order": 10,
-    "prompt": "私は ＿＿ ＿＿ ★ ＿＿。正しい並びで★に入るものを選んでください。",
-    "choices": [{"text":"妹が"},{"text":"読んでいる"},{"text":"本を"},{"text":"借りました"}], "answerIndex": 2,
-    "translation": "Saya meminjam buku yang sedang dibaca adik perempuan saya.",
-    "explanation": "Urutan yang wajar hanya 私は妹が読んでいる本を借りました。Klausa 妹が読んでいる menerangkan 本を, jadi ★ ketiga adalah 本を。",
-    "whyWrong": [{"choiceIndex":0,"reason":"妹が adalah pelaku dalam klausa 妹が読んでいる dan berada di slot pertama, bukan pada ★."},{"choiceIndex":1,"reason":"読んでいる adalah bagian klausa relatif pada slot kedua, bukan pada ★."},{"choiceIndex":3,"reason":"借りました adalah predikat utama pada slot keempat, bukan pada ★."}],
-    "evidence": "Urutan benar 0,1,2,3 menempatkan 本を pada ★ ketiga; kunci 2. Klausa 妹が読んでいる menerangkan 本を dan 24 permutasi sudah diperiksa.",
-    "tags": ["susun-kalimat","klausa-relatif"], "difficulty": 2, "version": 1, "status": "draft", "starPosition": 3, "correctOrder": [0,1,2,3],
-    "review": {"method":"Semua 24 permutasi diperiksa terhadap struktur klausa relatif dan predikat utama.","notes":"Hanya urutan 0,1,2,3 yang membentuk kalimat wajar dengan satu makna yang dimaksud.","starOrderChecks":["0,1,2,3:diterima","0,1,3,2:ditolak","0,2,1,3:ditolak","0,2,3,1:ditolak","0,3,1,2:ditolak","0,3,2,1:ditolak","1,0,2,3:ditolak","1,0,3,2:ditolak","1,2,0,3:ditolak","1,2,3,0:ditolak","1,3,0,2:ditolak","1,3,2,0:ditolak","2,0,1,3:ditolak","2,0,3,1:ditolak","2,1,0,3:ditolak","2,1,3,0:ditolak","2,3,0,1:ditolak","2,3,1,0:ditolak","3,0,1,2:ditolak","3,0,2,1:ditolak","3,1,0,2:ditolak","3,1,2,0:ditolak","3,2,0,1:ditolak","3,2,1,0:ditolak"]}
-  },
-  {
-    "id": "n5-draft-011", "exam": "n5", "type": "grammar_in_text", "timedSection": "grammar_reading", "scoringSection": "language_reading", "stimulusId": "n5-stim-catatan-ren", "order": 11,
-    "prompt": "「かさを ＿＿＿ 家を出ます」に入るものを選んでください。",
-    "choices": [{"text":"持つ"},{"text":"持った"},{"text":"持ちます"},{"text":"持って"}], "answerIndex": 3,
-    "translation": "Pilih bentuk yang tepat untuk membawa payung lalu keluar rumah.",
-    "explanation": "Bentuk 持って menghubungkan membawa payung dengan tindakan berikutnya, keluar rumah.",
-    "whyWrong": [{"choiceIndex":0,"reason":"持つ adalah bentuk dasar dan tidak menghubungkan dua tindakan di sini."},{"choiceIndex":1,"reason":"持った adalah bentuk lampau dan tidak membentuk penghubung yang diperlukan."},{"choiceIndex":2,"reason":"持ちます adalah bentuk sopan nonlampau, bukan penghubung tindakan."}],
-    "evidence": "Pola bentuk te + 家を出ます menyatakan tindakan yang dilakukan sebelum keluar rumah.", "tags": ["tata-bahasa","bentuk-te"], "difficulty": 2, "version": 1, "status": "draft"
-  },
-  {
     "id": "n5-draft-012", "exam": "n5", "type": "reading_short", "timedSection": "grammar_reading", "scoringSection": "language_reading", "stimulusId": "n5-stim-sabtu", "groupId": "n5-group-sabtu", "order": 12,
     "prompt": "土曜日の午前、だれと図書館へ行きますか。",
     "choices": [{"text":"妹と行きます。"},{"text":"一人で行きます。"},{"text":"家族全員と行きます。"},{"text":"友達と行きます。"}], "answerIndex": 0,

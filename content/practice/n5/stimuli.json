@@ -1,16 +1,6 @@
 [
   {
     "kind": "stimulus",
-    "id": "n5-stim-catatan-ren",
-    "exam": "n5",
-    "title": "レンの一日",
-    "text": "レンさんは{毎朝|まいあさ}７{時|じ}に{起|お}きます。{朝|あさ}ご{飯|はん}を{食|た}べてから、{日本語|にほんご}を３０{分|ぷん}{勉強|べんきょう}します。{今日|きょう}は{雨|あめ}ですから、かさを＿＿＿{家|いえ}を{出|で}ます。",
-    "translation": "Ren bangun pukul tujuh setiap pagi. Setelah makan pagi, ia belajar bahasa Jepang selama 30 menit. Hari ini hujan, jadi ia membawa payung saat keluar rumah.",
-    "version": 1,
-    "status": "draft"
-  },
-  {
-    "kind": "stimulus",
     "id": "n5-stim-sabtu",
     "exam": "n5",
     "title": "土曜日の予定",
