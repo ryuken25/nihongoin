@@ -1,0 +1,387 @@
+[
+  {
+    "id": "n4-ls-001",
+    "exam": "n4",
+    "type": "listening_situation",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 1,
+    "prompt": "{会社|かいしゃ}に{遅|おく}れて{着|つ}きました。{上司|じょうし}に{何|なん}と{言|い}いますか。",
+    "choices": [
+      {
+        "text": "お{先|さき}に{失礼|しつれい}します。"
+      },
+      {
+        "text": "{遅|おく}くなって、すみません。"
+      },
+      {
+        "text": "お{疲|つか}れさまでした。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Anda tiba terlambat di kantor. Apa yang Anda ucapkan kepada atasan?",
+    "explanation": "Atasan baru saja menyinggung kedatanganmu yang terlambat, jadi mulai dengan permintaan maaf. 遅くなって、すみません pas untuk situasi itu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "お先に失礼します berarti permisi pulang lebih dulu, padahal kamu baru tiba di kantor."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "お疲れさまでした berarti salam setelah bekerja, sedangkan kamu baru datang dan perlu meminta maaf."
+      }
+    ],
+    "evidence": "遅れて着きました menetapkan bahwa ucapan yang dibutuhkan adalah permintaan maaf saat tiba, bukan salam pulang.",
+    "tags": [
+      "mendengar",
+      "ungkapan",
+      "kantor"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "tanaka",
+        "reading": "やっときましたね。でんしゃがおくれたんですか。",
+        "script": "やっと{来|き}ましたね。{電車|でんしゃ}が{遅|おく}れたんですか。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T23:41:52.188Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-ls-002",
+    "exam": "n4",
+    "type": "listening_situation",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 2,
+    "prompt": "かぜで{授業|じゅぎょう}を{休|やす}みました。クラスメートのノートを{見|み}たいので、{何|なん}と{言|い}いますか。",
+    "choices": [
+      {
+        "text": "ノートを{見|み}せてくれて、ありがとう。"
+      },
+      {
+        "text": "ノートを{見|み}せてあげましょうか。"
+      },
+      {
+        "text": "ノートを{見|み}せてもらえませんか。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Anda tidak masuk kelas karena flu dan ingin melihat catatan teman sekelas. Apa yang Anda ucapkan?",
+    "explanation": "Perhatikan arah bantuannya: kamu yang ingin melihat catatan teman, jadi pakai 見せてもらえませんか untuk meminta dengan sopan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ノートを見せてくれて、ありがとう berarti terima kasih karena sudah diperlihatkan catatan, padahal kamu belum menerimanya."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "ノートを見せてあげましょうか berarti menawarkan untuk memperlihatkan catatanmu, sedangkan kamu justru ingin melihat catatan teman."
+      }
+    ],
+    "evidence": "ノートを見たいので menunjukkan kamu adalah pihak yang meminta bantuan, dan belum ada catatan yang diterima.",
+    "tags": [
+      "mendengar",
+      "ungkapan",
+      "kampus"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "aoi",
+        "reading": "きのうのじゅぎょう、だいじなはなしがありましたよ。",
+        "script": "きのうの{授業|じゅぎょう}、{大事|だいじ}な{話|はなし}がありましたよ。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T23:41:52.188Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-ls-003",
+    "exam": "n4",
+    "type": "listening_situation",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 3,
+    "prompt": "となりの{人|ひと}が{重|おも}い{荷物|にもつ}を{部屋|へや}まで{運|はこ}んでくれました。お{礼|れい}に{何|なん}と{言|い}いますか。",
+    "choices": [
+      {
+        "text": "ありがとうございます。{助|たす}かりました。"
+      },
+      {
+        "text": "お{手伝|てつだ}いできて、よかったです。"
+      },
+      {
+        "text": "どういたしまして。また{手伝|てつだ}います。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Tetangga telah membawakan barang Anda yang berat sampai ke kamar. Apa yang Anda ucapkan untuk berterima kasih?",
+    "explanation": "Di sini kamu yang menerima bantuan, jadi ucapkan terima kasih dan 助かりました untuk menunjukkan bahwa bantuannya sangat berguna.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "お手伝いできて、よかったです berarti senang bisa membantu, tetapi itu ucapan pemberi bantuan, bukan penerima."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "どういたしまして berarti sama-sama dan diucapkan setelah orang berterima kasih, sedangkan di sini kamu yang perlu berterima kasih lebih dulu."
+      }
+    ],
+    "evidence": "運んでくれました menunjukkan tetangga sudah membantu kamu, jadi kamulah penerima bantuan.",
+    "tags": [
+      "mendengar",
+      "ungkapan",
+      "tetangga"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "ren",
+        "reading": "このにもつ、ここにおきますね。",
+        "script": "この{荷物|にもつ}、ここに{置|お}きますね。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T23:41:52.188Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-lqr-001",
+    "exam": "n4",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 4,
+    "prompt": "返事はどれですか。",
+    "choices": [
+      {
+        "text": "はい、{使|つか}ってください。"
+      },
+      {
+        "text": "はい、{使|つか}わせてください。"
+      },
+      {
+        "text": "はい、{使|つか}ってもらえますか。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Manakah balasan yang tepat?",
+    "explanation": "Orang yang bertanya sedang meminta izin memakai printer, jadi kamu memberi izin dengan 使ってください.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "使わせてください berarti izinkan saya memakai, jadi kamu ikut meminta izin padahal seharusnya memberikannya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "使ってもらえますか berarti bisakah kamu memakainya untuk saya, sedangkan lawan bicara meminta izin untuk memakai sendiri."
+      }
+    ],
+    "evidence": "使ってもいいですか adalah permintaan izin, jadi jawabannya perlu memberi izin kepada penanya.",
+    "tags": [
+      "mendengar",
+      "respons-cepat",
+      "teknologi"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "misaki",
+        "reading": "すみません、このプリンターをつかってもいいですか。",
+        "script": "すみません、このプリンターを{使|つか}ってもいいですか。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T23:41:52.188Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-lqr-002",
+    "exam": "n4",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 5,
+    "prompt": "返事はどれですか。",
+    "choices": [
+      {
+        "text": "はい、{食事|しょくじ}の{前|まえ}に{飲|の}みます。"
+      },
+      {
+        "text": "はい、{食事|しょくじ}の{時|とき}だけ{飲|の}みます。"
+      },
+      {
+        "text": "はい、{食事|しょくじ}の{後|あと}に{飲|の}みます。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Manakah balasan yang tepat?",
+    "explanation": "食後 adalah setelah makan, jadi konfirmasi yang benar memakai 食事の後に. Dua pilihan lain mengubah waktu minum obat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "食事の前に飲みます berarti minum sebelum makan, padahal 食後 berarti setelah makan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "食事の時だけ飲みます berarti hanya minum saat sedang makan, bukan setelah makan seperti perintah perawat."
+      }
+    ],
+    "evidence": "食後に飲んでください secara langsung menentukan obat diminum setelah makan.",
+    "tags": [
+      "mendengar",
+      "respons-cepat",
+      "kesehatan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "sato",
+        "reading": "このくすりはしょくごにのんでください。",
+        "script": "この{薬|くすり}は{食後|しょくご}に{飲|の}んでください。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T23:41:52.188Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-lqr-003",
+    "exam": "n4",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 6,
+    "prompt": "返事はどれですか。",
+    "choices": [
+      {
+        "text": "わかりました。ここに{置|お}いていきます。"
+      },
+      {
+        "text": "わかりました。{家|いえ}まで{持|も}っていきます。"
+      },
+      {
+        "text": "わかりました。{家|いえ}から{持|も}ってきます。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Manakah balasan yang tepat?",
+    "explanation": "持ち帰る berarti membawa pulang, jadi kamu perlu memilih arah dari taman menuju rumah. 家まで持っていきます menyampaikan hal itu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ここに置いていきます berarti meninggalkan sampah di sini, bertentangan dengan aturan membawanya pulang."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "家から持ってきます berarti membawa dari rumah ke taman, jadi arahnya kebalik dari 持ち帰る."
+      }
+    ],
+    "evidence": "公園では、ごみは持ち帰ることになっています menetapkan sampah harus dibawa keluar dari taman ke rumah.",
+    "tags": [
+      "mendengar",
+      "respons-cepat",
+      "lingkungan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "sota",
+        "reading": "このこうえんでは、ごみはもちかえることになっています。",
+        "script": "この{公園|こうえん}では、ごみは{持|も}ち{帰|かえ}ることになっています。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T23:41:52.188Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-lqr-004",
+    "exam": "n4",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 7,
+    "prompt": "返事はどれですか。",
+    "choices": [
+      {
+        "text": "じゃ、その{次|つぎ}の{駅|えき}で{降|お}ります。"
+      },
+      {
+        "text": "じゃ、{次|つぎ}の{駅|えき}で{降|お}ります。"
+      },
+      {
+        "text": "じゃ、{次|つぎ}の{駅|えき}で{乗|の}ります。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Manakah balasan yang tepat?",
+    "explanation": "Kereta ini melewati stasiun berikutnya, jadi turun di stasiun setelahnya dengan その次の駅. 次の駅 saja berarti stasiun yang justru tidak menjadi tempat berhenti.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "次の駅で降ります berarti turun di stasiun berikutnya, padahal pengumuman bilang kereta tidak berhenti di sana."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "次の駅で乗ります berarti naik di stasiun berikutnya, sedangkan kamu sudah berada di kereta dan perlu memilih tempat turun."
+      }
+    ],
+    "evidence": "この電車は次の駅に止まりません membuat stasiun berikutnya tidak bisa dipakai untuk turun, sedangkan その次 menunjuk satu stasiun setelah itu.",
+    "tags": [
+      "mendengar",
+      "respons-cepat",
+      "transportasi"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "stasiun",
+        "reading": "このでんしゃはつぎのえきにとまりませんよ。",
+        "script": "この{電車|でんしゃ}は{次|つぎ}の{駅|えき}に{止|と}まりませんよ。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T23:41:52.188Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  }
+]
