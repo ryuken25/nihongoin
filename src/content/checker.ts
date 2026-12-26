@@ -49,6 +49,7 @@ export type IssueCode =
   | "PEMERAN_TIDAK_DIIZINKAN"
   | "SUSUN_KALIMAT_TIDAK_VALID"
   | "AUDIO_BELUM_ADA"
+  | "NASKAH_AUDIO_BOCOR"
   | "FIXTURE_SUITE_GAGAL";
 
 export interface ValidationIssue {
@@ -433,6 +434,15 @@ function validateQuestionSemantics(
         message: `Media ${src} tidak ditemukan di penyimpanan media yang benar`,
       });
     }
+  }
+
+  // Teks bacaan tampil sebelum soal dijawab, jadi naskah audio akan bocor lewat stimulus.
+  if (QUESTION_TYPE_META[question.type].listening && question.stimulusId) {
+    issues.push({
+      code: "NASKAH_AUDIO_BOCOR",
+      file,
+      message: "Soal mendengar tidak boleh memakai stimulus. Taruh naskah di audioSegments",
+    });
   }
 
   if (question.stimulusId) {

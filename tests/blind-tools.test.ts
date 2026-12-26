@@ -336,12 +336,18 @@ describe("pembaca, kuota, audio, dan naskah", () => {
     }]);
     expect(loadPracticeContent("n5", projectRoot).questions).toHaveLength(4);
     expect((await readMockContent("n5", projectRoot)).questions).toHaveLength(2);
+    writeJson(path.join(contentRoot, "mock", "n5", "b.json"), [{
+      ...question("mock-dengar", "listening_quick_response"),
+      stimulusId: "naskah",
+      status: "ai_checked",
+    }]);
     const result = checkContentRoot(contentRoot, {
       publicDir: path.join(projectRoot, "public"),
       exams: ["n5"],
       requireQuota: true,
     });
     expect(result.issues.some((issue) => issue.code === "AUDIO_BELUM_ADA")).toBe(true);
+    expect(result.issues.some((issue) => issue.code === "NASKAH_AUDIO_BOCOR")).toBe(true);
     expect(result.statusCounts.practice.draft).toBe(4);
     expect(result.statusCounts.mock.ai_checked).toBe(1);
     const jftOnly = checkPracticeQuotas([{ exam: "n5", type: "grammar_form" }], ["jft"]);
