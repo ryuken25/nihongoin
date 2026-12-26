@@ -17,6 +17,7 @@ import {
   type QuestionType,
 } from "@/config/exams";
 import { PEMERAN } from "@/config/pemeran";
+import { checkSentenceOrdering } from "@/lib/sentence-ordering";
 import {
   questionSchema,
   stimulusSchema,
@@ -43,6 +44,7 @@ export type IssueCode =
   | "FOLDER_TIDAK_DIKENAL"
   | "PENUTUR_TIDAK_DIKENAL"
   | "PEMERAN_TIDAK_DIIZINKAN"
+  | "SUSUN_KALIMAT_TIDAK_VALID"
   | "FIXTURE_SUITE_GAGAL";
 
 export interface ValidationIssue {
@@ -261,6 +263,12 @@ function validateQuestionSemantics(
       file,
       message: "Pembahasan tidak boleh kosong",
     });
+  }
+
+  if (question.type === "sentence_ordering") {
+    for (const message of checkSentenceOrdering(question)) {
+      issues.push({ code: "SUSUN_KALIMAT_TIDAK_VALID", file, message });
+    }
   }
 
   if (question.answerIndex < question.choices.length) {

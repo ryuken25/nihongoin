@@ -262,6 +262,7 @@ export interface TimedSection {
   canGoBackward?: boolean;
   canSkip?: boolean;
   maxAudioPlays?: number;
+  canMark?: boolean;
 }
 
 export interface ScoringSection {
@@ -336,6 +337,7 @@ export const timedSections: Record<ExamId, readonly TimedSection[]> = {
       canGoBackward: false,
       canSkip: false,
       maxAudioPlays: 2,
+      canMark: false,
     },
     {
       id: "reading",

@@ -10,6 +10,7 @@ interface BottomPanelProps {
   onClose?: () => void;
   title?: ReactNode;
   children: ReactNode;
+  footer?: ReactNode;
   inline?: boolean;
   className?: string;
   onHeightChange?: (height: number) => void;
@@ -20,6 +21,7 @@ export function BottomPanel({
   onClose,
   title,
   children,
+  footer,
   inline = false,
   className,
   onHeightChange,
@@ -124,6 +126,7 @@ export function BottomPanel({
       >
         {header}
         <div className="min-w-0">{children}</div>
+        {footer ? <div className="mt-4">{footer}</div> : null}
       </section>
     );
   }
@@ -149,12 +152,13 @@ export function BottomPanel({
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
         className={cn(
-          "relative max-h-[60dvh] w-full max-w-2xl overflow-y-auto rounded-t-[10px] border border-b-0 border-line bg-surface p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-ink focus:outline-none",
+          "relative flex max-h-[60dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-[10px] border border-b-0 border-line bg-surface p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-ink focus:outline-none",
           className,
         )}
       >
         {header}
-        <div className="min-w-0">{children}</div>
+        <div data-panel-scroll className="min-h-0 min-w-0 flex-1 overflow-y-auto">{children}</div>
+        {footer ? <div className="shrink-0 border-t border-line pt-3">{footer}</div> : null}
       </section>
     </div>
   );

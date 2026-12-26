@@ -30,6 +30,10 @@ interface PracticeSessionProps {
 const noFuriganaBeforeAnswer = new Set(["kanji_reading", "kanji_writing", "vocabulary_paraphrase"]);
 const kanjiQuestionTypes = new Set(["kanji_reading", "kanji_writing"]);
 
+function sentenceEnd(text: string | undefined): string {
+  return text && /[。．.!！?？]$/u.test(text) ? "" : ".";
+}
+
 function Hanamaru() {
   return (
     <svg role="img" aria-label="Hanamaru" viewBox="0 0 120 120" className="h-28 w-28 text-hanamaru" fill="none">
@@ -108,7 +112,7 @@ export function PracticeSession({ questions, stimuli }: PracticeSessionProps) {
   if (result) {
     const percentage = result.total > 0 ? Math.round((result.correct / result.total) * 100) : 0;
     return (
-      <div className="mx-auto flex w-full max-w-xl flex-col items-start gap-5 px-4 py-8">
+      <div className="mx-auto flex w-full max-w-3xl flex-col items-start gap-5 px-4 py-8">
         <Genkouyoushi className="w-full p-5">
           <div className="flex flex-col items-start gap-4">
             {percentage >= 80 ? <Hanamaru /> : <Lulu scene="hasil" />}
@@ -206,16 +210,20 @@ export function PracticeSession({ questions, stimuli }: PracticeSessionProps) {
         <Button variant="ghost" className="self-start px-2" aria-pressed={saved} onClick={() => updateGuest((current) => ({ ...current, savedQuestions: saved ? current.savedQuestions.filter((id) => id !== question.id) : [...current.savedQuestions, question.id] }))}>{saved ? <BookmarkCheck aria-hidden size={19} /> : <Bookmark aria-hidden size={19} />}{saved ? "Tersimpan" : "Simpan soal"}</Button>
       </div>
       {!checked ? <div className="sticky bottom-0 border-t border-line bg-paper py-4 pb-[calc(1rem+env(safe-area-inset-bottom))]"><Button size="lg" className="w-full" disabled={selected === null} onClick={checkAnswer}>Cek jawaban</Button></div> : null}
-      <BottomPanel open={checked} title="Pembahasan" onHeightChange={setPanelHeight}>
+      <BottomPanel
+        open={checked}
+        title="Pembahasan"
+        onHeightChange={setPanelHeight}
+        footer={<Button size="lg" className="w-full" onClick={nextQuestion}>{currentIndex === sessionQuestions.length - 1 ? "Lihat hasil" : "Soal berikutnya"}</Button>}
+      >
         <div className="flex min-w-0 flex-col gap-4">
-          <p className={`flex items-start gap-2 font-medium ${isCorrect ? "text-correct" : "text-wrong"}`}>{isCorrect ? <Check aria-hidden className="shrink-0" /> : <X aria-hidden className="shrink-0" />}<span>{isCorrect ? "Benar." : "Belum tepat."} Yang benar <Furigana text={answerChoice?.text ?? answerChoice?.imageAlt ?? ""} enabled={state.settings.furigana} />.</span></p>
-          {!isCorrect ? <p className="text-sm text-ink/75">Jawabanmu <Furigana text={selectedChoice?.text ?? selectedChoice?.imageAlt ?? ""} enabled={state.settings.furigana} />.</p> : null}
+          <p className={`flex items-start gap-2 font-medium ${isCorrect ? "text-correct" : "text-wrong"}`}>{isCorrect ? <Check aria-hidden className="shrink-0" /> : <X aria-hidden className="shrink-0" />}<span>{isCorrect ? "Benar." : "Belum tepat."} Yang benar <Furigana text={answerChoice?.text ?? answerChoice?.imageAlt ?? ""} enabled={state.settings.furigana} />{sentenceEnd(answerChoice?.text ?? answerChoice?.imageAlt)}</span></p>
+          {!isCorrect ? <p className="text-sm text-ink/75">Jawabanmu <Furigana text={selectedChoice?.text ?? selectedChoice?.imageAlt ?? ""} enabled={state.settings.furigana} />{sentenceEnd(selectedChoice?.text ?? selectedChoice?.imageAlt)}</p> : null}
           <div><h3 className="font-medium">Arti kalimat</h3><p className="mt-1 text-sm text-ink/75">{question.translation}</p></div>
           <div><h3 className="font-medium">Alasan</h3><p className="mt-1 text-sm text-ink/75">{question.explanation}</p></div>
           <details className="border-t border-line pt-3"><summary className="min-h-11 cursor-pointer py-2 text-sm font-medium text-action">Kenapa pilihan lain salah</summary><ul className="flex flex-col gap-3 pt-2">{question.whyWrong.map((entry) => <li key={entry.choiceIndex} className="text-sm text-ink/75"><span className="font-medium text-ink">{entry.choiceIndex + 1}. <Furigana text={question.choices[entry.choiceIndex]?.text ?? ""} enabled={state.settings.furigana} /></span><p className="mt-1">{entry.reason}</p></li>)}</ul></details>
           {question.audioSegments.length > 0 ? <details className="border-t border-line pt-3"><summary className="min-h-11 cursor-pointer py-2 text-sm font-medium text-action">Transkrip dan bacaan audio</summary><div className="flex flex-col gap-3 pt-2">{question.audioSegments.map((segment, index) => <div key={index}><p className="text-sm font-medium">{PEMERAN[segment.speaker].name}</p><p lang="ja" className="mt-1 text-sm text-ink/75">{segment.reading}</p><p className="mt-1 text-sm"><Furigana text={segment.script} enabled={state.settings.furigana} /></p></div>)}</div></details> : null}
           <Button variant="ghost" className="self-start px-0" disabled={reported} onClick={() => updateGuest((current) => current.reports.some((report) => report.questionId === question.id) ? current : { ...current, reports: [...current.reports, { questionId: question.id, createdAt: new Date().toISOString() }] })}><Flag aria-hidden size={18} />{reported ? "Laporan tersimpan" : "Laporkan soal ini"}</Button>
-          <Button size="lg" onClick={nextQuestion}>{currentIndex === sessionQuestions.length - 1 ? "Lihat hasil" : "Soal berikutnya"}</Button>
         </div>
       </BottomPanel>
     </div>

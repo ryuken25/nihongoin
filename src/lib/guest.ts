@@ -40,6 +40,17 @@ export interface CompletedSession {
   firstPractice: boolean;
 }
 
+export interface MockHistoryEntry {
+  id: string;
+  exam: ExamId;
+  total: number;
+  correct: number;
+  completedAt: string;
+  percentage: number;
+  focusAreas: string[];
+  sectionPercentages: Array<{ id: string; label: string; percentage: number }>;
+}
+
 export interface ActivityDay {
   answered: number;
   correct: number;
@@ -72,7 +83,7 @@ export interface GuestState {
   activity: Record<string, ActivityDay>;
   activeSession: ActiveSession | null;
   completedSessions: CompletedSession[];
-  mockHistory: CompletedSession[];
+  mockHistory: MockHistoryEntry[];
   savedQuestions: string[];
   reports: QuestionReport[];
 }

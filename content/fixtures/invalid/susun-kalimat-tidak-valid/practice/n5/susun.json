@@ -1,0 +1,10 @@
+{
+  "id":"susun-tidak-valid","exam":"n5","type":"sentence_ordering","timedSection":"grammar_reading","scoringSection":"language_reading","order":1,
+  "prompt":"私は ＿＿ ＿＿ ＿＿ ＿＿。★に入るものを選んでください。",
+  "choices":[{"text":"兄が"},{"text":"作った"},{"text":"料理を"},{"text":"食べました"}],
+  "answerIndex":0,"starPosition":1,"correctOrder":[0,2,1,3],
+  "translation":"Saya makan masakan buatan kakak.","explanation":"Urutan yang dicatat tidak sesuai hasil pemeriksaan.",
+  "whyWrong":[{"choiceIndex":1,"reason":"Bukan bagian bintang."},{"choiceIndex":2,"reason":"Bukan bagian bintang."},{"choiceIndex":3,"reason":"Bukan bagian bintang."}],
+  "evidence":"Fixture sengaja memakai catatan urutan yang bertentangan.","tags":["uji"],"difficulty":1,"version":1,"status":"draft",
+  "review":{"starOrderChecks":["0,1,2,3:diterima"]}
+}

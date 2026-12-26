@@ -102,12 +102,60 @@ test("panel memperlihatkan pilihan dan kedua jawaban saat salah", async ({ page 
     const panelBox = await panel.boundingBox();
     return Boolean(choice && panelBox && choice.y >= 0 && choice.y + choice.height <= panelBox.y);
   }).toBe(true);
-  await expect.poll(() => panel.evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true);
+  await expect.poll(() => panel.locator("[data-panel-scroll]").evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true);
 
   const overlay = page.locator("[data-panel-overlay]");
   await expect(overlay).toHaveCSS("background-color", "rgba(7, 11, 23, 0.62)");
   await page.evaluate(() => { document.documentElement.dataset.theme = "dark"; });
   await expect(overlay).toHaveCSS("background-color", "rgba(3, 6, 16, 0.7)");
+});
+
+test("tombol berikutnya menempel di panel panjang pada 390x844", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await startBasicOnboarding(page);
+  await finishFirstPractice(page);
+  await page.getByRole("button", { name: "Kembali ke Belajar" }).click();
+  await page.goto("/latihan");
+  await page.getByLabel("Jenis soal").selectOption("listening_task");
+  await page.getByRole("button", { name: "20 soal" }).click();
+  await page.getByRole("button", { name: "Mulai latihan" }).click();
+  await page.locator('[role="group"][aria-label="Pilihan jawaban"] button').first().click();
+  await page.getByRole("button", { name: "Cek jawaban" }).click();
+  const panel = page.getByRole("dialog", { name: "Pembahasan" });
+  await panel.getByText("Kenapa pilihan lain salah").click();
+  await panel.getByText("Transkrip dan bacaan audio").click();
+  const next = panel.getByRole("button", { name: "Soal berikutnya" });
+  await expect(next).toBeVisible();
+  const buttonBox = await next.boundingBox();
+  const panelBox = await panel.boundingBox();
+  expect(buttonBox).not.toBeNull();
+  expect(panelBox).not.toBeNull();
+  expect(buttonBox!.y + buttonBox!.height).toBeLessThanOrEqual(panelBox!.y + panelBox!.height);
+  await expect.poll(() => panel.locator("[data-panel-scroll]").evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true);
+});
+
+test("jawaban bertitik Jepang tidak mendapat titik kedua", async ({ page }) => {
+  await startBasicOnboarding(page);
+  await finishFirstPractice(page);
+  await page.getByRole("button", { name: "Kembali ke Belajar" }).click();
+  await page.goto("/latihan");
+  await page.getByLabel("Jenis soal").selectOption("reading_short");
+  await page.getByRole("button", { name: "Mulai latihan" }).click();
+  await page.locator('[role="group"][aria-label="Pilihan jawaban"] button').first().click();
+  await page.getByRole("button", { name: "Cek jawaban" }).click();
+  const panel = page.getByRole("dialog", { name: "Pembahasan" });
+  await expect(panel).toContainText("Yang benar 妹と行きます。");
+  await expect(panel).not.toContainText("。.");
+});
+
+test("footer sambutan sejajar dengan isi pada lebar 1280", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/");
+  const heading = await page.getByRole("heading", { name: "Nihongoin", exact: true }).boundingBox();
+  const footer = await page.getByText(/Nihongoin tidak terafiliasi dengan Japan Foundation/).boundingBox();
+  expect(heading).not.toBeNull();
+  expect(footer).not.toBeNull();
+  expect(Math.abs(heading!.x - footer!.x)).toBeLessThanOrEqual(1);
 });
 
 test("hasil memakai genkouyoushi, hanamaru tinta, dan footer sejajar", async ({ page }) => {

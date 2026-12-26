@@ -165,6 +165,7 @@ const variants = [
   makeVariant("grammar_form"),
   makeVariant("sentence_ordering", {
     starPosition: z.number().int().min(1).max(4),
+    correctOrder: z.array(z.number().int().min(0)).length(4),
   }),
   makeVariant("grammar_in_text"),
   makeVariant("reading_short"),

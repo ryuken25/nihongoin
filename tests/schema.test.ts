@@ -70,7 +70,9 @@ function makeQuestion(type: QuestionType): Record<string, unknown> {
           ],
         }
       : {}),
-    ...(type === "sentence_ordering" ? { starPosition: 2 } : {}),
+    ...(type === "sentence_ordering"
+      ? { starPosition: 1, correctOrder: [0, 1, 2, 3] }
+      : {}),
   };
 }
 

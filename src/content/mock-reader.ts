@@ -4,9 +4,14 @@ import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 
 import type { ExamId } from "@/config/exams";
-import { questionSchema, type Question } from "@/content/schema";
+import { questionSchema, stimulusSchema, type Question, type Stimulus } from "@/content/schema";
 
-export async function readMockQuestions(exam: ExamId): Promise<Question[]> {
+export interface MockContentData {
+  questions: Question[];
+  stimuli: Stimulus[];
+}
+
+export async function readMockContent(exam: ExamId): Promise<MockContentData> {
   const dir = path.join(process.cwd(), "content", "mock", exam);
   let files: string[];
   try {
@@ -14,10 +19,11 @@ export async function readMockQuestions(exam: ExamId): Promise<Question[]> {
       .filter((file) => file.endsWith(".json"))
       .sort();
   } catch {
-    return [];
+    return { questions: [], stimuli: [] };
   }
 
   const questions: Question[] = [];
+  const stimuli: Stimulus[] = [];
   for (const file of files) {
     const raw: unknown = JSON.parse(
       await readFile(path.join(dir, file), "utf8"),
@@ -30,10 +36,21 @@ export async function readMockQuestions(exam: ExamId): Promise<Question[]> {
         "kind" in item &&
         (item as { kind?: unknown }).kind === "stimulus"
       ) {
+        const stimulus = stimulusSchema.parse(item);
+        if (process.env.NODE_ENV !== "production" || stimulus.status !== "draft") {
+          stimuli.push(stimulus);
+        }
         continue;
       }
-      questions.push(questionSchema.parse(item));
+      const question = questionSchema.parse(item);
+      if (process.env.NODE_ENV !== "production" || question.status !== "draft") {
+        questions.push(question);
+      }
     }
   }
-  return questions;
+  const stimulusIds = new Set(stimuli.map((stimulus) => stimulus.id));
+  return {
+    questions: questions.filter((question) => !question.stimulusId || stimulusIds.has(question.stimulusId)),
+    stimuli,
+  };
 }

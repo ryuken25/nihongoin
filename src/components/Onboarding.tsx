@@ -54,7 +54,7 @@ export function Onboarding({ questions }: { questions: Question[] }) {
 
   if (step === "first_practice") {
     return (
-      <div className="mx-auto flex w-full max-w-xl flex-col gap-5 px-4 py-10">
+      <div className="mx-auto flex w-full max-w-3xl flex-col gap-5 px-4 py-10">
         <p className="text-sm font-medium text-action">Latihan pertama</p>
         <h1 className="font-display text-3xl font-bold">Sesi belum selesai</h1>
         <p className="text-ink/75">Jawaban dan posisimu sudah tersimpan. Lanjutkan dari soal terakhir yang dibuka.</p>
@@ -75,7 +75,7 @@ export function Onboarding({ questions }: { questions: Question[] }) {
     if (onboarding.suggestedExam) {
       const suggested = onboarding.suggestedExam;
       return (
-        <div className="mx-auto flex w-full max-w-xl flex-col gap-5 px-4 py-10">
+        <div className="mx-auto flex w-full max-w-3xl flex-col gap-5 px-4 py-10">
           <p className="text-sm font-medium text-action">Cek level selesai</p>
           <h1 className="font-display text-3xl font-bold">Saran mulai dari {EXAM_INFO[suggested].name}</h1>
           <p className="text-ink/75">Ini saran belajar dari 12 soal, bukan penilaian resmi atau prediksi kelulusan.</p>
@@ -102,7 +102,7 @@ export function Onboarding({ questions }: { questions: Question[] }) {
     }
     const selected = onboarding.levelCheckAnswers[index];
     return (
-      <div className="mx-auto flex w-full max-w-xl flex-col gap-5 px-4 py-8">
+      <div className="mx-auto flex w-full max-w-3xl flex-col gap-5 px-4 py-8">
         <Button variant="ghost" className="self-start" onClick={() => {
           if (index === 0) {
             goBack("start");
@@ -134,7 +134,7 @@ export function Onboarding({ questions }: { questions: Question[] }) {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-col gap-6 px-4 py-10">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-10">
       {step !== "welcome" ? (
         <Button variant="ghost" className="self-start" onClick={() => goBack(step === "exam" ? "welcome" : step === "target" ? "exam" : "target")}>
           <ArrowLeft aria-hidden size={18} /> Kembali

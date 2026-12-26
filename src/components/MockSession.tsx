@@ -1,0 +1,228 @@
+"use client";
+
+import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, Clock3, Flag } from "lucide-react";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
+
+import { AnswerChoice } from "@/components/AnswerChoice";
+import { Button } from "@/components/Button";
+import { Furigana } from "@/components/Furigana";
+import { MockAudio } from "@/components/MockAudio";
+import { MockResultView } from "@/components/MockResultView";
+import { useGuest } from "@/components/GuestProvider";
+import { EXAM_INFO, QUESTION_TYPE_META } from "@/config/exams";
+import type { MockAction, PublicMockSession } from "@/lib/mock/types";
+
+function formatClock(milliseconds: number): string {
+  const seconds = Math.max(0, Math.ceil(milliseconds / 1000));
+  return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+}
+
+export function MockSession({ simulationAvailable }: { simulationAvailable: boolean }) {
+  const router = useRouter();
+  const { state, updateGuest } = useGuest();
+  const [view, setView] = useState<PublicMockSession | null>(null);
+  const [loading, setLoading] = useState(simulationAvailable);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [confirmSubmit, setConfirmSubmit] = useState(false);
+  const [clientNow, setClientNow] = useState(() => Date.now());
+  const [clockOffset, setClockOffset] = useState(0);
+  const expiryRequest = useRef<string | null>(null);
+  const now = clientNow + clockOffset;
+
+  const refresh = useCallback(async (quiet = false) => {
+    try {
+      const response = await fetch("/api/mock/session", { cache: "no-store", credentials: "same-origin" });
+      if (response.status === 404) {
+        setView(null);
+        setError(null);
+        return;
+      }
+      const body: unknown = await response.json();
+      if (!response.ok) throw new Error("Sesi belum bisa dibuka. Coba lagi.");
+      const next = body as PublicMockSession;
+      setView(next);
+      setClockOffset(next.serverNow - Date.now());
+      setError(null);
+    } catch (cause) {
+      if (!quiet || !(cause instanceof TypeError)) {
+        setError(cause instanceof Error ? cause.message : "Koneksi putus. Coba lagi.");
+      } else {
+        setError("Koneksi putus. Jawaban yang sudah tersimpan tetap aman di server.");
+      }
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!simulationAvailable) return;
+    const initialLoad = window.setTimeout(() => void refresh(true), 0);
+    return () => window.clearTimeout(initialLoad);
+  }, [refresh, simulationAvailable]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setClientNow(Date.now()), 250);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!view || view.status !== "active") return;
+    const poll = window.setInterval(() => void refresh(true), 15_000);
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void refresh(true);
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      window.clearInterval(poll);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [refresh, view]);
+
+  const activeClock = view?.sections[view.activeSectionIndex];
+  const deadline = activeClock?.deadlineAt ?? null;
+  useEffect(() => {
+    if (!view || view.status !== "active" || deadline === null || now < deadline) return;
+    const key = `${view.sessionId}:${deadline}`;
+    if (expiryRequest.current === key) return;
+    expiryRequest.current = key;
+    void refresh(true).finally(() => {
+      if (expiryRequest.current === key) expiryRequest.current = null;
+    });
+  }, [deadline, now, refresh, view]);
+
+  const result = view?.result;
+  useEffect(() => {
+    if (!view || !result || state.mockHistory.some((entry) => entry.id === view.sessionId)) return;
+    updateGuest((current) => current.mockHistory.some((entry) => entry.id === view.sessionId) ? current : {
+      ...current,
+      mockHistory: [...current.mockHistory, {
+        id: view.sessionId,
+        exam: view.exam,
+        total: result.total,
+        correct: result.correct,
+        completedAt: new Date(result.submittedAt).toISOString(),
+        percentage: result.percentage,
+        focusAreas: result.focusAreas,
+        sectionPercentages: result.scoringSections.map(({ id, label, percentage }) => ({ id, label, percentage })),
+      }],
+    });
+  }, [result, state.mockHistory, updateGuest, view]);
+
+  async function start() {
+    setBusy(true);
+    setError(null);
+    try {
+      const response = await fetch("/api/mock/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ exam: state.onboarding.exam }),
+        cache: "no-store",
+      });
+      const body: unknown = await response.json();
+      if (!response.ok) throw new Error("Simulasi belum bisa dimulai.");
+      const next = body as PublicMockSession;
+      setView(next);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Simulasi belum bisa dimulai.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function act(action: MockAction): Promise<boolean> {
+    if (busy) return false;
+    setBusy(true);
+    setError(null);
+    try {
+      const response = await fetch("/api/mock/session", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(action),
+        cache: "no-store",
+      });
+      const body: unknown = await response.json();
+      if (!response.ok) {
+        const message = typeof body === "object" && body !== null && "message" in body && typeof body.message === "string" ? body.message : "Aksi ditolak server.";
+        throw new Error(message);
+      }
+      const next = body as PublicMockSession;
+      setView(next);
+      return true;
+    } catch (cause) {
+      setError(cause instanceof TypeError ? "Koneksi putus. Jawaban terakhir mungkin belum tersimpan. Coba lagi." : cause instanceof Error ? cause.message : "Aksi gagal.");
+      return false;
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (!simulationAvailable) {
+    return <div className="rounded-[10px] border border-line bg-surface p-4"><h1 className="font-display text-2xl font-bold">Simulasi belum tersedia</h1><p className="mt-2 text-sm text-ink/70">Penyimpanan server belum terhubung. Halaman ini tetap bisa dibuka tanpa memulai sesi.</p><Button className="mt-4" onClick={() => router.push("/ujian")}>Kembali ke Ujian</Button></div>;
+  }
+  if (loading) return <p className="py-10 text-ink/70">Memuat sesi dari server…</p>;
+  if (view?.result) return <MockResultView result={view.result} furigana={state.settings.furigana} onDone={() => router.push("/ujian")} />;
+
+  if (!view) {
+    const exam = state.onboarding.exam;
+    const supported = exam === "n5" || exam === "jft";
+    return (
+      <div className="flex max-w-xl flex-col gap-5">
+        <p className="text-sm font-medium text-action">{EXAM_INFO[exam].name}</p>
+        <h1 className="font-display text-3xl font-bold">Simulasi mini 12 soal</h1>
+        <p className="text-ink/75">Timer mengikuti server. Kamu boleh refresh atau menutup tab, tetapi waktu tetap berjalan.</p>
+        <ul className="list-disc pl-5 text-sm text-ink/75"><li>Jawaban tersimpan setiap kali kamu memilih.</li><li>Waktu habis memindahkan blok atau mengumpulkan otomatis.</li>{exam === "jft" ? <li>JFT tidak bisa kembali ke bagian sebelumnya. Bagian mendengar berjalan berurutan.</li> : <li>Kamu bebas berpindah soal di dalam blok aktif.</li>}</ul>
+        <p className="rounded-[10px] border border-line bg-surface p-4 text-sm">Soal contoh berstatus draft, hanya untuk development.</p>
+        {!supported ? <p className="font-medium">Masih disiapkan</p> : <Button size="lg" disabled={busy} onClick={() => void start()}>{busy ? "Menyiapkan sesi…" : "Mulai simulasi"}</Button>}
+        <Button variant="ghost" className="self-start" onClick={() => router.push("/ujian")}>Kembali ke Ujian</Button>
+      </div>
+    );
+  }
+
+  const question = view.questions[view.currentQuestionIndex];
+  const section = view.sections[view.activeSectionIndex];
+  if (!question || !section) return <p role="alert">Data sesi tidak lengkap. Muat ulang halaman.</p>;
+  const sectionIndexes = view.questions.map((item, index) => ({ item, index })).filter((entry) => entry.item.timedSection === section.id).map((entry) => entry.index);
+  const position = sectionIndexes.indexOf(view.currentQuestionIndex);
+  const selected = view.answers[question.id] ?? null;
+  const marked = view.markedQuestionIds.includes(question.id);
+  const stimulus = question.stimulusId ? view.stimuli.find((item) => item.id === question.stimulusId) : undefined;
+  const emptyCount = view.questions.length - Object.keys(view.answers).length;
+  const lastSection = view.activeSectionIndex === view.sections.length - 1;
+  const isLinearListening = !section.canGoBackward && !section.canSkip;
+
+  return (
+    <div className="flex min-w-0 flex-col gap-5 pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div><p className="text-sm font-medium text-action">{EXAM_INFO[view.exam].name}</p><h1 className="mt-1 font-display text-2xl font-bold">{section.label}</h1></div>
+        <div className="rounded-[10px] border border-line bg-surface px-4 py-2 text-right"><p className="flex items-center gap-2 text-xs text-ink/65"><Clock3 aria-hidden size={16} /> Waktu server</p><p aria-label="Sisa waktu" role="timer" className="font-display text-2xl font-bold tabular-nums">{formatClock((deadline ?? now) - now)}</p></div>
+      </div>
+      {error ? <p role="alert" className="rounded-[10px] border border-wrong bg-surface p-3 text-sm text-wrong">{error}</p> : null}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-ink/70"><span>Blok {view.activeSectionIndex + 1} dari {view.sections.length}</span><span>Soal {position + 1} dari {section.questionCount}</span><span aria-live="polite">{busy ? "Menyimpan di server…" : "Tersimpan di server"}</span></div>
+      <nav aria-label="Soal dalam blok" className="flex flex-wrap gap-2">{sectionIndexes.map((index) => {
+        const item = view.questions[index];
+        if (!item) return null;
+        const forbidden = isLinearListening && index !== view.currentQuestionIndex && index !== view.currentQuestionIndex + 1;
+        return <button key={item.id} type="button" aria-label={`Soal ${sectionIndexes.indexOf(index) + 1}${view.markedQuestionIds.includes(item.id) ? ", ditandai" : ""}`} aria-current={index === view.currentQuestionIndex ? "true" : undefined} disabled={busy || forbidden} onClick={() => void act({ type: "navigate", questionIndex: index })} className="relative min-h-11 min-w-11 rounded-[10px] border border-line bg-surface px-3 font-medium disabled:cursor-not-allowed disabled:opacity-40 aria-current:border-action aria-current:bg-action aria-current:text-action-contrast">{sectionIndexes.indexOf(index) + 1}{view.answers[item.id] !== undefined ? <span className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-current" aria-hidden /> : null}{view.markedQuestionIds.includes(item.id) ? <Bookmark aria-hidden className="absolute -right-1 -top-1 bg-surface" size={14} /> : null}</button>;
+      })}</nav>
+      {process.env.NODE_ENV !== "production" ? <p className="text-xs font-medium text-ink/60">Soal draft untuk development</p> : null}
+      {stimulus ? <section className="rounded-[10px] border border-line bg-surface p-4"><h2 className="font-display text-lg font-bold" lang="ja">{stimulus.title}</h2><p className="mt-3 leading-8"><Furigana text={stimulus.text} enabled={state.settings.furigana} /></p></section> : null}
+      <MockAudio question={question} plays={view.audioPlays[question.id] ?? 0} maxPlays={section.maxAudioPlays} disabled={busy} onPlay={() => act({ type: "playAudio", questionId: question.id })} />
+      <section aria-labelledby="pertanyaan-simulasi">
+        <p className="text-sm text-ink/65">{QUESTION_TYPE_META[question.type].label}</p>
+        <h2 id="pertanyaan-simulasi" className="mt-2 font-display text-xl font-bold leading-9"><Furigana text={question.prompt} enabled={state.settings.furigana} /></h2>
+        {question.starPosition ? <p className="mt-2 text-sm text-ink/70">Bintang ★ ada di posisi {question.starPosition}.</p> : null}
+      </section>
+      <div className="flex flex-col gap-3" role="group" aria-label="Pilihan jawaban simulasi">{question.choices.map((choice, index) => <AnswerChoice key={index} marker={String(index + 1)} selected={selected === index} disabled={busy} onSelect={() => void act({ type: "answer", questionId: question.id, choiceIndex: index })}>{choice.imageSrc ? <Image src={choice.imageSrc} alt={choice.imageAlt ?? ""} width={140} height={105} unoptimized /> : <Furigana text={choice.text ?? ""} enabled={state.settings.furigana} />}</AnswerChoice>)}</div>
+      {section.canMark ? <Button variant="ghost" className="self-start px-2" disabled={busy} aria-pressed={marked} onClick={() => void act({ type: "mark", questionId: question.id, marked: !marked })}>{marked ? <BookmarkCheck aria-hidden size={19} /> : <Bookmark aria-hidden size={19} />}{marked ? "Ditandai untuk dilihat lagi" : "Tandai untuk dilihat lagi"}</Button> : null}
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+        <Button variant="secondary" disabled={busy || position <= 0 || !section.canGoBackward} onClick={() => void act({ type: "navigate", questionIndex: sectionIndexes[position - 1] ?? view.currentQuestionIndex })}><ArrowLeft aria-hidden size={18} /> Sebelumnya</Button>
+        {position < sectionIndexes.length - 1 ? <Button disabled={busy} onClick={() => void act({ type: "navigate", questionIndex: sectionIndexes[position + 1] ?? view.currentQuestionIndex })}>Berikutnya <ArrowRight aria-hidden size={18} /></Button> : <Button disabled={busy} onClick={() => lastSection ? setConfirmSubmit(true) : void act({ type: "finishSection" })}>{lastSection ? "Kumpulkan simulasi" : "Selesaikan blok"}<Flag aria-hidden size={18} /></Button>}
+      </div>
+      {lastSection ? <Button variant="ghost" className="self-end" disabled={busy} onClick={() => setConfirmSubmit(true)}>Kumpulkan sekarang</Button> : null}
+      {confirmSubmit ? <div className="fixed inset-0 z-50 flex items-end justify-center bg-overlay p-4 sm:items-center"><section role="alertdialog" aria-modal="true" aria-labelledby="konfirmasi-kumpul" className="w-full max-w-md rounded-[10px] border border-line bg-surface p-5"><h2 id="konfirmasi-kumpul" className="font-display text-xl font-bold">Kumpulkan simulasi?</h2><p className="mt-3 text-ink/75">Masih ada <strong>{emptyCount} soal kosong</strong>. Jawaban tidak bisa diubah setelah dikumpulkan.</p><div className="mt-5 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end"><Button variant="secondary" disabled={busy} onClick={() => setConfirmSubmit(false)}>Batal</Button><Button disabled={busy} onClick={() => void act({ type: "submit", confirm: true }).then((success) => { if (success) setConfirmSubmit(false); })}>Ya, kumpulkan</Button></div></section></div> : null}
+    </div>
+  );
+}

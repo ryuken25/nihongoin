@@ -22,14 +22,15 @@ export function AppShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const { state, loading, updateGuest } = useGuest();
   const complete = state.onboarding.step === "complete";
+  const productionExamNotice = process.env.NODE_ENV === "production" && pathname.startsWith("/ujian");
 
   useEffect(() => {
-    if (!loading && !complete) {
+    if (!loading && !complete && !productionExamNotice) {
       router.replace("/");
     }
-  }, [complete, loading, router]);
+  }, [complete, loading, productionExamNotice, router]);
 
-  if (loading || !complete) {
+  if ((loading || !complete) && !productionExamNotice) {
     return <p className="mx-auto max-w-xl px-4 py-10 text-ink/70">Memuat progres…</p>;
   }
 

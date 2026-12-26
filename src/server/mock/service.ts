@@ -1,0 +1,426 @@
+import "server-only";
+
+import {
+  MOCK_QUESTION_COUNT,
+  scoringSections,
+  timedSections,
+  type ExamId,
+} from "@/config/exams";
+import type { Question, Stimulus } from "@/content/schema";
+import {
+  publicChoice,
+  type MockAction,
+  type MockResult,
+  type MockResultReview,
+  type MockScorePart,
+  type MockSessionRecord,
+  type PublicMockQuestion,
+  type PublicMockSession,
+} from "@/lib/mock/types";
+import type { MockSessionStore } from "@/server/mock/store";
+
+export interface MockContent {
+  questions: Question[];
+  stimuli: Stimulus[];
+}
+
+export class MockRuleError extends Error {
+  constructor(
+    public readonly code: string,
+    message: string,
+    public readonly status = 409,
+  ) {
+    super(message);
+  }
+}
+
+const REFERENCE_QUESTION_COUNTS: Record<string, number> = {
+  "n5:vocabulary": 24,
+  "n5:grammar_reading": 24,
+  "n5:listening": 24,
+  "jft:letters_vocabulary": 15,
+  "jft:conversation_expressions": 15,
+  "jft:listening": 15,
+  "jft:reading": 15,
+};
+
+export function miniSectionDurationMs(
+  exam: ExamId,
+  sectionId: string,
+  questionCount: number,
+): number {
+  const section = timedSections[exam].find((item) => item.id === sectionId);
+  const reference = REFERENCE_QUESTION_COUNTS[`${exam}:${sectionId}`];
+  if (!section || !reference || questionCount < 1) {
+    throw new MockRuleError("CONTENT_UNAVAILABLE", "Blok simulasi belum tersedia", 503);
+  }
+  return Math.round((section.minutes * 60_000 * questionCount) / reference);
+}
+
+function sortedQuestions(content: MockContent, exam: ExamId): Question[] {
+  const questions = [...content.questions].sort((a, b) => a.order - b.order);
+  if (
+    questions.length !== MOCK_QUESTION_COUNT ||
+    questions.some((question) => question.exam !== exam) ||
+    new Set(questions.map((question) => question.id)).size !== questions.length
+  ) {
+    throw new MockRuleError("CONTENT_UNAVAILABLE", "Simulasi belum tersedia", 503);
+  }
+  for (const section of timedSections[exam]) {
+    if (!questions.some((question) => question.timedSection === section.id)) {
+      throw new MockRuleError("CONTENT_UNAVAILABLE", "Blok simulasi belum lengkap", 503);
+    }
+  }
+  return questions;
+}
+
+function questionFor(session: MockSessionRecord, content: MockContent): Question[] {
+  const byId = new Map(content.questions.map((question) => [question.id, question]));
+  return session.questionIds.map((id) => {
+    const question = byId.get(id);
+    if (!question) throw new MockRuleError("CONTENT_UNAVAILABLE", "Soal sesi tidak ditemukan", 503);
+    return question;
+  });
+}
+
+function activeClock(session: MockSessionRecord) {
+  const clock = session.sections[session.activeSectionIndex];
+  if (!clock || clock.deadlineAt === null) {
+    throw new MockRuleError("SESSION_INVALID", "Waktu blok tidak valid", 500);
+  }
+  return { ...clock, deadlineAt: clock.deadlineAt };
+}
+
+function startSection(
+  session: MockSessionRecord,
+  content: MockContent,
+  sectionIndex: number,
+  startedAt: number,
+) {
+  const questions = questionFor(session, content);
+  const clock = session.sections[sectionIndex];
+  if (!clock) return;
+  const questionIndexes = questions
+    .map((question, index) => ({ question, index }))
+    .filter((entry) => entry.question.timedSection === clock.id)
+    .map((entry) => entry.index);
+  clock.startedAt = startedAt;
+  clock.deadlineAt = startedAt + miniSectionDurationMs(session.exam, clock.id, questionIndexes.length);
+  session.activeSectionIndex = sectionIndex;
+  session.currentQuestionIndex = questionIndexes[0] ?? session.currentQuestionIndex;
+}
+
+function settle(
+  session: MockSessionRecord,
+  content: MockContent,
+  now: number,
+): boolean {
+  let changed = false;
+  while (session.status === "active") {
+    const clock = activeClock(session);
+    if (now < clock.deadlineAt) break;
+    if (session.activeSectionIndex >= session.sections.length - 1) {
+      session.status = "submitted";
+      session.submittedAt = clock.deadlineAt;
+      changed = true;
+      break;
+    }
+    startSection(session, content, session.activeSectionIndex + 1, clock.deadlineAt);
+    changed = true;
+  }
+  return changed;
+}
+
+function publicQuestion(question: Question): PublicMockQuestion {
+  return {
+    id: question.id,
+    type: question.type,
+    timedSection: question.timedSection,
+    scoringSection: question.scoringSection,
+    ...(question.stimulusId ? { stimulusId: question.stimulusId } : {}),
+    order: question.order,
+    prompt: question.prompt,
+    choices: question.choices.map(publicChoice),
+    ...(question.type === "sentence_ordering" ? { starPosition: question.starPosition } : {}),
+    audio: question.audioSegments.length > 0
+      ? {
+          speakers: question.audioSegments.map((segment) => segment.speaker),
+          ...(question.audioSegments.find((segment) => segment.audioSrc)?.audioSrc
+            ? { audioSrc: question.audioSegments.find((segment) => segment.audioSrc)?.audioSrc }
+            : {}),
+        }
+      : null,
+  };
+}
+
+function scoreParts(
+  reviews: MockResultReview[],
+  configured: readonly { id: string; label: string }[],
+  key: "scoringSection" | "timedSection",
+): MockScorePart[] {
+  return configured.map((section) => {
+    const entries = reviews.filter((review) => review.question[key] === section.id);
+    const correct = entries.filter((review) => review.correct).length;
+    return {
+      id: section.id,
+      label: section.label,
+      correct,
+      total: entries.length,
+      percentage: entries.length ? Math.round((correct / entries.length) * 100) : 0,
+    };
+  });
+}
+
+function buildResult(session: MockSessionRecord, content: MockContent): MockResult | null {
+  if (session.status !== "submitted" || session.submittedAt === null) return null;
+  const questions = questionFor(session, content);
+  const reviews = questions.map((question): MockResultReview => {
+    const answer = session.answers[question.id];
+    return {
+      question: publicQuestion(question),
+      selectedIndex: answer?.choiceIndex ?? null,
+      correctIndex: question.answerIndex,
+      correct: answer?.choiceIndex === question.answerIndex,
+      translation: question.translation,
+      explanation: question.explanation,
+      whyWrong: question.whyWrong.map((entry) => ({
+        choiceIndex: entry.choiceIndex,
+        reason: entry.reason,
+      })),
+      transcript: question.audioSegments.map((segment) => ({
+        speaker: segment.speaker,
+        reading: segment.reading,
+        script: segment.script,
+      })),
+    };
+  });
+  const correct = reviews.filter((review) => review.correct).length;
+  const timed = scoreParts(reviews, timedSections[session.exam], "timedSection");
+  return {
+    correct,
+    total: reviews.length,
+    percentage: Math.round((correct / reviews.length) * 100),
+    scoringSections: scoreParts(reviews, scoringSections[session.exam], "scoringSection"),
+    timedSections: timed,
+    focusAreas: timed.filter((part) => part.correct < part.total).map((part) => part.label),
+    reviews,
+    submittedAt: session.submittedAt,
+    automatic: session.submittedAt === activeClock(session).deadlineAt,
+  };
+}
+
+export function toPublicMockSession(
+  session: MockSessionRecord,
+  content: MockContent,
+  serverNow: number,
+): PublicMockSession {
+  const questions = questionFor(session, content);
+  const stimulusIds = new Set(questions.map((question) => question.stimulusId).filter(Boolean));
+  const answers = Object.fromEntries(
+    Object.entries(session.answers).map(([id, answer]) => [id, answer.choiceIndex]),
+  );
+  return {
+    sessionId: session.id,
+    exam: session.exam,
+    status: session.status,
+    startedAt: session.startedAt,
+    submittedAt: session.submittedAt,
+    serverNow,
+    activeSectionIndex: session.activeSectionIndex,
+    currentQuestionIndex: session.currentQuestionIndex,
+    questions: questions.map(publicQuestion),
+    stimuli: content.stimuli
+      .filter((stimulus) => stimulusIds.has(stimulus.id))
+      .map((stimulus) => ({ id: stimulus.id, ...(stimulus.title ? { title: stimulus.title } : {}), text: stimulus.text })),
+    sections: timedSections[session.exam].map((section, sectionIndex) => {
+      const clock = session.sections[sectionIndex];
+      const indexes = questions
+        .map((question, index) => ({ question, index }))
+        .filter((entry) => entry.question.timedSection === section.id)
+        .map((entry) => entry.index);
+      return {
+        id: section.id,
+        label: section.label,
+        startedAt: clock?.startedAt ?? null,
+        deadlineAt: clock?.deadlineAt ?? null,
+        firstQuestionIndex: indexes[0] ?? 0,
+        questionCount: indexes.length,
+        canGoBackward: section.canGoBackward ?? true,
+        canSkip: section.canSkip ?? true,
+        canMark: section.canMark ?? true,
+        maxAudioPlays: section.maxAudioPlays ?? 2,
+      };
+    }),
+    answers,
+    markedQuestionIds: [...session.markedQuestionIds],
+    audioPlays: { ...session.audioPlays },
+    result: buildResult(session, content),
+  };
+}
+
+export async function createMockSession(
+  store: MockSessionStore,
+  content: MockContent,
+  exam: ExamId,
+  ownerId: string,
+  sessionId: string,
+  now: number,
+): Promise<MockSessionRecord> {
+  const questions = sortedQuestions(content, exam);
+  const session: MockSessionRecord = {
+    id: sessionId,
+    ownerId,
+    exam,
+    status: "active",
+    startedAt: now,
+    submittedAt: null,
+    activeSectionIndex: 0,
+    currentQuestionIndex: 0,
+    questionIds: questions.map((question) => question.id),
+    sections: timedSections[exam].map((section) => ({ id: section.id, startedAt: null, deadlineAt: null })),
+    answers: {},
+    markedQuestionIds: [],
+    audioPlays: {},
+  };
+  startSection(session, content, 0, now);
+  await store.put(session);
+  return session;
+}
+
+export async function loadOwnedSession(
+  store: MockSessionStore,
+  content: MockContent,
+  ownerId: string,
+  sessionId: string,
+  now: number,
+): Promise<MockSessionRecord> {
+  const session = await store.get(sessionId);
+  if (!session || session.ownerId !== ownerId) {
+    throw new MockRuleError("SESSION_NOT_FOUND", "Sesi tidak ditemukan", 404);
+  }
+  if (settle(session, content, now)) await store.put(session);
+  return session;
+}
+
+export async function applyMockAction(
+  store: MockSessionStore,
+  content: MockContent,
+  ownerId: string,
+  sessionId: string,
+  action: MockAction,
+  now: number,
+): Promise<MockSessionRecord> {
+  const before = await store.get(sessionId);
+  if (!before || before.ownerId !== ownerId) {
+    throw new MockRuleError("SESSION_NOT_FOUND", "Sesi tidak ditemukan", 404);
+  }
+  const wasExpired = before.status === "active" && now >= activeClock(before).deadlineAt;
+  const session = structuredClone(before);
+  if (settle(session, content, now)) await store.put(session);
+  if (wasExpired && action.type === "answer") {
+    throw new MockRuleError("LATE_ANSWER", "Waktu blok sudah habis. Jawaban telat ditolak.");
+  }
+  if (session.status !== "active") {
+    throw new MockRuleError("SESSION_FINISHED", "Simulasi sudah dikumpulkan");
+  }
+
+  const questions = questionFor(session, content);
+  const section = timedSections[session.exam][session.activeSectionIndex];
+  const clock = activeClock(session);
+  if (!section) throw new MockRuleError("SESSION_INVALID", "Bagian aktif tidak valid", 500);
+  const activeSectionId = section.id;
+  const canGoBackward = section.canGoBackward ?? true;
+  const canSkip = section.canSkip ?? true;
+
+  function requireQuestion(questionId: string): { question: Question; index: number } {
+    const index = questions.findIndex((item) => item.id === questionId);
+    const question = questions[index];
+    if (!question || question.timedSection !== activeSectionId) {
+      throw new MockRuleError("SECTION_CLOSED", "Soal bukan bagian dari blok aktif");
+    }
+    return { question, index };
+  }
+
+  function checkLinearAccess(index: number) {
+    if (!canGoBackward && index < session.currentQuestionIndex) {
+      throw new MockRuleError("BACKWARD_FORBIDDEN", "Bagian ini tidak bisa dimundurkan");
+    }
+    if (!canSkip && index > session.currentQuestionIndex + 1) {
+      throw new MockRuleError("SKIP_FORBIDDEN", "Bagian ini tidak bisa dilompati");
+    }
+  }
+
+  switch (action.type) {
+    case "answer": {
+      const { question, index } = requireQuestion(action.questionId);
+      checkLinearAccess(index);
+      if (!Number.isInteger(action.choiceIndex) || !question.choices[action.choiceIndex]) {
+        throw new MockRuleError("CHOICE_INVALID", "Pilihan jawaban tidak valid", 400);
+      }
+      session.answers[question.id] = { choiceIndex: action.choiceIndex, answeredAt: now };
+      break;
+    }
+    case "navigate": {
+      const question = questions[action.questionIndex];
+      if (!question) throw new MockRuleError("QUESTION_INVALID", "Nomor soal tidak valid", 400);
+      requireQuestion(question.id);
+      checkLinearAccess(action.questionIndex);
+      session.currentQuestionIndex = action.questionIndex;
+      break;
+    }
+    case "navigateSection": {
+      if (action.sectionId !== section.id) {
+        throw new MockRuleError("SECTION_MOVE_FORBIDDEN", "Pindah bagian hanya bisa maju lewat akhir blok");
+      }
+      break;
+    }
+    case "finishSection": {
+      if (session.activeSectionIndex >= session.sections.length - 1) {
+        throw new MockRuleError("SUBMIT_REQUIRED", "Blok terakhir harus dikumpulkan");
+      }
+      startSection(session, content, session.activeSectionIndex + 1, now);
+      break;
+    }
+    case "mark": {
+      const { question } = requireQuestion(action.questionId);
+      if (section.canMark === false) {
+        throw new MockRuleError("MARK_FORBIDDEN", "Blok ini tidak mengizinkan penanda");
+      }
+      const marked = new Set(session.markedQuestionIds);
+      if (action.marked) marked.add(question.id);
+      else marked.delete(question.id);
+      session.markedQuestionIds = [...marked];
+      break;
+    }
+    case "playAudio": {
+      const { question } = requireQuestion(action.questionId);
+      if (question.audioSegments.length === 0) {
+        throw new MockRuleError("AUDIO_NOT_FOUND", "Soal ini tidak punya audio", 400);
+      }
+      const limit = section.maxAudioPlays ?? 2;
+      const plays = session.audioPlays[question.id] ?? 0;
+      if (plays >= limit) {
+        throw new MockRuleError("AUDIO_LIMIT", "Audio sudah diputar 2 kali");
+      }
+      session.audioPlays[question.id] = plays + 1;
+      break;
+    }
+    case "submit": {
+      if (!action.confirm) {
+        throw new MockRuleError("CONFIRM_REQUIRED", "Pengumpulan harus dikonfirmasi", 400);
+      }
+      if (session.activeSectionIndex !== session.sections.length - 1) {
+        throw new MockRuleError("SECTION_MOVE_FORBIDDEN", "Selesaikan blok aktif sebelum mengumpulkan");
+      }
+      session.status = "submitted";
+      session.submittedAt = now;
+      break;
+    }
+  }
+
+  if (now >= clock.deadlineAt) {
+    throw new MockRuleError("LATE_ANSWER", "Waktu blok sudah habis");
+  }
+  await store.put(session);
+  return session;
+}

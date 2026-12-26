@@ -13,37 +13,43 @@
   "prompt": "ことばを{正|ただ}しい{順|じゅん}に{並|なら}べます。★ に{入|はい}るものはどれですか。",
   "choices": [
     {
-      "text": "行きました"
+      "text": "兄が"
     },
     {
-      "text": "公園へ"
+      "text": "作った"
     },
     {
-      "text": "友達と"
+      "text": "料理を"
     },
     {
-      "text": "昨日"
+      "text": "食べました"
     }
   ],
   "answerIndex": 0,
-  "starPosition": 4,
-  "translation": "Kemarin aku pergi ke taman bersama teman.",
-  "explanation": "Urutan kalimatnya 昨日、友達と、公園へ、行きました。 ★ ada di posisi keempat, yaitu 行きました。",
+  "starPosition": 1,
+  "correctOrder": [0, 1, 2, 3],
+  "translation": "Saya makan masakan yang dibuat kakak laki-laki saya.",
+  "explanation": "Urutan yang wajar hanya 私は兄が作った料理を食べました。★ pertama adalah 兄が。",
   "whyWrong": [
     {
       "choiceIndex": 1,
-      "reason": "公園へ ada di posisi ketiga."
+      "reason": "作った berada setelah 兄が dan menerangkan 料理を."
     },
     {
       "choiceIndex": 2,
-      "reason": "友達と ada di posisi kedua."
+      "reason": "料理を berada setelah klausa 兄が作った."
     },
     {
       "choiceIndex": 3,
-      "reason": "昨日 ada di posisi pertama."
+      "reason": "食べました adalah predikat utama di akhir."
     }
   ],
-  "evidence": "Kata kerja 行きました menutup kalimat dan menempati posisi ★ keempat.",
+  "evidence": "Klausa 兄が作った harus langsung menerangkan 料理を. Semua 24 permutasi diperiksa.",
+  "review": {
+    "method": "Semua 24 permutasi diperiksa terhadap struktur klausa relatif.",
+    "notes": "Hanya urutan 0,1,2,3 yang wajar.",
+    "starOrderChecks": ["0,1,2,3:diterima","0,1,3,2:ditolak","0,2,1,3:ditolak","0,2,3,1:ditolak","0,3,1,2:ditolak","0,3,2,1:ditolak","1,0,2,3:ditolak","1,0,3,2:ditolak","1,2,0,3:ditolak","1,2,3,0:ditolak","1,3,0,2:ditolak","1,3,2,0:ditolak","2,0,1,3:ditolak","2,0,3,1:ditolak","2,1,0,3:ditolak","2,1,3,0:ditolak","2,3,0,1:ditolak","2,3,1,0:ditolak","3,0,1,2:ditolak","3,0,2,1:ditolak","3,1,0,2:ditolak","3,1,2,0:ditolak","3,2,0,1:ditolak","3,2,1,0:ditolak"]
+  },
   "tags": [
     "susun-kalimat",
     "n5"
