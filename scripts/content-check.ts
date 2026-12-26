@@ -4,6 +4,7 @@ import {
   checkContentRoot,
   runFixtureSuite,
   type ValidationIssue,
+  type ContentWarning,
 } from "../src/content/checker";
 import { EXAM_IDS, type ExamId } from "../src/config/exams";
 
@@ -35,6 +36,16 @@ function printIssues(label: string, issues: ValidationIssue[]) {
   }
 }
 
+function printWarnings(warnings: ContentWarning[]) {
+  for (const warning of warnings) {
+    const location = warning.file ? `${warning.file} ` : "";
+    console.error(`PERINGATAN [${warning.code}] ${location}${warning.message}`);
+  }
+  if (warnings.length > 0) {
+    console.error(`Konten: ${warnings.length} peringatan, tidak menggagalkan pemeriksaan`);
+  }
+}
+
 function main() {
   const root = process.cwd();
   const contentRoot = path.join(root, "content");
@@ -52,6 +63,7 @@ function main() {
     `Konten (${contentResult.counts.practice} latihan, ${contentResult.counts.mock} simulasi, ${contentResult.counts.stimuli} stimulus)`,
     contentResult.issues,
   );
+  printWarnings(contentResult.warnings);
   if (requireQuota) {
     for (const collection of ["practice", "mock"] as const) {
       const counts = contentResult.statusCounts[collection];

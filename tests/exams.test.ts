@@ -1,5 +1,7 @@
 import {
   JFT_LEVEL_THRESHOLDS,
+  JFT_REFERENCE_QUESTION_COUNT,
+  JFT_TOTAL_MINUTES,
   JFT_QUESTION_TYPES,
   JLPT_QUESTION_TYPES,
   QUESTION_TYPES,
@@ -47,9 +49,12 @@ describe("config ujian", () => {
       20, 40, 30,
     ]);
 
-    expect(
-      timedSections.jft.reduce((total, section) => total + section.minutes, 0),
-    ).toBe(60);
+    expect(JFT_TOTAL_MINUTES).toBe(60);
+    expect(JFT_REFERENCE_QUESTION_COUNT).toBe(60);
+    expect(timedSections.jft.every((section) => section.minutes === undefined)).toBe(true);
+    expect(timedSections.jft.filter((section) => section.id !== "listening").every(
+      (section) => section.canGoBackward && section.canSkip,
+    )).toBe(true);
     expect(
       timedSections.jft.every(
         (section) => section.canReturnToPreviousSection === false,

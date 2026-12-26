@@ -19,6 +19,7 @@ import {
 } from "@/config/exams";
 import { PEMERAN } from "@/config/pemeran";
 import { checkSentenceOrdering } from "@/lib/sentence-ordering";
+import { stripFurigana } from "@/lib/furigana";
 import {
   questionSchema,
   stimulusSchema,
@@ -55,6 +56,16 @@ export interface ValidationIssue {
   message: string;
 }
 
+export type ContentWarningCode =
+  | "PANJANG_STIMULUS_DI_LUAR_TOLERANSI"
+  | "PROMPT_JFT_BUKAN_INDONESIA";
+
+export interface ContentWarning {
+  code: ContentWarningCode;
+  file?: string;
+  message: string;
+}
+
 type Collection = "practice" | "mock";
 
 interface LoadedQuestion {
@@ -79,12 +90,71 @@ export interface ContentCheckOptions {
 
 export interface ContentCheckResult {
   issues: ValidationIssue[];
+  warnings: ContentWarning[];
   statusCounts: Record<Collection, Record<Question["status"], number>>;
   counts: {
     practice: number;
     mock: number;
     stimuli: number;
   };
+}
+
+type LengthGuide = Partial<Record<ExamId, readonly [number, number]>>;
+
+const STIMULUS_LENGTH_GUIDE: Partial<Record<QuestionType, LengthGuide>> = {
+  reading_short: {
+    n5: [80, 80],
+    n4: [100, 200],
+    n3: [150, 200],
+    n2: [200, 200],
+    n1: [200, 200],
+  },
+  reading_medium: {
+    n5: [250, 250],
+    n4: [450, 450],
+    n3: [350, 350],
+    n2: [500, 500],
+    n1: [500, 500],
+  },
+  reading_long: { n3: [550, 550], n1: [1000, 1000] },
+  reading_compare: { n2: [600, 600], n1: [600, 600] },
+  reading_main_idea: { n2: [900, 900], n1: [1000, 1000] },
+  reading_information: {
+    n5: [250, 250],
+    n4: [400, 400],
+    n3: [600, 600],
+    n2: [700, 700],
+    n1: [700, 700],
+  },
+};
+
+export function countJapaneseLetters(input: string): number {
+  return stripFurigana(input).match(
+    /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}ー]/gu,
+  )?.length ?? 0;
+}
+
+export function stimulusLengthTolerance(
+  exam: ExamId,
+  type: QuestionType,
+): { min: number; max: number } | null {
+  const guide = STIMULUS_LENGTH_GUIDE[type]?.[exam];
+  if (!guide) return null;
+  return { min: (guide[0] * 85) / 100, max: (guide[1] * 115) / 100 };
+}
+
+const INDONESIAN_PROMPT_WORDS = new Set([
+  "apa", "apakah", "arti", "audio", "bagaimana", "bacaan", "berapa", "cara",
+  "dengar", "dengarkan", "dimana", "isi", "jawab", "jawaban", "kalimat",
+  "kapan", "kata", "kemana", "lengkapi", "makna", "mana", "manakah",
+  "mengapa", "pengumuman", "penggunaan", "perhatikan", "pernyataan",
+  "percakapan", "pilih", "pilihlah", "respons", "siapa", "tanggapan",
+  "tentukan", "tepat", "wajar",
+]);
+
+export function isLikelyIndonesianJftPrompt(prompt: string): boolean {
+  const words = stripFurigana(prompt).toLocaleLowerCase("id-ID").match(/[a-z]+/g) ?? [];
+  return words.some((word) => INDONESIAN_PROMPT_WORDS.has(word));
 }
 
 interface RawDocument {
@@ -432,6 +502,7 @@ export function checkContentRoot(
   options: ContentCheckOptions,
 ): ContentCheckResult {
   const issues: ValidationIssue[] = [];
+  const warnings: ContentWarning[] = [];
   const rawPractice = readJsonDocuments(rootDir, "practice", issues, options.exams);
   const rawMock = readJsonDocuments(rootDir, "mock", issues, options.exams);
   const rawDocs = [...rawPractice, ...rawMock];
@@ -554,6 +625,28 @@ export function checkContentRoot(
       options.publicDir,
       issues,
     );
+    if (item.question.exam === "jft" && !isLikelyIndonesianJftPrompt(item.question.prompt)) {
+      warnings.push({
+        code: "PROMPT_JFT_BUKAN_INDONESIA",
+        file: item.file,
+        message: `Prompt ${item.question.id} belum memiliki perintah atau pertanyaan berbahasa Indonesia`,
+      });
+    }
+    const tolerance = stimulusLengthTolerance(item.question.exam, item.question.type);
+    if (tolerance && item.question.stimulusId) {
+      const key = `${item.collection}:${item.question.exam}:${item.question.stimulusId}`;
+      const stimulus = stimuli.get(key);
+      if (stimulus) {
+        const count = countJapaneseLetters(stimulus.stimulus.text);
+        if (count < tolerance.min || count > tolerance.max) {
+          warnings.push({
+            code: "PANJANG_STIMULUS_DI_LUAR_TOLERANSI",
+            file: item.file,
+            message: `Stimulus ${stimulus.stimulus.id} berisi ${count} huruf Jepang, di luar toleransi ${tolerance.min} sampai ${tolerance.max} untuk ${item.question.type} ${item.question.exam}`,
+          });
+        }
+      }
+    }
   }
 
   const groups = new Map<string, LoadedQuestion[]>();
@@ -617,6 +710,7 @@ export function checkContentRoot(
 
   return {
     issues,
+    warnings,
     statusCounts: {
       practice: {
         draft: practiceQuestions.filter((question) => question.status === "draft").length,

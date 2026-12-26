@@ -154,7 +154,7 @@ function QuestionExample({
   furiganaOn: boolean;
 }) {
   return (
-    <div className="min-w-0 rounded-[10px] border border-line bg-surface p-4">
+    <div className="min-w-0 border-t border-line pt-4">
       <div className="flex min-w-0 flex-wrap items-center gap-2">
         <span className="font-display text-sm font-bold text-ink">{label}</span>
         <TypeBadge type={question.type} />
@@ -399,7 +399,7 @@ export function DevKomponen({ samples }: DevKomponenProps) {
             furiganaOn={furiganaOn}
           />
 
-          <div className="flex min-w-0 flex-col gap-4 rounded-[10px] border border-line bg-surface p-4">
+          <div className="flex min-w-0 flex-col gap-4 border-l-2 border-line pl-4">
             <div className="flex min-w-0 flex-wrap items-center gap-2">
               <span className="font-display text-sm font-bold text-ink">
                 Bacaan bersama

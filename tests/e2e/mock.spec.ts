@@ -93,7 +93,7 @@ test("alur penuh JFT menjaga navigasi linear, refresh, dan dua putaran audio", a
       await expect(page.getByRole("button", { name: "Sebelumnya" })).toBeDisabled();
     }
     if (index === 2 || index === 5 || index === 8) {
-      await page.getByRole("button", { name: "Selesaikan blok" }).click();
+      await page.getByRole("button", { name: "Selesaikan bagian" }).click();
     } else if (index < 11) {
       await page.getByRole("button", { name: "Berikutnya" }).click();
     }
@@ -104,6 +104,42 @@ test("alur penuh JFT menjaga navigasi linear, refresh, dan dua putaran audio", a
   await expect(page.getByRole("heading", { name: "12 dari 12 benar" })).toBeVisible();
   await expect(page.locator("article")).toHaveCount(12);
   await expect(page.locator("body")).toContainText("TRANSKRIP_UNIK_MOCK_JFT_009");
+});
+
+test("timer total JFT tetap saat pindah bagian dan waktu habis langsung mengumpulkan", async ({ page }) => {
+  await openMock(page, "jft");
+  const timer = page.getByRole("timer", { name: "Sisa waktu total" });
+  await expect(timer).toBeVisible();
+  await expect(timer).toHaveText(/^(?:12:00|11:59)$/);
+
+  await choose(page, 0);
+  await page.getByRole("button", { name: "Berikutnya" }).click();
+  await expect(page.getByRole("button", { name: "Sebelumnya" })).toBeEnabled();
+  await page.getByRole("button", { name: "Sebelumnya" }).click();
+  await choose(page, 1);
+
+  const before = await (await page.request.get("/api/mock/session")).json() as {
+    serverNow: number;
+    deadlineAt: number;
+    sections: Array<{ deadlineAt: number | null }>;
+  };
+  expect(before.deadlineAt).toBeGreaterThan(before.serverNow);
+  expect(new Set(before.sections.map((section) => section.deadlineAt)).size).toBe(1);
+
+  const movedResponse = await page.request.patch("/api/mock/session", { data: { type: "finishSection" } });
+  const moved = await movedResponse.json() as { activeSectionIndex: number; deadlineAt: number };
+  expect(moved.activeSectionIndex).toBe(1);
+  expect(moved.deadlineAt).toBe(before.deadlineAt);
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Percakapan dan ungkapan" })).toBeVisible();
+  await expect(page.getByRole("timer", { name: "Sisa waktu total" })).toBeVisible();
+  const current = await (await page.request.get("/api/mock/session")).json() as typeof before;
+  expect(current.deadlineAt).toBe(before.deadlineAt);
+  expect(new Set(current.sections.map((section) => section.deadlineAt)).size).toBe(1);
+  await page.request.post("/api/dev/mock-clock", { data: { advanceMs: current.deadlineAt - current.serverNow + 100 } });
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "0 dari 12 benar" })).toBeVisible();
+  await expect(page.getByText("Waktu habis, jadi simulasi dikumpulkan otomatis.")).toBeVisible();
 });
 
 test("waktu habis memindahkan blok lalu mengumpulkan otomatis", async ({ page }) => {

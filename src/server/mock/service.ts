@@ -1,6 +1,8 @@
 import "server-only";
 
 import {
+  JFT_REFERENCE_QUESTION_COUNT,
+  JFT_TOTAL_MINUTES,
   MOCK_QUESTION_COUNT,
   scoringSections,
   timedSections,
@@ -38,10 +40,6 @@ const REFERENCE_QUESTION_COUNTS: Record<string, number> = {
   "n5:vocabulary": 24,
   "n5:grammar_reading": 24,
   "n5:listening": 24,
-  "jft:letters_vocabulary": 15,
-  "jft:conversation_expressions": 15,
-  "jft:listening": 15,
-  "jft:reading": 15,
 };
 
 export function miniSectionDurationMs(
@@ -51,10 +49,23 @@ export function miniSectionDurationMs(
 ): number {
   const section = timedSections[exam].find((item) => item.id === sectionId);
   const reference = REFERENCE_QUESTION_COUNTS[`${exam}:${sectionId}`];
-  if (!section || !reference || questionCount < 1) {
+  if (!section || section.minutes === undefined || !reference || questionCount < 1) {
     throw new MockRuleError("CONTENT_UNAVAILABLE", "Blok simulasi belum tersedia", 503);
   }
   return Math.round((section.minutes * 60_000 * questionCount) / reference);
+}
+
+export function miniJftDurationMs(questionCount: number): number {
+  if (!Number.isInteger(questionCount) || questionCount < 1) {
+    throw new MockRuleError("CONTENT_UNAVAILABLE", "Simulasi JFT belum tersedia", 503);
+  }
+  return Math.round(
+    (JFT_TOTAL_MINUTES * 60_000 * questionCount) / JFT_REFERENCE_QUESTION_COUNT,
+  );
+}
+
+function jftDeadline(session: MockSessionRecord): number {
+  return session.startedAt + miniJftDurationMs(session.questionIds.length);
 }
 
 function sortedQuestions(content: MockContent, exam: ExamId): Question[] {
@@ -85,10 +96,11 @@ function questionFor(session: MockSessionRecord, content: MockContent): Question
 
 function activeClock(session: MockSessionRecord) {
   const clock = session.sections[session.activeSectionIndex];
-  if (!clock || clock.deadlineAt === null) {
+  const deadlineAt = session.exam === "jft" ? jftDeadline(session) : clock?.deadlineAt;
+  if (!clock || deadlineAt === null || deadlineAt === undefined) {
     throw new MockRuleError("SESSION_INVALID", "Waktu blok tidak valid", 500);
   }
-  return { ...clock, deadlineAt: clock.deadlineAt };
+  return { ...clock, deadlineAt };
 }
 
 function startSection(
@@ -105,7 +117,9 @@ function startSection(
     .filter((entry) => entry.question.timedSection === clock.id)
     .map((entry) => entry.index);
   clock.startedAt = startedAt;
-  clock.deadlineAt = startedAt + miniSectionDurationMs(session.exam, clock.id, questionIndexes.length);
+  clock.deadlineAt = session.exam === "jft"
+    ? jftDeadline(session)
+    : startedAt + miniSectionDurationMs(session.exam, clock.id, questionIndexes.length);
   session.activeSectionIndex = sectionIndex;
   session.currentQuestionIndex = questionIndexes[0] ?? session.currentQuestionIndex;
 }
@@ -116,10 +130,21 @@ function settle(
   now: number,
 ): boolean {
   let changed = false;
+  if (session.exam === "jft") {
+    // Sesi lama menyimpan deadline berbeda per bagian. Satu deadline turunan
+    // dari waktu mulai membuat data lama dapat dibaca tanpa migrasi database.
+    const deadlineAt = jftDeadline(session);
+    for (const clock of session.sections) {
+      if (clock.deadlineAt !== deadlineAt) {
+        clock.deadlineAt = deadlineAt;
+        changed = true;
+      }
+    }
+  }
   while (session.status === "active") {
     const clock = activeClock(session);
     if (now < clock.deadlineAt) break;
-    if (session.activeSectionIndex >= session.sections.length - 1) {
+    if (session.exam === "jft" || session.activeSectionIndex >= session.sections.length - 1) {
       session.status = "submitted";
       session.submittedAt = clock.deadlineAt;
       changed = true;
@@ -239,6 +264,7 @@ export function toPublicMockSession(
     exam: session.exam,
     status: session.status,
     startedAt: session.startedAt,
+    deadlineAt: activeClock(session).deadlineAt,
     submittedAt: session.submittedAt,
     serverNow,
     activeSectionIndex: session.activeSectionIndex,
@@ -261,7 +287,9 @@ export function toPublicMockSession(
         id: section.id,
         label: section.label,
         startedAt: clock?.startedAt ?? null,
-        deadlineAt: clock?.deadlineAt ?? null,
+        deadlineAt: session.exam === "jft"
+          ? activeClock(session).deadlineAt
+          : clock?.deadlineAt ?? null,
         firstQuestionIndex: indexes[0] ?? 0,
         questionCount: indexes.length,
         status:
@@ -306,7 +334,11 @@ export async function createMockSession(
     activeSectionIndex: 0,
     currentQuestionIndex: 0,
     questionIds: questions.map((question) => question.id),
-    sections: timedSections[exam].map((section) => ({ id: section.id, startedAt: null, deadlineAt: null })),
+    sections: timedSections[exam].map((section) => ({
+      id: section.id,
+      startedAt: null,
+      deadlineAt: exam === "jft" ? now + miniJftDurationMs(questions.length) : null,
+    })),
     answers: {},
     markedQuestionIds: [],
     audioPlays: {},
@@ -360,10 +392,13 @@ export async function applyMockAction(
       }
       assertMockAccountAccess(before, userId);
       const wasExpired = before.status === "active" && now >= activeClock(before).deadlineAt;
+      const expiredMessage = before.exam === "jft"
+        ? "Waktu total simulasi sudah habis. Jawaban telat ditolak."
+        : "Waktu blok sudah habis. Jawaban telat ditolak.";
       const session = structuredClone(before);
       if (settle(session, content, now)) await save(session);
       if (wasExpired && action.type === "answer") {
-        throw new MockRuleError("LATE_ANSWER", "Waktu blok sudah habis. Jawaban telat ditolak.");
+        throw new MockRuleError("LATE_ANSWER", expiredMessage);
       }
       if (session.status !== "active") {
         throw new MockRuleError("SESSION_FINISHED", "Simulasi sudah dikumpulkan");
@@ -490,14 +525,14 @@ export async function applyMockAction(
   }
 
   if (now >= clock.deadlineAt) {
-    throw new MockRuleError("LATE_ANSWER", "Waktu blok sudah habis");
+    throw new MockRuleError("LATE_ANSWER", expiredMessage);
   }
       await save(session);
       return session;
     });
   } catch (error) {
-    // Transaksi yang menolak aksi akan rollback. Perpindahan blok karena waktu
-    // tetap diselesaikan pada transaksi baru, sama seperti pembacaan sesi biasa.
+    // Transaksi yang menolak aksi akan rollback. Penyelesaian karena waktu
+    // tetap disimpan pada transaksi baru, sama seperti pembacaan sesi biasa.
     if (error instanceof MockRuleError && error.code === "LATE_ANSWER") {
       await loadOwnedSession(store, content, ownerId, sessionId, now, userId);
     }

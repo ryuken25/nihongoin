@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "npm run copy:check",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
@@ -11,7 +12,8 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "test:secrets": "tsx scripts/check-mock-secrets.ts",
-    "content:check": "tsx scripts/content-check.ts",
+    "copy:check": "tsx scripts/copy-check.ts",
+    "content:check": "npm run copy:check && tsx scripts/content-check.ts",
     "content:blind": "tsx scripts/content-blind.ts",
     "content:compare": "tsx scripts/content-compare.ts",
     "content:naskah": "tsx scripts/content-naskah.ts",

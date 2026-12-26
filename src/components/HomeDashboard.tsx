@@ -7,7 +7,6 @@ import { Button } from "@/components/Button";
 import { Lulu } from "@/components/Lulu";
 import { ProgressBar } from "@/components/ProgressBar";
 import { useGuest } from "@/components/GuestProvider";
-import { EXAM_INFO } from "@/config/exams";
 import type { Question } from "@/content/schema";
 import { addDaysToDateKey, isReviewDue, toLocalDateKey } from "@/lib/review";
 import { createSessionSeed, makeActiveSession, selectPracticeQuestions } from "@/lib/practice";
@@ -49,7 +48,6 @@ export function HomeDashboard({ questions }: { questions: Question[] }) {
   return (
     <div className="flex min-w-0 flex-col gap-6">
       <header>
-        <p className="text-sm font-medium text-action">{EXAM_INFO[exam].name}</p>
         <h1 className="mt-1 font-display text-3xl font-bold">Mau belajar apa hari ini?</h1>
       </header>
       {state.activeSession ? (

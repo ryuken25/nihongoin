@@ -10,7 +10,10 @@ import {
 import {
   checkContentRoot,
   checkPracticeQuotas,
+  countJapaneseLetters,
+  isLikelyIndonesianJftPrompt,
   runFixtureSuite,
+  stimulusLengthTolerance,
   type IssueCode,
 } from "@/content/checker";
 
@@ -67,6 +70,29 @@ describe("pemeriksa konten", () => {
     expect(result.counts.practice).toBe(20);
     expect(result.counts.mock).toBe(24);
     expect(result.counts.stimuli).toBe(8);
+    expect(result.warnings.some((warning) => warning.code === "PROMPT_JFT_BUKAN_INDONESIA")).toBe(true);
+    expect(result.warnings.some((warning) => warning.code === "PANJANG_STIMULUS_DI_LUAR_TOLERANSI")).toBe(true);
+  });
+
+  it("menghitung huruf Jepang tanpa furigana, tanda baca, dan spasi", () => {
+    expect(countJapaneseLetters("{漢字|かんじ}、 スーパー〜 アイウ")).toBe(9);
+    expect(countJapaneseLetters("{東京|とうきょう}。１２３")).toBe(2);
+  });
+
+  it("memakai toleransi 15 persen dari batas tabel panduan", () => {
+    expect(stimulusLengthTolerance("n5", "reading_short")).toEqual({ min: 68, max: 92 });
+    expect(stimulusLengthTolerance("n4", "reading_short")).toEqual({ min: 85, max: 230 });
+    expect(stimulusLengthTolerance("n2", "reading_long")).toBeNull();
+    expect(stimulusLengthTolerance("jft", "jft_text_comprehension")).toBeNull();
+  });
+
+  it("memperingatkan prompt JFT Jepang tanpa menggagalkan konten", () => {
+    expect(isLikelyIndonesianJftPrompt("Pilih arti 「{早|はや}い」.")).toBe(true);
+    expect(isLikelyIndonesianJftPrompt("Ａ「こんにちは」 Apa respons yang tepat?")).toBe(true);
+    expect(isLikelyIndonesianJftPrompt("「{早|はや}い」の{反対|はんたい}の{意味|いみ}はどれですか。")).toBe(false);
+    const result = checkContentRoot(contentRoot, { publicDir, requireQuota: false });
+    expect(result.issues).toEqual([]);
+    expect(result.warnings.filter((warning) => warning.code === "PROMPT_JFT_BUKAN_INDONESIA")).toHaveLength(12);
   });
 
   it("punya fixture rusak untuk tiap aturan", () => {

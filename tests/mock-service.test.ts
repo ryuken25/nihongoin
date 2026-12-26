@@ -10,6 +10,7 @@ import {
   applyMockAction,
   createMockSession,
   loadOwnedSession,
+  miniJftDurationMs,
   miniSectionDurationMs,
   toPublicMockSession,
 } from "@/server/mock/service";
@@ -64,7 +65,74 @@ describe("sesi simulasi server dengan jam palsu", () => {
     expect(miniSectionDurationMs("n5", "vocabulary", 4)).toBe(200_000);
     expect(miniSectionDurationMs("n5", "grammar_reading", 4)).toBe(400_000);
     expect(miniSectionDurationMs("n5", "listening", 4)).toBe(300_000);
-    expect(miniSectionDurationMs("jft", "listening", 3)).toBe(180_000);
+  });
+
+  it("menghitung satu durasi mini JFT dari 60 menit dan 60 soal acuan", () => {
+    expect(miniJftDurationMs(12)).toBe(720_000);
+    expect(miniJftDurationMs(6)).toBe(360_000);
+  });
+
+  it("memakai deadline JFT yang sama dan tidak mengubahnya saat pindah bagian", async () => {
+    const { store, session, data } = await makeSession("jft");
+    const deadline = START + 720_000;
+    expect(session.sections.map((section) => section.deadlineAt)).toEqual([
+      deadline, deadline, deadline, deadline,
+    ]);
+    expect(toPublicMockSession(session, data, START).deadlineAt).toBe(deadline);
+
+    const answered = await action(store, session, data, {
+      type: "answer", questionId: data.questions[0]!.id, choiceIndex: 0,
+    });
+    const nextQuestion = await action(store, answered, data, { type: "navigate", questionIndex: 1 });
+    const back = await action(store, nextQuestion, data, { type: "navigate", questionIndex: 0 });
+    const changed = await action(store, back, data, {
+      type: "answer", questionId: data.questions[0]!.id, choiceIndex: 1,
+    });
+    expect(changed.answers[data.questions[0]!.id]?.choiceIndex).toBe(1);
+
+    const second = await action(store, changed, data, { type: "finishSection" }, START + 200_000);
+    expect(second.activeSectionIndex).toBe(1);
+    expect(second.sections[1]?.deadlineAt).toBe(deadline);
+    expect(second.sections.map((section) => section.deadlineAt)).toEqual([
+      deadline, deadline, deadline, deadline,
+    ]);
+    expect(toPublicMockSession(second, data, START + 200_000).deadlineAt).toBe(deadline);
+  });
+
+  it("mengumpulkan JFT langsung saat deadline total habis, bukan pindah bagian", async () => {
+    const { store, session, data } = await makeSession("jft");
+    const error = await action(store, session, data, {
+      type: "answer", questionId: data.questions[0]!.id, choiceIndex: 0,
+    }, START + 720_000).catch((cause: unknown) => cause);
+    expectCode(error, "LATE_ANSWER");
+    const stored = await store.get(session.id);
+    expect(stored?.status).toBe("submitted");
+    expect(stored?.activeSectionIndex).toBe(0);
+    expect(stored?.submittedAt).toBe(START + 720_000);
+    expect(stored?.answers).toEqual({});
+    expect(toPublicMockSession(stored!, data, START + 720_000).result?.automatic).toBe(true);
+  });
+
+  it("menormalkan deadline per bagian pada sesi JFT lama tanpa error", async () => {
+    const { store, session, data } = await makeSession("jft");
+    const legacy = structuredClone(session);
+    legacy.sections = legacy.sections.map((section, index) => ({
+      ...section,
+      deadlineAt: START + (index + 1) * 180_000,
+    }));
+    await store.put(legacy);
+
+    const loaded = await loadOwnedSession(store, data, OWNER, session.id, START + 200_000);
+    expect(loaded.status).toBe("active");
+    expect(loaded.activeSectionIndex).toBe(0);
+    expect(loaded.sections.map((section) => section.deadlineAt)).toEqual([
+      START + 720_000, START + 720_000, START + 720_000, START + 720_000,
+    ]);
+    expect(toPublicMockSession(loaded, data, START + 200_000).deadlineAt).toBe(START + 720_000);
+
+    const expired = await loadOwnedSession(store, data, OWNER, session.id, START + 720_000);
+    expect(expired.status).toBe("submitted");
+    expect(expired.submittedAt).toBe(START + 720_000);
   });
 
   it("menyimpan waktu, bagian aktif, jawaban, dan jumlah putar audio", async () => {

@@ -1,0 +1,10 @@
+{
+  "em": "rentang 0—120",
+  "en": "rentang 0–120",
+  "entityEm": "rentang 0&mdash;120",
+  "entityEn": "rentang 0&ndash;120",
+  "numericEm": "rentang 0&#8212;120",
+  "numericEn": "rentang 0&#8211;120",
+  "escapeEm": "rentang \\u2014120",
+  "escapeEn": "rentang \\u2013120"
+}

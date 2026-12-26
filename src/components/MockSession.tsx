@@ -11,7 +11,7 @@ import { Furigana } from "@/components/Furigana";
 import { MockAudio } from "@/components/MockAudio";
 import { MockResultView } from "@/components/MockResultView";
 import { useGuest } from "@/components/GuestProvider";
-import { EXAM_INFO, QUESTION_TYPE_META } from "@/config/exams";
+import { QUESTION_TYPE_META } from "@/config/exams";
 import { mockHistoryId, type MockAction, type PublicMockSession } from "@/lib/mock/types";
 
 function formatClock(milliseconds: number): string {
@@ -81,8 +81,7 @@ export function MockSession({ simulationAvailable }: { simulationAvailable: bool
     };
   }, [refresh, view]);
 
-  const activeClock = view?.sections[view.activeSectionIndex];
-  const deadline = activeClock?.deadlineAt ?? null;
+  const deadline = view?.deadlineAt ?? null;
   const historyId = view ? mockHistoryId(view.exam, view.startedAt) : "";
   useEffect(() => {
     if (!view || view.status !== "active" || deadline === null || now < deadline) return;
@@ -171,10 +170,9 @@ export function MockSession({ simulationAvailable }: { simulationAvailable: bool
     const supported = exam === "n5" || exam === "jft";
     return (
       <div className="flex max-w-xl flex-col gap-5">
-        <p className="text-sm font-medium text-action">{EXAM_INFO[exam].name}</p>
         <h1 className="font-display text-3xl font-bold">Simulasi mini 12 soal</h1>
         <p className="text-ink/75">Timer mengikuti server. Kamu boleh refresh atau menutup tab, tetapi waktu tetap berjalan.</p>
-        <ul className="list-disc pl-5 text-sm text-ink/75"><li>Jawaban tersimpan setiap kali kamu memilih.</li><li>Waktu habis memindahkan blok atau mengumpulkan otomatis.</li>{exam === "jft" ? <li>JFT tidak bisa kembali ke bagian sebelumnya. Bagian mendengar berjalan berurutan.</li> : <li>Kamu bebas berpindah soal di dalam blok aktif.</li>}</ul>
+        <ul className="list-disc pl-5 text-sm text-ink/75"><li>Jawaban tersimpan setiap kali kamu memilih.</li>{exam === "jft" ? <><li>Satu sisa waktu total dipakai untuk semua bagian. Waktu habis langsung mengumpulkan simulasi.</li><li>Kamu boleh kembali dan mengubah jawaban di dalam bagian, kecuali bagian mendengar. Pindah bagian tidak bisa balik dan audio maksimal 2 kali.</li></> : <><li>Waktu habis memindahkan blok atau mengumpulkan otomatis.</li><li>Kamu bebas berpindah soal di dalam blok aktif.</li></>}</ul>
         <p className="rounded-[10px] border border-line bg-surface p-4 text-sm">Soal contoh berstatus draft, hanya untuk development.</p>
         {!supported ? <p className="font-medium">Masih disiapkan</p> : <Button size="lg" disabled={busy} onClick={() => void start()}>{busy ? "Menyiapkan sesi…" : "Mulai simulasi"}</Button>}
         <Button variant="ghost" className="self-start" onClick={() => router.push("/ujian")}>Kembali ke Ujian</Button>
@@ -202,12 +200,12 @@ export function MockSession({ simulationAvailable }: { simulationAvailable: bool
   return (
     <div className="flex min-w-0 flex-col gap-5 pb-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div><p className="text-sm font-medium text-action">{EXAM_INFO[view.exam].name}</p><h1 className="mt-1 font-display text-2xl font-bold">{section.label}</h1></div>
-        <div className="rounded-[10px] border border-line bg-surface px-4 py-2 text-right"><p className="flex items-center gap-2 text-xs text-ink/65"><Clock3 aria-hidden size={16} /> Waktu server</p><p aria-label="Sisa waktu" role="timer" className="font-display text-2xl font-bold tabular-nums">{formatClock((deadline ?? now) - now)}</p></div>
+        <div><h1 className="mt-1 font-display text-2xl font-bold">{section.label}</h1></div>
+        <div className="rounded-[10px] border border-line bg-surface px-4 py-2 text-right"><p className="flex items-center gap-2 text-xs text-ink/65"><Clock3 aria-hidden size={16} /> {view.exam === "jft" ? "Sisa waktu total" : "Sisa waktu blok"}</p><p aria-label={view.exam === "jft" ? "Sisa waktu total" : "Sisa waktu blok"} role="timer" className="font-display text-2xl font-bold tabular-nums">{formatClock((deadline ?? now) - now)}</p></div>
       </div>
       {error ? <p role="alert" className="rounded-[10px] border border-wrong bg-surface p-3 text-sm text-wrong">{error}</p> : null}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-ink/70"><span>Blok {view.activeSectionIndex + 1} dari {view.sections.length}</span><span>Soal {position + 1} dari {section.questionCount}</span><span aria-live="polite">{busy ? "Menyimpan di server…" : "Tersimpan di server"}</span></div>
-      <nav aria-label="Soal dalam blok" className="flex flex-wrap gap-2">{sectionIndexes.map((index) => {
+      <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-ink/70"><span>{view.exam === "jft" ? "Bagian" : "Blok"} {view.activeSectionIndex + 1} dari {view.sections.length}</span><span>Soal {position + 1} dari {section.questionCount}</span><span aria-live="polite">{busy ? "Menyimpan di server…" : "Tersimpan di server"}</span></div>
+      <nav aria-label={view.exam === "jft" ? "Soal dalam bagian" : "Soal dalam blok"} className="flex flex-wrap gap-2">{sectionIndexes.map((index) => {
         const item = view.questions.find((entry) => entry.questionIndex === index);
         const nextLinear = isLinearListening && index === view.currentQuestionIndex + 1;
         const forbidden = isLinearListening
@@ -229,7 +227,7 @@ export function MockSession({ simulationAvailable }: { simulationAvailable: bool
       {section.canMark ? <Button variant="ghost" className="self-start px-2" disabled={busy} aria-pressed={marked} onClick={() => void act({ type: "mark", questionId: question.id, marked: !marked })}>{marked ? <BookmarkCheck aria-hidden size={19} /> : <Bookmark aria-hidden size={19} />}{marked ? "Ditandai untuk dilihat lagi" : "Tandai untuk dilihat lagi"}</Button> : null}
       <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
         <Button variant="secondary" disabled={busy || position <= 0 || !section.canGoBackward} onClick={() => void act({ type: "navigate", questionIndex: sectionIndexes[position - 1] ?? view.currentQuestionIndex })}><ArrowLeft aria-hidden size={18} /> Sebelumnya</Button>
-        {position < sectionIndexes.length - 1 ? <Button disabled={busy} onClick={() => void act({ type: "navigate", questionIndex: sectionIndexes[position + 1] ?? view.currentQuestionIndex })}>Berikutnya <ArrowRight aria-hidden size={18} /></Button> : <Button disabled={busy} onClick={() => lastSection ? setConfirmSubmit(true) : void act({ type: "finishSection" })}>{lastSection ? "Kumpulkan simulasi" : "Selesaikan blok"}<Flag aria-hidden size={18} /></Button>}
+        {position < sectionIndexes.length - 1 ? <Button disabled={busy} onClick={() => void act({ type: "navigate", questionIndex: sectionIndexes[position + 1] ?? view.currentQuestionIndex })}>Berikutnya <ArrowRight aria-hidden size={18} /></Button> : <Button disabled={busy} onClick={() => lastSection ? setConfirmSubmit(true) : void act({ type: "finishSection" })}>{lastSection ? "Kumpulkan simulasi" : view.exam === "jft" ? "Selesaikan bagian" : "Selesaikan blok"}<Flag aria-hidden size={18} /></Button>}
       </div>
       {lastSection ? <Button variant="ghost" className="self-end" disabled={busy} onClick={() => setConfirmSubmit(true)}>Kumpulkan sekarang</Button> : null}
       {confirmSubmit ? <div className="fixed inset-0 z-50 flex items-end justify-center bg-overlay p-4 sm:items-center"><section role="alertdialog" aria-modal="true" aria-labelledby="konfirmasi-kumpul" className="w-full max-w-md rounded-[10px] border border-line bg-surface p-5"><h2 id="konfirmasi-kumpul" className="font-display text-xl font-bold">Kumpulkan simulasi?</h2><p className="mt-3 text-ink/75">Masih ada <strong>{emptyCount} soal kosong</strong>. Jawaban tidak bisa diubah setelah dikumpulkan.</p><div className="mt-5 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end"><Button variant="secondary" disabled={busy} onClick={() => setConfirmSubmit(false)}>Batal</Button><Button disabled={busy} onClick={() => void act({ type: "submit", confirm: true }).then((success) => { if (success) setConfirmSubmit(false); })}>Ya, kumpulkan</Button></div></section></div> : null}

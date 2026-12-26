@@ -228,7 +228,7 @@ Tulis \`jawaban.json\` di folder ini sebagai larik objek dengan bentuk berikut. 
 ]
 \`\`\`
 
-- \`yakin\` berisi 0–100. Nilai di bawah 70 akan ditandai.
+- \`yakin\` berisi 0 sampai 100. Nilai di bawah 70 akan ditandai.
 - Tulis setiap masalah bahasa secara spesifik di \`masalahBahasa\`.
 - Tulis kosakata atau tata bahasa yang melampaui level di \`levelTerlaluTinggi\`.
 - Jangan menebak berdasarkan urutan asli, id sumber, atau metadata di luar folder ini.

@@ -100,6 +100,7 @@ export interface PublicMockSession {
   exam: ExamId;
   status: "active" | "submitted";
   startedAt: number;
+  deadlineAt: number;
   submittedAt: number | null;
   serverNow: number;
   activeSectionIndex: number;

@@ -255,7 +255,7 @@ export const QUESTION_TYPE_META: Record<QuestionType, QuestionTypeMeta> = {
 export interface TimedSection {
   id: string;
   label: string;
-  minutes: number;
+  minutes?: number;
   partCount?: number;
   approxQuestionCount?: number;
   canReturnToPreviousSection?: boolean;
@@ -264,6 +264,9 @@ export interface TimedSection {
   maxAudioPlays?: number;
   canMark?: boolean;
 }
+
+export const JFT_TOTAL_MINUTES = 60;
+export const JFT_REFERENCE_QUESTION_COUNT = 60;
 
 export interface ScoringSection {
   id: string;
@@ -316,7 +319,6 @@ export const timedSections: Record<ExamId, readonly TimedSection[]> = {
     {
       id: "letters_vocabulary",
       label: "Huruf dan kosakata",
-      minutes: 15,
       canReturnToPreviousSection: false,
       canGoBackward: true,
       canSkip: true,
@@ -324,7 +326,6 @@ export const timedSections: Record<ExamId, readonly TimedSection[]> = {
     {
       id: "conversation_expressions",
       label: "Percakapan dan ungkapan",
-      minutes: 15,
       canReturnToPreviousSection: false,
       canGoBackward: true,
       canSkip: true,
@@ -332,7 +333,6 @@ export const timedSections: Record<ExamId, readonly TimedSection[]> = {
     {
       id: "listening",
       label: "Mendengar",
-      minutes: 15,
       canReturnToPreviousSection: false,
       canGoBackward: false,
       canSkip: false,
@@ -342,7 +342,6 @@ export const timedSections: Record<ExamId, readonly TimedSection[]> = {
     {
       id: "reading",
       label: "Membaca",
-      minutes: 15,
       canReturnToPreviousSection: false,
       canGoBackward: true,
       canSkip: true,
