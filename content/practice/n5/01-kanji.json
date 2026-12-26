@@ -8,25 +8,51 @@
     "order": 1,
     "prompt": "毎朝、六時に「起きます」。読み方を選んでください。",
     "choices": [
-      {"text": "おきます"},
-      {"text": "おきる"},
-      {"text": "おぎます"},
-      {"text": "おおきます"}
+      {
+        "text": "おきます"
+      },
+      {
+        "text": "おきる"
+      },
+      {
+        "text": "おぎます"
+      },
+      {
+        "text": "おおきます"
+      }
     ],
     "answerIndex": 0,
     "translation": "Setiap pagi saya bangun pukul enam. Pilih cara baca kata dalam tanda kutip.",
-    "explanation": "起きます dibaca おきます. Kanji 起 dipakai untuk menyatakan bangun atau berdiri.",
+    "explanation": "Bentuk ます dari 起きる adalah 起きます, dibaca おきます dan berarti bangun.",
     "whyWrong": [
-      {"choiceIndex": 1, "reason": "おきる adalah cara baca bentuk kamus 起きる. Kata pada prompt memakai bentuk ます, sehingga dibaca おきます."},
-      {"choiceIndex": 2, "reason": "おぎます memberi dakuten pada き sehingga menjadi ぎ. 起きます dibaca おきます tanpa dakuten."},
-      {"choiceIndex": 3, "reason": "おおきます memanjangkan bunyi awal menjadi おお. 起きます diawali お pendek dan dibaca おきます."}
+      {
+        "choiceIndex": 1,
+        "reason": "おきる adalah bentuk kamus 起きる yang berarti bangun, sedangkan bentuk ます pada soal dibaca おきます."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "おぎます memakai ぎ dengan dakuten, padahal 起きます yang berarti bangun dibaca おきます dengan き polos."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "おおきます punya おお panjang di awal, padahal 起きます yang berarti bangun dibaca おきます dengan satu お."
+      }
     ],
     "evidence": "Bentuk ます dari 起きる adalah 起きます, dibaca おきます.",
-    "tags": ["kanji", "waktu", "rutinitas"],
+    "tags": [
+      "kanji",
+      "waktu",
+      "rutinitas"
+    ],
     "difficulty": 1,
     "version": 3,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:28.012Z",
+      "checkedVersion": 3,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-draft-002",
@@ -37,25 +63,51 @@
     "order": 2,
     "prompt": "ここが私の「会社」です。読み方を選んでください。",
     "choices": [
-      {"text": "がいしゃ"},
-      {"text": "かいしゃ"},
-      {"text": "かいじゃ"},
-      {"text": "えしゃ"}
+      {
+        "text": "がいしゃ"
+      },
+      {
+        "text": "かいしゃ"
+      },
+      {
+        "text": "かいじゃ"
+      },
+      {
+        "text": "えしゃ"
+      }
     ],
     "answerIndex": 1,
     "translation": "Di sinilah perusahaan tempat saya bekerja. Pilih cara baca kata dalam tanda kutip.",
-    "explanation": "会社 dibaca かいしゃ. Dalam kata ini, 会 terbaca かい dan 社 terbaca しゃ.",
+    "explanation": "Bacaan 会社 berasal dari かい untuk 会 dan しゃ untuk 社, jadi hasilnya かいしゃ yang berarti perusahaan.",
     "whyWrong": [
-      {"choiceIndex": 0, "reason": "がいしゃ memakai bunyi bersuara がい pada awal. 会 dalam 会社 dibaca かい tanpa dakuten."},
-      {"choiceIndex": 2, "reason": "かいじゃ mengubah しゃ menjadi じゃ. 社 dalam 会社 dibaca しゃ, bukan じゃ."},
-      {"choiceIndex": 3, "reason": "会 memang dapat terbaca え dalam kata lain, tetapi gabungan 会社 dibaca かいしゃ, bukan えしゃ."}
+      {
+        "choiceIndex": 0,
+        "reason": "がいしゃ memakai がい untuk 会, padahal 会社 yang berarti perusahaan dibaca かいしゃ dengan かい tanpa dakuten."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "かいじゃ memakai じゃ untuk 社, padahal 会社 yang berarti perusahaan dibaca かいしゃ dengan 社 terbaca しゃ."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "えしゃ memakai え untuk 会, padahal 会社 yang berarti perusahaan dibaca かいしゃ dengan 会 terbaca かい."
+      }
     ],
     "evidence": "会 dibaca かい dan 社 dibaca しゃ dalam kata 会社.",
-    "tags": ["kanji", "tempat", "kerja"],
+    "tags": [
+      "kanji",
+      "tempat",
+      "kerja"
+    ],
     "difficulty": 1,
     "version": 3,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:28.012Z",
+      "checkedVersion": 3,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-draft-003",
@@ -66,25 +118,51 @@
     "order": 3,
     "prompt": "「せんせい」と話します。漢字を選んでください。",
     "choices": [
-      {"text": "学生"},
-      {"text": "先週"},
-      {"text": "先生"},
-      {"text": "先月"}
+      {
+        "text": "学生"
+      },
+      {
+        "text": "先週"
+      },
+      {
+        "text": "先生"
+      },
+      {
+        "text": "先月"
+      }
     ],
     "answerIndex": 2,
     "translation": "Saya berbicara dengan guru. Pilih tulisan kanji untuk kata dalam tanda kutip.",
-    "explanation": "Pengajar yang disebut せんせい ditulis 先生.",
+    "explanation": "Orang yang diajak bicara adalah guru, jadi せんせい ditulis 先生 dengan 先 terbaca せん dan 生 terbaca せい.",
     "whyWrong": [
-      {"choiceIndex": 0, "reason": "学生 memakai 生 seperti jawaban, tetapi dibaca がくせい dan berarti pelajar, bukan せんせい."},
-      {"choiceIndex": 1, "reason": "先週 diawali bunyi せん seperti せんせい, tetapi kanji keduanya 週 sehingga dibaca せんしゅう dan berarti minggu lalu."},
-      {"choiceIndex": 3, "reason": "先月 diawali 先 seperti 先生, tetapi dibaca せんげつ dan berarti bulan lalu, bukan せんせい."}
+      {
+        "choiceIndex": 0,
+        "reason": "学生 dibaca がくせい dan berarti pelajar, bukan せんせい yang berarti guru meskipun sama-sama memakai 生."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "先週 dibaca せんしゅう dan berarti minggu lalu, beda dari 先生（せんせい） yang berarti guru meskipun sama-sama diawali せん."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "先月 dibaca せんげつ dan berarti bulan lalu, sedangkan せんせい yang berarti guru ditulis 先生."
+      }
     ],
     "evidence": "Orang yang diajak berbicara dalam kalimat ini adalah 先生, dibaca せんせい. 先月 dibaca せんげつ sehingga tidak cocok.",
-    "tags": ["kanji", "sekolah", "profesi"],
+    "tags": [
+      "kanji",
+      "sekolah",
+      "profesi"
+    ],
     "difficulty": 1,
     "version": 4,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:28.012Z",
+      "checkedVersion": 4,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-draft-004",
@@ -95,25 +173,50 @@
     "order": 4,
     "prompt": "あしたの朝、「でんしゃ」に乗ります。漢字を選んでください。",
     "choices": [
-      {"text": "自動車"},
-      {"text": "電気"},
-      {"text": "電話"},
-      {"text": "電車"}
+      {
+        "text": "自動車"
+      },
+      {
+        "text": "電気"
+      },
+      {
+        "text": "電話"
+      },
+      {
+        "text": "電車"
+      }
     ],
     "answerIndex": 3,
     "translation": "Besok pagi saya naik kereta listrik. Pilih tulisan kanji untuk kata dalam tanda kutip.",
-    "explanation": "Kendaraan rel yang disebut でんしゃ ditulis 電車.",
+    "explanation": "Kereta listrik ditulis 電車（でんしゃ）, dengan 電 untuk listrik dan 車 untuk kendaraan.",
     "whyWrong": [
-      {"choiceIndex": 0, "reason": "自動車 berakhir dengan 車 dan bunyi しゃ, tetapi dibaca じどうしゃ dan berarti mobil, bukan でんしゃ."},
-      {"choiceIndex": 1, "reason": "電気 berbunyi mirip でんき, tetapi kanji keduanya 気 dan kata ini berarti listrik, bukan kendaraan でんしゃ."},
-      {"choiceIndex": 2, "reason": "電話 juga diawali 電 dan bunyi でん, tetapi dibaca でんわ dan berarti telepon, bukan でんしゃ."}
+      {
+        "choiceIndex": 0,
+        "reason": "自動車 dibaca じどうしゃ dan berarti mobil, bukan でんしゃ yang berarti kereta listrik meskipun sama-sama berakhir 車（しゃ）."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "電気 dibaca でんき dan berarti listrik, sedangkan でんしゃ adalah 電車 yang berarti kereta listrik."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "電話 dibaca でんわ dan berarti telepon, bukan でんしゃ yang berarti kereta listrik meskipun sama-sama diawali 電（でん）."
+      }
     ],
     "evidence": "Kendaraan yang dinaiki di rel adalah 電車, dibaca でんしゃ.",
-    "tags": ["kanji", "transportasi"],
+    "tags": [
+      "kanji",
+      "transportasi"
+    ],
     "difficulty": 1,
     "version": 3,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:28.012Z",
+      "checkedVersion": 3,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-kr-001",
@@ -124,25 +227,51 @@
     "order": 21,
     "prompt": "この「店」は七時に開きます。読み方を選んでください。",
     "choices": [
-      {"text": "てん"},
-      {"text": "みぜ"},
-      {"text": "みせ"},
-      {"text": "みせえ"}
+      {
+        "text": "てん"
+      },
+      {
+        "text": "みぜ"
+      },
+      {
+        "text": "みせ"
+      },
+      {
+        "text": "みせえ"
+      }
     ],
     "answerIndex": 2,
     "translation": "Toko ini buka pukul tujuh. Pilih cara baca kanji dalam tanda kutip.",
-    "explanation": "店 yang berdiri sendiri sebagai kata benda dibaca みせ.",
+    "explanation": "Setelah この, 店 berdiri sendiri dan dibaca みせ; bacaan てん dipakai dalam kata majemuk seperti 店員（てんいん）.",
     "whyWrong": [
-      {"choiceIndex": 0, "reason": "てん adalah bacaan on 店 yang dipakai dalam kata seperti 店員. Pada この店, kanji itu berdiri sendiri dan dibaca みせ."},
-      {"choiceIndex": 1, "reason": "みぜ memberi dakuten pada せ sehingga menjadi ぜ. Bacaan kun 店 adalah みせ tanpa dakuten."},
-      {"choiceIndex": 3, "reason": "みせえ menambahkan え sehingga vokal akhirnya panjang. 店 dibaca みせ dengan え pendek."}
+      {
+        "choiceIndex": 0,
+        "reason": "てん adalah bacaan on 店 pada 店員（てんいん） yang berarti pegawai toko, tetapi 店 setelah この berdiri sendiri dan dibaca みせ."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "みぜ memakai ぜ dengan dakuten, padahal 店 yang berarti toko dibaca みせ dengan せ polos."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "みせえ punya え panjang di akhir, sedangkan 店 yang berarti toko dibaca みせ dengan え pendek."
+      }
     ],
     "evidence": "Kata benda 店 yang berdiri sendiri dalam この店は dibaca みせ.",
-    "tags": ["kanji", "toko", "bacaan-kunyomi"],
+    "tags": [
+      "kanji",
+      "toko",
+      "bacaan-kunyomi"
+    ],
     "difficulty": 2,
     "version": 2,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:28.012Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-kr-002",
@@ -153,25 +282,51 @@
     "order": 22,
     "prompt": "病院は「右」にあります。読み方を選んでください。",
     "choices": [
-      {"text": "みき"},
-      {"text": "ゆう"},
-      {"text": "みけ"},
-      {"text": "みぎ"}
+      {
+        "text": "みき"
+      },
+      {
+        "text": "ゆう"
+      },
+      {
+        "text": "みけ"
+      },
+      {
+        "text": "みぎ"
+      }
     ],
     "answerIndex": 3,
     "translation": "Rumah sakit ada di sebelah kanan. Pilih cara baca kanji dalam tanda kutip.",
-    "explanation": "Arah kanan ditulis 右 dan dibaca みぎ.",
+    "explanation": "Untuk arah kanan, 右 yang berdiri sendiri dibaca みぎ, sedangkan ゆう dipakai dalam kata majemuk seperti 左右.",
     "whyWrong": [
-      {"choiceIndex": 0, "reason": "みき menghilangkan dakuten pada ぎ. Arah kanan dibaca みぎ dengan bunyi bersuara, bukan みき."},
-      {"choiceIndex": 1, "reason": "ゆう adalah bacaan on 右 dalam kata majemuk seperti 左右. Kanji 右 yang berdiri sendiri untuk arah dibaca みぎ."},
-      {"choiceIndex": 2, "reason": "みけ mengganti ぎ dengan け sekaligus menghilangkan dakuten. Bacaan yang tepat adalah みぎ."}
+      {
+        "choiceIndex": 0,
+        "reason": "みき memakai き tanpa dakuten, padahal 右 yang berarti kanan dibaca みぎ dengan ぎ."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "ゆう dipakai pada 左右（さゆう） yang berarti kiri dan kanan, tetapi 右 yang berdiri sendiri untuk arah kanan dibaca みぎ."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "みけ memakai け pada bunyi kedua, padahal 右 yang berarti kanan dibaca みぎ dengan ぎ yang memakai dakuten."
+      }
     ],
     "evidence": "Petunjuk 右にあります berarti berada di sebelah kanan dan 右 dibaca みぎ.",
-    "tags": ["kanji", "arah", "tempat"],
+    "tags": [
+      "kanji",
+      "arah",
+      "tempat"
+    ],
     "difficulty": 1,
     "version": 2,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:28.012Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-kr-003",
@@ -182,25 +337,51 @@
     "order": 23,
     "prompt": "妹は「外国」にいます。読み方を選んでください。",
     "choices": [
-      {"text": "がいこく"},
-      {"text": "がいごく"},
-      {"text": "かいこく"},
-      {"text": "がいくに"}
+      {
+        "text": "がいこく"
+      },
+      {
+        "text": "がいごく"
+      },
+      {
+        "text": "かいこく"
+      },
+      {
+        "text": "がいくに"
+      }
     ],
     "answerIndex": 0,
     "translation": "Adik perempuan saya berada di luar negeri. Pilih cara baca kata dalam tanda kutip.",
-    "explanation": "外国 dibaca がいこく. Kedua kanjinya memakai bacaan on dalam kata ini.",
+    "explanation": "外（がい） dan 国（こく） bergabung menjadi 外国（がいこく） yang berarti luar negeri.",
     "whyWrong": [
-      {"choiceIndex": 1, "reason": "がいごく memberi dakuten pada こく. 国 dalam 外国 dibaca こく, bukan ごく."},
-      {"choiceIndex": 2, "reason": "かいこく menghilangkan dakuten pada awal kata. 外 dalam 外国 dibaca がい, bukan かい."},
-      {"choiceIndex": 3, "reason": "国 yang berdiri sendiri dapat dibaca くに, tetapi sebagai bagian kata majemuk 外国 dibaca こく. Karena itu がいくに tidak tepat."}
+      {
+        "choiceIndex": 1,
+        "reason": "がいごく memakai ごく untuk 国, padahal 外国 yang berarti luar negeri dibaca がいこく dengan こく tanpa dakuten."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "かいこく memakai かい tanpa dakuten untuk 外, padahal 外国 yang berarti luar negeri dibaca がいこく."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "国 memang bisa dibaca くに saat berdiri sendiri dan berarti negara, tetapi dalam 外国 bacaannya こく sehingga yang benar がいこく, bukan がいくに."
+      }
     ],
     "evidence": "外 dibaca がい dan 国 dibaca こく dalam kata 外国.",
-    "tags": ["kanji", "negara", "keluarga"],
+    "tags": [
+      "kanji",
+      "negara",
+      "keluarga"
+    ],
     "difficulty": 1,
     "version": 2,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:28.012Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-kr-004",
@@ -211,25 +392,51 @@
     "order": 24,
     "prompt": "今、ホテルに「電話」します。読み方を選んでください。",
     "choices": [
-      {"text": "でんは"},
-      {"text": "でんわ"},
-      {"text": "てんわ"},
-      {"text": "でんば"}
+      {
+        "text": "でんは"
+      },
+      {
+        "text": "でんわ"
+      },
+      {
+        "text": "てんわ"
+      },
+      {
+        "text": "でんば"
+      }
     ],
     "answerIndex": 1,
     "translation": "Saya akan menelepon hotel sekarang. Pilih cara baca kata dalam tanda kutip.",
-    "explanation": "電話 dibaca でんわ. 電 terbaca でん dan 話 terbaca わ dalam kata ini.",
+    "explanation": "Bagian 電（でん） dan 話（わ） membentuk 電話（でんわ） yang berarti telepon.",
     "whyWrong": [
-      {"choiceIndex": 0, "reason": "でんは mengganti わ dengan は. Dalam 電話, kanji 話 dibaca わ, bukan は."},
-      {"choiceIndex": 2, "reason": "てんわ menghilangkan dakuten pada でん. 電 dalam 電話 dibaca でん dengan bunyi bersuara."},
-      {"choiceIndex": 3, "reason": "でんば mengganti わ dengan ば. Bagian akhir 電話 dibaca わ tanpa dakuten."}
+      {
+        "choiceIndex": 0,
+        "reason": "でんは memakai は di akhir, padahal 電話 yang berarti telepon dibaca でんわ dengan 話 terbaca わ."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "てんわ memakai てん tanpa dakuten, padahal 電 dalam 電話（でんわ） yang berarti telepon dibaca でん."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "でんば memakai ば di akhir, padahal 電話 yang berarti telepon dibaca でんわ dengan わ."
+      }
     ],
     "evidence": "Kata untuk menelepon hotel adalah 電話します, dengan 電話 dibaca でんわ.",
-    "tags": ["kanji", "komunikasi", "hotel"],
+    "tags": [
+      "kanji",
+      "komunikasi",
+      "hotel"
+    ],
     "difficulty": 1,
     "version": 2,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:28.012Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-kw-001",
@@ -240,25 +447,51 @@
     "order": 25,
     "prompt": "駅の前で友達を「まちます」。漢字を選んでください。",
     "choices": [
-      {"text": "待ちます"},
-      {"text": "持ちます"},
-      {"text": "行きます"},
-      {"text": "休みます"}
+      {
+        "text": "待ちます"
+      },
+      {
+        "text": "持ちます"
+      },
+      {
+        "text": "行きます"
+      },
+      {
+        "text": "休みます"
+      }
     ],
     "answerIndex": 0,
     "translation": "Saya menunggu teman di depan stasiun. Pilih tulisan untuk kata dalam tanda kutip.",
-    "explanation": "待 adalah kanji untuk まつ. Bentuk sopan まちます ditulis 待ちます.",
+    "explanation": "Karena yang ditunggu adalah 友達, まちます berarti menunggu teman dan ditulis 待ちます.",
     "whyWrong": [
-      {"choiceIndex": 1, "reason": "持ちます memakai kanji 持 yang mirip 待, tetapi dibaca もちます dan berarti membawa atau memegang, bukan まちます."},
-      {"choiceIndex": 2, "reason": "行きます dibaca いきます dan berarti pergi. 行 memiliki bagian kiri yang sama dengan 待, tetapi bukan kanji untuk まちます."},
-      {"choiceIndex": 3, "reason": "休みます dibaca やすみます dan berarti beristirahat. Kanji 休 berbeda dari 待 yang dipakai untuk まちます."}
+      {
+        "choiceIndex": 1,
+        "reason": "持ちます dibaca もちます dan berarti membawa atau memegang, sedangkan まちます untuk menunggu teman ditulis 待ちます."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "行きます dibaca いきます dan berarti pergi, jadi meskipun bagian kirinya mirip 待, kata ini nggak cocok dengan まちます yang berarti menunggu."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "休みます dibaca やすみます dan berarti beristirahat, bukan まちます yang berarti menunggu dan ditulis 待ちます."
+      }
     ],
     "evidence": "友達をまちます ditulis 友達を待ちます karena 待ちます adalah bentuk sopan dari 待つ, yang berarti menunggu.",
-    "tags": ["kanji", "teman", "kata-kerja"],
+    "tags": [
+      "kanji",
+      "teman",
+      "kata-kerja"
+    ],
     "difficulty": 1,
     "version": 3,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:28.012Z",
+      "checkedVersion": 3,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-kw-002",
@@ -269,25 +502,51 @@
     "order": 26,
     "prompt": "うちは駅に「ちかい」です。漢字を選んでください。",
     "choices": [
-      {"text": "遠い"},
-      {"text": "近い"},
-      {"text": "速い"},
-      {"text": "遅い"}
+      {
+        "text": "遠い"
+      },
+      {
+        "text": "近い"
+      },
+      {
+        "text": "速い"
+      },
+      {
+        "text": "遅い"
+      }
     ],
     "answerIndex": 1,
     "translation": "Rumah saya dekat stasiun. Pilih tulisan untuk kata dalam tanda kutip.",
-    "explanation": "近い dibaca ちかい dan berarti dekat. Kanji 近 dipakai untuk jarak yang dekat.",
+    "explanation": "Kalau jaraknya dekat, ちかい ditulis 近い; komponen 辶 bukan penentu arti karena juga ada pada 遠, 速, dan 遅.",
     "whyWrong": [
-      {"choiceIndex": 0, "reason": "遠い sama-sama memakai komponen 辶, tetapi dibaca とおい dan berarti jauh, berlawanan dengan ちかい."},
-      {"choiceIndex": 2, "reason": "速い juga memakai 辶, tetapi dibaca はやい dan berarti cepat, bukan dekat."},
-      {"choiceIndex": 3, "reason": "遅い memakai 辶 seperti 近い, tetapi dibaca おそい dan berarti lambat atau terlambat, bukan ちかい."}
+      {
+        "choiceIndex": 0,
+        "reason": "遠い dibaca とおい dan berarti jauh, kebalik dari ちかい yang berarti dekat dan ditulis 近い."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "速い dibaca はやい dan berarti cepat, jadi 辶 yang sama tidak membuatnya berarti dekat seperti 近い（ちかい）."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "遅い dibaca おそい dan berarti lambat atau terlambat, sedangkan ちかい untuk jarak dekat ditulis 近い."
+      }
     ],
     "evidence": "うちは駅にちかいです ditulis うちは駅に近いです karena 近い berarti dekat dan dibaca ちかい.",
-    "tags": ["kanji", "rumah", "kata-sifat"],
+    "tags": [
+      "kanji",
+      "rumah",
+      "kata-sifat"
+    ],
     "difficulty": 1,
     "version": 3,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:28.012Z",
+      "checkedVersion": 3,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-kw-003",
@@ -298,24 +557,50 @@
     "order": 27,
     "prompt": "わからないことを先生に「ききます」。漢字を選んでください。",
     "choices": [
-      {"text": "開きます"},
-      {"text": "間に合います"},
-      {"text": "聞きます"},
-      {"text": "開けます"}
+      {
+        "text": "開きます"
+      },
+      {
+        "text": "閉めます"
+      },
+      {
+        "text": "聞きます"
+      },
+      {
+        "text": "開けます"
+      }
     ],
     "answerIndex": 2,
-    "translation": "Saya bertanya kepada guru tentang hal yang tidak saya pahami. Pilih tulisan untuk kata dalam tanda kutip.",
-    "explanation": "Perbuatan bertanya kepada guru dinyatakan dengan 聞きます, dibaca ききます.",
+    "translation": "Saya menanyakan hal yang belum saya pahami kepada guru. Pilih tulisan kanji untuk kata dalam tanda kutip.",
+    "explanation": "Petunjuk 先生に menunjukkan bahwa ききます berarti bertanya kepada guru, jadi tulisannya 聞きます.",
     "whyWrong": [
-      {"choiceIndex": 0, "reason": "開きます sama-sama memakai bingkai 門, tetapi dibaca あきます atau ひらきます dan berarti membuka, bukan ききます."},
-      {"choiceIndex": 1, "reason": "間に合います memakai 間 yang juga berbingkai 門, tetapi dibaca まにあいます dan berarti sempat atau tiba tepat waktu, bukan bertanya."},
-      {"choiceIndex": 3, "reason": "開けます memakai 開 seperti 開きます, tetapi dibaca あけます dan berarti membuka sesuatu, bukan ききます."}
+      {
+        "choiceIndex": 0,
+        "reason": "開きます bisa dibaca あきます yang berarti terbuka dengan sendirinya atau ひらきます yang berarti membuka, jadi keduanya berbeda dari 聞きます（ききます） yang berarti bertanya."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "閉めます dibaca しめます dan berarti menutup sesuatu, bukan 聞きます（ききます） yang berarti bertanya kepada guru."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "開けます dibaca あけます dan berarti membuka sesuatu, sedangkan ききます untuk bertanya kepada guru ditulis 聞きます."
+      }
     ],
-    "evidence": "先生にききます ditulis 先生に聞きます ketika maksudnya bertanya kepada guru. 聞 dibaca き, sedangkan 間 dan 開 memiliki bacaan berbeda.",
-    "tags": ["kanji", "sekolah", "komunikasi"],
+    "evidence": "先生にききます ditulis 先生に聞きます ketika maksudnya bertanya kepada guru. 聞 dibaca き, sedangkan 閉めます dibaca しめます dan kedua pilihan 開 memiliki bacaan lain.",
+    "tags": [
+      "kanji",
+      "sekolah",
+      "komunikasi"
+    ],
     "difficulty": 1,
-    "version": 3,
-    "status": "draft",
-    "choiceMode": "text"
+    "version": 4,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:28.012Z",
+      "checkedVersion": 4,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   }
 ]

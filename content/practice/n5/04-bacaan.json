@@ -3,11 +3,16 @@
     "kind": "stimulus",
     "id": "n5-stim-catatan-ren",
     "exam": "n5",
-    "title": "祖母へのプレゼント",
-    "text": "{先週|せんしゅう}、{母|はは}から{電話|でんわ}がありました。{来月|らいげつ}は{祖母|そぼ}の{誕生日|たんじょうび}だそうです。{祖母|そぼ}は{赤|あか}い{色|いろ}が{好|す}きですから、{私|わたし}はデパートへ{赤|あか}いセーターを{買|か}いに{行|い}きました。( 1 )、{赤|あか}いセーターは{一|ひと}つもありませんでした。{青|あお}いセーターはありました。{祖母|そぼ}は{青|あお}い{服|ふく}もよく{着|き}ます。{私|わたし}は{赤|あか}いものがないので、{青|あお}いセーターを{買|か}い( 2 )。{昨日|きのう}、{郵便局|ゆうびんきょく}へ{行|い}って、セーターを{送|おく}りました。セーターは{誕生日|たんじょうび}の{一週間前|いっしゅうかんまえ}に{着|つ}きます。{母|はは}は「{早|はや}く{送|おく}ってよかったですね。{誕生日|たんじょうび}( 3 )、{届|とど}きますよ」と{言|い}いました。",
-    "translation": "Minggu lalu Ibu menelepon. Katanya, bulan depan Nenek berulang tahun. Karena Nenek suka warna merah, saya pergi ke department store untuk membeli sweter merah. ( 1 ), tidak ada satu pun sweter merah. Ada sweter biru. Nenek juga sering memakai pakaian biru. Karena tidak ada barang merah, saya ( 2 ) sweter biru. Kemarin saya pergi ke kantor pos dan mengirim sweter itu. Sweter tersebut akan tiba seminggu sebelum ulang tahun Nenek. Ibu berkata, 'Syukurlah sudah mengirimnya lebih awal. Paketnya akan sampai ( 3 ) ulang tahun, ya.'",
-    "version": 2,
-    "status": "draft"
+    "title": "来月も海へ",
+    "text": "{先週|せんしゅう}の{金曜日|きんようび}、{家族|かぞく}で{海|うみ}へ{行|い}きました。{父|ちち}は{海|うみ}が{好|す}きです。( 1 )、{母|はは}は{山|やま}のほうが{好|す}きです。この{日|ひ}は{父|ちち}の{休|やす}みでしたから、みんなで{車|くるま}に{乗|の}りました。うちから{海|うみ}まで{二時間|にじかん}かかりました。{午前|ごぜん}は{海|うみ}で{遊|あそ}びました。{午後|ごご}、{私|わたし}は{母|はは}と{海|うみ}のそばを{歩|ある}きました。{父|ちち}と{妹|いもうと}はホテルで{休|やす}みました。{海|うみ}はとてもきれいでした。{楽|たの}しかったですから、{来月|らいげつ}も{家族|かぞく}と{海|うみ}へ{行|い}き( 2 )です。{母|はは}は「いいですね。{来月|らいげつ}は{朝七時|あさしちじ}( 3 )うちを{出|で}ましょう」と{言|い}いました。",
+    "translation": "Jumat lalu, saya pergi ke laut bersama keluarga. Ayah suka laut. ( 1 ), Ibu lebih suka gunung. Karena hari itu Ayah sedang libur, kami semua naik mobil. Dari rumah ke laut memakan waktu dua jam. Pada pagi hari, kami bermain di laut. Pada sore hari, saya berjalan di tepi laut bersama Ibu. Ayah dan adik perempuan beristirahat di hotel. Lautnya sangat indah. Karena menyenangkan, bulan depan saya ( 2 ) pergi ke laut bersama keluarga lagi. Ibu berkata, 'Baiklah. Bulan depan kita berangkat dari rumah ( 3 ) pukul tujuh pagi.'",
+    "version": 4,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:29.665Z",
+      "checkedVersion": 4,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-draft-011",
@@ -17,36 +22,53 @@
     "scoringSection": "language_reading",
     "stimulusId": "n5-stim-catatan-ren",
     "order": 11,
-    "prompt": "デパートへ 赤いセーターを 買いに 行きました。( 1 )、赤いセーターは 一つも ありませんでした。( 1 )に 入る 言葉を 一つ 選んでください。",
+    "prompt": "父は 海が 好きです。( 1 )、母は 山のほうが 好きです。( 1 )に 入る 言葉を 一つ 選んでください。",
     "choices": [
-      {"text": "だから"},
-      {"text": "それで"},
-      {"text": "でも"},
-      {"text": "それから"}
+      {
+        "text": "だから"
+      },
+      {
+        "text": "それから"
+      },
+      {
+        "text": "でも"
+      },
+      {
+        "text": "それで"
+      }
     ],
     "answerIndex": 2,
-    "translation": "Saya pergi ke department store untuk membeli sweter merah. ( 1 ), tidak ada satu pun sweter merah. Pilih satu kata yang tepat untuk bagian kosong.",
-    "explanation": "Kedatangan ke department store bertujuan membeli sweter merah, tetapi barangnya ternyata tidak ada. でも menyatakan hasil yang berlawanan dengan harapan itu.",
+    "translation": "Ayah suka laut. ( 1 ), Ibu lebih suka gunung. Pilih satu kata yang tepat untuk bagian kosong.",
+    "explanation": "Ayah suka laut, tapi ibu lebih suka gunung. Dua hal yang berbeda seperti ini dihubungkan dengan でも.",
     "whyWrong": [
       {
         "choiceIndex": 0,
-        "reason": "だから menyatakan akibat dari peristiwa sebelumnya. Perjalanan untuk membeli sweter bukan penyebab toko tidak mempunyai sweter merah, jadi hubungan sebab dan akibat ini tidak masuk akal."
+        "reason": "だから berarti jadi, padahal ayah suka laut bukan penyebab ibu lebih suka gunung."
       },
       {
         "choiceIndex": 1,
-        "reason": "それで menyatakan hubungan sebab dan akibat. Pergi untuk membeli sweter bukan penyebab toko tidak mempunyai sweter merah."
+        "reason": "それから berarti setelah itu, padahal di sini tidak ada dua kegiatan yang berurutan."
       },
       {
         "choiceIndex": 3,
-        "reason": "それから menandakan kegiatan atau peristiwa berikutnya. Habisnya sweter merah adalah hasil yang diketahui saat berbelanja dan berlawanan dengan tujuan semula, bukan kegiatan baru setelahnya."
+        "reason": "それで berarti karena itu, tapi kesukaan ibu bukan akibat dari kesukaan ayah."
       }
     ],
-    "evidence": "Tujuan 赤いセーターを買いに行きました berlawanan dengan hasil 赤いセーターは一つもありませんでした, sehingga hubungan yang tepat adalah でも.",
-    "tags": ["tata-bahasa-dalam-teks", "penghubung", "pertentangan"],
+    "evidence": "父は海が好きです dibandingkan dengan 母は山のほうが好きです. Hubungan yang sesuai adalah pertentangan dengan でも.",
+    "tags": [
+      "tata-bahasa-dalam-teks",
+      "penghubung",
+      "pertentangan"
+    ],
     "difficulty": 2,
-    "version": 3,
-    "status": "draft",
-    "choiceMode": "text"
+    "version": 5,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:29.665Z",
+      "checkedVersion": 5,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-gt-001",
@@ -56,36 +78,53 @@
     "scoringSection": "language_reading",
     "stimulusId": "n5-stim-catatan-ren",
     "order": 42,
-    "prompt": "祖母は 青い服も よく着ます。私は 赤いものが ないので、青いセーターを 買い( 2 )。( 2 )に 入る 言葉を 一つ 選んでください。",
+    "prompt": "楽しかったですから、来月も 家族と 海へ 行き( 2 )です。( 2 )に 入る 言葉を 一つ 選んでください。",
     "choices": [
-      {"text": "ました"},
-      {"text": "ませんでした"},
-      {"text": "ます"},
-      {"text": "ません"}
+      {
+        "text": "たい"
+      },
+      {
+        "text": "たくありません"
+      },
+      {
+        "text": "たかった"
+      },
+      {
+        "text": "たくありませんでした"
+      }
     ],
     "answerIndex": 0,
-    "translation": "Nenek juga sering memakai pakaian biru. Karena tidak ada barang merah, saya membeli sweter biru ( 2 ). Pilih satu kata yang tepat untuk bagian kosong.",
-    "explanation": "Kalimat berikutnya mengatakan sweter itu sudah dikirim kemarin. Pembeliannya berarti juga sudah selesai, jadi bentuk yang diperlukan adalah 買いました.",
+    "translation": "Karena menyenangkan, bulan depan saya ingin pergi ke laut bersama keluarga lagi. Pilih satu kata yang tepat untuk bagian kosong.",
+    "explanation": "Rasa senang itu membuat penulis ingin pergi lagi, dan 来月も menunjukkan rencana nanti. Jadi bentuk yang dipakai 行きたいです.",
     "whyWrong": [
       {
         "choiceIndex": 1,
-        "reason": "買いませんでした berarti tidak membeli. Ini bertentangan dengan kalimat berikutnya yang menyebut sweter biru itu dikirim kepada nenek."
+        "reason": "行きたくありません berarti tidak ingin pergi, kebalik dari rasa senang dan rencana pergi lagi bulan depan."
       },
       {
         "choiceIndex": 2,
-        "reason": "買います menyatakan pembelian nonlampau. Pembelian yang belum terjadi tidak cocok karena sweter tersebut sudah dibawa ke kantor pos dan dikirim kemarin."
+        "reason": "行きたかったです berarti dulu ingin pergi, sedangkan 来月も membicarakan keinginan untuk bulan depan."
       },
       {
         "choiceIndex": 3,
-        "reason": "買いません adalah bentuk negatif nonlampau. Teks justru menyatakan sweter biru sudah dikirim, jadi pembelian tidak dapat dinegasi atau digantungkan ke waktu mendatang."
+        "reason": "行きたくありませんでした berarti dulu tidak ingin pergi, jadi arti negatif dan waktu lampaunya tidak cocok dengan rencana itu."
       }
     ],
-    "evidence": "昨日、郵便局へ行って、セーターを送りました membuktikan bahwa sweter biru sudah dibeli sebelum dikirim. Karena itu digunakan 買いました.",
-    "tags": ["tata-bahasa-dalam-teks", "bentuk-masu", "waktu-lampau"],
+    "evidence": "楽しかったですから memberi alasan untuk kembali. Setelah bagian kosong, ibu menyetujui rencana itu dan mengajak berangkat pada 来月は朝七時にうちを出ましょう.",
+    "tags": [
+      "tata-bahasa-dalam-teks",
+      "bentuk-tai",
+      "keinginan"
+    ],
     "difficulty": 2,
-    "version": 1,
-    "status": "draft",
-    "choiceMode": "text"
+    "version": 3,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:29.665Z",
+      "checkedVersion": 3,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-gt-002",
@@ -95,36 +134,53 @@
     "scoringSection": "language_reading",
     "stimulusId": "n5-stim-catatan-ren",
     "order": 43,
-    "prompt": "母は「早く送ってよかったですね。誕生日( 3 )、届きますよ」と言いました。( 3 )に 入る 言葉を 一つ 選んでください。",
+    "prompt": "母は「いいですね。来月は 朝七時( 3 )うちを 出ましょう」と 言いました。( 3 )に 入る 言葉を 一つ 選んでください。",
     "choices": [
-      {"text": "に"},
-      {"text": "まで"},
-      {"text": "から"},
-      {"text": "までに"}
+      {
+        "text": "を"
+      },
+      {
+        "text": "で"
+      },
+      {
+        "text": "と"
+      },
+      {
+        "text": "に"
+      }
     ],
     "answerIndex": 3,
-    "translation": "Ibu berkata, 'Syukurlah sudah mengirimnya lebih awal. Paketnya akan sampai ( 3 ) ulang tahun, ya.' Pilih satu kata yang tepat untuk bagian kosong.",
-    "explanation": "Paket disebut tiba seminggu sebelum ulang tahun nenek. までに menyatakan batas paling lambat, jadi paket sudah sampai sebelum hari ulang tahun.",
+    "translation": "Ibu berkata, 'Baiklah. Bulan depan kita berangkat dari rumah pada pukul tujuh pagi.' Pilih satu kata yang tepat untuk bagian kosong.",
+    "explanation": "Kalau kegiatan terjadi pada jam tertentu, jamnya diikuti に. Di sini, 朝七時 adalah waktu berangkat.",
     "whyWrong": [
       {
         "choiceIndex": 0,
-        "reason": "誕生日に届きます berarti paket tiba tepat pada hari ulang tahun. Kalimat sebelumnya menyebut tiba seminggu sebelum hari tersebut."
+        "reason": "を pada うちを出ましょう menandai rumah sebagai tempat yang ditinggalkan, sedangkan 朝七時を tidak bisa dipakai untuk jam berangkat."
       },
       {
         "choiceIndex": 1,
-        "reason": "まで menandai batas untuk keadaan atau tindakan yang berlangsung terus. 届きます adalah peristiwa sekali, sehingga batas waktunya memakai までに."
+        "reason": "で biasanya menandai tempat kegiatan atau alat, bukan jam terjadinya kegiatan, jadi 朝七時で keliru."
       },
       {
         "choiceIndex": 2,
-        "reason": "誕生日から届きます menyatakan waktu mulai setelah ulang tahun. Ini bertentangan dengan rencana kedatangan seminggu sebelum ulang tahun dan pujian ibu karena paket dikirim lebih awal."
+        "reason": "と dipakai untuk orang yang diajak, misalnya 母と, sedangkan 朝七時 adalah waktu."
       }
     ],
-    "evidence": "誕生日の一週間前に着きます menetapkan bahwa paket tiba sebelum ulang tahun. 誕生日までに届きます sesuai dengan batas waktu tersebut.",
-    "tags": ["tata-bahasa-dalam-teks", "made-ni", "batas-waktu"],
+    "evidence": "Rencananya adalah berangkat dari rumah pada pukul tujuh. Penanda waktu yang tepat dalam 朝七時にうちを出ましょう adalah に.",
+    "tags": [
+      "tata-bahasa-dalam-teks",
+      "partikel-ni",
+      "waktu"
+    ],
     "difficulty": 2,
-    "version": 1,
-    "status": "draft",
-    "choiceMode": "text"
+    "version": 3,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:29.665Z",
+      "checkedVersion": 3,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "kind": "stimulus",
@@ -134,7 +190,12 @@
     "text": "リナへ\nあした、{借|か}りた{本|ほん}とノートを{返|かえ}しに{行|い}きます。{午後|ごご}、{駅|えき}の{前|まえ}で{母|はは}と{買|か}い{物|もの}をしてから、あなたのうちへ{行|い}きます。{買|か}い{物|もの}は{四時半|よじはん}に{終|お}わります。うちへ{着|つ}くのは{五時|ごじ}ごろです。ケン",
     "translation": "Untuk Rina. Besok saya akan pergi mengembalikan buku dan buku catatan yang kupinjam. Siang, setelah berbelanja dengan Ibu di depan stasiun, saya akan pergi ke rumahmu. Belanja selesai pukul setengah lima. Saya tiba di rumah sekitar pukul lima. Ken",
     "version": 2,
-    "status": "draft"
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:29.665Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-draft-012",
@@ -146,44 +207,66 @@
     "order": 12,
     "prompt": "ケンさんは あしたの午後、何を 持って、何時ごろ リナさんのうちへ 着きますか。",
     "choices": [
-      {"text": "本とノートを持って、四時半に着きます。"},
-      {"text": "本とノートを持って、五時ごろ着きます。"},
-      {"text": "本だけを持って、五時ごろ着きます。"},
-      {"text": "ノートだけを持って、四時半に着きます。"}
+      {
+        "text": "本とノートを持って、四時半に着きます。"
+      },
+      {
+        "text": "本とノートを持って、五時ごろ着きます。"
+      },
+      {
+        "text": "本だけを持って、五時ごろ着きます。"
+      },
+      {
+        "text": "ノートだけを持って、四時半に着きます。"
+      }
     ],
     "answerIndex": 1,
     "translation": "Pada sore hari besok, apa yang dibawa Ken dan pukul berapa ia tiba di rumah Rina?",
-    "explanation": "Belanja selesai pukul setengah lima, tetapi Ken baru tiba sekitar pukul lima. Ia membawa buku dan buku catatan yang dipinjamnya.",
+    "explanation": "Pisahkan waktu selesai belanja dan waktu tiba. 本とノート memberi tahu dua barang yang dibawa, lalu 五時ごろ memberi tahu waktu tibanya.",
     "whyWrong": [
       {
         "choiceIndex": 0,
-        "reason": "Pukul setengah lima adalah waktu belanja selesai. Waktu tiba di rumah Rina disebut terpisah sebagai sekitar pukul lima."
+        "reason": "四時半 adalah waktu belanja selesai, sedangkan Ken baru tiba di rumah Rina sekitar 五時."
       },
       {
         "choiceIndex": 2,
-        "reason": "Buku saja belum lengkap karena 本とノートを返しに行きます menyebut buku catatan juga dikembalikan."
+        "reason": "本だけ berarti hanya buku, padahal Ken juga membawa ノート untuk dikembalikan."
       },
       {
         "choiceIndex": 3,
-        "reason": "Selain waktunya keliru, barangnya juga kurang. Ken membawa buku serta buku catatan dan tiba sekitar pukul lima, bukan pukul setengah lima."
+        "reason": "ノートだけ berarti hanya buku catatan, dan 四時半 adalah waktu selesai belanja, bukan waktu tiba."
       }
     ],
     "evidence": "本とノートを返しに行きます menyebut kedua barang. 買い物は四時半に終わります dibedakan dari うちへ着くのは五時ごろです, jadi waktu tibanya sekitar pukul lima.",
-    "tags": ["membaca", "pesan-teman", "barang-dan-waktu"],
+    "tags": [
+      "membaca",
+      "pesan-teman",
+      "barang-dan-waktu"
+    ],
     "difficulty": 2,
     "version": 2,
-    "status": "draft",
-    "choiceMode": "text"
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:29.665Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "kind": "stimulus",
     "id": "n5-stim-catatan-hewan",
     "exam": "n5",
     "title": "お父さんへのメモ",
-    "text": "お{父|とう}さんへ\n{今日|きょう}は{六時|ろくじ}に{帰|かえ}ります。{猫|ねこ}のご{飯|はん}は、{私|わたし}が{帰|かえ}ってからあげます。{机|つくえ}の{上|うえ}の{魚|さかな}は{夕飯|ゆうはん}ですから、{猫|ねこ}にあげないでください。{四時|よじ}ごろ、{犬|いぬ}に{水|みず}をあげてください。お{願|ねが}いします。ミナ",
+    "text": "お{父|とう}さんへ\n{今日|きょう}は{六時|ろくじ}に{帰|かえ}ります。{猫|ねこ}のご{飯|はん}は、{私|わたし}が{帰|かえ}ってからあげます。{机|つくえ}の{上|うえ}の{魚|さかな}は{晩|ばん}ご{飯|はん}ですから、{猫|ねこ}にあげないでください。{四時|よじ}ごろ、{犬|いぬ}に{水|みず}をあげてください。お{願|ねが}いします。ミナ",
     "translation": "Untuk Ayah. Hari ini saya pulang pukul enam. Saya akan memberi makan kucing setelah pulang. Ikan di atas meja untuk makan malam, jadi jangan diberikan kepada kucing. Sekitar pukul empat, tolong beri air kepada anjing. Terima kasih. Mina",
-    "version": 1,
-    "status": "draft"
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:29.665Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-draft-013",
@@ -193,46 +276,68 @@
     "scoringSection": "language_reading",
     "stimulusId": "n5-stim-catatan-hewan",
     "order": 13,
-    "prompt": "お父さんは 四時ごろ、猫と犬に 何を すればいいですか。",
+    "prompt": "お父さんは 四時ごろ、犬と猫に 何を しますか。",
     "choices": [
-      {"text": "猫に魚をあげて、犬に水をあげます。"},
-      {"text": "猫と犬に、いっしょにご飯をあげます。"},
-      {"text": "猫に水をあげて、犬には何もあげません。"},
-      {"text": "猫にはご飯も魚もあげないで、犬に水をあげます。"}
+      {
+        "text": "猫に魚をあげて、犬に水をあげます。"
+      },
+      {
+        "text": "猫と犬に、いっしょにご飯をあげます。"
+      },
+      {
+        "text": "犬に水をあげます。猫のご飯はあげません。"
+      },
+      {
+        "text": "猫に水をあげて、犬には何もあげません。"
+      }
     ],
-    "answerIndex": 3,
-    "translation": "Sekitar pukul empat, apa yang harus dilakukan ayah kepada kucing dan anjing?",
-    "explanation": "Mina baru memberi makan kucing setelah pulang pukul enam. Pada pukul empat, ayah hanya perlu memberi air kepada anjing. Ikan di meja bukan makanan kucing.",
+    "answerIndex": 2,
+    "translation": "Sekitar pukul empat, apa yang dilakukan ayah kepada anjing dan kucing?",
+    "explanation": "Lihat siapa yang mengerjakan tiap tugas. Ayah memberi air kepada anjing pukul empat, sedangkan makan kucing baru diberikan Mina setelah pulang.",
     "whyWrong": [
       {
         "choiceIndex": 0,
-        "reason": "Air untuk anjing memang benar, tetapi ikan di meja adalah makan malam keluarga. Catatan secara khusus melarang ikan itu diberikan kepada kucing."
+        "reason": "Air untuk anjing memang diminta, tetapi ikan di meja adalah makan malam dan tidak boleh diberikan kepada kucing."
       },
       {
         "choiceIndex": 1,
-        "reason": "Makan kucing akan diberikan Mina setelah pulang, bukan oleh ayah pada pukul empat. Catatan juga tidak meminta ayah memberi makan anjing, hanya air."
+        "reason": "猫と犬にご飯 berarti memberi makan keduanya, padahal ayah hanya diminta memberi air kepada anjing dan Mina yang memberi makan kucing."
       },
       {
-        "choiceIndex": 2,
-        "reason": "Air diminta untuk anjing, bukan kucing. Tidak memberi apa pun kepada anjing justru mengabaikan permintaan 四時ごろ、犬に水をあげてください."
+        "choiceIndex": 3,
+        "reason": "Airnya salah penerima karena 犬に水をあげてください berarti anjing yang harus diberi air, bukan kucing."
       }
     ],
-    "evidence": "猫のご飯は、私が帰ってからあげます menunda pemberian makan kucing sampai Mina pulang. 魚は夕飯ですから、猫にあげないでください melarang ikan untuk kucing, sedangkan 犬に水をあげてください adalah tugas ayah pada pukul empat.",
-    "tags": ["membaca", "catatan-rumah", "hewan-peliharaan"],
+    "evidence": "猫のご飯は、私が帰ってからあげます menunda pemberian makan kucing sampai Mina pulang. 魚は晩ご飯ですから、猫にあげないでください melarang ikan untuk kucing, sedangkan 犬に水をあげてください adalah tugas ayah pada pukul empat.",
+    "tags": [
+      "membaca",
+      "catatan-rumah",
+      "hewan-peliharaan"
+    ],
     "difficulty": 2,
-    "version": 2,
-    "status": "draft",
-    "choiceMode": "text"
+    "version": 3,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:29.665Z",
+      "checkedVersion": 3,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "kind": "stimulus",
     "id": "n5-stim-memo-kerja",
     "exam": "n5",
     "title": "仕事のメモ",
-    "text": "キムさんへ\n{私|わたし}の{机|つくえ}の{上|うえ}に{白|しろ}いかばんがあります。そのかばんは{来週|らいしゅう}{使|つか}いますから、{開|あ}けないでください。となりの{青|あお}いかばんに{紙|かみ}が{入|はい}っています。{三時|さんじ}までに、その{紙|かみ}を{十枚|じゅうまい}コピーしてください。アリ",
-    "translation": "Untuk Kim. Di atas meja saya ada tas putih. Tas itu akan dipakai minggu depan, jadi jangan dibuka. Di tas biru di sebelahnya ada kertas. Sebelum pukul tiga, tolong buat sepuluh salinan kertas itu. Ari",
-    "version": 1,
-    "status": "draft"
+    "text": "キムさんへ\n{机|つくえ}の{上|うえ}の{白|しろ}いかばんは{来週|らいしゅう}{使|つか}いますから、{開|あ}けないでください。となりの{青|あお}いかばんに{紙|かみ}が{入|はい}っています。{私|わたし}は{三時|さんじ}に{帰|かえ}りますから、その{前|まえ}に、その{紙|かみ}を{十枚|じゅうまい}コピーしてください。アリ",
+    "translation": "Untuk Kim. Tas putih di atas meja akan dipakai minggu depan, jadi jangan dibuka. Ada kertas di dalam tas biru di sebelahnya. Saya pulang pukul tiga, jadi sebelum itu tolong buat sepuluh salinan kertas tersebut. Ari",
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:29.665Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-rs-001",
@@ -242,46 +347,68 @@
     "scoringSection": "language_reading",
     "stimulusId": "n5-stim-memo-kerja",
     "order": 44,
-    "prompt": "キムさんは 三時までに 何を しますか。",
+    "prompt": "キムさんは アリさんが 帰る前に 何を しますか。",
     "choices": [
-      {"text": "青いかばんの紙をコピーして、白いかばんは開けません。"},
-      {"text": "白いかばんの紙をコピーして、青いかばんを開けます。"},
-      {"text": "青いかばんの紙をコピーして、白いかばんも開けます。"},
-      {"text": "二つのかばんを開けて、紙はコピーしません。"}
+      {
+        "text": "青いかばんの紙をコピーして、白いかばんは開けません。"
+      },
+      {
+        "text": "白いかばんの紙をコピーして、青いかばんを開けます。"
+      },
+      {
+        "text": "青いかばんの紙をコピーして、白いかばんも開けます。"
+      },
+      {
+        "text": "二つのかばんを開けて、紙はコピーしません。"
+      }
     ],
     "answerIndex": 0,
-    "translation": "Apa yang dilakukan Kim sebelum pukul tiga?",
-    "explanation": "Kertas yang harus disalin ada di tas biru. Tas putih jangan dibuka karena baru dipakai minggu depan.",
+    "translation": "Apa yang dilakukan Kim sebelum Ari pulang?",
+    "explanation": "Cari warna tas yang berisi kertas dan perintah setelahnya. Kertas di tas biru harus disalin sepuluh kali, sedangkan tas putih tidak boleh dibuka.",
     "whyWrong": [
       {
         "choiceIndex": 1,
-        "reason": "Kertas yang harus disalin berada di tas biru, bukan tas putih. Tas putih justru tidak boleh dibuka, sedangkan memo tidak meminta apa pun dari tas putih."
+        "reason": "白いかばんの紙 berarti kertas di tas putih, padahal kertasnya ada di tas biru dan tas putih tidak boleh dibuka."
       },
       {
         "choiceIndex": 2,
-        "reason": "Bagian menyalin kertas dari tas biru sudah tepat, tetapi 白いかばんも開けます melanggar larangan 開けないでください."
+        "reason": "青いかばんの紙をコピー sudah benar, tetapi 白いかばんも開けます melanggar 開けないでください."
       },
       {
         "choiceIndex": 3,
-        "reason": "Memo meminta sepuluh salinan sebelum pukul tiga, jadi tidak menyalin kertas jelas keliru. Membuka tas putih juga melanggar larangan yang diberikan."
+        "reason": "二つのかばんを開けて berarti membuka kedua tas, padahal tas putih dilarang dibuka dan kertasnya tetap harus disalin."
       }
     ],
-    "evidence": "青いかばんに紙が入っています menunjukkan sumber kertas, lalu その紙を十枚コピーしてください menyatakan tugasnya. Tas putih dikecualikan oleh 開けないでください.",
-    "tags": ["membaca", "memo-kerja", "tugas-kantor"],
+    "evidence": "青いかばんに紙が入っています menunjukkan sumber kertas, lalu その前に、その紙を十枚コピーしてください menyatakan tugas sebelum Ari pulang. Tas putih dikecualikan oleh 開けないでください.",
+    "tags": [
+      "membaca",
+      "memo-kerja",
+      "tugas-kantor"
+    ],
     "difficulty": 2,
-    "version": 1,
-    "status": "draft",
-    "choiceMode": "text"
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:29.665Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "kind": "stimulus",
     "id": "n5-stim-cerita-kebun-binatang",
     "exam": "n5",
     "title": "動物園の日曜日",
-    "text": "{日曜日|にちようび}、{弟|おとうと}と{動物園|どうぶつえん}へ{行|い}きました。{午前|ごぜん}はパンダの{所|ところ}に{人|ひと}が{多|おお}くて、{写真|しゃしん}が{撮|と}れませんでした。{昼|ひる}ご{飯|はん}を{食|た}べてから、もう{一度|いちど}{行|い}きました。{午後|ごご}は{人|ひと}が{少|すく}なかったです。パンダの{写真|しゃしん}を{三枚|さんまい}{撮|と}りました。",
-    "translation": "Pada hari Minggu, saya pergi ke kebun binatang bersama adik laki-laki. Pada pagi hari, ada banyak orang di tempat panda sehingga saya tidak bisa mengambil foto. Setelah makan siang, saya pergi ke sana sekali lagi. Pada sore hari, orangnya sedikit. Saya mengambil tiga foto panda.",
-    "version": 1,
-    "status": "draft"
+    "text": "{日曜日|にちようび}、{弟|おとうと}と{動物園|どうぶつえん}へ{行|い}きました。{午前|ごぜん}はパンダの{所|ところ}に{人|ひと}が{多|おお}くて、{写真|しゃしん}を{撮|と}りませんでした。{昼|ひる}ご{飯|はん}を{食|た}べてから、もう{一度|いちど}{行|い}きました。{午後|ごご}は{人|ひと}が{少|すく}なかったです。パンダの{写真|しゃしん}を{三枚|さんまい}{撮|と}りました。",
+    "translation": "Pada hari Minggu, saya pergi ke kebun binatang bersama adik laki-laki. Pada pagi hari, ada banyak orang di tempat panda sehingga saya tidak mengambil foto. Setelah makan siang, saya pergi ke sana sekali lagi. Pada sore hari, orangnya sedikit. Saya mengambil tiga foto panda.",
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:29.665Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-rs-002",
@@ -291,35 +418,52 @@
     "scoringSection": "language_reading",
     "stimulusId": "n5-stim-cerita-kebun-binatang",
     "order": 45,
-    "prompt": "午前と午後で、パンダの所は どう 変わりましたか。",
+    "prompt": "パンダの所は 午前と午後で どうでしたか。",
     "choices": [
-      {"text": "午前は人が少なかったですが、午後は多かったです。"},
-      {"text": "午前も午後も、人がたくさんいました。"},
-      {"text": "午前は人が多かったですが、午後は少なかったです。"},
-      {"text": "午前は写真を三枚撮りましたが、午後は撮りませんでした。"}
+      {
+        "text": "午前は人が少なかったですが、午後は多かったです。"
+      },
+      {
+        "text": "午前も午後も、人がたくさんいました。"
+      },
+      {
+        "text": "午前は写真を三枚撮りましたが、午後は撮りませんでした。"
+      },
+      {
+        "text": "午前は人が多かったですが、午後は少なかったです。"
+      }
     ],
-    "answerIndex": 2,
-    "translation": "Bagaimana keadaan tempat panda berubah antara pagi dan sore?",
-    "explanation": "Sebelum makan siang, tempat itu ramai sehingga penulis tidak bisa memotret. Setelah makan siang, orangnya sudah sedikit dan tiga foto berhasil diambil.",
+    "answerIndex": 3,
+    "translation": "Bagaimana keadaan tempat panda pada pagi dan sore hari?",
+    "explanation": "Bandingkan 午前 dan 午後 di bagian panda. Pagi ramai sehingga tidak ada foto, sedangkan sore sepi dan tiga foto diambil.",
     "whyWrong": [
       {
         "choiceIndex": 0,
-        "reason": "Pilihan ini membalik keadaan. Pagi disebut 人が多くて, sedangkan sore disebut 人が少なかったです."
+        "reason": "午前は人が少なかった berarti pagi sepi, kebalik dari 午前は人が多くて dalam cerita."
       },
       {
         "choiceIndex": 1,
-        "reason": "Pada pagi memang banyak orang, tetapi 午後は人が少なかったです menyatakan keadaan sore sudah berbeda."
+        "reason": "午前も午後も berarti pagi dan sore sama-sama ramai, padahal sore disebut 人が少なかったです."
       },
       {
-        "choiceIndex": 3,
-        "reason": "Tiga foto diambil setelah makan siang pada sore hari. Pada pagi penulis justru tidak dapat mengambil foto karena ada banyak orang."
+        "choiceIndex": 2,
+        "reason": "三枚撮りました terjadi pada sore hari, sedangkan pada pagi penulis justru 写真を撮りませんでした."
       }
     ],
-    "evidence": "午前は人が多くて、写真が撮れませんでした menyatakan keadaan pagi. Setelah kembali usai makan siang, 午後は人が少なかったです dan tiga foto berhasil diambil.",
-    "tags": ["membaca", "cerita-singkat", "perubahan-keadaan"],
+    "evidence": "午前は人が多くて、写真を撮りませんでした menyatakan keadaan pagi. Setelah kembali usai makan siang, 午後は人が少なかったです dan tiga foto diambil.",
+    "tags": [
+      "membaca",
+      "cerita-singkat",
+      "perbandingan-keadaan"
+    ],
     "difficulty": 2,
-    "version": 1,
-    "status": "draft",
-    "choiceMode": "text"
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:29.665Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   }
 ]

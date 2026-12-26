@@ -1,0 +1,606 @@
+[
+  {
+    "id": "n5-draft-016",
+    "exam": "n5",
+    "type": "listening_task",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 16,
+    "prompt": "女の人はこのあと、まず何をしますか。",
+    "choices": [
+      {
+        "text": "お茶を作ります。"
+      },
+      {
+        "text": "窓を開けます。"
+      },
+      {
+        "text": "コップを出します。"
+      },
+      {
+        "text": "紙をとなりの部屋に置きます。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Apa yang pertama-tama akan dilakukan perempuan setelah ini?",
+    "explanation": "Cari pekerjaan yang belum selesai dari まだです. Teh sudah jadi dan jendela justru dilarang dibuka, jadi sisanya tinggal cangkir.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "お茶を作ります artinya membuat teh, padahal お茶はもう作りました bilang tehnya sudah dibuat."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "窓を開けます artinya membuka jendela, padahal 開けないでください berarti jangan dibuka karena dingin."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "紙をとなりの部屋に置きます artinya memindahkan kertas ke ruang sebelah, tapi itu tugas laki-laki, bukan perempuan."
+      }
+    ],
+    "evidence": "私はコップを出します memastikan cangkir adalah bagian perempuan. Di akhir dialog, laki-laki kebagian memindahkan kertas.",
+    "tags": [
+      "mendengar",
+      "tindakan",
+      "kantor",
+      "tamu"
+    ],
+    "difficulty": 2,
+    "version": 4,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "aoi",
+        "reading": "おきゃくさんはじゅうじにきます。ラカさん、つくえのうえのかみをとなりのへやのつくえにおいてください。",
+        "script": "おきゃくさんは{十時|じゅうじ}に{来|き}ます。ラカさん、{机|つくえ}の{上|うえ}の{紙|かみ}をとなりの{部屋|へや}の{机|つくえ}に{置|お}いてください。"
+      },
+      {
+        "speaker": "raka",
+        "reading": "わかりました。おちゃもつくりましょうか。",
+        "script": "わかりました。お{茶|ちゃ}も{作|つく}りましょうか。"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "おちゃはもうつくりました。でも、コップはまだです。",
+        "script": "お{茶|ちゃ}はもう{作|つく}りました。でも、コップはまだです。"
+      },
+      {
+        "speaker": "raka",
+        "reading": "わかりました。まどもあけましょうか。",
+        "script": "わかりました。{窓|まど}も{開|あ}けましょうか。"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "きょうはさむいですから、あけないでください。わたしはコップをだします。",
+        "script": "{今日|きょう}は{寒|さむ}いですから、{開|あ}けないでください。{私|わたし}はコップを{出|だ}します。"
+      },
+      {
+        "speaker": "raka",
+        "reading": "はい、わたしはこのかみをとなりのへやにおきます。",
+        "script": "はい、{私|わたし}はこの{紙|かみ}をとなりの{部屋|へや}に{置|お}きます。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T21:10:30.809Z",
+      "checkedVersion": 4,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-draft-017",
+    "exam": "n5",
+    "type": "listening_task",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 17,
+    "prompt": "男の人はこれから何をしますか。",
+    "choices": [
+      {
+        "text": "野菜を切ります。"
+      },
+      {
+        "text": "肉を切ります。"
+      },
+      {
+        "text": "卵を買いに行きます。"
+      },
+      {
+        "text": "ご飯を作ります。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Apa yang akan dilakukan laki-laki setelah ini?",
+    "explanation": "Perhatikan perubahan rencana di tengah dialog: telur ternyata ada, jadi perintah belinya ditarik. Tugas sayur dari awal tidak berubah.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "肉を切ります berarti memotong daging, tapi dagingnya sudah dipotong perempuan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "卵を買いに行きます berarti pergi membeli telur, padahal 買わないでください membatalkan belanja karena telurnya ada di kulkas."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "ご飯を作ります berarti membuat nasi, sedangkan ご飯は私が作ります bilang perempuan yang akan membuatnya."
+      }
+    ],
+    "evidence": "Tugas awalnya memotong sayur dan penutupnya たまねぎとにんじんを切りますね. Bagian itu tidak pernah dibatalkan.",
+    "tags": [
+      "mendengar",
+      "tindakan",
+      "makan-malam"
+    ],
+    "difficulty": 2,
+    "version": 4,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "hana",
+        "reading": "ばんごはんはカレーです。ゆうたさん、やさいをきってください。",
+        "script": "{晩|ばん}ご{飯|はん}はカレーです。ゆうたさん、{野菜|やさい}を{切|き}ってください。"
+      },
+      {
+        "speaker": "yuta",
+        "reading": "わかりました。にくもきりましょうか。",
+        "script": "わかりました。{肉|にく}も{切|き}りましょうか。"
+      },
+      {
+        "speaker": "hana",
+        "reading": "にくはもうきりました。あ、たまごをかいにいってください。",
+        "script": "{肉|にく}はもう{切|き}りました。あ、{卵|たまご}を{買|か}いに{行|い}ってください。"
+      },
+      {
+        "speaker": "yuta",
+        "reading": "たまごもつかいますか。",
+        "script": "{卵|たまご}も{使|つか}いますか。"
+      },
+      {
+        "speaker": "hana",
+        "reading": "すみません、れいぞうこにありました。かわないでください。ごはんはわたしがつくります。",
+        "script": "すみません、れいぞうこにありました。{買|か}わないでください。ご{飯|はん}は{私|わたし}が{作|つく}ります。"
+      },
+      {
+        "speaker": "yuta",
+        "reading": "わかりました。たまねぎとにんじんをきりますね。",
+        "script": "わかりました。たまねぎとにんじんを{切|き}りますね。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T21:10:30.809Z",
+      "checkedVersion": 4,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-lt-001",
+    "exam": "n5",
+    "type": "listening_task",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 50,
+    "prompt": "学生は今、何をしますか。",
+    "choices": [
+      {
+        "text": "本を読みます。"
+      },
+      {
+        "text": "絵を見て話します。"
+      },
+      {
+        "text": "家で言葉を書きます。"
+      },
+      {
+        "text": "ノートに漢字を書きます。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Apa yang akan dikerjakan murid sekarang?",
+    "explanation": "Pakai penanda tempatnya: ノートに untuk kegiatan di kelas, sedangkan 家で untuk PR di rumah. Bagian melihat gambar juga diundur ke besok.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "本を読みます berarti membaca buku, tapi 本はもう読みました bilang bukunya sudah dibaca."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "絵を見て話します berarti melihat gambar lalu berbicara, tapi kegiatan itu dipindah ke besok karena waktunya tidak cukup."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "家で言葉を書きます berarti menulis kosakata di rumah, jadi itu PR, bukan kegiatan sekarang di kelas."
+      }
+    ],
+    "evidence": "ノートに漢字を五回書いてください diberikan untuk kegiatan sekarang. PR baru disebut setelahnya lewat しゅくだいは言葉のれんしゅうです dan 家で書いてください.",
+    "tags": [
+      "mendengar",
+      "tindakan",
+      "kelas",
+      "PR"
+    ],
+    "difficulty": 2,
+    "version": 3,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "tanaka",
+        "reading": "きょうはかんじをべんきょうしました。これからかきましょう。",
+        "script": "{今日|きょう}は{漢字|かんじ}を{勉強|べんきょう}しました。これから{書|か}きましょう。"
+      },
+      {
+        "speaker": "ren",
+        "reading": "せんせい、ほんもよみますか。",
+        "script": "{先生|せんせい}、{本|ほん}も{読|よ}みますか。"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "ほんはもうよみました。ノートにかんじをごかいかいてください。",
+        "script": "{本|ほん}はもう{読|よ}みました。ノートに{漢字|かんじ}を{五回|ごかい}{書|か}いてください。"
+      },
+      {
+        "speaker": "ren",
+        "reading": "えをみて、にほんごではなしますか。",
+        "script": "{絵|え}を{見|み}て、{日本語|にほんご}で{話|はな}しますか。"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "じかんがありませんから、あしたします。しゅくだいはことばのれんしゅうです。いえでかいてください。",
+        "script": "じかんがありませんから、あしたします。しゅくだいは{言葉|ことば}のれんしゅうです。{家|いえ}で{書|か}いてください。"
+      },
+      {
+        "speaker": "ren",
+        "reading": "わかりました。いまはかんじですね。",
+        "script": "わかりました。{今|いま}は{漢字|かんじ}ですね。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T21:10:30.809Z",
+      "checkedVersion": 3,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-lt-002",
+    "exam": "n5",
+    "type": "listening_task",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 51,
+    "prompt": "男の人はこのあと、まず何をしますか。",
+    "choices": [
+      {
+        "text": "花に水をやります。"
+      },
+      {
+        "text": "店の前をそうじします。"
+      },
+      {
+        "text": "パンを出します。"
+      },
+      {
+        "text": "レジを使います。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Apa yang pertama-tama akan dilakukan laki-laki setelah ini?",
+    "explanation": "Kata まず dan あとで jadi kunci urutannya: bersih-bersih dulu, roti kemudian. Menyiram bunga batal karena hujan, sedangkan kasir bagian manajer.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "花に水をやります berarti menyiram bunga, tapi やらないでください membatalkannya karena sedang hujan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "パンを出します berarti mengeluarkan roti, tapi そうじのあとで membuat kegiatan itu dilakukan setelah bersih-bersih, bukan pertama."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "レジを使います berarti memakai kasir, tapi レジは私がします bilang manajer sendiri yang mengerjakannya."
+      }
+    ],
+    "evidence": "そうじをお願いします datang lebih dulu. Laki-laki lalu bilang まず外へ行きます untuk mulai bersih-bersih di depan toko.",
+    "tags": [
+      "mendengar",
+      "tindakan",
+      "toko",
+      "awal-kerja"
+    ],
+    "difficulty": 2,
+    "version": 3,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "yamada",
+        "reading": "おはようございます。あめでみせのまえがきたないですから、そうじをおねがいします。",
+        "script": "おはようございます。{雨|あめ}で{店|みせ}の{前|まえ}がきたないですから、そうじをお{願|ねが}いします。"
+      },
+      {
+        "speaker": "sota",
+        "reading": "はい。はなにもみずをやりますか。",
+        "script": "はい。{花|はな}にも{水|みず}をやりますか。"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "いいえ、きょうはあめですから、やらないでください。",
+        "script": "いいえ、{今日|きょう}は{雨|あめ}ですから、やらないでください。"
+      },
+      {
+        "speaker": "sota",
+        "reading": "わかりました。パンもだしましょうか。レジもつかいますか。",
+        "script": "わかりました。パンも{出|だ}しましょうか。レジも{使|つか}いますか。"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "パンはそうじのあとでおねがいします。レジはわたしがします。",
+        "script": "パンはそうじのあとでお{願|ねが}いします。レジは{私|わたし}がします。"
+      },
+      {
+        "speaker": "sota",
+        "reading": "わかりました。まずそとへいきます。",
+        "script": "わかりました。まず{外|そと}へ{行|い}きます。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T21:10:30.809Z",
+      "checkedVersion": 3,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-lt-003",
+    "exam": "n5",
+    "type": "listening_task",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 52,
+    "prompt": "ふたりはこのあと、いっしょに何をしますか。",
+    "choices": [
+      {
+        "text": "ジュースを買います。"
+      },
+      {
+        "text": "きっぷを買います。"
+      },
+      {
+        "text": "ホームへ行きます。"
+      },
+      {
+        "text": "トイレへ行きます。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Apa yang akan mereka lakukan bersama setelah ini?",
+    "explanation": "Fokus pada kata いっしょに: cari kegiatan yang dilakukan berdua. Toilet hanya untuk laki-laki, sementara ajakan ホームへ行きましょう ditujukan kepada mereka berdua.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ジュースを買います berarti membeli jus, padahal laki-laki sudah membawa jus dan menawarkannya."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "きっぷを買います berarti membeli tiket, padahal ふたりのを買いました bilang tiket berdua sudah dibeli."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "トイレへ行きます berarti pergi ke toilet, tapi hanya laki-laki yang pergi, jadi ini bukan kegiatan berdua."
+      }
+    ],
+    "evidence": "Ajakan あとで、いっしょにホームへ行きましょう memastikan peron adalah tujuan berdua setelah laki-laki kembali.",
+    "tags": [
+      "mendengar",
+      "tindakan",
+      "stasiun",
+      "teman"
+    ],
+    "difficulty": 2,
+    "version": 3,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "misaki",
+        "reading": "でんしゃはじゅうじはんですね。ジュースをかいませんか。",
+        "script": "{電車|でんしゃ}は{十時半|じゅうじはん}ですね。ジュースを{買|か}いませんか。"
+      },
+      {
+        "speaker": "kakek",
+        "reading": "ジュースはわたしがにほんもっています。どうぞ。",
+        "script": "ジュースは{私|わたし}が{二本|にほん}{持|も}っています。どうぞ。"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "ありがとうございます。きっぷはもうかいましたか。",
+        "script": "ありがとうございます。きっぷはもう{買|か}いましたか。"
+      },
+      {
+        "speaker": "kakek",
+        "reading": "はい、ふたりのをかいました。すみません、トイレへいってもいいですか。",
+        "script": "はい、ふたりのを{買|か}いました。すみません、トイレへ{行|い}ってもいいですか。"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "でんしゃはあとじゅっぷんです。あとで、いっしょにホームへいきましょう。",
+        "script": "{電車|でんしゃ}はあと{十分|じゅっぷん}です。あとで、いっしょにホームへ{行|い}きましょう。"
+      },
+      {
+        "speaker": "kakek",
+        "reading": "はい、すぐいってきます。",
+        "script": "はい、すぐ{行|い}ってきます。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T21:10:30.809Z",
+      "checkedVersion": 3,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-draft-019",
+    "exam": "n5",
+    "type": "listening_situation",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 19,
+    "prompt": "家から学校へ行きます。家を出るとき、家の人に何と言いますか。",
+    "choices": [
+      {
+        "text": "いってきます。"
+      },
+      {
+        "text": "いってらっしゃい。"
+      },
+      {
+        "text": "ただいま。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Anda berangkat dari rumah ke sekolah. Apa yang Anda ucapkan kepada orang di rumah saat keluar?",
+    "explanation": "Ingat pasangannya: orang yang pergi bilang いってきます, orang yang di rumah menjawab いってらっしゃい. Di sini kamu yang berangkat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "いってらっしゃい berarti silakan pergi dan diucapkan orang di rumah, jadi kebalik kalau kamu yang mau berangkat."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ただいま berarti saya sudah pulang, jadi dipakai saat baru tiba di rumah, bukan saat mau berangkat."
+      }
+    ],
+    "evidence": "Penanda waktunya adalah 家を出るとき, jadi yang dibutuhkan ucapan saat berangkat, bukan saat pulang.",
+    "tags": [
+      "mendengar",
+      "ungkapan",
+      "berangkat"
+    ],
+    "difficulty": 1,
+    "version": 3,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "sato",
+        "reading": "もうがっこうへいきますか。",
+        "script": "もう{学校|がっこう}へ{行|い}きますか。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T21:10:30.809Z",
+      "checkedVersion": 3,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-ls-001",
+    "exam": "n5",
+    "type": "listening_situation",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 53,
+    "prompt": "友達の家で、晩ご飯が出ました。食べる前に、何と言いますか。",
+    "choices": [
+      {
+        "text": "ごちそうさまでした。"
+      },
+      {
+        "text": "どうぞ。"
+      },
+      {
+        "text": "いただきます。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Makan malam telah disajikan di rumah teman. Apa yang Anda ucapkan sebelum makan?",
+    "explanation": "Waktu mengucapkannya yang menentukan: いただきます sebelum makan, ごちそうさまでした setelah makan. Makanannya baru disajikan, jadi kamu belum mulai makan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ごちそうさまでした berarti terima kasih untuk makanannya dan diucapkan setelah makan, sedangkan di sini kamu belum mulai makan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "どうぞ berarti silakan dan diucapkan tuan rumah saat menawarkan makanan, sedangkan kamu yang menerima tawaran."
+      }
+    ],
+    "evidence": "Makanan baru disajikan dan kamu belum makan, jadi waktunya memakai ucapan sebelum makan.",
+    "tags": [
+      "mendengar",
+      "ungkapan",
+      "sebelum-makan"
+    ],
+    "difficulty": 1,
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "tanaka",
+        "reading": "どうぞ、たべてください。",
+        "script": "どうぞ、{食|た}べてください。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T21:10:30.809Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-ls-002",
+    "exam": "n5",
+    "type": "listening_situation",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 54,
+    "prompt": "友達の誕生日です。あなたはプレゼントをあげました。友達は何と言いますか。",
+    "choices": [
+      {
+        "text": "おめでとうございます。"
+      },
+      {
+        "text": "ありがとうございます。"
+      },
+      {
+        "text": "ごめんなさい。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Anda memberi hadiah pada ulang tahun teman. Apa yang diucapkan teman Anda?",
+    "explanation": "Lihat siapa yang menerima hadiah: pemberi mengucapkan selamat ulang tahun, penerima membalas dengan terima kasih. Temanmulah yang menerima hadiah itu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "おめでとうございます berarti selamat, tapi ucapan itu dari kamu sebagai pemberi, bukan respons teman saat menerima hadiah."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ごめんなさい berarti maaf, jadi nggak nyambung karena temanmu sedang menerima hadiah, bukan meminta maaf."
+      }
+    ],
+    "evidence": "Temanmu menerima hadiah, jadi balasan yang pas adalah ucapan terima kasih.",
+    "tags": [
+      "mendengar",
+      "ungkapan",
+      "hadiah-ulang-tahun"
+    ],
+    "difficulty": 1,
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "narator",
+        "reading": "これ、プレゼントです。",
+        "script": "これ、プレゼントです。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T21:10:30.809Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  }
+]

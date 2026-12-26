@@ -1,0 +1,534 @@
+[
+  {
+    "id": "n5-draft-018",
+    "exam": "n5",
+    "type": "listening_specific",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 18,
+    "prompt": "{男|おとこ}の{人|ひと}は{何時|なんじ}のバスに{乗|の}りますか。",
+    "choices": [
+      {
+        "text": "{八時|はちじ}"
+      },
+      {
+        "text": "{九時|くじ}"
+      },
+      {
+        "text": "{八時半|はちじはん}"
+      },
+      {
+        "text": "{九時半|くじはん}"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Bus pukul berapa yang akan dinaiki laki-laki?",
+    "explanation": "Dengarkan pilihan terakhir si laki-laki, bukan rencana awalnya. Ia akhirnya memilih 八時半 karena bus pukul sembilan tidak ada.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "八時 memang ada, tetapi si laki-laki menganggapnya terlalu pagi."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "九時 hanya rencana awal dan bus pada jam itu ternyata tidak ada."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "九時半 memang ada, tetapi keputusan terakhirnya adalah じゃ、八時半のバスに乗ります."
+      }
+    ],
+    "evidence": "Kalimat じゃ、八時半のバスに乗ります menyebut pilihan terakhir laki-laki.",
+    "tags": [
+      "mendengar",
+      "informasi",
+      "waktu",
+      "bus"
+    ],
+    "difficulty": 2,
+    "version": 3,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "aoi",
+        "reading": "あした、びょういんへいきますね。はちじのバスがありますよ。",
+        "script": "{明日|あした}、{病院|びょういん}へ{行|い}きますね。{八時|はちじ}のバスがありますよ。"
+      },
+      {
+        "speaker": "raka",
+        "reading": "びょういんはくじからです。はちじははやいです。くじのバスにのります。",
+        "script": "{病院|びょういん}は{九時|くじ}からです。{八時|はちじ}は{早|はや}いです。{九時|くじ}のバスに{乗|の}ります。"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "くじのバスはありません。はちじはんとくじはんのバスがあります。",
+        "script": "{九時|くじ}のバスはありません。{八時半|はちじはん}と{九時半|くじはん}のバスがあります。"
+      },
+      {
+        "speaker": "raka",
+        "reading": "じゃ、はちじはんのバスにのります。",
+        "script": "じゃ、{八時半|はちじはん}のバスに{乗|の}ります。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T21:10:31.368Z",
+      "checkedVersion": 3,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-lsp-001",
+    "exam": "n5",
+    "type": "listening_specific",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 55,
+    "prompt": "{男|おとこ}の{人|ひと}のかばんはどこにありますか。",
+    "choices": [
+      {
+        "text": "{机|つくえ}の{上|うえ}"
+      },
+      {
+        "text": "いすの{下|した}"
+      },
+      {
+        "text": "ベッドの{上|うえ}"
+      },
+      {
+        "text": "ドアの{前|まえ}"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Di mana tas laki-laki itu berada?",
+    "explanation": "Tempat lain hanya tebakan adik perempuan. Jawaban terakhir si laki-laki, ドアの前にあります, yang menunjukkan letak tasnya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "机の上 berarti di atas meja, tetapi si laki-laki menjawab つくえのうえにはありません."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "いすの下 berarti di bawah kursi, sedangkan yang ada di sana adalah buku."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ベッドの上 hanya tebakan adiknya dan langsung ditolak dengan いいえ."
+      }
+    ],
+    "evidence": "Kalimat ドアの前にあります menunjukkan tempat tas berada.",
+    "tags": [
+      "mendengar",
+      "informasi",
+      "tempat",
+      "kamar"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "hana",
+        "reading": "にいさん、かばんはどこですか。つくえのうえにありますか。",
+        "script": "{兄|にい}さん、かばんはどこですか。{机|つくえ}の{上|うえ}にありますか。"
+      },
+      {
+        "speaker": "yuta",
+        "reading": "つくえのうえにはありません。いすのしたをみてください。",
+        "script": "{机|つくえ}の{上|うえ}にはありません。いすの{下|した}を{見|み}てください。"
+      },
+      {
+        "speaker": "hana",
+        "reading": "いすのしたにはほんがあります。かばんはベッドのうえですか。",
+        "script": "いすの{下|した}には{本|ほん}があります。かばんはベッドの{上|うえ}ですか。"
+      },
+      {
+        "speaker": "yuta",
+        "reading": "いいえ、ドアのまえにあります。くつのとなりです。",
+        "script": "いいえ、ドアの{前|まえ}にあります。くつのとなりです。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T21:10:31.368Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-lsp-002",
+    "exam": "n5",
+    "type": "listening_specific",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 56,
+    "prompt": "{男|おとこ}の{人|ひと}はいくらのボールペンを{買|か}いますか。",
+    "choices": [
+      {
+        "text": "{七百円|ななひゃくえん}"
+      },
+      {
+        "text": "{八百円|はっぴゃくえん}"
+      },
+      {
+        "text": "{六百円|ろっぴゃくえん}"
+      },
+      {
+        "text": "{九百円|きゅうひゃくえん}"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Pulpen seharga berapa yang akan dibeli laki-laki?",
+    "explanation": "Ikuti warna yang akhirnya diminta dengan 白いのをください. Harga untuk warna itu tujuh ratus yen.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "八百円 adalah harga pulpen hitam, bukan pulpen putih yang dibeli."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "六百円 adalah harga pulpen merah, sedangkan warna itu tidak dipilih."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "九百円 adalah harga pulpen biru yang hanya ditanyakan harganya."
+      }
+    ],
+    "evidence": "Kalimat 白いのは七百円です dan じゃ、白いのをください menghubungkan harga dengan pilihan terakhir.",
+    "tags": [
+      "mendengar",
+      "informasi",
+      "harga",
+      "toko"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "yamada",
+        "reading": "このくろいボールペンははっぴゃくえんです。あかいのはろっぴゃくえんです。",
+        "script": "この{黒|くろ}いボールペンは{八百円|はっぴゃくえん}です。{赤|あか}いのは{六百円|ろっぴゃくえん}です。"
+      },
+      {
+        "speaker": "sota",
+        "reading": "あおいのはいくらですか。",
+        "script": "{青|あお}いのはいくらですか。"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "きゅうひゃくえんです。しろいのはななひゃくえんです。",
+        "script": "{九百円|きゅうひゃくえん}です。{白|しろ}いのは{七百円|ななひゃくえん}です。"
+      },
+      {
+        "speaker": "sota",
+        "reading": "じゃ、しろいのをください。",
+        "script": "じゃ、{白|しろ}いのをください。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T21:10:31.368Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-lsp-003",
+    "exam": "n5",
+    "type": "listening_specific",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 57,
+    "prompt": "{女|おんな}の{人|ひと}は{誰|だれ}に{花|はな}をあげますか。",
+    "choices": [
+      {
+        "text": "{先生|せんせい}"
+      },
+      {
+        "text": "{母|はは}"
+      },
+      {
+        "text": "{父|ちち}"
+      },
+      {
+        "text": "{妹|いもうと}"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Kepada siapa perempuan itu akan memberikan bunga?",
+    "explanation": "Jawaban いいえ、母にあげます langsung menyebut penerima bunganya. Hadiah untuk ayah dan adik dibahas setelah itu, jadi jangan tertukar.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "先生 hanya tebakan si laki-laki dan dijawab いいえ oleh si perempuan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "父 mendapat jam tangan, bukan bunga."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "妹 mendapat buku catatan, bukan bunga."
+      }
+    ],
+    "evidence": "Jawaban いいえ、母にあげます secara langsung menyebut penerima bunga.",
+    "tags": [
+      "mendengar",
+      "informasi",
+      "orang",
+      "hadiah"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "ren",
+        "reading": "みさきさん、そのはなはせんせいにあげますか。",
+        "script": "みさきさん、その{花|はな}は{先生|せんせい}にあげますか。"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "いいえ、ははにあげます。",
+        "script": "いいえ、{母|はは}にあげます。"
+      },
+      {
+        "speaker": "ren",
+        "reading": "おとうさんへのプレゼントはありませんか。",
+        "script": "お{父|とう}さんへのプレゼントはありませんか。"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "ちちにはとけいをあげます。いもうとにはノートをあげます。",
+        "script": "{父|ちち}には{時計|とけい}をあげます。{妹|いもうと}にはノートをあげます。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T21:10:31.368Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-draft-020",
+    "exam": "n5",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 20,
+    "prompt": "{返事|へんじ}はどれですか。",
+    "choices": [
+      {
+        "text": "ゆっくり{話|はな}しました。"
+      },
+      {
+        "text": "{日本語|にほんご}を{話|はな}したいです。"
+      },
+      {
+        "text": "はい、わかりました。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Pilih balasan yang tepat untuk permintaan agar berbicara lebih pelan.",
+    "explanation": "Tangkap dulu bahwa もう少しゆっくり話してください adalah permintaan untuk berbicara lebih pelan. Balasan yang pas cukup mengatakan bahwa kamu mengerti.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ゆっくり話しました berarti tadi berbicara dengan pelan, bukan persetujuan atas permintaan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "日本語を話したいです berarti ingin berbicara bahasa Jepang, jadi tidak menjawab permintaan untuk berbicara lebih pelan."
+      }
+    ],
+    "evidence": "Ucapan もう少しゆっくり話してください adalah permintaan, jadi はい、わかりました menyatakan persetujuan.",
+    "tags": [
+      "mendengar",
+      "respons",
+      "permintaan"
+    ],
+    "difficulty": 1,
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "sato",
+        "reading": "もうすこしゆっくりはなしてください。",
+        "script": "もう{少|すこ}しゆっくり{話|はな}してください。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T21:10:31.368Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-lqr-001",
+    "exam": "n5",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 58,
+    "prompt": "{返事|へんじ}はどれですか。",
+    "choices": [
+      {
+        "text": "すみません、ここではとってはいけません。"
+      },
+      {
+        "text": "{写真|しゃしん}をとりました。"
+      },
+      {
+        "text": "{写真|しゃしん}を{見|み}てください。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Pilih balasan yang tepat untuk pertanyaan tentang izin memotret di sini.",
+    "explanation": "てもいいですか dipakai untuk meminta izin. Di sini jawabannya justru larangan, yaitu ここではとってはいけません.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "写真をとりました berarti sudah mengambil foto, bukan memberi atau menolak izin."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "写真を見てください berarti tolong lihat foto, jadi tidak nyambung dengan permintaan izin memotret."
+      }
+    ],
+    "evidence": "Pola てもいいですか menanyakan izin. ここではとってはいけません menjawab bahwa memotret di sini tidak boleh.",
+    "tags": [
+      "mendengar",
+      "respons",
+      "izin"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "tanaka",
+        "reading": "ここでしゃしんをとってもいいですか。",
+        "script": "ここで{写真|しゃしん}をとってもいいですか。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T21:10:31.368Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-lqr-002",
+    "exam": "n5",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 59,
+    "prompt": "{返事|へんじ}はどれですか。",
+    "choices": [
+      {
+        "text": "あしたはいそがしいです。"
+      },
+      {
+        "text": "いいえ、ひまです。"
+      },
+      {
+        "text": "いそがしいしごとはきらいです。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Pilih balasan yang tepat untuk pertanyaan tentang kesibukan sekarang.",
+    "explanation": "Kata 今 membatasi pertanyaannya pada keadaan sekarang. いいえ、ひまです menjawab bahwa penutur sedang tidak sibuk.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "あしたはいそがしいです berarti besok sibuk, sedangkan yang ditanyakan keadaan sekarang."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "いそがしいしごとはきらいです berarti tidak suka pekerjaan yang menyibukkan, bukan jawaban atas いそがしいですか."
+      }
+    ],
+    "evidence": "今 pada ucapan menunjukkan waktu sekarang. いいえ、ひまです adalah jawaban yang sesuai.",
+    "tags": [
+      "mendengar",
+      "respons",
+      "kesibukan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "nenek",
+        "reading": "いま、いそがしいですか。",
+        "script": "{今|いま}、いそがしいですか。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T21:10:31.368Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-lqr-003",
+    "exam": "n5",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 60,
+    "prompt": "{返事|へんじ}はどれですか。",
+    "choices": [
+      {
+        "text": "コートは{黒|くろ}いです。"
+      },
+      {
+        "text": "コートは{部屋|へや}にあります。"
+      },
+      {
+        "text": "いいえ、{姉|あね}のです。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Pilih balasan yang tepat untuk pertanyaan tentang pemilik mantel.",
+    "explanation": "Pertanyaan あなたのですか menanyakan siapa pemiliknya, bukan warna atau tempatnya. 姉のです berarti mantel itu milik kakak perempuan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "コートは黒いです hanya memberi tahu warna mantel, bukan pemiliknya."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "コートは部屋にあります memberi tahu mantelnya ada di kamar, bukan siapa pemiliknya."
+      }
+    ],
+    "evidence": "Pertanyaan あなたのですか meminta kepastian pemilik. いいえ、姉のです menjawab bahwa pemiliknya kakak perempuan.",
+    "tags": [
+      "mendengar",
+      "respons",
+      "kepemilikan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "kakek",
+        "reading": "このコートはあなたのですか。",
+        "script": "このコートはあなたのですか。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-26T21:10:31.368Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  }
+]

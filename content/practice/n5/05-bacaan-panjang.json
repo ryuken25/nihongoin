@@ -3,11 +3,16 @@
     "kind": "stimulus",
     "id": "n5-stim-kelas",
     "exam": "n5",
-    "title": "駅までの道",
-    "text": "{私|わたし}は{先月|せんげつ}、{自転車|じてんしゃ}を{買|か}いました。{今|いま}までは{毎日|まいにち}、{駅|えき}までバスで{行|い}っていましたが、バス{代|だい}が{高|たか}いと{思|おも}っていたからです。{初|はじ}めの{日|ひ}は、{道|みち}がまだよく{分|わ}からなかったので、{駅|えき}の{前|まえ}で{止|と}まるのを{忘|わす}れました。{戻|もど}る{時|とき}に、{同|おな}じ{会社|かいしゃ}の{人|ひと}に{会|あ}いました。{私|わたし}はいっしょに{駅|えき}まで{行|い}って、{自転車|じてんしゃ}を{置|お}く{所|ところ}を{教|おし}えてもらいました。{今|いま}では{二十分|にじゅっぷん}で{駅|えき}に{着|つ}きます。{先週|せんしゅう}の{金曜日|きんようび}は{雨|あめ}でしたから、{久|ひさ}しぶりにバスに{乗|の}りました。バスの{中|なか}は{人|ひと}が{多|おお}くて、{駅|えき}まで{時間|じかん}がかかりました。{晴|は}れの{日|ひ}は{自転車|じてんしゃ}のほうが{速|はや}いです。お{金|かね}も{使|つか}わないし、{朝|あさ}の{空気|くうき}も{気持|きも}ちいいです。これからも、{雨|あめ}の{日|ひ}はバスで、{晴|は}れの{日|ひ}は{自転車|じてんしゃ}で{行|い}きます。",
-    "translation": "Bulan lalu saya membeli sepeda. Sebelumnya saya pergi ke stasiun dengan bus setiap hari, tetapi saya membeli sepeda karena merasa ongkos bus mahal. Pada hari pertama, saya belum tahu jalan dengan baik sehingga lupa berhenti di depan stasiun. Saat kembali, saya bertemu orang dari kantor yang sama. Saya pergi ke stasiun bersamanya dan diberi tahu tempat menaruh sepeda. Sekarang saya tiba di stasiun dalam dua puluh menit. Jumat lalu hujan, jadi saya naik bus setelah lama tidak menaikinya. Bus penuh dan perjalanan ke stasiun memakan waktu. Pada hari cerah, sepeda lebih cepat. Saya juga tidak mengeluarkan uang dan udara pagi terasa nyaman. Mulai sekarang saya akan naik bus saat hujan dan bersepeda saat cerah.",
-    "version": 2,
-    "status": "draft"
+    "title": "家のかぎ",
+    "text": "{先週|せんしゅう}の{火曜日|かようび}、{昼|ひる}ご{飯|はん}のあと、{学校|がっこう}の{食堂|しょくどう}で{本|ほん}を{読|よ}みました。{読|よ}む{前|まえ}に、{家|いえ}のかぎを{机|つくえ}の{上|うえ}に{出|だ}しました。{読|よ}んだあとで、{本|ほん}だけを{持|も}って{出|で}ました。\n{夕方|ゆうがた}、{家|いえ}のドアの{前|まえ}でかばんの{中|なか}を{見|み}ましたが、{家|いえ}のかぎがありませんでした。{朝|あさ}はかぎを{持|も}っていましたから、すぐもう{一度|いちど}{学校|がっこう}へ{行|い}きました。{教室|きょうしつ}の{机|つくえ}の{上|うえ}にも{下|した}にもありませんでした。それから、{先生|せんせい}に{話|はな}しました。{先生|せんせい}は「{食堂|しょくどう}へ{行|い}ってください」と{言|い}いました。\n{食堂|しょくどう}の{人|ひと}は{私|わたし}のかぎを{持|も}っていました。{私|わたし}は「ありがとうございます」と{言|い}って、{家|いえ}へ{帰|かえ}りました。{七時|しちじ}に{家|いえ}に{着|つ}きました。{母|はは}は「よかったですね」と{言|い}いました。{私|わたし}は「これからは、{家|いえ}へ{帰|かえ}る{前|まえ}に、かばんの{中|なか}を{見|み}ます」と{言|い}いました。",
+    "translation": "Selasa lalu, setelah makan siang, saya membaca buku di kantin sekolah. Sebelum membaca, saya mengeluarkan kunci rumah dan meletakkannya di atas meja. Setelah membaca, saya keluar hanya dengan membawa buku. Sore hari, saya melihat isi tas di depan pintu rumah, tetapi kunci rumah tidak ada. Pagi harinya saya membawa kunci, jadi saya segera pergi lagi ke sekolah. Kunci tidak ada di atas maupun di bawah meja kelas. Setelah itu, saya berbicara dengan guru. Guru berkata, 'Pergilah ke kantin.' Petugas kantin memegang kunci saya. Saya mengucapkan terima kasih, lalu pulang. Saya tiba di rumah pukul tujuh. Ibu berkata, 'Syukurlah.' Saya berkata, 'Mulai sekarang saya akan memeriksa isi tas sebelum pulang.'",
+    "version": 4,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:30.246Z",
+      "checkedVersion": 4,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-draft-014",
@@ -17,36 +22,53 @@
     "scoringSection": "language_reading",
     "stimulusId": "n5-stim-kelas",
     "order": 14,
-    "prompt": "この文を書いた人は、どうして自転車を買いましたか。",
+    "prompt": "夕方、この人はどうしてもう一度学校へ行きましたか。",
     "choices": [
-      {"text": "雨の日でも早く駅へ行きたかったからです。"},
-      {"text": "会社の人と毎朝会いたかったからです。"},
-      {"text": "駅までのバス代を使いたくなかったからです。"},
-      {"text": "駅の近くに新しい店ができたからです。"}
+      {
+        "text": "読みたい本が学校にあったからです。"
+      },
+      {
+        "text": "先生と昼ご飯を食べたかったからです。"
+      },
+      {
+        "text": "家のかぎがかばんになかったからです。"
+      },
+      {
+        "text": "母が学校の教室にいたからです。"
+      }
     ],
     "answerIndex": 2,
-    "translation": "Mengapa penulis membeli sepeda?",
-    "explanation": "Ongkos bus dianggap mahal. Sepeda dibeli supaya penulis tidak perlu terus membayar ongkos perjalanan ke stasiun.",
+    "translation": "Mengapa orang ini kembali ke sekolah pada sore hari?",
+    "explanation": "Perhatikan kejadian tepat sebelum penulis pergi lagi ke sekolah. Ia tidak menemukan kunci rumah di dalam tas.",
     "whyWrong": [
       {
         "choiceIndex": 0,
-        "reason": "Penulis justru naik bus saat hujan. Keinginan bersepeda pada hari hujan bukan alasan pembeliannya."
+        "reason": "読みたい本 berarti buku yang ingin dibaca, tetapi buku sudah dibaca di kantin sebelum penulis pulang."
       },
       {
         "choiceIndex": 1,
-        "reason": "Orang sekantor baru ditemui setelah sepeda dibeli dan dipakai. Pertemuan itu bukan alasan awal membeli sepeda."
+        "reason": "先生と昼ご飯 berarti makan siang dengan guru, padahal makan siang sudah selesai dan guru baru ditemui saat mencari kunci."
       },
       {
         "choiceIndex": 3,
-        "reason": "Tidak ada toko baru dalam pengalaman ini. Hal yang disebut mahal adalah ongkos bus ke stasiun."
+        "reason": "母が学校の教室にいた berarti ibu ada di kelas, sedangkan ibu baru muncul setelah penulis tiba di rumah."
       }
     ],
-    "evidence": "Kalimat バス代が高いと思っていたからです menjelaskan alasan pembelian sepeda, lalu お金も使わない menegaskan keuntungannya.",
-    "tags": ["membaca", "pengalaman-sepeda", "alasan"],
+    "evidence": "Bagian 家のかぎがありませんでした diikuti すぐもう一度学校へ行きました. Urutan ini menunjukkan alasan penulis pergi lagi ke sekolah.",
+    "tags": [
+      "membaca",
+      "kunci-tertinggal",
+      "alasan-kembali"
+    ],
     "difficulty": 2,
-    "version": 2,
-    "status": "draft",
-    "choiceMode": "text"
+    "version": 4,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:30.246Z",
+      "checkedVersion": 4,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-rm-001",
@@ -56,36 +78,53 @@
     "scoringSection": "language_reading",
     "stimulusId": "n5-stim-kelas",
     "order": 46,
-    "prompt": "自転車で初めて駅へ行った日、この文を書いた人は会社の人に何を教えてもらいましたか。",
+    "prompt": "この人は本を読んだあと、何を持って食堂を出ましたか。",
     "choices": [
-      {"text": "自転車を置く所です。"},
-      {"text": "駅への近い道です。"},
-      {"text": "会社までのバスの時間です。"},
-      {"text": "雨の日の電車の時間です。"}
+      {
+        "text": "本だけを持って出ました。"
+      },
+      {
+        "text": "本とかぎを持って出ました。"
+      },
+      {
+        "text": "かぎだけを持って出ました。"
+      },
+      {
+        "text": "何も持って出ませんでした。"
+      }
     ],
     "answerIndex": 0,
-    "translation": "Pada hari pertama pergi ke stasiun dengan sepeda, apa yang diberi tahu oleh orang sekantor kepada penulis?",
-    "explanation": "Orang sekantor memberi tahu tempat menaruh sepeda. Mereka pergi ke stasiun bersama, tetapi tidak ada penjelasan tentang jalan pintas atau jadwal kendaraan.",
+    "translation": "Apa yang dibawa orang ini saat keluar dari kantin setelah membaca buku?",
+    "explanation": "Kata だけ adalah kuncinya. 本だけを持って出ました berarti hanya buku yang dibawa keluar, jadi kuncinya tertinggal.",
     "whyWrong": [
       {
         "choiceIndex": 1,
-        "reason": "Penulis memang belum tahu jalan, tetapi kalimat 自転車を置く所を教えてもらいました hanya menyebut tempat menaruh sepeda, bukan jalan pintas."
+        "reason": "本とかぎを持って berarti membawa buku dan kunci, padahal kunci ditinggalkan di atas meja."
       },
       {
         "choiceIndex": 2,
-        "reason": "Jadwal bus tidak dibicarakan dengan orang sekantor. Bus baru muncul lagi saat penulis menceritakan hari Jumat yang hujan."
+        "reason": "かぎだけを持って berarti hanya membawa kunci, kebalik dari 本だけを持って dalam teks."
       },
       {
         "choiceIndex": 3,
-        "reason": "Jadwal kereta pada hari hujan tidak disebut. Informasi yang diterima pada hari pertama adalah lokasi tempat sepeda."
+        "reason": "何も持って出ませんでした berarti keluar tanpa membawa apa pun, tetapi buku jelas dibawa."
       }
     ],
-    "evidence": "Bagian 自転車を置く所を教えてもらいました secara langsung menyebut informasi yang diberikan orang sekantor.",
-    "tags": ["membaca", "pertemuan-di-jalan", "bagian-teks"],
+    "evidence": "Kalimat 読んだあとで、本だけを持って出ました secara langsung menyebut barang yang dibawa keluar dari kantin.",
+    "tags": [
+      "membaca",
+      "barang-di-kantin",
+      "isi-bagian-teks"
+    ],
     "difficulty": 2,
-    "version": 1,
-    "status": "draft",
-    "choiceMode": "text"
+    "version": 3,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:30.246Z",
+      "checkedVersion": 3,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-rm-002",
@@ -97,44 +136,66 @@
     "order": 47,
     "prompt": "この文を読んで、正しいものはどれですか。",
     "choices": [
-      {"text": "この人は、会社の人といっしょに毎日バスで駅へ行きたいです。"},
-      {"text": "この人は、駅まで歩くほうが自転車より楽しいと思っています。"},
-      {"text": "この人は、雨の日もこれからは自転車で行きたいです。"},
-      {"text": "この人は、晴れの日はこれからも自転車で行きたいです。"}
+      {
+        "text": "この人は、朝、家のかぎを持っていませんでした。"
+      },
+      {
+        "text": "この人は、先生に家のかぎをあげました。"
+      },
+      {
+        "text": "この人は、本を読む前に、家へ帰りました。"
+      },
+      {
+        "text": "この人は、食堂でかぎを忘れましたが、あとで取りに行きました。"
+      }
     ],
     "answerIndex": 3,
     "translation": "Pernyataan mana yang sesuai dengan isi teks?",
-    "explanation": "Penulis membedakan cara pergi berdasarkan cuaca. Rencananya adalah naik bus saat hujan dan tetap bersepeda saat cerah.",
+    "explanation": "Hubungkan kunci yang tertinggal di awal dengan petugas kantin yang memegangnya di akhir. Kunci itu lalu diambil kembali oleh penulis.",
     "whyWrong": [
       {
         "choiceIndex": 0,
-        "reason": "Orang sekantor hanya menemani pada hari pertama. Penulis tidak menyatakan ingin naik bus bersamanya setiap hari."
+        "reason": "朝、かぎを持っていませんでした berarti tidak membawa kunci pada pagi hari, kebalik dari 朝はかぎを持っていました."
       },
       {
         "choiceIndex": 1,
-        "reason": "Tidak ada perbandingan antara berjalan kaki dan bersepeda. Yang dibandingkan dalam teks adalah sepeda dengan bus."
+        "reason": "先生にかぎをあげました berarti memberikan kunci kepada guru, padahal guru hanya menyuruhnya pergi ke kantin."
       },
       {
         "choiceIndex": 2,
-        "reason": "Rencana untuk hari hujan justru naik bus. Sepeda dipakai pada hari cerah."
+        "reason": "本を読む前に、家へ帰りました membalik urutan karena ia membaca di kantin dulu, baru pulang pada sore hari."
       }
     ],
-    "evidence": "Kalimat penutup 雨の日はバスで、晴れの日は自転車で行きます menyatakan rencana untuk dua keadaan cuaca.",
-    "tags": ["membaca", "rencana-perjalanan", "pemahaman-teks"],
+    "evidence": "Bagian 本だけを持って出ました menunjukkan kunci tertinggal. Setelah kembali ke sekolah, penulis menemukan 食堂の人は私のかぎを持っていました.",
+    "tags": [
+      "membaca",
+      "urutan-pengalaman",
+      "pemahaman-teks"
+    ],
     "difficulty": 2,
-    "version": 1,
-    "status": "draft",
-    "choiceMode": "text"
+    "version": 3,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:30.246Z",
+      "checkedVersion": 3,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "kind": "stimulus",
     "id": "n5-stim-pengumuman-toko",
     "exam": "n5",
     "title": "みどり体育館のクラス",
-    "text": "みどり{体育館|たいいくかん}　スポーツクラス\n{受付時間|うけつけじかん}：{午前|ごぜん}{九時|くじ}から{午後|ごご}{八時|はちじ}まで\n{休|やす}み：{毎月第一月曜日|まいつきだいいちげつようび}\nクラスの{前|まえ}に、{受付|うけつけ}で{名前|なまえ}を{言|い}って、お{金|かね}を{払|はら}ってください。{運動|うんどう}の{服|ふく}と{靴|くつ}を{持|も}って{来|き}てください。\n\n●{太極拳|たいきょくけん}\n{火曜日|かようび}　{午前十時|ごぜんじゅうじ}から{十一時|じゅういちじ}まで\n{十六歳|じゅうろくさい}から\n{一|ひと}クラス{五百円|ごひゃくえん}\n{運動|うんどう}が{初|はじ}めての{人|ひと}も{入|はい}れます。\n\n●{卓球|たっきゅう}\n{水曜日|すいようび}　{午後六時|ごごろくじ}から{七時半|しちじはん}まで\n{十二歳|じゅうにさい}から\n{一|ひと}クラス{四百円|よんひゃくえん}\n{卓球|たっきゅう}の{道具|どうぐ}は{体育館|たいいくかん}にあります。\n\n●ヨガ\n{木曜日|もくようび}　{午後七時|ごごしちじ}から{八時|はちじ}まで\n{十八歳|じゅうはっさい}から\n{一|ひと}クラス{六百円|ろっぴゃくえん}\n{水曜日|すいようび}までに{電話|でんわ}してください。\n\n●こどもダンス\n{土曜日|どようび}　{午前九時半|ごぜんくじはん}から{十時半|じゅうじはん}まで\n{六歳|ろくさい}から{十一歳|じゅういっさい}まで\n{一|ひと}クラス{三百円|さんびゃくえん}\n{飲|の}み{物|もの}を{持|も}って{来|き}てください。",
-    "translation": "Pusat Olahraga Midori, kelas olahraga\nJam loket: pukul sembilan pagi sampai delapan malam\nLibur: Senin pertama setiap bulan\nSebelum kelas, sebutkan nama dan bayar di loket. Bawa pakaian serta sepatu olahraga.\n\nTai chi\nSelasa, pukul sepuluh sampai sebelas pagi\nUmur enam belas tahun ke atas\nLima ratus yen per kelas\nPemula boleh ikut.\n\nTenis meja\nRabu, pukul enam sampai setengah delapan malam\nUmur dua belas tahun ke atas\nEmpat ratus yen per kelas\nPeralatan tersedia di pusat olahraga.\n\nYoga\nKamis, pukul tujuh sampai delapan malam\nUmur delapan belas tahun ke atas\nEnam ratus yen per kelas\nTelepon paling lambat hari Rabu.\n\nTari anak\nSabtu, pukul setengah sepuluh sampai setengah sebelas pagi\nUmur enam sampai sebelas tahun\nTiga ratus yen per kelas\nBawa minuman.",
-    "version": 2,
-    "status": "draft"
+    "text": "みどり{体育館|たいいくかん}　スポーツクラス\n{開|あ}いている{時間|じかん}：{午前九時|ごぜんくじ}から{午後八時|ごごはちじ}まで\n{休|やす}み：{月曜日|げつようび}\nクラスの{前|まえ}に、{入口|いりぐち}で{名前|なまえ}を{言|い}って、お{金|かね}を{払|はら}ってください。スポーツの{服|ふく}と{靴|くつ}を{持|も}って{来|き}てください。\n\n●テニス\n{火曜日|かようび}　{午前十時|ごぜんじゅうじ}から{十一時|じゅういちじ}まで\n{十六歳|じゅうろくさい}から\n{一|ひと}クラス{五百円|ごひゃくえん}\nはじめての{人|ひと}もどうぞ。\n\n●サッカー\n{水曜日|すいようび}　{午後六時|ごごろくじ}から{七時半|しちじはん}まで\n{十二歳|じゅうにさい}から\n{一|ひと}クラス{四百円|よんひゃくえん}\n{体育館|たいいくかん}で{練習|れんしゅう}します。\n\n●ダンス\n{木曜日|もくようび}　{午後七時|ごごしちじ}から{八時|はちじ}まで\n{十八歳|じゅうはっさい}から\n{一|ひと}クラス{六百円|ろっぴゃくえん}\n{前|まえ}の{日|ひ}に{電話|でんわ}してください。\n\n●こども{水泳|すいえい}\n{土曜日|どようび}　{午前九時半|ごぜんくじはん}から{十時半|じゅうじはん}まで\n{六歳|ろくさい}から{十一歳|じゅういっさい}まで\n{一|ひと}クラス{三百円|さんびゃくえん}\n{飲|の}み{物|もの}を{持|も}って{来|き}てください。",
+    "translation": "Pusat Olahraga Midori, kelas olahraga\nJam buka: pukul sembilan pagi sampai delapan malam\nLibur: Senin\nSebelum kelas, sebutkan nama dan bayar di pintu masuk. Bawa pakaian serta sepatu olahraga.\n\nTenis\nSelasa, pukul sepuluh sampai sebelas pagi\nUmur enam belas tahun ke atas\nLima ratus yen per kelas\nPemula juga silakan ikut.\n\nSepak bola\nRabu, pukul enam sampai setengah delapan malam\nUmur dua belas tahun ke atas\nEmpat ratus yen per kelas\nBerlatih di pusat olahraga.\n\nDansa\nKamis, pukul tujuh sampai delapan malam\nUmur delapan belas tahun ke atas\nEnam ratus yen per kelas\nTelepon pada hari sebelumnya.\n\nRenang anak\nSabtu, pukul setengah sepuluh sampai setengah sebelas pagi\nUmur enam sampai sebelas tahun\nTiga ratus yen per kelas\nBawa minuman.",
+    "version": 3,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:30.246Z",
+      "checkedVersion": 3,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-draft-015",
@@ -144,36 +205,53 @@
     "scoringSection": "language_reading",
     "stimulusId": "n5-stim-pengumuman-toko",
     "order": 15,
-    "prompt": "来週の水曜日に、十六歳の人が四百円でクラスに入りたいです。どのクラスに入れますか。",
+    "prompt": "来週の水曜日に、十六歳の人が四百円でクラスに入りたいです。どのクラスに入りますか。",
     "choices": [
-      {"text": "火曜日の午前十時のクラスです。"},
-      {"text": "水曜日の午後六時のクラスです。"},
-      {"text": "木曜日の午後七時のクラスです。"},
-      {"text": "土曜日の午前九時半のクラスです。"}
+      {
+        "text": "テニスです。"
+      },
+      {
+        "text": "サッカーです。"
+      },
+      {
+        "text": "ダンスです。"
+      },
+      {
+        "text": "こども{水泳|すいえい}です。"
+      }
     ],
     "answerIndex": 1,
-    "translation": "Seseorang berumur enam belas tahun ingin mengikuti kelas pada Rabu depan dengan uang empat ratus yen. Kelas mana yang dapat diikuti?",
-    "explanation": "Kelas Rabu pukul enam sore menerima peserta berumur dua belas tahun ke atas dan biayanya empat ratus yen. Hari, umur, dan uangnya cocok.",
+    "translation": "Seseorang berumur enam belas tahun ingin mengikuti kelas pada Rabu depan dengan uang empat ratus yen. Kelas mana yang diikuti?",
+    "explanation": "Cocokkan tiga hal sekaligus, yaitu hari, umur, dan harga. Hanya sepak bola yang berlangsung hari Rabu, menerima umur enam belas tahun, dan berharga empat ratus yen.",
     "whyWrong": [
       {
         "choiceIndex": 0,
-        "reason": "Kelas ini berlangsung hari Selasa dan biayanya lima ratus yen. Hari serta uang yang tersedia tidak cocok."
+        "reason": "テニス berlangsung hari Selasa dan berharga lima ratus yen, jadi hari dan uangnya tidak pas."
       },
       {
         "choiceIndex": 2,
-        "reason": "Kelas Kamis hanya untuk umur delapan belas tahun ke atas dan biayanya enam ratus yen. Peserta berumur enam belas tahun juga belum memenuhi syarat umur."
+        "reason": "ダンス diadakan hari Kamis untuk umur delapan belas tahun ke atas, jadi peserta enam belas tahun belum bisa ikut."
       },
       {
         "choiceIndex": 3,
-        "reason": "Kelas Sabtu hanya untuk anak berumur enam sampai sebelas tahun. Peserta enam belas tahun terlalu tua dan harinya bukan Rabu."
+        "reason": "こども水泳 diadakan hari Sabtu untuk umur enam sampai sebelas tahun, sehingga umur enam belas tahun di luar batas."
       }
     ],
-    "evidence": "Baris 水曜日　午後六時から七時半まで, 十二歳から, dan 一クラス四百円 memenuhi ketiga syarat.",
-    "tags": ["membaca", "kelas-olahraga", "jadwal-dan-biaya"],
+    "evidence": "Bagian サッカー memuat 水曜日, 十二歳から, dan 一クラス四百円. Ketiganya memenuhi hari, umur, dan uang yang tersedia.",
+    "tags": [
+      "membaca",
+      "kelas-olahraga",
+      "jadwal-dan-biaya"
+    ],
     "difficulty": 2,
-    "version": 2,
-    "status": "draft",
-    "choiceMode": "text"
+    "version": 3,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:30.246Z",
+      "checkedVersion": 3,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-ri-001",
@@ -183,46 +261,68 @@
     "scoringSection": "language_reading",
     "stimulusId": "n5-stim-pengumuman-toko",
     "order": 48,
-    "prompt": "木曜日の夜のクラスに入りたい二十歳の人は、いつまでに電話して、クラスの前にいくら払えばいいですか。",
+    "prompt": "木曜日の夜のクラスに入りたい二十歳の人は、いつ電話して、いくら払いますか。",
     "choices": [
-      {"text": "火曜日までに電話して、四百円を払います。"},
-      {"text": "水曜日までに電話して、五百円を払います。"},
-      {"text": "木曜日までに電話して、三百円を払います。"},
-      {"text": "水曜日までに電話して、六百円を払います。"}
+      {
+        "text": "火曜日に電話して、四百円を払います。"
+      },
+      {
+        "text": "水曜日に電話して、五百円を払います。"
+      },
+      {
+        "text": "木曜日に電話して、三百円を払います。"
+      },
+      {
+        "text": "水曜日に電話して、六百円を払います。"
+      }
     ],
     "answerIndex": 3,
-    "translation": "Seseorang berumur dua puluh tahun ingin mengikuti kelas Kamis malam. Kapan ia harus menelepon dan berapa yang harus dibayar sebelum kelas?",
-    "explanation": "Kelas Kamis malam adalah yoga untuk peserta berumur delapan belas tahun ke atas. Pendaftaran lewat telepon paling lambat Rabu dan biayanya enam ratus yen.",
+    "translation": "Seseorang berumur dua puluh tahun ingin mengikuti kelas Kamis malam. Kapan ia harus menelepon dan berapa yang harus dibayar?",
+    "explanation": "Kelas Kamis malam adalah dansa, lalu baca aturan telepon dan biayanya. 前の日 berarti satu hari sebelum Kamis, yaitu Rabu, dan biayanya enam ratus yen.",
     "whyWrong": [
       {
         "choiceIndex": 0,
-        "reason": "Batas yang tertulis untuk kelas Kamis adalah hari Rabu, bukan Selasa. Empat ratus yen adalah biaya kelas tenis meja hari Rabu."
+        "reason": "火曜日 berarti Selasa, padahal telepon harus dilakukan Rabu, dan 四百円 adalah harga kelas sepak bola."
       },
       {
         "choiceIndex": 1,
-        "reason": "Batas hari Rabu sudah tepat, tetapi lima ratus yen adalah biaya kelas hari Selasa. Kelas Kamis membutuhkan enam ratus yen."
+        "reason": "水曜日 sudah benar, tetapi 五百円 adalah harga tenis, bukan dansa."
       },
       {
         "choiceIndex": 2,
-        "reason": "Telepon harus dilakukan paling lambat Rabu, bukan Kamis. Tiga ratus yen adalah biaya tari anak hari Sabtu."
+        "reason": "木曜日 terlambat karena telepon dilakukan sehari sebelumnya, dan 三百円 adalah harga renang anak."
       }
     ],
-    "evidence": "Kelas 木曜日　午後七時から八時まで memungkinkan peserta berumur dua puluh tahun karena syaratnya 十八歳から. Ketentuannya 水曜日までに電話してください dan 一クラス六百円.",
-    "tags": ["membaca", "brosur-kegiatan", "umur-dan-pendaftaran"],
+    "evidence": "Bagian ダンス memuat 木曜日　午後七時から八時まで, 十八歳から, dan 一クラス六百円. Ketentuan 前の日に電話してください berarti menelepon pada hari Rabu.",
+    "tags": [
+      "membaca",
+      "brosur-dansa",
+      "umur-dan-pendaftaran"
+    ],
     "difficulty": 2,
-    "version": 1,
-    "status": "draft",
-    "choiceMode": "text"
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:30.246Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "kind": "stimulus",
     "id": "n5-stim-bento",
     "exam": "n5",
     "title": "さくら弁当のメニュー",
-    "text": "さくら{弁当|べんとう}　お{昼|ひる}のメニュー\n{開|あ}いている{時間|じかん}：{午前十一時|ごぜんじゅういちじ}から{午後二時|ごごにじ}まで\n{日曜日|にちようび}と{月曜日|げつようび}は{休|やす}みです。\nおかずは{毎朝|まいあさ}、{店|みせ}で{作|つく}ります。どの{弁当|べんとう}にもご{飯|はん}が{入|はい}っています。\n\n●のり{弁当|べんとう}　{四百円|よんひゃくえん}\nご{飯|はん}の{上|うえ}に{魚|さかな}と{海苔|のり}があります。\n{卵|たまご}と{野菜|やさい}も{入|はい}っています。\n●チキン{弁当|べんとう}　{五百五十円|ごひゃくごじゅうえん}\n{鳥肉|とりにく}と{野菜|やさい}の{弁当|べんとう}です。\nご{飯|はん}の{上|うえ}に{鳥肉|とりにく}があります。{辛|から}くありません。\n●{野菜|やさい}カレー{弁当|べんとう}　{四百五十円|よんひゃくごじゅうえん}\n{肉|にく}も{魚|さかな}も{入|はい}っていません。\n{卵|たまご}は{入|はい}っています。\n●{日替|ひが}わり{弁当|べんとう}　{六百円|ろっぴゃくえん}\n{火曜日|かようび}：さけ\n{水曜日|すいようび}：{鳥肉|とりにく}\n{木曜日|もくようび}：{牛肉|ぎゅうにく}\n{金曜日|きんようび}：{魚|さかな}と{卵|たまご}\n\n{飲|の}み{物|もの}は{百円|ひゃくえん}です。お{茶|ちゃ}と{水|みず}があります。\n{前|まえ}の{日|ひ}の{午後五時|ごごごじ}までに{電話|でんわ}で{注文|ちゅうもん}してください。{店|みせ}で{名前|なまえ}を{言|い}ってから、お{金|かね}を{払|はら}います。",
-    "translation": "Bento Sakura, menu makan siang\nJam buka: pukul sebelas pagi sampai dua siang\nTutup pada hari Minggu dan Senin.\nLauk dibuat di toko setiap pagi. Semua bento berisi nasi.\n\nNori bento, empat ratus yen\nAda ikan dan rumput laut di atas nasi.\nBerisi telur dan sayur juga.\nChicken bento, lima ratus lima puluh yen\nBento dengan daging ayam dan sayur.\nAda daging ayam di atas nasi. Tidak pedas.\nBento kare sayur, empat ratus lima puluh yen\nTidak berisi daging maupun ikan.\nBerisi telur.\nBento harian, enam ratus yen\nSelasa: salmon\nRabu: daging ayam\nKamis: daging sapi\nJumat: ikan dan telur\n\nMinuman seharga seratus yen. Tersedia teh dan air.\nPesan lewat telepon paling lambat pukul lima sore pada hari sebelumnya. Sebutkan nama di toko, lalu bayar.",
-    "version": 1,
-    "status": "draft"
+    "text": "さくら{弁当|べんとう}　お{昼|ひる}のメニュー\n{開|あ}いている{時間|じかん}：{午前十一時|ごぜんじゅういちじ}から{午後二時|ごごにじ}まで\n{日曜日|にちようび}と{月曜日|げつようび}は{休|やす}みです。\n{毎朝|まいあさ}、{店|みせ}で{作|つく}ります。どの{弁当|べんとう}にもご{飯|はん}が{入|はい}っています。\n\n●のり{弁当|べんとう}　{四百円|よんひゃくえん}\nご{飯|はん}の{上|うえ}に{魚|さかな}とのりがあります。\n{卵|たまご}と{野菜|やさい}も{入|はい}っています。\n●チキン{弁当|べんとう}　{五百五十円|ごひゃくごじゅうえん}\n{鳥肉|とりにく}と{野菜|やさい}の{弁当|べんとう}です。\n{辛|から}くありません。\n●{野菜|やさい}カレー{弁当|べんとう}　{四百五十円|よんひゃくごじゅうえん}\n{肉|にく}も{魚|さかな}も{入|はい}っていません。\n{卵|たまご}は{入|はい}っています。\n●さけ{弁当|べんとう}　{六百円|ろっぴゃくえん}\nさけと{野菜|やさい}の{弁当|べんとう}です。\n{卵|たまご}は{入|はい}っていません。\n\n{飲|の}み{物|もの}は{百円|ひゃくえん}です。お{茶|ちゃ}と{水|みず}があります。{弁当|べんとう}は{店|みせ}で{食|た}べてもいいです。{持|も}って{帰|かえ}ってもいいです。\n{店|みせ}で{名前|なまえ}を{言|い}ってから、お{金|かね}を{払|はら}ってください。",
+    "translation": "Bento Sakura, menu makan siang\nJam buka: pukul sebelas pagi sampai dua siang\nTutup pada hari Minggu dan Senin.\nDibuat di toko setiap pagi. Semua bento berisi nasi.\n\nNori bento, empat ratus yen\nAda ikan dan nori di atas nasi.\nBerisi telur dan sayur juga.\nChicken bento, lima ratus lima puluh yen\nBento dengan daging ayam dan sayur.\nTidak pedas.\nBento kare sayur, empat ratus lima puluh yen\nTidak berisi daging maupun ikan.\nBerisi telur.\nBento salmon, enam ratus yen\nBento dengan salmon dan sayur.\nTidak berisi telur.\n\nMinuman seharga seratus yen. Tersedia teh dan air. Bento boleh dimakan di toko dan boleh dibawa pulang.\nSebutkan nama di toko, lalu bayar.",
+    "version": 3,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:30.246Z",
+      "checkedVersion": 3,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   },
   {
     "id": "n5-ri-002",
@@ -232,35 +332,52 @@
     "scoringSection": "language_reading",
     "stimulusId": "n5-stim-bento",
     "order": 49,
-    "prompt": "水曜日の午後一時に、五百円で肉も魚も入っていない弁当を買いたいです。どれを買えますか。",
+    "prompt": "水曜日の午後一時に、五百円で肉も魚も入っていない弁当を買いたいです。どれを買いますか。",
     "choices": [
-      {"text": "野菜カレー弁当です。"},
-      {"text": "のり弁当です。"},
-      {"text": "チキン弁当です。"},
-      {"text": "水曜日の六百円の弁当です。"}
+      {
+        "text": "野菜カレー弁当です。"
+      },
+      {
+        "text": "のり弁当です。"
+      },
+      {
+        "text": "チキン弁当です。"
+      },
+      {
+        "text": "さけ弁当です。"
+      }
     ],
     "answerIndex": 0,
-    "translation": "Seseorang ingin membeli bento tanpa daging dan ikan dengan uang lima ratus yen pada hari Rabu pukul satu siang. Bento mana yang dapat dibeli?",
-    "explanation": "Kare sayur berharga empat ratus lima puluh yen dan tidak memakai daging maupun ikan. Pada hari Rabu pukul satu siang toko juga masih buka.",
+    "translation": "Seseorang ingin membeli bento tanpa daging dan ikan dengan uang lima ratus yen pada hari Rabu pukul satu siang. Bento mana yang dibeli?",
+    "explanation": "Saring menunya dengan syarat tanpa daging, tanpa ikan, dan harga di bawah lima ratus yen. 野菜カレー弁当 memenuhi semuanya, dan toko masih buka sampai pukul dua siang.",
     "whyWrong": [
       {
         "choiceIndex": 1,
-        "reason": "Nori bento memang cukup dengan uang lima ratus yen, tetapi isinya ikan, telur, dan sayur. Syarat tanpa ikan tidak terpenuhi."
+        "reason": "のり弁当 berisi ikan di atas nasi, jadi syarat tanpa ikan tidak terpenuhi meskipun harganya cukup."
       },
       {
         "choiceIndex": 2,
-        "reason": "Chicken bento memakai daging ayam dan harganya lima ratus lima puluh yen. Isinya tidak sesuai dan harganya melewati uang yang tersedia."
+        "reason": "チキン弁当 berisi daging ayam dan berharga lima ratus lima puluh yen, jadi isi dan harganya sama-sama tidak pas."
       },
       {
         "choiceIndex": 3,
-        "reason": "Bento enam ratus yen pada hari Rabu berisi daging ayam. Harganya juga seratus yen di atas uang yang tersedia."
+        "reason": "さけ弁当 berisi ikan salmon dan berharga enam ratus yen, melewati uang lima ratus yen yang dibawa."
       }
     ],
     "evidence": "野菜カレー弁当　四百五十円 memenuhi batas uang, sedangkan 肉も魚も入っていません memenuhi syarat isi. Toko buka sampai 午後二時.",
-    "tags": ["membaca", "menu-makan-siang", "harga-dan-isi"],
+    "tags": [
+      "membaca",
+      "menu-bento",
+      "harga-dan-isi"
+    ],
     "difficulty": 2,
-    "version": 1,
-    "status": "draft",
-    "choiceMode": "text"
+    "version": 3,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T21:10:30.246Z",
+      "checkedVersion": 3,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
   }
 ]
