@@ -326,19 +326,22 @@ function validateQuestionSemantics(
     }
   }
 
-  const publicRoot = path.resolve(publicDir);
   for (const src of mediaSources) {
     const relativeSrc = src.startsWith("/") ? src.slice(1) : src;
-    const resolved = path.resolve(publicRoot, relativeSrc);
+    const publicRoot = path.resolve(publicDir);
+    const mediaRoot = item.collection === "mock" && src.startsWith("/media/mock/")
+      ? path.resolve(publicDir, "..", "private")
+      : publicRoot;
+    const resolved = path.resolve(mediaRoot, relativeSrc);
     const insidePublic =
-      resolved === publicRoot || resolved.startsWith(`${publicRoot}${path.sep}`);
+      resolved === mediaRoot || resolved.startsWith(`${mediaRoot}${path.sep}`);
     const exists =
       insidePublic && existsSync(resolved) && statSync(resolved).isFile();
     if (!exists) {
       issues.push({
         code: "MEDIA_HILANG",
         file,
-        message: `Media ${src} tidak ditemukan di public`,
+        message: `Media ${src} tidak ditemukan di penyimpanan media yang benar`,
       });
     }
   }

@@ -1,0 +1,72 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+
+import { cookies } from "next/headers";
+import { NextResponse } from "next/server";
+
+import { noStoreHeaders } from "@/server/http";
+import {
+  MOCK_OWNER_COOKIE,
+  MOCK_SESSION_COOKIE,
+  loadMockContent,
+  mockServerNow,
+  mockStoreOrThrow,
+} from "@/server/mock/runtime";
+import { loadOwnedSession, MockRuleError } from "@/server/mock/service";
+import { timedSections } from "@/config/exams";
+
+export const dynamic = "force-dynamic";
+
+function error(message: string, status: number) {
+  return NextResponse.json(
+    { code: "AUDIO_FORBIDDEN", message },
+    { status, headers: noStoreHeaders() },
+  );
+}
+
+export async function GET(
+  _request: Request,
+  context: { params: Promise<{ questionId: string }> },
+) {
+  try {
+    const store = mockStoreOrThrow();
+    if (!store) return error("Audio simulasi belum tersedia", 503);
+    const jar = await cookies();
+    const ownerId = jar.get(MOCK_OWNER_COOKIE)?.value;
+    const sessionId = jar.get(MOCK_SESSION_COOKIE)?.value;
+    if (!ownerId || !sessionId) return error("Sesi tidak ditemukan", 404);
+    const { questionId } = await context.params;
+    const existing = await store.get(sessionId);
+    if (!existing) return error("Sesi tidak ditemukan", 404);
+    const content = await loadMockContent(existing.exam);
+    const session = await loadOwnedSession(store, content, ownerId, sessionId, mockServerNow());
+    if (session.status !== "active") return error("Sesi sudah dikumpulkan", 409);
+    const section = timedSections[session.exam][session.activeSectionIndex];
+    const question = content.questions.find((item) => item.id === questionId);
+    const questionIndex = session.questionIds.indexOf(questionId);
+    const linear = section && section.canGoBackward === false && section.canSkip === false;
+    if (!section || !question || question.timedSection !== section.id || (linear && questionIndex !== session.currentQuestionIndex)) {
+      return error("Audio bukan bagian aktif", 403);
+    }
+    const plays = session.audioPlays[questionId] ?? 0;
+    const limit = section.maxAudioPlays ?? 2;
+    if (plays < 1 || plays > limit) return error("Izin putar audio tidak tersedia", 403);
+    const audioSrc = question.audioSegments.find((segment) => segment.audioSrc)?.audioSrc;
+    if (!audioSrc?.startsWith("/media/mock/")) return error("Audio tidak ditemukan", 404);
+    const root = path.resolve(process.cwd(), "private");
+    const filename = path.resolve(root, audioSrc.slice(1));
+    if (!filename.startsWith(`${root}${path.sep}`)) return error("Audio tidak ditemukan", 404);
+    const bytes = await readFile(filename);
+    return new NextResponse(new Uint8Array(bytes), {
+      headers: {
+        ...noStoreHeaders(),
+        "Content-Type": "audio/wav",
+        "Content-Length": String(bytes.byteLength),
+        "X-Content-Type-Options": "nosniff",
+      },
+    });
+  } catch (cause) {
+    if (cause instanceof MockRuleError) return error(cause.message, cause.status);
+    return error("Audio tidak bisa dibuka", 404);
+  }
+}

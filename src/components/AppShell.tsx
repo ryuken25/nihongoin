@@ -3,9 +3,11 @@
 import { BookOpen, ClipboardList, Dumbbell, UserRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import { useGuest } from "@/components/GuestProvider";
+import { useAccount } from "@/components/AccountProvider";
+import { Button } from "@/components/Button";
 import { brand } from "@/config/brand";
 import { EXAM_IDS, EXAM_INFO, type ExamId } from "@/config/exams";
 import { cn } from "@/lib/cn";
@@ -21,6 +23,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const { state, loading, updateGuest } = useGuest();
+  const { user, capabilities, loading: accountLoading } = useAccount();
+  const [accountPromptOpen, setAccountPromptOpen] = useState(false);
   const complete = state.onboarding.step === "complete";
   const productionExamNotice = process.env.NODE_ENV === "production" && pathname.startsWith("/ujian");
 
@@ -29,6 +33,16 @@ export function AppShell({ children }: { children: ReactNode }) {
       router.replace("/");
     }
   }, [complete, loading, productionExamNotice, router]);
+
+  const accountPromptEligible = !accountLoading && !user && !state.accountPromptSeen && state.completedSessions.length >= 3 && (capabilities.email || capabilities.google);
+  useEffect(() => {
+    if (!accountPromptEligible) return;
+    const timer = window.setTimeout(() => {
+      setAccountPromptOpen(true);
+      updateGuest((current) => current.accountPromptSeen ? current : { ...current, accountPromptSeen: true });
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [accountPromptEligible, updateGuest]);
 
   if ((loading || !complete) && !productionExamNotice) {
     return <p className="mx-auto max-w-xl px-4 py-10 text-ink/70">Memuat progres…</p>;
@@ -50,7 +64,10 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Link href="/belajar" className="inline-flex min-h-11 items-center font-display text-xl font-bold text-action">{brand.name}</Link>
         </div>
       </header>
-      <div className="mx-auto w-full max-w-3xl min-w-0 flex-1 px-4 py-6 pb-8">{children}</div>
+      <div className="mx-auto w-full max-w-3xl min-w-0 flex-1 px-4 py-6 pb-8">
+        {accountPromptOpen && !user ? <aside aria-label="Simpan progres ke akun" className="mb-5 rounded-[10px] border border-line bg-surface p-4"><h2 className="font-display text-lg font-bold">Simpan progres di akun?</h2><p className="mt-1 text-sm text-ink/70">Kamu sudah menyelesaikan 3 sesi. Akun membantu memindahkan progres ke perangkat lain.</p><div className="mt-3 flex flex-wrap gap-2"><Button onClick={() => router.push("/masuk")}>Simpan progres ke akun</Button><Button variant="ghost" onClick={() => setAccountPromptOpen(false)}>Nanti saja</Button></div></aside> : null}
+        {children}
+      </div>
       <nav aria-label="Navigasi utama" className="sticky bottom-0 z-20 border-t border-line bg-surface">
         <div className="mx-auto grid w-full max-w-3xl grid-cols-4">
           {tabs.map((tab) => {

@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
+import { assertSameOrigin, HttpError } from "@/server/http";
 import {
   MOCK_OWNER_COOKIE,
   MOCK_SESSION_COOKIE,
@@ -32,6 +33,9 @@ function json(body: unknown, status = 200) {
 }
 
 function errorResponse(error: unknown) {
+  if (error instanceof HttpError) {
+    return json({ code: error.code, message: error.message }, error.status);
+  }
   if (error instanceof MockRuleError) {
     return json({ code: error.code, message: error.message }, error.status);
   }
@@ -75,6 +79,7 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
+    assertSameOrigin(request);
     const store = mockStoreOrThrow();
     if (!store) return json({ code: "UNAVAILABLE", message: "Simulasi belum tersedia" }, 503);
     const body: unknown = await request.json();
@@ -105,6 +110,7 @@ export async function POST(request: Request) {
 
 export async function PATCH(request: Request) {
   try {
+    assertSameOrigin(request);
     const store = mockStoreOrThrow();
     if (!store) return json({ code: "UNAVAILABLE", message: "Simulasi belum tersedia" }, 503);
     const { ownerId, sessionId } = await identity();

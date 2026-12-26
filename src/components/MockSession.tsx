@@ -83,23 +83,24 @@ export function MockSession({ simulationAvailable }: { simulationAvailable: bool
 
   const activeClock = view?.sections[view.activeSectionIndex];
   const deadline = activeClock?.deadlineAt ?? null;
+  const historyId = view ? `mock-${view.exam}-${view.startedAt}` : "";
   useEffect(() => {
     if (!view || view.status !== "active" || deadline === null || now < deadline) return;
-    const key = `${view.sessionId}:${deadline}`;
+    const key = `${historyId}:${deadline}`;
     if (expiryRequest.current === key) return;
     expiryRequest.current = key;
     void refresh(true).finally(() => {
       if (expiryRequest.current === key) expiryRequest.current = null;
     });
-  }, [deadline, now, refresh, view]);
+  }, [deadline, historyId, now, refresh, view]);
 
   const result = view?.result;
   useEffect(() => {
-    if (!view || !result || state.mockHistory.some((entry) => entry.id === view.sessionId)) return;
-    updateGuest((current) => current.mockHistory.some((entry) => entry.id === view.sessionId) ? current : {
+    if (!view || !result || state.mockHistory.some((entry) => entry.id === historyId)) return;
+    updateGuest((current) => current.mockHistory.some((entry) => entry.id === historyId) ? current : {
       ...current,
       mockHistory: [...current.mockHistory, {
-        id: view.sessionId,
+        id: historyId,
         exam: view.exam,
         total: result.total,
         correct: result.correct,
@@ -109,7 +110,7 @@ export function MockSession({ simulationAvailable }: { simulationAvailable: bool
         sectionPercentages: result.scoringSections.map(({ id, label, percentage }) => ({ id, label, percentage })),
       }],
     });
-  }, [result, state.mockHistory, updateGuest, view]);
+  }, [historyId, result, state.mockHistory, updateGuest, view]);
 
   async function start() {
     setBusy(true);

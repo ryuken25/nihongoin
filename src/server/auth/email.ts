@@ -1,0 +1,173 @@
+import "server-only";
+
+import { appendFile, mkdir } from "node:fs/promises";
+import path from "node:path";
+import { createHmac, randomInt, randomUUID, timingSafeEqual } from "node:crypto";
+import { z } from "zod";
+
+import { brand } from "@/config/brand";
+import { HttpError } from "@/server/http";
+import { consumeRateLimit } from "@/server/security/rate-limit";
+import type { DbClient } from "@/server/db/types";
+import {
+  createAuthSession,
+  upsertEmailUser,
+  type UserRecord,
+} from "@/server/auth/accounts";
+
+export const EMAIL_CODE_DURATION_MS = 10 * 60 * 1000;
+export const EMAIL_CODE_MAX_ATTEMPTS = 5;
+export const EMAIL_REQUEST_LIMIT = 5;
+export const EMAIL_REQUEST_WINDOW_MS = 10 * 60 * 1000;
+
+export interface EmailMessage {
+  to: string;
+  subject: string;
+  text: string;
+}
+
+export interface EmailSender {
+  send(message: EmailMessage): Promise<void>;
+}
+
+export class DevelopmentEmailSender implements EmailSender {
+  constructor(private readonly logFile = process.env.AUTH_DEV_LOG_FILE) {
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("Pengirim email development tidak boleh aktif di production");
+    }
+  }
+
+  async send(message: EmailMessage): Promise<void> {
+    const code = /Kode masuk: (\d{6})/.exec(message.text)?.[1] ?? "??????";
+    const line = `[development-email] to=${message.to} code=${code}\n`;
+    console.info(line.trim());
+    if (this.logFile) {
+      const filename = path.basename(this.logFile);
+      if (filename !== this.logFile || filename === "." || filename === "..") {
+        throw new Error("Log email harus berupa nama file");
+      }
+      const destination = path.join(process.cwd(), "test-results", filename);
+      await mkdir(path.dirname(destination), { recursive: true });
+      await appendFile(destination, line, "utf8");
+    }
+  }
+}
+
+export class WebhookEmailSender implements EmailSender {
+  constructor(private readonly url: string, private readonly token: string) {}
+
+  async send(message: EmailMessage): Promise<void> {
+    const response = await fetch(this.url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${this.token}` },
+      body: JSON.stringify(message),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!response.ok) throw new Error("Pengirim email menolak permintaan");
+  }
+}
+
+export const emailSchema = z.string().trim().toLowerCase().pipe(z.email().max(320));
+
+function codeHmac(secret: string, email: string, code: string): string {
+  return createHmac("sha256", secret).update(`${email}:${code}`).digest("hex");
+}
+
+function sameHash(left: string, right: string): boolean {
+  const a = Buffer.from(left, "hex");
+  const b = Buffer.from(right, "hex");
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
+export async function requestEmailCode(options: {
+  database: DbClient;
+  email: string;
+  ip: string;
+  secret: string;
+  sender: EmailSender;
+  now?: number;
+}): Promise<void> {
+  const now = options.now ?? Date.now();
+  const email = emailSchema.parse(options.email);
+  await consumeRateLimit(options.database, "email-request-ip", options.ip, 20, EMAIL_REQUEST_WINDOW_MS, now);
+  await consumeRateLimit(options.database, "email-request-address", email, EMAIL_REQUEST_LIMIT, EMAIL_REQUEST_WINDOW_MS, now);
+  const code = randomInt(0, 1_000_000).toString().padStart(6, "0");
+  const timestamp = new Date(now).toISOString();
+  await options.database.transaction(async (transaction) => {
+    await transaction.query(
+      "UPDATE email_login_codes SET consumed_at = $2 WHERE email = $1 AND consumed_at IS NULL",
+      [email, timestamp],
+    );
+    await transaction.query(
+      `INSERT INTO email_login_codes (id, user_id, email, code_hmac, expires_at, created_at)
+       VALUES ($1, (SELECT id FROM users WHERE email = $2), $2, $3, $4, $5)`,
+      [randomUUID(), email, codeHmac(options.secret, email, code), new Date(now + EMAIL_CODE_DURATION_MS).toISOString(), timestamp],
+    );
+  });
+  try {
+    await options.sender.send({
+      to: email,
+      subject: `Kode masuk ${brand.name}`,
+      text: `Kode masuk: ${code}\nKode berlaku 10 menit dan hanya bisa dipakai sekali.`,
+    });
+  } catch {
+    console.error("Kode email tidak dapat dikirim");
+  }
+}
+
+interface CodeRow {
+  id: string;
+  code_hmac: string;
+  attempts: number;
+  expires_at: string | Date;
+  consumed_at: string | Date | null;
+}
+
+export async function verifyEmailCode(options: {
+  database: DbClient;
+  email: string;
+  code: string;
+  ip: string;
+  secret: string;
+  now?: number;
+  previousToken?: string;
+}): Promise<{ user: UserRecord; token: string; expiresAt: string }> {
+  const now = options.now ?? Date.now();
+  const email = emailSchema.parse(options.email);
+  const code = z.string().regex(/^\d{6}$/).parse(options.code);
+  await consumeRateLimit(options.database, "email-verify-ip", options.ip, 30, EMAIL_REQUEST_WINDOW_MS, now);
+  const outcome = await options.database.transaction(async (transaction) => {
+    const rows = await transaction.query<CodeRow>(
+      `SELECT id, code_hmac, attempts, expires_at, consumed_at
+       FROM email_login_codes WHERE email = $1
+       ORDER BY created_at DESC LIMIT 1 FOR UPDATE`,
+      [email],
+    );
+    const record = rows[0];
+    if (!record) return { error: new HttpError(400, "CODE_INVALID", "Kode tidak valid") };
+    if (record.consumed_at) return { error: new HttpError(400, "CODE_USED", "Kode sudah dipakai") };
+    if (new Date(record.expires_at).getTime() <= now) {
+      return { error: new HttpError(400, "CODE_EXPIRED", "Kode sudah kedaluwarsa") };
+    }
+    if (record.attempts >= EMAIL_CODE_MAX_ATTEMPTS) {
+      return { error: new HttpError(429, "CODE_ATTEMPTS_EXCEEDED", "Percobaan kode sudah habis. Minta kode baru.") };
+    }
+    if (!sameHash(record.code_hmac, codeHmac(options.secret, email, code))) {
+      await transaction.query(
+        "UPDATE email_login_codes SET attempts = attempts + 1 WHERE id = $1",
+        [record.id],
+      );
+      return { error: new HttpError(400, "CODE_INVALID", "Kode tidak valid") };
+    }
+    const timestamp = new Date(now).toISOString();
+    const user = await upsertEmailUser(transaction, email, now);
+    await transaction.query(
+      "UPDATE email_login_codes SET consumed_at = $2, user_id = $3 WHERE id = $1 AND consumed_at IS NULL",
+      [record.id, timestamp, user.id],
+    );
+    const session = await createAuthSession(transaction, user.id, now, options.previousToken);
+    return { user, ...session };
+  });
+  if ("error" in outcome) throw outcome.error;
+  return outcome;
+}

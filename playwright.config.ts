@@ -27,5 +27,11 @@ export default defineConfig({
     url: "http://127.0.0.1:3100/dev/komponen",
     reuseExistingServer: true,
     timeout: 180000,
+    env: {
+      DB_CLIENT: "pglite",
+      AUTH_SECRET: "development-only-test-secret-32-characters",
+      EMAIL_MODE: "development",
+      AUTH_DEV_LOG_FILE: "development-email.log",
+    },
   },
 });

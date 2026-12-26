@@ -20,6 +20,16 @@ export interface SessionAnswer {
   correct: boolean;
 }
 
+export interface PracticeAttempt {
+  id: string;
+  sessionId: string;
+  questionId: string;
+  choiceIndex: number;
+  correct: boolean;
+  answeredAt: string;
+  localDate: string;
+}
+
 export interface ActiveSession {
   id: string;
   seed: string;
@@ -86,6 +96,8 @@ export interface GuestState {
   mockHistory: MockHistoryEntry[];
   savedQuestions: string[];
   reports: QuestionReport[];
+  practiceAttempts: PracticeAttempt[];
+  accountPromptSeen: boolean;
 }
 
 export function createDefaultGuestState(): GuestState {
@@ -110,6 +122,8 @@ export function createDefaultGuestState(): GuestState {
     mockHistory: [],
     savedQuestions: [],
     reports: [],
+    practiceAttempts: [],
+    accountPromptSeen: false,
   };
 }
 
@@ -139,5 +153,7 @@ export function normalizeGuestState(value: unknown): GuestState {
     mockHistory: candidate.mockHistory ?? [],
     savedQuestions: candidate.savedQuestions ?? [],
     reports: candidate.reports ?? [],
+    practiceAttempts: candidate.practiceAttempts ?? [],
+    accountPromptSeen: candidate.accountPromptSeen ?? false,
   };
 }

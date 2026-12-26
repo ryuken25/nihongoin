@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { brand } from "@/config/brand";
 import { GuestProvider } from "@/components/GuestProvider";
+import { AccountProvider } from "@/components/AccountProvider";
 import "./globals.css";
 
 const displayFont = M_PLUS_Rounded_1c({
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <body className="flex min-h-dvh flex-col">
         <GuestProvider>
+          <AccountProvider>
           <div className="flex min-h-dvh min-w-0 flex-1 flex-col">
             <main className="min-w-0 flex-1">{children}</main>
             <footer className="border-t border-line bg-surface py-5 text-sm text-ink/70">
@@ -55,9 +57,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                   </a>
                   .
                 </p>
+                <nav aria-label="Informasi" className="flex flex-wrap gap-x-5"><a href="/tentang" className="inline-flex min-h-11 items-center text-action underline">Tentang</a><a href="/privasi" className="inline-flex min-h-11 items-center text-action underline">Privasi</a></nav>
               </div>
             </footer>
           </div>
+          </AccountProvider>
         </GuestProvider>
       </body>
     </html>

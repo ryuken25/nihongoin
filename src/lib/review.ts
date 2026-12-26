@@ -33,6 +33,7 @@ export function scheduleReview(
   previous: ReviewRecord | undefined,
   correct: boolean,
   now: Date,
+  localDate = toLocalDateKey(now),
 ): ReviewRecord | null {
   if (correct && !previous) {
     return null;
@@ -45,7 +46,7 @@ export function scheduleReview(
 
   return {
     stage,
-    dueDate: addDaysToDateKey(toLocalDateKey(now), interval),
+    dueDate: addDaysToDateKey(localDate, interval),
     lastResult: correct ? "correct" : "wrong",
     correctCount: (previous?.correctCount ?? 0) + (correct ? 1 : 0),
     wrongCount: (previous?.wrongCount ?? 0) + (correct ? 0 : 1),

@@ -92,7 +92,6 @@ export interface MockResult {
 }
 
 export interface PublicMockSession {
-  sessionId: string;
   exam: ExamId;
   status: "active" | "submitted";
   startedAt: number;

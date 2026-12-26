@@ -6,6 +6,9 @@ import { questionSchema, type Question } from "@/content/schema";
 import { assertSafePreSubmission, scanMockSecretMarkers } from "../../scripts/mock-secret-scan";
 import { finishFirstPractice, startBasicOnboarding } from "./helpers";
 
+// APIRequestContext tidak menambahkan Origin otomatis seperti fetch di browser.
+test.use({ extraHTTPHeaders: { Origin: "http://127.0.0.1:3100" } });
+
 const questions = (["n5", "jft"] as const).flatMap((exam) => {
   const raw: unknown = JSON.parse(readFileSync(path.join(process.cwd(), "content", "mock", exam, "questions.json"), "utf8"));
   return (raw as unknown[]).map((item) => questionSchema.parse(item));

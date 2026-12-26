@@ -121,6 +121,7 @@ export function PracticeSession({ questions, stimuli }: PracticeSessionProps) {
         </Genkouyoushi>
         <section className="w-full rounded-[10px] border border-line bg-surface p-4"><h2 className="font-display text-lg font-bold">Bagian yang perlu dilatih</h2>{resultWrongTypes.length > 0 ? <ul className="mt-2 list-disc pl-5 text-ink/75">{resultWrongTypes.map((label) => <li key={label}>{label}</li>)}</ul> : <p className="mt-2 text-sm text-ink/70">Tidak ada bagian yang perlu dilatih dari sesi ini.</p>}</section>
         <p className="text-sm text-ink/70">Ini hasil soal latihan, bukan nilai resmi atau prediksi kelulusan.</p>
+        <SaveStatus />
         <Button size="lg" onClick={() => router.push("/belajar")}>Kembali ke Belajar</Button>
       </div>
     );
@@ -154,8 +155,18 @@ export function PracticeSession({ questions, stimuli }: PracticeSessionProps) {
       const reviews = { ...current.reviews };
       if (review) reviews[question.id] = review;
       const previousActivity = current.activity[today] ?? { answered: 0, correct: 0, minutes: 0 };
+      const attemptId = `${session.id}:${question.id}`;
       return {
         ...current,
+        practiceAttempts: current.practiceAttempts.some((attempt) => attempt.id === attemptId) ? current.practiceAttempts : [...current.practiceAttempts, {
+          id: attemptId,
+          sessionId: session.id,
+          questionId: question.id,
+          choiceIndex: selected,
+          correct,
+          answeredAt: now.toISOString(),
+          localDate: today,
+        }],
         activeSession: { ...current.activeSession, answers: { ...current.activeSession.answers, [question.id]: { choiceIndex: selected, correct } } },
         reviews,
         lastAnsweredAt: { ...current.lastAnsweredAt, [question.id]: now.toISOString() },
@@ -163,6 +174,17 @@ export function PracticeSession({ questions, stimuli }: PracticeSessionProps) {
       };
     });
     setInteraction({ questionId: question.id, choiceIndex: selected, checked: true });
+  }
+
+  function reportQuestion() {
+    if (!question) return;
+    const createdAt = new Date().toISOString();
+    updateGuest((current) => current.reports.some((report) => report.questionId === question.id) ? current : { ...current, reports: [...current.reports, { questionId: question.id, createdAt }] });
+    void fetch("/api/reports", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ questionId: question.id, createdAt }),
+    }).catch(() => undefined);
   }
 
   function nextQuestion() {
@@ -223,7 +245,7 @@ export function PracticeSession({ questions, stimuli }: PracticeSessionProps) {
           <div><h3 className="font-medium">Alasan</h3><p className="mt-1 text-sm text-ink/75">{question.explanation}</p></div>
           <details className="border-t border-line pt-3"><summary className="min-h-11 cursor-pointer py-2 text-sm font-medium text-action">Kenapa pilihan lain salah</summary><ul className="flex flex-col gap-3 pt-2">{question.whyWrong.map((entry) => <li key={entry.choiceIndex} className="text-sm text-ink/75"><span className="font-medium text-ink">{entry.choiceIndex + 1}. <Furigana text={question.choices[entry.choiceIndex]?.text ?? ""} enabled={state.settings.furigana} /></span><p className="mt-1">{entry.reason}</p></li>)}</ul></details>
           {question.audioSegments.length > 0 ? <details className="border-t border-line pt-3"><summary className="min-h-11 cursor-pointer py-2 text-sm font-medium text-action">Transkrip dan bacaan audio</summary><div className="flex flex-col gap-3 pt-2">{question.audioSegments.map((segment, index) => <div key={index}><p className="text-sm font-medium">{PEMERAN[segment.speaker].name}</p><p lang="ja" className="mt-1 text-sm text-ink/75">{segment.reading}</p><p className="mt-1 text-sm"><Furigana text={segment.script} enabled={state.settings.furigana} /></p></div>)}</div></details> : null}
-          <Button variant="ghost" className="self-start px-0" disabled={reported} onClick={() => updateGuest((current) => current.reports.some((report) => report.questionId === question.id) ? current : { ...current, reports: [...current.reports, { questionId: question.id, createdAt: new Date().toISOString() }] })}><Flag aria-hidden size={18} />{reported ? "Laporan tersimpan" : "Laporkan soal ini"}</Button>
+          <Button variant="ghost" className="self-start px-0" disabled={reported} onClick={reportQuestion}><Flag aria-hidden size={18} />{reported ? "Laporan tersimpan" : "Laporkan soal ini"}</Button>
         </div>
       </BottomPanel>
     </div>

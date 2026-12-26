@@ -147,7 +147,7 @@ function publicQuestion(question: Question, questionIndex: number): PublicMockQu
       ? {
           speakers: question.audioSegments.map((segment) => segment.speaker),
           ...(question.audioSegments.find((segment) => segment.audioSrc)?.audioSrc
-            ? { audioSrc: question.audioSegments.find((segment) => segment.audioSrc)?.audioSrc }
+            ? { audioSrc: `/api/mock/audio/${encodeURIComponent(question.id)}` }
             : {}),
         }
       : null,
@@ -236,7 +236,6 @@ export function toPublicMockSession(
       .map(([id, answer]) => [id, answer.choiceIndex]),
   );
   return {
-    sessionId: session.id,
     exam: session.exam,
     status: session.status,
     startedAt: session.startedAt,
@@ -322,12 +321,13 @@ export async function loadOwnedSession(
   sessionId: string,
   now: number,
 ): Promise<MockSessionRecord> {
-  const session = await store.get(sessionId);
-  if (!session || session.ownerId !== ownerId) {
-    throw new MockRuleError("SESSION_NOT_FOUND", "Sesi tidak ditemukan", 404);
-  }
-  if (settle(session, content, now)) await store.put(session);
-  return session;
+  return store.transaction(sessionId, ownerId, async (session, save) => {
+    if (!session) {
+      throw new MockRuleError("SESSION_NOT_FOUND", "Sesi tidak ditemukan", 404);
+    }
+    if (settle(session, content, now)) await save(session);
+    return session;
+  });
 }
 
 export async function applyMockAction(
@@ -338,19 +338,20 @@ export async function applyMockAction(
   action: MockAction,
   now: number,
 ): Promise<MockSessionRecord> {
-  const before = await store.get(sessionId);
-  if (!before || before.ownerId !== ownerId) {
-    throw new MockRuleError("SESSION_NOT_FOUND", "Sesi tidak ditemukan", 404);
-  }
-  const wasExpired = before.status === "active" && now >= activeClock(before).deadlineAt;
-  const session = structuredClone(before);
-  if (settle(session, content, now)) await store.put(session);
-  if (wasExpired && action.type === "answer") {
-    throw new MockRuleError("LATE_ANSWER", "Waktu blok sudah habis. Jawaban telat ditolak.");
-  }
-  if (session.status !== "active") {
-    throw new MockRuleError("SESSION_FINISHED", "Simulasi sudah dikumpulkan");
-  }
+  try {
+    return await store.transaction(sessionId, ownerId, async (before, save) => {
+      if (!before) {
+        throw new MockRuleError("SESSION_NOT_FOUND", "Sesi tidak ditemukan", 404);
+      }
+      const wasExpired = before.status === "active" && now >= activeClock(before).deadlineAt;
+      const session = structuredClone(before);
+      if (settle(session, content, now)) await save(session);
+      if (wasExpired && action.type === "answer") {
+        throw new MockRuleError("LATE_ANSWER", "Waktu blok sudah habis. Jawaban telat ditolak.");
+      }
+      if (session.status !== "active") {
+        throw new MockRuleError("SESSION_FINISHED", "Simulasi sudah dikumpulkan");
+      }
 
   const questions = questionFor(session, content);
   const section = timedSections[session.exam][session.activeSectionIndex];
@@ -475,6 +476,15 @@ export async function applyMockAction(
   if (now >= clock.deadlineAt) {
     throw new MockRuleError("LATE_ANSWER", "Waktu blok sudah habis");
   }
-  await store.put(session);
-  return session;
+      await save(session);
+      return session;
+    });
+  } catch (error) {
+    // Transaksi yang menolak aksi akan rollback. Perpindahan blok karena waktu
+    // tetap diselesaikan pada transaksi baru, sama seperti pembacaan sesi biasa.
+    if (error instanceof MockRuleError && error.code === "LATE_ANSWER") {
+      await loadOwnedSession(store, content, ownerId, sessionId, now);
+    }
+    throw error;
+  }
 }

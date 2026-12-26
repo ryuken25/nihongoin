@@ -7,6 +7,7 @@ import { useState } from "react";
 import { Button } from "@/components/Button";
 import { Lulu } from "@/components/Lulu";
 import { useGuest } from "@/components/GuestProvider";
+import { useAccount } from "@/components/AccountProvider";
 import { brand } from "@/config/brand";
 import { EXAM_IDS, EXAM_INFO, type ExamId } from "@/config/exams";
 import {
@@ -25,6 +26,7 @@ const examChoices: Array<{ id: ExamId | "unknown"; label: string }> = [
 export function Onboarding({ questions }: { questions: Question[] }) {
   const router = useRouter();
   const { state, updateGuest } = useGuest();
+  const { capabilities, loading: accountLoading, user } = useAccount();
   const [notice, setNotice] = useState<string | null>(null);
   const { onboarding, activeSession } = state;
   const step = onboarding.step;
@@ -152,6 +154,7 @@ export function Onboarding({ questions }: { questions: Question[] }) {
           <Button size="lg" onClick={() => updateGuest((current) => ({ ...current, onboarding: { ...current.onboarding, step: "exam" } }))}>
             Mulai belajar <ArrowRight aria-hidden size={20} />
           </Button>
+          {!accountLoading && !user && (capabilities.email || capabilities.google) ? <Button variant="secondary" onClick={() => router.push("/masuk")}>Aku sudah punya akun</Button> : null}
         </>
       ) : null}
 
