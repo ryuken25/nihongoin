@@ -5,6 +5,7 @@ import { loadPracticeContent } from "@/content/practice-reader";
 import { questionSchema, type Question } from "@/content/schema";
 import {
   buildLevelSession,
+  isQuestionReadyForSession,
   buildRandomSession,
   createSessionRetryState,
   recordStorySessionAnswer,
@@ -90,7 +91,7 @@ describe("penyusun sesi bercerita", () => {
     expect(first.questionIds).toEqual(repeated.questionIds);
     expect(first.taughtQuestionIds).toHaveLength(10);
     expect(first.reviewQuestionIds).toHaveLength(0);
-    expect(first.questions.some((question) => question.type === "listening_quick_response")).toBe(false);
+    expect(first.questions.every(isQuestionReadyForSession)).toBe(true);
     expect(new Set(first.questions.map((question) => question.type)).size).toBeGreaterThanOrEqual(4);
     expect(first.questions[0]?.difficulty).toBe(Math.min(...first.questions.map((question) => question.difficulty)));
     expectTypeRunsAtMostTwo(first.questions);

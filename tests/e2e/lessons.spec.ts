@@ -149,6 +149,16 @@ async function finishPlannedSession(page: Page, options: { firstWrong?: boolean;
   return { firstId, answers };
 }
 
+test("kartu materi berikutnya selalu mulai dari atas", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openLevel(page);
+  await page.getByRole("button", { name: "Baca materi dulu" }).click();
+  await expectMaterialReady(page);
+  await page.getByRole("button", { name: "Lanjut", exact: true }).click();
+  await expect(page.getByRole("heading", { name: lesson.cards[1]!.title, exact: true })).toBeFocused();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
+
 test("membaca seluruh kartu, menyelesaikan latihan, dan mendapat stempel", async ({ page }) => {
   test.setTimeout(120000);
   await openLevel(page);

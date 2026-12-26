@@ -36,7 +36,11 @@ describe("format ringan", () => {
   });
 
   it("tidak membuat aktivitas dengar sebelum audio tersedia", () => {
-    expect(buildListenChooseActivities(questions)).toEqual([]);
+    const silent = questions.map((question) => ({
+      ...question,
+      audioSegments: question.audioSegments.map((segment) => ({ ...segment, audioSrc: undefined })),
+    }));
+    expect(buildListenChooseActivities(silent)).toEqual([]);
     const source = questions.find((question) => question.type === "listening_quick_response")!;
     const ready = questionSchema.parse({
       ...source,

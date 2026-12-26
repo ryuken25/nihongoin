@@ -25,7 +25,8 @@ export function LessonReader({ lesson, questions }: { lesson: LessonLevel; quest
 
   useEffect(() => {
     if (previousIndex.current !== null && previousIndex.current !== cardIndex) {
-      headingRef.current?.focus();
+      headingRef.current?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
     previousIndex.current = cardIndex;
   }, [cardIndex]);

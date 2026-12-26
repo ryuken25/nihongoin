@@ -85,8 +85,12 @@ describe("materi konbini", () => {
     const listening = questions.filter((question) => question.type === "listening_quick_response");
     expect(listening).toHaveLength(2);
     for (const question of listening) {
-      expect(question.audioSegments.every((segment) => !segment.audioSrc)).toBe(true);
-      expect(isQuestionReadyForSession(question)).toBe(false);
+      expect(isQuestionReadyForSession(question)).toBe(true);
+      const silent = {
+        ...question,
+        audioSegments: question.audioSegments.map((segment) => ({ ...segment, audioSrc: undefined })),
+      };
+      expect(isQuestionReadyForSession(silent)).toBe(false);
     }
   });
 });

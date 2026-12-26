@@ -616,13 +616,14 @@
     ],
     "difficulty": 1,
     "version": 2,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "text",
     "audioSegments": [
       {
         "speaker": "tanaka",
         "script": "ふくろはいりますか。",
-        "reading": "ふくろはいりますか。"
+        "reading": "ふくろはいりますか。",
+        "audioSrc": "/media/n5/n5-konbini-009.mp3"
       }
     ],
     "review": {
@@ -684,13 +685,14 @@
     ],
     "difficulty": 1,
     "version": 2,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "text",
     "audioSegments": [
       {
         "speaker": "tanaka",
         "script": "おはしはいりますか。",
-        "reading": "おはしはいりますか。"
+        "reading": "おはしはいりますか。",
+        "audioSrc": "/media/n5/n5-konbini-010.mp3"
       }
     ],
     "review": {

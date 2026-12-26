@@ -28,7 +28,7 @@ export function PracticeAudio({ segments, framed = true }: { segments: AudioSegm
       <div className="flex flex-wrap gap-3">
         {speakers.map((speaker) => {
           const person = PEMERAN[speaker];
-          return <div key={speaker} className="flex items-center gap-2"><SpeakerPortrait id={speaker} /><div><p className="text-sm font-medium">{person.name}</p><p className="text-xs text-ink/65">{person.role}</p></div></div>;
+          return <div key={speaker} className="flex items-center gap-2"><SpeakerPortrait id={speaker} /><p className="text-sm font-medium">{person.name}</p></div>;
         })}
       </div>
       <audio ref={audioRef} src={audioSrc} preload="auto" className="hidden" aria-hidden="true" />
