@@ -17,6 +17,7 @@ import {
   type ExamId,
   type QuestionType,
 } from "@/config/exams";
+import { getQuestionInstruction } from "@/config/question-instructions";
 import { PEMERAN } from "@/config/pemeran";
 import { checkSentenceOrdering } from "@/lib/sentence-ordering";
 import { stripFurigana } from "@/lib/furigana";
@@ -625,11 +626,15 @@ export function checkContentRoot(
       options.publicDir,
       issues,
     );
-    if (item.question.exam === "jft" && !isLikelyIndonesianJftPrompt(item.question.prompt)) {
+    if (
+      item.question.exam === "jft" &&
+      getQuestionInstruction(item.question.type, "id") === null &&
+      !isLikelyIndonesianJftPrompt(item.question.prompt)
+    ) {
       warnings.push({
         code: "PROMPT_JFT_BUKAN_INDONESIA",
         file: item.file,
-        message: `Prompt ${item.question.id} belum memiliki perintah atau pertanyaan berbahasa Indonesia`,
+        message: `Prompt ${item.question.id} harus berbahasa Indonesia karena ${item.question.type} tidak memiliki perintah Indonesia di config`,
       });
     }
     const tolerance = stimulusLengthTolerance(item.question.exam, item.question.type);

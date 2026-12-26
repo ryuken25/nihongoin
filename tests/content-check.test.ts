@@ -137,16 +137,40 @@ describe("pemeriksa konten", () => {
     }
   });
 
-  it("memperingatkan prompt JFT Jepang tanpa menggagalkan konten", () => {
+  it("hanya memperingatkan prompt JFT non-Indonesia untuk tipe tanpa perintah di config", () => {
     expect(isLikelyIndonesianJftPrompt("Pilih arti 「{早|はや}い」.")).toBe(true);
     expect(isLikelyIndonesianJftPrompt("Ａ「こんにちは」 Apa respons yang tepat?")).toBe(true);
     expect(isLikelyIndonesianJftPrompt("「{早|はや}い」の{反対|はんたい}の{意味|いみ}はどれですか。")).toBe(false);
-    if (existsSync(path.join(contentRoot, "mock", "jft"))) {
-      const result = checkContentRoot(contentRoot, { publicDir, requireQuota: false });
-      expect(result.issues).toEqual([]);
-      expect(result.warnings.some((warning) => warning.code === "PROMPT_JFT_BUKAN_INDONESIA")).toBe(true);
-    } else {
-      console.info("SKIP: content/mock tidak ada; peringatan prompt simulasi privat tidak diperiksa.");
+
+    const result = checkContentRoot(validRoot, { publicDir, requireQuota: false });
+    expect(result.issues).toEqual([]);
+    const warnings = result.warnings.filter(
+      (warning) => warning.code === "PROMPT_JFT_BUKAN_INDONESIA",
+    );
+    expect(warnings.map((warning) => warning.file)).toEqual([
+      "practice/jft/audio.json",
+    ]);
+
+    const fixtureRoot = mkdtempSync(path.join(tmpdir(), "nihongoin-prompt-jft-"));
+    try {
+      cpSync(validRoot, fixtureRoot, { recursive: true });
+      const questionPath = path.join(fixtureRoot, "practice", "jft", "audio.json");
+      const question = JSON.parse(readFileSync(questionPath, "utf8")) as { prompt: string };
+      question.prompt = "Apa yang disampaikan dalam pengumuman?";
+      writeFileSync(questionPath, `${JSON.stringify(question, null, 2)}\n`);
+
+      const indonesianResult = checkContentRoot(fixtureRoot, {
+        publicDir,
+        requireQuota: false,
+      });
+      expect(indonesianResult.issues).toEqual([]);
+      expect(
+        indonesianResult.warnings.some(
+          (warning) => warning.code === "PROMPT_JFT_BUKAN_INDONESIA",
+        ),
+      ).toBe(false);
+    } finally {
+      rmSync(fixtureRoot, { recursive: true, force: true });
     }
   });
 

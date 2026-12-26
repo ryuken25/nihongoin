@@ -1,0 +1,867 @@
+[
+  {
+    "kind": "stimulus",
+    "id": "jft-stim-001",
+    "exam": "jft",
+    "title": "Kosakata dan kanji kehidupan sehari-hari",
+    "text": "{日本|にほん}での{生活|せいかつ}でよく{使|つか}うことばと{漢字|かんじ}の{練習|れんしゅう}です。",
+    "translation": "Latihan kosakata dan kanji yang sering dipakai dalam kehidupan sehari-hari di Jepang.",
+    "version": 1,
+    "status": "draft"
+  },
+  {
+    "id": "jft-wm-001",
+    "exam": "jft",
+    "type": "jft_word_meaning",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-01-kosakata-kanji",
+    "order": 1,
+    "prompt": "クリニックで、{先生|せんせい}に[[かいふく]]の{具合|ぐあい}を{聞|き}かれました。",
+    "choices": [
+      {
+        "text": "pemeriksaan"
+      },
+      {
+        "text": "pemulihan"
+      },
+      {
+        "text": "resep"
+      },
+      {
+        "text": "gejala"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Di klinik, dokter menanyakan kondisi pemulihan saya.",
+    "explanation": "Di sini かいふく berarti pemulihan setelah sakit. Dokter ingin tahu apakah kondisimu sudah membaik.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pemeriksaan berarti しんさつ, sedangkan かいふく adalah proses kembali sehat."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Resep berarti しょほうせん, bukan kondisi yang membaik setelah sakit."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Gejala berarti しょうじょう, yaitu tanda sakit yang dialami pasien."
+      }
+    ],
+    "evidence": "先生に回復の具合を聞かれました menunjukkan dokter menanyakan proses pemulihan pasien.",
+    "tags": [
+      "jft",
+      "latihan",
+      "kosakata",
+      "klinik"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:28:27.269Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-wm-002",
+    "exam": "jft",
+    "type": "jft_word_meaning",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-01-kosakata-kanji",
+    "order": 2,
+    "prompt": "この{地域|ちいき}では、[[かいしゅう]]{日|び}の{朝|あさ}にゴミを{出|だ}します。",
+    "choices": [
+      {
+        "text": "pemilahan"
+      },
+      {
+        "text": "pembakaran"
+      },
+      {
+        "text": "daur ulang"
+      },
+      {
+        "text": "pengambilan"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Di wilayah ini, sampah dikeluarkan pada pagi hari pengambilan.",
+    "explanation": "かいしゅう berarti pengambilan sampah oleh petugas. 回収日 dibaca かいしゅうび, yaitu hari sampah diambil.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pemilahan berarti memisahkan sampah menurut jenisnya, bukan mengambilnya dari tempat pengumpulan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pembakaran berarti memusnahkan sampah dengan dibakar, bukan kegiatan petugas pada hari pengambilan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Daur ulang berarti mengolah sampah agar bisa dipakai lagi, bukan mengumpulkannya dari rumah."
+      }
+    ],
+    "evidence": "回収日 adalah hari pengambilan sampah, bukan hari pemilahan atau pengolahannya.",
+    "tags": [
+      "jft",
+      "latihan",
+      "kosakata",
+      "sampah"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:28:27.269Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-wm-003",
+    "exam": "jft",
+    "type": "jft_word_meaning",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-01-kosakata-kanji",
+    "order": 3,
+    "prompt": "{住民票|じゅうみんひょう}の[[もうしこみ]]は、{市役所|しやくしょ}の{窓口|まどぐち}でできます。",
+    "choices": [
+      {
+        "text": "pengajuan"
+      },
+      {
+        "text": "pembatalan"
+      },
+      {
+        "text": "perpanjangan"
+      },
+      {
+        "text": "pencarian"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Pengajuan surat keterangan domisili dapat dilakukan di loket balai kota.",
+    "explanation": "もうしこみ berarti pengajuan atau pendaftaran untuk mendapatkan layanan. Di sini kamu mengajukan surat domisili di loket.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Pembatalan berarti menghentikan pengajuan atau layanan, bukan meminta layanan baru."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Perpanjangan berarti memperbarui masa berlaku sesuatu, bukan mengajukan penerbitan surat."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pencarian berarti mencari sesuatu, sedangkan もうしこみ adalah permintaan resmi untuk layanan."
+      }
+    ],
+    "evidence": "住民票の申し込み adalah pengajuan surat keterangan domisili kepada pemerintah kota.",
+    "tags": [
+      "jft",
+      "latihan",
+      "kosakata",
+      "kantor-kota"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:28:27.269Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-wm-004",
+    "exam": "jft",
+    "type": "jft_word_meaning",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-01-kosakata-kanji",
+    "order": 4,
+    "prompt": "この{店|みせ}では、[[レジ]]の{前|まえ}に{並|なら}んでください。",
+    "choices": [
+      {
+        "text": "rak barang"
+      },
+      {
+        "text": "pintu keluar"
+      },
+      {
+        "text": "kasir"
+      },
+      {
+        "text": "ruang ganti"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Di toko ini, silakan antre di depan kasir.",
+    "explanation": "レジ adalah kasir, tempat kamu membayar belanjaan. Antreannya dibuat di depan tempat itu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Rak barang berarti tempat menyusun produk di toko, bukan tempat membayar."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pintu keluar berarti jalan untuk meninggalkan toko, bukan tempat antre untuk membayar."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Ruang ganti berarti tempat mencoba pakaian, bukan kasir."
+      }
+    ],
+    "evidence": "レジの前に並ぶ berarti antre di depan kasir untuk membayar.",
+    "tags": [
+      "jft",
+      "latihan",
+      "kosakata",
+      "toko"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:28:27.269Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-wu-001",
+    "exam": "jft",
+    "type": "jft_word_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-01-kosakata-kanji",
+    "order": 5,
+    "prompt": "{部長|ぶちょう}が{必要|ひつよう}としているので、コピーした{資料|しりょう}を{部長|ぶちょう}に＿＿＿。",
+    "choices": [
+      {
+        "text": "{借|か}ります"
+      },
+      {
+        "text": "もらいます"
+      },
+      {
+        "text": "わたします"
+      },
+      {
+        "text": "いただきます"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Karena kepala bagian membutuhkannya, saya menyerahkan dokumen yang sudah difotokopi kepada kepala bagian.",
+    "explanation": "わたします berarti menyerahkan sesuatu kepada seseorang. Orang yang menerima ditandai に, jadi 部長にわたします pas.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "借ります berarti meminjam dari kepala bagian, padahal dialah yang sedang membutuhkan dokumen itu."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "もらいます berarti menerima dari kepala bagian, jadi arah pemberiannya terbalik."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "いただきます juga berarti menerima dari kepala bagian, bukan menyerahkan dokumen yang dia butuhkan."
+      }
+    ],
+    "evidence": "資料を部長に渡します adalah pola alami untuk menyerahkan dokumen kepada kepala bagian yang membutuhkannya.",
+    "tags": [
+      "jft",
+      "latihan",
+      "penggunaan-kata",
+      "kantor"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:28:27.269Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-wu-002",
+    "exam": "jft",
+    "type": "jft_word_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-01-kosakata-kanji",
+    "order": 6,
+    "prompt": "{終電|しゅうでん}に＿＿＿ように、{駅|えき}へ{急|いそ}ぎました。",
+    "choices": [
+      {
+        "text": "まにあう"
+      },
+      {
+        "text": "のりおくれる"
+      },
+      {
+        "text": "おりる"
+      },
+      {
+        "text": "とまる"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Saya bergegas ke stasiun supaya sempat naik kereta terakhir.",
+    "explanation": "まにあう berarti sempat sebelum terlambat. 終電に間に合う berarti masih bisa naik kereta terakhir.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "のりおくれる berarti ketinggalan kereta, padahal bergegas dilakukan agar sempat naik."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "おりる berarti turun dari kereta, sedangkan orang yang baru menuju stasiun belum berada di kereta terakhir itu."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "とまる berarti berhenti, dan 終電にとまる tidak berarti sempat naik kereta terakhir."
+      }
+    ],
+    "evidence": "終電に間に合うように急ぐ berarti bergegas agar tidak terlambat naik kereta terakhir.",
+    "tags": [
+      "jft",
+      "latihan",
+      "penggunaan-kata",
+      "kereta"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:28:27.269Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-wu-003",
+    "exam": "jft",
+    "type": "jft_word_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-01-kosakata-kanji",
+    "order": 7,
+    "prompt": "{銀行|ぎんこう}の{口座|こうざ}を{持|も}っていないので、{新|あたら}しい{口座|こうざ}を＿＿＿、キャッシュカードを{作|つく}りました。",
+    "choices": [
+      {
+        "text": "しめて"
+      },
+      {
+        "text": "なくして"
+      },
+      {
+        "text": "かえて"
+      },
+      {
+        "text": "ひらいて"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Karena belum punya rekening bank, saya membuka rekening baru, lalu membuat kartu ATM.",
+    "explanation": "口座をひらく adalah pasangan yang dipakai untuk membuka rekening. Setelah itu, bank bisa membuatkan kartu ATM.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "しめて berarti menutup rekening, padahal pembicara belum punya rekening."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "なくして berarti menghilangkan, sedangkan rekening bukan benda yang bisa hilang."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "かえて berarti mengganti rekening lama, padahal pembicara belum punya rekening."
+      }
+    ],
+    "evidence": "口座を開く adalah ungkapan baku untuk membuka rekening bank.",
+    "tags": [
+      "jft",
+      "latihan",
+      "penggunaan-kata",
+      "bank"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:28:27.269Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-wu-004",
+    "exam": "jft",
+    "type": "jft_word_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-01-kosakata-kanji",
+    "order": 8,
+    "prompt": "{店員|てんいん}に「すみません、お{水|みず}をもう{一杯|いっぱい}＿＿＿」と{頼|たの}みました。",
+    "choices": [
+      {
+        "text": "さしあげます"
+      },
+      {
+        "text": "ください"
+      },
+      {
+        "text": "あげます"
+      },
+      {
+        "text": "かします"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Saya meminta satu gelas air lagi kepada pelayan.",
+    "explanation": "ください dipakai untuk meminta sesuatu. Di sini kamu meminta satu gelas air lagi kepada pelayan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "さしあげます berarti memberi kepada orang lain dengan sopan, bukan meminta air untuk diri sendiri."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "あげます berarti memberi, sedangkan pembicara sedang meminta tambahan air."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "かします berarti meminjamkan, bukan meminta pelayan memberikan air."
+      }
+    ],
+    "evidence": "お水をもう一杯ください adalah permintaan alami untuk satu gelas air lagi.",
+    "tags": [
+      "jft",
+      "latihan",
+      "penggunaan-kata",
+      "restoran"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:28:27.269Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-kr-001",
+    "exam": "jft",
+    "type": "jft_kanji_reading",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-01-kosakata-kanji",
+    "order": 9,
+    "prompt": "{風邪|かぜ}の{薬|くすり}をもらいに、[[薬局]]へ{行|い}きます。",
+    "choices": [
+      {
+        "text": "やっきょく"
+      },
+      {
+        "text": "やくきょく"
+      },
+      {
+        "text": "やっきょうく"
+      },
+      {
+        "text": "やきょく"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Saya pergi ke apotek untuk mengambil obat flu.",
+    "explanation": "薬局 dibaca やっきょく. Bunyi やっ memakai っ kecil dan きょく tidak punya う di belakang.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "薬 di sini dibaca やっ dengan っ kecil, bukan やく."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "局 dibaca きょく tanpa う, bukan きょうく."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Bunyi awalnya harus やっ, jadi っ kecil tidak boleh dihilangkan."
+      }
+    ],
+    "evidence": "薬局 dibaca やっきょく dan berarti apotek.",
+    "tags": [
+      "jft",
+      "latihan",
+      "bacaan-kanji",
+      "apotek"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:28:27.269Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-kr-002",
+    "exam": "jft",
+    "type": "jft_kanji_reading",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-01-kosakata-kanji",
+    "order": 10,
+    "prompt": "{来週|らいしゅう}の{日曜日|にちようび}は{妹|いもうと}の[[誕生日]]です。",
+    "choices": [
+      {
+        "text": "たんじょうばい"
+      },
+      {
+        "text": "たんじょび"
+      },
+      {
+        "text": "たんじょうび"
+      },
+      {
+        "text": "たんせいび"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Hari Minggu depan adalah ulang tahun adik perempuan saya.",
+    "explanation": "誕生日 dibaca たんじょうび. Bagian 誕生 dibaca たんじょう dan 日 berubah menjadi び.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "日 pada 誕生日 dibaca び, bukan ばい."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "じょう pada 誕生 berbunyi panjang, jadi う setelah じょ perlu ada."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "誕生 dibaca たんじょう, bukan たんせい."
+      }
+    ],
+    "evidence": "誕生日 dibaca たんじょうび dan berarti hari ulang tahun.",
+    "tags": [
+      "jft",
+      "latihan",
+      "bacaan-kanji",
+      "keluarga"
+    ],
+    "difficulty": 1,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:28:27.269Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-kr-003",
+    "exam": "jft",
+    "type": "jft_kanji_reading",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-01-kosakata-kanji",
+    "order": 11,
+    "prompt": "{新|あたら}しいアパートには、{車|くるま}を{止|と}める[[駐車場]]があります。",
+    "choices": [
+      {
+        "text": "ちゅうしゃじょ"
+      },
+      {
+        "text": "ちゅうしゃじょう"
+      },
+      {
+        "text": "ちゅしゃじょう"
+      },
+      {
+        "text": "ちゅうしゃじょん"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Di apartemen baru itu ada tempat parkir untuk mobil.",
+    "explanation": "駐車場 dibaca ちゅうしゃじょう. Perhatikan う setelah ちゅ dan じょ.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "場 dibaca じょう, panjang, bukan じょ."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "駐 dibaca ちゅう, jadi ada う setelah ちゅ."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Bagian akhirnya dibaca じょう, bukan じょん."
+      }
+    ],
+    "evidence": "駐車場 dibaca ちゅうしゃじょう dan berarti tempat parkir.",
+    "tags": [
+      "jft",
+      "latihan",
+      "bacaan-kanji",
+      "kontrakan"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:28:27.269Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-kr-004",
+    "exam": "jft",
+    "type": "jft_kanji_reading",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-01-kosakata-kanji",
+    "order": 12,
+    "prompt": "{週末|しゅうまつ}に[[図書館]]で{日本語|にほんご}の{本|ほん}を{借|か}ります。",
+    "choices": [
+      {
+        "text": "としょうかん"
+      },
+      {
+        "text": "としかん"
+      },
+      {
+        "text": "としょがん"
+      },
+      {
+        "text": "としょかん"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Pada akhir pekan, saya meminjam buku bahasa Jepang di perpustakaan.",
+    "explanation": "図書館 dibaca としょかん. 書 memakai ょ kecil dan 館 tetap かん.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "書 dibaca しょ dengan ょ kecil, bukan しょう."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Setelah し ada ょ kecil sehingga bacaannya しょ, bukan し."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "館 tetap dibaca かん, jadi か tidak berubah menjadi が."
+      }
+    ],
+    "evidence": "図書館 dibaca としょかん dan berarti perpustakaan.",
+    "tags": [
+      "jft",
+      "latihan",
+      "bacaan-kanji",
+      "perpustakaan"
+    ],
+    "difficulty": 1,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:28:27.269Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-km-001",
+    "exam": "jft",
+    "type": "jft_kanji_meaning_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-01-kosakata-kanji",
+    "order": 13,
+    "prompt": "この[[{銭湯|せんとう}]]は{午後|ごご}３{時|じ}から{開|あ}きます。",
+    "choices": [
+      {
+        "text": "kolam renang"
+      },
+      {
+        "text": "sauna"
+      },
+      {
+        "text": "kamar mandi pribadi"
+      },
+      {
+        "text": "pemandian umum"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Pemandian umum ini buka mulai pukul 15.00.",
+    "explanation": "銭湯 adalah pemandian umum yang dipakai bersama dengan membayar. Kalimatnya memberi tahu jam bukanya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Kolam renang berarti プール, tempat untuk berenang, bukan 銭湯."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Sauna berarti ruang beruap panas; sebagian 銭湯 mungkin punya sauna, tetapi kata itu bukan arti 銭湯."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Kamar mandi pribadi berarti kamar mandi di rumah atau kamar sendiri, sedangkan 銭湯 dipakai bersama."
+      }
+    ],
+    "evidence": "銭湯 berarti pemandian umum, biasanya dengan air panas dan tempat berendam bersama.",
+    "tags": [
+      "jft",
+      "latihan",
+      "arti-kanji",
+      "pemandian"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:28:27.269Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-km-002",
+    "exam": "jft",
+    "type": "jft_kanji_meaning_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-01-kosakata-kanji",
+    "order": 14,
+    "prompt": "{来月|らいげつ}の[[{引|ひ}っ{越|こ}し]]のために、{段|だん}ボールを{集|あつ}めています。",
+    "choices": [
+      {
+        "text": "perbaikan rumah"
+      },
+      {
+        "text": "pindah rumah"
+      },
+      {
+        "text": "pembangunan rumah"
+      },
+      {
+        "text": "pembersihan rumah"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Saya sedang mengumpulkan kardus untuk pindah rumah bulan depan.",
+    "explanation": "引っ越し berarti pindah rumah atau pindah tempat tinggal. Kardus sering disiapkan untuk mengemas barang.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Perbaikan rumah berarti リフォーム, bukan memindahkan barang ke tempat tinggal lain."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pembangunan rumah berarti mendirikan rumah baru, sedangkan 引っ越し adalah berpindah tempat tinggal."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pembersihan rumah berarti 掃除, meskipun bisa dilakukan saat pindah, artinya tidak sama dengan 引っ越し."
+      }
+    ],
+    "evidence": "引っ越しのために段ボールを集める berarti mengumpulkan kardus untuk pindah rumah.",
+    "tags": [
+      "jft",
+      "latihan",
+      "arti-kanji",
+      "pindah-rumah"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:28:27.269Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "jft-km-003",
+    "exam": "jft",
+    "type": "jft_kanji_meaning_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-01-kosakata-kanji",
+    "order": 15,
+    "prompt": "{娘|むすめ}を[[{保育園|ほいくえん}]]に{預|あず}けてから、{会社|かいしゃ}へ{行|い}きます。",
+    "choices": [
+      {
+        "text": "sekolah dasar"
+      },
+      {
+        "text": "tempat kursus"
+      },
+      {
+        "text": "taman penitipan anak"
+      },
+      {
+        "text": "taman bermain"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Saya menitipkan anak perempuan saya di taman penitipan anak, lalu pergi ke kantor.",
+    "explanation": "保育園 adalah tempat menitipkan dan merawat anak saat orang tua bekerja. Setelah menitipkan anak, pembicara pergi ke kantor.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Sekolah dasar berarti 小学校, tempat anak menempuh pendidikan dasar, bukan 保育園."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Tempat kursus berarti 教室, tempat belajar keterampilan tertentu, bukan penitipan anak selama orang tua bekerja."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Taman bermain berarti 公園, tempat anak bermain tanpa layanan penitipan seperti 保育園."
+      }
+    ],
+    "evidence": "保育園に子どもを預ける berarti menitipkan anak di taman penitipan anak.",
+    "tags": [
+      "jft",
+      "latihan",
+      "arti-kanji",
+      "penitipan-anak"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-26T22:28:27.269Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  }
+]
