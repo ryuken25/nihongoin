@@ -7,7 +7,7 @@ import { z } from "zod";
 
 import { brand } from "@/config/brand";
 import { HttpError } from "@/server/http";
-import { consumeRateLimit } from "@/server/security/rate-limit";
+import { consumeIpRateLimit, consumeRateLimit } from "@/server/security/rate-limit";
 import type { DbClient } from "@/server/db/types";
 import {
   createAuthSession,
@@ -85,14 +85,14 @@ function sameHash(left: string, right: string): boolean {
 export async function requestEmailCode(options: {
   database: DbClient;
   email: string;
-  ip: string;
+  ip: string | null;
   secret: string;
   sender: EmailSender;
   now?: number;
 }): Promise<void> {
   const now = options.now ?? Date.now();
   const email = emailSchema.parse(options.email);
-  await consumeRateLimit(options.database, "email-request-ip", options.ip, 20, EMAIL_REQUEST_WINDOW_MS, now);
+  await consumeIpRateLimit(options.database, "email-request-ip", options.ip, 20, EMAIL_REQUEST_WINDOW_MS, now);
   await consumeRateLimit(options.database, "email-request-address", email, EMAIL_REQUEST_LIMIT, EMAIL_REQUEST_WINDOW_MS, now);
   const code = randomInt(0, 1_000_000).toString().padStart(6, "0");
   const timestamp = new Date(now).toISOString();
@@ -130,7 +130,7 @@ export async function verifyEmailCode(options: {
   database: DbClient;
   email: string;
   code: string;
-  ip: string;
+  ip: string | null;
   secret: string;
   now?: number;
   previousToken?: string;
@@ -138,7 +138,7 @@ export async function verifyEmailCode(options: {
   const now = options.now ?? Date.now();
   const email = emailSchema.parse(options.email);
   const code = z.string().regex(/^\d{6}$/).parse(options.code);
-  await consumeRateLimit(options.database, "email-verify-ip", options.ip, 30, EMAIL_REQUEST_WINDOW_MS, now);
+  await consumeIpRateLimit(options.database, "email-verify-ip", options.ip, 30, EMAIL_REQUEST_WINDOW_MS, now);
   await consumeRateLimit(options.database, "email-verify-address", email, EMAIL_VERIFY_LIMIT, EMAIL_REQUEST_WINDOW_MS, now);
   await consumeRateLimit(options.database, "email-verify-address-daily", email, EMAIL_VERIFY_DAILY_LIMIT, DAY_MS, now);
   const outcome = await options.database.transaction(async (transaction) => {

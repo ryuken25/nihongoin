@@ -5,7 +5,7 @@ import { readRequestUser } from "@/server/auth/session";
 import { getDatabase } from "@/server/db/client";
 import { assertSameOrigin, hashRequestIp, requestIp } from "@/server/http";
 import { insertQuestionReport } from "@/server/progress";
-import { consumeRateLimit } from "@/server/security/rate-limit";
+import { consumeIpRateLimit } from "@/server/security/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -19,14 +19,14 @@ export async function POST(request: Request) {
     const database = await getDatabase();
     if (!database) return apiJson({ stored: false }, 202);
     const ip = requestIp(request);
-    await consumeRateLimit(database, "question-report-ip", ip, 10, 60 * 60 * 1000, Date.now());
+    await consumeIpRateLimit(database, "question-report-ip", ip, 10, 60 * 60 * 1000, Date.now());
     const user = await readRequestUser();
     await insertQuestionReport({
       database,
       userId: user?.id ?? null,
       questionId: body.questionId,
       createdAt: body.createdAt ?? new Date().toISOString(),
-      ipHash: hashRequestIp(ip),
+      ipHash: ip === null ? null : hashRequestIp(ip),
     });
     return apiJson({ stored: true }, 201);
   } catch (error) {

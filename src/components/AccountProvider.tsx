@@ -6,6 +6,8 @@ import { useGuest } from "@/components/GuestProvider";
 import type { GuestState } from "@/lib/guest";
 import type { AuthCapabilities } from "@/server/auth/config";
 import type { PublicUserRecord } from "@/server/auth/accounts";
+import type { MockHistoryEntry } from "@/lib/guest";
+import { localOnlyMockHistory } from "@/lib/mock/history";
 import {
   acknowledgeServerProgress,
   clearAccountProgress,
@@ -189,6 +191,24 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     if (hasPendingProgress(stateRef.current)) {
       const approved = window.confirm("Sebagian progres belum tersinkron. Jika tetap keluar, progres yang belum tersimpan di akun akan dihapus dari perangkat ini. Lanjutkan?");
       if (!approved) throw new Error("Keluar dibatalkan. Progres yang belum tersinkron masih tersimpan di perangkat ini.");
+    }
+    if (stateRef.current.mockHistory.length > 0) {
+      let localOnly = stateRef.current.mockHistory;
+      try {
+        const historyResponse = await fetch("/api/mock/history", { cache: "no-store" });
+        if (historyResponse.ok) {
+          const body = await historyResponse.json() as { history: MockHistoryEntry[] };
+          localOnly = localOnlyMockHistory(stateRef.current.mockHistory, body.history);
+        }
+      } catch {
+        // Jika server tidak bisa membuktikan riwayat sudah aman, minta konfirmasi.
+      }
+      if (localOnly.length > 0) {
+        const approved = window.confirm(
+          "Riwayat simulasi tamu atau riwayat lain yang hanya ada di perangkat ini akan dihapus saat keluar dan tidak bisa dipulihkan. Lanjutkan?",
+        );
+        if (!approved) throw new Error("Keluar dibatalkan. Riwayat simulasi lokal masih tersimpan di perangkat ini.");
+      }
     }
     const response = await fetch(allDevices ? "/api/auth/logout-all" : "/api/auth/logout", {
       method: "POST",

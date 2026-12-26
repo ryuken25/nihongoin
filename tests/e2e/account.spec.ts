@@ -50,9 +50,14 @@ test("login kode development, gabung progres, keluar, dan hapus akun", async ({ 
   await expect(page.getByRole("button", { name: "Simpan progres ke akun" })).toBeVisible();
 
   await loginWithDevelopmentCode(page);
+  expect((await page.request.post("/api/mock/session", {
+    headers: { Origin: "http://127.0.0.1:3100" },
+    data: { exam: "n5" },
+  })).ok()).toBe(true);
   await page.getByRole("button", { name: "Hapus akun", exact: true }).click();
   await page.getByLabel("Konfirmasi").fill("HAPUS AKUN");
   await page.getByRole("button", { name: "Ya, hapus akun" }).click();
   await expect(page.getByText(/Akun dan data server sudah dihapus/)).toBeVisible();
+  expect((await page.context().cookies()).some((cookie) => cookie.name.startsWith("nihongoin_mock_"))).toBe(false);
   expect((await page.request.get("/api/account/export")).status()).toBe(401);
 });

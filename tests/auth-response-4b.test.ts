@@ -129,8 +129,9 @@ describe("hash identitas dan proxy", () => {
 
   it("mengabaikan forwarded IP kecuali proxy dipercaya", () => {
     const request = new Request("https://app.example", { headers: { "x-forwarded-for": "192.0.2.1, 198.51.100.2", "x-real-ip": "192.0.2.1" } });
-    expect(requestIp(request)).toBe("direct");
+    expect(requestIp(request)).toBeNull();
     vi.stubEnv("TRUST_PROXY_HEADERS", "true");
     expect(requestIp(request)).toBe("192.0.2.1");
+    expect(requestIp(new Request("https://app.example"))).toBeNull();
   });
 });

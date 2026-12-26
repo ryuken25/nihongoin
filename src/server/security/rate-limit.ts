@@ -28,3 +28,17 @@ export async function consumeRateLimit(
     throw new HttpError(429, "RATE_LIMITED", "Terlalu banyak percobaan. Coba lagi nanti.");
   }
 }
+
+export async function consumeIpRateLimit(
+  database: DbClient,
+  bucket: string,
+  ip: string | null,
+  limit: number,
+  windowMs: number,
+  now: number,
+): Promise<void> {
+  // Request standar tidak membawa IP socket. Jangan gabungkan semua pengunjung
+  // yang IP-nya tidak diketahui ke dalam satu ember pembatasan global.
+  if (ip === null) return;
+  await consumeRateLimit(database, bucket, ip, limit, windowMs, now);
+}

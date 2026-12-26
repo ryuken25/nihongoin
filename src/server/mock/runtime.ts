@@ -1,6 +1,7 @@
 import "server-only";
 
 import { randomBytes } from "node:crypto";
+import type { NextResponse } from "next/server";
 
 import { EXAM_IDS, type ExamId } from "@/config/exams";
 import { readMockContent } from "@/content/mock-reader";
@@ -9,6 +10,19 @@ import { getMockSessionStore } from "@/server/mock/store";
 
 export const MOCK_OWNER_COOKIE = "nihongoin_mock_owner";
 export const MOCK_SESSION_COOKIE = "nihongoin_mock_session";
+
+const mockCookieOptions = {
+  httpOnly: true,
+  sameSite: "strict" as const,
+  secure: process.env.NODE_ENV === "production",
+  path: "/",
+};
+
+export function clearMockCookies(response: NextResponse): void {
+  for (const name of [MOCK_OWNER_COOKIE, MOCK_SESSION_COOKIE]) {
+    response.cookies.set(name, "", { ...mockCookieOptions, maxAge: 0 });
+  }
+}
 
 let testClockOffset = 0;
 

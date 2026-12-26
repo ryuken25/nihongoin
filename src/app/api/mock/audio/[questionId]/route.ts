@@ -14,6 +14,7 @@ import {
 } from "@/server/mock/runtime";
 import { loadOwnedSession, MockRuleError } from "@/server/mock/service";
 import { timedSections } from "@/config/exams";
+import { readRequestUser } from "@/server/auth/session";
 
 export const dynamic = "force-dynamic";
 
@@ -39,7 +40,8 @@ export async function GET(
     const existing = await store.get(sessionId);
     if (!existing) return error("Sesi tidak ditemukan", 404);
     const content = await loadMockContent(existing.exam);
-    const session = await loadOwnedSession(store, content, ownerId, sessionId, mockServerNow());
+    const user = await readRequestUser();
+    const session = await loadOwnedSession(store, content, ownerId, sessionId, mockServerNow(), user?.id);
     if (session.status !== "active") return error("Sesi sudah dikumpulkan", 409);
     const section = timedSections[session.exam][session.activeSectionIndex];
     const question = content.questions.find((item) => item.id === questionId);

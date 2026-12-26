@@ -69,7 +69,7 @@ test("alur penuh N5 bertahan setelah refresh dan menyimpan riwayat perangkat", a
   await expect(page.locator("body")).toContainText("TRANSKRIP_UNIK_MOCK_N5_009");
   await page.getByRole("button", { name: "Kembali ke Ujian" }).click();
   await expect(page.getByText("11 dari 12 benar (92%)")).toBeVisible();
-  await expect(page.getByText("Riwayat ini hanya tersimpan di perangkatmu.")).toBeVisible();
+  await expect(page.getByText("Riwayat tamu ini hanya tersimpan di perangkatmu.")).toBeVisible();
 });
 
 test("alur penuh JFT menjaga navigasi linear, refresh, dan dua putaran audio", async ({ page }) => {

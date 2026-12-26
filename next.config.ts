@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/*": ["./db/migrations/*.sql"],
     "/api/mock/session": ["./content/mock/**/*"],
+    "/api/mock/history": ["./content/mock/**/*"],
     "/api/mock/audio/[questionId]": ["./content/mock/**/*", "./private/media/**/*"],
     "/": ["./content/practice/**/*"],
     "/belajar": ["./content/practice/**/*"],

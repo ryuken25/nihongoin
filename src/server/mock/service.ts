@@ -298,6 +298,7 @@ export async function createMockSession(
   const session: MockSessionRecord = {
     id: sessionId,
     ownerId,
+    userId: userId ?? null,
     exam,
     status: "active",
     startedAt: now,
@@ -315,17 +316,29 @@ export async function createMockSession(
   return session;
 }
 
+export function assertMockAccountAccess(
+  session: MockSessionRecord,
+  userId: string | undefined,
+): void {
+  if (session.userId && session.userId !== userId) {
+    // Samakan dengan sesi yang tidak ada agar cookie lama tidak menjadi oracle.
+    throw new MockRuleError("SESSION_NOT_FOUND", "Sesi tidak ditemukan", 404);
+  }
+}
+
 export async function loadOwnedSession(
   store: MockSessionStore,
   content: MockContent,
   ownerId: string,
   sessionId: string,
   now: number,
+  userId?: string,
 ): Promise<MockSessionRecord> {
   return store.transaction(sessionId, ownerId, async (session, save) => {
     if (!session) {
       throw new MockRuleError("SESSION_NOT_FOUND", "Sesi tidak ditemukan", 404);
     }
+    assertMockAccountAccess(session, userId);
     if (settle(session, content, now)) await save(session);
     return session;
   });
@@ -338,12 +351,14 @@ export async function applyMockAction(
   sessionId: string,
   action: MockAction,
   now: number,
+  userId?: string,
 ): Promise<MockSessionRecord> {
   try {
     return await store.transaction(sessionId, ownerId, async (before, save) => {
       if (!before) {
         throw new MockRuleError("SESSION_NOT_FOUND", "Sesi tidak ditemukan", 404);
       }
+      assertMockAccountAccess(before, userId);
       const wasExpired = before.status === "active" && now >= activeClock(before).deadlineAt;
       const session = structuredClone(before);
       if (settle(session, content, now)) await save(session);
@@ -484,7 +499,7 @@ export async function applyMockAction(
     // Transaksi yang menolak aksi akan rollback. Perpindahan blok karena waktu
     // tetap diselesaikan pada transaksi baru, sama seperti pembacaan sesi biasa.
     if (error instanceof MockRuleError && error.code === "LATE_ANSWER") {
-      await loadOwnedSession(store, content, ownerId, sessionId, now);
+      await loadOwnedSession(store, content, ownerId, sessionId, now, userId);
     }
     throw error;
   }

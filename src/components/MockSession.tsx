@@ -12,7 +12,7 @@ import { MockAudio } from "@/components/MockAudio";
 import { MockResultView } from "@/components/MockResultView";
 import { useGuest } from "@/components/GuestProvider";
 import { EXAM_INFO, QUESTION_TYPE_META } from "@/config/exams";
-import type { MockAction, PublicMockSession } from "@/lib/mock/types";
+import { mockHistoryId, type MockAction, type PublicMockSession } from "@/lib/mock/types";
 
 function formatClock(milliseconds: number): string {
   const seconds = Math.max(0, Math.ceil(milliseconds / 1000));
@@ -83,7 +83,7 @@ export function MockSession({ simulationAvailable }: { simulationAvailable: bool
 
   const activeClock = view?.sections[view.activeSectionIndex];
   const deadline = activeClock?.deadlineAt ?? null;
-  const historyId = view ? `mock-${view.exam}-${view.startedAt}` : "";
+  const historyId = view ? mockHistoryId(view.exam, view.startedAt) : "";
   useEffect(() => {
     if (!view || view.status !== "active" || deadline === null || now < deadline) return;
     const key = `${historyId}:${deadline}`;

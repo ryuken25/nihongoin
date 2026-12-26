@@ -12,6 +12,7 @@ export interface MockSectionClock {
 export interface MockSessionRecord {
   id: string;
   ownerId: string;
+  userId: string | null;
   exam: ExamId;
   status: "active" | "submitted";
   startedAt: number;
@@ -23,6 +24,10 @@ export interface MockSessionRecord {
   answers: Record<string, { choiceIndex: number; answeredAt: number }>;
   markedQuestionIds: string[];
   audioPlays: Record<string, number>;
+}
+
+export function mockHistoryId(exam: ExamId, startedAt: number): string {
+  return `mock-${exam}-${startedAt}`;
 }
 
 export type MockAction =

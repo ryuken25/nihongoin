@@ -8,6 +8,7 @@ export type SaveMockSession = (session: MockSessionRecord) => Promise<void>;
 
 export interface MockSessionStore {
   get(id: string): Promise<MockSessionRecord | undefined>;
+  listForUser(userId: string): Promise<MockSessionRecord[]>;
   put(session: MockSessionRecord, userId?: string): Promise<void>;
   transaction<T>(
     id: string,
@@ -20,9 +21,10 @@ function clone(session: MockSessionRecord): MockSessionRecord {
   return structuredClone(session);
 }
 
-function decodeSession(value: MockSessionRecord | string): MockSessionRecord {
+function decodeSession(value: MockSessionRecord | string, userId?: string | null): MockSessionRecord {
   // Pulihkan baris yang sempat tersandi dua kali oleh versi 4.0.
-  return typeof value === "string" ? JSON.parse(value) as MockSessionRecord : value;
+  const session = typeof value === "string" ? JSON.parse(value) as MockSessionRecord : value;
+  return { ...session, userId: userId === undefined ? session.userId ?? null : userId };
 }
 
 export class MemoryMockSessionStore implements MockSessionStore {
@@ -34,8 +36,14 @@ export class MemoryMockSessionStore implements MockSessionStore {
     return session ? clone(session) : undefined;
   }
 
-  async put(session: MockSessionRecord): Promise<void> {
-    this.sessions.set(session.id, clone(session));
+  async listForUser(userId: string): Promise<MockSessionRecord[]> {
+    return [...this.sessions.values()]
+      .filter((session) => session.userId === userId)
+      .map(clone);
+  }
+
+  async put(session: MockSessionRecord, userId?: string): Promise<void> {
+    this.sessions.set(session.id, clone({ ...session, userId: userId ?? session.userId ?? null }));
   }
 
   transaction<T>(
@@ -66,11 +74,19 @@ export class PostgresMockSessionStore implements MockSessionStore {
   }
 
   async get(id: string): Promise<MockSessionRecord | undefined> {
-    const rows = await (await this.database()).query<{ data: MockSessionRecord | string }>(
-      "SELECT data FROM mock_sessions WHERE id = $1",
+    const rows = await (await this.database()).query<{ data: MockSessionRecord | string; user_id: string | null }>(
+      "SELECT data, user_id FROM mock_sessions WHERE id = $1",
       [id],
     );
-    return rows[0] ? clone(decodeSession(rows[0].data)) : undefined;
+    return rows[0] ? clone(decodeSession(rows[0].data, rows[0].user_id)) : undefined;
+  }
+
+  async listForUser(userId: string): Promise<MockSessionRecord[]> {
+    const rows = await (await this.database()).query<{ data: MockSessionRecord | string }>(
+      "SELECT data FROM mock_sessions WHERE user_id = $1 ORDER BY created_at, id",
+      [userId],
+    );
+    return rows.map((row) => clone(decodeSession(row.data, userId)));
   }
 
   async put(session: MockSessionRecord, userId?: string): Promise<void> {
@@ -82,7 +98,7 @@ export class PostgresMockSessionStore implements MockSessionStore {
        ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = EXCLUDED.updated_at,
          user_id = COALESCE(mock_sessions.user_id, EXCLUDED.user_id)
        WHERE mock_sessions.owner_id = EXCLUDED.owner_id`,
-      [session.id, session.ownerId, session.exam, database.jsonb(session), now, userId ?? null],
+      [session.id, session.ownerId, session.exam, database.jsonb(session), now, userId ?? session.userId ?? null],
     );
   }
 
@@ -93,11 +109,11 @@ export class PostgresMockSessionStore implements MockSessionStore {
   ): Promise<T> {
     const database = await this.database();
     return database.transaction(async (transaction) => {
-      const rows = await transaction.query<{ data: MockSessionRecord | string }>(
-        "SELECT data FROM mock_sessions WHERE id = $1 AND owner_id = $2 FOR UPDATE",
+      const rows = await transaction.query<{ data: MockSessionRecord | string; user_id: string | null }>(
+        "SELECT data, user_id FROM mock_sessions WHERE id = $1 AND owner_id = $2 FOR UPDATE",
         [id, ownerId],
       );
-      const current = rows[0] ? decodeSession(rows[0].data) : undefined;
+      const current = rows[0] ? decodeSession(rows[0].data, rows[0].user_id) : undefined;
       return work(current ? clone(current) : undefined, async (session) => {
         const saved = await transaction.query<{ id: string }>(
           `UPDATE mock_sessions SET data = $3::jsonb, updated_at = $4

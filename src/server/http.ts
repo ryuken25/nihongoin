@@ -25,10 +25,10 @@ export function assertSameOrigin(request: Request): void {
   }
 }
 
-export function requestIp(request: Request): string {
-  if (process.env.TRUST_PROXY_HEADERS !== "true") return "direct";
+export function requestIp(request: Request): string | null {
+  if (process.env.TRUST_PROXY_HEADERS !== "true") return null;
   const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  return forwarded || request.headers.get("x-real-ip")?.trim() || "local";
+  return forwarded || request.headers.get("x-real-ip")?.trim() || null;
 }
 
 export function keyedIdentityHash(namespace: string, value: string): string {

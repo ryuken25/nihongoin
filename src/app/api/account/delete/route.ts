@@ -5,6 +5,7 @@ import { deleteAccount } from "@/server/auth/accounts";
 import { clearAuthCookie, requireRequestUser } from "@/server/auth/session";
 import { requireDatabase } from "@/server/db/client";
 import { assertSameOrigin } from "@/server/http";
+import { clearMockCookies } from "@/server/mock/runtime";
 
 export const dynamic = "force-dynamic";
 
@@ -16,6 +17,7 @@ export async function POST(request: Request) {
     await deleteAccount(await requireDatabase(), user.id);
     const response = apiJson({ ok: true });
     clearAuthCookie(response);
+    clearMockCookies(response);
     return response;
   } catch (error) {
     return apiError(error, "Akun belum bisa dihapus");

@@ -4,7 +4,7 @@ import { z } from "zod";
 
 import { assertSameOrigin, HttpError, requestIp } from "@/server/http";
 import { getDatabase } from "@/server/db/client";
-import { consumeRateLimit } from "@/server/security/rate-limit";
+import { consumeIpRateLimit } from "@/server/security/rate-limit";
 import { readRequestUser } from "@/server/auth/session";
 import {
   MOCK_OWNER_COOKIE,
@@ -73,7 +73,8 @@ export async function GET() {
     const existing = await store.get(sessionId);
     if (!existing) return json({ code: "SESSION_NOT_FOUND", message: "Sesi tidak ditemukan" }, 404);
     const content = await loadMockContent(existing.exam);
-    const session = await loadOwnedSession(store, content, ownerId, sessionId, now);
+    const user = await readRequestUser();
+    const session = await loadOwnedSession(store, content, ownerId, sessionId, now, user?.id);
     return json(toPublicMockSession(session, content, now));
   } catch (error) {
     return errorResponse(error);
@@ -92,7 +93,7 @@ export async function POST(request: Request) {
     }
     const database = await getDatabase();
     if (database) {
-      await consumeRateLimit(database, "mock-create-ip", requestIp(request), 20, 60 * 60 * 1000, Date.now());
+      await consumeIpRateLimit(database, "mock-create-ip", requestIp(request), 20, 60 * 60 * 1000, Date.now());
     }
     const previous = await identity();
     const ownerId = previous.ownerId ?? createMockToken();
@@ -129,7 +130,8 @@ export async function PATCH(request: Request) {
     const existing = await store.get(sessionId);
     if (!existing) return json({ code: "SESSION_NOT_FOUND", message: "Sesi tidak ditemukan" }, 404);
     const content = await loadMockContent(existing.exam);
-    const session = await applyMockAction(store, content, ownerId, sessionId, parsed.data, now);
+    const user = await readRequestUser();
+    const session = await applyMockAction(store, content, ownerId, sessionId, parsed.data, now, user?.id);
     return json(toPublicMockSession(session, content, now));
   } catch (error) {
     if (error instanceof SyntaxError) return json({ code: "REQUEST_INVALID", message: "JSON tidak valid" }, 400);

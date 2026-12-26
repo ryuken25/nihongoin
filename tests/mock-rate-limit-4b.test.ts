@@ -13,6 +13,7 @@ let database: DbClient;
 let close: () => Promise<void>;
 
 beforeAll(async () => {
+  vi.stubEnv("TRUST_PROXY_HEADERS", "true");
   const test = await createTestDatabase();
   database = test.database;
   close = test.close;
@@ -21,6 +22,7 @@ beforeAll(async () => {
 
 afterAll(async () => {
   await close();
+  vi.unstubAllEnvs();
 });
 
 describe("batas laju pembuatan simulasi", () => {
@@ -28,14 +30,14 @@ describe("batas laju pembuatan simulasi", () => {
     for (let index = 0; index < 20; index += 1) {
       const response = await createMockPost(new Request("http://localhost/api/mock/session", {
         method: "POST",
-        headers: { Origin: "http://localhost", "Content-Type": "application/json" },
+        headers: { Origin: "http://localhost", "Content-Type": "application/json", "x-forwarded-for": "192.0.2.40" },
         body: JSON.stringify({ exam: "n5" }),
       }));
       expect(response.status).toBe(200);
     }
     const limited = await createMockPost(new Request("http://localhost/api/mock/session", {
       method: "POST",
-      headers: { Origin: "http://localhost", "Content-Type": "application/json" },
+      headers: { Origin: "http://localhost", "Content-Type": "application/json", "x-forwarded-for": "192.0.2.40" },
       body: JSON.stringify({ exam: "n5" }),
     }));
     expect(limited.status).toBe(429);

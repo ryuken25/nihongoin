@@ -5,6 +5,7 @@ import { randomUUID } from "node:crypto";
 import type { DbClient } from "@/server/db/types";
 import type { UserRecord } from "@/server/auth/accounts";
 import type { ExamId } from "@/config/exams";
+import { accountMockExport } from "@/server/mock/history";
 import type { SavedQuestionChange } from "@/lib/guest";
 import {
   deriveProgress,
@@ -183,6 +184,7 @@ export async function readProgress(database: DbClient, userId: string): Promise<
 
 export async function accountExport(database: DbClient, user: UserRecord) {
   const progress = await readProgress(database, user.id);
+  const simulations = await accountMockExport(database, user.id);
   const reports = await database.query<{ id: string; question_id: string; created_at: string | Date }>(
     "SELECT id, question_id, created_at FROM question_reports WHERE user_id = $1 ORDER BY created_at",
     [user.id],
@@ -192,6 +194,7 @@ export async function accountExport(database: DbClient, user: UserRecord) {
     exportedAt: new Date().toISOString(),
     account: user,
     progress: { ...progress, derived: deriveProgress(progress.attempts) },
+    simulations,
     reports: reports.map((report) => ({
       id: report.id,
       questionId: report.question_id,
@@ -205,7 +208,7 @@ export async function insertQuestionReport(options: {
   userId: string | null;
   questionId: string;
   createdAt: string;
-  ipHash: string;
+  ipHash: string | null;
 }): Promise<void> {
   await options.database.query(
     `INSERT INTO question_reports (id, user_id, question_id, created_at, ip_hash)
