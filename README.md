@@ -81,6 +81,12 @@ npm run dev
 
 Buka `http://localhost:3000`. Aplikasi dapat dijalankan tanpa environment variable. Salin `.env.example` ke `.env.local` jika perlu mengatur database atau autentikasi.
 
+### Membuka dari HP di WiFi yang sama
+
+Pastikan HP dan komputer terhubung ke WiFi yang sama, lalu jalankan `npm run dev`. Di terminal lain pada komputer, jalankan `ipconfig` dan cari `IPv4 Address` pada adapter Wi-Fi yang aktif. Buka `http://ALAMAT_IPV4:3000` di HP, dengan `ALAMAT_IPV4` diganti alamat yang ditemukan tadi. Jika Windows meminta izin firewall, izinkan Node.js pada jaringan privat.
+
+Konfigurasi `allowedDevOrigins` untuk jaringan privat hanya berlaku pada server development. Mulai ulang server setelah mengubah konfigurasi tersebut.
+
 Tanpa database, progres tamu tetap berfungsi dan simulasi development memakai penyimpanan memori. Login serta riwayat simulasi akun memerlukan database. Production juga memerlukan database untuk membuka simulasi.
 
 Untuk memakai Postgres:

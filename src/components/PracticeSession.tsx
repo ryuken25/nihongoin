@@ -28,6 +28,7 @@ import type { Question, Stimulus } from "@/content/schema";
 import type { LessonStory } from "@/content/story-schema";
 import type { ActiveSession, CompletedSession, SessionAnswer } from "@/lib/guest";
 import { getMarkedWords, stripFurigana } from "@/lib/furigana";
+import { createId } from "@/lib/id";
 import { completeLessonLevel } from "@/lib/lesson-progress";
 import { lessonConceptNames } from "@/lib/lesson-concepts";
 import { recordStorySessionAnswer } from "@/lib/lesson-session";
@@ -468,7 +469,7 @@ export function PracticeSession({ questions, stimuli, lessons = [], stories = []
             })}
           </div>
         )}
-        <Button variant="ghost" className="self-start px-2" aria-pressed={saved} onClick={() => updateGuest((current) => changeSavedQuestion(current, question.id, saved, new Date().toISOString(), crypto.randomUUID()))}>{saved ? <BookmarkCheck aria-hidden size={19} /> : <Bookmark aria-hidden size={19} />}{saved ? "Tersimpan" : "Simpan soal"}</Button>
+        <Button variant="ghost" className="self-start px-2" aria-pressed={saved} onClick={() => updateGuest((current) => changeSavedQuestion(current, question.id, saved, new Date().toISOString(), createId()))}>{saved ? <BookmarkCheck aria-hidden size={19} /> : <Bookmark aria-hidden size={19} />}{saved ? "Tersimpan" : "Simpan soal"}</Button>
       </div>
       {!checked ? <div className="sticky bottom-0 border-t border-line bg-paper py-4 pb-[calc(1rem+env(safe-area-inset-bottom))]"><Button size="lg" className="w-full" disabled={!canCheck} onClick={checkAnswer}>Cek jawaban</Button></div> : null}
       <BottomPanel
