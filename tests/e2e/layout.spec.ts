@@ -38,7 +38,7 @@ for (const width of [360, 1280]) {
 
 for (const width of [360, 1280]) {
   for (const theme of ["light", "dark"] as const) {
-    test(`halaman utama tanpa geser samping ${width}px tema ${theme}`, async ({ page }) => {
+    test(`halaman tanpa geser samping ${width}px tema ${theme}`, async ({ page }) => {
       test.setTimeout(90000);
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/");

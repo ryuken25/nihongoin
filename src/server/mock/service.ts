@@ -70,19 +70,30 @@ function jftDeadline(session: MockSessionRecord): number {
 
 function sortedQuestions(content: MockContent, exam: ExamId): Question[] {
   const questions = [...content.questions].sort((a, b) => a.order - b.order);
+  if (!hasCompleteMockContent(content, exam)) {
+    throw new MockRuleError("CONTENT_UNAVAILABLE", "Simulasi belum tersedia", 503);
+  }
+  return questions;
+}
+
+export function hasCompleteMockContent(content: MockContent, exam: ExamId): boolean {
+  const questions = content.questions;
   if (
     questions.length !== MOCK_QUESTION_COUNT ||
     questions.some((question) => question.exam !== exam) ||
     new Set(questions.map((question) => question.id)).size !== questions.length
   ) {
-    throw new MockRuleError("CONTENT_UNAVAILABLE", "Simulasi belum tersedia", 503);
+    return false;
   }
   for (const section of timedSections[exam]) {
     if (!questions.some((question) => question.timedSection === section.id)) {
-      throw new MockRuleError("CONTENT_UNAVAILABLE", "Blok simulasi belum lengkap", 503);
+      return false;
+    }
+    if (exam !== "jft" && !REFERENCE_QUESTION_COUNTS[`${exam}:${section.id}`]) {
+      return false;
     }
   }
-  return questions;
+  return true;
 }
 
 function questionFor(session: MockSessionRecord, content: MockContent): Question[] {

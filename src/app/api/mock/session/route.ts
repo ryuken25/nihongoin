@@ -113,6 +113,7 @@ export async function POST(request: Request) {
     response.cookies.set(MOCK_SESSION_COOKIE, session.id, cookieOptions);
     return response;
   } catch (error) {
+    if (error instanceof SyntaxError) return json({ code: "REQUEST_INVALID", message: "JSON tidak valid" }, 400);
     return errorResponse(error);
   }
 }

@@ -8,9 +8,10 @@ import { Button } from "@/components/Button";
 import { useAccount } from "@/components/AccountProvider";
 import { useGuest } from "@/components/GuestProvider";
 import { EXAM_INFO, JFT_LEVEL_THRESHOLDS, passCriteria, scoringSections, timedSections } from "@/config/exams";
+import type { ExamId } from "@/config/exams";
 import type { MockHistoryEntry } from "@/lib/guest";
 
-export function ExamInfoPage({ simulationAvailable }: { simulationAvailable: boolean }) {
+export function ExamInfoPage({ simulationAvailable, availableExams }: { simulationAvailable: boolean; availableExams: Record<ExamId, boolean> }) {
   const router = useRouter();
   const { state } = useGuest();
   const { user } = useAccount();
@@ -47,7 +48,7 @@ export function ExamInfoPage({ simulationAvailable }: { simulationAvailable: boo
   const exam = state.onboarding.exam;
   const info = EXAM_INFO[exam];
   const pass = passCriteria[exam];
-  const supported = exam === "n5" || exam === "jft";
+  const contentAvailable = availableExams[exam];
   const currentServerResult = serverResult?.userId === userId ? serverResult : null;
   const historyLoading = Boolean(userId) && (currentServerResult === null || currentServerResult.loading);
   const historyError = currentServerResult?.error ?? false;
@@ -58,8 +59,8 @@ export function ExamInfoPage({ simulationAvailable }: { simulationAvailable: boo
       <section className="rounded-[10px] border border-line bg-surface p-4">
         <h2 className="font-display text-xl font-bold">Simulasi mini</h2>
         <p className="mt-2 text-sm text-ink/70">12 soal contoh yang terpisah dari soal latihan. {exam === "jft" ? "Satu waktu total dipakai untuk semua bagian" : "Waktu berjalan per blok"} dan jawaban tersimpan di server.</p>
-        {!simulationAvailable ? <p role="status" className="mt-3 text-sm font-medium">Simulasi belum tersedia karena penyimpanan server belum terhubung.</p> : !supported ? <p className="mt-3 inline-flex rounded-[10px] border border-line px-3 py-2 text-sm font-medium">Masih disiapkan</p> : <>
-          <p className="mt-3 text-xs font-medium text-ink/60">Soal contoh berstatus draft untuk development.</p>
+        {!contentAvailable ? <p role="status" className="mt-3 inline-flex rounded-[10px] border border-line px-3 py-2 text-sm font-medium">Masih disiapkan</p> : !simulationAvailable ? <p role="status" className="mt-3 text-sm font-medium">Simulasi belum tersedia karena penyimpanan server belum terhubung.</p> : <>
+          <p className="mt-3 text-xs font-medium text-ink/60">Soal contoh untuk latihan, bukan soal resmi.</p>
           <Button className="mt-4" onClick={() => router.push("/ujian/simulasi")}>Mulai simulasi mini <ArrowRight aria-hidden size={18} /></Button>
         </>}
       </section>

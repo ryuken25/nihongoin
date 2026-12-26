@@ -17,6 +17,7 @@ import {
   type Review,
   type Stimulus,
 } from "@/content/schema";
+import { appendReviewLog, readReviewLog, type ReviewLogEntry } from "@/content/review-log";
 
 const nameSchema = z.string().regex(/^[a-z0-9][a-z0-9_-]*$/);
 
@@ -79,6 +80,7 @@ export type CheckerAnswer = z.infer<typeof checkerAnswerSchema>;
 export interface BlindGenerateOptions {
   contentRoot: string;
   outputRoot: string;
+  mapRoot?: string;
   name: string;
   file?: string;
   ids?: string[];
@@ -86,7 +88,9 @@ export interface BlindGenerateOptions {
 
 export interface BlindCompareOptions {
   outputRoot: string;
+  mapRoot?: string;
   name: string;
+  reviewLogFile?: string;
   apply?: {
     writer: string;
     checker: string;
@@ -183,12 +187,16 @@ function readCorpus(contentRoot: string, extraFiles: string[] = []): Corpus {
   return corpus;
 }
 
-export function blindPaths(outputRoot: string, nameInput: string) {
+export function blindPaths(outputRoot: string, nameInput: string, mapRootInput?: string) {
   const name = nameSchema.parse(nameInput);
   const root = path.resolve(outputRoot);
-  const mapRoot = path.resolve(`${root}-peta`);
-  if (mapRoot === root || mapRoot.startsWith(`${root}${path.sep}`)) {
-    throw new Error("Folder peta harus terpisah dari folder pemeriksa");
+  const mapRoot = path.resolve(mapRootInput ?? `${root}-peta`);
+  if (
+    mapRoot === root ||
+    mapRoot.startsWith(`${root}${path.sep}`) ||
+    root.startsWith(`${mapRoot}${path.sep}`)
+  ) {
+    throw new Error("Folder set dan peta harus terpisah dan tidak boleh bersarang");
   }
   return {
     root,
@@ -235,7 +243,7 @@ Tulis \`jawaban.json\` di folder ini sebagai larik objek dengan bentuk berikut. 
 `;
 
 export function generateBlindSet(options: BlindGenerateOptions) {
-  const paths = blindPaths(options.outputRoot, options.name);
+  const paths = blindPaths(options.outputRoot, options.name, options.mapRoot);
   const extraFile = options.file ? path.resolve(options.file) : undefined;
   const corpus = readCorpus(options.contentRoot, extraFile ? [extraFile] : []);
   let candidates = [...corpus.questions.values()];
@@ -324,23 +332,16 @@ export function generateBlindSet(options: BlindGenerateOptions) {
 function reviewFor(
   current: Review | undefined,
   version: number,
-  apply: { writer: string; checker: string },
   checkedAt: string,
-  acceptedNote?: string,
 ): Review {
   const methods = [current?.method, "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."]
     .filter((value): value is string => Boolean(value));
-  const notes = [current?.notes, acceptedNote ? `Pengecualian pemeriksa: ${acceptedNote}` : undefined]
-    .filter((value): value is string => Boolean(value));
   return {
-    ...current,
-    writer: apply.writer,
-    checker: apply.checker,
-    checkedBy: apply.checker,
     checkedAt,
     checkedVersion: version,
     method: [...new Set(methods)].join(" "),
-    ...(notes.length > 0 ? { notes: [...new Set(notes)].join(" ") } : {}),
+    ...(current?.notes ? { notes: current.notes } : {}),
+    ...(current?.starOrderChecks ? { starOrderChecks: current.starOrderChecks } : {}),
   };
 }
 
@@ -364,7 +365,7 @@ function updateDocumentFiles(corpus: Corpus, updates: Map<string, unknown>): voi
 }
 
 export function compareBlindSet(options: BlindCompareOptions) {
-  const paths = blindPaths(options.outputRoot, options.name);
+  const paths = blindPaths(options.outputRoot, options.name, options.mapRoot);
   const map = blindMapSchema.parse(JSON.parse(readFileSync(paths.mapFile, "utf8"))) as BlindMap;
   const corpus = readCorpus(map.contentRoot, map.extraFiles);
   const answersPath = path.join(paths.checkerDir, "jawaban.json");
@@ -464,7 +465,10 @@ export function compareBlindSet(options: BlindCompareOptions) {
   }
 
   const checkedAt = now.toISOString();
+  const reviewLogFile = path.resolve(options.reviewLogFile ?? path.join(path.dirname(map.contentRoot), "private", "review-log.json"));
+  readReviewLog(reviewLogFile);
   const updates = new Map<string, unknown>();
+  const reviewEntries: ReviewLogEntry[] = [];
   const appliedQuestionIds: string[] = [];
   const skippedReviewedIds: string[] = [];
   const draftWithoutAudioIds: string[] = [];
@@ -482,10 +486,21 @@ export function compareBlindSet(options: BlindCompareOptions) {
     const document = corpus.documents.get(file)!;
     const raw = document.items.find((item) =>
       typeof item === "object" && item !== null && "id" in item && item.id === question.id) as Record<string, unknown>;
+    const review = reviewFor(question.review, question.version, checkedAt);
     updates.set(question.id, {
       ...raw,
       status: missingAudio ? "draft" : "ai_checked",
-      review: reviewFor(question.review, question.version, { writer, checker }, checkedAt, entry.acceptedNote),
+      review,
+    });
+    reviewEntries.push({
+      id: question.id,
+      version: question.version,
+      writer,
+      checker,
+      checkedAt,
+      kind: "question",
+      method: review.method!,
+      ...(entry.acceptedNote ? { note: `Pengecualian pemeriksa: ${entry.acceptedNote}` } : {}),
     });
     appliedQuestionIds.push(question.id);
   }
@@ -504,10 +519,20 @@ export function compareBlindSet(options: BlindCompareOptions) {
     const document = corpus.documents.get(file)!;
     const raw = document.items.find((item) =>
       typeof item === "object" && item !== null && "id" in item && item.id === stimulus.id) as Record<string, unknown>;
+    const review = reviewFor(stimulus.review, stimulus.version, checkedAt);
     updates.set(stimulus.id, {
       ...raw,
       status: "ai_checked",
-      review: reviewFor(stimulus.review, stimulus.version, { writer, checker }, checkedAt),
+      review,
+    });
+    reviewEntries.push({
+      id: stimulus.id,
+      version: stimulus.version,
+      writer,
+      checker,
+      checkedAt,
+      kind: "stimulus",
+      method: review.method!,
     });
     appliedStimulusIds.push(stimulus.id);
   }
@@ -516,11 +541,13 @@ export function compareBlindSet(options: BlindCompareOptions) {
     writer,
     checker,
     checkedAt,
+    reviewLogFile,
     appliedQuestionIds,
     skippedReviewedIds,
     draftWithoutAudioIds,
     appliedStimulusIds,
   };
+  if (reviewEntries.length > 0) appendReviewLog(reviewLogFile, reviewEntries);
   writeFileSync(paths.resultFile, `${JSON.stringify({ ...result, applied }, null, 2)}\n`, "utf8");
   return { ...result, applied, paths };
 }

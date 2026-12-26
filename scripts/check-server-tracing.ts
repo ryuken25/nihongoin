@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 interface Trace {
@@ -6,18 +6,39 @@ interface Trace {
 }
 
 const root = process.cwd();
+const mockFiles = [
+  "content/mock/n5/questions.json",
+  "content/mock/jft/questions.json",
+];
+const presentMockFiles: string[] = [];
+for (const file of mockFiles) {
+  if (existsSync(path.join(root, file))) {
+    presentMockFiles.push(file);
+  } else {
+    console.log(`SKIP: ${file} tidak ada; assertion trace untuk konten itu dilewati.`);
+  }
+}
+
 const requirements: Array<{ route: string; files: string[] }> = [
   {
     route: ".next/server/app/api/mock/session/route.js.nft.json",
-    files: ["content/mock/n5/questions.json", "content/mock/jft/questions.json", "db/migrations/001_initial.sql", "db/migrations/002_security_and_progress.sql"],
+    files: [...presentMockFiles, "db/migrations/001_initial.sql", "db/migrations/002_security_and_progress.sql"],
   },
   {
     route: ".next/server/app/api/mock/audio/[questionId]/route.js.nft.json",
-    files: ["private/media/mock/contoh-audio.wav", "content/mock/n5/questions.json", "db/migrations/002_security_and_progress.sql"],
+    files: ["private/media/mock/contoh-audio.wav", ...presentMockFiles, "db/migrations/002_security_and_progress.sql"],
   },
   {
     route: ".next/server/app/api/auth/email/request/route.js.nft.json",
     files: ["db/migrations/001_initial.sql", "db/migrations/002_security_and_progress.sql"],
+  },
+  {
+    route: ".next/server/app/(app)/ujian/page.js.nft.json",
+    files: presentMockFiles,
+  },
+  {
+    route: ".next/server/app/(app)/ujian/simulasi/page.js.nft.json",
+    files: presentMockFiles,
   },
 ];
 const missing: string[] = [];
@@ -34,5 +55,5 @@ if (missing.length > 0) {
   console.error(`File tracing belum lengkap:\n${missing.join("\n")}`);
   process.exitCode = 1;
 } else {
-  console.log("File content/mock, private/media, dan db/migrations tercantum pada trace route yang memerlukannya.");
+  console.log(`Trace route memuat ${presentMockFiles.length} berkas konten simulasi privat yang tersedia, media, dan migrasi yang diperlukan.`);
 }

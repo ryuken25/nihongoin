@@ -6,6 +6,7 @@ import type { NextResponse } from "next/server";
 import { EXAM_IDS, type ExamId } from "@/config/exams";
 import { readMockContent } from "@/content/mock-reader";
 import type { MockAction } from "@/lib/mock/types";
+import { hasCompleteMockContent } from "@/server/mock/service";
 import { getMockSessionStore } from "@/server/mock/store";
 
 export const MOCK_OWNER_COOKIE = "nihongoin_mock_owner";
@@ -55,6 +56,15 @@ export function mockStoreOrThrow() {
 
 export async function loadMockContent(exam: ExamId) {
   return readMockContent(exam);
+}
+
+export async function mockExamAvailability(): Promise<Record<ExamId, boolean>> {
+  const entries = await Promise.all(EXAM_IDS.map(async (exam) => {
+    if (!isSupportedMockExam(exam)) return [exam, false] as const;
+    const content = await readMockContent(exam);
+    return [exam, hasCompleteMockContent(content, exam)] as const;
+  }));
+  return Object.fromEntries(entries) as Record<ExamId, boolean>;
 }
 
 export const mockActionFields: Record<MockAction["type"], readonly string[]> = {

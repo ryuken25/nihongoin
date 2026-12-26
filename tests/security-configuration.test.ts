@@ -25,7 +25,7 @@ class Sender {
   async send(): Promise<void> {}
 }
 
-describe("perbaikan keamanan", () => {
+describe("perlindungan batas laju, konfigurasi, dan cookie", () => {
   it("IP tak dikenal tidak memakai ember bersama, tetapi batas email tetap ketat", async () => {
     for (let index = 0; index < 25; index += 1) {
       await consumeIpRateLimit(database, "unknown-ip-test", null, 1, 60_000, 1_000_000);
@@ -36,7 +36,7 @@ describe("perbaikan keamanan", () => {
       database,
       email: "unknown-ip-email@example.test",
       ip: null,
-      secret: "stage5a-test-secret-that-is-long-enough",
+      secret: "security-test-secret-that-is-long-enough",
       sender: new Sender(),
       now: 1_000_000,
     };

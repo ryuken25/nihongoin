@@ -1,24 +1,14 @@
-import { readdirSync, readFileSync } from "node:fs";
-import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 
-import { questionSchema, type Question } from "@/content/schema";
+import type { Question } from "@/content/schema";
 import { assertSafePreSubmission, scanMockSecretMarkers } from "../../scripts/mock-secret-scan";
+import { mockContent } from "../fixtures/mock-content";
 import { finishFirstPractice, startBasicOnboarding } from "./helpers";
 
 // APIRequestContext tidak menambahkan Origin otomatis seperti fetch di browser.
 test.use({ extraHTTPHeaders: { Origin: "http://127.0.0.1:3100" } });
 
-const questions = (["n5", "jft"] as const).flatMap((exam) => {
-  const directory = path.join(process.cwd(), "content", "mock", exam);
-  return readdirSync(directory).filter((file) => file.endsWith(".json")).sort().flatMap((file) => {
-    const raw: unknown = JSON.parse(readFileSync(path.join(directory, file), "utf8"));
-    return (Array.isArray(raw) ? raw : [raw]).flatMap((item) => {
-      if (typeof item === "object" && item !== null && "kind" in item && item.kind === "stimulus") return [];
-      return [questionSchema.parse(item)];
-    });
-  });
-}) as Question[];
+const questions = (["n5", "jft"] as const).flatMap((exam) => mockContent(exam).questions) as Question[];
 const n5Questions = questions.filter((question) => question.exam === "n5").sort((a, b) => a.order - b.order);
 const jftQuestions = questions.filter((question) => question.exam === "jft").sort((a, b) => a.order - b.order);
 
@@ -187,6 +177,8 @@ test("API, HTML, dan cache browser tidak memuat rahasia sebelum dikumpulkan", as
   expect(() => assertSafePreSubmission(JSON.parse(rawApi), questions)).not.toThrow();
   const html = await page.request.get("/ujian/simulasi");
   expect(scanMockSecretMarkers(await html.text(), questions)).toEqual([]);
+  const examInfoHtml = await page.request.get("/ujian");
+  expect(scanMockSecretMarkers(await examInfoHtml.text(), questions)).toEqual([]);
   expect(scanMockSecretMarkers(await page.locator("html").innerHTML(), questions)).toEqual([]);
 
   const browserCache = await page.evaluate(async () => {

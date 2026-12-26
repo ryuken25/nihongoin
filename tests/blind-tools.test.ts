@@ -8,12 +8,15 @@ import { checkContentRoot, checkPracticeQuotas } from "@/content/checker";
 import { readMockContent } from "@/content/mock-reader";
 import { loadPracticeContent } from "@/content/practice-reader";
 import { questionSchema, stimulusSchema, type Question, type Stimulus } from "@/content/schema";
+import { readReviewLog } from "@/content/review-log";
 import type { QuestionType } from "@/config/exams";
 
 let temporaryRoot = "";
 let projectRoot = "";
 let contentRoot = "";
 let outputRoot = "";
+let mapRoot = "";
+let reviewLogFile = "";
 
 function question(id: string, type: QuestionType = "grammar_form"): Question {
   const listening = type === "listening_quick_response";
@@ -91,7 +94,7 @@ function readQuestions(file: string): Question[] {
 }
 
 function correctAnswers(): CheckerAnswer[] {
-  const map = JSON.parse(readFileSync(path.join(`${outputRoot}-peta`, "uji.json"), "utf8")) as {
+  const map = JSON.parse(readFileSync(path.join(mapRoot, "uji.json"), "utf8")) as {
     questions: Array<{ nomor: string; id: string; choiceToOriginal: number[] }>;
   };
   const sources = new Map([
@@ -117,10 +120,13 @@ function status(entries: BlindCompareEntry[], id: string): BlindCompareEntry {
 }
 
 beforeEach(() => {
+  mkdirSync(path.join(process.cwd(), "test-results"), { recursive: true });
   temporaryRoot = mkdtempSync(path.join(process.cwd(), "test-results", "blind-test-"));
   projectRoot = path.join(temporaryRoot, "project");
   contentRoot = path.join(projectRoot, "content");
   outputRoot = path.join(temporaryRoot, "blind");
+  mapRoot = path.join(temporaryRoot, "blind-peta");
+  reviewLogFile = path.join(projectRoot, "private", "review-log.json");
   fixtureFiles();
 });
 
@@ -130,7 +136,7 @@ afterEach(() => {
 
 describe("alat pemeriksaan buta", () => {
   it("menulis allowlist tanpa id, kunci, penanda, atau metadata terlarang; peta tetap terpisah", () => {
-    const generated = generateBlindSet({ contentRoot, outputRoot, name: "uji" });
+    const generated = generateBlindSet({ contentRoot, outputRoot, mapRoot, name: "uji" });
     expect(generated.count).toBe(4);
     const raw = readFileSync(generated.questionsFile, "utf8");
     for (const forbidden of [
@@ -156,13 +162,14 @@ describe("alat pemeriksaan buta", () => {
     expect(Object.keys(reading.stimulus as object).sort()).toEqual(["judul", "teks"]);
     expect(existsSync(generated.instructionsFile)).toBe(true);
     expect(readFileSync(generated.instructionsFile, "utf8")).toContain("Buka hanya folder ini");
-    expect(generated.mapFile).toBe(path.join(`${outputRoot}-peta`, "uji.json"));
+    expect(generated.mapFile).toBe(path.join(mapRoot, "uji.json"));
     expect(generated.mapFile.startsWith(`${generated.checkerDir}${path.sep}`)).toBe(false);
     expect(readFileSync(generated.mapFile, "utf8")).toContain("soal-a");
 
     const selected = generateBlindSet({
       contentRoot,
       outputRoot,
+      mapRoot,
       name: "uji",
       file: path.join(contentRoot, "practice", "n5", "b.json"),
       ids: ["soal-dengar"],
@@ -171,10 +178,10 @@ describe("alat pemeriksaan buta", () => {
   });
 
   it("memetakan jawaban dan menjelaskan semua penyebab GAGAL tanpa mengubah sumber", () => {
-    generateBlindSet({ contentRoot, outputRoot, name: "uji" });
+    generateBlindSet({ contentRoot, outputRoot, mapRoot, name: "uji" });
     const before = readFileSync(path.join(contentRoot, "practice", "n5", "a.json"), "utf8");
     const answers = correctAnswers();
-    const map = JSON.parse(readFileSync(path.join(`${outputRoot}-peta`, "uji.json"), "utf8")) as {
+    const map = JSON.parse(readFileSync(path.join(mapRoot, "uji.json"), "utf8")) as {
       questions: Array<{ id: string; nomor: string; choiceToOriginal: number[] }>;
     };
     const numberFor = (id: string) => map.questions.find((entry) => entry.id === id)!.nomor;
@@ -191,21 +198,21 @@ describe("alat pemeriksaan buta", () => {
     language.levelTerlaluTinggi = ["漢字 terlalu sulit"];
     writeJson(path.join(outputRoot, "uji", "jawaban.json"), answers);
 
-    const result = compareBlindSet({ outputRoot, name: "uji", now: new Date("2032-01-02T00:00:00.000Z") });
+    const result = compareBlindSet({ outputRoot, mapRoot, name: "uji", now: new Date("2032-01-02T00:00:00.000Z") });
     expect(status(result.questions, "soal-a").reasons).toContain("kunci beda");
     expect(status(result.questions, "soal-susun").reasons[0]).toContain("yakin di bawah 70");
     expect(status(result.questions, "soal-baca").reasons).toContain("ada pilihan lain yang bisa diterima");
     expect(status(result.questions, "soal-dengar").reasons.join(" ")).toContain("masalah bahasa");
     expect(status(result.questions, "soal-dengar").reasons.join(" ")).toContain("level terlalu tinggi");
     expect(readFileSync(path.join(contentRoot, "practice", "n5", "a.json"), "utf8")).toBe(before);
-    expect(existsSync(path.join(`${outputRoot}-peta`, "hasil.json"))).toBe(true);
+    expect(existsSync(path.join(mapRoot, "hasil.json"))).toBe(true);
 
     writeJson(path.join(outputRoot, "uji", "jawaban.json"), answers.slice(0, -1));
-    const missing = compareBlindSet({ outputRoot, name: "uji" });
+    const missing = compareBlindSet({ outputRoot, mapRoot, name: "uji" });
     expect(status(missing.questions, "soal-dengar").reasons).toContain("soal tidak dijawab");
     answers[0]!.yakin = 101;
     writeJson(path.join(outputRoot, "uji", "jawaban.json"), answers);
-    expect(() => compareBlindSet({ outputRoot, name: "uji" })).toThrow(/jawaban.json tidak valid/);
+    expect(() => compareBlindSet({ outputRoot, mapRoot, name: "uji" })).toThrow(/jawaban.json tidak valid/);
   });
 
   it("apply hanya memproses LOLOS, menjaga reviewed, mengisi review, dan menahan listening tanpa audio", () => {
@@ -213,14 +220,16 @@ describe("alat pemeriksaan buta", () => {
     const reviewed = {
       ...question("soal-a"),
       status: "reviewed",
-      review: { checkedBy: "Pengajar", checkedAt: "2030-01-01", checkedVersion: 1 },
+      review: { checkedAt: "2030-01-01", checkedVersion: 1, method: "Pemeriksaan manusia." },
     };
     writeJson(sourceA, [reviewed, question("soal-susun", "sentence_ordering")]);
-    generateBlindSet({ contentRoot, outputRoot, name: "uji" });
+    generateBlindSet({ contentRoot, outputRoot, mapRoot, name: "uji" });
     writeJson(path.join(outputRoot, "uji", "jawaban.json"), correctAnswers());
     const result = compareBlindSet({
       outputRoot,
+      mapRoot,
       name: "uji",
+      reviewLogFile,
       apply: { writer: "model-penulis", checker: "model-pemeriksa" },
       now: new Date("2032-01-02T03:04:05.000Z"),
     });
@@ -232,26 +241,35 @@ describe("alat pemeriksaan buta", () => {
     expect(a.find((item) => item.id === "soal-susun")).toMatchObject({
       status: "ai_checked",
       review: {
-        writer: "model-penulis",
-        checker: "model-pemeriksa",
         checkedAt: "2032-01-02T03:04:05.000Z",
         checkedVersion: 1,
+        method: "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis.",
         starOrderChecks: ["URUTAN_RAHASIA"],
       },
     });
     expect(b.find((item) => item.id === "soal-dengar")).toMatchObject({
       status: "draft",
-      review: { writer: "model-penulis", checker: "model-pemeriksa" },
+      review: {
+        checkedAt: "2032-01-02T03:04:05.000Z",
+        checkedVersion: 1,
+        method: "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis.",
+      },
     });
     const updatedStimulus = stimulusSchema.parse(JSON.parse(readFileSync(path.join(contentRoot, "practice", "n5", "stimuli.json"), "utf8")));
     expect(updatedStimulus.status).toBe("ai_checked");
-    expect(updatedStimulus.review).toMatchObject({ writer: "model-penulis", checker: "model-pemeriksa" });
+    expect(updatedStimulus.review).toMatchObject({ checkedAt: "2032-01-02T03:04:05.000Z", checkedVersion: 1 });
+    const log = readReviewLog(reviewLogFile);
+    expect(log).toHaveLength(4);
+    expect(log.every((entry) => entry.writer === "model-penulis" && entry.checker === "model-pemeriksa")).toBe(true);
+    expect(log.map((entry) => entry.id).sort()).toEqual(["soal-baca", "soal-dengar", "soal-susun", "stim-buta"].sort());
+    expect(log.every((entry) => !("checkedBy" in entry))).toBe(true);
+    expect(JSON.stringify([...a, ...b, updatedStimulus])).not.toMatch(/"writer"|"checker"|"checkedBy"/);
   });
 
   it("accept hanya berlaku dengan kunci yang sama dan menyimpan alasan; perubahan hash menolak apply", () => {
-    generateBlindSet({ contentRoot, outputRoot, name: "uji" });
+    generateBlindSet({ contentRoot, outputRoot, mapRoot, name: "uji" });
     const answers = correctAnswers();
-    const map = JSON.parse(readFileSync(path.join(`${outputRoot}-peta`, "uji.json"), "utf8")) as {
+    const map = JSON.parse(readFileSync(path.join(mapRoot, "uji.json"), "utf8")) as {
       questions: Array<{ id: string; nomor: string }>;
     };
     const nomorA = map.questions.find((entry) => entry.id === "soal-a")!.nomor;
@@ -259,16 +277,18 @@ describe("alat pemeriksaan buta", () => {
     writeJson(path.join(outputRoot, "uji", "jawaban.json"), answers);
     const accepted = compareBlindSet({
       outputRoot,
+      mapRoot,
       name: "uji",
+      reviewLogFile,
       accept: { ids: ["soal-a"], note: "Contoh salah tafsir pemeriksa" },
       apply: { writer: "writer", checker: "checker" },
     });
     expect(status(accepted.questions, "soal-a").status).toBe("LOLOS");
-    expect(readQuestions(path.join(contentRoot, "practice", "n5", "a.json"))[0]?.review?.notes).toContain("Contoh salah tafsir pemeriksa");
+    expect(readReviewLog(reviewLogFile).find((entry) => entry.id === "soal-a")?.note).toContain("Contoh salah tafsir pemeriksa");
 
-    generateBlindSet({ contentRoot, outputRoot, name: "uji" });
+    generateBlindSet({ contentRoot, outputRoot, mapRoot, name: "uji" });
     const wrongAnswers = correctAnswers();
-    const currentMap = JSON.parse(readFileSync(path.join(`${outputRoot}-peta`, "uji.json"), "utf8")) as {
+    const currentMap = JSON.parse(readFileSync(path.join(mapRoot, "uji.json"), "utf8")) as {
       questions: Array<{ id: string; nomor: string }>;
     };
     const currentNomorA = currentMap.questions.find((entry) => entry.id === "soal-a")!.nomor;
@@ -277,22 +297,25 @@ describe("alat pemeriksaan buta", () => {
     writeJson(path.join(outputRoot, "uji", "jawaban.json"), wrongAnswers);
     expect(() => compareBlindSet({
       outputRoot,
+      mapRoot,
       name: "uji",
       accept: { ids: ["soal-a"], note: "Tidak boleh" },
     })).toThrow(/hanya boleh jika kunci pemeriksa sama/);
 
     fixtureFiles();
-    generateBlindSet({ contentRoot, outputRoot, name: "uji" });
+    generateBlindSet({ contentRoot, outputRoot, mapRoot, name: "uji" });
     writeJson(path.join(outputRoot, "uji", "jawaban.json"), correctAnswers());
     const sourceA = path.join(contentRoot, "practice", "n5", "a.json");
     const changed = JSON.parse(readFileSync(sourceA, "utf8")) as Array<Record<string, unknown>>;
     changed[0]!.prompt = "Prompt berubah setelah blind.";
     writeJson(sourceA, changed);
-    const compared = compareBlindSet({ outputRoot, name: "uji" });
+    const compared = compareBlindSet({ outputRoot, mapRoot, name: "uji" });
     expect(status(compared.questions, "soal-a").reasons).toContain("isi soal berubah sejak berkas buta dibuat");
     expect(() => compareBlindSet({
       outputRoot,
+      mapRoot,
       name: "uji",
+      reviewLogFile,
       apply: { writer: "writer", checker: "checker" },
     })).toThrow(/--apply ditolak/);
     expect(readQuestions(sourceA).every((item) => item.status === "draft")).toBe(true);

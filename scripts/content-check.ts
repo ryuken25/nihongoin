@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import path from "node:path";
 
 import {
@@ -53,6 +54,10 @@ function main() {
   const fixturesDir = path.join(contentRoot, "fixtures");
   const requireQuota = process.argv.includes("--quota");
   const exams = examFilter();
+
+  if (!existsSync(path.join(contentRoot, "mock"))) {
+    console.log("SKIP: content/mock tidak ada; validasi dan perbandingan konten simulasi privat dilewati.");
+  }
 
   const contentResult = checkContentRoot(contentRoot, {
     publicDir,

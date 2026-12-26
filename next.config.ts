@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
     "/api/mock/session": ["./content/mock/**/*"],
     "/api/mock/history": ["./content/mock/**/*"],
     "/api/mock/audio/[questionId]": ["./content/mock/**/*", "./private/media/**/*"],
+    "/ujian": ["./content/mock/**/*"],
+    "/ujian/simulasi": ["./content/mock/**/*"],
     "/": ["./content/practice/**/*"],
     "/belajar": ["./content/practice/**/*"],
     "/latihan": ["./content/practice/**/*"],

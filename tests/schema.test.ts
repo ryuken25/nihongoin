@@ -211,9 +211,9 @@ describe("skema soal", () => {
       ...makeQuestion("grammar_form"),
       status: "reviewed",
       review: {
-        checkedBy: "Pengajar Contoh",
         checkedAt: "2026-01-02T00:00:00.000Z",
         checkedVersion: 1,
+        method: "Pemeriksaan manusia terhadap soal dan pembahasan.",
       },
     };
     expect(questionSchema.safeParse(reviewed).success).toBe(true);
@@ -233,9 +233,9 @@ describe("skema soal", () => {
       ...makeQuestion("sentence_ordering"),
       status: "reviewed",
       review: {
-        checkedBy: "Pengajar Contoh",
         checkedAt: "2026-01-02T00:00:00.000Z",
         checkedVersion: 1,
+        method: "Pemeriksaan manusia terhadap semua urutan.",
         starOrderChecks: ["昨日>友達と>公園へ>行きました"],
       },
     };
@@ -247,6 +247,15 @@ describe("skema soal", () => {
         review: { ...orderedReviewed.review, starOrderChecks: [] },
       }).success,
     ).toBe(false);
+  });
+
+  it("menolak identitas penulis dan pemeriksa pada berkas soal", () => {
+    for (const field of ["writer", "checker", "checkedBy"]) {
+      expect(questionSchema.safeParse({
+        ...makeQuestion("grammar_form"),
+        review: { [field]: "nama-internal" },
+      }).success).toBe(false);
+    }
   });
 
   it("memvalidasi stimulus", () => {

@@ -95,9 +95,6 @@ export const whyWrongSchema = z.strictObject({
 });
 
 export const reviewSchema = z.strictObject({
-  writer: z.string().trim().min(1).optional(),
-  checker: z.string().trim().min(1).optional(),
-  checkedBy: z.string().trim().min(1).optional(),
   checkedAt: z.string().trim().min(1).optional(),
   checkedVersion: z.number().int().min(1).optional(),
   method: z.string().trim().min(1).optional(),
@@ -210,11 +207,11 @@ function checkReview(
   if (status !== "reviewed") {
     return;
   }
-  if (!review?.checkedBy || !review.checkedAt || review.checkedVersion !== version) {
+  if (!review?.checkedAt || review.checkedVersion !== version || !review.method) {
     ctx.addIssue({
       code: "custom",
       message:
-        "Status reviewed butuh nama pemeriksa, tanggal, dan checkedVersion yang sama dengan version",
+        "Status reviewed butuh checkedAt, method, dan checkedVersion yang sama dengan version",
       path: ["review"],
     });
     return;

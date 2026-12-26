@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import type { DbClient } from "@/server/db/types";
 import { createTestDatabase } from "./helpers/pglite";
+import path from "node:path";
 
 const getDatabase = vi.fn();
 vi.mock("@/server/db/client", () => ({ getDatabase: () => getDatabase() }));
@@ -14,6 +15,7 @@ let close: () => Promise<void>;
 
 beforeAll(async () => {
   vi.stubEnv("TRUST_PROXY_HEADERS", "true");
+  vi.stubEnv("NIHONGOIN_TEST_MOCK_CONTENT_DIR", path.join(process.cwd(), "tests", "fixtures", "mock"));
   const test = await createTestDatabase();
   database = test.database;
   close = test.close;

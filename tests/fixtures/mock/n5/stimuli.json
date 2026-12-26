@@ -1,0 +1,22 @@
+[
+  {
+    "kind": "stimulus",
+    "id": "fixture-n5-stim-ren",
+    "exam": "n5",
+    "title": "Fixture 1",
+    "text": "これは fixture の文章です。",
+    "translation": "Ini adalah teks fixture.",
+    "version": 1,
+    "status": "ai_checked"
+  },
+  {
+    "kind": "stimulus",
+    "id": "fixture-n5-stim-jadwal",
+    "exam": "n5",
+    "title": "Fixture 2",
+    "text": "これは fixture の文章です。",
+    "translation": "Ini adalah teks fixture.",
+    "version": 1,
+    "status": "ai_checked"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "kind": "stimulus",
+    "id": "fixture-jft-stim-pesan",
+    "exam": "jft",
+    "title": "Fixture 1",
+    "text": "これは fixture の文章です。",
+    "translation": "Ini adalah teks fixture.",
+    "version": 1,
+    "status": "ai_checked"
+  },
+  {
+    "kind": "stimulus",
+    "id": "fixture-jft-stim-toko",
+    "exam": "jft",
+    "title": "Fixture 2",
+    "text": "これは fixture の文章です。",
+    "translation": "Ini adalah teks fixture.",
+    "version": 1,
+    "status": "ai_checked"
+  }
+]

@@ -30,9 +30,9 @@ beforeAll(async () => {
   const test = await createTestDatabase();
   database = test.database;
   close = test.close;
-  userA = await upsertEmailUser(database, "stage5a-a@example.test", NOW);
-  userB = await upsertEmailUser(database, "stage5a-b@example.test", NOW);
-  userC = await upsertEmailUser(database, "stage5a-c@example.test", NOW);
+  userA = await upsertEmailUser(database, "account-a@example.test", NOW);
+  userB = await upsertEmailUser(database, "account-b@example.test", NOW);
+  userC = await upsertEmailUser(database, "account-c@example.test", NOW);
 });
 
 afterAll(async () => close());
@@ -40,7 +40,7 @@ afterAll(async () => close());
 describe("kepemilikan, riwayat, dan ekspor simulasi akun", () => {
   it("cookie pemilik lama tidak mengalahkan user_id pada GET maupun PATCH", async () => {
     const store = new PostgresMockSessionStore(database);
-    const session = await createMockSession(store, content("n5"), "n5", "owner-a", "stage5a-owned-a", NOW, userA.id);
+    const session = await createMockSession(store, content("n5"), "n5", "owner-a", "account-owned-a", NOW, userA.id);
     await expect(loadOwnedSession(store, content("n5"), "owner-a", session.id, NOW, userB.id))
       .rejects.toMatchObject({ code: "SESSION_NOT_FOUND", status: 404 });
     await expect(applyMockAction(store, content("n5"), "owner-a", session.id, {
@@ -51,26 +51,26 @@ describe("kepemilikan, riwayat, dan ekspor simulasi akun", () => {
     await expect(loadOwnedSession(store, content("n5"), "owner-a", session.id, NOW, userA.id))
       .resolves.toMatchObject({ id: session.id });
 
-    const guest = await createMockSession(store, content("n5"), "n5", "owner-guest", "stage5a-guest", NOW);
+    const guest = await createMockSession(store, content("n5"), "n5", "owner-guest", "account-guest", NOW);
     await expect(loadOwnedSession(store, content("n5"), "owner-guest", guest.id, NOW))
       .resolves.toMatchObject({ id: guest.id, userId: null });
   });
 
   it("riwayat hanya berisi yang dikumpulkan, menyelesaikan yang kedaluwarsa, dan ekspor bersih", async () => {
     const store = new PostgresMockSessionStore(database);
-    const submitted = await createMockSession(store, content("n5"), "n5", "owner-history-1", "stage5a-history-submitted", NOW, userC.id);
+    const submitted = await createMockSession(store, content("n5"), "n5", "owner-history-1", "account-history-submitted", NOW, userC.id);
     submitted.answers[submitted.questionIds[0]!] = { choiceIndex: 0, answeredAt: NOW + 1000 };
     submitted.status = "submitted";
     submitted.submittedAt = NOW + 2000;
     await store.put(submitted, userC.id);
-    await createMockSession(store, content("n5"), "n5", "owner-history-2", "stage5a-history-active", NOW, userC.id);
-    await createMockSession(store, content("n5"), "n5", "owner-history-3", "stage5a-history-expired", NOW, userC.id);
-    await createMockSession(store, content("n5"), "n5", "owner-history-b", "stage5a-history-other-user", NOW, userB.id);
+    await createMockSession(store, content("n5"), "n5", "owner-history-2", "account-history-active", NOW, userC.id);
+    await createMockSession(store, content("n5"), "n5", "owner-history-3", "account-history-expired", NOW, userC.id);
+    await createMockSession(store, content("n5"), "n5", "owner-history-b", "account-history-other-user", NOW, userB.id);
 
     const early = await accountMockHistory(database, userC.id, NOW + 3000);
     expect(early.map((entry) => entry.id)).toEqual([`mock-n5-${NOW}`]);
     expect(early[0]).toMatchObject({ correct: 1, total: 12, completedAt: new Date(NOW + 2000).toISOString() });
-    expect(JSON.stringify(early)).not.toContain("stage5a-history-submitted");
+    expect(JSON.stringify(early)).not.toContain("account-history-submitted");
     expect(JSON.stringify(early)).not.toContain("answerIndex");
 
     const settled = await accountMockHistory(database, userC.id, NOW + 10_000_000);
@@ -83,8 +83,8 @@ describe("kepemilikan, riwayat, dan ekspor simulasi akun", () => {
     const raw = JSON.stringify(exported);
     for (const forbidden of [
       "ownerId", "owner_id", "userId", "user_id", "sessionId", "session_id",
-      "stage5a-owned-a", "stage5a-history-submitted", "stage5a-history-active",
-      "stage5a-history-expired", "answerIndex", "correctOrder", "hash",
+      "account-owned-a", "account-history-submitted", "account-history-active",
+      "account-history-expired", "answerIndex", "correctOrder", "hash",
     ]) {
       expect(raw).not.toContain(forbidden);
     }

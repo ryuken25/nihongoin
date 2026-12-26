@@ -48,6 +48,22 @@ next-env.d.ts
 # laporan sementara
 content/.tmp/
 
+# berkas kerja dan catatan privat
+/SPEC.md
+/tugas/
+/docs/LAPORAN-*
+/docs/PANDUAN-SOAL.md
+/docs/PERTANYAAN.md
+/content/mock/
+/content/audio-naskah.json
+/.blind/
+/private/review-log.json
+*.log
+/screenshots/
+/test-results/**/*.png
+/playwright-report/**/*.png
+screenshot*.png
+
 # cache lokal npm
 /.npm-cache/
 

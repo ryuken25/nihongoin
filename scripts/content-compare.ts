@@ -1,4 +1,7 @@
+import path from "node:path";
+
 import { compareBlindSet } from "../src/content/blind";
+import { blindOutputRoots } from "./blind-options";
 
 function option(args: string[], name: string): string | undefined {
   const index = args.indexOf(name);
@@ -9,8 +12,7 @@ function main(): void {
   const args = process.argv.slice(2);
   const name = option(args, "--name");
   if (!name) throw new Error("Wajib: --name <kelompok>");
-  const outputRoot = process.env.CONTENT_BLIND_DIR?.trim() ||
-    ".blind/set";
+  const { outputRoot, mapRoot } = blindOutputRoots();
   const apply = args.includes("--apply");
   const writer = option(args, "--writer");
   const checker = option(args, "--checker");
@@ -21,7 +23,9 @@ function main(): void {
   if (!accept && note) throw new Error("--note hanya dipakai bersama --accept");
   const result = compareBlindSet({
     outputRoot,
+    mapRoot,
     name,
+    reviewLogFile: path.join(process.cwd(), "private", "review-log.json"),
     ...(apply ? { apply: { writer: writer!, checker: checker! } } : {}),
     ...(accept ? {
       accept: {
@@ -36,6 +40,7 @@ function main(): void {
   console.log(`Hasil: ${result.paths.resultFile}`);
   if (result.applied) {
     console.log(`Apply: ${result.applied.appliedQuestionIds.length} soal, ${result.applied.appliedStimulusIds.length} stimulus; ${result.applied.skippedReviewedIds.length} reviewed dilewati.`);
+    console.log(`Catatan review: ${result.applied.reviewLogFile}`);
   }
 }
 

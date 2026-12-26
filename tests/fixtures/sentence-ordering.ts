@@ -24,20 +24,20 @@ function makeSentenceOrderingFixture(kind: "practice" | "mock"): SentenceOrderin
     prompt: "私は ＿＿ ＿＿ ★ ＿＿。正しい並びで★に入るものを選んでください。",
     choices: practice
       ? [{ text: "妹が" }, { text: "読んでいる" }, { text: "本を" }, { text: "借りました" }]
-      : [{ text: "姉が" }, { text: "撮った" }, { text: "写真を" }, { text: "見ました" }],
+      : [{ text: "兄が" }, { text: "作った" }, { text: "弁当を" }, { text: "食べました" }],
     answerIndex: 2,
     translation: practice
       ? "Saya meminjam buku yang sedang dibaca adik perempuan saya."
-      : "Saya melihat foto yang diambil kakak perempuan saya.",
+      : "Saya makan bekal yang dibuat kakak laki-laki saya.",
     explanation: practice
       ? "Urutan yang wajar hanya 私は妹が読んでいる本を借りました。Klausa 妹が読んでいる menerangkan 本を, jadi ★ ketiga adalah 本を。"
-      : "Hanya 私は姉が撮った写真を見ました yang wajar. Klausa 姉が撮った menerangkan 写真を, jadi ★ ketiga adalah 写真を.",
+      : "Pada fixture ini, 私は兄が作った弁当を食べました adalah satu-satunya urutan yang diuji benar. ★ ketiga adalah 弁当を.",
     whyWrong: [
-      { choiceIndex: 0, reason: "Pilihan ini berada di slot pertama sebagai pelaku klausa relatif, bukan pada ★." },
-      { choiceIndex: 1, reason: "Pilihan ini berada di slot kedua sebagai bagian klausa relatif, bukan pada ★." },
-      { choiceIndex: 3, reason: "Pilihan ini adalah predikat utama pada slot keempat, bukan pada ★." },
+      { choiceIndex: 0, reason: practice ? "Pilihan ini berada di slot pertama sebagai pelaku klausa relatif, bukan pada ★." : "兄が membuka klausa pembuat bekal, bukan isi ★ ketiga." },
+      { choiceIndex: 1, reason: practice ? "Pilihan ini berada di slot kedua sebagai bagian klausa relatif, bukan pada ★." : "作った mengikuti 兄が sebelum 弁当を, bukan isi ★ ketiga." },
+      { choiceIndex: 3, reason: practice ? "Pilihan ini adalah predikat utama pada slot keempat, bukan pada ★." : "食べました menutup kalimat setelah 弁当を, bukan isi ★ ketiga." },
     ],
-    evidence: `Urutan benar ${correctOrder.join(",")} menempatkan pilihan 2 pada ★ ketiga.`,
+    evidence: `PENANDA_KUNCI_FIXTURE_${kind.toUpperCase()}_006: urutan ${correctOrder.join(",")} menempatkan pilihan 2 pada ★ ketiga.`,
     tags: ["fixture", "susun-kalimat"],
     difficulty: 2,
     version: 1,
@@ -45,8 +45,8 @@ function makeSentenceOrderingFixture(kind: "practice" | "mock"): SentenceOrderin
     starPosition: 3,
     correctOrder,
     review: {
-      method: "Semua 24 permutasi diperiksa terhadap struktur klausa relatif dan predikat utama.",
-      notes: "Hanya urutan 0,1,2,3 yang membentuk kalimat wajar.",
+      method: "Semua 24 permutasi fixture diperiksa terhadap struktur klausa relatif dan predikat utama.",
+      notes: "Fixture ini hanya menerima urutan 0,1,2,3.",
       starOrderChecks: starOrderChecks(correctOrder),
     },
   }) as SentenceOrderingFixture;

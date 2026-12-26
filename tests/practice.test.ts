@@ -69,11 +69,14 @@ describe("bank dan pemilihan soal latihan", () => {
     expect([...new Set(content.questions.map((question) => question.type))].sort()).toEqual(required);
   });
 
-  it("tidak menandai soal atau stimulus reviewed tanpa pemeriksa manusia", () => {
+  it("memisahkan identitas review dan melengkapi metadata reviewed", () => {
     for (const item of [...content.questions, ...content.stimuli]) {
+      expect(item.review ? "writer" in item.review : false, item.id).toBe(false);
+      expect(item.review ? "checker" in item.review : false, item.id).toBe(false);
+      expect(item.review ? "checkedBy" in item.review : false, item.id).toBe(false);
       if (item.status !== "reviewed") continue;
-      expect(item.review?.checkedBy?.trim(), item.id).toBeTruthy();
       expect(item.review?.checkedAt, item.id).toBeTruthy();
+      expect(item.review?.method, item.id).toBeTruthy();
       expect(item.review?.checkedVersion, item.id).toBe(item.version);
     }
   });

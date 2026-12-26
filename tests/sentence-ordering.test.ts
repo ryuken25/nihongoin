@@ -25,7 +25,7 @@ describe("pemeriksaan semua urutan susun kalimat", () => {
   it("menerima kunci yang tepat untuk dua soal yang sebelumnya salah", () => {
     const cases = [
       [practiceSentenceOrdering, "本を"],
-      [mockSentenceOrdering, "写真を"],
+      [mockSentenceOrdering, "弁当を"],
     ] as const;
     for (const [question, starChoice] of cases) {
       expect(question.type).toBe("sentence_ordering");

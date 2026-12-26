@@ -1,0 +1,669 @@
+[
+  {
+    "id": "fixture-n5-001",
+    "exam": "n5",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 1,
+    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "choices": [
+      {
+        "text": "選択肢一"
+      },
+      {
+        "text": "選択肢二"
+      },
+      {
+        "text": "選択肢三"
+      },
+      {
+        "text": "選択肢四"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Terjemahan fixture soal.",
+    "explanation": "図書館 dibaca としょかん pada fixture ini.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan 1 bukan kunci fixture N5_001."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan 2 bukan kunci fixture N5_001."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan 3 bukan kunci fixture N5_001."
+      }
+    ],
+    "evidence": "PENANDA_KUNCI_FIXTURE_N5_001: kunci 0.",
+    "tags": [
+      "fixture",
+      "mock"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "type": "kanji_reading"
+  },
+  {
+    "id": "fixture-n5-002",
+    "exam": "n5",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 2,
+    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "choices": [
+      {
+        "text": "選択肢一"
+      },
+      {
+        "text": "選択肢二"
+      },
+      {
+        "text": "選択肢三"
+      },
+      {
+        "text": "選択肢四"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Terjemahan fixture soal.",
+    "explanation": "Penjelasan fixture soal.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan 0 bukan kunci fixture N5_002."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan 2 bukan kunci fixture N5_002."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan 3 bukan kunci fixture N5_002."
+      }
+    ],
+    "evidence": "PENANDA_KUNCI_FIXTURE_N5_002: kunci 1.",
+    "tags": [
+      "fixture",
+      "mock"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "type": "vocabulary_context"
+  },
+  {
+    "id": "fixture-n5-003",
+    "exam": "n5",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 3,
+    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "choices": [
+      {
+        "text": "選択肢一"
+      },
+      {
+        "text": "選択肢二"
+      },
+      {
+        "text": "選択肢三"
+      },
+      {
+        "text": "選択肢四"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Terjemahan fixture soal.",
+    "explanation": "Penjelasan fixture soal.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan 0 bukan kunci fixture N5_003."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan 1 bukan kunci fixture N5_003."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan 3 bukan kunci fixture N5_003."
+      }
+    ],
+    "evidence": "PENANDA_KUNCI_FIXTURE_N5_003: kunci 2.",
+    "tags": [
+      "fixture",
+      "mock"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "type": "vocabulary_paraphrase"
+  },
+  {
+    "id": "fixture-n5-004",
+    "exam": "n5",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 4,
+    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "choices": [
+      {
+        "text": "選択肢一"
+      },
+      {
+        "text": "選択肢二"
+      },
+      {
+        "text": "選択肢三"
+      },
+      {
+        "text": "選択肢四"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Terjemahan fixture soal.",
+    "explanation": "Penjelasan fixture soal.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan 0 bukan kunci fixture N5_004."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan 1 bukan kunci fixture N5_004."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan 2 bukan kunci fixture N5_004."
+      }
+    ],
+    "evidence": "PENANDA_KUNCI_FIXTURE_N5_004: kunci 3.",
+    "tags": [
+      "fixture",
+      "mock"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "type": "kanji_writing"
+  },
+  {
+    "id": "fixture-n5-005",
+    "exam": "n5",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 5,
+    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "choices": [
+      {
+        "text": "選択肢一"
+      },
+      {
+        "text": "選択肢二"
+      },
+      {
+        "text": "選択肢三"
+      },
+      {
+        "text": "選択肢四"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Terjemahan fixture soal.",
+    "explanation": "Penjelasan fixture soal.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan 1 bukan kunci fixture N5_005."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan 2 bukan kunci fixture N5_005."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan 3 bukan kunci fixture N5_005."
+      }
+    ],
+    "evidence": "PENANDA_KUNCI_FIXTURE_N5_005: kunci 0.",
+    "tags": [
+      "fixture",
+      "mock"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "type": "grammar_form"
+  },
+  {
+    "id": "fixture-mock-sentence-ordering",
+    "exam": "n5",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 6,
+    "prompt": "私は ＿＿ ＿＿ ★ ＿＿。正しい並びで★に入るものを選んでください。",
+    "choices": [
+      {
+        "text": "兄が"
+      },
+      {
+        "text": "作った"
+      },
+      {
+        "text": "弁当を"
+      },
+      {
+        "text": "食べました"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Saya makan bekal yang dibuat kakak laki-laki saya.",
+    "explanation": "Pada fixture ini, 私は兄が作った弁当を食べました adalah satu-satunya urutan yang diuji benar. ★ ketiga adalah 弁当を.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "兄が membuka klausa pembuat bekal, bukan isi ★ ketiga."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "作った mengikuti 兄が sebelum 弁当を, bukan isi ★ ketiga."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "食べました menutup kalimat setelah 弁当を, bukan isi ★ ketiga."
+      }
+    ],
+    "evidence": "PENANDA_KUNCI_FIXTURE_MOCK_006: urutan 0,1,2,3 menempatkan pilihan 2 pada ★ ketiga.",
+    "tags": [
+      "fixture",
+      "susun-kalimat"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "method": "Semua 24 permutasi fixture diperiksa terhadap struktur klausa relatif dan predikat utama.",
+      "notes": "Fixture ini hanya menerima urutan 0,1,2,3.",
+      "starOrderChecks": [
+        "0,1,2,3:diterima",
+        "0,1,3,2:ditolak",
+        "0,2,1,3:ditolak",
+        "0,2,3,1:ditolak",
+        "0,3,1,2:ditolak",
+        "0,3,2,1:ditolak",
+        "1,0,2,3:ditolak",
+        "1,0,3,2:ditolak",
+        "1,2,0,3:ditolak",
+        "1,2,3,0:ditolak",
+        "1,3,0,2:ditolak",
+        "1,3,2,0:ditolak",
+        "2,0,1,3:ditolak",
+        "2,0,3,1:ditolak",
+        "2,1,0,3:ditolak",
+        "2,1,3,0:ditolak",
+        "2,3,0,1:ditolak",
+        "2,3,1,0:ditolak",
+        "3,0,1,2:ditolak",
+        "3,0,2,1:ditolak",
+        "3,1,0,2:ditolak",
+        "3,1,2,0:ditolak",
+        "3,2,0,1:ditolak",
+        "3,2,1,0:ditolak"
+      ]
+    },
+    "choiceMode": "text",
+    "audioSegments": [],
+    "type": "sentence_ordering",
+    "starPosition": 3,
+    "correctOrder": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "fixture-n5-007",
+    "exam": "n5",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "fixture-n5-stim-ren",
+    "order": 7,
+    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "choices": [
+      {
+        "text": "選択肢一"
+      },
+      {
+        "text": "選択肢二"
+      },
+      {
+        "text": "選択肢三"
+      },
+      {
+        "text": "選択肢四"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Terjemahan fixture soal.",
+    "explanation": "Penjelasan fixture soal.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan 0 bukan kunci fixture N5_007."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan 1 bukan kunci fixture N5_007."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan 3 bukan kunci fixture N5_007."
+      }
+    ],
+    "evidence": "PENANDA_KUNCI_FIXTURE_N5_007: kunci 2.",
+    "tags": [
+      "fixture",
+      "mock"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "type": "reading_short"
+  },
+  {
+    "id": "fixture-n5-008",
+    "exam": "n5",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "fixture-n5-stim-jadwal",
+    "order": 8,
+    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "choices": [
+      {
+        "text": "選択肢一"
+      },
+      {
+        "text": "選択肢二"
+      },
+      {
+        "text": "選択肢三"
+      },
+      {
+        "text": "選択肢四"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Terjemahan fixture soal.",
+    "explanation": "Penjelasan fixture soal.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan 0 bukan kunci fixture N5_008."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan 1 bukan kunci fixture N5_008."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan 2 bukan kunci fixture N5_008."
+      }
+    ],
+    "evidence": "PENANDA_KUNCI_FIXTURE_N5_008: kunci 3.",
+    "tags": [
+      "fixture",
+      "mock"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "type": "reading_information"
+  },
+  {
+    "id": "fixture-n5-009",
+    "exam": "n5",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 9,
+    "prompt": "音声を聞いて、正しい答えを選んでください。",
+    "choices": [
+      {
+        "text": "選択肢一"
+      },
+      {
+        "text": "選択肢二"
+      },
+      {
+        "text": "選択肢三"
+      },
+      {
+        "text": "選択肢四"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Terjemahan fixture soal.",
+    "explanation": "Penjelasan fixture soal.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan 1 bukan kunci fixture N5_009."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan 2 bukan kunci fixture N5_009."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan 3 bukan kunci fixture N5_009."
+      }
+    ],
+    "evidence": "PENANDA_KUNCI_FIXTURE_N5_009: kunci 0.",
+    "tags": [
+      "fixture",
+      "mock"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "misaki",
+        "reading": "これはテストです。",
+        "script": "TRANSKRIP_UNIK_FIXTURE_N5_009 これはテストです。",
+        "audioSrc": "/media/mock/contoh-audio.wav"
+      }
+    ],
+    "type": "listening_task"
+  },
+  {
+    "id": "fixture-n5-010",
+    "exam": "n5",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 10,
+    "prompt": "音声を聞いて、正しい答えを選んでください。",
+    "choices": [
+      {
+        "text": "選択肢一"
+      },
+      {
+        "text": "選択肢二"
+      },
+      {
+        "text": "選択肢三"
+      },
+      {
+        "text": "選択肢四"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Terjemahan fixture soal.",
+    "explanation": "Penjelasan fixture soal.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan 0 bukan kunci fixture N5_010."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan 2 bukan kunci fixture N5_010."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan 3 bukan kunci fixture N5_010."
+      }
+    ],
+    "evidence": "PENANDA_KUNCI_FIXTURE_N5_010: kunci 1.",
+    "tags": [
+      "fixture",
+      "mock"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "misaki",
+        "reading": "これはテストです。",
+        "script": "TRANSKRIP_UNIK_FIXTURE_N5_010 これはテストです。",
+        "audioSrc": "/media/mock/contoh-audio.wav"
+      }
+    ],
+    "type": "listening_specific"
+  },
+  {
+    "id": "fixture-n5-011",
+    "exam": "n5",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 11,
+    "prompt": "音声を聞いて、正しい答えを選んでください。",
+    "choices": [
+      {
+        "text": "選択肢一"
+      },
+      {
+        "text": "選択肢二"
+      },
+      {
+        "text": "選択肢三"
+      },
+      {
+        "text": "選択肢四"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Terjemahan fixture soal.",
+    "explanation": "Penjelasan fixture soal.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan 0 bukan kunci fixture N5_011."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan 1 bukan kunci fixture N5_011."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan 3 bukan kunci fixture N5_011."
+      }
+    ],
+    "evidence": "PENANDA_KUNCI_FIXTURE_N5_011: kunci 2.",
+    "tags": [
+      "fixture",
+      "mock"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "misaki",
+        "reading": "これはテストです。",
+        "script": "TRANSKRIP_UNIK_FIXTURE_N5_011 これはテストです。",
+        "audioSrc": "/media/mock/contoh-audio.wav"
+      }
+    ],
+    "type": "listening_situation"
+  },
+  {
+    "id": "fixture-n5-012",
+    "exam": "n5",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 12,
+    "prompt": "音声を聞いて、正しい答えを選んでください。",
+    "choices": [
+      {
+        "text": "選択肢一"
+      },
+      {
+        "text": "選択肢二"
+      },
+      {
+        "text": "選択肢三"
+      },
+      {
+        "text": "選択肢四"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Terjemahan fixture soal.",
+    "explanation": "Penjelasan fixture soal.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan 0 bukan kunci fixture N5_012."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan 1 bukan kunci fixture N5_012."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan 2 bukan kunci fixture N5_012."
+      }
+    ],
+    "evidence": "PENANDA_KUNCI_FIXTURE_N5_012: kunci 3.",
+    "tags": [
+      "fixture",
+      "mock"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "misaki",
+        "reading": "これはテストです。",
+        "script": "TRANSKRIP_UNIK_FIXTURE_N5_012 これはテストです。",
+        "audioSrc": "/media/mock/contoh-audio.wav"
+      }
+    ],
+    "type": "listening_quick_response"
+  }
+]

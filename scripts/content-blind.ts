@@ -1,6 +1,7 @@
 import path from "node:path";
 
 import { generateBlindSet } from "../src/content/blind";
+import { blindOutputRoots } from "./blind-options";
 
 function option(args: string[], name: string): string | undefined {
   const index = args.indexOf(name);
@@ -13,11 +14,11 @@ function main(): void {
   if (!name) throw new Error("Wajib: --name <kelompok>");
   const file = option(args, "--file");
   const ids = option(args, "--ids");
-  const outputRoot = process.env.CONTENT_BLIND_DIR?.trim() ||
-    ".blind/set";
+  const { outputRoot, mapRoot } = blindOutputRoots();
   const result = generateBlindSet({
     contentRoot: path.join(process.cwd(), "content"),
     outputRoot,
+    mapRoot,
     name,
     ...(file ? { file: path.resolve(file) } : {}),
     ...(ids ? { ids: ids.split(",").map((id) => id.trim()).filter(Boolean) } : {}),

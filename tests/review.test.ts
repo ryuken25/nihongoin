@@ -10,7 +10,7 @@ import {
 } from "@/lib/review";
 
 describe("jadwal ulangan", () => {
-  it("soal salah masuk jadwal satu hari dan jawaban benar menaikkan tahap", () => {
+  it("soal salah masuk jadwal satu hari dan jawaban benar memakai interval berikutnya", () => {
     const first = scheduleReview(undefined, false, new Date(2026, 0, 1, 20, 0));
     expect(first).toMatchObject({ stage: 0, dueDate: "2026-01-02", lastResult: "wrong" });
 

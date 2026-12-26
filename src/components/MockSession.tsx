@@ -11,7 +11,7 @@ import { Furigana } from "@/components/Furigana";
 import { MockAudio } from "@/components/MockAudio";
 import { MockResultView } from "@/components/MockResultView";
 import { useGuest } from "@/components/GuestProvider";
-import { QUESTION_TYPE_META } from "@/config/exams";
+import { QUESTION_TYPE_META, type ExamId } from "@/config/exams";
 import { mockHistoryId, type MockAction, type PublicMockSession } from "@/lib/mock/types";
 
 function formatClock(milliseconds: number): string {
@@ -19,7 +19,7 @@ function formatClock(milliseconds: number): string {
   return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
-export function MockSession({ simulationAvailable }: { simulationAvailable: boolean }) {
+export function MockSession({ simulationAvailable, availableExams }: { simulationAvailable: boolean; availableExams: Record<ExamId, boolean> }) {
   const router = useRouter();
   const { state, updateGuest } = useGuest();
   const [view, setView] = useState<PublicMockSession | null>(null);
@@ -122,7 +122,10 @@ export function MockSession({ simulationAvailable }: { simulationAvailable: bool
         cache: "no-store",
       });
       const body: unknown = await response.json();
-      if (!response.ok) throw new Error("Simulasi belum bisa dimulai.");
+      if (!response.ok) {
+        const message = typeof body === "object" && body !== null && "message" in body && typeof body.message === "string" ? body.message : "Simulasi belum bisa dimulai.";
+        throw new Error(message);
+      }
       const next = body as PublicMockSession;
       setView(next);
     } catch (cause) {
@@ -159,6 +162,9 @@ export function MockSession({ simulationAvailable }: { simulationAvailable: bool
     }
   }
 
+  if (!simulationAvailable && !availableExams[state.onboarding.exam]) {
+    return <div className="rounded-[10px] border border-line bg-surface p-4"><h1 className="font-display text-2xl font-bold">Masih disiapkan</h1><p className="mt-2 text-sm text-ink/70">Soal simulasi untuk ujian ini belum tersedia.</p><Button className="mt-4" onClick={() => router.push("/ujian")}>Kembali ke Ujian</Button></div>;
+  }
   if (!simulationAvailable) {
     return <div className="rounded-[10px] border border-line bg-surface p-4"><h1 className="font-display text-2xl font-bold">Simulasi belum tersedia</h1><p className="mt-2 text-sm text-ink/70">Penyimpanan server belum terhubung. Halaman ini tetap bisa dibuka tanpa memulai sesi.</p><Button className="mt-4" onClick={() => router.push("/ujian")}>Kembali ke Ujian</Button></div>;
   }
@@ -167,14 +173,14 @@ export function MockSession({ simulationAvailable }: { simulationAvailable: bool
 
   if (!view) {
     const exam = state.onboarding.exam;
-    const supported = exam === "n5" || exam === "jft";
+    const contentAvailable = availableExams[exam];
     return (
       <div className="flex max-w-xl flex-col gap-5">
         <h1 className="font-display text-3xl font-bold">Simulasi mini 12 soal</h1>
         <p className="text-ink/75">Timer mengikuti server. Kamu boleh refresh atau menutup tab, tetapi waktu tetap berjalan.</p>
         <ul className="list-disc pl-5 text-sm text-ink/75"><li>Jawaban tersimpan setiap kali kamu memilih.</li>{exam === "jft" ? <><li>Satu sisa waktu total dipakai untuk semua bagian. Waktu habis langsung mengumpulkan simulasi.</li><li>Kamu boleh kembali dan mengubah jawaban di dalam bagian, kecuali bagian mendengar. Pindah bagian tidak bisa balik dan audio maksimal 2 kali.</li></> : <><li>Waktu habis memindahkan blok atau mengumpulkan otomatis.</li><li>Kamu bebas berpindah soal di dalam blok aktif.</li></>}</ul>
-        <p className="rounded-[10px] border border-line bg-surface p-4 text-sm">Soal contoh berstatus draft, hanya untuk development.</p>
-        {!supported ? <p className="font-medium">Masih disiapkan</p> : <Button size="lg" disabled={busy} onClick={() => void start()}>{busy ? "Menyiapkan sesi…" : "Mulai simulasi"}</Button>}
+        <p className="rounded-[10px] border border-line bg-surface p-4 text-sm">Soal contoh untuk latihan, bukan soal resmi.</p>
+        {!contentAvailable ? <p role="status" className="font-medium">Masih disiapkan</p> : <Button size="lg" disabled={busy} onClick={() => void start()}>{busy ? "Menyiapkan sesi…" : "Mulai simulasi"}</Button>}
         <Button variant="ghost" className="self-start" onClick={() => router.push("/ujian")}>Kembali ke Ujian</Button>
       </div>
     );
@@ -215,7 +221,6 @@ export function MockSession({ simulationAvailable }: { simulationAvailable: bool
         const answeredItem = item ? view.answers[item.id] !== undefined : false;
         return <button key={item?.id ?? `belum-dibuka-${index}`} type="button" aria-label={`Soal ${sectionIndexes.indexOf(index) + 1}${markedItem ? ", ditandai" : ""}`} aria-current={index === view.currentQuestionIndex ? "true" : undefined} disabled={busy || forbidden || (!item && !nextLinear)} onClick={() => void act({ type: "navigate", questionIndex: index })} className="relative min-h-11 min-w-11 rounded-[10px] border border-line bg-surface px-3 font-medium disabled:cursor-not-allowed disabled:opacity-40 aria-current:border-action aria-current:bg-action aria-current:text-action-contrast">{sectionIndexes.indexOf(index) + 1}{answeredItem ? <span className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-current" aria-hidden /> : null}{markedItem ? <Bookmark aria-hidden className="absolute -right-1 -top-1 bg-surface" size={14} /> : null}</button>;
       })}</nav>
-      {process.env.NODE_ENV !== "production" ? <p className="text-xs font-medium text-ink/60">Soal draft untuk development</p> : null}
       {stimulus ? <section className="rounded-[10px] border border-line bg-surface p-4"><h2 className="font-display text-lg font-bold" lang="ja">{stimulus.title}</h2><p className="mt-3 leading-8"><Furigana text={stimulus.text} enabled={state.settings.furigana} /></p></section> : null}
       <MockAudio question={question} plays={view.audioPlays[question.id] ?? 0} maxPlays={section.maxAudioPlays} disabled={busy} onPlay={() => act({ type: "playAudio", questionId: question.id })} />
       <section aria-labelledby="pertanyaan-simulasi">

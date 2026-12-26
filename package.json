@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test && playwright test --config=playwright.single-mock.config.ts",
     "test:secrets": "tsx scripts/check-mock-secrets.ts",
     "copy:check": "tsx scripts/copy-check.ts",
     "content:check": "npm run copy:check && tsx scripts/content-check.ts",

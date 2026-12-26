@@ -11,22 +11,35 @@ export interface MockContentData {
   stimuli: Stimulus[];
 }
 
-export async function readMockContent(exam: ExamId, rootDir = process.cwd()): Promise<MockContentData> {
-  const dir = path.join(rootDir, "content", "mock", exam);
+function mockContentRoot(rootDir?: string): string {
+  if (rootDir !== undefined) return path.join(rootDir, "content", "mock");
+  const testRoot = process.env.NODE_ENV === "production"
+    ? undefined
+    : process.env.NIHONGOIN_TEST_MOCK_CONTENT_DIR?.trim();
+  return testRoot
+    ? path.resolve(testRoot)
+    : path.join(process.cwd(), "content", "mock");
+}
+
+export async function readMockContent(exam: ExamId, rootDir?: string): Promise<MockContentData> {
+  const dir = path.join(/* turbopackIgnore: true */ mockContentRoot(rootDir), exam);
   let files: string[];
   try {
-    files = (await readdir(dir))
+    files = (await readdir(/* turbopackIgnore: true */ dir))
       .filter((file) => file.endsWith(".json"))
       .sort();
-  } catch {
-    return { questions: [], stimuli: [] };
+  } catch (error) {
+    if (typeof error === "object" && error !== null && "code" in error && (error.code === "ENOENT" || error.code === "ENOTDIR")) {
+      return { questions: [], stimuli: [] };
+    }
+    throw error;
   }
 
   const questions: Question[] = [];
   const stimuli: Stimulus[] = [];
   for (const file of files) {
     const raw: unknown = JSON.parse(
-      await readFile(path.join(dir, file), "utf8"),
+      await readFile(/* turbopackIgnore: true */ path.join(/* turbopackIgnore: true */ dir, file), "utf8"),
     );
     const items = Array.isArray(raw) ? raw : [raw];
     for (const item of items) {

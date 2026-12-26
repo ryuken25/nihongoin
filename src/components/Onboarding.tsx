@@ -82,7 +82,7 @@ export function Onboarding({ questions }: { questions: Question[] }) {
           <h1 className="font-display text-3xl font-bold">Saran mulai dari {EXAM_INFO[suggested].name}</h1>
           <p className="text-ink/75">Ini saran belajar dari 12 soal, bukan penilaian resmi atau prediksi kelulusan.</p>
           {suggested !== "n5" ? (
-            <p className="rounded-[10px] border border-line bg-surface p-4 text-sm text-ink/75">Bank latihan tahap ini baru berisi N5. Latihan pertama akan memakai N5.</p>
+            <p className="rounded-[10px] border border-line bg-surface p-4 text-sm text-ink/75">Bank latihan saat ini baru berisi N5. Latihan pertama akan memakai N5.</p>
           ) : null}
           <Button size="lg" onClick={() => startFirstPractice("n5")}>
             Mulai latihan pertama <ArrowRight aria-hidden size={20} />

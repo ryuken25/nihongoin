@@ -1,0 +1,626 @@
+[
+  {
+    "id": "fixture-jft-001",
+    "exam": "jft",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "order": 1,
+    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "choices": [
+      {
+        "text": "選択肢一"
+      },
+      {
+        "text": "選択肢二"
+      },
+      {
+        "text": "選択肢三"
+      },
+      {
+        "text": "選択肢四"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Terjemahan fixture soal.",
+    "explanation": "Penjelasan fixture soal.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan 1 bukan kunci fixture JFT_001."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan 2 bukan kunci fixture JFT_001."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan 3 bukan kunci fixture JFT_001."
+      }
+    ],
+    "evidence": "PENANDA_KUNCI_FIXTURE_JFT_001: kunci 0.",
+    "tags": [
+      "fixture",
+      "mock"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "type": "jft_word_meaning"
+  },
+  {
+    "id": "fixture-jft-002",
+    "exam": "jft",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "order": 2,
+    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "choices": [
+      {
+        "text": "選択肢一"
+      },
+      {
+        "text": "選択肢二"
+      },
+      {
+        "text": "選択肢三"
+      },
+      {
+        "text": "選択肢四"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Terjemahan fixture soal.",
+    "explanation": "Penjelasan fixture soal.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan 0 bukan kunci fixture JFT_002."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan 2 bukan kunci fixture JFT_002."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan 3 bukan kunci fixture JFT_002."
+      }
+    ],
+    "evidence": "PENANDA_KUNCI_FIXTURE_JFT_002: kunci 1.",
+    "tags": [
+      "fixture",
+      "mock"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "type": "jft_word_usage"
+  },
+  {
+    "id": "fixture-jft-003",
+    "exam": "jft",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "order": 3,
+    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "choices": [
+      {
+        "text": "選択肢一"
+      },
+      {
+        "text": "選択肢二"
+      },
+      {
+        "text": "選択肢三"
+      },
+      {
+        "text": "選択肢四"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Terjemahan fixture soal.",
+    "explanation": "Penjelasan fixture soal.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan 0 bukan kunci fixture JFT_003."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan 1 bukan kunci fixture JFT_003."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan 3 bukan kunci fixture JFT_003."
+      }
+    ],
+    "evidence": "PENANDA_KUNCI_FIXTURE_JFT_003: kunci 2.",
+    "tags": [
+      "fixture",
+      "mock"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "type": "jft_kanji_reading"
+  },
+  {
+    "id": "fixture-jft-004",
+    "exam": "jft",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "order": 4,
+    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "choices": [
+      {
+        "text": "選択肢一"
+      },
+      {
+        "text": "選択肢二"
+      },
+      {
+        "text": "選択肢三"
+      },
+      {
+        "text": "選択肢四"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Terjemahan fixture soal.",
+    "explanation": "Penjelasan fixture soal.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan 0 bukan kunci fixture JFT_004."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan 1 bukan kunci fixture JFT_004."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan 2 bukan kunci fixture JFT_004."
+      }
+    ],
+    "evidence": "PENANDA_KUNCI_FIXTURE_JFT_004: kunci 3.",
+    "tags": [
+      "fixture",
+      "mock"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "type": "jft_conversation_grammar"
+  },
+  {
+    "id": "fixture-jft-005",
+    "exam": "jft",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "order": 5,
+    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "choices": [
+      {
+        "text": "選択肢一"
+      },
+      {
+        "text": "選択肢二"
+      },
+      {
+        "text": "選択肢三"
+      },
+      {
+        "text": "選択肢四"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Terjemahan fixture soal.",
+    "explanation": "Penjelasan fixture soal.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan 1 bukan kunci fixture JFT_005."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan 2 bukan kunci fixture JFT_005."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan 3 bukan kunci fixture JFT_005."
+      }
+    ],
+    "evidence": "PENANDA_KUNCI_FIXTURE_JFT_005: kunci 0.",
+    "tags": [
+      "fixture",
+      "mock"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "type": "jft_conversation_grammar"
+  },
+  {
+    "id": "fixture-jft-006",
+    "exam": "jft",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "order": 6,
+    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "choices": [
+      {
+        "text": "選択肢一"
+      },
+      {
+        "text": "選択肢二"
+      },
+      {
+        "text": "選択肢三"
+      },
+      {
+        "text": "選択肢四"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Terjemahan fixture soal.",
+    "explanation": "Penjelasan fixture soal.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan 0 bukan kunci fixture JFT_006."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan 2 bukan kunci fixture JFT_006."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan 3 bukan kunci fixture JFT_006."
+      }
+    ],
+    "evidence": "PENANDA_KUNCI_FIXTURE_JFT_006: kunci 1.",
+    "tags": [
+      "fixture",
+      "mock"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "type": "jft_expression"
+  },
+  {
+    "id": "fixture-jft-007",
+    "exam": "jft",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "order": 7,
+    "prompt": "音声を聞いて、正しい答えを選んでください。",
+    "choices": [
+      {
+        "text": "選択肢一"
+      },
+      {
+        "text": "選択肢二"
+      },
+      {
+        "text": "選択肢三"
+      },
+      {
+        "text": "選択肢四"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Terjemahan fixture soal.",
+    "explanation": "Penjelasan fixture soal.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan 0 bukan kunci fixture JFT_007."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan 1 bukan kunci fixture JFT_007."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan 3 bukan kunci fixture JFT_007."
+      }
+    ],
+    "evidence": "PENANDA_KUNCI_FIXTURE_JFT_007: kunci 2.",
+    "tags": [
+      "fixture",
+      "mock"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "misaki",
+        "reading": "これはテストです。",
+        "script": "TRANSKRIP_UNIK_FIXTURE_JFT_007 これはテストです。",
+        "audioSrc": "/media/mock/contoh-audio.wav"
+      }
+    ],
+    "type": "jft_listening_daily"
+  },
+  {
+    "id": "fixture-jft-008",
+    "exam": "jft",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "order": 8,
+    "prompt": "音声を聞いて、正しい答えを選んでください。",
+    "choices": [
+      {
+        "text": "選択肢一"
+      },
+      {
+        "text": "選択肢二"
+      },
+      {
+        "text": "選択肢三"
+      },
+      {
+        "text": "選択肢四"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Terjemahan fixture soal.",
+    "explanation": "Penjelasan fixture soal.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan 0 bukan kunci fixture JFT_008."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan 1 bukan kunci fixture JFT_008."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan 2 bukan kunci fixture JFT_008."
+      }
+    ],
+    "evidence": "PENANDA_KUNCI_FIXTURE_JFT_008: kunci 3.",
+    "tags": [
+      "fixture",
+      "mock"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "misaki",
+        "reading": "これはテストです。",
+        "script": "TRANSKRIP_UNIK_FIXTURE_JFT_008 これはテストです。",
+        "audioSrc": "/media/mock/contoh-audio.wav"
+      }
+    ],
+    "type": "jft_listening_public"
+  },
+  {
+    "id": "fixture-jft-009",
+    "exam": "jft",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "order": 9,
+    "prompt": "音声を聞いて、正しい答えを選んでください。",
+    "choices": [
+      {
+        "text": "選択肢一"
+      },
+      {
+        "text": "選択肢二"
+      },
+      {
+        "text": "選択肢三"
+      },
+      {
+        "text": "選択肢四"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Terjemahan fixture soal.",
+    "explanation": "Penjelasan fixture soal.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan 1 bukan kunci fixture JFT_009."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan 2 bukan kunci fixture JFT_009."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan 3 bukan kunci fixture JFT_009."
+      }
+    ],
+    "evidence": "PENANDA_KUNCI_FIXTURE_JFT_009: kunci 0.",
+    "tags": [
+      "fixture",
+      "mock"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "misaki",
+        "reading": "これはテストです。",
+        "script": "TRANSKRIP_UNIK_FIXTURE_JFT_009 これはテストです。",
+        "audioSrc": "/media/mock/contoh-audio.wav"
+      }
+    ],
+    "type": "jft_listening_announcement"
+  },
+  {
+    "id": "fixture-jft-010",
+    "exam": "jft",
+    "timedSection": "reading",
+    "scoringSection": "scale",
+    "stimulusId": "fixture-jft-stim-pesan",
+    "order": 10,
+    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "choices": [
+      {
+        "text": "選択肢一"
+      },
+      {
+        "text": "選択肢二"
+      },
+      {
+        "text": "選択肢三"
+      },
+      {
+        "text": "選択肢四"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Terjemahan fixture soal.",
+    "explanation": "Penjelasan fixture soal.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan 0 bukan kunci fixture JFT_010."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan 2 bukan kunci fixture JFT_010."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan 3 bukan kunci fixture JFT_010."
+      }
+    ],
+    "evidence": "PENANDA_KUNCI_FIXTURE_JFT_010: kunci 1.",
+    "tags": [
+      "fixture",
+      "mock"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "type": "jft_text_comprehension"
+  },
+  {
+    "id": "fixture-jft-011",
+    "exam": "jft",
+    "timedSection": "reading",
+    "scoringSection": "scale",
+    "stimulusId": "fixture-jft-stim-toko",
+    "order": 11,
+    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "choices": [
+      {
+        "text": "選択肢一"
+      },
+      {
+        "text": "選択肢二"
+      },
+      {
+        "text": "選択肢三"
+      },
+      {
+        "text": "選択肢四"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Terjemahan fixture soal.",
+    "explanation": "Penjelasan fixture soal.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan 0 bukan kunci fixture JFT_011."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan 1 bukan kunci fixture JFT_011."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan 3 bukan kunci fixture JFT_011."
+      }
+    ],
+    "evidence": "PENANDA_KUNCI_FIXTURE_JFT_011: kunci 2.",
+    "tags": [
+      "fixture",
+      "mock"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "type": "jft_information_search"
+  },
+  {
+    "id": "fixture-jft-012",
+    "exam": "jft",
+    "timedSection": "reading",
+    "scoringSection": "scale",
+    "stimulusId": "fixture-jft-stim-pesan",
+    "order": 12,
+    "prompt": "これは fixture の問題です。「漢字」の読み方を選んでください。",
+    "choices": [
+      {
+        "text": "選択肢一"
+      },
+      {
+        "text": "選択肢二"
+      },
+      {
+        "text": "選択肢三"
+      },
+      {
+        "text": "選択肢四"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Terjemahan fixture soal.",
+    "explanation": "Penjelasan fixture soal.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan 0 bukan kunci fixture JFT_012."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan 1 bukan kunci fixture JFT_012."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan 2 bukan kunci fixture JFT_012."
+      }
+    ],
+    "evidence": "PENANDA_KUNCI_FIXTURE_JFT_012: kunci 3.",
+    "tags": [
+      "fixture",
+      "mock"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "type": "jft_text_comprehension"
+  }
+]

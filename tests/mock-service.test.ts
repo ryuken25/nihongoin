@@ -57,6 +57,19 @@ describe("sesi simulasi server dengan jam palsu", () => {
     expect(miniSectionDurationMs("n5", "listening", 4)).toBe(300_000);
   });
 
+  it("menolak pembuatan sesi dengan galat konten 503 ketika tidak ada soal", async () => {
+    const error = await createMockSession(
+      new MemoryMockSessionStore(),
+      { questions: [], stimuli: [] },
+      "n5",
+      OWNER,
+      "sesi-kosong",
+      START,
+    ).catch((cause: unknown) => cause);
+    expectCode(error, "CONTENT_UNAVAILABLE");
+    expect((error as MockRuleError).status).toBe(503);
+  });
+
   it("menghitung satu durasi mini JFT dari 60 menit dan 60 soal acuan", () => {
     expect(miniJftDurationMs(12)).toBe(720_000);
     expect(miniJftDurationMs(6)).toBe(360_000);
