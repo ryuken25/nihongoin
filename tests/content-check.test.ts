@@ -39,6 +39,8 @@ const expectedRules: Record<string, IssueCode> = {
   "kuota-kurang": "KUOTA_KURANG",
   "mock-sama-dengan-latihan": "SIMULASI_SAMA_DENGAN_LATIHAN",
   "furigana-salah": "FURIGANA_TIDAK_VALID",
+  "penutur-tidak-dikenal": "PENUTUR_TIDAK_DIKENAL",
+  "pemeran-tidak-diizinkan": "PEMERAN_TIDAK_DIIZINKAN",
 };
 
 describe("pemeriksa konten", () => {
@@ -55,14 +57,15 @@ describe("pemeriksa konten", () => {
     });
   });
 
-  it("menerima folder konten asli yang masih kosong", () => {
+  it("menerima 20 soal draft dan empat stimulus pada konten asli", () => {
     const result = checkContentRoot(contentRoot, {
       publicDir,
       requireQuota: false,
     });
     expect(result.issues).toEqual([]);
-    expect(result.counts.practice).toBe(0);
+    expect(result.counts.practice).toBe(20);
     expect(result.counts.mock).toBe(0);
+    expect(result.counts.stimuli).toBe(4);
   });
 
   it("punya fixture rusak untuk tiap aturan", () => {

@@ -1,0 +1,33 @@
+{
+  "id": "fixture-pemeran-dilarang",
+  "exam": "n5",
+  "type": "listening_quick_response",
+  "timedSection": "listening",
+  "scoringSection": "listening",
+  "order": 1,
+  "prompt": "正しい返事を選んでください。",
+  "choices": [
+    { "text": "はい、行きます。" },
+    { "text": "本を読みます。" }
+  ],
+  "answerIndex": 0,
+  "translation": "Pilih jawaban yang tepat.",
+  "explanation": "Pilihan pertama menyatakan kesediaan pergi.",
+  "whyWrong": [
+    { "choiceIndex": 1, "reason": "Membaca buku bukan respons untuk ajakan pergi." }
+  ],
+  "evidence": "Respons harus sesuai dengan ajakan.",
+  "tags": ["fixture"],
+  "difficulty": 1,
+  "version": 1,
+  "status": "draft",
+  "choiceMode": "audioOnly",
+  "audioSegments": [
+    {
+      "speaker": "raka",
+      "reading": "いっしょにいきませんか。",
+      "script": "{一緒|いっしょ}に{行|い}きませんか。",
+      "audioSrc": "/media/dev/contoh-audio.wav"
+    }
+  ]
+}

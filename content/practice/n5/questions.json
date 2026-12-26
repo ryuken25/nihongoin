@@ -1,0 +1,188 @@
+[
+  {
+    "id": "n5-draft-001", "exam": "n5", "type": "kanji_reading", "timedSection": "vocabulary", "scoringSection": "language_reading", "order": 1,
+    "prompt": "毎朝、水を飲みます。「毎朝」の読み方を選んでください。",
+    "choices": [{"text":"まいあさ"},{"text":"まいにち"},{"text":"ごぜん"},{"text":"あさって"}], "answerIndex": 0,
+    "translation": "Setiap pagi saya minum air. Pilih cara baca 毎朝.",
+    "explanation": "毎朝 dibaca まいあさ dan berarti setiap pagi.",
+    "whyWrong": [{"choiceIndex":1,"reason":"まいにち berarti setiap hari dan ditulis 毎日."},{"choiceIndex":2,"reason":"ごぜん berarti pagi hari atau a.m., bukan bacaan 毎朝."},{"choiceIndex":3,"reason":"あさって berarti lusa."}],
+    "evidence": "毎 terbaca まい dan 朝 terbaca あさ dalam kata 毎朝.", "tags": ["kanji","waktu"], "difficulty": 1, "version": 1, "status": "draft"
+  },
+  {
+    "id": "n5-draft-002", "exam": "n5", "type": "kanji_reading", "timedSection": "vocabulary", "scoringSection": "language_reading", "order": 2,
+    "prompt": "駅の前で会いましょう。「駅」の読み方を選んでください。",
+    "choices": [{"text":"くに"},{"text":"えき"},{"text":"みせ"},{"text":"まち"}], "answerIndex": 1,
+    "translation": "Mari bertemu di depan stasiun. Pilih cara baca 駅.",
+    "explanation": "駅 dibaca えき dan berarti stasiun.",
+    "whyWrong": [{"choiceIndex":0,"reason":"くに berarti negara dan ditulis 国."},{"choiceIndex":2,"reason":"みせ berarti toko dan ditulis 店."},{"choiceIndex":3,"reason":"まち berarti kota dan ditulis 町."}],
+    "evidence": "駅 adalah kanji untuk えき, tempat naik kereta.", "tags": ["kanji","tempat"], "difficulty": 1, "version": 1, "status": "draft"
+  },
+  {
+    "id": "n5-draft-003", "exam": "n5", "type": "kanji_writing", "timedSection": "vocabulary", "scoringSection": "language_reading", "order": 3,
+    "prompt": "せんせいに 聞きます。「せんせい」の漢字を選んでください。",
+    "choices": [{"text":"学生"},{"text":"先週"},{"text":"先生"},{"text":"生活"}], "answerIndex": 2,
+    "translation": "Saya bertanya kepada guru. Pilih kanji untuk せんせい.",
+    "explanation": "せんせい ditulis 先生 dan berarti guru.",
+    "whyWrong": [{"choiceIndex":0,"reason":"学生 dibaca がくせい dan berarti pelajar."},{"choiceIndex":1,"reason":"先週 dibaca せんしゅう dan berarti minggu lalu."},{"choiceIndex":3,"reason":"生活 dibaca せいかつ dan berarti kehidupan."}],
+    "evidence": "Kata せんせい untuk pengajar ditulis 先生.", "tags": ["kanji","sekolah"], "difficulty": 1, "version": 1, "status": "draft"
+  },
+  {
+    "id": "n5-draft-004", "exam": "n5", "type": "kanji_writing", "timedSection": "vocabulary", "scoringSection": "language_reading", "order": 4,
+    "prompt": "あしたの あさ、でんしゃに のります。「でんしゃ」の漢字を選んでください。",
+    "choices": [{"text":"自動車"},{"text":"電気"},{"text":"電話"},{"text":"電車"}], "answerIndex": 3,
+    "translation": "Besok pagi saya naik kereta. Pilih kanji untuk でんしゃ.",
+    "explanation": "でんしゃ ditulis 電車 dan berarti kereta listrik.",
+    "whyWrong": [{"choiceIndex":0,"reason":"自動車 dibaca じどうしゃ dan berarti mobil."},{"choiceIndex":1,"reason":"電気 dibaca でんき dan berarti listrik atau lampu."},{"choiceIndex":2,"reason":"電話 dibaca でんわ dan berarti telepon."}],
+    "evidence": "Kendaraan rel でんしゃ ditulis dengan 電 dan 車.", "tags": ["kanji","transportasi"], "difficulty": 1, "version": 1, "status": "draft"
+  },
+  {
+    "id": "n5-draft-005", "exam": "n5", "type": "vocabulary_context", "timedSection": "vocabulary", "scoringSection": "language_reading", "order": 5,
+    "prompt": "のどが かわいたので、＿＿＿を 飲みたいです。",
+    "choices": [{"text":"パン"},{"text":"みず"},{"text":"ほん"},{"text":"くつ"}], "answerIndex": 1,
+    "translation": "Karena haus, saya ingin minum air.",
+    "explanation": "みず adalah benda yang diminum saat haus.",
+    "whyWrong": [{"choiceIndex":0,"reason":"パン berarti roti dan dimakan, bukan diminum."},{"choiceIndex":2,"reason":"ほん berarti buku dan dibaca."},{"choiceIndex":3,"reason":"くつ berarti sepatu dan dipakai."}],
+    "evidence": "Kata kerja 飲みたい membutuhkan minuman.", "tags": ["kosakata","kebutuhan"], "difficulty": 1, "version": 1, "status": "draft"
+  },
+  {
+    "id": "n5-draft-006", "exam": "n5", "type": "vocabulary_context", "timedSection": "vocabulary", "scoringSection": "language_reading", "order": 6,
+    "prompt": "雨ですから、＿＿＿を 持って 行きます。",
+    "choices": [{"text":"とけい"},{"text":"かばん"},{"text":"かさ"},{"text":"めがね"}], "answerIndex": 2,
+    "translation": "Karena hujan, saya membawa payung.",
+    "explanation": "かさ dipakai atau dibawa saat hujan.",
+    "whyWrong": [{"choiceIndex":0,"reason":"とけい adalah jam, tidak khusus dipakai saat hujan."},{"choiceIndex":1,"reason":"かばん adalah tas, bukan pelindung dari hujan."},{"choiceIndex":3,"reason":"めがね adalah kacamata, bukan pelindung dari hujan."}],
+    "evidence": "Konteks 雨 menunjukkan benda untuk melindungi diri dari hujan.", "tags": ["kosakata","cuaca"], "difficulty": 1, "version": 1, "status": "draft"
+  },
+  {
+    "id": "n5-draft-007", "exam": "n5", "type": "vocabulary_paraphrase", "timedSection": "vocabulary", "scoringSection": "language_reading", "order": 7,
+    "prompt": "「この店は 安いです」と同じ意味の文を選んでください。",
+    "choices": [{"text":"この店は 新しいです。"},{"text":"この店は 広いです。"},{"text":"この店は 高くないです。"},{"text":"この店は 静かです。"}], "answerIndex": 3,
+    "translation": "Pilih kalimat yang maknanya sama dengan toko ini murah.",
+    "explanation": "安い berarti murah, sepadan dengan 高くない atau tidak mahal.",
+    "whyWrong": [{"choiceIndex":0,"reason":"新しい berarti baru, bukan murah."},{"choiceIndex":1,"reason":"広い berarti luas, bukan murah."},{"choiceIndex":2,"reason":"静か berarti tenang, bukan murah."}],
+    "evidence": "Antonim 安い adalah 高い, sehingga 高くない memiliki makna setara.", "tags": ["kosakata","padanan"], "difficulty": 1, "version": 1, "status": "draft"
+  },
+  {
+    "id": "n5-draft-008", "exam": "n5", "type": "grammar_form", "timedSection": "grammar_reading", "scoringSection": "language_reading", "order": 8,
+    "prompt": "昨日、友達＿＿＿映画を 見ました。",
+    "choices": [{"text":"と"},{"text":"を"},{"text":"が"},{"text":"の"}], "answerIndex": 0,
+    "translation": "Kemarin saya menonton film bersama teman.",
+    "explanation": "Partikel と menandakan orang yang melakukan kegiatan bersama.",
+    "whyWrong": [{"choiceIndex":1,"reason":"を menandai objek langsung, bukan teman melakukan kegiatan."},{"choiceIndex":2,"reason":"が menandai subjek dan tidak menyatakan bersama."},{"choiceIndex":3,"reason":"の menandai kepemilikan atau hubungan nomina."}],
+    "evidence": "Pola orang と kegiatan berarti melakukan kegiatan bersama orang tersebut.", "tags": ["tata-bahasa","partikel"], "difficulty": 1, "version": 1, "status": "draft"
+  },
+  {
+    "id": "n5-draft-009", "exam": "n5", "type": "grammar_form", "timedSection": "grammar_reading", "scoringSection": "language_reading", "order": 9,
+    "prompt": "日曜日に 本を 読んだり、音楽を ＿＿＿、します。",
+    "choices": [{"text":"聞いて"},{"text":"聞いたり"},{"text":"聞きます"},{"text":"聞くなら"}], "answerIndex": 1,
+    "translation": "Pada hari Minggu saya antara lain membaca buku dan mendengarkan musik.",
+    "explanation": "Pola ～たり、～たりします mendaftar beberapa kegiatan sebagai contoh.",
+    "whyWrong": [{"choiceIndex":0,"reason":"聞いて adalah bentuk te dan tidak membentuk pola ～たり."},{"choiceIndex":2,"reason":"聞きます tidak sejajar dengan 読んだり dalam pola ini."},{"choiceIndex":3,"reason":"聞くなら menyatakan syarat, bukan daftar kegiatan."}],
+    "evidence": "Kegiatan pertama memakai 読んだり, sehingga kegiatan kedua memakai 聞いたり.", "tags": ["tata-bahasa","tari"], "difficulty": 2, "version": 1, "status": "draft"
+  },
+  {
+    "id": "n5-draft-010", "exam": "n5", "type": "sentence_ordering", "timedSection": "grammar_reading", "scoringSection": "language_reading", "order": 10,
+    "prompt": "私は ＿＿ ＿＿ ★ ＿＿。正しい並びで★に入るものを選んでください。",
+    "choices": [{"text":"毎晩"},{"text":"三十分"},{"text":"日本語を"},{"text":"勉強します"}], "answerIndex": 2,
+    "translation": "Susun kalimat Saya belajar bahasa Jepang selama 30 menit setiap malam, lalu pilih bagian pada tanda bintang.",
+    "explanation": "Urutannya 私は毎晩三十分日本語を勉強します。Bagian ★ ketiga adalah 日本語を.",
+    "whyWrong": [{"choiceIndex":0,"reason":"毎晩 adalah keterangan waktu pada bagian pertama."},{"choiceIndex":1,"reason":"三十分 adalah keterangan durasi pada bagian kedua."},{"choiceIndex":3,"reason":"勉強します adalah kata kerja pada bagian keempat."}],
+    "evidence": "Urutan yang dipakai adalah 毎晩＞三十分＞日本語を＞勉強します, jadi ★ ketiga adalah 日本語を.",
+    "tags": ["susun-kalimat","durasi"], "difficulty": 2, "version": 1, "status": "draft", "starPosition": 3
+  },
+  {
+    "id": "n5-draft-011", "exam": "n5", "type": "grammar_in_text", "timedSection": "grammar_reading", "scoringSection": "language_reading", "stimulusId": "n5-stim-catatan-ren", "order": 11,
+    "prompt": "「かさを ＿＿＿ 家を出ます」に入るものを選んでください。",
+    "choices": [{"text":"持つ"},{"text":"持った"},{"text":"持ちます"},{"text":"持って"}], "answerIndex": 3,
+    "translation": "Pilih bentuk yang tepat untuk membawa payung lalu keluar rumah.",
+    "explanation": "Bentuk 持って menghubungkan membawa payung dengan tindakan berikutnya, keluar rumah.",
+    "whyWrong": [{"choiceIndex":0,"reason":"持つ adalah bentuk dasar dan tidak menghubungkan dua tindakan di sini."},{"choiceIndex":1,"reason":"持った adalah bentuk lampau dan tidak membentuk penghubung yang diperlukan."},{"choiceIndex":2,"reason":"持ちます adalah bentuk sopan nonlampau, bukan penghubung tindakan."}],
+    "evidence": "Pola bentuk te + 家を出ます menyatakan tindakan yang dilakukan sebelum keluar rumah.", "tags": ["tata-bahasa","bentuk-te"], "difficulty": 2, "version": 1, "status": "draft"
+  },
+  {
+    "id": "n5-draft-012", "exam": "n5", "type": "reading_short", "timedSection": "grammar_reading", "scoringSection": "language_reading", "stimulusId": "n5-stim-sabtu", "groupId": "n5-group-sabtu", "order": 12,
+    "prompt": "土曜日の午前、だれと図書館へ行きますか。",
+    "choices": [{"text":"妹と行きます。"},{"text":"一人で行きます。"},{"text":"家族全員と行きます。"},{"text":"友達と行きます。"}], "answerIndex": 0,
+    "translation": "Pada Sabtu pagi, pergi ke perpustakaan bersama siapa?",
+    "explanation": "Bacaan menyebut 妹と図書館へ行きます, jadi pergi bersama adik perempuan.",
+    "whyWrong": [{"choiceIndex":1,"reason":"Bacaan menyebut pergi bersama adik, bukan sendirian."},{"choiceIndex":2,"reason":"Makan siang dilakukan bersama keluarga, bukan kunjungan pagi ke perpustakaan."},{"choiceIndex":3,"reason":"Teman tidak disebut dalam bacaan."}],
+    "evidence": "Kalimat pertama secara eksplisit menyebut 妹と.", "tags": ["membaca","rencana"], "difficulty": 1, "version": 1, "status": "draft"
+  },
+  {
+    "id": "n5-draft-013", "exam": "n5", "type": "reading_short", "timedSection": "grammar_reading", "scoringSection": "language_reading", "stimulusId": "n5-stim-sabtu", "groupId": "n5-group-sabtu", "order": 13,
+    "prompt": "昼ご飯はどこで食べますか。",
+    "choices": [{"text":"駅の前の家で食べます。"},{"text":"図書館のとなりの喫茶店で食べます。"},{"text":"喫茶店の隣の店で食べます。"},{"text":"図書館の中で食べます。"}], "answerIndex": 1,
+    "translation": "Di mana makan siang?",
+    "explanation": "Bacaan menyebut makan siang di kedai kopi di sebelah perpustakaan.",
+    "whyWrong": [{"choiceIndex":0,"reason":"Rumah tidak disebut sebagai tempat makan siang."},{"choiceIndex":2,"reason":"Kedai kopi berada di sebelah perpustakaan, bukan toko di sebelah kedai kopi."},{"choiceIndex":3,"reason":"Bacaan menyebut kedai kopi di sebelah perpustakaan, bukan di dalam perpustakaan."}],
+    "evidence": "Teks berbunyi 図書館のとなりの喫茶店で昼ご飯を食べます.", "tags": ["membaca","tempat"], "difficulty": 1, "version": 1, "status": "draft"
+  },
+  {
+    "id": "n5-draft-014", "exam": "n5", "type": "reading_medium", "timedSection": "grammar_reading", "scoringSection": "language_reading", "stimulusId": "n5-stim-kelas", "order": 14,
+    "prompt": "来週から火曜日のクラスはどうなりますか。",
+    "choices": [{"text":"週に一回だけになります。"},{"text":"駅から遠くなります。"},{"text":"七時から八時半までになります。"},{"text":"宿題がなくなります。"}], "answerIndex": 2,
+    "translation": "Bagaimana jadwal kelas hari Selasa mulai minggu depan?",
+    "explanation": "Kalimat terakhir menyebut kelas berlangsung pukul tujuh sampai setengah sembilan.",
+    "whyWrong": [{"choiceIndex":0,"reason":"Bacaan tetap menyebut belajar dua kali seminggu."},{"choiceIndex":1,"reason":"Lokasi kelas tetap dekat stasiun."},{"choiceIndex":3,"reason":"Bacaan tidak mengatakan pekerjaan rumah dihapus."}],
+    "evidence": "Teks berbunyi 火曜日のクラスは７時から８時３０分までになります.", "tags": ["membaca","jadwal"], "difficulty": 2, "version": 1, "status": "draft"
+  },
+  {
+    "id": "n5-draft-015", "exam": "n5", "type": "reading_information", "timedSection": "grammar_reading", "scoringSection": "language_reading", "stimulusId": "n5-stim-pengumuman-toko", "order": 15,
+    "prompt": "今日、午後六時に買い物をしたいです。どうすればいいですか。",
+    "choices": [{"text":"今日の五時前に来ます。"},{"text":"今日の十時まで待ちます。"},{"text":"明日の五時に来ます。"},{"text":"明日の七時半に来ます。"}], "answerIndex": 0,
+    "translation": "Jika ingin berbelanja hari ini pukul enam sore, apa yang harus dilakukan?",
+    "explanation": "Hari ini toko tutup pukul lima sore, jadi pembeli harus datang sebelum pukul lima.",
+    "whyWrong": [{"choiceIndex":1,"reason":"Toko sudah buka sejak pukul sepuluh pagi, jadi menunggu sampai pukul sepuluh malam tidak tepat."},{"choiceIndex":2,"reason":"Besok pukul lima bisa berbelanja, tetapi tidak memenuhi keinginan berbelanja hari ini."},{"choiceIndex":3,"reason":"Besok toko sudah tutup pukul tujuh, sehingga pukul tujuh lewat tiga puluh terlambat."}],
+    "evidence": "Pengumuman berbunyi 今日だけ、午後５時に閉まります.", "tags": ["membaca","cari-informasi"], "difficulty": 2, "version": 1, "status": "draft"
+  },
+  {
+    "id": "n5-draft-016", "exam": "n5", "type": "listening_task", "timedSection": "listening", "scoringSection": "listening", "order": 16,
+    "prompt": "音声を聞いて、男の人は相手に何を持って来るように言いますか。",
+    "choices": [{"text":"かさ"},{"text":"本"},{"text":"かばん"},{"text":"時計"}], "answerIndex": 0,
+    "translation": "Apa yang diminta laki-laki untuk dibawa oleh lawan bicaranya?",
+    "explanation": "Penutur meminta lawan bicara membawa payung.",
+    "whyWrong": [{"choiceIndex":1,"reason":"Buku tidak disebut dalam audio."},{"choiceIndex":2,"reason":"Tas tidak disebut dalam audio."},{"choiceIndex":3,"reason":"Jam tidak disebut dalam audio."}],
+    "evidence": "Audio berbunyi かさを持って来てください.", "tags": ["mendengar","tindakan"], "difficulty": 1, "version": 1, "status": "draft", "choiceMode": "audioOnly",
+    "audioSegments": [{"speaker":"ren","reading":"あしたのくじに、としょかんのまえであいましょう。かさをもってきてください。","script":"{明日|あした}の９{時|じ}に、{図書館|としょかん}の{前|まえ}で{会|あ}いましょう。かさを{持|も}って{来|き}てください。","audioSrc":"/media/dev/contoh-audio.wav"}]
+  },
+  {
+    "id": "n5-draft-017", "exam": "n5", "type": "listening_task", "timedSection": "listening", "scoringSection": "listening", "order": 17,
+    "prompt": "音声を聞いて、女の人はまず何を買いますか。",
+    "choices": [{"text":"パン"},{"text":"牛乳"},{"text":"りんご"},{"text":"お茶"}], "answerIndex": 1,
+    "translation": "Apa yang pertama dibeli perempuan?",
+    "explanation": "Perempuan berkata akan membeli susu terlebih dahulu.",
+    "whyWrong": [{"choiceIndex":0,"reason":"Roti dibeli setelah susu, bukan pertama."},{"choiceIndex":2,"reason":"Apel tidak disebut dalam audio."},{"choiceIndex":3,"reason":"Teh tidak disebut dalam audio."}],
+    "evidence": "Audio berbunyi まず牛乳を買います.", "tags": ["mendengar","belanja"], "difficulty": 1, "version": 1, "status": "draft", "choiceMode": "audioOnly",
+    "audioSegments": [{"speaker":"misaki","reading":"かいものにいきます。まずぎゅうにゅうをかいます。それから、パンをかいます。","script":"{買|か}い{物|もの}に{行|い}きます。まず{牛乳|ぎゅうにゅう}を{買|か}います。それから、パンを{買|か}います。","audioSrc":"/media/dev/contoh-audio.wav"}]
+  },
+  {
+    "id": "n5-draft-018", "exam": "n5", "type": "listening_specific", "timedSection": "listening", "scoringSection": "listening", "order": 18,
+    "prompt": "音声を聞いて、女の人は何時の電車に乗りますか。",
+    "choices": [{"text":"８時１５分"},{"text":"８時３０分"},{"text":"８時４５分"},{"text":"９時"}], "answerIndex": 1,
+    "translation": "Kereta pukul berapa yang akan dinaiki perempuan?",
+    "explanation": "Perempuan memilih kereta pukul delapan lewat tiga puluh.",
+    "whyWrong": [{"choiceIndex":0,"reason":"Pukul delapan lewat lima belas adalah jadwal bus."},{"choiceIndex":2,"reason":"Pukul delapan lewat empat puluh lima tidak disebut."},{"choiceIndex":3,"reason":"Pukul sembilan tidak disebut."}],
+    "evidence": "Audio berbunyi ８時３０分の電車に乗ります.", "tags": ["mendengar","waktu"], "difficulty": 2, "version": 1, "status": "draft", "choiceMode": "audioOnly",
+    "audioSegments": [{"speaker":"aoi","reading":"バスははちじじゅうごふんですが、きょうははちじはんのでんしゃにのります。","script":"バスは８{時|じ}１５{分|ふん}ですが、{今日|きょう}は８{時|じ}３０{分|ぷん}の{電車|でんしゃ}に{乗|の}ります。","audioSrc":"/media/dev/contoh-audio.wav"}]
+  },
+  {
+    "id": "n5-draft-019", "exam": "n5", "type": "listening_situation", "timedSection": "listening", "scoringSection": "listening", "order": 19,
+    "prompt": "音声のあいさつのあと、何と言いますか。",
+    "choices": [{"text":"では、また明日。"},{"text":"お先に失礼します。"},{"text":"こちらこそ、よろしくお願いします。"},{"text":"しばらくでしたね。"}], "answerIndex": 2,
+    "translation": "Apa yang diucapkan setelah sapaan perkenalan dalam audio?",
+    "explanation": "Sapaan よろしくお願いします dijawab dengan こちらこそ、よろしくお願いします.",
+    "whyWrong": [{"choiceIndex":0,"reason":"Sampai jumpa besok dipakai saat berpisah, bukan perkenalan awal."},{"choiceIndex":1,"reason":"Ungkapan ini dipakai saat pulang lebih dahulu."},{"choiceIndex":3,"reason":"Ungkapan ini dipakai saat bertemu lagi setelah lama tidak bertemu."}],
+    "evidence": "Audio adalah perkenalan pertama yang ditutup どうぞよろしくお願いします.", "tags": ["mendengar","ungkapan"], "difficulty": 1, "version": 1, "status": "draft", "choiceMode": "audioOnly",
+    "audioSegments": [{"speaker":"ren","reading":"はじめまして。レンです。インドネシアからきました。どうぞよろしくおねがいします。","script":"はじめまして。レンです。インドネシアから{来|き}ました。どうぞよろしくお{願|ねが}いします。","audioSrc":"/media/dev/contoh-audio.wav"}]
+  },
+  {
+    "id": "n5-draft-020", "exam": "n5", "type": "listening_quick_response", "timedSection": "listening", "scoringSection": "listening", "order": 20,
+    "prompt": "音声を聞いて、正しい返事を選んでください。",
+    "choices": [{"text":"映画を見ません。"},{"text":"来週は日曜日です。"},{"text":"映画館へ行きました。"},{"text":"いいですね。何時に会いましょうか。"}], "answerIndex": 3,
+    "translation": "Pilih respons yang tepat untuk ajakan menonton film bersama.",
+    "explanation": "Ajakan ～ませんか diterima dengan いいですね lalu menanyakan waktu bertemu.",
+    "whyWrong": [{"choiceIndex":0,"reason":"Kalimat ini bukan respons sopan yang lengkap untuk ajakan."},{"choiceIndex":1,"reason":"Pernyataan tentang hari tidak menjawab ajakan."},{"choiceIndex":2,"reason":"Kalimat lampau tentang pergi ke bioskop tidak sesuai dengan ajakan minggu depan."}],
+    "evidence": "Audio berbunyi 一緒に映画を見ませんか, sebuah ajakan.", "tags": ["mendengar","respons"], "difficulty": 1, "version": 1, "status": "draft", "choiceMode": "audioOnly",
+    "audioSegments": [{"speaker":"misaki","reading":"らいしゅうのにちようび、いっしょにえいがをみませんか。","script":"{来週|らいしゅう}の{日曜日|にちようび}、{一緒|いっしょ}に{映画|えいが}を{見|み}ませんか。","audioSrc":"/media/dev/contoh-audio.wav"}]
+  }
+]

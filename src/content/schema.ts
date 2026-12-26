@@ -6,6 +6,7 @@ import {
   isQuestionTypeAllowedForExam,
   type QuestionType,
 } from "@/config/exams";
+import { PEMERAN_IDS } from "@/config/pemeran";
 import { isValidFuriganaSyntax } from "@/lib/furigana";
 
 const furiganaMessage = "Format furigana tidak valid";
@@ -58,7 +59,17 @@ export const choiceSchema = z
 
 export const audioSegmentSchema = z
   .strictObject({
-    speaker: z.string().trim().min(1),
+    speaker: z.enum(PEMERAN_IDS),
+    reading: z
+      .string()
+      .trim()
+      .min(1)
+      .refine((value) => /[\u3040-\u30ff]/.test(value), {
+        message: "Reading wajib berisi kana",
+      })
+      .refine((value) => !/[\u3400-\u9fff]/.test(value), {
+        message: "Reading tidak boleh berisi kanji",
+      }),
     script: japaneseTextSchema,
     audioSrc: z.string().trim().min(1).optional(),
     startMs: z.number().int().min(0).optional(),

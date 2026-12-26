@@ -9,12 +9,14 @@ import { BottomPanel } from "@/components/BottomPanel";
 import { Button } from "@/components/Button";
 import { Furigana } from "@/components/Furigana";
 import { ProgressBar } from "@/components/ProgressBar";
+import { SpeakerPortrait } from "@/components/SpeakerPortrait";
 import {
   EXAM_INFO,
   QUESTION_TYPE_META,
   type QuestionType,
 } from "@/config/exams";
 import type { Choice, Question } from "@/content/schema";
+import { PEMERAN } from "@/config/pemeran";
 import type { DevSamples } from "@/dev/load-dev-samples";
 
 interface DevKomponenProps {
@@ -125,9 +127,10 @@ function AudioPlayer({ question, furiganaOn }: { question: Question; furiganaOn:
             key={index}
             className="flex min-w-0 flex-col gap-1 border-l-2 border-line pl-3"
           >
-            <span className="inline-flex items-center gap-1 text-xs font-medium text-ink/70">
+            <span className="inline-flex items-center gap-2 text-xs font-medium text-ink/70">
+              <SpeakerPortrait id={segment.speaker} />
               <Volume2 aria-hidden size={14} />
-              <span lang="ja">{segment.speaker}</span>
+              <span>{PEMERAN[segment.speaker].name}</span>
             </span>
             <Furigana
               text={segment.script}

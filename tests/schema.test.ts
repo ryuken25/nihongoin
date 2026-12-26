@@ -12,7 +12,13 @@ function makeQuestion(type: QuestionType): Record<string, unknown> {
   const exam = meta.family === "jft" ? "jft" : "n5";
   const timedSection =
     exam === "jft"
-      ? "total"
+      ? meta.listening
+        ? "listening"
+        : type === "jft_conversation_grammar" || type === "jft_expression"
+          ? "conversation_expressions"
+          : meta.requiresStimulus
+            ? "reading"
+            : "letters_vocabulary"
       : meta.listening
         ? "listening"
         : meta.requiresStimulus
@@ -56,7 +62,11 @@ function makeQuestion(type: QuestionType): Record<string, unknown> {
     ...(meta.listening
       ? {
           audioSegments: [
-            { speaker: "女の人", script: "こんにちは。" },
+            {
+              speaker: "misaki",
+              reading: "こんにちは。",
+              script: "こんにちは。",
+            },
           ],
         }
       : {}),
@@ -95,6 +105,22 @@ describe("skema soal", () => {
     const question = makeQuestion("listening_quick_response");
     delete question.audioSegments;
     expect(questionSchema.safeParse(question).success).toBe(false);
+  });
+
+  it("hanya menerima id pemeran dan reading kana pada audio", () => {
+    const question = makeQuestion("listening_quick_response");
+    expect(
+      questionSchema.safeParse({
+        ...question,
+        audioSegments: [{ speaker: "orang_asing", reading: "こんにちは", script: "こんにちは" }],
+      }).success,
+    ).toBe(false);
+    expect(
+      questionSchema.safeParse({
+        ...question,
+        audioSegments: [{ speaker: "ren", reading: "今日", script: "今日" }],
+      }).success,
+    ).toBe(false);
   });
 
   it("mewajibkan stimulusId untuk soal bacaan", () => {

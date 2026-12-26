@@ -7,7 +7,7 @@
   "id": "jft-kata-001",
   "exam": "jft",
   "type": "jft_word_meaning",
-  "timedSection": "total",
+  "timedSection": "letters_vocabulary",
   "scoringSection": "scale",
   "order": 2,
   "prompt": "「{早|はや}い」と{反対|はんたい}の{意味|いみ}のことばはどれですか。",

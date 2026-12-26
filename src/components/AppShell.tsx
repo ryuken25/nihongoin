@@ -1,0 +1,68 @@
+"use client";
+
+import { BookOpen, ClipboardList, Dumbbell, UserRound } from "lucide-react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, type ReactNode } from "react";
+
+import { useGuest } from "@/components/GuestProvider";
+import { brand } from "@/config/brand";
+import { EXAM_IDS, EXAM_INFO, type ExamId } from "@/config/exams";
+import { cn } from "@/lib/cn";
+
+const tabs = [
+  { href: "/belajar", label: "Belajar", icon: BookOpen },
+  { href: "/latihan", label: "Latihan", icon: Dumbbell },
+  { href: "/ujian", label: "Ujian", icon: ClipboardList },
+  { href: "/aku", label: "Aku", icon: UserRound },
+] as const;
+
+export function AppShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const { state, loading, updateGuest } = useGuest();
+  const complete = state.onboarding.step === "complete";
+
+  useEffect(() => {
+    if (!loading && !complete) {
+      router.replace("/");
+    }
+  }, [complete, loading, router]);
+
+  if (loading || !complete) {
+    return <p className="mx-auto max-w-xl px-4 py-10 text-ink/70">Memuat progres…</p>;
+  }
+
+  return (
+    <div className="flex min-h-dvh min-w-0 flex-col">
+      <header className="border-b border-line bg-surface">
+        <div className="mx-auto flex min-h-16 w-full max-w-3xl items-center justify-between gap-3 px-4 py-2">
+          <label className="flex items-center gap-2 text-sm text-ink/70">
+            <span className="sr-only sm:not-sr-only">Ujian</span>
+            <select aria-label="Pilih ujian" value={state.onboarding.exam} onChange={(event) => {
+              const exam = event.target.value as ExamId;
+              updateGuest((current) => ({ ...current, onboarding: { ...current.onboarding, exam } }));
+            }} className="min-h-11 max-w-36 rounded-[10px] border border-line bg-surface px-3 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">
+              {EXAM_IDS.map((exam) => <option key={exam} value={exam}>{EXAM_INFO[exam].name}</option>)}
+            </select>
+          </label>
+          <Link href="/belajar" className="inline-flex min-h-11 items-center font-display text-xl font-bold text-action">{brand.name}</Link>
+        </div>
+      </header>
+      <div className="mx-auto w-full max-w-3xl min-w-0 flex-1 px-4 py-6 pb-8">{children}</div>
+      <nav aria-label="Navigasi utama" className="sticky bottom-0 z-20 border-t border-line bg-surface">
+        <div className="mx-auto grid w-full max-w-3xl grid-cols-4">
+          {tabs.map((tab) => {
+            const active = pathname === tab.href;
+            const Icon = tab.icon;
+            return (
+              <Link key={tab.href} href={tab.href} aria-current={active ? "page" : undefined} className={cn("flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 px-1 py-2 text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-action", active ? "text-action" : "text-ink/65")}>
+                <Icon aria-hidden size={22} /><span className="break-words">{tab.label}</span>
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
+    </div>
+  );
+}

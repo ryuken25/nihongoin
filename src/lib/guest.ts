@@ -1,0 +1,124 @@
+import type { ExamId } from "@/config/exams";
+import type { ReviewRecord } from "@/lib/review";
+
+export const GUEST_SCHEMA_VERSION = 1;
+
+export type OnboardingStep =
+  | "welcome"
+  | "exam"
+  | "target"
+  | "start"
+  | "level_check"
+  | "first_practice"
+  | "complete";
+
+export type DailyTarget = 5 | 10 | 15 | 20;
+export type Theme = "light" | "dark";
+
+export interface SessionAnswer {
+  choiceIndex: number;
+  correct: boolean;
+}
+
+export interface ActiveSession {
+  id: string;
+  exam: ExamId;
+  questionIds: string[];
+  currentIndex: number;
+  answers: Record<string, SessionAnswer>;
+  startedAt: string;
+  firstPractice: boolean;
+}
+
+export interface CompletedSession {
+  id: string;
+  exam: ExamId;
+  total: number;
+  correct: number;
+  completedAt: string;
+  firstPractice: boolean;
+}
+
+export interface ActivityDay {
+  answered: number;
+  correct: number;
+  minutes: number;
+}
+
+export interface QuestionReport {
+  questionId: string;
+  createdAt: string;
+}
+
+export interface GuestState {
+  schemaVersion: typeof GUEST_SCHEMA_VERSION;
+  onboarding: {
+    step: OnboardingStep;
+    exam: ExamId;
+    unknownLevel: boolean;
+    targetMinutes: DailyTarget | null;
+    startMode: "basic" | "check" | null;
+    levelCheckIndex: number;
+    levelCheckAnswers: number[];
+    suggestedExam: ExamId | null;
+  };
+  settings: {
+    furigana: boolean;
+    theme: Theme;
+  };
+  reviews: Record<string, ReviewRecord>;
+  activity: Record<string, ActivityDay>;
+  activeSession: ActiveSession | null;
+  completedSessions: CompletedSession[];
+  mockHistory: CompletedSession[];
+  savedQuestions: string[];
+  reports: QuestionReport[];
+}
+
+export function createDefaultGuestState(): GuestState {
+  return {
+    schemaVersion: GUEST_SCHEMA_VERSION,
+    onboarding: {
+      step: "welcome",
+      exam: "n5",
+      unknownLevel: false,
+      targetMinutes: null,
+      startMode: null,
+      levelCheckIndex: 0,
+      levelCheckAnswers: [],
+      suggestedExam: null,
+    },
+    settings: { furigana: true, theme: "light" },
+    reviews: {},
+    activity: {},
+    activeSession: null,
+    completedSessions: [],
+    mockHistory: [],
+    savedQuestions: [],
+    reports: [],
+  };
+}
+
+export function normalizeGuestState(value: unknown): GuestState {
+  if (typeof value !== "object" || value === null) {
+    return createDefaultGuestState();
+  }
+  const candidate = value as Partial<GuestState>;
+  if (candidate.schemaVersion !== GUEST_SCHEMA_VERSION) {
+    return createDefaultGuestState();
+  }
+  const defaults = createDefaultGuestState();
+  return {
+    ...defaults,
+    ...candidate,
+    schemaVersion: GUEST_SCHEMA_VERSION,
+    onboarding: { ...defaults.onboarding, ...candidate.onboarding },
+    settings: { ...defaults.settings, ...candidate.settings },
+    reviews: candidate.reviews ?? {},
+    activity: candidate.activity ?? {},
+    completedSessions: candidate.completedSessions ?? [],
+    mockHistory: candidate.mockHistory ?? [],
+    savedQuestions: candidate.savedQuestions ?? [],
+    reports: candidate.reports ?? [],
+  };
+}

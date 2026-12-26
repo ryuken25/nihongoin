@@ -1,0 +1,53 @@
+"use client";
+
+import { ArrowRight } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
+
+import { Button } from "@/components/Button";
+import { useGuest } from "@/components/GuestProvider";
+import { EXAM_INFO, QUESTION_TYPE_META, practiceQuotas, timedSections, type ExamId, type QuestionType } from "@/config/exams";
+import type { Question } from "@/content/schema";
+import { makeActiveSession, selectPracticeQuestions } from "@/lib/practice";
+
+export function PracticeSetup({ questions }: { questions: Question[] }) {
+  const { state } = useGuest();
+  return <PracticeSetupForm key={state.onboarding.exam} questions={questions} exam={state.onboarding.exam} />;
+}
+
+function PracticeSetupForm({ questions, exam }: { questions: Question[]; exam: ExamId }) {
+  const router = useRouter();
+  const { state, updateGuest } = useGuest();
+  const [section, setSection] = useState("all");
+  const [type, setType] = useState("all");
+  const [count, setCount] = useState(5);
+
+  const selected = useMemo(() => selectPracticeQuestions(questions, {
+    exam,
+    count,
+    section: section === "all" ? undefined : section,
+    type: type === "all" ? undefined : (type as QuestionType),
+  }), [count, exam, questions, section, type]);
+  const types = Object.entries(practiceQuotas[exam]).filter(([, quota]) => (quota ?? 0) > 0);
+
+  function start() {
+    const session = makeActiveSession(selected, exam);
+    if (!session) return;
+    updateGuest((current) => ({ ...current, activeSession: session }));
+    router.push("/latihan/sesi");
+  }
+
+  return (
+    <div className="flex min-w-0 flex-col gap-6">
+      <header><p className="text-sm font-medium text-action">{EXAM_INFO[exam].name}</p><h1 className="mt-1 font-display text-3xl font-bold">Atur latihan</h1><p className="mt-2 text-ink/70">Pilih bagian, jenis soal, dan jumlah soal.</p></header>
+      {state.activeSession ? <section className="rounded-[10px] border border-action bg-surface p-4"><h2 className="font-display text-lg font-bold">Ada sesi yang belum selesai</h2><Button variant="secondary" className="mt-3" onClick={() => router.push("/latihan/sesi")}>Lanjutkan sesi</Button></section> : null}
+      <div className="flex flex-col gap-5">
+        <label className="flex flex-col gap-2 font-medium">Bagian<select value={section} onChange={(event) => setSection(event.target.value)} className="min-h-11 w-full rounded-[10px] border border-line bg-surface px-3 font-normal text-ink"><option value="all">Semua bagian</option>{timedSections[exam].map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
+        <label className="flex flex-col gap-2 font-medium">Jenis soal<select value={type} onChange={(event) => setType(event.target.value)} className="min-h-11 w-full rounded-[10px] border border-line bg-surface px-3 font-normal text-ink"><option value="all">Semua jenis</option>{types.map(([id]) => <option key={id} value={id}>{QUESTION_TYPE_META[id as QuestionType].label}</option>)}</select></label>
+        <fieldset><legend className="font-medium">Jumlah soal</legend><div className="mt-2 grid grid-cols-3 gap-2">{[5, 10, 20].map((value) => <button key={value} type="button" aria-pressed={count === value} onClick={() => setCount(value)} className={`min-h-11 rounded-[10px] border px-3 ${count === value ? "border-action bg-action text-action-contrast" : "border-line bg-surface"}`}>{value} soal</button>)}</div></fieldset>
+      </div>
+      <p className="text-sm text-ink/70">{selected.length} soal tersedia untuk pilihan ini. Soal dengan bacaan yang sama tetap bersama.</p>
+      <Button size="lg" disabled={selected.length === 0} onClick={start}>Mulai latihan <ArrowRight aria-hidden size={20} /></Button>
+    </div>
+  );
+}

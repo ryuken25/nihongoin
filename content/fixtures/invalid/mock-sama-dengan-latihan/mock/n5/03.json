@@ -2,7 +2,8 @@
   "choiceMode": "audioOnly",
   "audioSegments": [
     {
-      "speaker": "先生",
+      "speaker": "tanaka",
+      "reading": "としょかんでほんをかりるとき、どこへいきますか。",
       "script": "図書館で{本|ほん}を{借|か}りるとき、どこへ行きますか。",
       "audioSrc": "/media/dev/contoh-audio.wav"
     }

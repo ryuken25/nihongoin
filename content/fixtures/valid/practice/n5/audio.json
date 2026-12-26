@@ -2,7 +2,8 @@
   "choiceMode": "audioOnly",
   "audioSegments": [
     {
-      "speaker": "女の人",
+      "speaker": "misaki",
+      "reading": "あした、いっしょにとしょかんへいきませんか。",
       "script": "{明日|あした}、{一緒|いっしょ}に{図書館|としょかん}へ行きませんか。",
       "audioSrc": "/media/dev/contoh-audio.wav"
     }

@@ -258,6 +258,10 @@ export interface TimedSection {
   minutes: number;
   partCount?: number;
   approxQuestionCount?: number;
+  canReturnToPreviousSection?: boolean;
+  canGoBackward?: boolean;
+  canSkip?: boolean;
+  maxAudioPlays?: number;
 }
 
 export interface ScoringSection {
@@ -309,11 +313,37 @@ export const timedSections: Record<ExamId, readonly TimedSection[]> = {
   ],
   jft: [
     {
-      id: "total",
-      label: "Total",
-      minutes: 60,
-      partCount: 4,
-      approxQuestionCount: 50,
+      id: "letters_vocabulary",
+      label: "Huruf dan kosakata",
+      minutes: 15,
+      canReturnToPreviousSection: false,
+      canGoBackward: true,
+      canSkip: true,
+    },
+    {
+      id: "conversation_expressions",
+      label: "Percakapan dan ungkapan",
+      minutes: 15,
+      canReturnToPreviousSection: false,
+      canGoBackward: true,
+      canSkip: true,
+    },
+    {
+      id: "listening",
+      label: "Mendengar",
+      minutes: 15,
+      canReturnToPreviousSection: false,
+      canGoBackward: false,
+      canSkip: false,
+      maxAudioPlays: 2,
+    },
+    {
+      id: "reading",
+      label: "Membaca",
+      minutes: 15,
+      canReturnToPreviousSection: false,
+      canGoBackward: true,
+      canSkip: true,
     },
   ],
 };

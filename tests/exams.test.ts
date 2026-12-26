@@ -21,7 +21,12 @@ describe("config ujian", () => {
       expect(timedSections[exam]).toBeDefined();
       expect(scoringSections[exam]).toBeDefined();
     }
-    expect(timedSections.jft.map((section) => section.id)).toEqual(["total"]);
+    expect(timedSections.jft.map((section) => section.id)).toEqual([
+      "letters_vocabulary",
+      "conversation_expressions",
+      "listening",
+      "reading",
+    ]);
     expect(scoringSections.jft.map((section) => section.id)).toEqual(["scale"]);
   });
 
@@ -42,10 +47,20 @@ describe("config ujian", () => {
       20, 40, 30,
     ]);
 
-    const jft = timedSections.jft[0];
-    expect(jft?.minutes).toBe(60);
-    expect(jft?.partCount).toBe(4);
-    expect(jft?.approxQuestionCount).toBe(50);
+    expect(
+      timedSections.jft.reduce((total, section) => total + section.minutes, 0),
+    ).toBe(60);
+    expect(
+      timedSections.jft.every(
+        (section) => section.canReturnToPreviousSection === false,
+      ),
+    ).toBe(true);
+    expect(timedSections.jft[2]).toMatchObject({
+      id: "listening",
+      canGoBackward: false,
+      canSkip: false,
+      maxAudioPlays: 2,
+    });
   });
 
   it("mencatat kelompok nilai asli sesuai tabel", () => {

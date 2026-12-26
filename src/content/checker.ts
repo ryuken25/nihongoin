@@ -16,6 +16,7 @@ import {
   type ExamId,
   type QuestionType,
 } from "@/config/exams";
+import { PEMERAN } from "@/config/pemeran";
 import {
   questionSchema,
   stimulusSchema,
@@ -40,6 +41,8 @@ export type IssueCode =
   | "STIMULUS_TIDAK_ADA"
   | "EXAM_TIDAK_SESUAI"
   | "FOLDER_TIDAK_DIKENAL"
+  | "PENUTUR_TIDAK_DIKENAL"
+  | "PEMERAN_TIDAK_DIIZINKAN"
   | "FIXTURE_SUITE_GAGAL";
 
 export interface ValidationIssue {
@@ -179,6 +182,11 @@ function mapSchemaIssues(
       code = "FURIGANA_TIDAK_VALID";
     } else if (issue.path[0] === "review") {
       code = "REVIEW_TIDAK_LENGKAP";
+    } else if (
+      issue.path[0] === "audioSegments" &&
+      issue.path[2] === "speaker"
+    ) {
+      code = "PENUTUR_TIDAK_DIKENAL";
     }
 
     return { code, file, message };
@@ -298,6 +306,13 @@ function validateQuestionSemantics(
     }
   }
   for (const segment of question.audioSegments) {
+    if (item.collection === "mock" && !PEMERAN[segment.speaker].allowedInMock) {
+      issues.push({
+        code: "PEMERAN_TIDAK_DIIZINKAN",
+        file,
+        message: `Pemeran ${segment.speaker} tidak boleh dipakai di soal simulasi`,
+      });
+    }
     if (segment.audioSrc) {
       mediaSources.push(segment.audioSrc);
     }
@@ -346,6 +361,7 @@ function fingerprint(question: Question): string {
     answerIndex: question.answerIndex,
     audioSegments: question.audioSegments.map((segment) => ({
       speaker: segment.speaker,
+      reading: segment.reading,
       script: segment.script,
     })),
   });

@@ -7,7 +7,7 @@
   "id": "jft-kanji-001",
   "exam": "jft",
   "type": "jft_kanji_reading",
-  "timedSection": "total",
+  "timedSection": "letters_vocabulary",
   "scoringSection": "scale",
   "order": 1,
   "prompt": "「{入口|いりぐち}」の{読|よ}み{方|かた}はどれですか。",

@@ -1,0 +1,42 @@
+[
+  {
+    "kind": "stimulus",
+    "id": "n5-stim-catatan-ren",
+    "exam": "n5",
+    "title": "レンの一日",
+    "text": "レンさんは{毎朝|まいあさ}７{時|じ}に{起|お}きます。{朝|あさ}ご{飯|はん}を{食|た}べてから、{日本語|にほんご}を３０{分|ぷん}{勉強|べんきょう}します。{今日|きょう}は{雨|あめ}ですから、かさを＿＿＿{家|いえ}を{出|で}ます。",
+    "translation": "Ren bangun pukul tujuh setiap pagi. Setelah makan pagi, ia belajar bahasa Jepang selama 30 menit. Hari ini hujan, jadi ia membawa payung saat keluar rumah.",
+    "version": 1,
+    "status": "draft"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n5-stim-sabtu",
+    "exam": "n5",
+    "title": "土曜日の予定",
+    "text": "{土曜日|どようび}の{午前|ごぜん}、{私|わたし}は{妹|いもうと}と{駅|えき}の{前|まえ}にある{図書館|としょかん}へ{行|い}きます。{午後|ごご}は{図書館|としょかん}のとなりの{喫茶店|きっさてん}で{家族|かぞく}と{昼|ひる}ご{飯|はん}を{食|た}べます。{喫茶店|きっさてん}は{午後|ごご}８{時|じ}までです。",
+    "translation": "Pada Sabtu pagi, saya pergi bersama adik perempuan ke perpustakaan di depan stasiun. Siangnya, saya makan siang bersama keluarga di kedai kopi di sebelah perpustakaan. Kedai kopi buka sampai pukul delapan malam.",
+    "version": 1,
+    "status": "draft"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n5-stim-kelas",
+    "exam": "n5",
+    "title": "日本語のクラス",
+    "text": "{私|わたし}は{週|しゅう}に２{回|かい}、{駅|えき}の{近|ちか}くの{教室|きょうしつ}で{日本語|にほんご}を{習|なら}っています。{先生|せんせい}はやさしいですが、{宿題|しゅくだい}が{多|おお}いです。{来週|らいしゅう}から{火曜日|かようび}のクラスは７{時|じ}から８{時|じ}３０{分|ぷん}までになります。",
+    "translation": "Saya belajar bahasa Jepang dua kali seminggu di ruang kelas dekat stasiun. Gurunya ramah, tetapi pekerjaan rumahnya banyak. Mulai minggu depan, kelas hari Selasa berlangsung pukul tujuh sampai setengah sembilan malam.",
+    "version": 1,
+    "status": "draft"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n5-stim-pengumuman-toko",
+    "exam": "n5",
+    "title": "さくら店のお知らせ",
+    "text": "さくら{店|てん}は{毎日|まいにち}{午前|ごぜん}１０{時|じ}から{午後|ごご}７{時|じ}までです。{今日|きょう}だけ、{店|みせ}の{掃除|そうじ}のため、{午後|ごご}５{時|じ}に{閉|し}まります。{明日|あした}はいつもどおり１０{時|じ}に{開|あ}きます。",
+    "translation": "Toko Sakura buka setiap hari pukul sepuluh pagi sampai tujuh malam. Khusus hari ini, toko tutup pukul lima sore untuk dibersihkan. Besok toko buka pukul sepuluh seperti biasa.",
+    "version": 1,
+    "status": "draft"
+  }
+]

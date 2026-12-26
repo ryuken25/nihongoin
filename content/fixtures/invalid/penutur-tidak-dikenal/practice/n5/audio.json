@@ -1,0 +1,33 @@
+{
+  "id": "fixture-penutur-asing",
+  "exam": "n5",
+  "type": "listening_quick_response",
+  "timedSection": "listening",
+  "scoringSection": "listening",
+  "order": 1,
+  "prompt": "正しい返事を選んでください。",
+  "choices": [
+    { "text": "はい、そうです。" },
+    { "text": "こんにちは。" }
+  ],
+  "answerIndex": 0,
+  "translation": "Pilih jawaban yang tepat.",
+  "explanation": "Pilihan pertama menjawab pertanyaan dengan tepat.",
+  "whyWrong": [
+    { "choiceIndex": 1, "reason": "Sapaan tidak menjawab pertanyaan." }
+  ],
+  "evidence": "Pertanyaan meminta respons yang sesuai.",
+  "tags": ["fixture"],
+  "difficulty": 1,
+  "version": 1,
+  "status": "draft",
+  "choiceMode": "audioOnly",
+  "audioSegments": [
+    {
+      "speaker": "penutur_asing",
+      "reading": "がっこうへいきますか。",
+      "script": "{学校|がっこう}へ{行|い}きますか。",
+      "audioSrc": "/media/dev/contoh-audio.wav"
+    }
+  ]
+}
