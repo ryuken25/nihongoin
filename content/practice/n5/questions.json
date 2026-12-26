@@ -1,23 +1,5 @@
 [
   {
-    "id": "n5-draft-012", "exam": "n5", "type": "reading_short", "timedSection": "grammar_reading", "scoringSection": "language_reading", "stimulusId": "n5-stim-sabtu", "groupId": "n5-group-sabtu", "order": 12,
-    "prompt": "土曜日の午前、だれと図書館へ行きますか。",
-    "choices": [{"text":"妹と行きます。"},{"text":"一人で行きます。"},{"text":"家族全員と行きます。"},{"text":"友達と行きます。"}], "answerIndex": 0,
-    "translation": "Pada Sabtu pagi, pergi ke perpustakaan bersama siapa?",
-    "explanation": "Bacaan menyebut 妹と図書館へ行きます, jadi pergi bersama adik perempuan.",
-    "whyWrong": [{"choiceIndex":1,"reason":"Bacaan menyebut pergi bersama adik, bukan sendirian."},{"choiceIndex":2,"reason":"Makan siang dilakukan bersama keluarga, bukan kunjungan pagi ke perpustakaan."},{"choiceIndex":3,"reason":"Teman tidak disebut dalam bacaan."}],
-    "evidence": "Kalimat pertama secara eksplisit menyebut 妹と.", "tags": ["membaca","rencana"], "difficulty": 1, "version": 1, "status": "draft"
-  },
-  {
-    "id": "n5-draft-013", "exam": "n5", "type": "reading_short", "timedSection": "grammar_reading", "scoringSection": "language_reading", "stimulusId": "n5-stim-sabtu", "groupId": "n5-group-sabtu", "order": 13,
-    "prompt": "昼ご飯はどこで食べますか。",
-    "choices": [{"text":"駅の前の家で食べます。"},{"text":"図書館のとなりの喫茶店で食べます。"},{"text":"喫茶店の隣の店で食べます。"},{"text":"図書館の中で食べます。"}], "answerIndex": 1,
-    "translation": "Di mana makan siang?",
-    "explanation": "Bacaan menyebut makan siang di kedai kopi di sebelah perpustakaan.",
-    "whyWrong": [{"choiceIndex":0,"reason":"Rumah tidak disebut sebagai tempat makan siang."},{"choiceIndex":2,"reason":"Kedai kopi berada di sebelah perpustakaan, bukan toko di sebelah kedai kopi."},{"choiceIndex":3,"reason":"Bacaan menyebut kedai kopi di sebelah perpustakaan, bukan di dalam perpustakaan."}],
-    "evidence": "Teks berbunyi 図書館のとなりの喫茶店で昼ご飯を食べます.", "tags": ["membaca","tempat"], "difficulty": 1, "version": 1, "status": "draft"
-  },
-  {
     "id": "n5-draft-014", "exam": "n5", "type": "reading_medium", "timedSection": "grammar_reading", "scoringSection": "language_reading", "stimulusId": "n5-stim-kelas", "order": 14,
     "prompt": "来週から火曜日のクラスはどうなりますか。",
     "choices": [{"text":"週に一回だけになります。"},{"text":"駅から遠くなります。"},{"text":"七時から八時半までになります。"},{"text":"宿題がなくなります。"}], "answerIndex": 2,

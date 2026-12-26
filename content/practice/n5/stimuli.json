@@ -1,16 +1,6 @@
 [
   {
     "kind": "stimulus",
-    "id": "n5-stim-sabtu",
-    "exam": "n5",
-    "title": "土曜日の予定",
-    "text": "{土曜日|どようび}の{午前|ごぜん}、{私|わたし}は{妹|いもうと}と{駅|えき}の{前|まえ}にある{図書館|としょかん}へ{行|い}きます。{午後|ごご}は{図書館|としょかん}のとなりの{喫茶店|きっさてん}で{家族|かぞく}と{昼|ひる}ご{飯|はん}を{食|た}べます。{喫茶店|きっさてん}は{午後|ごご}８{時|じ}までです。",
-    "translation": "Pada Sabtu pagi, saya pergi bersama adik perempuan ke perpustakaan di depan stasiun. Siangnya, saya makan siang bersama keluarga di kedai kopi di sebelah perpustakaan. Kedai kopi buka sampai pukul delapan malam.",
-    "version": 1,
-    "status": "draft"
-  },
-  {
-    "kind": "stimulus",
     "id": "n5-stim-kelas",
     "exam": "n5",
     "title": "日本語のクラス",
