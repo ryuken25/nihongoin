@@ -1,4 +1,13 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -73,9 +82,6 @@ describe("pemeriksa konten", () => {
       expect(result.counts.mock).toBe(0);
       return;
     }
-    if (existsSync(path.join(contentRoot, "mock", "n5"))) {
-      expect(result.warnings.some((warning) => warning.code === "PANJANG_STIMULUS_DI_LUAR_TOLERANSI")).toBe(true);
-    }
     console.info(`Konten simulasi privat terdeteksi: ${result.counts.mock} soal diperiksa.`);
   });
 
@@ -89,6 +95,27 @@ describe("pemeriksa konten", () => {
     expect(stimulusLengthTolerance("n4", "reading_short")).toEqual({ min: 85, max: 230 });
     expect(stimulusLengthTolerance("n2", "reading_long")).toBeNull();
     expect(stimulusLengthTolerance("jft", "jft_text_comprehension")).toBeNull();
+  });
+
+  it("memperingatkan panjang stimulus fixture di luar toleransi", () => {
+    const fixtureRoot = mkdtempSync(path.join(tmpdir(), "nihongoin-panjang-"));
+    try {
+      cpSync(validRoot, fixtureRoot, { recursive: true });
+      const stimulusPath = path.join(fixtureRoot, "practice", "n5", "stimulus-bacaan-1.json");
+      const stimulus = JSON.parse(readFileSync(stimulusPath, "utf8")) as { text: string };
+      stimulus.text = "短い。";
+      writeFileSync(stimulusPath, `${JSON.stringify(stimulus, null, 2)}\n`);
+
+      const result = checkContentRoot(fixtureRoot, { publicDir, requireQuota: false });
+      expect(result.issues).toEqual([]);
+      const warnings = result.warnings.filter((warning) => warning.code === "PANJANG_STIMULUS_DI_LUAR_TOLERANSI");
+      expect(warnings.map((warning) => warning.file).sort()).toEqual([
+        "practice/n5/bacaan-1.json",
+        "practice/n5/bacaan-2.json",
+      ]);
+    } finally {
+      rmSync(fixtureRoot, { recursive: true, force: true });
+    }
   });
 
   it("memperingatkan prompt JFT Jepang tanpa menggagalkan konten", () => {

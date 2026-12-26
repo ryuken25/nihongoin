@@ -3,6 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { PEMERAN } from "@/config/pemeran";
 import { loadPracticeContent } from "@/content/practice-reader";
 import type { Question } from "@/content/schema";
+import { stripFurigana } from "@/lib/furigana";
 import {
   answerAndContinue,
   answerAndContinueWithKeyboard,
@@ -13,16 +14,33 @@ import {
 
 const practiceContent = loadPracticeContent("n5");
 
+function normalizeText(text: string): string {
+  return stripFurigana(text).replace(/\s+/gu, " ").trim();
+}
+
 async function currentPracticeQuestion(page: Page): Promise<Question> {
   await expect(page).toHaveURL(/\/latihan\/sesi$/);
   await expect(page.getByRole("button", { name: "Cek jawaban" })).toBeVisible();
   const prompt = await page.locator("h1").first().evaluate((heading) => {
     const clone = heading.cloneNode(true) as HTMLElement;
     clone.querySelectorAll("rt, rp").forEach((element) => element.remove());
-    return clone.textContent?.replace(/\s+/gu, " ").trim();
+    return clone.textContent?.replace(/\s+/gu, " ").trim() ?? "";
   });
-  const matches = practiceContent.questions.filter((question) => question.prompt.replace(/\s+/gu, " ").trim() === prompt);
-  expect(matches, `Prompt soal tidak dikenali: ${prompt}`).toHaveLength(1);
+  const choiceTexts = await page.locator('[role="group"][aria-label="Pilihan jawaban"] button').evaluateAll((buttons) =>
+    buttons.map((button) => {
+      const clone = button.cloneNode(true) as HTMLElement;
+      clone.querySelectorAll('[aria-hidden="true"], rt, rp').forEach((element) => element.remove());
+      return clone.textContent?.replace(/\s+/gu, " ").trim() ?? "";
+    }),
+  );
+  const visibleChoices = new Set(choiceTexts);
+  const matches = practiceContent.questions.filter((question) => {
+    if (normalizeText(question.prompt) !== prompt) return false;
+    const expectedChoices = new Set(question.choices.map((choice) => normalizeText(choice.text ?? "")));
+    return expectedChoices.size === visibleChoices.size
+      && [...expectedChoices].every((choice) => visibleChoices.has(choice));
+  });
+  expect(matches, `Soal harus cocok tepat satu untuk prompt dan pilihan: ${prompt}; ${choiceTexts.join(" | ")}`).toHaveLength(1);
   return matches[0]!;
 }
 
@@ -87,7 +105,8 @@ test("audio development memakai penanda dan potret tanpa transkrip sebelum dicek
   const progress = page.getByRole("progressbar", { name: "Progres sesi latihan" });
   const total = Number(await progress.getAttribute("aria-valuemax"));
   expect(total).toBeGreaterThan(0);
-  await expect(page.getByText(/Placeholder audio development/)).toBeVisible();
+  const hasDevelopmentAudio = question.audioSegments.some((segment) => segment.audioSrc?.startsWith("/media/dev/"));
+  await expect(page.getByText(/Placeholder audio development/)).toHaveCount(hasDevelopmentAudio ? 1 : 0);
   for (const segment of question.audioSegments) {
     await expect(page.getByRole("img", { name: `Potret ${PEMERAN[segment.speaker].name}` })).toBeVisible();
   }
