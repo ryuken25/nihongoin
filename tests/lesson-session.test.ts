@@ -125,6 +125,19 @@ describe("penyusun sesi bercerita", () => {
     }
   });
 
+  it("membuat latihan acak dari bank soal aplikasi", () => {
+    const plan = buildRandomSession({
+      exam: "n5",
+      questions: loadPracticeContent("n5").questions,
+      seed: "acak-aplikasi",
+      todayKey: "2026-01-10",
+    });
+    expect(plan).not.toBeNull();
+    expect(plan!.questions).toHaveLength(10);
+    expect(new Set(plan!.questions.map((question) => question.type)).size).toBeGreaterThanOrEqual(4);
+    expectTypeRunsAtMostTwo(plan!.questions);
+  });
+
   it("memakai soal sesi terakhir hanya ketika stok habis", () => {
     const questions = makePool(10);
     const plan = buildRandomSession({

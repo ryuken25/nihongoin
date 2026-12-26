@@ -2,7 +2,7 @@
 
 import { useGuest } from "@/components/GuestProvider";
 
-export function SaveStatus() {
+export function SaveStatus({ showSaved = false }: { showSaved?: boolean }) {
   const { state, saving, storageError } = useGuest();
   const hasProgress =
     state.onboarding.step !== "welcome" ||
@@ -10,7 +10,7 @@ export function SaveStatus() {
     state.completedSessions.length > 0 ||
     Object.values(state.activity).some((day) => day.answered > 0);
 
-  if (!storageError && !saving && !hasProgress) {
+  if (!storageError && (!showSaved || (!saving && !hasProgress))) {
     return null;
   }
 

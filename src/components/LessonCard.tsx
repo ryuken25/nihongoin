@@ -1,0 +1,136 @@
+"use client";
+
+import { Check, X } from "lucide-react";
+import { useState } from "react";
+
+import { AnswerChoice } from "@/components/AnswerChoice";
+import { Furigana } from "@/components/Furigana";
+import { PracticeAudio } from "@/components/PracticeAudio";
+import { StoryLineView } from "@/components/StoryLineView";
+import type { LessonCard as LessonCardData } from "@/content/lesson-schema";
+
+function Japanese({ text, furigana }: { text: string; furigana: boolean }) {
+  return <span lang="ja" className="break-words"><Furigana text={text} enabled={furigana} /></span>;
+}
+
+function Example({ japanese, translation, furigana }: { japanese: string; translation: string; furigana: boolean }) {
+  return (
+    <div className="border-t border-line py-3">
+      <p className="text-lg"><Japanese text={japanese} furigana={furigana} /></p>
+      <p className="mt-1 text-sm text-ink/70">{translation}</p>
+    </div>
+  );
+}
+
+function CheckCard({ card, furigana }: { card: Extract<LessonCardData, { type: "check" }>; furigana: boolean }) {
+  const [selected, setSelected] = useState<number | null>(null);
+  const [checked, setChecked] = useState(false);
+  const correct = selected === card.answerIndex;
+
+  return (
+    <div>
+      <p>{card.prompt}</p>
+      <div className="mt-4 flex flex-col gap-3" role="group" aria-label="Pilihan coba jawab">
+        {card.choices.map((choice, index) => (
+          <AnswerChoice
+            key={choice}
+            marker={String(index + 1)}
+            selected={selected === index}
+            disabled={checked}
+            status={checked && index === card.answerIndex ? "correct" : checked && index === selected ? "wrong" : undefined}
+            onSelect={() => setSelected(index)}
+          >
+            <Japanese text={choice} furigana={furigana} />
+          </AnswerChoice>
+        ))}
+      </div>
+      <button
+        type="button"
+        disabled={selected === null || checked}
+        onClick={() => setChecked(true)}
+        className="mt-4 inline-flex min-h-11 items-center rounded-[10px] border border-action bg-action px-4 font-medium text-action-contrast focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        Cek jawaban
+      </button>
+      {checked ? (
+        <div className="mt-4 border-t border-line pt-4" role="status">
+          <p className={`flex items-start gap-2 font-medium ${correct ? "text-correct" : "text-wrong"}`}>
+            {correct ? <Check aria-hidden className="shrink-0" /> : <X aria-hidden className="shrink-0" />}
+            <span>{correct ? "Benar." : "Belum tepat."} <Japanese text={card.choices[card.answerIndex]!} furigana={furigana} /></span>
+          </p>
+          <p className="mt-2 text-sm text-ink/75">{card.explanation}</p>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+export function LessonCardBody({ card, furigana }: { card: LessonCardData; furigana: boolean }) {
+  const audioReady = card.audioSegments.some((segment) => Boolean(segment.audioSrc));
+
+  return (
+    <div className="flex min-w-0 flex-col gap-5">
+      {audioReady ? <PracticeAudio segments={card.audioSegments} framed={false} /> : null}
+
+      {card.type === "hook" ? <div className="text-lg leading-8"><StoryLineView line={{ speaker: card.speaker, text: card.situation }} /></div> : null}
+
+      {card.type === "term" ? (
+        <div>
+          <p className="text-ink/75">{card.note}</p>
+          <div className="mt-3">
+            {card.terms.map((term) => (
+              <section key={term.id} className="border-t border-line py-4" aria-label={term.meaning}>
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <p className="font-display text-2xl font-bold" lang="ja">
+                    {furigana && term.word !== term.reading ? <ruby>{term.word}<rp>(</rp><rt className="text-sm font-normal">{term.reading}</rt><rp>)</rp></ruby> : term.word}
+                  </p>
+                  <p className="text-ink/75">{term.meaning}</p>
+                </div>
+                <p className="mt-3 text-lg"><Japanese text={term.example.japanese} furigana={furigana} /></p>
+                <p className="mt-1 text-sm text-ink/70">{term.example.translation}</p>
+              </section>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
+      {card.type === "pattern" ? (
+        <div>
+          <p className="font-display text-2xl font-bold"><Japanese text={card.pattern} furigana={furigana} /></p>
+          <dl className="mt-4 flex flex-col gap-3">
+            <div><dt className="font-medium">Bentuknya</dt><dd className="mt-1 text-ink/75"><Furigana text={card.form} enabled={furigana} /></dd></div>
+            <div><dt className="font-medium">Kapan dipakai</dt><dd className="mt-1 text-ink/75">{card.whenToUse}</dd></div>
+          </dl>
+          <div className="mt-4">
+            {card.examples.map((example) => <Example key={example.japanese} {...example} furigana={furigana} />)}
+          </div>
+          <div className="border-t border-line pt-4">
+            <h3 className="font-medium">Beda dengan bahasa Indonesia</h3>
+            <p className="mt-2 text-ink/75">{card.indonesianDifference}</p>
+          </div>
+        </div>
+      ) : null}
+
+      {card.type === "mistake" ? (
+        <div>
+          {card.mistakes.map((mistake, index) => (
+            <section key={`${mistake.wrong}-${index}`} className="border-t border-line py-4">
+              <p className="text-ink/75">{mistake.context}</p>
+              <p className="mt-3 flex items-start gap-2 text-wrong"><X aria-hidden className="mt-1 shrink-0" size={19} /><Japanese text={mistake.wrong} furigana={furigana} /></p>
+              <p className="mt-2 text-sm text-ink/75">{mistake.reason}</p>
+              <p className="mt-3 flex items-start gap-2 text-correct"><Check aria-hidden className="mt-1 shrink-0" size={19} /><Japanese text={mistake.correction} furigana={furigana} /></p>
+            </section>
+          ))}
+        </div>
+      ) : null}
+
+      {card.type === "check" ? <CheckCard key={card.id} card={card} furigana={furigana} /> : null}
+
+      {card.type === "recap" ? (
+        <ol className="flex list-decimal flex-col gap-4 pl-6">
+          {card.points.map((point) => <li key={point} className="pl-1 text-lg leading-8">{point}</li>)}
+        </ol>
+      ) : null}
+    </div>
+  );
+}

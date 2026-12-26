@@ -1,0 +1,66 @@
+"use client";
+
+import { ArrowRight } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+
+import { Button } from "@/components/Button";
+import { SpeakerPortrait } from "@/components/SpeakerPortrait";
+import { StampBook } from "@/components/StampBook";
+import { StoryLineView } from "@/components/StoryLineView";
+import { useGuest } from "@/components/GuestProvider";
+import type { LessonLevel } from "@/content/lesson-schema";
+import type { Question } from "@/content/schema";
+import type { LessonStory } from "@/content/story-schema";
+import { makePlannedSession } from "@/lib/planned-session";
+
+export function LessonOverview({ lesson, story, questions, questionCount }: {
+  lesson: LessonLevel;
+  story: LessonStory | null;
+  questions: Question[];
+  questionCount: number;
+}) {
+  const router = useRouter();
+  const { state, updateGuest } = useGuest();
+  const [notice, setNotice] = useState<string | null>(null);
+  const basePath = `/belajar/${lesson.exam}/${lesson.chapterId}/${lesson.levelId}`;
+  const earnedAt = state.stamps[lesson.id]?.earnedAt;
+
+  function start() {
+    const session = makePlannedSession(state, questions, "level", lesson.id);
+    if (!session) {
+      setNotice("Soal untuk level ini belum cukup. Coba lagi nanti.");
+      return;
+    }
+    updateGuest((current) => ({ ...current, activeSession: session }));
+    router.push("/latihan/sesi");
+  }
+
+  return (
+    <div className="flex min-w-0 flex-col gap-6">
+      <Button variant="ghost" className="self-start px-2" onClick={() => router.push("/belajar")}>Kembali ke Belajar</Button>
+      <header>
+        {story && state.settings.story ? <p className="text-sm font-medium text-action">{story.title}</p> : null}
+        <h1 className="mt-1 font-display text-3xl font-bold">{lesson.title}</h1>
+        <p className="mt-3 text-lg leading-8 text-ink/80">{lesson.goal}</p>
+      </header>
+      {story && state.settings.story ? (
+        <>
+          <div className="flex flex-wrap gap-5 border-y border-line py-3">
+            <div className="flex items-center gap-2"><SpeakerPortrait id="raka" /><span className="font-medium">Raka</span></div>
+            <div className="flex items-center gap-2"><SpeakerPortrait id="tanaka" /><span className="font-medium">Pak Tanaka</span></div>
+          </div>
+          <StoryLineView line={story.opening} />
+        </>
+      ) : null}
+      <p className="border-y border-line py-3 text-ink/75">{lesson.cards.length} kartu materi, lalu {questionCount} soal latihan.</p>
+      {notice ? <p role="alert" className="text-wrong">{notice}</p> : null}
+      <div className="flex flex-col gap-3">
+        <Button size="lg" onClick={() => router.push(`${basePath}/materi`)}>Baca materi dulu <ArrowRight aria-hidden size={20} /></Button>
+        <Button size="lg" variant="secondary" onClick={start}>Langsung latihan <ArrowRight aria-hidden size={20} /></Button>
+      </div>
+      <p className="text-sm text-ink/65">Materi boleh dilewati. Kamu tetap bisa mendapat stempel setelah latihan selesai.</p>
+      {story && earnedAt ? <StampBook story={story} earnedAt={earnedAt} /> : null}
+    </div>
+  );
+}

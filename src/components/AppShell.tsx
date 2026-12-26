@@ -22,7 +22,7 @@ const tabs = [
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { state, loading, updateGuest } = useGuest();
+  const { state, loading, storageError, updateGuest } = useGuest();
   const { user, capabilities, loading: accountLoading } = useAccount();
   const [accountPromptOpen, setAccountPromptOpen] = useState(false);
   const complete = state.onboarding.step === "complete";
@@ -65,13 +65,14 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </header>
       <div className="mx-auto w-full max-w-3xl min-w-0 flex-1 px-4 py-6 pb-8">
+        {storageError ? <p role="alert" className="mb-4 border-b border-wrong pb-2 text-sm text-wrong">Penyimpanan gagal. Progres terbaru mungkin belum tersimpan.</p> : null}
         {accountPromptOpen && !user ? <aside aria-label="Simpan progres ke akun" className="mb-5 rounded-[10px] border border-line bg-surface p-4"><h2 className="font-display text-lg font-bold">Simpan progres di akun?</h2><p className="mt-1 text-sm text-ink/70">Kamu sudah menyelesaikan 3 sesi. Akun membantu memindahkan progres ke perangkat lain.</p><div className="mt-3 flex flex-wrap gap-2"><Button onClick={() => router.push("/masuk")}>Simpan progres ke akun</Button><Button variant="ghost" onClick={() => setAccountPromptOpen(false)}>Nanti saja</Button></div></aside> : null}
         {children}
       </div>
       <nav aria-label="Navigasi utama" className="sticky bottom-0 z-20 border-t border-line bg-surface">
         <div className="mx-auto grid w-full max-w-3xl grid-cols-4">
           {tabs.map((tab) => {
-            const active = pathname === tab.href;
+            const active = pathname === tab.href || (tab.href === "/belajar" && pathname.startsWith("/belajar/"));
             const Icon = tab.icon;
             return (
               <Link key={tab.href} href={tab.href} aria-current={active ? "page" : undefined} className={cn("flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 px-1 py-2 text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-action", active ? "text-action" : "text-ink/65")}>

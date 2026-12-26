@@ -51,6 +51,8 @@ test("tamu menyelesaikan sambutan sampai latihan pertama", async ({ page }) => {
   await expect(page).toHaveURL(/\/belajar$/);
   await expect(page.getByRole("heading", { name: "Mau belajar apa hari ini?" })).toBeVisible();
   await expect(page.getByText(/5 soal dijawab/)).toBeVisible();
+  await page.goto("/aku");
+  await expect(page.getByText("Progres tersimpan", { exact: true })).toBeVisible();
 });
 
 test("tamu menutup lalu melanjutkan onboarding dan sesi latihan", async ({ context }) => {
@@ -93,7 +95,7 @@ test("seluruh sesi latihan dapat diselesaikan dengan keyboard saja", async ({ pa
   await expect(page.getByRole("heading", { name: /dari 5 benar/ })).toBeVisible();
 });
 
-test("audio development memakai penanda dan potret tanpa transkrip sebelum dicek", async ({ page }) => {
+test("bagian audio hanya tampil dengan berkas dan tanpa transkrip sebelum dicek", async ({ page }) => {
   await startBasicOnboarding(page);
   await finishFirstPractice(page);
   await page.getByRole("button", { name: "Kembali ke Belajar" }).click();
@@ -105,16 +107,19 @@ test("audio development memakai penanda dan potret tanpa transkrip sebelum dicek
   const progress = page.getByRole("progressbar", { name: "Progres sesi latihan" });
   const total = Number(await progress.getAttribute("aria-valuemax"));
   expect(total).toBeGreaterThan(0);
-  const hasDevelopmentAudio = question.audioSegments.some((segment) => segment.audioSrc?.startsWith("/media/dev/"));
-  await expect(page.getByText(/Placeholder audio development/)).toHaveCount(hasDevelopmentAudio ? 1 : 0);
-  for (const segment of question.audioSegments) {
-    await expect(page.getByRole("img", { name: `Potret ${PEMERAN[segment.speaker].name}` })).toBeVisible();
+  const hasAudio = question.audioSegments.some((segment) => Boolean(segment.audioSrc));
+  await expect(page.getByText(/Placeholder audio development/)).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Putar audio/ })).toHaveCount(hasAudio ? 1 : 0);
+  if (hasAudio) {
+    for (const segment of question.audioSegments) {
+      await expect(page.getByRole("img", { name: `Potret ${PEMERAN[segment.speaker].name}` })).toBeVisible();
+    }
   }
   await expect(page.getByText("Transkrip dan bacaan audio")).toHaveCount(0);
   for (let index = 0; index < total; index += 1) {
     await page.locator('[role="group"][aria-label="Pilihan jawaban"] button').first().click();
     await page.getByRole("button", { name: "Cek jawaban" }).click();
-    if (index === 0) await expect(page.getByText("Transkrip dan bacaan audio")).toBeVisible();
+    if (index === 0) await expect(page.getByText("Transkrip dan bacaan audio")).toHaveCount(hasAudio ? 1 : 0);
     await page.getByRole("button", { name: /Soal berikutnya|Lihat hasil/ }).click();
   }
   await expect(page.getByRole("heading", { name: new RegExp(`dari ${total} benar`) })).toBeVisible();
@@ -173,7 +178,8 @@ test("tombol berikutnya menempel di panel panjang pada 390x844", async ({ page }
   await page.getByRole("button", { name: "Cek jawaban" }).click();
   const panel = page.getByRole("dialog", { name: "Pembahasan" });
   await panel.getByText("Kenapa pilihan lain salah").click();
-  await panel.getByText("Transkrip dan bacaan audio").click();
+  const transcript = panel.getByText("Transkrip dan bacaan audio");
+  if (await transcript.count()) await transcript.click();
   const next = panel.getByRole("button", { name: "Soal berikutnya" });
   await expect(next).toBeVisible();
   const buttonBox = await next.boundingBox();
@@ -199,21 +205,18 @@ test("jawaban bertitik Jepang tidak mendapat titik kedua", async ({ page }) => {
   }
   const correctText = question.choices[question.answerIndex]!.text!;
   expect(correctText).toMatch(/。$/u);
-  await page.locator('[role="group"][aria-label="Pilihan jawaban"] button').first().click();
+  await page.locator('[role="group"][aria-label="Pilihan jawaban"] button').nth((question.answerIndex + 1) % question.choices.length).click();
   await page.getByRole("button", { name: "Cek jawaban" }).click();
   const panel = page.getByRole("dialog", { name: "Pembahasan" });
   await expect(panel).toContainText(`Yang benar ${correctText}`);
   await expect(panel).not.toContainText("。.");
 });
 
-test("footer sambutan sejajar dengan isi pada lebar 1280", async ({ page }) => {
+test("footer panjang tidak tampil pada langkah onboarding", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/");
-  const heading = await page.getByRole("heading", { name: "Nihongoin", exact: true }).boundingBox();
-  const footer = await page.getByText(/Nihongoin tidak terafiliasi dengan Japan Foundation/).boundingBox();
-  expect(heading).not.toBeNull();
-  expect(footer).not.toBeNull();
-  expect(Math.abs(heading!.x - footer!.x)).toBeLessThanOrEqual(1);
+  await expect(page.getByRole("heading", { name: "Nihongoin", exact: true })).toBeVisible();
+  await expect(page.getByText(/Nihongoin tidak terafiliasi dengan Japan Foundation/)).toHaveCount(0);
 });
 
 test("hasil tanpa genkouyoushi memakai hanamaru tinta dan footer sejajar", async ({ page }) => {

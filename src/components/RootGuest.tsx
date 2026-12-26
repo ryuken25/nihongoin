@@ -5,7 +5,6 @@ import { useEffect } from "react";
 
 import { useGuest } from "@/components/GuestProvider";
 import { Onboarding } from "@/components/Onboarding";
-import { SaveStatus } from "@/components/SaveStatus";
 import type { Question } from "@/content/schema";
 
 export function RootGuest({ questions }: { questions: Question[] }) {
@@ -25,7 +24,6 @@ export function RootGuest({ questions }: { questions: Question[] }) {
   return (
     <>
       {storageError ? <p role="alert" className="border-b border-wrong px-4 py-2 text-sm text-wrong">Progres belum bisa disimpan. {storageError}</p> : null}
-      <div className="mx-auto w-full max-w-xl px-4 pt-3"><SaveStatus /></div>
       <Onboarding questions={questions} />
     </>
   );

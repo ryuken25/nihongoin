@@ -39,6 +39,7 @@ describe("migrasi dan progres materi", () => {
     expect(migrated.reviews["soal-lama"]?.dueDate).toBe("2026-01-02");
     expect(migrated.lessonProgress).toEqual({});
     expect(migrated.stamps).toEqual({});
+    expect(migrated.settings.story).toBe(true);
   });
 
   it("menyimpan posisi kartu dan membatasi navigasi di tepi", () => {

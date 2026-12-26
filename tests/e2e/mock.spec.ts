@@ -3,10 +3,10 @@ import { expect, test, type Page } from "@playwright/test";
 import type { Question } from "@/content/schema";
 import { assertSafePreSubmission, scanMockSecretMarkers } from "../../scripts/mock-secret-scan";
 import { mockContent } from "../fixtures/mock-content";
-import { finishFirstPractice, startBasicOnboarding } from "./helpers";
+import { e2eBaseURL, finishFirstPractice, startBasicOnboarding } from "./helpers";
 
 // APIRequestContext tidak menambahkan Origin otomatis seperti fetch di browser.
-test.use({ extraHTTPHeaders: { Origin: "http://127.0.0.1:3100" } });
+test.use({ extraHTTPHeaders: { Origin: e2eBaseURL } });
 
 const questions = (["n5", "jft"] as const).flatMap((exam) => mockContent(exam).questions) as Question[];
 const n5Questions = questions.filter((question) => question.exam === "n5").sort((a, b) => a.order - b.order);
@@ -208,12 +208,12 @@ test("cookie sesi acak httpOnly dan tamu lain tidak bisa membaca sesi", async ({
   expect(firstSession.value).toMatch(/^[A-Za-z0-9_-]{43}$/);
 
   const second = await browser.newContext();
-  await second.request.post("http://127.0.0.1:3100/api/mock/session", { data: { exam: "jft" } });
+  await second.request.post(`${e2eBaseURL}/api/mock/session`, { data: { exam: "jft" } });
   const secondCookies = await second.cookies();
   const secondSession = secondCookies.find((cookie) => cookie.name === "nihongoin_mock_session")!;
   expect(secondSession.value).not.toBe(firstSession.value);
-  await second.addCookies([{ name: firstSession.name, value: firstSession.value, url: "http://127.0.0.1:3100", httpOnly: true, sameSite: "Strict" }]);
-  const stolen = await second.request.get("http://127.0.0.1:3100/api/mock/session");
+  await second.addCookies([{ name: firstSession.name, value: firstSession.value, url: e2eBaseURL, httpOnly: true, sameSite: "Strict" }]);
+  const stolen = await second.request.get(`${e2eBaseURL}/api/mock/session`);
   expect(stolen.status()).toBe(404);
   expect(await stolen.json()).toMatchObject({ code: "SESSION_NOT_FOUND" });
   await second.close();

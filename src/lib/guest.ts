@@ -18,6 +18,7 @@ export type Theme = "light" | "dark";
 export interface SessionAnswer {
   choiceIndex: number;
   correct: boolean;
+  responseOrder?: number[];
 }
 
 export interface PracticeAttempt {
@@ -53,6 +54,12 @@ export interface ActiveSession {
   answers: Record<string, SessionAnswer>;
   startedAt: string;
   firstPractice: boolean;
+  mode?: "random" | "level";
+  lessonId?: string;
+  retryQueuedIds?: string[];
+  retryAnswers?: Record<string, SessionAnswer>;
+  usedReactionIds?: string[];
+  storyReactions?: Record<string, string>;
 }
 
 export interface CompletedSession {
@@ -113,6 +120,7 @@ export interface GuestState {
   settings: {
     furigana: boolean;
     theme: Theme;
+    story: boolean;
   };
   reviews: Record<string, ReviewRecord>;
   lastAnsweredAt: Record<string, string>;
@@ -144,7 +152,7 @@ export function createDefaultGuestState(): GuestState {
       levelCheckAnswers: [],
       suggestedExam: null,
     },
-    settings: { furigana: true, theme: "light" },
+    settings: { furigana: true, theme: "light", story: true },
     reviews: {},
     lastAnsweredAt: {},
     activity: {},

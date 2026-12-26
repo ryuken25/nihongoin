@@ -1,5 +1,9 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 
+import { createDefaultGuestState, type GuestState } from "@/lib/guest";
+
+export const e2eBaseURL = `http://127.0.0.1:${process.env.E2E_PORT ?? 3100}`;
+
 export async function startBasicOnboarding(page: Page) {
   await page.goto("/");
   await page.getByRole("button", { name: "Mulai belajar" }).click();
@@ -25,7 +29,7 @@ export async function finishFirstPractice(page: Page) {
   await expect(page.getByRole("heading", { name: /dari 5 benar/ })).toBeVisible();
 }
 
-async function tabTo(page: Page, locator: Locator) {
+export async function tabTo(page: Page, locator: Locator) {
   for (let index = 0; index < 45; index += 1) {
     if (await locator.evaluate((element) => element === document.activeElement)) {
       return;
@@ -35,7 +39,7 @@ async function tabTo(page: Page, locator: Locator) {
   throw new Error("Elemen tidak dapat dicapai dengan keyboard");
 }
 
-async function activateWithKeyboard(page: Page, locator: Locator) {
+export async function activateWithKeyboard(page: Page, locator: Locator) {
   await tabTo(page, locator);
   await page.keyboard.press("Enter");
 }
@@ -63,5 +67,45 @@ export async function expectNoHorizontalOverflow(page: Page) {
 }
 
 export async function waitForProgressSaved(page: Page) {
-  await expect(page.getByText("Progres tersimpan", { exact: true })).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("data-saving", "false");
+  await expect(page.getByText("Penyimpanan gagal", { exact: true })).toHaveCount(0);
+}
+
+export function completedGuestState(overrides: Partial<GuestState> = {}): GuestState {
+  const base = createDefaultGuestState();
+  return {
+    ...base,
+    ...overrides,
+    onboarding: {
+      ...base.onboarding,
+      step: "complete",
+      targetMinutes: 5,
+      startMode: "basic",
+      ...overrides.onboarding,
+    },
+    settings: { ...base.settings, ...overrides.settings },
+  };
+}
+
+export async function seedCompletedGuest(page: Page, overrides: Partial<GuestState> = {}) {
+  const state = completedGuestState(overrides);
+  await page.goto("/dev/komponen");
+  await page.evaluate(async (guestState) => {
+    const database = await new Promise<IDBDatabase>((resolve, reject) => {
+      const request = indexedDB.open("nihongoin-guest", 2);
+      request.onupgradeneeded = () => {
+        if (!request.result.objectStoreNames.contains("guest")) request.result.createObjectStore("guest");
+      };
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    await new Promise<void>((resolve, reject) => {
+      const transaction = database.transaction("guest", "readwrite");
+      transaction.objectStore("guest").put(guestState, "state");
+      transaction.oncomplete = () => resolve();
+      transaction.onerror = () => reject(transaction.error);
+      transaction.onabort = () => reject(transaction.error);
+    });
+    database.close();
+  }, state);
 }

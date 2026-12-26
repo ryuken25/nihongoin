@@ -2,6 +2,8 @@ import { defineConfig } from "@playwright/test";
 
 // Browser headless dipasang di node_modules proyek agar tidak menulis ke folder luar.
 process.env.PLAYWRIGHT_BROWSERS_PATH ??= "0";
+const port = Number(process.env.E2E_PORT ?? 3100);
+if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error("E2E_PORT harus berupa nomor port yang valid");
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -11,7 +13,7 @@ export default defineConfig({
   retries: 0,
   reporter: [["list"]],
   use: {
-    baseURL: "http://127.0.0.1:3100",
+    baseURL: `http://127.0.0.1:${port}`,
     headless: true,
     trace: "off",
     screenshot: "off",
@@ -24,8 +26,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "npm run dev -- --hostname 127.0.0.1 --port 3100",
-    url: "http://127.0.0.1:3100/dev/komponen",
+    command: `npm run dev -- --hostname 127.0.0.1 --port ${port}`,
+    url: `http://127.0.0.1:${port}/dev/komponen`,
     reuseExistingServer: false,
     timeout: 180000,
     env: {

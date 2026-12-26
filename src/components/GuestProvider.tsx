@@ -67,6 +67,10 @@ export function GuestProvider({ children }: { children: ReactNode }) {
     document.documentElement.dataset.theme = state.settings.theme;
   }, [state.settings.theme]);
 
+  useEffect(() => {
+    document.documentElement.dataset.saving = pendingWrites > 0 ? "true" : "false";
+  }, [pendingWrites]);
+
   const updateGuest = useCallback(
     (updater: (current: GuestState) => GuestState) => {
       const next = updater(stateRef.current);

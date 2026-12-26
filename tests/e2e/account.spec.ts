@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 
-import { finishFirstPractice, startBasicOnboarding, waitForProgressSaved } from "./helpers";
+import { e2eBaseURL, finishFirstPractice, startBasicOnboarding, waitForProgressSaved } from "./helpers";
 
 const email = `playwright-${Date.now()}@example.test`;
 const logFile = path.join(process.cwd(), "test-results", "development-email.log");
@@ -51,7 +51,7 @@ test("login kode development, gabung progres, keluar, dan hapus akun", async ({ 
 
   await loginWithDevelopmentCode(page);
   expect((await page.request.post("/api/mock/session", {
-    headers: { Origin: "http://127.0.0.1:3100" },
+    headers: { Origin: e2eBaseURL },
     data: { exam: "n5" },
   })).ok()).toBe(true);
   await page.getByRole("button", { name: "Hapus akun", exact: true }).click();

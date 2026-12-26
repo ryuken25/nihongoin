@@ -1,5 +1,6 @@
 import { QUESTION_TYPE_META, type ExamId } from "@/config/exams";
 import type { Question } from "@/content/schema";
+import type { ActiveSession } from "@/lib/guest";
 import { isReviewDue, scheduleReview, toLocalDateKey, type ReviewRecord } from "@/lib/review";
 import { shuffleWithSeed } from "@/lib/seeded-random";
 
@@ -252,7 +253,7 @@ function buildSession(
   const candidates = searchSelections(orderedUnits, count, taughtGoal, typeGoal);
   const recent = recentQuestionIds(options.recentSessions ?? []);
   const reviews = options.reviews ?? {};
-  for (const candidate of candidates.slice(0, 100)) {
+  for (const candidate of candidates) {
     const selectedUnits = candidate.unitIndices.map((index) => orderedUnits[index]!);
     const questions = arrangeUnits(selectedUnits, options.seed);
     if (!questions || hasTypeRunOverTwo(questions)) continue;
@@ -282,6 +283,25 @@ export function buildRandomSession(options: RandomSessionOptions): SessionPlan |
 
 export function buildLevelSession(options: LevelSessionOptions): SessionPlan | null {
   return buildSession(options, "level", options.lessonId);
+}
+
+export function makeStoryActiveSession(plan: SessionPlan, exam: ExamId): ActiveSession {
+  return {
+    id: `sesi-${plan.seed}`,
+    seed: plan.seed,
+    exam,
+    questionIds: [...plan.questionIds],
+    currentIndex: 0,
+    answers: {},
+    startedAt: new Date().toISOString(),
+    firstPractice: false,
+    mode: plan.mode,
+    ...(plan.lessonId ? { lessonId: plan.lessonId } : {}),
+    retryQueuedIds: [],
+    retryAnswers: {},
+    usedReactionIds: [],
+    storyReactions: {},
+  };
 }
 
 export interface SessionRetryState {

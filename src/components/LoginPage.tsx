@@ -70,7 +70,6 @@ export function LoginPage({ next, oauthError }: { next: string; oauthError: bool
         <label className="flex flex-col gap-2">Alamat email<input required type="email" autoComplete="email" value={email} disabled={busy || codeRequested} onChange={(event) => setEmail(event.target.value)} className="min-h-11 rounded-[10px] border border-line bg-paper px-3" /></label>
         {codeRequested ? <label className="flex flex-col gap-2">Kode 6 angka<input required inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} value={code} disabled={busy} onChange={(event) => setCode(event.target.value.replace(/\D/g, ""))} className="min-h-11 rounded-[10px] border border-line bg-paper px-3 text-xl tracking-[0.3em]" /></label> : null}
         {message ? <p role="status" className="text-sm text-ink/70">{message}</p> : null}
-        {process.env.NODE_ENV !== "production" ? <p className="text-xs text-ink/60">Versi development menulis kode ke log server, bukan mengirim email sungguhan.</p> : null}
         <Button type="submit" disabled={busy}>{busy ? "Memproses…" : codeRequested ? "Masuk dan gabungkan progres" : "Kirim kode"}</Button>
         {codeRequested ? <Button type="button" variant="ghost" disabled={busy} onClick={() => { setCodeRequested(false); setCode(""); setMessage(null); }}>Ganti email</Button> : null}
       </form>

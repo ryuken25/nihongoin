@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 
-import { finishFirstPractice, startBasicOnboarding, waitForProgressSaved } from "./helpers";
+import { e2eBaseURL, finishFirstPractice, startBasicOnboarding, waitForProgressSaved } from "./helpers";
 
 const logFile = path.join(process.cwd(), "test-results", "development-email.log");
 const suffix = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -12,7 +12,7 @@ const email401 = `account-401-${suffix}@example.test`;
 const emailMockA = `mock-a-${suffix}@example.test`;
 const emailMockB = `mock-b-${suffix}@example.test`;
 
-test.use({ extraHTTPHeaders: { Origin: "http://127.0.0.1:3100" } });
+test.use({ extraHTTPHeaders: { Origin: e2eBaseURL } });
 
 async function login(page: Page, email: string) {
   await page.goto("/masuk?next=/aku");
@@ -85,7 +85,7 @@ test("A membuat simulasi, keluar, lalu B tidak bisa membuka sesi A dengan cookie
   await page.context().addCookies(oldCookies.map((cookie) => ({
     name: cookie.name,
     value: cookie.value,
-    url: "http://127.0.0.1:3100",
+    url: e2eBaseURL,
     httpOnly: true,
     sameSite: "Strict",
   })));

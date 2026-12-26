@@ -2,7 +2,9 @@ import { expect, test } from "@playwright/test";
 
 import { finishFirstPractice, startBasicOnboarding } from "./helpers";
 
-test.use({ extraHTTPHeaders: { Origin: "http://127.0.0.1:3101" } });
+const baseURL = `http://127.0.0.1:${Number(process.env.E2E_PORT ?? 3100) + 1}`;
+
+test.use({ extraHTTPHeaders: { Origin: baseURL } });
 
 async function finishOnboarding(page: Parameters<typeof startBasicOnboarding>[0]) {
   await startBasicOnboarding(page);
