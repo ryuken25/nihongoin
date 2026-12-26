@@ -181,15 +181,20 @@ export function MockSession({ simulationAvailable }: { simulationAvailable: bool
     );
   }
 
-  const question = view.questions[view.currentQuestionIndex];
+  const question = view.questions.find(
+    (item) => item.questionIndex === view.currentQuestionIndex,
+  );
   const section = view.sections[view.activeSectionIndex];
   if (!question || !section) return <p role="alert">Data sesi tidak lengkap. Muat ulang halaman.</p>;
-  const sectionIndexes = view.questions.map((item, index) => ({ item, index })).filter((entry) => entry.item.timedSection === section.id).map((entry) => entry.index);
-  const position = sectionIndexes.indexOf(view.currentQuestionIndex);
+  const sectionIndexes = Array.from(
+    { length: section.questionCount },
+    (_, offset) => section.firstQuestionIndex + offset,
+  );
+  const position = view.currentQuestionIndex - section.firstQuestionIndex;
   const selected = view.answers[question.id] ?? null;
   const marked = view.markedQuestionIds.includes(question.id);
   const stimulus = question.stimulusId ? view.stimuli.find((item) => item.id === question.stimulusId) : undefined;
-  const emptyCount = view.questions.length - Object.keys(view.answers).length;
+  const emptyCount = view.unansweredCount;
   const lastSection = view.activeSectionIndex === view.sections.length - 1;
   const isLinearListening = !section.canGoBackward && !section.canSkip;
 
@@ -202,10 +207,14 @@ export function MockSession({ simulationAvailable }: { simulationAvailable: bool
       {error ? <p role="alert" className="rounded-[10px] border border-wrong bg-surface p-3 text-sm text-wrong">{error}</p> : null}
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-ink/70"><span>Blok {view.activeSectionIndex + 1} dari {view.sections.length}</span><span>Soal {position + 1} dari {section.questionCount}</span><span aria-live="polite">{busy ? "Menyimpan di server…" : "Tersimpan di server"}</span></div>
       <nav aria-label="Soal dalam blok" className="flex flex-wrap gap-2">{sectionIndexes.map((index) => {
-        const item = view.questions[index];
-        if (!item) return null;
-        const forbidden = isLinearListening && index !== view.currentQuestionIndex && index !== view.currentQuestionIndex + 1;
-        return <button key={item.id} type="button" aria-label={`Soal ${sectionIndexes.indexOf(index) + 1}${view.markedQuestionIds.includes(item.id) ? ", ditandai" : ""}`} aria-current={index === view.currentQuestionIndex ? "true" : undefined} disabled={busy || forbidden} onClick={() => void act({ type: "navigate", questionIndex: index })} className="relative min-h-11 min-w-11 rounded-[10px] border border-line bg-surface px-3 font-medium disabled:cursor-not-allowed disabled:opacity-40 aria-current:border-action aria-current:bg-action aria-current:text-action-contrast">{sectionIndexes.indexOf(index) + 1}{view.answers[item.id] !== undefined ? <span className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-current" aria-hidden /> : null}{view.markedQuestionIds.includes(item.id) ? <Bookmark aria-hidden className="absolute -right-1 -top-1 bg-surface" size={14} /> : null}</button>;
+        const item = view.questions.find((entry) => entry.questionIndex === index);
+        const nextLinear = isLinearListening && index === view.currentQuestionIndex + 1;
+        const forbidden = isLinearListening
+          ? index !== view.currentQuestionIndex && !nextLinear
+          : !item;
+        const markedItem = item ? view.markedQuestionIds.includes(item.id) : false;
+        const answeredItem = item ? view.answers[item.id] !== undefined : false;
+        return <button key={item?.id ?? `belum-dibuka-${index}`} type="button" aria-label={`Soal ${sectionIndexes.indexOf(index) + 1}${markedItem ? ", ditandai" : ""}`} aria-current={index === view.currentQuestionIndex ? "true" : undefined} disabled={busy || forbidden || (!item && !nextLinear)} onClick={() => void act({ type: "navigate", questionIndex: index })} className="relative min-h-11 min-w-11 rounded-[10px] border border-line bg-surface px-3 font-medium disabled:cursor-not-allowed disabled:opacity-40 aria-current:border-action aria-current:bg-action aria-current:text-action-contrast">{sectionIndexes.indexOf(index) + 1}{answeredItem ? <span className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-current" aria-hidden /> : null}{markedItem ? <Bookmark aria-hidden className="absolute -right-1 -top-1 bg-surface" size={14} /> : null}</button>;
       })}</nav>
       {process.env.NODE_ENV !== "production" ? <p className="text-xs font-medium text-ink/60">Soal draft untuk development</p> : null}
       {stimulus ? <section className="rounded-[10px] border border-line bg-surface p-4"><h2 className="font-display text-lg font-bold" lang="ja">{stimulus.title}</h2><p className="mt-3 leading-8"><Furigana text={stimulus.text} enabled={state.settings.furigana} /></p></section> : null}

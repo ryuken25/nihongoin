@@ -37,7 +37,7 @@ async function choose(page: Page, answerIndex: number | null) {
 test("alur penuh N5 bertahan setelah refresh dan menyimpan riwayat perangkat", async ({ page }) => {
   test.setTimeout(120_000);
   await openMock(page, "n5");
-  const answers = [0, null, 1, 3, 1, 1, 2, 0, 3, 0, 2, 1];
+  const answers = [0, null, 1, 3, 1, 2, 2, 0, 3, 0, 2, 1];
   for (let index = 0; index < answers.length; index += 1) {
     if (index === 0) {
       await page.getByRole("button", { name: "Tandai untuk dilihat lagi" }).click();
@@ -166,6 +166,46 @@ test("cookie sesi acak httpOnly dan tamu lain tidak bisa membaca sesi", async ({
   expect(stolen.status()).toBe(404);
   expect(await stolen.json()).toMatchObject({ code: "SESSION_NOT_FOUND" });
   await second.close();
+});
+
+test("API hanya membuka blok aktif dan menolak aksi listening JFT di luar soal aktif", async ({ page }) => {
+  await openMock(page, "jft");
+  const initial = await (await page.request.get("/api/mock/session")).json() as {
+    questions: Array<{ id: string }>;
+    totalQuestionCount: number;
+  };
+  expect(initial.questions).toHaveLength(3);
+  expect(initial.totalQuestionCount).toBe(12);
+  expect(initial.questions.some((question) => question.id === "mock-jft-draft-004")).toBe(false);
+
+  await page.request.patch("/api/mock/session", { data: { type: "finishSection" } });
+  const listeningResponse = await page.request.patch("/api/mock/session", { data: { type: "finishSection" } });
+  expect(listeningResponse.ok()).toBe(true);
+  const listening = await listeningResponse.json() as {
+    activeSectionIndex: number;
+    questions: Array<{ id: string }>;
+  };
+  expect(listening.activeSectionIndex).toBe(2);
+  expect(listening.questions.map((question) => question.id)).toEqual(["mock-jft-draft-007"]);
+
+  const earlyFinish = await page.request.patch("/api/mock/session", { data: { type: "finishSection" } });
+  expect(earlyFinish.status()).toBe(409);
+  expect(await earlyFinish.json()).toMatchObject({ code: "SECTION_NOT_FINISHED" });
+  for (const action of [
+    { type: "answer", questionId: "mock-jft-draft-008", choiceIndex: 0 },
+    { type: "mark", questionId: "mock-jft-draft-008", marked: true },
+    { type: "playAudio", questionId: "mock-jft-draft-008" },
+  ]) {
+    const response = await page.request.patch("/api/mock/session", { data: action });
+    expect(response.status()).toBe(409);
+    expect(await response.json()).toMatchObject({ code: "QUESTION_NOT_ACTIVE" });
+  }
+
+  const next = await page.request.patch("/api/mock/session", { data: { type: "navigate", questionIndex: 7 } });
+  expect(next.ok()).toBe(true);
+  const nextView = await next.json() as { questions: Array<{ id: string }> };
+  expect(nextView.questions.map((question) => question.id)).toEqual(["mock-jft-draft-007", "mock-jft-draft-008"]);
+  expect(nextView.questions.some((question) => question.id === "mock-jft-draft-009")).toBe(false);
 });
 
 test("struktur simulasi level lain menampilkan Masih disiapkan", async ({ page }) => {

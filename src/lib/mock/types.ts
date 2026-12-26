@@ -42,6 +42,7 @@ export interface PublicMockChoice {
 
 export interface PublicMockQuestion {
   id: string;
+  questionIndex: number;
   type: QuestionType;
   timedSection: string;
   scoringSection: string;
@@ -99,12 +100,15 @@ export interface PublicMockSession {
   serverNow: number;
   activeSectionIndex: number;
   currentQuestionIndex: number;
+  totalQuestionCount: number;
+  unansweredCount: number;
   questions: PublicMockQuestion[];
   stimuli: PublicMockStimulus[];
   sections: Array<MockSectionClock & {
     label: string;
     firstQuestionIndex: number;
     questionCount: number;
+    status: "completed" | "active" | "upcoming";
     canGoBackward: boolean;
     canSkip: boolean;
     canMark: boolean;

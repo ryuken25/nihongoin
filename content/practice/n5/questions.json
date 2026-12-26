@@ -83,12 +83,12 @@
   {
     "id": "n5-draft-010", "exam": "n5", "type": "sentence_ordering", "timedSection": "grammar_reading", "scoringSection": "language_reading", "order": 10,
     "prompt": "私は ＿＿ ＿＿ ★ ＿＿。正しい並びで★に入るものを選んでください。",
-    "choices": [{"text":"妹が"},{"text":"読んでいる"},{"text":"本を"},{"text":"借りました"}], "answerIndex": 1,
-    "translation": "Susun kalimat Saya meminjam buku yang sedang dibaca adik perempuan saya, lalu pilih bagian pada tanda bintang.",
-    "explanation": "Urutan yang wajar hanya 私は妹が読んでいる本を借りました。Bentuk 読んでいる menerangkan 本を, jadi ★ kedua adalah 読んでいる。",
-    "whyWrong": [{"choiceIndex":0,"reason":"妹が adalah pelaku dalam klausa 妹が読んでいる dan berada sebelum ★."},{"choiceIndex":2,"reason":"本を adalah nomina yang diterangkan klausa dan berada setelah 読んでいる."},{"choiceIndex":3,"reason":"借りました adalah predikat utama pada bagian keempat."}],
-    "evidence": "Klausa 妹が読んでいる harus langsung menerangkan 本を, lalu diikuti predikat 借りました。24 permutasi diperiksa dan hanya 0,1,2,3 yang wajar.",
-    "tags": ["susun-kalimat","klausa-relatif"], "difficulty": 2, "version": 1, "status": "draft", "starPosition": 2, "correctOrder": [0,1,2,3],
+    "choices": [{"text":"妹が"},{"text":"読んでいる"},{"text":"本を"},{"text":"借りました"}], "answerIndex": 2,
+    "translation": "Saya meminjam buku yang sedang dibaca adik perempuan saya.",
+    "explanation": "Urutan yang wajar hanya 私は妹が読んでいる本を借りました。Klausa 妹が読んでいる menerangkan 本を, jadi ★ ketiga adalah 本を。",
+    "whyWrong": [{"choiceIndex":0,"reason":"妹が adalah pelaku dalam klausa 妹が読んでいる dan berada di slot pertama, bukan pada ★."},{"choiceIndex":1,"reason":"読んでいる adalah bagian klausa relatif pada slot kedua, bukan pada ★."},{"choiceIndex":3,"reason":"借りました adalah predikat utama pada slot keempat, bukan pada ★."}],
+    "evidence": "Urutan benar 0,1,2,3 menempatkan 本を pada ★ ketiga; kunci 2. Klausa 妹が読んでいる menerangkan 本を dan 24 permutasi sudah diperiksa.",
+    "tags": ["susun-kalimat","klausa-relatif"], "difficulty": 2, "version": 1, "status": "draft", "starPosition": 3, "correctOrder": [0,1,2,3],
     "review": {"method":"Semua 24 permutasi diperiksa terhadap struktur klausa relatif dan predikat utama.","notes":"Hanya urutan 0,1,2,3 yang membentuk kalimat wajar dengan satu makna yang dimaksud.","starOrderChecks":["0,1,2,3:diterima","0,1,3,2:ditolak","0,2,1,3:ditolak","0,2,3,1:ditolak","0,3,1,2:ditolak","0,3,2,1:ditolak","1,0,2,3:ditolak","1,0,3,2:ditolak","1,2,0,3:ditolak","1,2,3,0:ditolak","1,3,0,2:ditolak","1,3,2,0:ditolak","2,0,1,3:ditolak","2,0,3,1:ditolak","2,1,0,3:ditolak","2,1,3,0:ditolak","2,3,0,1:ditolak","2,3,1,0:ditolak","3,0,1,2:ditolak","3,0,2,1:ditolak","3,1,0,2:ditolak","3,1,2,0:ditolak","3,2,0,1:ditolak","3,2,1,0:ditolak"]}
   },
   {

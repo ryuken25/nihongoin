@@ -1,9 +1,22 @@
 export interface SentenceOrderingData {
+  prompt: string;
   choices: readonly unknown[];
   answerIndex: number;
   starPosition: number;
   correctOrder: number[];
   review?: { starOrderChecks?: string[] };
+}
+
+/**
+ * Baca slot pada kalimat pertama. ★ adalah salah satu slot, bukan slot tambahan.
+ * Contoh: ＿＿ ＿＿ ★ ＿＿ menghasilkan posisi 3.
+ */
+export function starPositionFromPrompt(prompt: string): number | null {
+  const firstSentence = prompt.split("。")[0] ?? prompt;
+  const slots = firstSentence.match(/＿＿|_{2,}|★/gu);
+  if (!slots) return null;
+  const starIndex = slots.indexOf("★");
+  return starIndex < 0 ? null : starIndex + 1;
 }
 
 export function enumerateOrderings(length: number): number[][] {
@@ -23,6 +36,14 @@ export function enumerateOrderings(length: number): number[][] {
 export function checkSentenceOrdering(question: SentenceOrderingData): string[] {
   const issues: string[] = [];
   const permutations = enumerateOrderings(question.choices.length);
+  const promptStarPosition = starPositionFromPrompt(question.prompt);
+  if (promptStarPosition === null) {
+    issues.push("Prompt harus memuat satu ★ di antara slot jawaban");
+  } else if (question.starPosition !== promptStarPosition) {
+    issues.push(
+      `starPosition ${question.starPosition} tidak cocok dengan posisi ★ ${promptStarPosition} pada prompt`,
+    );
+  }
   const expectedOrder = question.correctOrder.join(",");
   const isPermutation = permutations.some(
     (order) => order.join(",") === expectedOrder,
@@ -30,8 +51,11 @@ export function checkSentenceOrdering(question: SentenceOrderingData): string[] 
   if (!isPermutation) {
     issues.push("correctOrder harus memuat setiap indeks pilihan tepat satu kali");
   }
-  if (question.correctOrder[question.starPosition - 1] !== question.answerIndex) {
-    issues.push("answerIndex tidak cocok dengan posisi bintang pada correctOrder");
+  if (
+    promptStarPosition !== null &&
+    question.correctOrder[promptStarPosition - 1] !== question.answerIndex
+  ) {
+    issues.push("answerIndex tidak cocok dengan posisi ★ pada prompt dan correctOrder");
   }
 
   const expectedChecks = new Set(

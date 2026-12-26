@@ -132,6 +132,67 @@ describe("sesi simulasi server dengan jam palsu", () => {
     expectCode(await action(store, next, data, { type: "answer", questionId: data.questions[6]!.id, choiceIndex: 0 }).catch((error: unknown) => error), "BACKWARD_FORBIDDEN");
   });
 
+  it("menolak finishSection listening JFT sebelum soal terakhir dengan 409", async () => {
+    const { store, session, data } = await makeSession("jft");
+    const listening = await moveToSection(store, session, data, 2);
+    const error = await action(store, listening, data, { type: "finishSection" }).catch((cause: unknown) => cause);
+    expectCode(error, "SECTION_NOT_FINISHED");
+    expect((error as MockRuleError).status).toBe(409);
+    expect((await store.get(session.id))?.activeSectionIndex).toBe(2);
+  });
+
+  it("mengizinkan finishSection listening JFT dari soal terakhir", async () => {
+    const { store, session, data } = await makeSession("jft");
+    let current = await moveToSection(store, session, data, 2);
+    current = await action(store, current, data, { type: "navigate", questionIndex: 7 });
+    current = await action(store, current, data, { type: "navigate", questionIndex: 8 });
+    current = await action(store, current, data, { type: "finishSection" });
+    expect(current.activeSectionIndex).toBe(3);
+  });
+
+  it("hanya mengizinkan jawaban, tanda, dan audio pada soal listening JFT aktif", async () => {
+    const { store, session, data } = await makeSession("jft");
+    const listening = await moveToSection(store, session, data, 2);
+    const nextId = data.questions[7]!.id;
+    expectCode(await action(store, listening, data, { type: "answer", questionId: nextId, choiceIndex: 0 }).catch((error: unknown) => error), "QUESTION_NOT_ACTIVE");
+    expectCode(await action(store, listening, data, { type: "mark", questionId: nextId, marked: true }).catch((error: unknown) => error), "QUESTION_NOT_ACTIVE");
+    expectCode(await action(store, listening, data, { type: "playAudio", questionId: nextId }).catch((error: unknown) => error), "QUESTION_NOT_ACTIVE");
+    expect((await store.get(session.id))?.answers[nextId]).toBeUndefined();
+    expect((await store.get(session.id))?.audioPlays[nextId]).toBeUndefined();
+  });
+
+  it("tetap mengizinkan jawaban soal berikutnya pada N5", async () => {
+    const { store, session, data } = await makeSession();
+    const nextId = data.questions[1]!.id;
+    const answered = await action(store, session, data, { type: "answer", questionId: nextId, choiceIndex: 0 });
+    expect(answered.answers[nextId]?.choiceIndex).toBe(0);
+  });
+
+  it("hanya memproyeksikan soal dan stimulus blok aktif sebelum dikumpulkan", async () => {
+    const { store, session, data } = await makeSession();
+    const initial = toPublicMockSession(session, data, START);
+    expect(initial.questions.map((question) => question.id)).toEqual(data.questions.slice(0, 4).map((question) => question.id));
+    expect(initial.questions.some((question) => question.id === data.questions[4]!.id)).toBe(false);
+    expect(initial.sections.map((section) => section.status)).toEqual(["active", "upcoming", "upcoming"]);
+    const next = await action(store, session, data, { type: "finishSection" });
+    const grammar = toPublicMockSession(next, data, START + 1000);
+    expect(grammar.questions.map((question) => question.id)).toEqual(data.questions.slice(4, 8).map((question) => question.id));
+    expect(grammar.stimuli.map((stimulus) => stimulus.id)).toEqual(["mock-n5-stim-ren", "mock-n5-stim-jadwal"]);
+    expect(grammar.unansweredCount).toBe(12);
+  });
+
+  it("tidak mengirim isi soal listening JFT yang belum dibuka", async () => {
+    const { store, session, data } = await makeSession("jft");
+    let current = await moveToSection(store, session, data, 2);
+    let view = toPublicMockSession(current, data, START);
+    expect(view.questions.map((question) => question.id)).toEqual([data.questions[6]!.id]);
+    expect(view.unansweredCount).toBe(12);
+    current = await action(store, current, data, { type: "navigate", questionIndex: 7 });
+    view = toPublicMockSession(current, data, START + 1000);
+    expect(view.questions.map((question) => question.id)).toEqual([data.questions[6]!.id, data.questions[7]!.id]);
+    expect(view.questions.some((question) => question.id === data.questions[8]!.id)).toBe(false);
+  });
+
   it("menolak putaran audio ketiga dan tetap mencatat dua putaran", async () => {
     const { store, session, data } = await makeSession("jft");
     const listening = await moveToSection(store, session, data, 2);

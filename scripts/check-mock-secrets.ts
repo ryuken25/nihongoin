@@ -42,6 +42,7 @@ const markerGroups: Array<[string, string]> = [
   ["kunci", allMarkers.keys[0]!],
   ["pembahasan", allMarkers.explanations[0]!],
   ["transkrip", allMarkers.transcripts[0]!],
+  ["urutan benar", allMarkers.orders[0]!],
 ];
 for (const [kind, marker] of markerGroups) {
   if (scanMockSecretMarkers(`kebocoran sengaja ${marker}`, questions).length === 0) {
@@ -53,4 +54,4 @@ if (leaks.length) {
   console.error(leaks.join("\n"));
   process.exit(1);
 }
-console.log(`Bundle client bersih dari penanda kunci, pembahasan, dan transkrip (${clientFiles.length} file); 3 mutasi bocor terdeteksi.`);
+console.log(`Bundle client bersih dari penanda kunci, pembahasan, transkrip, dan urutan benar (${clientFiles.length} file); 4 mutasi bocor terdeteksi.`);

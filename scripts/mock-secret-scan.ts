@@ -1,18 +1,27 @@
 import type { Question } from "@/content/schema";
 
-export type SecretQuestion = Pick<Question, "id" | "evidence" | "explanation" | "audioSegments">;
+export type SecretQuestion = Pick<
+  Question,
+  "id" | "evidence" | "explanation" | "audioSegments"
+> & { correctOrder?: number[] };
 
 export interface MockSecretMarkers {
   keys: string[];
   explanations: string[];
   transcripts: string[];
+  orders: string[];
 }
 
 export function mockSecretMarkers(questions: SecretQuestion[]): MockSecretMarkers {
   return {
     keys: questions.map((question) => question.evidence.split(":")[0]!.trim()),
-    explanations: questions.map((question) => question.explanation.split(":")[0]!.trim()),
+    explanations: questions.map((question) => question.explanation.trim()),
     transcripts: questions.flatMap((question) => question.audioSegments.map((segment) => segment.script.split(" ")[0]!.trim())),
+    orders: questions.flatMap((question) =>
+      question.correctOrder
+        ? [question.correctOrder.join(","), question.correctOrder.join(", ")]
+        : [],
+    ),
   };
 }
 
@@ -25,6 +34,7 @@ const FORBIDDEN_FIELDS = new Set([
   "answerIndex",
   "correctIndex",
   "correctOrder",
+  "starOrderChecks",
   "translation",
   "explanation",
   "whyWrong",

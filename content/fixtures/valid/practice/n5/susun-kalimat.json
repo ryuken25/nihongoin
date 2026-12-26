@@ -10,7 +10,7 @@
   "timedSection": "grammar_reading",
   "scoringSection": "language_reading",
   "order": 4,
-  "prompt": "ことばを{正|ただ}しい{順|じゅん}に{並|なら}べます。★ に{入|はい}るものはどれですか。",
+  "prompt": "私は ★ ＿＿ ＿＿ ＿＿。正しい並びで★に入るものを選んでください。",
   "choices": [
     {
       "text": "兄が"

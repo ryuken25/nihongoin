@@ -39,7 +39,10 @@ function makeQuestion(type: QuestionType): Record<string, unknown> {
     scoringSection,
     ...(meta.requiresStimulus ? { stimulusId: "stim-uji" } : {}),
     order: 1,
-    prompt: "{毎朝|まいあさ}、水を飲みます。",
+    prompt:
+      type === "sentence_ordering"
+        ? "私は ★ ＿＿ ＿＿ ＿＿。正しい並びで★に入るものを選んでください。"
+        : "{毎朝|まいあさ}、水を飲みます。",
     choices: [
       { text: "pilihan satu" },
       { text: "pilihan dua" },

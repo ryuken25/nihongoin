@@ -131,9 +131,10 @@ function settle(
   return changed;
 }
 
-function publicQuestion(question: Question): PublicMockQuestion {
+function publicQuestion(question: Question, questionIndex: number): PublicMockQuestion {
   return {
     id: question.id,
+    questionIndex,
     type: question.type,
     timedSection: question.timedSection,
     scoringSection: question.scoringSection,
@@ -174,10 +175,10 @@ function scoreParts(
 function buildResult(session: MockSessionRecord, content: MockContent): MockResult | null {
   if (session.status !== "submitted" || session.submittedAt === null) return null;
   const questions = questionFor(session, content);
-  const reviews = questions.map((question): MockResultReview => {
+  const reviews = questions.map((question, questionIndex): MockResultReview => {
     const answer = session.answers[question.id];
     return {
-      question: publicQuestion(question),
+      question: publicQuestion(question, questionIndex),
       selectedIndex: answer?.choiceIndex ?? null,
       correctIndex: question.answerIndex,
       correct: answer?.choiceIndex === question.answerIndex,
@@ -215,9 +216,24 @@ export function toPublicMockSession(
   serverNow: number,
 ): PublicMockSession {
   const questions = questionFor(session, content);
-  const stimulusIds = new Set(questions.map((question) => question.stimulusId).filter(Boolean));
+  const activeSection = timedSections[session.exam][session.activeSectionIndex];
+  const visibleEntries = questions
+    .map((question, questionIndex) => ({ question, questionIndex }))
+    .filter(({ question, questionIndex }) => {
+      if (session.status === "submitted") return true;
+      if (question.timedSection !== activeSection?.id) return false;
+      const linearListening =
+        activeSection?.canGoBackward === false && activeSection.canSkip === false;
+      return !linearListening || questionIndex <= session.currentQuestionIndex;
+    });
+  const visibleIds = new Set(visibleEntries.map(({ question }) => question.id));
+  const stimulusIds = new Set(
+    visibleEntries.map(({ question }) => question.stimulusId).filter(Boolean),
+  );
   const answers = Object.fromEntries(
-    Object.entries(session.answers).map(([id, answer]) => [id, answer.choiceIndex]),
+    Object.entries(session.answers)
+      .filter(([id]) => visibleIds.has(id))
+      .map(([id, answer]) => [id, answer.choiceIndex]),
   );
   return {
     sessionId: session.id,
@@ -228,7 +244,11 @@ export function toPublicMockSession(
     serverNow,
     activeSectionIndex: session.activeSectionIndex,
     currentQuestionIndex: session.currentQuestionIndex,
-    questions: questions.map(publicQuestion),
+    totalQuestionCount: questions.length,
+    unansweredCount: questions.filter((question) => !session.answers[question.id]).length,
+    questions: visibleEntries.map(({ question, questionIndex }) =>
+      publicQuestion(question, questionIndex),
+    ),
     stimuli: content.stimuli
       .filter((stimulus) => stimulusIds.has(stimulus.id))
       .map((stimulus) => ({ id: stimulus.id, ...(stimulus.title ? { title: stimulus.title } : {}), text: stimulus.text })),
@@ -245,6 +265,12 @@ export function toPublicMockSession(
         deadlineAt: clock?.deadlineAt ?? null,
         firstQuestionIndex: indexes[0] ?? 0,
         questionCount: indexes.length,
+        status:
+          session.status === "submitted" || sectionIndex < session.activeSectionIndex
+            ? "completed"
+            : sectionIndex === session.activeSectionIndex
+              ? "active"
+              : "upcoming",
         canGoBackward: section.canGoBackward ?? true,
         canSkip: section.canSkip ?? true,
         canMark: section.canMark ?? true,
@@ -252,8 +278,10 @@ export function toPublicMockSession(
       };
     }),
     answers,
-    markedQuestionIds: [...session.markedQuestionIds],
-    audioPlays: { ...session.audioPlays },
+    markedQuestionIds: session.markedQuestionIds.filter((id) => visibleIds.has(id)),
+    audioPlays: Object.fromEntries(
+      Object.entries(session.audioPlays).filter(([id]) => visibleIds.has(id)),
+    ),
     result: buildResult(session, content),
   };
 }
@@ -331,6 +359,7 @@ export async function applyMockAction(
   const activeSectionId = section.id;
   const canGoBackward = section.canGoBackward ?? true;
   const canSkip = section.canSkip ?? true;
+  const linearListening = !canGoBackward && !canSkip;
 
   function requireQuestion(questionId: string): { question: Question; index: number } {
     const index = questions.findIndex((item) => item.id === questionId);
@@ -350,10 +379,20 @@ export async function applyMockAction(
     }
   }
 
+  function requireActiveForLinear(index: number) {
+    if (linearListening && index !== session.currentQuestionIndex) {
+      throw new MockRuleError(
+        "QUESTION_NOT_ACTIVE",
+        "Pada blok ini hanya soal yang sedang aktif yang bisa diubah",
+      );
+    }
+  }
+
   switch (action.type) {
     case "answer": {
       const { question, index } = requireQuestion(action.questionId);
       checkLinearAccess(index);
+      requireActiveForLinear(index);
       if (!Number.isInteger(action.choiceIndex) || !question.choices[action.choiceIndex]) {
         throw new MockRuleError("CHOICE_INVALID", "Pilihan jawaban tidak valid", 400);
       }
@@ -378,11 +417,25 @@ export async function applyMockAction(
       if (session.activeSectionIndex >= session.sections.length - 1) {
         throw new MockRuleError("SUBMIT_REQUIRED", "Blok terakhir harus dikumpulkan");
       }
+      if (linearListening) {
+        const lastQuestionIndex = questions.reduce(
+          (last, question, index) =>
+            question.timedSection === activeSectionId ? index : last,
+          -1,
+        );
+        if (session.currentQuestionIndex !== lastQuestionIndex) {
+          throw new MockRuleError(
+            "SECTION_NOT_FINISHED",
+            "Selesaikan soal mendengar terakhir sebelum pindah blok",
+          );
+        }
+      }
       startSection(session, content, session.activeSectionIndex + 1, now);
       break;
     }
     case "mark": {
-      const { question } = requireQuestion(action.questionId);
+      const { question, index } = requireQuestion(action.questionId);
+      requireActiveForLinear(index);
       if (section.canMark === false) {
         throw new MockRuleError("MARK_FORBIDDEN", "Blok ini tidak mengizinkan penanda");
       }
@@ -393,7 +446,8 @@ export async function applyMockAction(
       break;
     }
     case "playAudio": {
-      const { question } = requireQuestion(action.questionId);
+      const { question, index } = requireQuestion(action.questionId);
+      requireActiveForLinear(index);
       if (question.audioSegments.length === 0) {
         throw new MockRuleError("AUDIO_NOT_FOUND", "Soal ini tidak punya audio", 400);
       }

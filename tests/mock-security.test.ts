@@ -13,6 +13,10 @@ const questions = (["n5", "jft"] as const).flatMap((exam) => {
 }) as Question[];
 
 describe("proyeksi rahasia simulasi", () => {
+  it("tidak memakai awalan internal pada pembahasan yang terlihat pengguna", () => {
+    expect(questions.every((question) => !/^Pembahasan unik mock /u.test(question.explanation))).toBe(true);
+  });
+
   it("membentuk respons awal hanya dari kolom yang diizinkan", async () => {
     const examQuestions = questions.filter((question) => question.exam === "n5");
     const session = await createMockSession(new MemoryMockSessionStore(), { questions: examQuestions, stimuli: [] }, "n5", "owner", "session", 0);
@@ -20,6 +24,7 @@ describe("proyeksi rahasia simulasi", () => {
     expect(() => assertSafePreSubmission(view, questions)).not.toThrow();
     expect(view.questions[0]).toEqual({
       id: "mock-n5-draft-001",
+      questionIndex: 0,
       type: "kanji_reading",
       timedSection: "vocabulary",
       scoringSection: "language_reading",
@@ -29,6 +34,9 @@ describe("proyeksi rahasia simulasi", () => {
       audio: null,
     });
     expect(view.result).toBeNull();
+    expect(view.questions).toHaveLength(4);
+    expect(view.totalQuestionCount).toBe(12);
+    expect(view.unansweredCount).toBe(12);
   });
 
   it("terbukti gagal jika kunci sengaja dibocorkan", () => {
@@ -37,7 +45,7 @@ describe("proyeksi rahasia simulasi", () => {
   });
 
   it("terbukti gagal jika pembahasan sengaja dibocorkan", () => {
-    expect(() => assertSafePreSubmission({ leak: questions[0]!.explanation }, questions)).toThrow(/Pembahasan unik mock/);
+    expect(() => assertSafePreSubmission({ leak: questions[0]!.explanation }, questions)).toThrow(/図書館 dibaca/);
     expect(() => assertSafePreSubmission({ explanation: "bocor" }, questions)).toThrow(/field:explanation/);
   });
 
@@ -45,6 +53,15 @@ describe("proyeksi rahasia simulasi", () => {
     const audio = questions.find((question) => question.audioSegments.length)!;
     expect(() => assertSafePreSubmission({ leak: audio.audioSegments[0]!.script }, questions)).toThrow(/TRANSKRIP_UNIK/);
     expect(() => assertSafePreSubmission({ audioSegments: audio.audioSegments }, questions)).toThrow(/audioSegments/);
+  });
+
+  it("terbukti gagal jika urutan benar sengaja dibocorkan", () => {
+    const ordered = questions.find((question) => question.type === "sentence_ordering");
+    if (!ordered || ordered.type !== "sentence_ordering") {
+      throw new Error("Soal susun kalimat tidak ditemukan");
+    }
+    expect(() => assertSafePreSubmission({ correctOrder: ordered.correctOrder }, questions)).toThrow(/correctOrder/);
+    expect(scanMockSecretMarkers(JSON.stringify({ correctOrder: ordered.correctOrder }), questions)).toContain("0,1,2,3");
   });
 
   it("mendeteksi ketiga jenis penanda pada HTML atau bundle mentah", () => {
