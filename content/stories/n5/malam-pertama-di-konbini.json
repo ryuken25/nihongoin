@@ -17,7 +17,7 @@
       "id": "benar-tanaka-onigiri-selamat",
       "outcome": "correct",
       "speaker": "tanaka",
-      "text": "「はい、どうぞ。」",
+      "text": "はい、どうぞ。",
       "translation": "Silakan. Onigirinya selamat."
     },
     {
@@ -30,7 +30,7 @@
       "id": "benar-tanaka-bagus",
       "outcome": "correct",
       "speaker": "tanaka",
-      "text": "「いいですね。」",
+      "text": "いいですね。",
       "translation": "Bagus."
     },
     {
@@ -49,7 +49,7 @@
       "id": "belum-tanaka-tidak-apa",
       "outcome": "incorrect",
       "speaker": "tanaka",
-      "text": "「だいじょうぶですよ。」",
+      "text": "だいじょうぶですよ。",
       "translation": "Tidak apa-apa."
     },
     {

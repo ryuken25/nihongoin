@@ -91,12 +91,12 @@ describe("cerita konbini", () => {
     );
     expect(story.reactions.map((reaction) => [reaction.speaker, reaction.text, reaction.translation ?? ""])).toEqual([
       ["raka", "Nah, aku juga mau jawab itu. Untung kamu duluan.", ""],
-      ["tanaka", "「はい、どうぞ。」", "Silakan. Onigirinya selamat."],
+      ["tanaka", "はい、どうぞ。", "Silakan. Onigirinya selamat."],
       ["raka", "Aku catat ya. Di tangan. Bukunya ketinggalan.", ""],
-      ["tanaka", "「いいですね。」", "Bagus."],
+      ["tanaka", "いいですね。", "Bagus."],
       ["raka", "Kasirnya senyum. Kayaknya kita aman.", ""],
       ["raka", "Tenang, tadi aku bilang selamat pagi. Ini jam sembilan malam.", ""],
-      ["tanaka", "「だいじょうぶですよ。」", "Tidak apa-apa."],
+      ["tanaka", "だいじょうぶですよ。", "Tidak apa-apa."],
       ["raka", "Aku kira juga itu. Yuk lihat pembahasannya.", ""],
       ["raka", "Yang ini kita ulang nanti, sekalian aku hafalin.", ""],
     ]);
