@@ -12,6 +12,7 @@ export function PracticeAudio({ segments }: { segments: AudioSegment[] }) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [plays, setPlays] = useState(0);
   const audioSrc = segments.find((segment) => segment.audioSrc)?.audioSrc;
+  const speakers = [...new Set(segments.map((segment) => segment.speaker))];
   const placeholder = process.env.NODE_ENV !== "production" && audioSrc?.startsWith("/media/dev/");
 
   async function play() {
@@ -24,9 +25,9 @@ export function PracticeAudio({ segments }: { segments: AudioSegment[] }) {
   return (
     <div className="rounded-[10px] border border-line bg-surface p-4">
       <div className="flex flex-wrap gap-3">
-        {segments.map((segment, index) => {
-          const person = PEMERAN[segment.speaker];
-          return <div key={`${segment.speaker}-${index}`} className="flex items-center gap-2"><SpeakerPortrait id={segment.speaker} /><div><p className="text-sm font-medium">{person.name}</p><p className="text-xs text-ink/65">{person.role}</p></div></div>;
+        {speakers.map((speaker) => {
+          const person = PEMERAN[speaker];
+          return <div key={speaker} className="flex items-center gap-2"><SpeakerPortrait id={speaker} /><div><p className="text-sm font-medium">{person.name}</p><p className="text-xs text-ink/65">{person.role}</p></div></div>;
         })}
       </div>
       {audioSrc ? <audio ref={audioRef} src={audioSrc} preload="auto" className="hidden" aria-hidden="true" /> : null}

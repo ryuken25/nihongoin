@@ -47,28 +47,32 @@
     ],
     "difficulty": 2,
     "version": 3,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
         "speaker": "aoi",
         "reading": "あした、びょういんへいきますね。はちじのバスがありますよ。",
-        "script": "{明日|あした}、{病院|びょういん}へ{行|い}きますね。{八時|はちじ}のバスがありますよ。"
+        "script": "{明日|あした}、{病院|びょういん}へ{行|い}きますね。{八時|はちじ}のバスがありますよ。",
+        "audioSrc": "/media/n5/n5-draft-018.mp3"
       },
       {
         "speaker": "raka",
         "reading": "びょういんはくじからです。はちじははやいです。くじのバスにのります。",
-        "script": "{病院|びょういん}は{九時|くじ}からです。{八時|はちじ}は{早|はや}いです。{九時|くじ}のバスに{乗|の}ります。"
+        "script": "{病院|びょういん}は{九時|くじ}からです。{八時|はちじ}は{早|はや}いです。{九時|くじ}のバスに{乗|の}ります。",
+        "audioSrc": "/media/n5/n5-draft-018.mp3"
       },
       {
         "speaker": "aoi",
         "reading": "くじのバスはありません。はちじはんとくじはんのバスがあります。",
-        "script": "{九時|くじ}のバスはありません。{八時半|はちじはん}と{九時半|くじはん}のバスがあります。"
+        "script": "{九時|くじ}のバスはありません。{八時半|はちじはん}と{九時半|くじはん}のバスがあります。",
+        "audioSrc": "/media/n5/n5-draft-018.mp3"
       },
       {
         "speaker": "raka",
         "reading": "じゃ、はちじはんのバスにのります。",
-        "script": "じゃ、{八時半|はちじはん}のバスに{乗|の}ります。"
+        "script": "じゃ、{八時半|はちじはん}のバスに{乗|の}ります。",
+        "audioSrc": "/media/n5/n5-draft-018.mp3"
       }
     ],
     "review": {
@@ -125,28 +129,32 @@
     ],
     "difficulty": 2,
     "version": 1,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
-        "speaker": "hana",
+        "speaker": "aoi",
         "reading": "にいさん、かばんはどこですか。つくえのうえにありますか。",
-        "script": "{兄|にい}さん、かばんはどこですか。{机|つくえ}の{上|うえ}にありますか。"
+        "script": "{兄|にい}さん、かばんはどこですか。{机|つくえ}の{上|うえ}にありますか。",
+        "audioSrc": "/media/n5/n5-lsp-001.mp3"
       },
       {
-        "speaker": "yuta",
+        "speaker": "ren",
         "reading": "つくえのうえにはありません。いすのしたをみてください。",
-        "script": "{机|つくえ}の{上|うえ}にはありません。いすの{下|した}を{見|み}てください。"
+        "script": "{机|つくえ}の{上|うえ}にはありません。いすの{下|した}を{見|み}てください。",
+        "audioSrc": "/media/n5/n5-lsp-001.mp3"
       },
       {
-        "speaker": "hana",
+        "speaker": "aoi",
         "reading": "いすのしたにはほんがあります。かばんはベッドのうえですか。",
-        "script": "いすの{下|した}には{本|ほん}があります。かばんはベッドの{上|うえ}ですか。"
+        "script": "いすの{下|した}には{本|ほん}があります。かばんはベッドの{上|うえ}ですか。",
+        "audioSrc": "/media/n5/n5-lsp-001.mp3"
       },
       {
-        "speaker": "yuta",
+        "speaker": "ren",
         "reading": "いいえ、ドアのまえにあります。くつのとなりです。",
-        "script": "いいえ、ドアの{前|まえ}にあります。くつのとなりです。"
+        "script": "いいえ、ドアの{前|まえ}にあります。くつのとなりです。",
+        "audioSrc": "/media/n5/n5-lsp-001.mp3"
       }
     ],
     "review": {
@@ -203,28 +211,32 @@
     ],
     "difficulty": 2,
     "version": 1,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
         "speaker": "yamada",
         "reading": "このくろいボールペンははっぴゃくえんです。あかいのはろっぴゃくえんです。",
-        "script": "この{黒|くろ}いボールペンは{八百円|はっぴゃくえん}です。{赤|あか}いのは{六百円|ろっぴゃくえん}です。"
+        "script": "この{黒|くろ}いボールペンは{八百円|はっぴゃくえん}です。{赤|あか}いのは{六百円|ろっぴゃくえん}です。",
+        "audioSrc": "/media/n5/n5-lsp-002.mp3"
       },
       {
-        "speaker": "sota",
+        "speaker": "ren",
         "reading": "あおいのはいくらですか。",
-        "script": "{青|あお}いのはいくらですか。"
+        "script": "{青|あお}いのはいくらですか。",
+        "audioSrc": "/media/n5/n5-lsp-002.mp3"
       },
       {
         "speaker": "yamada",
         "reading": "きゅうひゃくえんです。しろいのはななひゃくえんです。",
-        "script": "{九百円|きゅうひゃくえん}です。{白|しろ}いのは{七百円|ななひゃくえん}です。"
+        "script": "{九百円|きゅうひゃくえん}です。{白|しろ}いのは{七百円|ななひゃくえん}です。",
+        "audioSrc": "/media/n5/n5-lsp-002.mp3"
       },
       {
-        "speaker": "sota",
+        "speaker": "ren",
         "reading": "じゃ、しろいのをください。",
-        "script": "じゃ、{白|しろ}いのをください。"
+        "script": "じゃ、{白|しろ}いのをください。",
+        "audioSrc": "/media/n5/n5-lsp-002.mp3"
       }
     ],
     "review": {
@@ -281,28 +293,32 @@
     ],
     "difficulty": 2,
     "version": 1,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
         "speaker": "ren",
         "reading": "みさきさん、そのはなはせんせいにあげますか。",
-        "script": "みさきさん、その{花|はな}は{先生|せんせい}にあげますか。"
+        "script": "みさきさん、その{花|はな}は{先生|せんせい}にあげますか。",
+        "audioSrc": "/media/n5/n5-lsp-003.mp3"
       },
       {
         "speaker": "misaki",
         "reading": "いいえ、ははにあげます。",
-        "script": "いいえ、{母|はは}にあげます。"
+        "script": "いいえ、{母|はは}にあげます。",
+        "audioSrc": "/media/n5/n5-lsp-003.mp3"
       },
       {
         "speaker": "ren",
         "reading": "おとうさんへのプレゼントはありませんか。",
-        "script": "お{父|とう}さんへのプレゼントはありませんか。"
+        "script": "お{父|とう}さんへのプレゼントはありませんか。",
+        "audioSrc": "/media/n5/n5-lsp-003.mp3"
       },
       {
         "speaker": "misaki",
         "reading": "ちちにはとけいをあげます。いもうとにはノートをあげます。",
-        "script": "{父|ちち}には{時計|とけい}をあげます。{妹|いもうと}にはノートをあげます。"
+        "script": "{父|ちち}には{時計|とけい}をあげます。{妹|いもうと}にはノートをあげます。",
+        "audioSrc": "/media/n5/n5-lsp-003.mp3"
       }
     ],
     "review": {
@@ -351,13 +367,14 @@
     ],
     "difficulty": 1,
     "version": 2,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
         "speaker": "sato",
         "reading": "もうすこしゆっくりはなしてください。",
-        "script": "もう{少|すこ}しゆっくり{話|はな}してください。"
+        "script": "もう{少|すこ}しゆっくり{話|はな}してください。",
+        "audioSrc": "/media/n5/n5-draft-020.mp3"
       }
     ],
     "review": {
@@ -406,13 +423,14 @@
     ],
     "difficulty": 2,
     "version": 1,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
         "speaker": "tanaka",
         "reading": "ここでしゃしんをとってもいいですか。",
-        "script": "ここで{写真|しゃしん}をとってもいいですか。"
+        "script": "ここで{写真|しゃしん}をとってもいいですか。",
+        "audioSrc": "/media/n5/n5-lqr-001.mp3"
       }
     ],
     "review": {
@@ -461,13 +479,14 @@
     ],
     "difficulty": 1,
     "version": 1,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
         "speaker": "nenek",
         "reading": "いま、いそがしいですか。",
-        "script": "{今|いま}、いそがしいですか。"
+        "script": "{今|いま}、いそがしいですか。",
+        "audioSrc": "/media/n5/n5-lqr-002.mp3"
       }
     ],
     "review": {
@@ -516,13 +535,14 @@
     ],
     "difficulty": 1,
     "version": 1,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
         "speaker": "kakek",
         "reading": "このコートはあなたのですか。",
-        "script": "このコートはあなたのですか。"
+        "script": "このコートはあなたのですか。",
+        "audioSrc": "/media/n5/n5-lqr-003.mp3"
       }
     ],
     "review": {

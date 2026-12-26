@@ -47,38 +47,44 @@
     ],
     "difficulty": 2,
     "version": 4,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
         "speaker": "aoi",
         "reading": "おきゃくさんはじゅうじにきます。ラカさん、つくえのうえのかみをとなりのへやのつくえにおいてください。",
-        "script": "おきゃくさんは{十時|じゅうじ}に{来|き}ます。ラカさん、{机|つくえ}の{上|うえ}の{紙|かみ}をとなりの{部屋|へや}の{机|つくえ}に{置|お}いてください。"
+        "script": "おきゃくさんは{十時|じゅうじ}に{来|き}ます。ラカさん、{机|つくえ}の{上|うえ}の{紙|かみ}をとなりの{部屋|へや}の{机|つくえ}に{置|お}いてください。",
+        "audioSrc": "/media/n5/n5-draft-016.mp3"
       },
       {
         "speaker": "raka",
         "reading": "わかりました。おちゃもつくりましょうか。",
-        "script": "わかりました。お{茶|ちゃ}も{作|つく}りましょうか。"
+        "script": "わかりました。お{茶|ちゃ}も{作|つく}りましょうか。",
+        "audioSrc": "/media/n5/n5-draft-016.mp3"
       },
       {
         "speaker": "aoi",
         "reading": "おちゃはもうつくりました。でも、コップはまだです。",
-        "script": "お{茶|ちゃ}はもう{作|つく}りました。でも、コップはまだです。"
+        "script": "お{茶|ちゃ}はもう{作|つく}りました。でも、コップはまだです。",
+        "audioSrc": "/media/n5/n5-draft-016.mp3"
       },
       {
         "speaker": "raka",
         "reading": "わかりました。まどもあけましょうか。",
-        "script": "わかりました。{窓|まど}も{開|あ}けましょうか。"
+        "script": "わかりました。{窓|まど}も{開|あ}けましょうか。",
+        "audioSrc": "/media/n5/n5-draft-016.mp3"
       },
       {
         "speaker": "aoi",
         "reading": "きょうはさむいですから、あけないでください。わたしはコップをだします。",
-        "script": "{今日|きょう}は{寒|さむ}いですから、{開|あ}けないでください。{私|わたし}はコップを{出|だ}します。"
+        "script": "{今日|きょう}は{寒|さむ}いですから、{開|あ}けないでください。{私|わたし}はコップを{出|だ}します。",
+        "audioSrc": "/media/n5/n5-draft-016.mp3"
       },
       {
         "speaker": "raka",
         "reading": "はい、わたしはこのかみをとなりのへやにおきます。",
-        "script": "はい、{私|わたし}はこの{紙|かみ}をとなりの{部屋|へや}に{置|お}きます。"
+        "script": "はい、{私|わたし}はこの{紙|かみ}をとなりの{部屋|へや}に{置|お}きます。",
+        "audioSrc": "/media/n5/n5-draft-016.mp3"
       }
     ],
     "review": {
@@ -134,38 +140,44 @@
     ],
     "difficulty": 2,
     "version": 4,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
-        "speaker": "hana",
-        "reading": "ばんごはんはカレーです。ゆうたさん、やさいをきってください。",
-        "script": "{晩|ばん}ご{飯|はん}はカレーです。ゆうたさん、{野菜|やさい}を{切|き}ってください。"
+        "speaker": "misaki",
+        "reading": "ばんごはんはカレーです。れんさん、やさいをきってください。",
+        "script": "{晩|ばん}ご{飯|はん}はカレーです。れんさん、{野菜|やさい}を{切|き}ってください。",
+        "audioSrc": "/media/n5/n5-draft-017.mp3"
       },
       {
-        "speaker": "yuta",
+        "speaker": "ren",
         "reading": "わかりました。にくもきりましょうか。",
-        "script": "わかりました。{肉|にく}も{切|き}りましょうか。"
+        "script": "わかりました。{肉|にく}も{切|き}りましょうか。",
+        "audioSrc": "/media/n5/n5-draft-017.mp3"
       },
       {
-        "speaker": "hana",
+        "speaker": "misaki",
         "reading": "にくはもうきりました。あ、たまごをかいにいってください。",
-        "script": "{肉|にく}はもう{切|き}りました。あ、{卵|たまご}を{買|か}いに{行|い}ってください。"
+        "script": "{肉|にく}はもう{切|き}りました。あ、{卵|たまご}を{買|か}いに{行|い}ってください。",
+        "audioSrc": "/media/n5/n5-draft-017.mp3"
       },
       {
-        "speaker": "yuta",
+        "speaker": "ren",
         "reading": "たまごもつかいますか。",
-        "script": "{卵|たまご}も{使|つか}いますか。"
+        "script": "{卵|たまご}も{使|つか}いますか。",
+        "audioSrc": "/media/n5/n5-draft-017.mp3"
       },
       {
-        "speaker": "hana",
+        "speaker": "misaki",
         "reading": "すみません、れいぞうこにありました。かわないでください。ごはんはわたしがつくります。",
-        "script": "すみません、れいぞうこにありました。{買|か}わないでください。ご{飯|はん}は{私|わたし}が{作|つく}ります。"
+        "script": "すみません、れいぞうこにありました。{買|か}わないでください。ご{飯|はん}は{私|わたし}が{作|つく}ります。",
+        "audioSrc": "/media/n5/n5-draft-017.mp3"
       },
       {
-        "speaker": "yuta",
+        "speaker": "ren",
         "reading": "わかりました。たまねぎとにんじんをきりますね。",
-        "script": "わかりました。たまねぎとにんじんを{切|き}りますね。"
+        "script": "わかりました。たまねぎとにんじんを{切|き}りますね。",
+        "audioSrc": "/media/n5/n5-draft-017.mp3"
       }
     ],
     "review": {
@@ -222,38 +234,44 @@
     ],
     "difficulty": 2,
     "version": 3,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
-        "speaker": "tanaka",
+        "speaker": "yamada",
         "reading": "きょうはかんじをべんきょうしました。これからかきましょう。",
-        "script": "{今日|きょう}は{漢字|かんじ}を{勉強|べんきょう}しました。これから{書|か}きましょう。"
+        "script": "{今日|きょう}は{漢字|かんじ}を{勉強|べんきょう}しました。これから{書|か}きましょう。",
+        "audioSrc": "/media/n5/n5-lt-001.mp3"
       },
       {
-        "speaker": "ren",
+        "speaker": "aoi",
         "reading": "せんせい、ほんもよみますか。",
-        "script": "{先生|せんせい}、{本|ほん}も{読|よ}みますか。"
+        "script": "{先生|せんせい}、{本|ほん}も{読|よ}みますか。",
+        "audioSrc": "/media/n5/n5-lt-001.mp3"
       },
       {
-        "speaker": "tanaka",
+        "speaker": "yamada",
         "reading": "ほんはもうよみました。ノートにかんじをごかいかいてください。",
-        "script": "{本|ほん}はもう{読|よ}みました。ノートに{漢字|かんじ}を{五回|ごかい}{書|か}いてください。"
+        "script": "{本|ほん}はもう{読|よ}みました。ノートに{漢字|かんじ}を{五回|ごかい}{書|か}いてください。",
+        "audioSrc": "/media/n5/n5-lt-001.mp3"
       },
       {
-        "speaker": "ren",
+        "speaker": "aoi",
         "reading": "えをみて、にほんごではなしますか。",
-        "script": "{絵|え}を{見|み}て、{日本語|にほんご}で{話|はな}しますか。"
+        "script": "{絵|え}を{見|み}て、{日本語|にほんご}で{話|はな}しますか。",
+        "audioSrc": "/media/n5/n5-lt-001.mp3"
       },
       {
-        "speaker": "tanaka",
+        "speaker": "yamada",
         "reading": "じかんがありませんから、あしたします。しゅくだいはことばのれんしゅうです。いえでかいてください。",
-        "script": "じかんがありませんから、あしたします。しゅくだいは{言葉|ことば}のれんしゅうです。{家|いえ}で{書|か}いてください。"
+        "script": "じかんがありませんから、あしたします。しゅくだいは{言葉|ことば}のれんしゅうです。{家|いえ}で{書|か}いてください。",
+        "audioSrc": "/media/n5/n5-lt-001.mp3"
       },
       {
-        "speaker": "ren",
+        "speaker": "aoi",
         "reading": "わかりました。いまはかんじですね。",
-        "script": "わかりました。{今|いま}は{漢字|かんじ}ですね。"
+        "script": "わかりました。{今|いま}は{漢字|かんじ}ですね。",
+        "audioSrc": "/media/n5/n5-lt-001.mp3"
       }
     ],
     "review": {
@@ -310,38 +328,44 @@
     ],
     "difficulty": 2,
     "version": 3,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
         "speaker": "yamada",
         "reading": "おはようございます。あめでみせのまえがきたないですから、そうじをおねがいします。",
-        "script": "おはようございます。{雨|あめ}で{店|みせ}の{前|まえ}がきたないですから、そうじをお{願|ねが}いします。"
+        "script": "おはようございます。{雨|あめ}で{店|みせ}の{前|まえ}がきたないですから、そうじをお{願|ねが}いします。",
+        "audioSrc": "/media/n5/n5-lt-002.mp3"
       },
       {
-        "speaker": "sota",
+        "speaker": "ren",
         "reading": "はい。はなにもみずをやりますか。",
-        "script": "はい。{花|はな}にも{水|みず}をやりますか。"
+        "script": "はい。{花|はな}にも{水|みず}をやりますか。",
+        "audioSrc": "/media/n5/n5-lt-002.mp3"
       },
       {
         "speaker": "yamada",
         "reading": "いいえ、きょうはあめですから、やらないでください。",
-        "script": "いいえ、{今日|きょう}は{雨|あめ}ですから、やらないでください。"
+        "script": "いいえ、{今日|きょう}は{雨|あめ}ですから、やらないでください。",
+        "audioSrc": "/media/n5/n5-lt-002.mp3"
       },
       {
-        "speaker": "sota",
+        "speaker": "ren",
         "reading": "わかりました。パンもだしましょうか。レジもつかいますか。",
-        "script": "わかりました。パンも{出|だ}しましょうか。レジも{使|つか}いますか。"
+        "script": "わかりました。パンも{出|だ}しましょうか。レジも{使|つか}いますか。",
+        "audioSrc": "/media/n5/n5-lt-002.mp3"
       },
       {
         "speaker": "yamada",
         "reading": "パンはそうじのあとでおねがいします。レジはわたしがします。",
-        "script": "パンはそうじのあとでお{願|ねが}いします。レジは{私|わたし}がします。"
+        "script": "パンはそうじのあとでお{願|ねが}いします。レジは{私|わたし}がします。",
+        "audioSrc": "/media/n5/n5-lt-002.mp3"
       },
       {
-        "speaker": "sota",
+        "speaker": "ren",
         "reading": "わかりました。まずそとへいきます。",
-        "script": "わかりました。まず{外|そと}へ{行|い}きます。"
+        "script": "わかりました。まず{外|そと}へ{行|い}きます。",
+        "audioSrc": "/media/n5/n5-lt-002.mp3"
       }
     ],
     "review": {
@@ -398,38 +422,44 @@
     ],
     "difficulty": 2,
     "version": 3,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
         "speaker": "misaki",
         "reading": "でんしゃはじゅうじはんですね。ジュースをかいませんか。",
-        "script": "{電車|でんしゃ}は{十時半|じゅうじはん}ですね。ジュースを{買|か}いませんか。"
+        "script": "{電車|でんしゃ}は{十時半|じゅうじはん}ですね。ジュースを{買|か}いませんか。",
+        "audioSrc": "/media/n5/n5-lt-003.mp3"
       },
       {
         "speaker": "kakek",
         "reading": "ジュースはわたしがにほんもっています。どうぞ。",
-        "script": "ジュースは{私|わたし}が{二本|にほん}{持|も}っています。どうぞ。"
+        "script": "ジュースは{私|わたし}が{二本|にほん}{持|も}っています。どうぞ。",
+        "audioSrc": "/media/n5/n5-lt-003.mp3"
       },
       {
         "speaker": "misaki",
         "reading": "ありがとうございます。きっぷはもうかいましたか。",
-        "script": "ありがとうございます。きっぷはもう{買|か}いましたか。"
+        "script": "ありがとうございます。きっぷはもう{買|か}いましたか。",
+        "audioSrc": "/media/n5/n5-lt-003.mp3"
       },
       {
         "speaker": "kakek",
         "reading": "はい、ふたりのをかいました。すみません、トイレへいってもいいですか。",
-        "script": "はい、ふたりのを{買|か}いました。すみません、トイレへ{行|い}ってもいいですか。"
+        "script": "はい、ふたりのを{買|か}いました。すみません、トイレへ{行|い}ってもいいですか。",
+        "audioSrc": "/media/n5/n5-lt-003.mp3"
       },
       {
         "speaker": "misaki",
         "reading": "でんしゃはあとじゅっぷんです。あとで、いっしょにホームへいきましょう。",
-        "script": "{電車|でんしゃ}はあと{十分|じゅっぷん}です。あとで、いっしょにホームへ{行|い}きましょう。"
+        "script": "{電車|でんしゃ}はあと{十分|じゅっぷん}です。あとで、いっしょにホームへ{行|い}きましょう。",
+        "audioSrc": "/media/n5/n5-lt-003.mp3"
       },
       {
         "speaker": "kakek",
         "reading": "はい、すぐいってきます。",
-        "script": "はい、すぐ{行|い}ってきます。"
+        "script": "はい、すぐ{行|い}ってきます。",
+        "audioSrc": "/media/n5/n5-lt-003.mp3"
       }
     ],
     "review": {
@@ -478,13 +508,14 @@
     ],
     "difficulty": 1,
     "version": 3,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
-        "speaker": "sato",
+        "speaker": "nenek",
         "reading": "もうがっこうへいきますか。",
-        "script": "もう{学校|がっこう}へ{行|い}きますか。"
+        "script": "もう{学校|がっこう}へ{行|い}きますか。",
+        "audioSrc": "/media/n5/n5-draft-019.mp3"
       }
     ],
     "review": {
@@ -533,13 +564,14 @@
     ],
     "difficulty": 1,
     "version": 2,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
         "speaker": "tanaka",
         "reading": "どうぞ、たべてください。",
-        "script": "どうぞ、{食|た}べてください。"
+        "script": "どうぞ、{食|た}べてください。",
+        "audioSrc": "/media/n5/n5-ls-001.mp3"
       }
     ],
     "review": {
@@ -588,13 +620,14 @@
     ],
     "difficulty": 1,
     "version": 2,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
         "speaker": "narator",
         "reading": "これ、プレゼントです。",
-        "script": "これ、プレゼントです。"
+        "script": "これ、プレゼントです。",
+        "audioSrc": "/media/n5/n5-ls-002.mp3"
       }
     ],
     "review": {
