@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-label="Sepeda">
+  <rect width="160" height="120" fill="#F7F8FA"/>
+  <circle cx="44" cy="78" r="22" fill="none" stroke="#1B2340" stroke-width="3"/>
+  <circle cx="116" cy="78" r="22" fill="none" stroke="#1B2340" stroke-width="3"/>
+  <path d="M44 78l24-34h26l22 34M68 44l18 34H44M92 44l24 34" fill="none" stroke="#2B4C9B" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M60 38h18M110 38h14" stroke="#1B2340" stroke-width="4" stroke-linecap="round"/>
+</svg>

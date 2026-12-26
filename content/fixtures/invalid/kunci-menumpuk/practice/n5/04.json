@@ -1,0 +1,50 @@
+{
+  "choiceMode": "text",
+  "audioSegments": [],
+  "version": 1,
+  "status": "draft",
+  "difficulty": 1,
+  "id": "n5-menumpuk-4",
+  "exam": "n5",
+  "type": "grammar_form",
+  "timedSection": "grammar_reading",
+  "scoringSection": "language_reading",
+  "order": 4,
+  "prompt": "わたしは{毎日|まいにち}、{学校|がっこう}（　）{行|い}きます。",
+  "choices": [
+    {
+      "text": "へ"
+    },
+    {
+      "text": "を"
+    },
+    {
+      "text": "が"
+    },
+    {
+      "text": "で"
+    }
+  ],
+  "answerIndex": 0,
+  "translation": "Aku pergi ke sekolah setiap hari.",
+  "explanation": "Partikel へ dipakai untuk arah tujuan pergi.",
+  "whyWrong": [
+    {
+      "choiceIndex": 1,
+      "reason": "を menandai objek, bukan arah tujuan."
+    },
+    {
+      "choiceIndex": 2,
+      "reason": "が menandai subjek kalimat."
+    },
+    {
+      "choiceIndex": 3,
+      "reason": "で menandai tempat kegiatan, bukan arah."
+    }
+  ],
+  "evidence": "Arah tujuan ditandai partikel へ.",
+  "tags": [
+    "tata-bahasa",
+    "n5"
+  ]
+}

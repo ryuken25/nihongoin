@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root,
+[data-theme="light"] {
+  --c-paper: #f7f8fa;
+  --c-surface: #ffffff;
+  --c-ink: #1b2340;
+  --c-line: #d5dae5;
+  --c-action: #2b4c9b;
+  --c-action-contrast: #ffffff;
+  --c-accent: #f26b3a;
+  --c-correct: #1f7a4d;
+  --c-wrong: #b92f27;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --c-paper: #12172a;
+  --c-surface: #1b2238;
+  --c-ink: #eef1f8;
+  --c-line: #36405f;
+  --c-action: #9db4f5;
+  --c-action-contrast: #12172a;
+  --c-accent: #f26b3a;
+  --c-correct: #5bc793;
+  --c-wrong: #f08a80;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--c-paper);
+  --color-surface: var(--c-surface);
+  --color-ink: var(--c-ink);
+  --color-line: var(--c-line);
+  --color-action: var(--c-action);
+  --color-action-contrast: var(--c-action-contrast);
+  --color-accent: var(--c-accent);
+  --color-correct: var(--c-correct);
+  --color-wrong: var(--c-wrong);
+  --radius-card: 10px;
+  --font-display: var(--font-mplus), "M PLUS Rounded 1c", sans-serif;
+  --font-sans: var(--font-noto), "Noto Sans JP", sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--c-paper);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    background: var(--c-paper);
+    color: var(--c-ink);
+    font-family: var(--font-noto), "Noto Sans JP", sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-mplus), "M PLUS Rounded 1c", sans-serif;
+  }
+
+  ruby {
+    ruby-position: over;
+  }
+}
+
+@keyframes pencil-fill {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.3) rotate(-18deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.answer-bubble-fill {
+  animation: pencil-fill 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .answer-bubble-fill {
+    animation: none;
+  }
+}

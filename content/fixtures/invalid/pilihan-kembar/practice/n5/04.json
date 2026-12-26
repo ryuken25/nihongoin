@@ -1,0 +1,50 @@
+{
+  "choiceMode": "text",
+  "audioSegments": [],
+  "version": 1,
+  "status": "draft",
+  "difficulty": 1,
+  "id": "n5-grammar-004",
+  "exam": "n5",
+  "type": "grammar_form",
+  "timedSection": "grammar_reading",
+  "scoringSection": "language_reading",
+  "order": 4,
+  "prompt": "{明日|あした}、{学校|がっこう}へ（　）。",
+  "choices": [
+    {
+      "text": "行きます"
+    },
+    {
+      "text": "行きます"
+    },
+    {
+      "text": "行く"
+    },
+    {
+      "text": "行った"
+    }
+  ],
+  "answerIndex": 3,
+  "translation": "Aku menonton film bersama teman.",
+  "explanation": "Kejadian yang sudah selesai memakai bentuk lampau 見ました.",
+  "whyWrong": [
+    {
+      "choiceIndex": 0,
+      "reason": "Bentuk 行きます tidak cocok dengan waktu 明日."
+    },
+    {
+      "choiceIndex": 1,
+      "reason": "Pilihan ini isinya sama dengan pilihan pertama."
+    },
+    {
+      "choiceIndex": 2,
+      "reason": "Bentuk kamus 行く tidak cocok untuk kalimat sopan."
+    }
+  ],
+  "evidence": "Kejadian selesai memakai bentuk lampau ました.",
+  "tags": [
+    "tata-bahasa",
+    "n5"
+  ]
+}

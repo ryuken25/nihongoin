@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-label="Pagi hari dengan matahari dan semangkuk nasi">
+  <rect width="160" height="120" fill="#F7F8FA"/>
+  <circle cx="126" cy="28" r="18" fill="#F26B3A"/>
+  <path d="M20 96h120" stroke="#1B2340" stroke-width="3" stroke-linecap="round"/>
+  <path d="M48 70h64c0 18-14 26-32 26s-32-8-32-26Z" fill="#D5DAE5" stroke="#1B2340" stroke-width="3"/>
+  <path d="M58 70c0-10 10-16 22-16s22 6 22 16" fill="#FFFFFF" stroke="#1B2340" stroke-width="3"/>
+  <path d="M66 44c-4-6 4-10 0-16M84 44c-4-6 4-10 0-16" fill="none" stroke="#1B2340" stroke-width="3" stroke-linecap="round"/>
+  <path d="M116 50l12 30" stroke="#2B4C9B" stroke-width="4" stroke-linecap="round"/>
+</svg>

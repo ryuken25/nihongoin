@@ -1,0 +1,54 @@
+{
+  "choiceMode": "image",
+  "audioSegments": [],
+  "version": 1,
+  "status": "draft",
+  "difficulty": 1,
+  "id": "n5-gambar-001",
+  "exam": "n5",
+  "type": "vocabulary_context",
+  "timedSection": "vocabulary",
+  "scoringSection": "language_reading",
+  "order": 5,
+  "prompt": "{毎朝|まいあさ}、ご飯を{食|た}べます。その{絵|え}はどれですか。",
+  "choices": [
+    {
+      "imageSrc": "/media/dev/malam.svg",
+      "imageAlt": "Malam hari dengan bulan dan tempat tidur"
+    },
+    {
+      "imageSrc": "/media/dev/pagi.svg",
+      "imageAlt": "Pagi hari dengan matahari dan semangkuk nasi"
+    },
+    {
+      "imageSrc": "/media/dev/buku.svg",
+      "imageAlt": "Buku terbuka"
+    },
+    {
+      "imageSrc": "/media/dev/sepeda.svg",
+      "imageAlt": "Sepeda"
+    }
+  ],
+  "answerIndex": 1,
+  "translation": "Setiap pagi aku makan nasi. Mana gambar yang cocok?",
+  "explanation": "Gambar matahari dan semangkuk nasi menunjukkan pagi hari saat makan.",
+  "whyWrong": [
+    {
+      "choiceIndex": 0,
+      "reason": "Gambar itu menunjukkan malam hari."
+    },
+    {
+      "choiceIndex": 2,
+      "reason": "Gambar itu buku, bukan makanan."
+    },
+    {
+      "choiceIndex": 3,
+      "reason": "Gambar itu sepeda, bukan makanan."
+    }
+  ],
+  "evidence": "Kata 毎朝 berarti setiap pagi.",
+  "tags": [
+    "kosakata",
+    "n5"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "choiceMode": "text",
+  "audioSegments": [],
+  "version": 1,
+  "status": "draft",
+  "difficulty": 1,
+  "id": "n5-mock-001",
+  "exam": "n5",
+  "type": "grammar_form",
+  "timedSection": "grammar_reading",
+  "scoringSection": "language_reading",
+  "order": 1,
+  "prompt": "{今日|きょう}は{寒|さむ}いです（　）、{窓|まど}を{閉|し}めます。",
+  "choices": [
+    {
+      "text": "から"
+    },
+    {
+      "text": "まで"
+    },
+    {
+      "text": "より"
+    },
+    {
+      "text": "など"
+    }
+  ],
+  "answerIndex": 0,
+  "translation": "Karena hari ini dingin, aku menutup jendela.",
+  "explanation": "から menyatakan sebab.",
+  "whyWrong": [
+    {
+      "choiceIndex": 1,
+      "reason": "まで menandai batas akhir."
+    },
+    {
+      "choiceIndex": 2,
+      "reason": "より dipakai untuk perbandingan."
+    },
+    {
+      "choiceIndex": 3,
+      "reason": "など berarti dan lain-lain."
+    }
+  ],
+  "evidence": "Sebab ditandai partikel から.",
+  "tags": [
+    "tata-bahasa",
+    "n5"
+  ]
+}

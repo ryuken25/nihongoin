@@ -1,0 +1,50 @@
+{
+  "choiceMode": "text",
+  "audioSegments": [],
+  "version": 1,
+  "status": "draft",
+  "difficulty": 2,
+  "id": "n5-mock-002",
+  "exam": "n5",
+  "type": "vocabulary_paraphrase",
+  "timedSection": "vocabulary",
+  "scoringSection": "language_reading",
+  "order": 2,
+  "prompt": "「{静|しず}か}」と{反対|はんたい}の{意味|いみ}のことばはどれですか。",
+  "choices": [
+    {
+      "text": "しずか"
+    },
+    {
+      "text": "にぎやか"
+    },
+    {
+      "text": "きれい"
+    },
+    {
+      "text": "べんり"
+    }
+  ],
+  "answerIndex": 1,
+  "translation": "Kata apa yang berlawanan maknanya dengan 静か?",
+  "explanation": "Lawan kata 静か adalah にぎやか.",
+  "whyWrong": [
+    {
+      "choiceIndex": 0,
+      "reason": "しずか sama artinya, bukan lawan katanya."
+    },
+    {
+      "choiceIndex": 2,
+      "reason": "きれい berarti bersih atau cantik."
+    },
+    {
+      "choiceIndex": 3,
+      "reason": "べんり berarti praktis."
+    }
+  ],
+  "evidence": "Pasangan lawan kata 静か dan にぎやか.",
+  "tags": [
+    "kosakata",
+    "n5"
+  ]
+}

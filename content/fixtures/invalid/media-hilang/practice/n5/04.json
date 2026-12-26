@@ -1,0 +1,54 @@
+{
+  "choiceMode": "image",
+  "audioSegments": [],
+  "version": 1,
+  "status": "draft",
+  "difficulty": 1,
+  "id": "n5-grammar-004",
+  "exam": "n5",
+  "type": "vocabulary_context",
+  "timedSection": "vocabulary",
+  "scoringSection": "language_reading",
+  "order": 4,
+  "prompt": "{毎朝|まいあさ}、ご飯を{食|た}べます。その{絵|え}はどれですか。",
+  "choices": [
+    {
+      "imageSrc": "/media/dev/pagi.svg",
+      "imageAlt": "Pagi hari dengan matahari dan semangkuk nasi"
+    },
+    {
+      "imageSrc": "/media/dev/tidak-ada.svg",
+      "imageAlt": "Gambar yang filenya tidak ada"
+    },
+    {
+      "imageSrc": "/media/dev/buku.svg",
+      "imageAlt": "Buku terbuka"
+    },
+    {
+      "imageSrc": "/media/dev/sepeda.svg",
+      "imageAlt": "Sepeda"
+    }
+  ],
+  "answerIndex": 3,
+  "translation": "Aku menonton film bersama teman.",
+  "explanation": "Kejadian yang sudah selesai memakai bentuk lampau 見ました.",
+  "whyWrong": [
+    {
+      "choiceIndex": 0,
+      "reason": "Gambar pagi menunjukkan kegiatan pagi, bukan jawaban yang diminta."
+    },
+    {
+      "choiceIndex": 1,
+      "reason": "Gambar itu tidak bisa dibuka karena filenya hilang."
+    },
+    {
+      "choiceIndex": 2,
+      "reason": "Gambar buku bukan makanan."
+    }
+  ],
+  "evidence": "Kejadian selesai memakai bentuk lampau ました.",
+  "tags": [
+    "tata-bahasa",
+    "n5"
+  ]
+}

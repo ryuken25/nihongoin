@@ -1,0 +1,50 @@
+{
+  "choiceMode": "text",
+  "audioSegments": [],
+  "version": 1,
+  "status": "draft",
+  "difficulty": 1,
+  "id": "jft-kanji-001",
+  "exam": "jft",
+  "type": "jft_kanji_reading",
+  "timedSection": "total",
+  "scoringSection": "scale",
+  "order": 1,
+  "prompt": "「{入口|いりぐち}」の{読|よ}み{方|かた}はどれですか。",
+  "choices": [
+    {
+      "text": "いりぐち"
+    },
+    {
+      "text": "でぐち"
+    },
+    {
+      "text": "まどぐち"
+    },
+    {
+      "text": "ひじょうぐち"
+    }
+  ],
+  "answerIndex": 0,
+  "translation": "Bagaimana cara membaca 入口?",
+  "explanation": "入口 dibaca いりぐち.",
+  "whyWrong": [
+    {
+      "choiceIndex": 1,
+      "reason": "でぐち adalah bacaan 出口."
+    },
+    {
+      "choiceIndex": 2,
+      "reason": "まどぐち adalah bacaan 窓口."
+    },
+    {
+      "choiceIndex": 3,
+      "reason": "ひじょうぐち adalah bacaan 非常口."
+    }
+  ],
+  "evidence": "Kosakata 入口 punya bacaan いりぐち.",
+  "tags": [
+    "kanji",
+    "jft"
+  ]
+}

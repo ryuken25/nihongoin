@@ -1,0 +1,51 @@
+{
+  "choiceMode": "text",
+  "audioSegments": [],
+  "version": 1,
+  "status": "draft",
+  "difficulty": 2,
+  "id": "n5-susun-001",
+  "exam": "n5",
+  "type": "sentence_ordering",
+  "timedSection": "grammar_reading",
+  "scoringSection": "language_reading",
+  "order": 4,
+  "prompt": "ことばを{正|ただ}しい{順|じゅん}に{並|なら}べます。★ に{入|はい}るものはどれですか。",
+  "choices": [
+    {
+      "text": "行きました"
+    },
+    {
+      "text": "公園へ"
+    },
+    {
+      "text": "友達と"
+    },
+    {
+      "text": "昨日"
+    }
+  ],
+  "answerIndex": 0,
+  "starPosition": 4,
+  "translation": "Kemarin aku pergi ke taman bersama teman.",
+  "explanation": "Urutan kalimatnya 昨日、友達と、公園へ、行きました。 ★ ada di posisi keempat, yaitu 行きました。",
+  "whyWrong": [
+    {
+      "choiceIndex": 1,
+      "reason": "公園へ ada di posisi ketiga."
+    },
+    {
+      "choiceIndex": 2,
+      "reason": "友達と ada di posisi kedua."
+    },
+    {
+      "choiceIndex": 3,
+      "reason": "昨日 ada di posisi pertama."
+    }
+  ],
+  "evidence": "Kata kerja 行きました menutup kalimat dan menempati posisi ★ keempat.",
+  "tags": [
+    "susun-kalimat",
+    "n5"
+  ]
+}

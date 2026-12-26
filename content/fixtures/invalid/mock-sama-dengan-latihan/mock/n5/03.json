@@ -1,0 +1,56 @@
+{
+  "choiceMode": "audioOnly",
+  "audioSegments": [
+    {
+      "speaker": "先生",
+      "script": "図書館で{本|ほん}を{借|か}りるとき、どこへ行きますか。",
+      "audioSrc": "/media/dev/contoh-audio.wav"
+    }
+  ],
+  "version": 1,
+  "status": "draft",
+  "difficulty": 1,
+  "id": "n5-mock-003",
+  "exam": "n5",
+  "type": "listening_task",
+  "timedSection": "listening",
+  "scoringSection": "listening",
+  "order": 3,
+  "prompt": "音声を聞いて、正しいものを選んでください。",
+  "choices": [
+    {
+      "text": "本を買います。"
+    },
+    {
+      "text": "家で読みます。"
+    },
+    {
+      "text": "図書館へ行きます。"
+    },
+    {
+      "text": "友達に返します。"
+    }
+  ],
+  "answerIndex": 2,
+  "translation": "Saat meminjam buku, ke mana orang pergi?",
+  "explanation": "Untuk meminjam buku, orang pergi ke perpustakaan.",
+  "whyWrong": [
+    {
+      "choiceIndex": 0,
+      "reason": "Membeli buku tidak disebut dalam pertanyaan."
+    },
+    {
+      "choiceIndex": 1,
+      "reason": "Membaca di rumah bukan tempat meminjam buku."
+    },
+    {
+      "choiceIndex": 3,
+      "reason": "Mengembalikan buku ke teman tidak sesuai konteks perpustakaan."
+    }
+  ],
+  "evidence": "Pertanyaan menanyakan tempat meminjam buku.",
+  "tags": [
+    "listening",
+    "n5"
+  ]
+}

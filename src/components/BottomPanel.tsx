@@ -1,0 +1,123 @@
+"use client";
+
+import { X } from "lucide-react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
+
+import { cn } from "@/lib/cn";
+
+interface BottomPanelProps {
+  open: boolean;
+  onClose?: () => void;
+  title?: ReactNode;
+  children: ReactNode;
+  inline?: boolean;
+  className?: string;
+}
+
+export function BottomPanel({
+  open,
+  onClose,
+  title,
+  children,
+  inline = false,
+  className,
+}: BottomPanelProps) {
+  const titleId = useId();
+  const panelRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!open || inline) {
+      return;
+    }
+
+    const previous =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    panelRef.current?.focus();
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        onClose?.();
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      previous?.focus();
+    };
+  }, [open, inline, onClose]);
+
+  if (!open) {
+    return null;
+  }
+
+  const header =
+    title || onClose ? (
+      <div className="mb-3 flex items-start justify-between gap-3">
+        {title ? (
+          <h2 id={titleId} className="pt-2 font-display text-lg font-bold text-ink">
+            {title}
+          </h2>
+        ) : (
+          <span />
+        )}
+        {onClose ? (
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Tutup panel"
+            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-[10px] border border-line bg-surface text-ink hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
+          >
+            <X aria-hidden size={20} />
+          </button>
+        ) : null}
+      </div>
+    ) : null;
+
+  if (inline) {
+    return (
+      <section
+        aria-labelledby={title ? titleId : undefined}
+        className={cn(
+          "w-full rounded-[10px] border border-line bg-surface p-4",
+          className,
+        )}
+      >
+        {header}
+        <div className="min-w-0">{children}</div>
+      </section>
+    );
+  }
+
+  return (
+    <div className="fixed inset-0 z-40 flex items-end justify-center">
+      {onClose ? (
+        <button
+          type="button"
+          aria-label="Tutup panel"
+          tabIndex={-1}
+          onClick={onClose}
+          className="absolute inset-0 bg-ink/40"
+        />
+      ) : (
+        <div aria-hidden className="absolute inset-0 bg-ink/40" />
+      )}
+      <section
+        ref={panelRef}
+        tabIndex={-1}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={title ? titleId : undefined}
+        className={cn(
+          "relative max-h-[85dvh] w-full max-w-2xl overflow-y-auto rounded-t-[10px] border border-b-0 border-line bg-surface p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-ink focus:outline-none",
+          className,
+        )}
+      >
+        {header}
+        <div className="min-w-0">{children}</div>
+      </section>
+    </div>
+  );
+}

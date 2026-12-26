@@ -1,0 +1,50 @@
+{
+  "choiceMode": "text",
+  "audioSegments": [],
+  "version": 1,
+  "status": "draft",
+  "difficulty": 1,
+  "id": "n5-grammar-002",
+  "exam": "n5",
+  "type": "grammar_form",
+  "timedSection": "grammar_reading",
+  "scoringSection": "language_reading",
+  "order": 2,
+  "prompt": "{朝|あさ}ごはんを{食|た}べてから、{歯|は}を（　）。",
+  "choices": [
+    {
+      "text": "みがきますか"
+    },
+    {
+      "text": "みがきます"
+    },
+    {
+      "text": "みがいた"
+    },
+    {
+      "text": "みがくです"
+    }
+  ],
+  "answerIndex": 1,
+  "translation": "Setelah makan pagi, aku menyikat gigi.",
+  "explanation": "Kalimat pernyataan rutin memakai bentuk sopan みがきます.",
+  "whyWrong": [
+    {
+      "choiceIndex": 0,
+      "reason": "みがきますか adalah bentuk tanya, sedangkan kalimat ini pernyataan."
+    },
+    {
+      "choiceIndex": 2,
+      "reason": "みがいた bentuk lampau, kegiatan rutin memakai bentuk ます."
+    },
+    {
+      "choiceIndex": 3,
+      "reason": "みがくです tidak sesuai bentuk sopan, bentuk sopannya みがきます."
+    }
+  ],
+  "evidence": "Kegiatan rutin setelah makan pagi memakai bentuk ます biasa.",
+  "tags": [
+    "tata-bahasa",
+    "n5"
+  ]
+}

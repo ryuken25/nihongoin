@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-label="Malam hari dengan bulan dan tempat tidur">
+  <rect width="160" height="120" fill="#12172A"/>
+  <path d="M118 18a20 20 0 1 0 14 28 16 16 0 0 1-14-28Z" fill="#EEF1F8"/>
+  <path d="M24 88h112v16H24z" fill="#36405F"/>
+  <path d="M28 88V64h44c12 0 20 8 20 24" fill="#1B2238" stroke="#EEF1F8" stroke-width="3"/>
+  <rect x="24" y="56" width="28" height="16" rx="8" fill="#EEF1F8"/>
+  <path d="M100 84h28v8h-28z" fill="#9DB4F5"/>
+</svg>

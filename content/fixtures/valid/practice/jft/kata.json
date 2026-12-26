@@ -1,0 +1,50 @@
+{
+  "choiceMode": "text",
+  "audioSegments": [],
+  "version": 1,
+  "status": "draft",
+  "difficulty": 1,
+  "id": "jft-kata-001",
+  "exam": "jft",
+  "type": "jft_word_meaning",
+  "timedSection": "total",
+  "scoringSection": "scale",
+  "order": 2,
+  "prompt": "「{早|はや}い」と{反対|はんたい}の{意味|いみ}のことばはどれですか。",
+  "choices": [
+    {
+      "text": "たかい"
+    },
+    {
+      "text": "おそい"
+    },
+    {
+      "text": "ながい"
+    },
+    {
+      "text": "ちいさい"
+    }
+  ],
+  "answerIndex": 1,
+  "translation": "Kata apa yang berlawanan maknanya dengan 早い?",
+  "explanation": "Lawan kata 早い adalah 遅い yang dibaca おそい.",
+  "whyWrong": [
+    {
+      "choiceIndex": 0,
+      "reason": "たかい berarti mahal atau tinggi."
+    },
+    {
+      "choiceIndex": 2,
+      "reason": "ながい berarti panjang."
+    },
+    {
+      "choiceIndex": 3,
+      "reason": "ちいさい berarti kecil."
+    }
+  ],
+  "evidence": "Pasangan lawan kata 早い dan 遅い.",
+  "tags": [
+    "kosakata",
+    "jft"
+  ]
+}

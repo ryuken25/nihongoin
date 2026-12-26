@@ -1,0 +1,50 @@
+{
+  "choiceMode": "text",
+  "audioSegments": [],
+  "version": 1,
+  "status": "draft",
+  "difficulty": 1,
+  "id": "n5-grammar-003",
+  "exam": "n5",
+  "type": "grammar_form",
+  "timedSection": "grammar_reading",
+  "scoringSection": "language_reading",
+  "order": 3,
+  "prompt": "この{本|ほん}は{私|わたし}（　）です。",
+  "choices": [
+    {
+      "text": "に"
+    },
+    {
+      "text": "へ"
+    },
+    {
+      "text": "の"
+    },
+    {
+      "text": "を"
+    }
+  ],
+  "answerIndex": 2,
+  "translation": "Buku ini milikku.",
+  "explanation": "の menghubungkan pemilik dengan benda.",
+  "whyWrong": [
+    {
+      "choiceIndex": 0,
+      "reason": "に menandai waktu atau tempat."
+    },
+    {
+      "choiceIndex": 1,
+      "reason": "へ menandai arah."
+    },
+    {
+      "choiceIndex": 3,
+      "reason": "を menandai objek."
+    }
+  ],
+  "evidence": "Pemilik ditandai partikel の.",
+  "tags": [
+    "tata-bahasa",
+    "n5"
+  ]
+}

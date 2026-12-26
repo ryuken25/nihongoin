@@ -1,0 +1,50 @@
+{
+  "choiceMode": "text",
+  "audioSegments": [],
+  "version": 1,
+  "status": "draft",
+  "difficulty": 1,
+  "id": "n5-mock-salinan-004",
+  "exam": "n5",
+  "type": "grammar_form",
+  "timedSection": "grammar_reading",
+  "scoringSection": "language_reading",
+  "order": 4,
+  "prompt": "{友達|ともだち}と{映画|えいが}を（　）。",
+  "choices": [
+    {
+      "text": "見ますでした"
+    },
+    {
+      "text": "見ましたか"
+    },
+    {
+      "text": "見ますでしょう"
+    },
+    {
+      "text": "見ました"
+    }
+  ],
+  "answerIndex": 3,
+  "translation": "Aku menonton film bersama teman.",
+  "explanation": "Kejadian yang sudah selesai memakai bentuk lampau 見ました.",
+  "whyWrong": [
+    {
+      "choiceIndex": 0,
+      "reason": "Bentuk ます tidak digabung dengan でした seperti ini."
+    },
+    {
+      "choiceIndex": 1,
+      "reason": "見ましたか adalah bentuk tanya."
+    },
+    {
+      "choiceIndex": 2,
+      "reason": "見ますでしょう menebak kejadian, bukan menceritakan yang selesai."
+    }
+  ],
+  "evidence": "Kejadian selesai memakai bentuk lampau ました.",
+  "tags": [
+    "tata-bahasa",
+    "n5"
+  ]
+}

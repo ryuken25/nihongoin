@@ -1,0 +1,717 @@
+import {
+  existsSync,
+  readFileSync,
+  readdirSync,
+  statSync,
+} from "node:fs";
+import path from "node:path";
+
+import type { ZodError } from "zod";
+
+import {
+  EXAM_IDS,
+  isValidScoringSection,
+  isValidTimedSection,
+  practiceQuotas,
+  type ExamId,
+  type QuestionType,
+} from "@/config/exams";
+import {
+  questionSchema,
+  stimulusSchema,
+  type Question,
+  type Stimulus,
+} from "@/content/schema";
+
+export type IssueCode =
+  | "SKEMA_SALAH"
+  | "ID_GANDA"
+  | "KUNCI_DI_LUAR_RENTANG"
+  | "PILIHAN_KEMBAR"
+  | "PEMBAHASAN_KOSONG"
+  | "MEDIA_HILANG"
+  | "WHYWRONG_TIDAK_LENGKAP"
+  | "KUNCI_MENUMPUK"
+  | "KUOTA_KURANG"
+  | "SIMULASI_SAMA_DENGAN_LATIHAN"
+  | "FURIGANA_TIDAK_VALID"
+  | "REVIEW_TIDAK_LENGKAP"
+  | "BAGIAN_TIDAK_DIKENAL"
+  | "STIMULUS_TIDAK_ADA"
+  | "EXAM_TIDAK_SESUAI"
+  | "FOLDER_TIDAK_DIKENAL"
+  | "FIXTURE_SUITE_GAGAL";
+
+export interface ValidationIssue {
+  code: IssueCode;
+  file?: string;
+  message: string;
+}
+
+type Collection = "practice" | "mock";
+
+interface LoadedQuestion {
+  collection: Collection;
+  folderExam: ExamId;
+  file: string;
+  question: Question;
+}
+
+interface LoadedStimulus {
+  collection: Collection;
+  folderExam: ExamId;
+  file: string;
+  stimulus: Stimulus;
+}
+
+export interface ContentCheckOptions {
+  publicDir: string;
+  requireQuota?: boolean;
+}
+
+export interface ContentCheckResult {
+  issues: ValidationIssue[];
+  counts: {
+    practice: number;
+    mock: number;
+    stimuli: number;
+  };
+}
+
+interface RawDocument {
+  collection: Collection;
+  folderExam: string;
+  file: string;
+  data: unknown;
+}
+
+function toPosix(value: string): string {
+  return value.split(path.sep).join("/");
+}
+
+function relativeFile(rootDir: string, filePath: string): string {
+  return toPosix(path.relative(rootDir, filePath));
+}
+
+function readJsonDocuments(
+  rootDir: string,
+  collection: Collection,
+  issues: ValidationIssue[],
+): RawDocument[] {
+  const collectionDir = path.join(rootDir, collection);
+  if (!existsSync(collectionDir)) {
+    return [];
+  }
+
+  const docs: RawDocument[] = [];
+  const examEntries = readdirSync(collectionDir, { withFileTypes: true }).sort(
+    (a, b) => a.name.localeCompare(b.name),
+  );
+
+  for (const entry of examEntries) {
+    if (!entry.isDirectory()) {
+      continue;
+    }
+    const examDir = path.join(collectionDir, entry.name);
+    const jsonFiles = readdirSync(examDir, { withFileTypes: true })
+      .filter((file) => file.isFile() && file.name.endsWith(".json"))
+      .sort((a, b) => a.name.localeCompare(b.name));
+
+    if (!EXAM_IDS.includes(entry.name as ExamId)) {
+      for (const file of jsonFiles) {
+        issues.push({
+          code: "FOLDER_TIDAK_DIKENAL",
+          file: relativeFile(rootDir, path.join(examDir, file.name)),
+          message: `Folder ujian ${entry.name} tidak dikenal`,
+        });
+      }
+      continue;
+    }
+
+    for (const file of jsonFiles) {
+      const filePath = path.join(examDir, file.name);
+      const displayFile = relativeFile(rootDir, filePath);
+      try {
+        const parsed: unknown = JSON.parse(readFileSync(filePath, "utf8"));
+        const items = Array.isArray(parsed) ? parsed : [parsed];
+        for (const item of items) {
+          docs.push({
+            collection,
+            folderExam: entry.name,
+            file: displayFile,
+            data: item,
+          });
+        }
+      } catch (error) {
+        issues.push({
+          code: "SKEMA_SALAH",
+          file: displayFile,
+          message: `JSON tidak bisa dibaca: ${
+            error instanceof Error ? error.message : String(error)
+          }`,
+        });
+      }
+    }
+  }
+
+  return docs;
+}
+
+function mapSchemaIssues(
+  error: ZodError,
+  file: string,
+): ValidationIssue[] {
+  return error.issues.map((issue) => {
+    const issuePath = issue.path.join(".");
+    const message = `${issuePath ? `${issuePath} ` : ""}${issue.message}`.trim();
+    let code: IssueCode = "SKEMA_SALAH";
+
+    if (issue.path[0] === "explanation") {
+      code = "PEMBAHASAN_KOSONG";
+    } else if (
+      issue.path[0] === "answerIndex" &&
+      issue.message.toLowerCase().includes("rentang")
+    ) {
+      code = "KUNCI_DI_LUAR_RENTANG";
+    } else if (
+      issue.message.toLowerCase().includes("furigana")
+    ) {
+      code = "FURIGANA_TIDAK_VALID";
+    } else if (issue.path[0] === "review") {
+      code = "REVIEW_TIDAK_LENGKAP";
+    }
+
+    return { code, file, message };
+  });
+}
+
+function choiceSignature(question: Question, index: number): string {
+  const choice = question.choices[index];
+  if (!choice) {
+    return "";
+  }
+  if (question.choiceMode === "image") {
+    return (choice.imageSrc ?? choice.text ?? "").trim();
+  }
+  return (choice.text ?? choice.imageSrc ?? "").trim();
+}
+
+function validateQuestionSemantics(
+  item: LoadedQuestion,
+  stimuli: Map<string, LoadedStimulus>,
+  publicDir: string,
+  issues: ValidationIssue[],
+) {
+  const { question, file, folderExam } = item;
+
+  if (question.exam !== folderExam) {
+    issues.push({
+      code: "EXAM_TIDAK_SESUAI",
+      file,
+      message: `exam ${question.exam} tidak sama dengan folder ${folderExam}`,
+    });
+  }
+
+  if (!isValidTimedSection(question.exam, question.timedSection)) {
+    issues.push({
+      code: "BAGIAN_TIDAK_DIKENAL",
+      file,
+      message: `timedSection ${question.timedSection} tidak ada di ${question.exam}`,
+    });
+  }
+
+  if (!isValidScoringSection(question.exam, question.scoringSection)) {
+    issues.push({
+      code: "BAGIAN_TIDAK_DIKENAL",
+      file,
+      message: `scoringSection ${question.scoringSection} tidak ada di ${question.exam}`,
+    });
+  }
+
+  if (question.answerIndex >= question.choices.length) {
+    issues.push({
+      code: "KUNCI_DI_LUAR_RENTANG",
+      file,
+      message: `answerIndex ${question.answerIndex} di luar ${question.choices.length} pilihan`,
+    });
+  }
+
+  const signatures = question.choices.map((_, index) =>
+    choiceSignature(question, index),
+  );
+  if (new Set(signatures).size !== signatures.length) {
+    issues.push({
+      code: "PILIHAN_KEMBAR",
+      file,
+      message: "Ada pilihan jawaban yang isinya sama",
+    });
+  }
+
+  if (question.explanation.trim().length === 0) {
+    issues.push({
+      code: "PEMBAHASAN_KOSONG",
+      file,
+      message: "Pembahasan tidak boleh kosong",
+    });
+  }
+
+  if (question.answerIndex < question.choices.length) {
+    const expectedWrong = question.choices
+      .map((_, index) => index)
+      .filter((index) => index !== question.answerIndex);
+    const seen = new Set<number>();
+    let complete = true;
+
+    for (const entry of question.whyWrong) {
+      if (
+        !expectedWrong.includes(entry.choiceIndex) ||
+        seen.has(entry.choiceIndex) ||
+        entry.reason.trim().length === 0
+      ) {
+        complete = false;
+        break;
+      }
+      seen.add(entry.choiceIndex);
+    }
+
+    if (complete) {
+      complete = expectedWrong.every((index) => seen.has(index));
+    }
+
+    if (!complete) {
+      issues.push({
+        code: "WHYWRONG_TIDAK_LENGKAP",
+        file,
+        message:
+          "whyWrong harus menjelaskan semua pilihan salah, masing-masing satu kali",
+      });
+    }
+  }
+
+  const mediaSources: string[] = [];
+  for (const choice of question.choices) {
+    if (choice.imageSrc) {
+      mediaSources.push(choice.imageSrc);
+    }
+    if (choice.audioSrc) {
+      mediaSources.push(choice.audioSrc);
+    }
+  }
+  for (const segment of question.audioSegments) {
+    if (segment.audioSrc) {
+      mediaSources.push(segment.audioSrc);
+    }
+  }
+
+  const publicRoot = path.resolve(publicDir);
+  for (const src of mediaSources) {
+    const relativeSrc = src.startsWith("/") ? src.slice(1) : src;
+    const resolved = path.resolve(publicRoot, relativeSrc);
+    const insidePublic =
+      resolved === publicRoot || resolved.startsWith(`${publicRoot}${path.sep}`);
+    const exists =
+      insidePublic && existsSync(resolved) && statSync(resolved).isFile();
+    if (!exists) {
+      issues.push({
+        code: "MEDIA_HILANG",
+        file,
+        message: `Media ${src} tidak ditemukan di public`,
+      });
+    }
+  }
+
+  if (question.stimulusId) {
+    const key = `${item.collection}:${question.exam}:${question.stimulusId}`;
+    if (!stimuli.has(key)) {
+      issues.push({
+        code: "STIMULUS_TIDAK_ADA",
+        file,
+        message: `Stimulus ${question.stimulusId} tidak ditemukan`,
+      });
+    }
+  }
+}
+
+function fingerprint(question: Question): string {
+  return JSON.stringify({
+    exam: question.exam,
+    type: question.type,
+    prompt: question.prompt,
+    choices: question.choices.map((choice) => ({
+      text: choice.text ?? null,
+      imageSrc: choice.imageSrc ?? null,
+      imageAlt: choice.imageAlt ?? null,
+      audioSrc: choice.audioSrc ?? null,
+    })),
+    answerIndex: question.answerIndex,
+    audioSegments: question.audioSegments.map((segment) => ({
+      speaker: segment.speaker,
+      script: segment.script,
+    })),
+  });
+}
+
+export function checkPracticeQuotas(
+  questions: Array<Pick<Question, "exam" | "type">>,
+): ValidationIssue[] {
+  const counts = new Map<string, number>();
+  for (const question of questions) {
+    const key = `${question.exam}:${question.type}`;
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+
+  const issues: ValidationIssue[] = [];
+  for (const exam of EXAM_IDS) {
+    const quota = practiceQuotas[exam];
+    for (const [type, required] of Object.entries(quota) as Array<
+      [QuestionType, number | undefined]
+    >) {
+      if (!required) {
+        continue;
+      }
+      const actual = counts.get(`${exam}:${type}`) ?? 0;
+      if (actual < required) {
+        issues.push({
+          code: "KUOTA_KURANG",
+          message: `Kuota ${exam} ${type} kurang: ${actual}/${required}`,
+        });
+      }
+    }
+  }
+  return issues;
+}
+
+export function checkContentRoot(
+  rootDir: string,
+  options: ContentCheckOptions,
+): ContentCheckResult {
+  const issues: ValidationIssue[] = [];
+  const rawPractice = readJsonDocuments(rootDir, "practice", issues);
+  const rawMock = readJsonDocuments(rootDir, "mock", issues);
+  const rawDocs = [...rawPractice, ...rawMock];
+
+  const stimuli = new Map<string, LoadedStimulus>();
+  const questions: LoadedQuestion[] = [];
+
+  for (const doc of rawDocs) {
+    const data = doc.data;
+    const isStimulus =
+      typeof data === "object" &&
+      data !== null &&
+      "kind" in data &&
+      (data as { kind?: unknown }).kind === "stimulus";
+
+    if (isStimulus) {
+      const parsed = stimulusSchema.safeParse(data);
+      if (!parsed.success) {
+        issues.push(...mapSchemaIssues(parsed.error, doc.file));
+        continue;
+      }
+      const stimulus = parsed.data;
+      if (stimulus.exam !== doc.folderExam) {
+        issues.push({
+          code: "EXAM_TIDAK_SESUAI",
+          file: doc.file,
+          message: `exam ${stimulus.exam} tidak sama dengan folder ${doc.folderExam}`,
+        });
+      }
+      const key = `${doc.collection}:${stimulus.exam}:${stimulus.id}`;
+      if (stimuli.has(key)) {
+        issues.push({
+          code: "ID_GANDA",
+          file: doc.file,
+          message: `Id stimulus ${stimulus.id} ganda`,
+        });
+      } else {
+        stimuli.set(key, {
+          collection: doc.collection,
+          folderExam: doc.folderExam as ExamId,
+          file: doc.file,
+          stimulus,
+        });
+      }
+      continue;
+    }
+
+    if (
+      typeof data !== "object" ||
+      data === null ||
+      Array.isArray(data)
+    ) {
+      issues.push({
+        code: "SKEMA_SALAH",
+        file: doc.file,
+        message: "Isi file harus objek soal atau stimulus",
+      });
+      continue;
+    }
+
+    if (!("type" in data)) {
+      const looksLikeStimulus = "text" in data && "kind" in data;
+      if (looksLikeStimulus) {
+        issues.push({
+          code: "SKEMA_SALAH",
+          file: doc.file,
+          message: "kind stimulus tidak dikenali",
+        });
+      } else {
+        issues.push({
+          code: "SKEMA_SALAH",
+          file: doc.file,
+          message: "Soal tidak punya field type",
+        });
+      }
+      continue;
+    }
+
+    const parsed = questionSchema.safeParse(data);
+    if (!parsed.success) {
+      issues.push(...mapSchemaIssues(parsed.error, doc.file));
+      continue;
+    }
+
+    questions.push({
+      collection: doc.collection,
+      folderExam: doc.folderExam as ExamId,
+      file: doc.file,
+      question: parsed.data,
+    });
+  }
+
+  const idSeen = new Map<string, string>();
+  for (const stimulus of stimuli.values()) {
+    const previous = idSeen.get(stimulus.stimulus.id);
+    if (previous) {
+      issues.push({
+        code: "ID_GANDA",
+        file: stimulus.file,
+        message: `Id ${stimulus.stimulus.id} sudah dipakai di ${previous}`,
+      });
+    } else {
+      idSeen.set(stimulus.stimulus.id, stimulus.file);
+    }
+  }
+  for (const item of questions) {
+    const previous = idSeen.get(item.question.id);
+    if (previous) {
+      issues.push({
+        code: "ID_GANDA",
+        file: item.file,
+        message: `Id ${item.question.id} sudah dipakai di ${previous}`,
+      });
+    } else {
+      idSeen.set(item.question.id, item.file);
+    }
+    validateQuestionSemantics(
+      item,
+      stimuli,
+      options.publicDir,
+      issues,
+    );
+  }
+
+  const groups = new Map<string, LoadedQuestion[]>();
+  for (const item of questions) {
+    const key = `${item.collection}:${item.question.exam}`;
+    const group = groups.get(key) ?? [];
+    group.push(item);
+    groups.set(key, group);
+  }
+
+  for (const [key, group] of groups) {
+    const valid = group.filter(
+      (item) => item.question.answerIndex < item.question.choices.length,
+    );
+    if (valid.length === 0) {
+      continue;
+    }
+    const positionCounts = new Map<number, number>();
+    for (const item of valid) {
+      const index = item.question.answerIndex;
+      positionCounts.set(index, (positionCounts.get(index) ?? 0) + 1);
+    }
+    for (const [position, count] of positionCounts) {
+      if (count / valid.length > 0.4) {
+        const [collection, exam] = key.split(":");
+        issues.push({
+          code: "KUNCI_MENUMPUK",
+          message: `Kunci ${collection} ${exam} menumpuk di posisi ${position + 1}: ${count}/${valid.length}`,
+        });
+      }
+    }
+  }
+
+  const practiceFingerprints = new Map<string, string>();
+  for (const item of questions) {
+    if (item.collection !== "practice") {
+      continue;
+    }
+    practiceFingerprints.set(fingerprint(item.question), item.file);
+  }
+  for (const item of questions) {
+    if (item.collection !== "mock") {
+      continue;
+    }
+    const original = practiceFingerprints.get(fingerprint(item.question));
+    if (original) {
+      issues.push({
+        code: "SIMULASI_SAMA_DENGAN_LATIHAN",
+        file: item.file,
+        message: `Soal simulasi sama dengan soal latihan di ${original}`,
+      });
+    }
+  }
+
+  const practiceQuestions = questions
+    .filter((item) => item.collection === "practice")
+    .map((item) => item.question);
+  if (options.requireQuota) {
+    issues.push(...checkPracticeQuotas(practiceQuestions));
+  }
+
+  return {
+    issues,
+    counts: {
+      practice: practiceQuestions.length,
+      mock: questions.filter((item) => item.collection === "mock").length,
+      stimuli: stimuli.size,
+    },
+  };
+}
+
+export interface FixtureSuiteResult {
+  issues: ValidationIssue[];
+  validCases: number;
+  invalidCases: number;
+}
+
+interface FixtureCaseMeta {
+  rule: IssueCode;
+  quota?: boolean;
+  validWithoutQuota?: boolean;
+}
+
+export function runFixtureSuite(
+  fixturesDir: string,
+  publicDir: string,
+): FixtureSuiteResult {
+  const issues: ValidationIssue[] = [];
+  let validCases = 0;
+  let invalidCases = 0;
+
+  const validRoot = path.join(fixturesDir, "valid");
+  if (!existsSync(validRoot)) {
+    issues.push({
+      code: "FIXTURE_SUITE_GAGAL",
+      message: `Folder fixture benar tidak ditemukan: ${validRoot}`,
+    });
+  } else {
+    const result = checkContentRoot(validRoot, {
+      publicDir,
+      requireQuota: false,
+    });
+    if (result.counts.practice === 0) {
+      issues.push({
+        code: "FIXTURE_SUITE_GAGAL",
+        message: "Fixture benar harus punya minimal satu soal latihan",
+      });
+    }
+    for (const issue of result.issues) {
+      issues.push({
+        code: "FIXTURE_SUITE_GAGAL",
+        message: `Fixture benar ditolak (${issue.code}) ${issue.file ?? ""} ${issue.message}`.trim(),
+      });
+    }
+    validCases += 1;
+  }
+
+  const invalidRoot = path.join(fixturesDir, "invalid");
+  if (!existsSync(invalidRoot)) {
+    issues.push({
+      code: "FIXTURE_SUITE_GAGAL",
+      message: `Folder fixture rusak tidak ditemukan: ${invalidRoot}`,
+    });
+    return { issues, validCases, invalidCases };
+  }
+
+  const caseDirs = readdirSync(invalidRoot, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+  for (const entry of caseDirs) {
+    const caseDir = path.join(invalidRoot, entry.name);
+    const metaPath = path.join(caseDir, "case.json");
+    if (!existsSync(metaPath)) {
+      issues.push({
+        code: "FIXTURE_SUITE_GAGAL",
+        message: `Fixture rusak ${entry.name} tidak punya case.json`,
+      });
+      continue;
+    }
+
+    let meta: FixtureCaseMeta;
+    try {
+      meta = JSON.parse(readFileSync(metaPath, "utf8")) as FixtureCaseMeta;
+    } catch {
+      issues.push({
+        code: "FIXTURE_SUITE_GAGAL",
+        message: `case.json fixture ${entry.name} tidak bisa dibaca`,
+      });
+      continue;
+    }
+
+    if (!meta.rule) {
+      issues.push({
+        code: "FIXTURE_SUITE_GAGAL",
+        message: `case.json fixture ${entry.name} tidak punya rule`,
+      });
+      continue;
+    }
+
+    if (meta.quota || meta.validWithoutQuota) {
+      const withoutQuota = checkContentRoot(caseDir, {
+        publicDir,
+        requireQuota: false,
+      });
+      if (withoutQuota.issues.length > 0) {
+        issues.push({
+          code: "FIXTURE_SUITE_GAGAL",
+          message: `Fixture ${entry.name} harus lolos tanpa --quota, tapi: ${withoutQuota.issues
+            .map((issue) => issue.code)
+            .join(", ")}`,
+        });
+      }
+      const withQuota = checkContentRoot(caseDir, {
+        publicDir,
+        requireQuota: true,
+      });
+      if (!withQuota.issues.some((issue) => issue.code === meta.rule)) {
+        issues.push({
+          code: "FIXTURE_SUITE_GAGAL",
+          message: `Fixture ${entry.name} tidak ditolak dengan ${meta.rule}`,
+        });
+      }
+    } else {
+      const result = checkContentRoot(caseDir, {
+        publicDir,
+        requireQuota: false,
+      });
+      if (result.issues.length === 0) {
+        issues.push({
+          code: "FIXTURE_SUITE_GAGAL",
+          message: `Fixture rusak ${entry.name} diterima`,
+        });
+      } else if (!result.issues.some((issue) => issue.code === meta.rule)) {
+        issues.push({
+          code: "FIXTURE_SUITE_GAGAL",
+          message: `Fixture ${entry.name} tidak menghasilkan ${meta.rule}, dapat: ${[
+            ...new Set(result.issues.map((issue) => issue.code)),
+          ].join(", ")}`,
+        });
+      }
+    }
+    invalidCases += 1;
+  }
+
+  return { issues, validCases, invalidCases };
+}

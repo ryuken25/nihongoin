@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-label="Buku terbuka">
+  <rect width="160" height="120" fill="#F7F8FA"/>
+  <path d="M80 34c-14-8-30-8-46 0v54c16-8 32-8 46 0 14-8 30-8 46 0V34c-16-8-32-8-46 0Z" fill="#FFFFFF" stroke="#1B2340" stroke-width="3"/>
+  <path d="M80 34v54" stroke="#1B2340" stroke-width="3"/>
+  <path d="M46 50h20M46 62h20M94 50h20M94 62h20" stroke="#2B4C9B" stroke-width="3" stroke-linecap="round"/>
+</svg>

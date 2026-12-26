@@ -1,0 +1,51 @@
+{
+  "choiceMode": "text",
+  "audioSegments": [],
+  "version": 1,
+  "status": "draft",
+  "difficulty": 2,
+  "id": "n5-bacaan-002",
+  "exam": "n5",
+  "type": "reading_short",
+  "timedSection": "grammar_reading",
+  "scoringSection": "language_reading",
+  "stimulusId": "n5-bacaan-dev-1",
+  "order": 3,
+  "prompt": "{午後|ごご}、何をしましたか。",
+  "choices": [
+    {
+      "text": "{公園|こうえん}で{写真|しゃしん}を{撮|と}りました。"
+    },
+    {
+      "text": "{友達|ともだち}とお{弁当|べんとう}を{食|た}べました。"
+    },
+    {
+      "text": "家で日本語を{勉強|べんきょう}しました。"
+    },
+    {
+      "text": "{学校|がっこう}で{勉強|べんきょう}しました。"
+    }
+  ],
+  "answerIndex": 2,
+  "translation": "Apa yang kamu lakukan sore hari?",
+  "explanation": "Teks menyebut sore belajar bahasa Jepang di rumah.",
+  "whyWrong": [
+    {
+      "choiceIndex": 0,
+      "reason": "Foto diambil pagi hari di taman."
+    },
+    {
+      "choiceIndex": 1,
+      "reason": "Bekal dimakan pagi hari di taman."
+    },
+    {
+      "choiceIndex": 3,
+      "reason": "Teks menyebut belajar di rumah, bukan di sekolah."
+    }
+  ],
+  "evidence": "Teks menyebut 午後は家で日本語を勉強しました.",
+  "tags": [
+    "bacaan",
+    "n5"
+  ]
+}

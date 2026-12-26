@@ -1,0 +1,5 @@
+{
+  "rule": "KUOTA_KURANG",
+  "quota": true,
+  "validWithoutQuota": true
+}

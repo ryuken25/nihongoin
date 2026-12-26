@@ -1,0 +1,50 @@
+{
+  "choiceMode": "text",
+  "audioSegments": [],
+  "version": 1,
+  "status": "draft",
+  "difficulty": 1,
+  "id": "n5-kanji-baca-001",
+  "exam": "n5",
+  "type": "kanji_reading",
+  "timedSection": "vocabulary",
+  "scoringSection": "language_reading",
+  "order": 1,
+  "prompt": "{毎朝|まいあさ}、水を{飲|の}みます。水の{読|よ}み{方|かた}はどれですか。",
+  "choices": [
+    {
+      "text": "みず"
+    },
+    {
+      "text": "かわ"
+    },
+    {
+      "text": "そら"
+    },
+    {
+      "text": "やま"
+    }
+  ],
+  "answerIndex": 0,
+  "translation": "Setiap pagi aku minum air. Bagaimana cara membaca 水?",
+  "explanation": "Kanji 水 dibaca みず dalam kata ini.",
+  "whyWrong": [
+    {
+      "choiceIndex": 1,
+      "reason": "かわ adalah bacaan lain untuk 川 atau 皮, bukan 水."
+    },
+    {
+      "choiceIndex": 2,
+      "reason": "そら ditulis dengan kanji 空."
+    },
+    {
+      "choiceIndex": 3,
+      "reason": "やま ditulis dengan kanji 山."
+    }
+  ],
+  "evidence": "Kosakata dasar 水 dibaca みず.",
+  "tags": [
+    "kanji",
+    "n5"
+  ]
+}

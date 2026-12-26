@@ -1,0 +1,51 @@
+{
+  "choiceMode": "text",
+  "audioSegments": [],
+  "version": 1,
+  "status": "draft",
+  "difficulty": 2,
+  "id": "n5-bacaan-001",
+  "exam": "n5",
+  "type": "reading_short",
+  "timedSection": "grammar_reading",
+  "scoringSection": "language_reading",
+  "stimulusId": "n5-bacaan-dev-1",
+  "order": 2,
+  "prompt": "ミカさんと{一緒|いっしょ}に何をしましたか。",
+  "choices": [
+    {
+      "text": "{公園|こうえん}で{勉強|べんきょう}しました。"
+    },
+    {
+      "text": "{公園|こうえん}でお{弁当|べんとう}を{食|た}べました。"
+    },
+    {
+      "text": "家で{写真|しゃしん}を{撮|と}りました。"
+    },
+    {
+      "text": "{午後|ごご}、{公園|こうえん}へ行きました。"
+    }
+  ],
+  "answerIndex": 1,
+  "translation": "Apa yang kamu lakukan bersama Mika?",
+  "explanation": "Teks menyebut mereka makan bekal di taman.",
+  "whyWrong": [
+    {
+      "choiceIndex": 0,
+      "reason": "Belajar dilakukan di rumah pada sore hari, bukan di taman."
+    },
+    {
+      "choiceIndex": 2,
+      "reason": "Foto diambil di taman pada pagi hari."
+    },
+    {
+      "choiceIndex": 3,
+      "reason": "Taman dikunjungi pagi hari, bukan sore."
+    }
+  ],
+  "evidence": "Teks menyebut 公園でお弁当を食べて.",
+  "tags": [
+    "bacaan",
+    "n5"
+  ]
+}

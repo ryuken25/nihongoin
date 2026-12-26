@@ -1,0 +1,56 @@
+{
+  "choiceMode": "audioOnly",
+  "audioSegments": [
+    {
+      "speaker": "女の人",
+      "script": "{明日|あした}、{一緒|いっしょ}に{図書館|としょかん}へ行きませんか。",
+      "audioSrc": "/media/dev/contoh-audio.wav"
+    }
+  ],
+  "version": 1,
+  "status": "draft",
+  "difficulty": 1,
+  "id": "n5-audio-001",
+  "exam": "n5",
+  "type": "listening_quick_response",
+  "timedSection": "listening",
+  "scoringSection": "listening",
+  "order": 6,
+  "prompt": "音声を聞いて、正しい返事を選んでください。",
+  "choices": [
+    {
+      "text": "すみません、水をください。"
+    },
+    {
+      "text": "はい、明日は雨です。"
+    },
+    {
+      "text": "いいですね。何時に行きますか。"
+    },
+    {
+      "text": "いいえ、図書館ではありません。"
+    }
+  ],
+  "answerIndex": 2,
+  "translation": "Ayo pergi ke perpustakaan bersama besok?",
+  "explanation": "Ajakan 〜ませんか dijawab dengan setuju lalu menanyakan jam.",
+  "whyWrong": [
+    {
+      "choiceIndex": 0,
+      "reason": "Permintaan air tidak nyambung dengan ajakan ke perpustakaan."
+    },
+    {
+      "choiceIndex": 1,
+      "reason": "Hujan adalah topik lain, bukan jawaban ajakan."
+    },
+    {
+      "choiceIndex": 3,
+      "reason": "Kalimat itu menyangkal perpustakaan, padahal ajakannya ke perpustakaan."
+    }
+  ],
+  "evidence": "Ungkapan 〜ませんか adalah ajakan.",
+  "tags": [
+    "listening",
+    "n5"
+  ]
+}
