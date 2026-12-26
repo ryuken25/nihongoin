@@ -14,8 +14,8 @@ export interface PracticeContent {
   stimuli: Stimulus[];
 }
 
-export function loadPracticeContent(exam: ExamId): PracticeContent {
-  const directory = path.join(process.cwd(), "content", "practice", exam);
+export function loadPracticeContent(exam: ExamId, rootDir = process.cwd()): PracticeContent {
+  const directory = path.join(rootDir, "content", "practice", exam);
   let files: string[] = [];
   try {
     files = readdirSync(directory)

@@ -10,6 +10,7 @@ import type { ZodError } from "zod";
 
 import {
   EXAM_IDS,
+  QUESTION_TYPE_META,
   isValidScoringSection,
   isValidTimedSection,
   practiceQuotas,
@@ -45,6 +46,7 @@ export type IssueCode =
   | "PENUTUR_TIDAK_DIKENAL"
   | "PEMERAN_TIDAK_DIIZINKAN"
   | "SUSUN_KALIMAT_TIDAK_VALID"
+  | "AUDIO_BELUM_ADA"
   | "FIXTURE_SUITE_GAGAL";
 
 export interface ValidationIssue {
@@ -72,10 +74,12 @@ interface LoadedStimulus {
 export interface ContentCheckOptions {
   publicDir: string;
   requireQuota?: boolean;
+  exams?: readonly ExamId[];
 }
 
 export interface ContentCheckResult {
   issues: ValidationIssue[];
+  statusCounts: Record<Collection, Record<Question["status"], number>>;
   counts: {
     practice: number;
     mock: number;
@@ -102,6 +106,7 @@ function readJsonDocuments(
   rootDir: string,
   collection: Collection,
   issues: ValidationIssue[],
+  exams?: readonly ExamId[],
 ): RawDocument[] {
   const collectionDir = path.join(rootDir, collection);
   if (!existsSync(collectionDir)) {
@@ -118,6 +123,7 @@ function readJsonDocuments(
       continue;
     }
     const examDir = path.join(collectionDir, entry.name);
+    if (exams && !exams.includes(entry.name as ExamId)) continue;
     const jsonFiles = readdirSync(examDir, { withFileTypes: true })
       .filter((file) => file.isFile() && file.name.endsWith(".json"))
       .sort((a, b) => a.name.localeCompare(b.name));
@@ -304,6 +310,18 @@ function validateQuestionSemantics(
     }
   }
 
+  if (
+    QUESTION_TYPE_META[question.type].listening &&
+    question.status === "ai_checked" &&
+    question.audioSegments.some((segment) => !segment.audioSrc)
+  ) {
+    issues.push({
+      code: "AUDIO_BELUM_ADA",
+      file,
+      message: "Soal mendengar ai_checked wajib punya audioSrc pada setiap segmen",
+    });
+  }
+
   const mediaSources: string[] = [];
   for (const choice of question.choices) {
     if (choice.imageSrc) {
@@ -380,6 +398,7 @@ function fingerprint(question: Question): string {
 
 export function checkPracticeQuotas(
   questions: Array<Pick<Question, "exam" | "type">>,
+  exams: readonly ExamId[] = EXAM_IDS,
 ): ValidationIssue[] {
   const counts = new Map<string, number>();
   for (const question of questions) {
@@ -388,7 +407,7 @@ export function checkPracticeQuotas(
   }
 
   const issues: ValidationIssue[] = [];
-  for (const exam of EXAM_IDS) {
+  for (const exam of exams) {
     const quota = practiceQuotas[exam];
     for (const [type, required] of Object.entries(quota) as Array<
       [QuestionType, number | undefined]
@@ -413,8 +432,8 @@ export function checkContentRoot(
   options: ContentCheckOptions,
 ): ContentCheckResult {
   const issues: ValidationIssue[] = [];
-  const rawPractice = readJsonDocuments(rootDir, "practice", issues);
-  const rawMock = readJsonDocuments(rootDir, "mock", issues);
+  const rawPractice = readJsonDocuments(rootDir, "practice", issues, options.exams);
+  const rawMock = readJsonDocuments(rootDir, "mock", issues, options.exams);
   const rawDocs = [...rawPractice, ...rawMock];
 
   const stimuli = new Map<string, LoadedStimulus>();
@@ -593,11 +612,23 @@ export function checkContentRoot(
     .filter((item) => item.collection === "practice")
     .map((item) => item.question);
   if (options.requireQuota) {
-    issues.push(...checkPracticeQuotas(practiceQuestions));
+    issues.push(...checkPracticeQuotas(practiceQuestions, options.exams));
   }
 
   return {
     issues,
+    statusCounts: {
+      practice: {
+        draft: practiceQuestions.filter((question) => question.status === "draft").length,
+        ai_checked: practiceQuestions.filter((question) => question.status === "ai_checked").length,
+        reviewed: practiceQuestions.filter((question) => question.status === "reviewed").length,
+      },
+      mock: {
+        draft: questions.filter((item) => item.collection === "mock" && item.question.status === "draft").length,
+        ai_checked: questions.filter((item) => item.collection === "mock" && item.question.status === "ai_checked").length,
+        reviewed: questions.filter((item) => item.collection === "mock" && item.question.status === "reviewed").length,
+      },
+    },
     counts: {
       practice: practiceQuestions.length,
       mock: questions.filter((item) => item.collection === "mock").length,

@@ -12,6 +12,9 @@
     "test:e2e": "playwright test",
     "test:secrets": "tsx scripts/check-mock-secrets.ts",
     "content:check": "tsx scripts/content-check.ts",
+    "content:blind": "tsx scripts/content-blind.ts",
+    "content:compare": "tsx scripts/content-compare.ts",
+    "content:naskah": "tsx scripts/content-naskah.ts",
     "db:migrate": "tsx scripts/db-migrate.ts",
     "db:cleanup": "tsx scripts/db-cleanup.ts",
     "test:tracing": "tsx scripts/check-server-tracing.ts"

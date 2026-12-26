@@ -11,8 +11,8 @@ export interface MockContentData {
   stimuli: Stimulus[];
 }
 
-export async function readMockContent(exam: ExamId): Promise<MockContentData> {
-  const dir = path.join(process.cwd(), "content", "mock", exam);
+export async function readMockContent(exam: ExamId, rootDir = process.cwd()): Promise<MockContentData> {
+  const dir = path.join(rootDir, "content", "mock", exam);
   let files: string[];
   try {
     files = (await readdir(dir))

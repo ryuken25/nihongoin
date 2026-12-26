@@ -5,6 +5,23 @@ import {
   runFixtureSuite,
   type ValidationIssue,
 } from "../src/content/checker";
+import { EXAM_IDS, type ExamId } from "../src/config/exams";
+
+function examFilter(): ExamId[] | undefined {
+  const args = process.argv.slice(2);
+  const index = args.indexOf("--exam");
+  const inline = args.find((arg) => arg.startsWith("--exam="));
+  const value = inline?.slice("--exam=".length) ?? (index >= 0 ? args[index + 1] : undefined);
+  if (value === undefined) {
+    if (index >= 0) throw new Error("--exam membutuhkan daftar ujian, misalnya n5,jft");
+    return undefined;
+  }
+  const exams = value.split(",").map((exam) => exam.trim());
+  if (exams.length === 0 || exams.some((exam) => !EXAM_IDS.includes(exam as ExamId))) {
+    throw new Error(`Ujian tidak dikenal. Pilihan: ${EXAM_IDS.join(",")}`);
+  }
+  return [...new Set(exams)] as ExamId[];
+}
 
 function printIssues(label: string, issues: ValidationIssue[]) {
   if (issues.length === 0) {
@@ -24,15 +41,23 @@ function main() {
   const publicDir = path.join(root, "public");
   const fixturesDir = path.join(contentRoot, "fixtures");
   const requireQuota = process.argv.includes("--quota");
+  const exams = examFilter();
 
   const contentResult = checkContentRoot(contentRoot, {
     publicDir,
     requireQuota,
+    exams,
   });
   printIssues(
     `Konten (${contentResult.counts.practice} latihan, ${contentResult.counts.mock} simulasi, ${contentResult.counts.stimuli} stimulus)`,
     contentResult.issues,
   );
+  if (requireQuota) {
+    for (const collection of ["practice", "mock"] as const) {
+      const counts = contentResult.statusCounts[collection];
+      console.log(`Status ${collection}: draft=${counts.draft}, ai_checked=${counts.ai_checked}, reviewed=${counts.reviewed}`);
+    }
+  }
 
   const fixtureResult = runFixtureSuite(fixturesDir, publicDir);
   printIssues(

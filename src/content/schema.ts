@@ -95,6 +95,8 @@ export const whyWrongSchema = z.strictObject({
 });
 
 export const reviewSchema = z.strictObject({
+  writer: z.string().trim().min(1).optional(),
+  checker: z.string().trim().min(1).optional(),
   checkedBy: z.string().trim().min(1).optional(),
   checkedAt: z.string().trim().min(1).optional(),
   checkedVersion: z.number().int().min(1).optional(),
