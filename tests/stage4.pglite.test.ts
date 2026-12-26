@@ -161,9 +161,26 @@ describe("penggabungan identitas Google", () => {
     expect(verified.user.id).toBe(existing.id);
     expect(verified.user.googleSub).toBe("google-verified");
   });
+
+  it("menolak mengganti google_sub yang sudah berbeda pada akun email", async () => {
+    const existing = await upsertEmailUser(database, "google-conflict@example.test", NOW);
+    const first = await googleLogin("google-conflict@example.test", true, "google-first");
+    expect(first.user.id).toBe(existing.id);
+    await expect(googleLogin("google-conflict@example.test", true, "google-second")).rejects.toMatchObject({ code: "OAUTH_ACCOUNT_CONFLICT" });
+    expect((await database.query<{ google_sub: string | null }>("SELECT google_sub FROM users WHERE id = $1", [existing.id]))[0]?.google_sub).toBe("google-first");
+  });
 });
 
 describe("kode email dan batas laju", () => {
+  it("mencatat batas verifikasi per email untuk jendela pendek dan harian", async () => {
+    const sender = new CaptureSender();
+    await requestEmailCode({ database, email: "verify-limits@example.test", ip: "verify-limits-ip", secret: SECRET, sender, now: NOW });
+    await expectHttpCode(verifyEmailCode({ database, email: "verify-limits@example.test", code: "999999", ip: "verify-limits-ip", secret: SECRET, now: NOW + 1000 }), "CODE_INVALID");
+    const buckets = (await database.query<{ bucket: string }>("SELECT DISTINCT bucket FROM rate_limits")).map((row) => row.bucket);
+    expect(buckets).toContain("email-verify-address");
+    expect(buckets).toContain("email-verify-address-daily");
+  });
+
   it("menolak kode kedaluwarsa", async () => {
     const sender = new CaptureSender();
     await requestEmailCode({ database, email: "expired@example.test", ip: "ip-expired", secret: SECRET, sender, now: NOW });

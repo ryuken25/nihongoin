@@ -20,7 +20,9 @@ export async function GET(request: Request) {
   const url = new URL(request.url);
   const jar = await cookies();
   const next = safeInternalPath(jar.get("nihongoin_oauth_next")?.value);
+  let callbackOrigin: string | null = null;
   try {
+    callbackOrigin = new URL(process.env.GOOGLE_REDIRECT_URI!).origin;
     const database = await getDatabase();
     if (!database || !googleAuthenticationConfigured(true)) throw new Error("Login Google belum tersedia");
     const result = await completeGoogleLogin({
@@ -37,12 +39,12 @@ export async function GET(request: Request) {
       nonce: jar.get("nihongoin_oauth_nonce")?.value,
       previousToken: await currentSessionToken(),
     });
-    const response = NextResponse.redirect(new URL(next, request.url));
+    const response = NextResponse.redirect(new URL(next, callbackOrigin));
     setAuthCookie(response, result.token);
     clearOAuthCookies(response);
     return response;
   } catch {
-    const response = NextResponse.redirect(new URL("/masuk?error=google", request.url));
+    const response = NextResponse.redirect(new URL("/masuk?error=google", callbackOrigin ?? url.origin));
     clearOAuthCookies(response);
     return response;
   }

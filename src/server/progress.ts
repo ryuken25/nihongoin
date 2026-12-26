@@ -4,8 +4,14 @@ import { randomUUID } from "node:crypto";
 
 import type { DbClient } from "@/server/db/types";
 import type { UserRecord } from "@/server/auth/accounts";
-import { deriveProgress, type ProgressSyncInput } from "@/lib/progress";
 import type { ExamId } from "@/config/exams";
+import type { SavedQuestionChange } from "@/lib/guest";
+import {
+  deriveProgress,
+  type ProgressAcknowledgement,
+  type ProgressSnapshot,
+  type ProgressSyncInput,
+} from "@/lib/progress";
 
 interface AttemptRow {
   id: string;
@@ -26,7 +32,111 @@ interface SessionRow {
   first_practice: boolean;
 }
 
-export async function readProgress(database: DbClient, userId: string): Promise<ProgressSyncInput> {
+interface SavedRow {
+  question_id: string;
+  deleted_at: string | Date | null;
+  updated_at: string | Date;
+  change_id: string;
+}
+
+export type ProgressWithAcknowledgement = ProgressSnapshot & {
+  acknowledged: ProgressAcknowledgement;
+};
+
+export function mergeProgress(
+  database: DbClient,
+  userId: string,
+  input: ProgressSyncInput,
+): Promise<ProgressWithAcknowledgement>;
+export function mergeProgress(
+  database: DbClient,
+  userId: string,
+  input: ProgressSyncInput,
+  options: { includeSnapshot: boolean },
+): Promise<ProgressWithAcknowledgement | { acknowledged: ProgressAcknowledgement }>;
+export async function mergeProgress(
+  database: DbClient,
+  userId: string,
+  input: ProgressSyncInput,
+  options: { includeSnapshot?: boolean } = {},
+): Promise<ProgressWithAcknowledgement | { acknowledged: ProgressAcknowledgement }> {
+  return database.transaction(async (transaction) => {
+    const acknowledged: ProgressAcknowledgement = {
+      attemptIds: input.attempts.map((attempt) => attempt.id),
+      sessionIds: input.completedSessions.map((session) => session.id),
+      savedQuestionChanges: {},
+    };
+    if (input.attempts.length > 0) {
+      await transaction.query(
+        `INSERT INTO practice_attempts
+         (user_id, id, session_id, question_id, choice_index, correct, answered_at, local_date)
+         SELECT $1, x.id, x."sessionId", x."questionId", x."choiceIndex", x.correct, x."answeredAt", x."localDate"
+         FROM jsonb_to_recordset($2::jsonb) AS x(
+           id text, "sessionId" text, "questionId" text, "choiceIndex" integer,
+           correct boolean, "answeredAt" timestamptz, "localDate" date
+         )
+         ON CONFLICT (user_id, id) DO NOTHING`,
+        [userId, transaction.jsonb(input.attempts)],
+      );
+    }
+    if (input.completedSessions.length > 0) {
+      await transaction.query(
+        `INSERT INTO practice_sessions
+         (user_id, id, exam, total, correct, completed_at, first_practice)
+         SELECT $1, x.id, x.exam, x.total, x.correct, x."completedAt", x."firstPractice"
+         FROM jsonb_to_recordset($2::jsonb) AS x(
+           id text, exam text, total integer, correct integer,
+           "completedAt" timestamptz, "firstPractice" boolean
+         )
+         ON CONFLICT (user_id, id) DO NOTHING`,
+        [userId, transaction.jsonb(input.completedSessions)],
+      );
+    }
+
+    const now = new Date().toISOString();
+    const byQuestion = new Map<string, SavedQuestionChange>();
+    for (const change of input.savedQuestionChanges ?? []) {
+      const previous = byQuestion.get(change.questionId);
+      if (!previous || previous.updatedAt < change.updatedAt || (previous.updatedAt === change.updatedAt && previous.changeId < change.changeId)) {
+        byQuestion.set(change.questionId, change);
+      }
+    }
+    for (const questionId of new Set(input.savedQuestions)) {
+      if (byQuestion.has(questionId)) continue;
+      byQuestion.set(questionId, {
+        questionId,
+        deleted: false,
+        updatedAt: now,
+        changeId: `legacy:${questionId}`,
+      });
+    }
+    const savedChanges = [...byQuestion.values()];
+    for (const change of savedChanges) {
+      acknowledged.savedQuestionChanges[change.questionId] = change.changeId;
+    }
+    if (savedChanges.length > 0) {
+      await transaction.query(
+        `INSERT INTO saved_questions (user_id, question_id, deleted_at, updated_at, change_id)
+         SELECT $1, x."questionId", CASE WHEN x.deleted THEN x."updatedAt" ELSE NULL END,
+           x."updatedAt", x."changeId"
+         FROM jsonb_to_recordset($2::jsonb) AS x(
+           "questionId" text, deleted boolean, "updatedAt" timestamptz, "changeId" text
+         )
+         ON CONFLICT (user_id, question_id) DO UPDATE SET
+           deleted_at = EXCLUDED.deleted_at,
+           updated_at = EXCLUDED.updated_at,
+           change_id = EXCLUDED.change_id
+         WHERE (saved_questions.updated_at, saved_questions.change_id)
+           < (EXCLUDED.updated_at, EXCLUDED.change_id)`,
+        [userId, transaction.jsonb(savedChanges)],
+      );
+    }
+    if (options.includeSnapshot === false) return { acknowledged };
+    return { ...(await readProgress(transaction, userId)), acknowledged };
+  });
+}
+
+export async function readProgress(database: DbClient, userId: string): Promise<ProgressSnapshot> {
   const attempts = await database.query<AttemptRow>(
     `SELECT id, session_id, question_id, choice_index, correct, answered_at, local_date
      FROM practice_attempts WHERE user_id = $1 ORDER BY answered_at, id`,
@@ -37,10 +147,17 @@ export async function readProgress(database: DbClient, userId: string): Promise<
      FROM practice_sessions WHERE user_id = $1 ORDER BY completed_at, id`,
     [userId],
   );
-  const saved = await database.query<{ question_id: string }>(
-    "SELECT question_id FROM saved_questions WHERE user_id = $1 ORDER BY question_id",
+  const saved = await database.query<SavedRow>(
+    `SELECT question_id, deleted_at, updated_at, change_id
+     FROM saved_questions WHERE user_id = $1 ORDER BY question_id`,
     [userId],
   );
+  const savedQuestionChanges = saved.map((row) => ({
+    questionId: row.question_id,
+    deleted: row.deleted_at !== null,
+    updatedAt: new Date(row.updated_at).toISOString(),
+    changeId: row.change_id,
+  }));
   return {
     attempts: attempts.map((row) => ({
       id: row.id,
@@ -59,43 +176,9 @@ export async function readProgress(database: DbClient, userId: string): Promise<
       completedAt: new Date(row.completed_at).toISOString(),
       firstPractice: row.first_practice,
     })),
-    savedQuestions: saved.map((row) => row.question_id),
+    savedQuestions: savedQuestionChanges.filter((change) => !change.deleted).map((change) => change.questionId),
+    savedQuestionChanges,
   };
-}
-
-export async function mergeProgress(
-  database: DbClient,
-  userId: string,
-  input: ProgressSyncInput,
-): Promise<ProgressSyncInput> {
-  return database.transaction(async (transaction) => {
-    for (const attempt of input.attempts) {
-      await transaction.query(
-        `INSERT INTO practice_attempts
-         (user_id, id, session_id, question_id, choice_index, correct, answered_at, local_date)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
-         ON CONFLICT (user_id, id) DO NOTHING`,
-        [userId, attempt.id, attempt.sessionId, attempt.questionId, attempt.choiceIndex, attempt.correct, attempt.answeredAt, attempt.localDate],
-      );
-    }
-    for (const session of input.completedSessions) {
-      await transaction.query(
-        `INSERT INTO practice_sessions
-         (user_id, id, exam, total, correct, completed_at, first_practice)
-         VALUES ($1, $2, $3, $4, $5, $6, $7)
-         ON CONFLICT (user_id, id) DO NOTHING`,
-        [userId, session.id, session.exam, session.total, session.correct, session.completedAt, session.firstPractice],
-      );
-    }
-    for (const questionId of new Set(input.savedQuestions)) {
-      await transaction.query(
-        `INSERT INTO saved_questions (user_id, question_id) VALUES ($1, $2)
-         ON CONFLICT (user_id, question_id) DO NOTHING`,
-        [userId, questionId],
-      );
-    }
-    return readProgress(transaction, userId);
-  });
 }
 
 export async function accountExport(database: DbClient, user: UserRecord) {

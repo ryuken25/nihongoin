@@ -15,6 +15,7 @@ import { PracticeAudio } from "@/components/PracticeAudio";
 import { ProgressBar } from "@/components/ProgressBar";
 import { SaveStatus } from "@/components/SaveStatus";
 import { useGuest } from "@/components/GuestProvider";
+import { changeSavedQuestion } from "@/lib/progress";
 import { QUESTION_TYPE_META } from "@/config/exams";
 import { PEMERAN } from "@/config/pemeran";
 import type { Question, Stimulus } from "@/content/schema";
@@ -229,7 +230,7 @@ export function PracticeSession({ questions, stimuli }: PracticeSessionProps) {
             return <AnswerChoice key={index} marker={String(index + 1)} selected={selected === index} status={status} disabled={checked} onSelect={() => setInteraction({ questionId: question.id, choiceIndex: index, checked: false })}>{choice.imageSrc ? <Image src={choice.imageSrc} alt={choice.imageAlt ?? ""} width={140} height={105} unoptimized className="max-w-full rounded-[10px]" /> : <Furigana text={choice.text ?? ""} enabled={state.settings.furigana} />}</AnswerChoice>;
           })}
         </div>
-        <Button variant="ghost" className="self-start px-2" aria-pressed={saved} onClick={() => updateGuest((current) => ({ ...current, savedQuestions: saved ? current.savedQuestions.filter((id) => id !== question.id) : [...current.savedQuestions, question.id] }))}>{saved ? <BookmarkCheck aria-hidden size={19} /> : <Bookmark aria-hidden size={19} />}{saved ? "Tersimpan" : "Simpan soal"}</Button>
+        <Button variant="ghost" className="self-start px-2" aria-pressed={saved} onClick={() => updateGuest((current) => changeSavedQuestion(current, question.id, saved, new Date().toISOString(), crypto.randomUUID()))}>{saved ? <BookmarkCheck aria-hidden size={19} /> : <Bookmark aria-hidden size={19} />}{saved ? "Tersimpan" : "Simpan soal"}</Button>
       </div>
       {!checked ? <div className="sticky bottom-0 border-t border-line bg-paper py-4 pb-[calc(1rem+env(safe-area-inset-bottom))]"><Button size="lg" className="w-full" disabled={selected === null} onClick={checkAnswer}>Cek jawaban</Button></div> : null}
       <BottomPanel

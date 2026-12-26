@@ -19,6 +19,9 @@ export const EMAIL_CODE_DURATION_MS = 10 * 60 * 1000;
 export const EMAIL_CODE_MAX_ATTEMPTS = 5;
 export const EMAIL_REQUEST_LIMIT = 5;
 export const EMAIL_REQUEST_WINDOW_MS = 10 * 60 * 1000;
+export const EMAIL_VERIFY_LIMIT = 15;
+export const EMAIL_VERIFY_DAILY_LIMIT = 50;
+export const DAY_MS = 24 * 60 * 60 * 1000;
 
 export interface EmailMessage {
   to: string;
@@ -136,6 +139,8 @@ export async function verifyEmailCode(options: {
   const email = emailSchema.parse(options.email);
   const code = z.string().regex(/^\d{6}$/).parse(options.code);
   await consumeRateLimit(options.database, "email-verify-ip", options.ip, 30, EMAIL_REQUEST_WINDOW_MS, now);
+  await consumeRateLimit(options.database, "email-verify-address", email, EMAIL_VERIFY_LIMIT, EMAIL_REQUEST_WINDOW_MS, now);
+  await consumeRateLimit(options.database, "email-verify-address-daily", email, EMAIL_VERIFY_DAILY_LIMIT, DAY_MS, now);
   const outcome = await options.database.transaction(async (transaction) => {
     const rows = await transaction.query<CodeRow>(
       `SELECT id, code_hmac, attempts, expires_at, consumed_at

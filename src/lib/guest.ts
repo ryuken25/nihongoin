@@ -30,6 +30,20 @@ export interface PracticeAttempt {
   localDate: string;
 }
 
+export interface SavedQuestionChange {
+  questionId: string;
+  deleted: boolean;
+  updatedAt: string;
+  changeId: string;
+}
+
+export interface SyncAcknowledged {
+  attemptIds: string[];
+  sessionIds: string[];
+  // questionId -> changeId yang sudah diterima server.
+  savedQuestionChanges: Record<string, string>;
+}
+
 export interface ActiveSession {
   id: string;
   seed: string;
@@ -98,6 +112,9 @@ export interface GuestState {
   reports: QuestionReport[];
   practiceAttempts: PracticeAttempt[];
   accountPromptSeen: boolean;
+  accountOwnerId: string | null;
+  savedQuestionChanges: Record<string, SavedQuestionChange>;
+  syncAcknowledged: SyncAcknowledged;
 }
 
 export function createDefaultGuestState(): GuestState {
@@ -124,6 +141,9 @@ export function createDefaultGuestState(): GuestState {
     reports: [],
     practiceAttempts: [],
     accountPromptSeen: false,
+    accountOwnerId: null,
+    savedQuestionChanges: {},
+    syncAcknowledged: { attemptIds: [], sessionIds: [], savedQuestionChanges: {} },
   };
 }
 
@@ -136,6 +156,16 @@ export function normalizeGuestState(value: unknown): GuestState {
     return createDefaultGuestState();
   }
   const defaults = createDefaultGuestState();
+  const savedQuestions = candidate.savedQuestions ?? [];
+  const savedQuestionChanges = { ...(candidate.savedQuestionChanges ?? {}) };
+  for (const questionId of savedQuestions) {
+    savedQuestionChanges[questionId] ??= {
+      questionId,
+      deleted: false,
+      updatedAt: "1970-01-01T00:00:00.000Z",
+      changeId: `legacy:${questionId}`,
+    };
+  }
   return {
     ...defaults,
     ...candidate,
@@ -151,9 +181,16 @@ export function normalizeGuestState(value: unknown): GuestState {
     activity: candidate.activity ?? {},
     completedSessions: candidate.completedSessions ?? [],
     mockHistory: candidate.mockHistory ?? [],
-    savedQuestions: candidate.savedQuestions ?? [],
+    savedQuestions,
     reports: candidate.reports ?? [],
     practiceAttempts: candidate.practiceAttempts ?? [],
     accountPromptSeen: candidate.accountPromptSeen ?? false,
+    accountOwnerId: candidate.accountOwnerId ?? null,
+    savedQuestionChanges,
+    syncAcknowledged: {
+      attemptIds: candidate.syncAcknowledged?.attemptIds ?? [],
+      sessionIds: candidate.syncAcknowledged?.sessionIds ?? [],
+      savedQuestionChanges: candidate.syncAcknowledged?.savedQuestionChanges ?? {},
+    },
   };
 }

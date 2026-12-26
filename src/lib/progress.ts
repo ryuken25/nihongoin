@@ -4,7 +4,10 @@ import type {
   ActivityDay,
   GuestState,
   PracticeAttempt,
+  SavedQuestionChange,
+  SyncAcknowledged,
 } from "@/lib/guest";
+import { createDefaultGuestState } from "@/lib/guest";
 import { scheduleReview, type ReviewRecord } from "@/lib/review";
 
 const id = z.string().min(1).max(200);
@@ -32,13 +35,41 @@ export const completedSessionSchema = z.strictObject({
   firstPractice: z.boolean(),
 }).refine((value) => value.correct <= value.total, "Jumlah benar melebihi jumlah soal");
 
-export const progressSyncSchema = z.strictObject({
-  attempts: z.array(practiceAttemptSchema).max(5000),
-  completedSessions: z.array(completedSessionSchema).max(5000),
-  savedQuestions: z.array(id).max(2000),
+export const savedQuestionChangeSchema = z.strictObject({
+  questionId: id,
+  deleted: z.boolean(),
+  updatedAt: z.iso.datetime({ offset: true }),
+  changeId: id,
 });
 
-export type ProgressSyncInput = z.infer<typeof progressSyncSchema>;
+export const progressSyncSchema = z.strictObject({
+  attempts: z.array(practiceAttemptSchema).max(500),
+  completedSessions: z.array(completedSessionSchema).max(500),
+  savedQuestions: z.array(id).max(500),
+  savedQuestionChanges: z.array(savedQuestionChangeSchema).max(500).optional(),
+});
+
+export const progressRequestSchema = progressSyncSchema.extend({
+  includeSnapshot: z.boolean().optional(),
+});
+
+export interface ProgressSyncInput {
+  attempts: PracticeAttempt[];
+  completedSessions: GuestState["completedSessions"];
+  savedQuestions: string[];
+  savedQuestionChanges?: SavedQuestionChange[];
+}
+
+export interface ProgressSnapshot extends ProgressSyncInput {
+  savedQuestionChanges: SavedQuestionChange[];
+}
+
+export type ProgressAcknowledgement = SyncAcknowledged;
+
+export interface SyncServerResult {
+  acknowledged: ProgressAcknowledgement;
+  progress?: ProgressSnapshot;
+}
 
 export interface DerivedProgress {
   reviews: Record<string, ReviewRecord>;
@@ -70,12 +101,7 @@ export function deriveProgress(attempts: PracticeAttempt[]): DerivedProgress {
       left.answeredAt.localeCompare(right.answeredAt) || left.id.localeCompare(right.id));
     let previous: ReviewRecord | undefined;
     for (const attempt of entries) {
-      const next = scheduleReview(
-        previous,
-        attempt.correct,
-        new Date(attempt.answeredAt),
-        attempt.localDate,
-      );
+      const next = scheduleReview(previous, attempt.correct, new Date(attempt.answeredAt), attempt.localDate);
       if (next) {
         reviews[questionId] = next;
         previous = next;
@@ -88,17 +114,37 @@ export function deriveProgress(attempts: PracticeAttempt[]): DerivedProgress {
 function uniqueById<T extends { id: string }>(...collections: T[][]): T[] {
   const values = new Map<string, T>();
   for (const collection of collections) {
-    for (const value of collection) {
-      if (!values.has(value.id)) values.set(value.id, value);
-    }
+    for (const value of collection) if (!values.has(value.id)) values.set(value.id, value);
   }
   return [...values.values()];
 }
 
-export function mergeServerProgress(
-  current: GuestState,
-  incoming: ProgressSyncInput,
-): GuestState {
+function newerChange(left: SavedQuestionChange, right: SavedQuestionChange): number {
+  return left.updatedAt.localeCompare(right.updatedAt) || left.changeId.localeCompare(right.changeId);
+}
+
+function mergedSavedChanges(current: GuestState, incoming: ProgressSyncInput): Record<string, SavedQuestionChange> {
+  const changes = { ...current.savedQuestionChanges };
+  for (const questionId of incoming.savedQuestions) {
+    changes[questionId] ??= {
+      questionId,
+      deleted: false,
+      updatedAt: "1970-01-01T00:00:00.000Z",
+      changeId: `legacy:${questionId}`,
+    };
+  }
+  for (const change of incoming.savedQuestionChanges ?? []) {
+    const previous = changes[change.questionId];
+    if (!previous || newerChange(previous, change) <= 0) changes[change.questionId] = change;
+  }
+  return changes;
+}
+
+function savedQuestionIds(changes: Record<string, SavedQuestionChange>): string[] {
+  return Object.values(changes).filter((change) => !change.deleted).map((change) => change.questionId).sort();
+}
+
+export function mergeServerProgress(current: GuestState, incoming: ProgressSyncInput): GuestState {
   const practiceAttempts = uniqueById(current.practiceAttempts, incoming.attempts);
   const completedSessions = uniqueById(current.completedSessions, incoming.completedSessions)
     .sort((left, right) => left.completedAt.localeCompare(right.completedAt));
@@ -118,11 +164,13 @@ export function mergeServerProgress(
       lastAnsweredAt[questionId] = answeredAt;
     }
   }
+  const savedQuestionChanges = mergedSavedChanges(current, incoming);
   return {
     ...current,
     practiceAttempts,
     completedSessions,
-    savedQuestions: [...new Set([...current.savedQuestions, ...incoming.savedQuestions])],
+    savedQuestionChanges,
+    savedQuestions: savedQuestionIds(savedQuestionChanges),
     reviews: { ...current.reviews, ...derived.reviews },
     lastAnsweredAt,
     activity,
@@ -130,9 +178,77 @@ export function mergeServerProgress(
 }
 
 export function progressPayload(state: GuestState): ProgressSyncInput {
+  const attemptIds = new Set(state.syncAcknowledged.attemptIds);
+  const sessionIds = new Set(state.syncAcknowledged.sessionIds);
+  const attempts = state.practiceAttempts.filter((attempt) => !attemptIds.has(attempt.id)).slice(0, 500);
+  const completedSessions = attempts.length >= 500 ? [] : state.completedSessions
+    .filter((session) => !sessionIds.has(session.id)).slice(0, 500 - attempts.length);
+  const savedQuestionChanges = Object.values(state.savedQuestionChanges)
+    .filter((change) => state.syncAcknowledged.savedQuestionChanges[change.questionId] !== change.changeId)
+    .slice(0, 500);
+  return { attempts, completedSessions, savedQuestions: [], savedQuestionChanges };
+}
+
+export function hasPendingProgress(state: GuestState): boolean {
+  const payload = progressPayload(state);
+  return payload.attempts.length > 0 || payload.completedSessions.length > 0 || (payload.savedQuestionChanges?.length ?? 0) > 0;
+}
+
+export function acknowledgeServerProgress(current: GuestState, result: SyncServerResult): GuestState {
+  let next = result.progress ? mergeServerProgress(current, result.progress) : current;
+  const acknowledged = { ...result.acknowledged };
+  if (result.progress) {
+    acknowledged.attemptIds = [...acknowledged.attemptIds, ...result.progress.attempts.map((attempt) => attempt.id)];
+    acknowledged.sessionIds = [...acknowledged.sessionIds, ...result.progress.completedSessions.map((session) => session.id)];
+    for (const change of result.progress.savedQuestionChanges) {
+      acknowledged.savedQuestionChanges[change.questionId] = change.changeId;
+    }
+  }
+  next = {
+    ...next,
+    syncAcknowledged: {
+      attemptIds: [...new Set([...next.syncAcknowledged.attemptIds, ...acknowledged.attemptIds])],
+      sessionIds: [...new Set([...next.syncAcknowledged.sessionIds, ...acknowledged.sessionIds])],
+      savedQuestionChanges: { ...next.syncAcknowledged.savedQuestionChanges, ...acknowledged.savedQuestionChanges },
+    },
+  };
+  return next;
+}
+
+export function clearAccountProgress(current: GuestState): GuestState {
+  const defaults = createDefaultGuestState();
   return {
-    attempts: state.practiceAttempts,
-    completedSessions: state.completedSessions,
-    savedQuestions: state.savedQuestions,
+    ...defaults,
+    onboarding: current.onboarding,
+    settings: current.settings,
+    accountPromptSeen: current.accountPromptSeen,
+  };
+}
+
+export function replaceAccountProgress(
+  current: GuestState,
+  ownerId: string,
+  snapshot: ProgressSnapshot,
+): GuestState {
+  const empty = { ...clearAccountProgress(current), accountOwnerId: ownerId };
+  return acknowledgeServerProgress(empty, {
+    progress: snapshot,
+    acknowledged: { attemptIds: [], sessionIds: [], savedQuestionChanges: {} },
+  });
+}
+
+export function changeSavedQuestion(
+  current: GuestState,
+  questionId: string,
+  deleted: boolean,
+  updatedAt: string,
+  changeId: string,
+): GuestState {
+  const change = { questionId, deleted, updatedAt, changeId };
+  const savedQuestionChanges = { ...current.savedQuestionChanges, [questionId]: change };
+  return {
+    ...current,
+    savedQuestionChanges,
+    savedQuestions: savedQuestionIds(savedQuestionChanges),
   };
 }

@@ -292,6 +292,7 @@ export async function createMockSession(
   ownerId: string,
   sessionId: string,
   now: number,
+  userId?: string,
 ): Promise<MockSessionRecord> {
   const questions = sortedQuestions(content, exam);
   const session: MockSessionRecord = {
@@ -310,7 +311,7 @@ export async function createMockSession(
     audioPlays: {},
   };
   startSection(session, content, 0, now);
-  await store.put(session);
+  await store.put(session, userId);
   return session;
 }
 

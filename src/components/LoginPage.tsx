@@ -5,7 +5,7 @@ import { useState } from "react";
 
 import { Button } from "@/components/Button";
 import { useAccount } from "@/components/AccountProvider";
-import type { UserRecord } from "@/server/auth/accounts";
+import type { PublicUserRecord } from "@/server/auth/accounts";
 
 export function LoginPage({ next, oauthError }: { next: string; oauthError: boolean }) {
   const { user, capabilities, loading } = useAccount();
@@ -48,7 +48,7 @@ export function LoginPage({ next, oauthError }: { next: string; oauthError: bool
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, code, next }),
       });
-      const body = await response.json() as { message?: string; next?: string; user?: UserRecord };
+      const body = await response.json() as { message?: string; next?: string; user?: PublicUserRecord };
       if (!response.ok || !body.next) throw new Error(body.message ?? "Kode tidak valid");
       window.location.assign(body.next);
     } catch (cause) {

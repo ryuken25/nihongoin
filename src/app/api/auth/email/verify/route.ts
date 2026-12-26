@@ -4,6 +4,7 @@ import { apiError, apiJson } from "@/server/api";
 import { emailAuthenticationConfigured, requireAuthSecret } from "@/server/auth/config";
 import { emailSchema, verifyEmailCode } from "@/server/auth/email";
 import { currentSessionToken, setAuthCookie } from "@/server/auth/session";
+import { toPublicUser } from "@/server/auth/accounts";
 import { getDatabase } from "@/server/db/client";
 import { assertSameOrigin, requestIp, safeInternalPath } from "@/server/http";
 
@@ -29,7 +30,7 @@ export async function POST(request: Request) {
       secret: requireAuthSecret(),
       previousToken: await currentSessionToken(),
     });
-    const response = apiJson({ user: result.user, next: safeInternalPath(body.next) });
+    const response = apiJson({ user: toPublicUser(result.user), next: safeInternalPath(body.next) });
     setAuthCookie(response, result.token);
     return response;
   } catch (error) {

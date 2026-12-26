@@ -3,50 +3,96 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
 import { useGuest } from "@/components/GuestProvider";
+import type { GuestState } from "@/lib/guest";
 import type { AuthCapabilities } from "@/server/auth/config";
-import type { UserRecord } from "@/server/auth/accounts";
-import { mergeServerProgress, progressPayload, type ProgressSyncInput } from "@/lib/progress";
+import type { PublicUserRecord } from "@/server/auth/accounts";
+import {
+  acknowledgeServerProgress,
+  clearAccountProgress,
+  hasPendingProgress,
+  progressPayload,
+  replaceAccountProgress,
+  type ProgressSyncInput,
+  type SyncServerResult,
+} from "@/lib/progress";
 
 type SyncStatus = "idle" | "syncing" | "saved" | "offline" | "error";
 
 interface AccountContextValue {
-  user: UserRecord | null;
+  user: PublicUserRecord | null;
   capabilities: AuthCapabilities;
   loading: boolean;
   syncStatus: SyncStatus;
   refresh: () => Promise<void>;
   sync: () => Promise<void>;
   logout: (allDevices?: boolean) => Promise<void>;
+  accountDeleted: () => void;
 }
 
 const AccountContext = createContext<AccountContextValue | null>(null);
+const emptyPayload: ProgressSyncInput = { attempts: [], completedSessions: [], savedQuestions: [], savedQuestionChanges: [] };
+
+class Unauthorized extends Error {}
+class StaleSync extends Error {}
+
+async function postProgress(input: ProgressSyncInput, includeSnapshot: boolean): Promise<SyncServerResult> {
+  const response = await fetch("/api/progress/sync", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...input, includeSnapshot }),
+  });
+  if (response.status === 401) throw new Unauthorized();
+  if (!response.ok) throw new Error("Sinkronisasi gagal");
+  return response.json() as Promise<SyncServerResult>;
+}
 
 export function AccountProvider({ children }: { children: ReactNode }) {
   const { state, loading: guestLoading, updateGuest } = useGuest();
-  const [user, setUser] = useState<UserRecord | null>(null);
+  const [user, setUser] = useState<PublicUserRecord | null>(null);
   const [capabilities, setCapabilities] = useState<AuthCapabilities>({ email: false, google: false });
   const [loading, setLoading] = useState(true);
   const [syncStatus, setSyncStatus] = useState<SyncStatus>("idle");
   const stateRef = useRef(state);
+  const userRef = useRef<PublicUserRecord | null>(null);
+  const epochRef = useRef(0);
+  const initialAccountRef = useRef<string | null>(null);
   const syncQueue = useRef<Promise<void>>(Promise.resolve());
+
   useEffect(() => {
     stateRef.current = state;
   }, [state]);
+
+  const applyGuest = useCallback((updater: (current: GuestState) => GuestState) => {
+    updateGuest((current) => {
+      const next = updater(current);
+      stateRef.current = next;
+      return next;
+    });
+  }, [updateGuest]);
+
+  const adoptUser = useCallback((next: PublicUserRecord | null) => {
+    if (userRef.current?.id !== next?.id) {
+      epochRef.current += 1;
+      initialAccountRef.current = null;
+    }
+    userRef.current = next;
+    setUser(next);
+  }, []);
 
   const refresh = useCallback(async () => {
     try {
       const response = await fetch("/api/auth/session", { cache: "no-store" });
       if (!response.ok) throw new Error("Status akun gagal dimuat");
-      const body = await response.json() as { user: UserRecord | null; capabilities: AuthCapabilities };
-      setUser(body.user);
+      const body = await response.json() as { user: PublicUserRecord | null; capabilities: AuthCapabilities };
+      adoptUser(body.user);
       setCapabilities(body.capabilities);
     } catch {
-      setUser(null);
+      adoptUser(null);
       setCapabilities({ email: false, google: false });
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [adoptUser]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => void refresh(), 0);
@@ -54,52 +100,106 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   }, [refresh]);
 
   const sync = useCallback(async () => {
-    if (!user) return;
+    const account = userRef.current;
+    if (!account || guestLoading) return;
+    const epoch = epochRef.current;
+    const assertActive = () => {
+      if (epochRef.current !== epoch || userRef.current?.id !== account.id) throw new StaleSync();
+    };
     setSyncStatus("syncing");
-    syncQueue.current = syncQueue.current.then(async () => {
+    const run = async () => {
       try {
-        const response = await fetch("/api/progress/sync", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(progressPayload(stateRef.current)),
-        });
-        if (!response.ok) throw new Error("Sinkronisasi gagal");
-        const body = await response.json() as { progress: ProgressSyncInput };
-        updateGuest((current) => mergeServerProgress(current, body.progress));
+        const previousOwner = stateRef.current.accountOwnerId;
+        if (previousOwner && previousOwner !== account.id) {
+          // Jangan pernah mengirim isi state milik akun lain. Ambil snapshot bersih lebih dulu.
+          const result = await postProgress(emptyPayload, true);
+          assertActive();
+          if (!result.progress) throw new Error("Snapshot akun tidak tersedia");
+          applyGuest((current) => replaceAccountProgress(current, account.id, result.progress!));
+        } else {
+          for (let round = 0; hasPendingProgress(stateRef.current); round += 1) {
+            if (round >= 1000) throw new Error("Terlalu banyak potongan sinkronisasi");
+            const result = await postProgress(progressPayload(stateRef.current), false);
+            assertActive();
+            applyGuest((current) => acknowledgeServerProgress(
+              { ...current, accountOwnerId: account.id },
+              result,
+            ));
+          }
+          const result = await postProgress(emptyPayload, true);
+          assertActive();
+          if (!result.progress) throw new Error("Snapshot akun tidak tersedia");
+          applyGuest((current) => acknowledgeServerProgress(
+            { ...current, accountOwnerId: account.id },
+            result,
+          ));
+        }
+        assertActive();
         setSyncStatus("saved");
       } catch (error) {
-        setSyncStatus(error instanceof TypeError ? "offline" : "error");
+        if (error instanceof StaleSync) return;
+        if (error instanceof Unauthorized) {
+          if (epochRef.current === epoch) {
+            adoptUser(null);
+            setSyncStatus("idle");
+          }
+          return;
+        }
+        if (epochRef.current === epoch && userRef.current?.id === account.id) {
+          setSyncStatus(error instanceof TypeError ? "offline" : "error");
+        }
       }
-    });
+    };
+    syncQueue.current = syncQueue.current.then(run, run);
     return syncQueue.current;
-  }, [updateGuest, user]);
+  }, [adoptUser, applyGuest, guestLoading]);
 
-  const completedCount = state.completedSessions.length;
+  const pending = hasPendingProgress(state);
+  const savedRevision = Object.values(state.savedQuestionChanges).map((change) => change.changeId).join("|");
+  const userId = user?.id ?? null;
   useEffect(() => {
-    if (!user || guestLoading) return;
-    const timer = window.setTimeout(() => void sync(), 0);
-    return () => window.clearTimeout(timer);
-  }, [completedCount, guestLoading, sync, user]);
+    if (!userId || guestLoading) return;
+    const initial = initialAccountRef.current !== userId;
+    if (!initial && !pending) return;
+    initialAccountRef.current = userId;
+    void sync();
+  }, [guestLoading, pending, savedRevision, state.completedSessions.length, state.practiceAttempts.length, sync, userId]);
 
   useEffect(() => {
-    if (!user) return;
+    if (!userId) return;
     const online = () => void sync();
     window.addEventListener("online", online);
     return () => window.removeEventListener("online", online);
-  }, [sync, user]);
+  }, [sync, userId]);
+
+  const clearLocalAccount = useCallback(() => {
+    epochRef.current += 1;
+    initialAccountRef.current = null;
+    userRef.current = null;
+    setUser(null);
+    setSyncStatus("idle");
+    applyGuest(clearAccountProgress);
+  }, [applyGuest]);
 
   const logout = useCallback(async (allDevices = false) => {
+    const account = userRef.current;
+    if (!account) return;
+    await sync();
+    if (!userRef.current) return;
+    if (hasPendingProgress(stateRef.current)) {
+      const approved = window.confirm("Sebagian progres belum tersinkron. Jika tetap keluar, progres yang belum tersimpan di akun akan dihapus dari perangkat ini. Lanjutkan?");
+      if (!approved) throw new Error("Keluar dibatalkan. Progres yang belum tersinkron masih tersimpan di perangkat ini.");
+    }
     const response = await fetch(allDevices ? "/api/auth/logout-all" : "/api/auth/logout", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: "{}",
     });
     if (!response.ok) throw new Error("Keluar belum berhasil");
-    setUser(null);
-    setSyncStatus("idle");
-  }, []);
+    clearLocalAccount();
+  }, [clearLocalAccount, sync]);
 
-  return <AccountContext.Provider value={{ user, capabilities, loading, syncStatus, refresh, sync, logout }}>
+  return <AccountContext.Provider value={{ user, capabilities, loading, syncStatus, refresh, sync, logout, accountDeleted: clearLocalAccount }}>
     {children}
   </AccountContext.Provider>;
 }

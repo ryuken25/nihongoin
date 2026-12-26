@@ -13,6 +13,9 @@ export async function createTestDatabase(): Promise<{ database: DbClient; close:
     async exec(text: string) {
       await client.exec(text);
     },
+    jsonb(value: unknown) {
+      return JSON.stringify(value);
+    },
     async transaction<T>(): Promise<T> {
       throw new Error("Transaksi PGlite bersarang tidak didukung");
     },

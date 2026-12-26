@@ -174,11 +174,14 @@ export async function completeGoogleLogin(options: {
     );
     let userId = googleRows[0]?.id;
     if (!userId && normalizedEmail && claims.email_verified === true) {
-      const emailRows = await transaction.query<{ id: string }>(
-        "SELECT id FROM users WHERE email = $1 FOR UPDATE",
+      const emailRows = await transaction.query<{ id: string; google_sub: string | null }>(
+        "SELECT id, google_sub FROM users WHERE email = $1 FOR UPDATE",
         [normalizedEmail],
       );
       if (emailRows[0]) {
+        if (emailRows[0].google_sub && emailRows[0].google_sub !== claims.sub) {
+          throw oauthError("OAUTH_ACCOUNT_CONFLICT");
+        }
         userId = emailRows[0].id;
         await transaction.query(
           "UPDATE users SET google_sub = $2, email_verified = true, updated_at = $3 WHERE id = $1",

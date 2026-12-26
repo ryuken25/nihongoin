@@ -1,12 +1,10 @@
 import "server-only";
 
-import { createHash } from "node:crypto";
-
-import { HttpError } from "@/server/http";
+import { HttpError, keyedIdentityHash } from "@/server/http";
 import type { DbClient } from "@/server/db/types";
 
 export function rateLimitKey(value: string): string {
-  return createHash("sha256").update(`nihongoin-rate:${value}`).digest("hex");
+  return keyedIdentityHash("nihongoin-rate", value);
 }
 
 export async function consumeRateLimit(

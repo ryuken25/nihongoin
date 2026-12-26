@@ -1,6 +1,6 @@
 import "server-only";
 
-import { createHash } from "node:crypto";
+import { createHash, createHmac } from "node:crypto";
 
 export class HttpError extends Error {
   constructor(
@@ -26,22 +26,43 @@ export function assertSameOrigin(request: Request): void {
 }
 
 export function requestIp(request: Request): string {
+  if (process.env.TRUST_PROXY_HEADERS !== "true") return "direct";
   const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
   return forwarded || request.headers.get("x-real-ip")?.trim() || "local";
 }
 
+export function keyedIdentityHash(namespace: string, value: string): string {
+  const input = `${namespace}:${value}`;
+  if (process.env.AUTH_SECRET) return createHmac("sha256", process.env.AUTH_SECRET).update(input).digest("hex");
+  return createHash("sha256").update(input).digest("hex");
+}
+
 export function hashRequestIp(ip: string): string {
-  return createHash("sha256").update(`nihongoin-ip:${ip}`).digest("hex");
+  return keyedIdentityHash("nihongoin-ip", ip);
 }
 
 export function safeInternalPath(value: unknown, fallback = "/aku"): string {
-  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//") || value.includes("\\")) {
+  if (
+    typeof value !== "string" ||
+    !value.startsWith("/") ||
+    value.startsWith("//") ||
+    /[\u0000-\u0020\u007f\\]/.test(value) ||
+    /%(?:0[0-9a-f]|1[0-9a-f]|20|7f|5c)/i.test(value)
+  ) {
     return fallback;
   }
   try {
     const parsed = new URL(value, "https://internal.invalid");
-    if (parsed.origin !== "https://internal.invalid") return fallback;
-    return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+    if (parsed.origin !== "https://internal.invalid" || parsed.pathname.startsWith("//")) return fallback;
+    const result = `${parsed.pathname}${parsed.search}${parsed.hash}`;
+    const normalized = new URL(result, "https://internal.invalid");
+    if (
+      !result.startsWith("/") ||
+      result.startsWith("//") ||
+      normalized.origin !== "https://internal.invalid" ||
+      normalized.pathname.startsWith("//")
+    ) return fallback;
+    return result;
   } catch {
     return fallback;
   }

@@ -3,6 +3,7 @@ import "server-only";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 
 import type { DbClient } from "@/server/db/types";
+import { rateLimitKey } from "@/server/security/rate-limit";
 
 export const AUTH_SESSION_DURATION_MS = 30 * 24 * 60 * 60 * 1000;
 
@@ -12,6 +13,22 @@ export interface UserRecord {
   emailVerified: boolean;
   googleSub: string | null;
   createdAt: string;
+}
+
+export interface PublicUserRecord {
+  id: string;
+  email: string | null;
+  emailVerified: boolean;
+  createdAt: string;
+}
+
+export function toPublicUser(user: UserRecord): PublicUserRecord {
+  return {
+    id: user.id,
+    email: user.email,
+    emailVerified: user.emailVerified,
+    createdAt: user.createdAt,
+  };
 }
 
 interface UserRow {
@@ -108,6 +125,13 @@ export async function deleteAccount(database: DbClient, userId: string): Promise
       "DELETE FROM email_login_codes WHERE user_id = $1 OR ($2 <> '' AND email = $2)",
       [userId, email ?? ""],
     );
+    if (email) {
+      await transaction.query(
+        `DELETE FROM rate_limits
+         WHERE bucket IN ('email-request-address', 'email-verify-address') AND key_hash = $1`,
+        [rateLimitKey(email)],
+      );
+    }
     await transaction.query("DELETE FROM users WHERE id = $1", [userId]);
   });
 }

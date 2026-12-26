@@ -14,13 +14,17 @@ function postgresQueryAdapter(sql: Pick<PostgresClient, "unsafe">): DbClient {
     async exec(text: string) {
       await sql.unsafe(text, [], { simple: true });
     },
+    jsonb(value: unknown) {
+      // postgres.js sudah memiliki serializer JSON untuk parameter ::jsonb.
+      return value;
+    },
     async transaction<T>(): Promise<T> {
       throw new Error("Transaksi Postgres bersarang tidak didukung");
     },
   };
 }
 
-function postgresAdapter(sql: PostgresClient): DbClient {
+export function postgresAdapter(sql: PostgresClient): DbClient {
   return {
     ...postgresQueryAdapter(sql),
     transaction<T>(work: (client: DbClient) => Promise<T>) {
@@ -48,6 +52,9 @@ async function createDatabase(): Promise<DbClient | null> {
       async exec(text: string) {
         await client.exec(text);
       },
+      jsonb(value: unknown) {
+        return JSON.stringify(value);
+      },
       async transaction<T>(): Promise<T> {
         throw new Error("Transaksi PGlite bersarang tidak didukung");
       },
@@ -69,9 +76,15 @@ async function createDatabase(): Promise<DbClient | null> {
   }));
 }
 
-export function getDatabase(): Promise<DbClient | null> {
-  globalThis.__nihongoinDatabase ??= createDatabase();
-  return globalThis.__nihongoinDatabase;
+export async function getDatabase(): Promise<DbClient | null> {
+  const pending = globalThis.__nihongoinDatabase ?? createDatabase();
+  globalThis.__nihongoinDatabase = pending;
+  try {
+    return await pending;
+  } catch (error) {
+    if (globalThis.__nihongoinDatabase === pending) globalThis.__nihongoinDatabase = undefined;
+    throw error;
+  }
 }
 
 export async function requireDatabase(): Promise<DbClient> {

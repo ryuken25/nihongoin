@@ -2,7 +2,10 @@ import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
-import { assertSameOrigin, HttpError } from "@/server/http";
+import { assertSameOrigin, HttpError, requestIp } from "@/server/http";
+import { getDatabase } from "@/server/db/client";
+import { consumeRateLimit } from "@/server/security/rate-limit";
+import { readRequestUser } from "@/server/auth/session";
 import {
   MOCK_OWNER_COOKIE,
   MOCK_SESSION_COOKIE,
@@ -87,11 +90,16 @@ export async function POST(request: Request) {
     if (!isSupportedMockExam(exam)) {
       return json({ code: "EXAM_UNAVAILABLE", message: "Simulasi untuk ujian ini masih disiapkan" }, 400);
     }
+    const database = await getDatabase();
+    if (database) {
+      await consumeRateLimit(database, "mock-create-ip", requestIp(request), 20, 60 * 60 * 1000, Date.now());
+    }
     const previous = await identity();
     const ownerId = previous.ownerId ?? createMockToken();
     const now = mockServerNow();
     const content = await loadMockContent(exam);
-    const session = await createMockSession(store, content, exam, ownerId, createMockToken(), now);
+    const user = database ? await readRequestUser() : null;
+    const session = await createMockSession(store, content, exam, ownerId, createMockToken(), now, user?.id);
     const response = json(toPublicMockSession(session, content, now));
     const cookieOptions = {
       httpOnly: true,

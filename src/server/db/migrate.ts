@@ -9,7 +9,7 @@ export async function migrateDatabase(
 ): Promise<string[]> {
   const directory = path.join(root, "db", "migrations");
   const files = (await readdir(directory))
-    .filter((file) => /^\d+_[a-z0-9-]+\.sql$/.test(file))
+    .filter((file) => /^\d+_[a-z0-9_-]+\.sql$/.test(file))
     .sort();
   await database.exec(`
     CREATE TABLE IF NOT EXISTS schema_migrations (

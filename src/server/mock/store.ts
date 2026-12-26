@@ -8,7 +8,7 @@ export type SaveMockSession = (session: MockSessionRecord) => Promise<void>;
 
 export interface MockSessionStore {
   get(id: string): Promise<MockSessionRecord | undefined>;
-  put(session: MockSessionRecord): Promise<void>;
+  put(session: MockSessionRecord, userId?: string): Promise<void>;
   transaction<T>(
     id: string,
     ownerId: string,
@@ -18,6 +18,11 @@ export interface MockSessionStore {
 
 function clone(session: MockSessionRecord): MockSessionRecord {
   return structuredClone(session);
+}
+
+function decodeSession(value: MockSessionRecord | string): MockSessionRecord {
+  // Pulihkan baris yang sempat tersandi dua kali oleh versi 4.0.
+  return typeof value === "string" ? JSON.parse(value) as MockSessionRecord : value;
 }
 
 export class MemoryMockSessionStore implements MockSessionStore {
@@ -61,21 +66,23 @@ export class PostgresMockSessionStore implements MockSessionStore {
   }
 
   async get(id: string): Promise<MockSessionRecord | undefined> {
-    const rows = await (await this.database()).query<{ data: MockSessionRecord }>(
+    const rows = await (await this.database()).query<{ data: MockSessionRecord | string }>(
       "SELECT data FROM mock_sessions WHERE id = $1",
       [id],
     );
-    return rows[0] ? clone(rows[0].data) : undefined;
+    return rows[0] ? clone(decodeSession(rows[0].data)) : undefined;
   }
 
-  async put(session: MockSessionRecord): Promise<void> {
+  async put(session: MockSessionRecord, userId?: string): Promise<void> {
     const now = new Date().toISOString();
-    await (await this.database()).query(
-      `INSERT INTO mock_sessions (id, owner_id, exam, data, created_at, updated_at)
-       VALUES ($1, $2, $3, $4::jsonb, $5, $5)
-       ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = EXCLUDED.updated_at
+    const database = await this.database();
+    await database.query(
+      `INSERT INTO mock_sessions (id, owner_id, exam, data, created_at, updated_at, user_id)
+       VALUES ($1, $2, $3, $4::jsonb, $5, $5, $6)
+       ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = EXCLUDED.updated_at,
+         user_id = COALESCE(mock_sessions.user_id, EXCLUDED.user_id)
        WHERE mock_sessions.owner_id = EXCLUDED.owner_id`,
-      [session.id, session.ownerId, session.exam, JSON.stringify(session), now],
+      [session.id, session.ownerId, session.exam, database.jsonb(session), now, userId ?? null],
     );
   }
 
@@ -86,16 +93,16 @@ export class PostgresMockSessionStore implements MockSessionStore {
   ): Promise<T> {
     const database = await this.database();
     return database.transaction(async (transaction) => {
-      const rows = await transaction.query<{ data: MockSessionRecord }>(
+      const rows = await transaction.query<{ data: MockSessionRecord | string }>(
         "SELECT data FROM mock_sessions WHERE id = $1 AND owner_id = $2 FOR UPDATE",
         [id, ownerId],
       );
-      const current = rows[0]?.data;
+      const current = rows[0] ? decodeSession(rows[0].data) : undefined;
       return work(current ? clone(current) : undefined, async (session) => {
         const saved = await transaction.query<{ id: string }>(
           `UPDATE mock_sessions SET data = $3::jsonb, updated_at = $4
            WHERE id = $1 AND owner_id = $2 RETURNING id`,
-          [session.id, ownerId, JSON.stringify(session), new Date().toISOString()],
+          [session.id, ownerId, database.jsonb(session), new Date().toISOString()],
         );
         if (saved.length !== 1) throw new Error("Sesi simulasi berubah atau tidak ditemukan");
       });
