@@ -573,7 +573,7 @@
     "exam": "n5",
     "title": "夜の電話",
     "text": "{昨日|きのう}の{夜|よる}、{友達|ともだち}のミラーさんから{電話|でんわ}がありました。でも、{私|わたし}はお{風呂|ふろ}に{入|はい}っていましたから、{出|で}ませんでした。{風呂|ふろ}のあとで、{電話|でんわ}の{画面|がめん}を{見|み}ました。ミラーさんから「{明日|あした}の{朝|あさ}、{駅|えき}の{前|まえ}で{八時|はちじ}に{会|あ}いましょう。{雨|あめ}が{降|ふ}ったら、{電話|でんわ}してください」というメッセージが{来|き}ていました。{私|わたし}は「わかりました。{八時|はちじ}に{行|い}きます」と{返事|へんじ}を{送|おく}りました。{今朝|けさ}、{空|そら}が{暗|くら}かったですから、ミラーさんに{電話|でんわ}をしました。「{雨|あめ}が{降|ふ}りそうですよ」と{言|い}いました。ミラーさんは「{家|いえ}に{傘|かさ}がありますから、{大丈夫|だいじょうぶ}です。{駅|えき}で{待|ま}っています」と{言|い}いました。{私|わたし}は{傘|かさ}を{持|も}って、{七時半|しちじはん}に{家|いえ}を{出|で}ました。",
-    "translation": "Tadi malam, ada telepon dari teman saya Mirā. Tetapi karena saya sedang mandi, saya tidak mengangkatnya. Setelah mandi, saya melihat layar telepon. Ada pesan dari Mirā, 'Besok pagi kita bertemu di depan stasiun pukul delapan. Kalau hujan turun, telepon saya.' Saya mengirim balasan, 'Baik, saya akan datang pukul delapan.' Pagi ini karena langit gelap, saya menelepon Mirā. Saya berkata, 'Sepertinya akan hujan.' Mirā berkata, 'Saya punya payung di rumah, jadi tidak apa-apa. Saya menunggu di stasiun.' Saya membawa payung dan keluar rumah pukul setengah delapan.",
+    "translation": "Tadi malam, ada telepon dari teman saya Miller. Tetapi karena saya sedang mandi, saya tidak mengangkatnya. Setelah mandi, saya melihat layar telepon. Ada pesan dari Miller, 'Besok pagi kita bertemu di depan stasiun pukul delapan. Kalau hujan turun, telepon saya.' Saya mengirim balasan, 'Baik, saya akan datang pukul delapan.' Pagi ini karena langit gelap, saya menelepon Miller. Saya berkata, 'Sepertinya akan hujan.' Miller berkata, 'Saya punya payung di rumah, jadi tidak apa-apa. Saya menunggu di stasiun.' Saya membawa payung dan keluar rumah pukul setengah delapan.",
     "version": 1,
     "status": "ai_checked",
     "review": {
@@ -605,16 +605,16 @@
       }
     ],
     "answerIndex": 2,
-    "translation": "Bacalah teks ini. Mengapa orang ini menelepon Mirā pagi ini?",
-    "explanation": "Yang ditanyakan adalah alasan penulis menelepon Mirā pagi ini. Di teks disebutkan bahwa pagi ini langit gelap, lalu penulis menelepon dan mengatakan sepertinya akan hujan. Jadi alasannya adalah langit gelap dan tampaknya akan hujan.",
+    "translation": "Bacalah teks ini. Mengapa orang ini menelepon Miller pagi ini?",
+    "explanation": "Yang ditanyakan adalah alasan penulis menelepon Miller pagi ini. Di teks disebutkan bahwa pagi ini langit gelap, lalu penulis menelepon dan mengatakan sepertinya akan hujan. Jadi alasannya adalah langit gelap dan tampaknya akan hujan.",
     "whyWrong": [
       {
         "choiceIndex": 0,
-        "reason": "Pilihan ini berarti Mirā tidak punya payung di rumah. Padahal Mirā justru mengatakan 家に傘がありますから、大丈夫です, jadi ia punya payung."
+        "reason": "Pilihan ini berarti Miller tidak punya payung di rumah. Padahal Miller justru mengatakan 家に傘がありますから、大丈夫です, jadi ia punya payung."
       },
       {
         "choiceIndex": 1,
-        "reason": "Pilihan ini berarti penulis tidak bisa mengangkat telepon karena sedang mandi. Itu terjadi tadi malam, bukan alasan penulis menelepon Mirā pagi ini."
+        "reason": "Pilihan ini berarti penulis tidak bisa mengangkat telepon karena sedang mandi. Itu terjadi tadi malam, bukan alasan penulis menelepon Miller pagi ini."
       },
       {
         "choiceIndex": 3,

@@ -5,16 +5,18 @@ import { brand, contactEmailAvailable } from "@/config/brand";
 import { isOnboardingComplete } from "@/lib/guest";
 import { usePathname } from "next/navigation";
 
-const footerPaths = new Set(["/belajar", "/latihan", "/ujian", "/aku", "/tentang", "/privasi"]);
+const appPaths = new Set(["/belajar", "/latihan", "/ujian", "/aku"]);
+const infoPaths = new Set(["/tentang", "/privasi"]);
 
-export function SiteFooter() {
+/** Halaman app menaruh footer di dalam kerangkanya, halaman info memakainya dari layout utama. */
+export function SiteFooter({ info = false }: { info?: boolean }) {
   const { state, loading } = useGuest();
   const pathname = usePathname();
-  if (loading || !isOnboardingComplete(state) || !footerPaths.has(pathname)) return null;
+  if (loading || !isOnboardingComplete(state) || !(info ? infoPaths : appPaths).has(pathname)) return null;
 
   return (
     <footer className="border-t border-line bg-surface py-5 text-sm text-ink/70">
-      <div className="mx-auto flex w-full max-w-3xl flex-col gap-2 px-4">
+      <div className="mx-auto flex w-full max-w-3xl flex-col gap-2 px-4 lg:max-w-[72rem] lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:px-10">
         <p className="break-words">{brand.name} tidak terafiliasi dengan Japan Foundation atau JEES.</p>
         {contactEmailAvailable ? <p className="break-words">Ada masukan? Kirim pesan ke <a href={`mailto:${brand.contactEmail}`} className="inline-flex min-h-11 items-center text-action underline underline-offset-2">{brand.contactEmail}</a>.</p> : null}
         <nav aria-label="Informasi" className="flex flex-wrap gap-x-5"><a href="/tentang" className="inline-flex min-h-11 items-center text-action underline">Tentang</a><a href="/privasi" className="inline-flex min-h-11 items-center text-action underline">Privasi</a></nav>

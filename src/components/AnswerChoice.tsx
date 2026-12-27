@@ -61,7 +61,7 @@ export function AnswerChoice({
       onClick={onSelect}
       data-answer-status={status ?? (selected ? "selected" : "idle")}
       className={cn(
-        "press-light flex min-h-11 w-full items-center gap-3 rounded-lg border-2 px-3 py-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:cursor-not-allowed",
+        "press-light flex min-h-13 w-full items-center gap-3 rounded-lg border-2 px-3 py-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action enabled:hover:border-action disabled:cursor-not-allowed",
         toneClass,
         disabled && !selected && !status ? "text-ink/80" : "text-ink",
         className,

@@ -109,16 +109,21 @@ export function HomeDashboard({ chapters }: { chapters: LessonChapterListing[] }
       return { type, total: pool.length, done: pool.filter((question) => answeredIds[question.id]).length };
     })
     .filter((item) => item.total > 0);
+  const chapterStories = visibleChapters
+    .flatMap((chapter) => chapter.levels)
+    .flatMap((level) => contentState.content?.stories.find((story) => story.lessonId === level.lessonId) ?? []);
+  const earnedCount = chapterStories.filter((story) => state.stamps[story.lessonId]).length;
   const nextLevel = visibleChapters.flatMap((chapter) => chapter.levels).find((level) => level.status === "ready" && !state.stamps[level.lessonId]);
 
   return (
-    <div className="flex min-w-0 flex-col gap-9">
-      <header className="-mx-4 -mt-6 sm:mx-0 sm:mt-0">
-        <StationScene lulu="sambutan" mountainShift={150} className="h-72 sm:rounded-lg">
-          <h1 className="max-w-[17rem] px-4 pt-5 font-display text-3xl font-extrabold leading-tight sm:max-w-none sm:px-6 sm:text-4xl">Mau belajar apa hari ini?</h1>
+    <div className="flex min-w-0 flex-col gap-9 xl:grid xl:grid-cols-[minmax(0,1fr)_19rem] xl:grid-rows-[auto_auto_1fr] xl:gap-x-10">
+      <header className="-mx-4 -mt-6 sm:mx-0 sm:mt-0 xl:col-span-2">
+        <StationScene lulu="sambutan" mountainShift={150} className="h-72 sm:rounded-lg lg:h-80">
+          <h1 className="max-w-[17rem] px-4 pt-5 font-display text-3xl font-extrabold leading-tight sm:max-w-none sm:px-6 sm:text-4xl lg:absolute lg:left-8 lg:top-8 lg:rounded-md lg:border-2 lg:border-b-[12px] lg:border-[#16202c] lg:border-b-action lg:bg-white lg:px-7 lg:py-4 lg:text-[#16202c]">Mau belajar apa hari ini?</h1>
         </StationScene>
       </header>
 
+      <div className="flex min-w-0 flex-col gap-9">
       {state.activeSession ? (
         <section className="rounded-lg border-2 border-action bg-surface p-4">
           <h2 className="font-display text-lg font-bold">Sesi masih tersimpan</h2>
@@ -136,18 +141,20 @@ export function HomeDashboard({ chapters }: { chapters: LessonChapterListing[] }
         </div>
         {notice ? <p role="alert" className="mt-3 text-sm text-wrong">{notice}</p> : null}
       </section>
+      </div>
 
-      <section aria-labelledby="progres-hari-ini" className="grid gap-x-8 gap-y-4 rounded-lg bg-soft p-4 sm:grid-cols-[1fr_auto] sm:items-center">
+      <aside aria-label="Hari ini" className="flex min-w-0 flex-col gap-9 xl:sticky xl:top-8 xl:row-span-2 xl:gap-6 xl:self-start">
+      <section aria-labelledby="progres-hari-ini" className="grid gap-x-8 gap-y-4 rounded-lg bg-soft p-4 sm:grid-cols-[1fr_auto] sm:items-center xl:grid-cols-1">
         <div className="min-w-0">
           <h2 id="progres-hari-ini" className="font-display text-lg font-bold">Progres hari ini</h2>
           <div className="mt-3"><ProgressBar value={activity.minutes} max={target} label={`${activity.minutes} dari ${target} menit`} ariaLabel="Progres target harian" /></div>
           <p className="mt-3 text-sm text-ink/75">{activity.answered} soal dijawab, {activity.correct} benar.</p>
         </div>
-        <ol aria-label={`${studyDays} hari belajar minggu ini`} className="flex justify-between gap-1.5 sm:justify-end">
+        <ol aria-label={`${studyDays} hari belajar minggu ini`} className="flex justify-between gap-1.5 sm:justify-end xl:justify-between xl:gap-0">
           {WEEK.map((day, index) => {
             const key = weekDays[index];
             const studied = key ? (state.activity[key]?.answered ?? 0) > 0 : false;
-            return <li key={day.id} aria-label={`${day.id}${studied ? ", belajar" : ""}`} className={cn("flex h-10 w-10 items-center justify-center rounded-full border-2 font-bold", studied ? "border-action bg-action text-action-contrast" : index === daysSinceMonday ? "border-action text-action" : "border-line text-ink/60")}><span aria-hidden lang="ja">{day.kanji}</span></li>;
+            return <li key={day.id} aria-label={`${day.id}${studied ? ", belajar" : ""}`} className={cn("flex h-10 w-10 items-center justify-center rounded-full border-2 font-bold xl:h-9 xl:w-9 xl:text-sm", studied ? "border-action bg-action text-action-contrast" : index === daysSinceMonday ? "border-action text-action" : "border-line text-ink/60")}><span aria-hidden lang="ja">{day.kanji}</span></li>;
           })}
         </ol>
       </section>
@@ -159,6 +166,18 @@ export function HomeDashboard({ chapters }: { chapters: LessonChapterListing[] }
         </section>
       ) : null}
 
+      {chapterStories.length > 0 ? (
+        <section aria-labelledby="stempel-beranda" className="hidden border-t-2 border-line pt-5 xl:block">
+          <h2 id="stempel-beranda" className="font-display text-lg font-bold">Stempelmu</h2>
+          <p className="mt-1 text-sm text-ink/70">{earnedCount} dari {chapterStories.length} stasiun Raka sudah distempel.</p>
+          <ul className="mt-4 grid grid-cols-3 gap-3">
+            {chapterStories.map((story, index) => <li key={story.id} className="flex items-center justify-center">{state.stamps[story.lessonId] ? <HankoStamp story={story} className="h-20 w-20 -rotate-6" /> : <span aria-label={`Stasiun ${index + 1} belum distempel`} role="img" className="flex h-18 w-18 items-center justify-center rounded-full border-2 border-dashed border-line font-display font-bold text-ink/55">{String(index + 1).padStart(2, "0")}</span>}</li>)}
+          </ul>
+        </section>
+      ) : null}
+      </aside>
+
+      <div className="flex min-w-0 flex-col gap-9">
       {visibleChapters.map((chapter) => (
         <section key={chapter.id} aria-labelledby={`bab-${chapter.id}`}>
           <p className="font-medium text-action">Hidup di Jepang bareng Raka</p>
@@ -212,6 +231,7 @@ export function HomeDashboard({ chapters }: { chapters: LessonChapterListing[] }
           ))}
         </ol>
       </section>
+      </div>
     </div>
   );
 }

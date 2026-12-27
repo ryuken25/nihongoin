@@ -14,6 +14,8 @@ interface BottomPanelProps {
   inline?: boolean;
   className?: string;
   onHeightChange?: (height: number) => void;
+  /** Di layar lebar panel ikut tata letak halaman, bukan menempel di bawah layar. */
+  dock?: "side" | "below";
 }
 
 export function BottomPanel({
@@ -25,6 +27,7 @@ export function BottomPanel({
   inline = false,
   className,
   onHeightChange,
+  dock,
 }: BottomPanelProps) {
   const titleId = useId();
   const panelRef = useRef<HTMLElement>(null);
@@ -38,7 +41,7 @@ export function BottomPanel({
       document.activeElement instanceof HTMLElement
         ? document.activeElement
         : null;
-    panelRef.current?.focus();
+    panelRef.current?.focus({ preventScroll: true });
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
@@ -60,7 +63,10 @@ export function BottomPanel({
       return;
     }
 
-    const reportHeight = () => onHeightChange?.(panel.getBoundingClientRect().height);
+    const reportHeight = () => {
+      const floating = panel.parentElement && getComputedStyle(panel.parentElement).position === "fixed";
+      onHeightChange?.(floating ? panel.getBoundingClientRect().height : 0);
+    };
     reportHeight();
     const observer = new ResizeObserver(reportHeight);
     observer.observe(panel);
@@ -123,7 +129,7 @@ export function BottomPanel({
   }
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center">
+    <div className={cn("pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center", dock && "lg:z-auto lg:block lg:min-w-0", dock === "below" && "lg:static", dock === "side" && "lg:sticky lg:top-6")}>
       <section
         ref={panelRef}
         tabIndex={-1}
@@ -131,12 +137,15 @@ export function BottomPanel({
         aria-labelledby={title ? titleId : undefined}
         className={cn(
           "bottom-panel-rise pointer-events-auto relative flex max-h-[55dvh] w-full max-w-[40rem] flex-col overflow-hidden rounded-t-lg border-2 border-b-0 border-line bg-surface p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-ink focus:outline-none sm:max-h-[65dvh]",
+          dock && "lg:max-w-none lg:rounded-lg lg:border-b-2 lg:p-5",
+          dock === "side" && "lg:max-h-[calc(100dvh-9rem)]",
+          dock === "below" && "lg:max-h-none lg:overflow-visible",
           className,
         )}
       >
         {header}
         <div data-panel-scroll className="min-h-0 min-w-0 flex-1 overflow-y-auto">{children}</div>
-        {footer ? <div className="shrink-0 border-t-2 border-line pt-3">{footer}</div> : null}
+        {footer ? <div className={cn("shrink-0 border-t-2 border-line pt-3", dock === "below" && "lg:sticky lg:bottom-0 lg:-mx-5 lg:-mb-5 lg:rounded-b-lg lg:bg-surface lg:px-5 lg:pb-5")}>{footer}</div> : null}
       </section>
     </div>
   );

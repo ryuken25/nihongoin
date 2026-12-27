@@ -9,15 +9,29 @@ interface FuriganaProps {
   className?: string;
 }
 
+function closingAfterBlank(text: string | undefined): string {
+  return /^[」』）)。、，．？！?!.,]+/u.exec(text ?? "")?.[0] ?? "";
+}
+
 function renderTokens(tokens: FuriganaToken[], enabled: boolean): ReactNode {
   return tokens.map((token, index) => {
     if (token.type === "text") {
       const parts = token.value.split(/(＿{2,}|_{2,})/gu);
       return (
         <Fragment key={index}>
-          {parts.map((part, partIndex) => /^(?:＿{2,}|_{2,})$/u.test(part) ? (
-            <span key={partIndex} data-sentence-blank className="inline-block whitespace-nowrap">{part}</span>
-          ) : <Fragment key={partIndex}>{part}</Fragment>)}
+          {parts.map((part, partIndex) => {
+            // Tanda tutup setelah garis kosong tidak boleh pindah sendirian ke baris baru.
+            const closing = partIndex % 2 === 1 ? closingAfterBlank(parts[partIndex + 1]) : "";
+            if (partIndex % 2 === 1) {
+              return (
+                <span key={partIndex} className="whitespace-nowrap">
+                  <span data-sentence-blank className="inline-block whitespace-nowrap">{part}</span>{closing}
+                </span>
+              );
+            }
+            const moved = partIndex > 0 ? closingAfterBlank(part).length : 0;
+            return <Fragment key={partIndex}>{part.slice(moved)}</Fragment>;
+          })}
         </Fragment>
       );
     }

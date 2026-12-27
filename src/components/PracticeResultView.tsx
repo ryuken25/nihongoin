@@ -131,7 +131,8 @@ export function PracticeResultView({
   );
 
   return (
-    <div data-session-result className="mx-auto flex w-full max-w-[40rem] flex-col items-start gap-6 px-4 py-8">
+    <div data-session-result className={`mx-auto flex min-h-dvh w-full max-w-[40rem] flex-col items-start gap-6 px-4 py-8 lg:py-12 ${wrongItems.length > 0 ? "lg:grid lg:max-w-[72rem] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:px-10" : "lg:justify-center"}`}>
+      <div className={wrongItems.length > 0 ? "contents lg:flex lg:flex-col lg:items-start lg:gap-6" : "contents"}>
       <header className="w-full">
         <div className="flex items-center gap-4 sm:gap-6">
           <div className="relative shrink-0">
@@ -156,8 +157,9 @@ export function PracticeResultView({
         <StoryLineView line={resultStory.closing} furigana={furigana} />
       ) : null}
       {earnedAt && resultStory ? <StampBook story={resultStory} earnedAt={earnedAt} furigana={furigana} /> : null}
+      </div>
       {wrongItems.length > 0 ? (
-        <section className="w-full" aria-labelledby="soal-salah">
+        <section className="w-full min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1" aria-labelledby="soal-salah">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-line pb-3">
             <h2 id="soal-salah" className="font-display text-xl font-extrabold">Soal yang perlu diulang</h2>
             {onRetryWrong ? (
@@ -196,11 +198,13 @@ export function PracticeResultView({
           </ol>
         </section>
       ) : null}
+      <div className={wrongItems.length > 0 ? "contents lg:flex lg:flex-col lg:items-start lg:gap-6" : "contents"}>
       <p className="text-sm text-ink/70">Ini hasil soal latihan, bukan nilai resmi atau prediksi kelulusan.</p>
       <SaveStatus />
       <div className="flex flex-wrap gap-3">
         <Button size="lg" variant={wrongItems.length > 0 ? "secondary" : "primary"} onClick={onPracticeAgain}>Latihan lagi</Button>
         <Button size="lg" variant="secondary" onClick={onBack}>Kembali ke Belajar</Button>
+      </div>
       </div>
     </div>
   );

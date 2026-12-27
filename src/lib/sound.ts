@@ -199,8 +199,16 @@ function playPattern(context: AudioContext, name: SoundName): void {
   });
 }
 
+/** Getar pendek di HP yang mendukung, ikut pengaturan suara efek. */
+function vibrate(name: SoundName): void {
+  if (typeof navigator === "undefined" || typeof navigator.vibrate !== "function") return;
+  if (name === "correct") navigator.vibrate(18);
+  if (name === "wrong") navigator.vibrate([28, 50, 28]);
+}
+
 export function playSound(name: SoundName): void {
   if (!soundEnabled || !unlocked) return;
+  vibrate(name);
   if (isQuestionAudioPlaying()) return;
   const context = getContext();
   if (!context) return;

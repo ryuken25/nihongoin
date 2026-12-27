@@ -62,22 +62,37 @@ export function LessonReader({ lesson }: { lesson: LessonLevel }) {
   });
 
   return (
-    <div className="flex min-w-0 flex-col gap-5">
+    <div className="flex min-w-0 flex-col gap-5 lg:gap-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <Button variant="ghost" className="px-2" onClick={() => router.push(basePath)}>Keluar dari materi</Button>
+        <Button variant="ghost" className="-ml-4" onClick={() => router.push(basePath)}>Keluar dari materi</Button>
         <p className="text-sm text-ink/70">Kartu {cardIndex + 1} dari {lesson.cards.length}</p>
       </div>
-      <ol aria-label="Posisi kartu materi" className="flex items-center gap-2">
+      <ol aria-label="Posisi kartu materi" className="flex items-center gap-2 xl:hidden">
         {lesson.cards.map((item, index) => (
           <li key={item.id} aria-current={index === cardIndex ? "step" : undefined}>
-            <span aria-hidden className={`block h-2.5 w-2.5 rounded-full border ${index === cardIndex ? "border-action bg-action" : "border-line bg-surface"}`} />
+            <span aria-hidden className={`block h-2.5 w-2.5 rounded-full border-2 ${index === cardIndex ? "border-action bg-action" : "border-line bg-surface"}`} />
             <span className="sr-only">Kartu {index + 1}{index === cardIndex ? ", sedang dibaca" : ""}</span>
           </li>
         ))}
       </ol>
-      <article key={card.id} aria-labelledby="judul-kartu" className="min-w-0 rounded-[10px] border border-line bg-surface p-4 sm:p-5">
+      <div className="grid min-w-0 xl:grid-cols-[17rem_minmax(0,1fr)] xl:items-start xl:gap-10">
+      <nav aria-label="Daftar kartu materi" className="sticky top-8 hidden xl:block">
+        <ol className="relative">
+          <span aria-hidden className="absolute bottom-7 left-[1.375rem] top-7 w-2 bg-action" />
+          {lesson.cards.map((item, index) => (
+            <li key={item.id}>
+              <button type="button" aria-current={index === cardIndex ? "step" : undefined} onClick={() => goTo(index)} className={`relative flex min-h-14 w-full items-center gap-3 rounded-lg px-2 py-2 text-left hover:bg-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action ${index === cardIndex ? "bg-soft font-bold" : "text-ink/75"}`}>
+                <span aria-hidden className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-4 border-action text-sm font-bold ${index <= cardIndex ? "bg-action text-action-contrast" : "bg-surface text-ink"}`}>{index + 1}</span>
+                <span className="min-w-0 break-words"><Furigana text={item.title} enabled={false} /></span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <div className="flex min-w-0 flex-col gap-5">
+      <article key={card.id} aria-labelledby="judul-kartu" className="min-w-0 rounded-lg border-2 border-line bg-surface p-4 sm:p-5 lg:p-8">
         <div className="mb-5 flex items-start justify-between gap-3">
-          <h1 id="judul-kartu" ref={headingRef} tabIndex={-1} className="min-w-0 font-display text-2xl font-bold focus:outline-none"><Furigana text={card.title} enabled={state.settings.furigana} /></h1>
+          <h1 id="judul-kartu" ref={headingRef} tabIndex={-1} className="min-w-0 font-display text-2xl font-extrabold focus:outline-none lg:text-3xl"><Furigana text={card.title} enabled={state.settings.furigana} /></h1>
           <Lulu scene="belajar" className="h-16 w-16 shrink-0" />
         </div>
         <LessonCardBody key={card.id} card={card} furigana={state.settings.furigana} />
@@ -92,6 +107,8 @@ export function LessonReader({ lesson }: { lesson: LessonLevel }) {
       </div>
       <ExamContentNotice state={contentState} />
       <Button variant="ghost" className="self-center px-2" disabled={!contentState.content} onClick={start}>Lewati, langsung latihan</Button>
+      </div>
+      </div>
     </div>
   );
 }

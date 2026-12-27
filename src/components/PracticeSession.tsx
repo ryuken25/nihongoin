@@ -6,6 +6,9 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { AnswerChoice } from "@/components/AnswerChoice";
+import { KeyHint, useSessionKeys } from "@/components/SessionKeys";
+import { StationSign } from "@/components/StationSign";
+import { STATION_NAMES } from "@/config/stations";
 import { BottomPanel } from "@/components/BottomPanel";
 import { Button } from "@/components/Button";
 import { ExamContentNotice } from "@/components/ExamContentNotice";
@@ -24,7 +27,7 @@ import { SoundToggle } from "@/components/SoundToggle";
 import { StoryLineView } from "@/components/StoryLineView";
 import { StimulusText } from "@/components/StimulusText";
 import { useGuest } from "@/components/GuestProvider";
-import { QUESTION_TYPE_META } from "@/config/exams";
+import { EXAM_INFO, QUESTION_TYPE_META, timedSections } from "@/config/exams";
 import { PEMERAN } from "@/config/pemeran";
 import { getQuestionInstruction } from "@/config/question-instructions";
 import type { LessonCard, LessonLevel } from "@/content/lesson-schema";
@@ -179,6 +182,8 @@ export function PracticeSession() {
     })
     : [];
 
+  useSessionKeys();
+
   useEffect(() => {
     setSoundEnabled(state.settings.sound);
   }, [state.settings.sound]);
@@ -217,6 +222,17 @@ export function PracticeSession() {
     });
     return () => cancelAnimationFrame(frame);
   }, [checked, panelHeight, questionId, referenceCardId]);
+
+  useEffect(() => {
+    if (!checked || !window.matchMedia("(min-width: 64rem)").matches) return;
+    const frame = requestAnimationFrame(() => {
+      const choices = choicesRef.current?.getBoundingClientRect();
+      const panel = document.querySelector("[data-panel-scroll]")?.parentElement?.getBoundingClientRect();
+      if (!choices || !panel || panel.bottom <= window.innerHeight) return;
+      window.scrollBy({ top: Math.max(0, Math.min(choices.top, panel.bottom - window.innerHeight) - 16), behavior: "auto" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [checked, questionId]);
 
   useEffect(() => {
     if (!referenceCardId) return;
@@ -404,7 +420,7 @@ export function PracticeSession() {
   if (session.retryIntroPending) {
     const retryCount = session.retryQueuedIds?.length ?? 0;
     return (
-      <div className="session-shell mx-auto flex min-h-dvh w-full max-w-[40rem] min-w-0 flex-col px-4 pt-4 sm:justify-center">
+      <div className="session-shell mx-auto flex min-h-dvh w-full max-w-[40rem] min-w-0 flex-col px-4 pt-4 sm:justify-center lg:max-w-[52rem]">
         <header className="flex items-center justify-between gap-2">
           <Button variant="ghost" className="session-flush shrink-0" onClick={() => router.push(session.firstPractice || session.mode ? "/belajar" : "/latihan")}>Simpan dan keluar</Button>
           <SoundToggle
@@ -422,6 +438,7 @@ export function PracticeSession() {
           <p className="text-ink/75">Soal yang tadi belum tepat ditanyakan sekali lagi. Nilai utama tidak berubah.</p>
           <div className="mt-2 flex flex-wrap gap-3">
             <Button
+              data-enter-action
               size="lg"
               onClick={() => {
                 window.scrollTo(0, 0);
@@ -448,7 +465,7 @@ export function PracticeSession() {
 
   if (interlude) {
     return (
-      <div className="session-shell mx-auto flex min-h-dvh w-full max-w-[40rem] min-w-0 flex-col px-4 pt-4 sm:justify-center">
+      <div className="session-shell mx-auto flex min-h-dvh w-full max-w-[40rem] min-w-0 flex-col px-4 pt-4 sm:justify-center lg:max-w-[52rem]">
         <header className="flex items-center justify-between gap-2">
           <Button variant="ghost" className="session-flush shrink-0" onClick={() => router.push("/belajar")}>Simpan dan keluar</Button>
           <SoundToggle
@@ -472,7 +489,7 @@ export function PracticeSession() {
         </div>
         <div className="sticky bottom-0 z-10 -mx-4 border-t-2 border-line bg-paper px-4 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
           {interludeComplete ? (
-            <Button size="lg" className="w-full" onClick={advanceInterlude}>Lanjut ke soal</Button>
+            <Button data-enter-action size="lg" className="w-full" onClick={advanceInterlude}>Lanjut ke soal</Button>
           ) : interlude.kind === "listen_order" ? (
             <div className="flex items-center gap-3">
               <Button size="lg" className="min-w-0 flex-1" disabled={!listenOrderCanCheck} onClick={() => listenOrderCheckRef.current?.()}>Cek susunan</Button>
@@ -681,7 +698,7 @@ export function PracticeSession() {
   }
 
   return (
-    <div data-question-id={question.id} data-session-mode={session.mode ?? "classic"} data-retry={isRetry ? "true" : "false"} className={`session-shell mx-auto flex min-h-dvh w-full max-w-[40rem] min-w-0 flex-col px-4 pt-4 ${checked ? "" : "sm:justify-center"}`}>
+    <div data-question-id={question.id} data-session-mode={session.mode ?? "classic"} data-retry={isRetry ? "true" : "false"} className={`session-shell mx-auto flex min-h-dvh w-full max-w-[40rem] min-w-0 flex-col px-4 pt-4 lg:max-w-[76rem] lg:justify-start lg:px-10 lg:pt-6 ${checked ? "" : "sm:justify-center"}`}>
       <header className="flex items-center justify-between gap-2">
         <Button variant="ghost" className="session-flush shrink-0" onClick={() => router.push(session.firstPractice || session.mode ? "/belajar" : "/latihan")}>Simpan dan keluar</Button>
         <SoundToggle
@@ -695,8 +712,9 @@ export function PracticeSession() {
       </header>
       <div className="mt-4"><SessionProgressTrack value={progress.value} max={progress.max} currentIndex={isRetry ? Math.max(0, currentIndex - originalCount) : currentIndex} label={progress.label} meta={isRetry ? "Coba lagi" : QUESTION_TYPE_META[question.type].label} ariaLabel="Progres sesi latihan" /></div>
       <SaveStatus />
-      <div className="flex flex-1 flex-col gap-5 py-6 sm:flex-none" style={{ paddingBottom: checked ? panelHeight : undefined }}>
-        {stimulus ? <section className="rounded-lg border-2 border-line bg-soft p-4"><h2 className="font-display text-lg font-extrabold" lang="ja"><Furigana text={stimulus.title ?? ""} enabled={state.settings.furigana} /></h2><div className="mt-3"><StimulusText text={stimulus.text} enabled={state.settings.furigana} /></div></section> : null}
+      <div className={`flex flex-1 flex-col gap-5 py-6 sm:flex-none lg:grid lg:items-start lg:gap-x-10 lg:gap-y-6 lg:py-8 ${stimulus ? "lg:grid-cols-2" : "lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_26rem]"}`} style={{ paddingBottom: checked && panelHeight > 0 ? panelHeight : undefined }}>
+        {stimulus ? <section data-reading className="min-w-0 lg:sticky lg:top-6 lg:row-span-2 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto lg:p-6 rounded-lg border-2 border-line bg-soft p-4"><h2 className="font-display text-lg font-extrabold" lang="ja"><Furigana text={stimulus.title ?? ""} enabled={state.settings.furigana} /></h2><div className="mt-3"><StimulusText text={stimulus.text} enabled={state.settings.furigana} /></div></section> : null}
+        <div className="flex min-w-0 flex-col gap-5 lg:gap-6">
         {question.audioSegments.some((segment) => segment.audioSrc) ? <section className="rounded-lg bg-soft p-4"><PracticeAudio key={question.id} segments={question.audioSegments} framed={false} /></section> : null}
         <section className="flex min-w-0 flex-col gap-2">
           {promptContent}
@@ -704,7 +722,7 @@ export function PracticeSession() {
         {tapActivity ? (
           <div ref={choicesRef}><TapSentenceInput activity={tapActivity} value={responseOrder} disabled={checked} furigana={state.settings.furigana} onChange={(order) => setInteraction({ questionId: question.id, questionIndex: currentIndex, choiceIndex: order[starPosition - 1] ?? null, checked: false, responseOrder: order })} /></div>
         ) : (
-          <div ref={choicesRef} className="flex flex-col gap-3" role="group" aria-label="Pilihan jawaban">
+          <div ref={choicesRef} data-answer-choices className="flex flex-col gap-3" role="group" aria-label="Pilihan jawaban">
             {question.choices.map((choice, index) => {
               const status = checked && index === question.answerIndex ? "correct" : checked && index === selected ? "wrong" : undefined;
               const markDelay = checked && selected !== null && selected !== question.answerIndex && index === question.answerIndex ? 120 : 0;
@@ -716,13 +734,26 @@ export function PracticeSession() {
           </div>
         )}
         <Button variant="ghost" className="session-flush self-start" aria-pressed={saved} onClick={() => updateGuest((current) => changeSavedQuestion(current, question.id, saved, new Date().toISOString(), createId()))}>{saved ? "Tersimpan" : "Simpan soal"}{saved ? <BookmarkCheck aria-hidden size={19} /> : <Bookmark aria-hidden size={19} />}</Button>
-      </div>
-      {!checked ? <div className="sticky bottom-0 z-10 -mx-4 border-t-2 border-line bg-paper px-4 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))]"><Button size="lg" className="w-full" disabled={!canCheck} onClick={checkAnswer}>Cek jawaban</Button></div> : null}
+        {!checked ? <div className="sticky bottom-0 z-10 -mx-4 mt-auto border-t-2 border-line bg-paper px-4 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] lg:mx-0 lg:mt-0 lg:border-t-0 lg:px-0"><Button data-enter-action size="lg" className="w-full" disabled={!canCheck} onClick={checkAnswer}>Cek jawaban</Button></div> : null}
+        </div>
+        {!checked && !stimulus ? (
+          <aside aria-label="Info soal" className="hidden min-w-0 flex-col gap-5 lg:flex">
+            <StationSign previous={EXAM_INFO[session.exam].name} next={timedSections[session.exam].find((item) => item.id === question.timedSection)?.label}>
+              <p lang="ja" className="font-display text-3xl font-extrabold">{STATION_NAMES[question.type]}</p>
+            </StationSign>
+            <Lulu scene="belajar" className="mx-auto h-44 w-44" />
+            <div className="flex flex-col gap-2">
+              {tapActivity ? null : <KeyHint keys={question.choices.map((_, index) => String(index + 1))}>pilih jawaban</KeyHint>}
+              <KeyHint keys={["Enter"]}>cek, lalu lanjut</KeyHint>
+            </div>
+          </aside>
+        ) : null}
       <BottomPanel
         open={checked}
         title={referenceCard ? "Materi terkait" : "Pembahasan"}
         onHeightChange={setPanelHeight}
-        footer={referenceCard ? <Button size="lg" className="w-full" onClick={closeReference}>Kembali ke soal</Button> : <Button size="lg" className="w-full" onClick={nextQuestion}>{currentIndex === sessionQuestions.length - 1 ? "Lihat hasil" : "Soal berikutnya"}</Button>}
+        dock={stimulus ? "below" : "side"}
+        footer={referenceCard ? <Button size="lg" className="w-full" onClick={closeReference}>Kembali ke soal</Button> : <Button data-enter-action size="lg" className="w-full" onClick={nextQuestion}>{currentIndex === sessionQuestions.length - 1 ? "Lihat hasil" : "Soal berikutnya"}</Button>}
       >
         {referenceCard ? (
           <div className="flex min-w-0 flex-col gap-4">
@@ -745,6 +776,7 @@ export function PracticeSession() {
           </div>
         )}
       </BottomPanel>
+      </div>
     </div>
   );
 }

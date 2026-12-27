@@ -42,7 +42,7 @@ export function QuestionPrompt({
         lang={promptLanguage}
         tabIndex={Heading === "h1" ? -1 : undefined}
         className={cn(
-          "whitespace-pre-line font-display text-xl font-bold leading-9 focus:outline-none",
+          "whitespace-pre-line font-display text-xl font-bold leading-9 lg:text-2xl lg:leading-11 focus:outline-none",
           headingClassName,
         )}
       >

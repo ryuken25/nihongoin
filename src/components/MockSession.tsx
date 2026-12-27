@@ -11,6 +11,7 @@ import { Furigana } from "@/components/Furigana";
 import { MockAudio } from "@/components/MockAudio";
 import { MockResultView } from "@/components/MockResultView";
 import { QuestionPrompt } from "@/components/QuestionPrompt";
+import { useSessionKeys } from "@/components/SessionKeys";
 import { StimulusText } from "@/components/StimulusText";
 import { useGuest } from "@/components/GuestProvider";
 import { QUESTION_TYPE_META, type ExamId } from "@/config/exams";
@@ -35,6 +36,7 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
   const [clockOffset, setClockOffset] = useState(0);
   const expiryRequest = useRef<string | null>(null);
   const now = clientNow + clockOffset;
+  useSessionKeys();
 
   const applyView = useCallback((next: PublicMockSession) => {
     setView(next);
@@ -171,10 +173,10 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
   }
 
   if (!simulationAvailable && !availableExams[state.onboarding.exam]) {
-    return <div className="rounded-[10px] border border-line bg-surface p-4"><h1 className="font-display text-2xl font-bold">Masih disiapkan</h1><p className="mt-2 text-sm text-ink/70">Soal simulasi untuk ujian ini belum tersedia.</p><Button className="mt-4" onClick={() => router.push("/ujian")}>Kembali ke Ujian</Button></div>;
+    return <div className="rounded-lg border-2 border-line bg-surface p-4"><h1 className="font-display text-2xl font-bold">Masih disiapkan</h1><p className="mt-2 text-sm text-ink/70">Soal simulasi untuk ujian ini belum tersedia.</p><Button className="mt-4" onClick={() => router.push("/ujian")}>Kembali ke Ujian</Button></div>;
   }
   if (!simulationAvailable) {
-    return <div className="rounded-[10px] border border-line bg-surface p-4"><h1 className="font-display text-2xl font-bold">Simulasi belum tersedia</h1><p className="mt-2 text-sm text-ink/70">Simulasi belum bisa dipakai saat ini. Kamu tetap bisa belajar lewat latihan lain.</p><Button className="mt-4" onClick={() => router.push("/ujian")}>Kembali ke Ujian</Button></div>;
+    return <div className="rounded-lg border-2 border-line bg-surface p-4"><h1 className="font-display text-2xl font-bold">Simulasi belum tersedia</h1><p className="mt-2 text-sm text-ink/70">Simulasi belum bisa dipakai saat ini. Kamu tetap bisa belajar lewat latihan lain.</p><Button className="mt-4" onClick={() => router.push("/ujian")}>Kembali ke Ujian</Button></div>;
   }
   if (loading) return <p className="py-10 text-ink/70">Memuat simulasi…</p>;
   if (view?.result) return <MockResultView result={view.result} furigana={state.settings.furigana} onDone={() => router.push("/ujian")} />;
@@ -183,11 +185,11 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
     const exam = state.onboarding.exam;
     const contentAvailable = availableExams[exam];
     return (
-      <div className="flex max-w-xl flex-col gap-5">
+      <div className="flex max-w-2xl flex-col gap-5">
         <h1 className="font-display text-3xl font-bold">Simulasi mini 12 soal</h1>
         <p className="text-ink/75">Waktu tetap berjalan walaupun halaman ini ditutup atau dimuat ulang.</p>
         <ul className="list-disc pl-5 text-sm text-ink/75"><li>Jawaban tersimpan setiap kali kamu memilih.</li>{exam === "jft" ? <><li>Satu sisa waktu total dipakai untuk semua bagian. Waktu habis langsung mengumpulkan simulasi.</li><li>Kamu boleh kembali dan mengubah jawaban di dalam bagian, kecuali bagian mendengar. Pindah bagian tidak bisa balik dan audio maksimal 2 kali.</li></> : <><li>Waktu habis memindahkan blok atau mengumpulkan otomatis.</li><li>Kamu bebas berpindah soal di dalam blok aktif.</li></>}</ul>
-        <p className="rounded-[10px] border border-line bg-surface p-4 text-sm">Soal contoh untuk latihan, bukan soal resmi.</p>
+        <p className="rounded-lg border-2 border-line bg-surface p-4 text-sm">Soal contoh untuk latihan, bukan soal resmi.</p>
         {!contentAvailable ? <p role="status" className="font-medium">Masih disiapkan</p> : <Button size="lg" disabled={busy} onClick={() => void start()}>{busy ? "Menyiapkan simulasi…" : "Mulai simulasi"}</Button>}
         <Button variant="ghost" className="self-start" onClick={() => router.push("/ujian")}>Kembali ke Ujian</Button>
       </div>
@@ -215,9 +217,9 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
     <div className="flex min-w-0 flex-col gap-5 pb-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div><h1 className="mt-1 font-display text-2xl font-bold">{section.label}</h1></div>
-        <div className="rounded-[10px] border border-line bg-surface px-4 py-2 text-right"><p className="flex items-center gap-2 text-xs text-ink/65"><Clock3 aria-hidden size={16} /> {view.exam === "jft" ? "Sisa waktu total" : "Sisa waktu blok"}</p><p aria-label={view.exam === "jft" ? "Sisa waktu total" : "Sisa waktu blok"} role="timer" className="font-display text-2xl font-bold tabular-nums">{formatClock((deadline ?? now) - now)}</p></div>
+        <div className="rounded-lg border-2 border-line bg-surface px-4 py-2 text-right"><p className="flex items-center gap-2 text-xs text-ink/65"><Clock3 aria-hidden size={16} /> {view.exam === "jft" ? "Sisa waktu total" : "Sisa waktu blok"}</p><p aria-label={view.exam === "jft" ? "Sisa waktu total" : "Sisa waktu blok"} role="timer" className="font-display text-2xl font-bold tabular-nums">{formatClock((deadline ?? now) - now)}</p></div>
       </div>
-      {error ? <p role="alert" className="rounded-[10px] border border-wrong bg-surface p-3 text-sm text-wrong">{error}</p> : null}
+      {error ? <p role="alert" className="rounded-lg border-2 border-wrong bg-surface p-3 text-sm text-wrong">{error}</p> : null}
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-ink/70"><span>{view.exam === "jft" ? "Bagian" : "Blok"} {view.activeSectionIndex + 1} dari {view.sections.length}</span><span>Soal {position + 1} dari {section.questionCount}</span><span aria-live="polite">{busy ? "Menyimpan jawaban…" : "Jawaban tersimpan"}</span></div>
       <nav aria-label={view.exam === "jft" ? "Soal dalam bagian" : "Soal dalam blok"} className="flex flex-wrap gap-2">{sectionIndexes.map((index) => {
         const item = view.questions.find((entry) => entry.questionIndex === index);
@@ -227,23 +229,27 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
           : !item;
         const markedItem = item ? view.markedQuestionIds.includes(item.id) : false;
         const answeredItem = item ? view.answers[item.id] !== undefined : false;
-        return <button key={item?.id ?? `belum-dibuka-${index}`} type="button" aria-label={`Soal ${sectionIndexes.indexOf(index) + 1}${markedItem ? ", ditandai" : ""}`} aria-current={index === view.currentQuestionIndex ? "true" : undefined} disabled={busy || forbidden || (!item && !nextLinear)} onClick={() => void act({ type: "navigate", questionIndex: index })} className="relative min-h-11 min-w-11 rounded-[10px] border border-line bg-surface px-3 font-medium disabled:cursor-not-allowed disabled:opacity-40 aria-current:border-action aria-current:bg-action aria-current:text-action-contrast">{sectionIndexes.indexOf(index) + 1}{answeredItem ? <span className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-current" aria-hidden /> : null}{markedItem ? <Bookmark aria-hidden className="absolute -right-1 -top-1 bg-surface" size={14} /> : null}</button>;
+        return <button key={item?.id ?? `belum-dibuka-${index}`} type="button" aria-label={`Soal ${sectionIndexes.indexOf(index) + 1}${markedItem ? ", ditandai" : ""}`} aria-current={index === view.currentQuestionIndex ? "true" : undefined} disabled={busy || forbidden || (!item && !nextLinear)} onClick={() => void act({ type: "navigate", questionIndex: index })} className="relative min-h-11 min-w-11 rounded-lg border-2 border-line bg-surface px-3 font-medium disabled:cursor-not-allowed disabled:opacity-40 aria-current:border-action aria-current:bg-action aria-current:text-action-contrast">{sectionIndexes.indexOf(index) + 1}{answeredItem ? <span className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-current" aria-hidden /> : null}{markedItem ? <Bookmark aria-hidden className="absolute -right-1 -top-1 bg-surface" size={14} /> : null}</button>;
       })}</nav>
-      {stimulus ? <section className="rounded-[10px] border border-line bg-surface p-4"><h2 className="font-display text-lg font-bold" lang="ja"><Furigana text={stimulus.title ?? ""} enabled={state.settings.furigana} /></h2><div className="mt-3"><StimulusText text={stimulus.text} enabled={state.settings.furigana} /></div></section> : null}
+      <div className={stimulus ? "grid min-w-0 gap-5 xl:grid-cols-2 xl:items-start xl:gap-8" : "flex min-w-0 flex-col gap-5 lg:max-w-3xl"}>
+      {stimulus ? <section className="min-w-0 xl:sticky xl:top-6 xl:max-h-[calc(100dvh-3rem)] xl:overflow-y-auto rounded-lg border-2 border-line bg-surface p-4"><h2 className="font-display text-lg font-bold" lang="ja"><Furigana text={stimulus.title ?? ""} enabled={state.settings.furigana} /></h2><div className="mt-3"><StimulusText text={stimulus.text} enabled={state.settings.furigana} /></div></section> : null}
+      <div className="flex min-w-0 flex-col gap-5">
       <MockAudio question={question} plays={view.audioPlays[question.id] ?? 0} maxPlays={section.maxAudioPlays} disabled={busy} onPlay={() => act({ type: "playAudio", questionId: question.id })} />
       <section aria-labelledby="pertanyaan-simulasi">
         <p className="text-sm text-ink/65">{QUESTION_TYPE_META[question.type].label}</p>
         <QuestionPrompt as="h2" headingId="pertanyaan-simulasi" headingClassName="mt-2" prompt={question.prompt} instruction={getQuestionInstruction(question.type, view.exam === "jft" ? "id" : "ja")} instructionLanguage={view.exam === "jft" ? "id" : "ja"} furigana={state.settings.furigana} />
         {question.starPosition ? <p className="mt-2 text-sm text-ink/70">Bintang ★ ada di posisi {question.starPosition}.</p> : null}
       </section>
-      <div className="flex flex-col gap-3" role="group" aria-label="Pilihan jawaban simulasi">{question.choices.map((choice, index) => <AnswerChoice key={index} marker={String(index + 1)} selected={selected === index} disabled={busy} onSelect={() => void act({ type: "answer", questionId: question.id, choiceIndex: index })}>{choice.imageSrc ? <Image src={choice.imageSrc} alt={stripFurigana(choice.imageAlt ?? "")} width={140} height={105} unoptimized /> : <Furigana text={choice.text ?? ""} enabled={state.settings.furigana} />}</AnswerChoice>)}</div>
+      <div data-answer-choices className="flex flex-col gap-3" role="group" aria-label="Pilihan jawaban simulasi">{question.choices.map((choice, index) => <AnswerChoice key={index} marker={String(index + 1)} selected={selected === index} disabled={busy} onSelect={() => void act({ type: "answer", questionId: question.id, choiceIndex: index })}>{choice.imageSrc ? <Image src={choice.imageSrc} alt={stripFurigana(choice.imageAlt ?? "")} width={140} height={105} unoptimized /> : <Furigana text={choice.text ?? ""} enabled={state.settings.furigana} />}</AnswerChoice>)}</div>
       {section.canMark ? <Button variant="ghost" className="self-start px-2" disabled={busy} aria-pressed={marked} onClick={() => void act({ type: "mark", questionId: question.id, marked: !marked })}>{marked ? <BookmarkCheck aria-hidden size={19} /> : <Bookmark aria-hidden size={19} />}{marked ? "Ditandai untuk dilihat lagi" : "Tandai untuk dilihat lagi"}</Button> : null}
       <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
         <Button variant="secondary" disabled={busy || position <= 0 || !section.canGoBackward} onClick={() => void act({ type: "navigate", questionIndex: sectionIndexes[position - 1] ?? view.currentQuestionIndex })}><ArrowLeft aria-hidden size={18} /> Sebelumnya</Button>
-        {position < sectionIndexes.length - 1 ? <Button disabled={busy} onClick={() => void act({ type: "navigate", questionIndex: sectionIndexes[position + 1] ?? view.currentQuestionIndex })}>Berikutnya <ArrowRight aria-hidden size={18} /></Button> : <Button disabled={busy} onClick={() => lastSection ? setConfirmSubmit(true) : void act({ type: "finishSection" })}>{lastSection ? "Kumpulkan simulasi" : view.exam === "jft" ? "Selesaikan bagian" : "Selesaikan blok"}<Flag aria-hidden size={18} /></Button>}
+        {position < sectionIndexes.length - 1 ? <Button data-enter-action disabled={busy} onClick={() => void act({ type: "navigate", questionIndex: sectionIndexes[position + 1] ?? view.currentQuestionIndex })}>Berikutnya <ArrowRight aria-hidden size={18} /></Button> : <Button disabled={busy} onClick={() => lastSection ? setConfirmSubmit(true) : void act({ type: "finishSection" })}>{lastSection ? "Kumpulkan simulasi" : view.exam === "jft" ? "Selesaikan bagian" : "Selesaikan blok"}<Flag aria-hidden size={18} /></Button>}
       </div>
       {lastSection ? <Button variant="ghost" className="self-end" disabled={busy} onClick={() => setConfirmSubmit(true)}>Kumpulkan sekarang</Button> : null}
-      {confirmSubmit ? <div className="fixed inset-0 z-50 flex items-end justify-center bg-overlay p-4 sm:items-center"><section role="alertdialog" aria-modal="true" aria-labelledby="konfirmasi-kumpul" className="w-full max-w-md rounded-[10px] border border-line bg-surface p-5"><h2 id="konfirmasi-kumpul" className="font-display text-xl font-bold">Kumpulkan simulasi?</h2><p className="mt-3 text-ink/75">Masih ada <strong>{emptyCount} soal kosong</strong>. Jawaban tidak bisa diubah setelah dikumpulkan.</p><div className="mt-5 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end"><Button variant="secondary" disabled={busy} onClick={() => setConfirmSubmit(false)}>Batal</Button><Button disabled={busy} onClick={() => void act({ type: "submit", confirm: true }).then((success) => { if (success) setConfirmSubmit(false); })}>Ya, kumpulkan</Button></div></section></div> : null}
+      </div>
+      </div>
+      {confirmSubmit ? <div className="fixed inset-0 z-50 flex items-end justify-center bg-overlay p-4 sm:items-center"><section role="alertdialog" aria-modal="true" aria-labelledby="konfirmasi-kumpul" className="w-full max-w-md rounded-lg border-2 border-line bg-surface p-5"><h2 id="konfirmasi-kumpul" className="font-display text-xl font-bold">Kumpulkan simulasi?</h2><p className="mt-3 text-ink/75">Masih ada <strong>{emptyCount} soal kosong</strong>. Jawaban tidak bisa diubah setelah dikumpulkan.</p><div className="mt-5 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end"><Button variant="secondary" disabled={busy} onClick={() => setConfirmSubmit(false)}>Batal</Button><Button disabled={busy} onClick={() => void act({ type: "submit", confirm: true }).then((success) => { if (success) setConfirmSubmit(false); })}>Ya, kumpulkan</Button></div></section></div> : null}
     </div>
   );
 }

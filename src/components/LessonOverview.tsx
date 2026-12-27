@@ -52,7 +52,9 @@ export function LessonOverview({ lesson, story, questionCount }: {
 
   return (
     <div className="flex min-w-0 flex-col gap-6">
-      <Button variant="ghost" className="self-start px-2" onClick={() => router.push("/belajar")}>Kembali ke Belajar</Button>
+      <Button variant="ghost" className="-ml-4 self-start" onClick={() => router.push("/belajar")}>Kembali ke Belajar</Button>
+      <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start xl:gap-10">
+      <div className="flex min-w-0 flex-col gap-6">
       <header>
         <StationSign previous={siblings[position - 1]} next={siblings[position + 1]}>
           <div className="flex items-center gap-4 text-left">
@@ -73,7 +75,9 @@ export function LessonOverview({ lesson, story, questionCount }: {
           <StoryLineView line={story.opening} furigana={state.settings.furigana} />
         </>
       ) : null}
-      <p className="border-y border-line py-3 text-ink/75">{lesson.cards.length} kartu materi, lalu {questionCount} soal latihan.</p>
+      </div>
+      <div className="flex min-w-0 flex-col gap-6 xl:rounded-lg xl:border-2 xl:border-line xl:bg-surface xl:p-5">
+      <p className="border-y-2 border-line py-3 text-ink/75 xl:border-0 xl:p-0 xl:font-medium xl:text-ink">{lesson.cards.length} kartu materi, lalu {questionCount} soal latihan.</p>
       <ExamContentNotice state={contentState} />
       {notice ? <p role="alert" className="text-wrong">{notice}</p> : null}
       <div className="flex flex-col gap-3">
@@ -81,6 +85,8 @@ export function LessonOverview({ lesson, story, questionCount }: {
         <Button size="lg" variant="secondary" disabled={!contentState.content} onClick={start}>Langsung latihan <ArrowRight aria-hidden size={20} /></Button>
       </div>
       <p className="text-sm text-ink/65">Materi boleh dilewati. Kamu tetap bisa mendapat stempel setelah latihan selesai.</p>
+      </div>
+      </div>
       {story && earnedAt ? <StampBook story={story} earnedAt={earnedAt} furigana={state.settings.furigana} /> : null}
     </div>
   );
