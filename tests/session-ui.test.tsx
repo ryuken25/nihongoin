@@ -5,16 +5,20 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
 import { AnswerChoice } from "@/components/AnswerChoice";
+import { BottomPanel } from "@/components/BottomPanel";
 import { SessionProgressTrack } from "@/components/SessionProgressTrack";
 
 describe("jalur kemajuan sesi", () => {
   it("menampilkan satu titik per soal dengan titik sekarang lebih besar", () => {
     const html = renderToStaticMarkup(
-      <SessionProgressTrack value={2} max={5} currentIndex={2} label="Soal 3 dari 5" />,
+      <SessionProgressTrack value={2} max={5} currentIndex={2} label="Soal 3 dari 5" meta="Bentuk tata bahasa" />,
     );
     expect(html).toContain('role="progressbar"');
     expect(html).toContain('aria-valuenow="2"');
     expect(html).toContain("Soal 3 dari 5");
+    expect(html).toContain("Bentuk tata bahasa");
+    expect(html).not.toContain("%");
+    expect(html).not.toContain("truncate");
     expect(html.match(/data-station-dot=/g)).toHaveLength(5);
     expect(html.match(/data-station-current="true"/g)).toHaveLength(1);
     expect(html).toContain("h-5 w-5");
@@ -42,6 +46,23 @@ describe("pilihan jawaban bersama simulasi", () => {
     expect(html).not.toContain("Benar");
     expect(html).not.toContain("Salah");
     expect(html).not.toContain("data-pen-mark");
+  });
+});
+
+describe("panel pembahasan", () => {
+  it("tidak modal, tanpa lapisan gelap, dan maksimal 55 persen layar di HP", () => {
+    const html = renderToStaticMarkup(
+      <BottomPanel open title="Pembahasan" footer={<button type="button">Soal berikutnya</button>}>
+        Benar
+      </BottomPanel>,
+    );
+    expect(html).toContain('role="dialog"');
+    expect(html).toContain('aria-labelledby=');
+    expect(html).not.toContain("aria-modal");
+    expect(html).not.toContain("bg-overlay");
+    expect(html).toContain("sr-only");
+    expect(html).toContain("max-h-[55dvh]");
+    expect(html).toContain("overflow-y-auto");
   });
 });
 

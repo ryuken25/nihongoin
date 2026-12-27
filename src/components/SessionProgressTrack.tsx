@@ -5,6 +5,7 @@ interface SessionProgressTrackProps {
   max: number;
   currentIndex: number;
   label: string;
+  meta?: string;
   ariaLabel?: string;
   className?: string;
 }
@@ -15,21 +16,21 @@ export function SessionProgressTrack({
   max,
   currentIndex,
   label,
+  meta,
   ariaLabel = "Progres sesi latihan",
   className,
 }: SessionProgressTrackProps) {
   const safeMax = max > 0 ? max : 1;
   const clamped = Math.min(Math.max(value, 0), safeMax);
-  const percent = Math.round((clamped / safeMax) * 100);
   const currentStation = Math.min(Math.max(currentIndex, 0), safeMax - 1);
   const stations = Array.from({ length: safeMax }, (_, index) => index);
   const markerRatio = safeMax <= 1 ? 0.5 : Math.min(Math.max(clamped / safeMax, 0), 1);
 
   return (
     <div className={cn("min-w-0", className)}>
-      <div className="mb-2 flex items-center justify-between gap-3 text-sm text-ink/75">
-        <span>{label}</span>
-        <span>{percent}%</span>
+      <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm text-ink/75">
+        <span className="font-medium">{label}</span>
+        {meta ? <span className="min-w-0 break-words text-right font-medium text-action">{meta}</span> : null}
       </div>
       <div
         role="progressbar"

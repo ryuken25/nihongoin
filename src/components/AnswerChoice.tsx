@@ -85,7 +85,7 @@ export function AnswerChoice({
         {status === "correct" ? (
           <svg
             viewBox="0 0 36 36"
-            className="pointer-events-none absolute -inset-1.5 h-10 w-10 overflow-visible text-correct"
+            className="pointer-events-none absolute -inset-2 h-11 w-11 overflow-visible text-correct"
             fill="none"
             aria-hidden
             data-pen-mark="circle"
@@ -94,7 +94,7 @@ export function AnswerChoice({
               d="M18 5 C 9 5 4 11 4 18 C 4 26 10 31 18 31 C 27 31 32 25 32 17 C 32 10 27 4 18 4"
               pathLength={100}
               stroke="currentColor"
-              strokeWidth="2.6"
+              strokeWidth="3"
               strokeLinecap="round"
               strokeLinejoin="round"
               className="pen-stroke pen-circle"
@@ -104,7 +104,7 @@ export function AnswerChoice({
         ) : status === "wrong" ? (
           <svg
             viewBox="0 0 36 36"
-            className="pointer-events-none absolute -inset-1.5 h-10 w-10 overflow-visible text-wrong"
+            className="pointer-events-none absolute -inset-2 h-11 w-11 overflow-visible text-wrong"
             fill="none"
             aria-hidden
             data-pen-mark="slash"
@@ -113,7 +113,7 @@ export function AnswerChoice({
               d="M6 30 L30 6"
               pathLength={100}
               stroke="currentColor"
-              strokeWidth="2.8"
+              strokeWidth="3"
               strokeLinecap="round"
               className="pen-stroke pen-slash"
               style={{ animationDelay: `${markDelay}ms` }}

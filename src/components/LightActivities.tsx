@@ -258,7 +258,7 @@ export function SequenceBuilder({
           className="flex min-h-14 min-w-0 flex-wrap items-center gap-2 rounded-lg border-2 border-dashed border-line bg-soft p-2"
         >
           {renderedItems.length === 0 ? (
-            <p className="text-sm text-ink/75">{emptyHint}</p>
+            emptyHint ? <p className="text-sm text-ink/75">{emptyHint}</p> : null
           ) : (
             renderedItems.map((item) => {
               if (item.kind === "placeholder") {
@@ -370,7 +370,7 @@ export function TapSentenceInput({
         emptyHint="Pilih potongan kata di bawah."
         tokenGroupLabel="Potongan kata"
       />
-      <Button variant="ghost" className="self-start px-2" disabled={disabled || value.length === 0} onClick={() => onChange([])}>Hapus susunan</Button>
+      <Button variant="ghost" className="session-flush self-start" disabled={disabled || value.length === 0} onClick={() => onChange([])}>Hapus susunan</Button>
     </div>
   );
 }
@@ -379,9 +379,16 @@ export function WordPairBoard({ activity, furigana, onComplete }: { activity: Wo
   const [word, setWord] = useState<string | null>(null);
   const [meaning, setMeaning] = useState<string | null>(null);
   const [matched, setMatched] = useState<string[]>([]);
-  const [message, setMessage] = useState("Pilih satu kata dan satu arti.");
+  const [shake, setShake] = useState<string[]>([]);
+  const [message, setMessage] = useState("");
+  const shakeTimer = useRef<number | null>(null);
+
+  useEffect(() => () => {
+    if (shakeTimer.current) window.clearTimeout(shakeTimer.current);
+  }, []);
 
   function chooseWord(pairId: string) {
+    if (matched.includes(pairId) || shake.length > 0) return;
     playSound("select");
     setWord(pairId);
     if (!meaning) return;
@@ -389,6 +396,7 @@ export function WordPairBoard({ activity, furigana, onComplete }: { activity: Wo
   }
 
   function chooseMeaning(pairId: string) {
+    if (matched.includes(pairId) || shake.length > 0) return;
     playSound("select");
     setMeaning(pairId);
     if (!word) return;
@@ -401,13 +409,21 @@ export function WordPairBoard({ activity, furigana, onComplete }: { activity: Wo
       setMatched(next);
       setMessage(next.length === activity.pairs.length ? "Semua pasangan benar." : "Pasangan benar. Lanjutkan.");
       playSound("correct");
+      setWord(null);
+      setMeaning(null);
       if (next.length === activity.pairs.length) onComplete();
     } else {
       setMessage("Belum tepat. Coba arti yang lain.");
       playSound("wrong");
+      setShake([wordId, meaningId]);
+      if (shakeTimer.current) window.clearTimeout(shakeTimer.current);
+      shakeTimer.current = window.setTimeout(() => {
+        setShake([]);
+        setWord(null);
+        setMeaning(null);
+        shakeTimer.current = null;
+      }, 220);
     }
-    setWord(null);
-    setMeaning(null);
   }
 
   const group = (items: WordPairActivity["terms"], side: "word" | "meaning") => (
@@ -417,15 +433,23 @@ export function WordPairBoard({ activity, furigana, onComplete }: { activity: Wo
         {items.map((item) => {
           const done = matched.includes(item.pairId);
           const selected = (side === "word" ? word : meaning) === item.pairId;
+          const shaking = shake.includes(item.pairId);
+          const toneClass = done
+            ? "border-correct text-correct"
+            : shaking
+              ? "match-shake border-wrong text-wrong"
+              : selected
+                ? "border-action text-action"
+                : "border-line text-ink";
           return (
             <button
               key={item.pairId}
               type="button"
               aria-label={stripFurigana(item.text)}
               aria-pressed={selected}
-              disabled={done}
+              disabled={done || shake.length > 0}
               onClick={() => side === "word" ? chooseWord(item.pairId) : chooseMeaning(item.pairId)}
-              className={`press-light min-h-11 min-w-0 break-words rounded-lg border-2 bg-surface px-3 py-2 text-left text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:cursor-default ${done ? "border-correct text-correct" : selected ? "border-action text-action" : "border-line text-ink"}`}
+              className={`press-light min-h-11 min-w-0 break-words rounded-lg border-2 bg-surface px-3 py-2 text-left text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:cursor-default ${toneClass}`}
             >
               <Furigana text={item.text} enabled={furigana} />
             </button>
@@ -441,8 +465,7 @@ export function WordPairBoard({ activity, furigana, onComplete }: { activity: Wo
         {group(activity.terms, "word")}
         {group(activity.meanings, "meaning")}
       </div>
-      <p role="status" className="text-sm font-medium text-ink/75">{message}</p>
-      <p className="text-sm text-ink/70">{matched.length} dari {activity.pairs.length} pasangan selesai.</p>
+      {message ? <p role="status" className="text-sm font-medium text-ink/75">{message}</p> : null}
     </div>
   );
 }
@@ -457,7 +480,7 @@ interface OrderingDrag {
 
 export function OrderingBoard({ activity, furigana, onComplete }: { activity: OrderingActivity; furigana: boolean; onComplete: () => void }) {
   const [order, setOrder] = useState(() => activity.items.map((item) => item.id));
-  const [message, setMessage] = useState("Geser kartu atau pakai tombol naik dan turun, lalu cek urutanmu.");
+  const [message, setMessage] = useState("");
   const [announcement, setAnnouncement] = useState("");
   const [selected, setSelected] = useState<string | null>(null);
   const [drag, setDrag] = useState<OrderingDrag | null>(null);
@@ -675,7 +698,7 @@ export function OrderingBoard({ activity, furigana, onComplete }: { activity: Or
       </ol>
       <p className="sr-only" aria-live="polite">{announcement || `Urutan sekarang: ${order.map((id) => stripFurigana(items.get(id)?.text ?? "")).join(", ")}`}</p>
       <Button className="self-start" onClick={check}>Cek urutan</Button>
-      <p role="status" className="text-sm font-medium text-ink/75">{message}</p>
+      {message ? <p role="status" className="text-sm font-medium text-ink/75">{message}</p> : null}
       {drag ? (
         <span
           aria-hidden
@@ -705,7 +728,7 @@ export function ListenOrderBoard({
 }) {
   const [order, setOrder] = useState<number[]>([]);
   const [done, setDone] = useState(false);
-  const [message, setMessage] = useState("Putar audio kalau perlu, lalu susun potongan kalimatnya.");
+  const [message, setMessage] = useState("");
 
   function check() {
     const correct = order.length === activity.correctOrder.length
@@ -733,11 +756,11 @@ export function ListenOrderBoard({
         furigana={furigana}
         onChange={setOrder}
         dropLabel="Susunan potongan kalimat"
-        emptyHint="Ketuk atau geser potongan kalimat ke sini."
+        emptyHint=""
         tokenGroupLabel="Potongan kalimat"
       />
       <Button className="self-start" disabled={done || order.length === 0} onClick={check}>Cek susunan</Button>
-      <p role="status" className="text-sm font-medium text-ink/75">{message}</p>
+      {message ? <p role="status" className="text-sm font-medium text-ink/75">{message}</p> : null}
     </div>
   );
 }
@@ -822,7 +845,7 @@ export function ChatReplyBoard({ activity, furigana, onComplete }: { activity: C
         </div>
       ) : null}
       <p role="status" className="text-sm text-ink/75">
-        {finished ? "Chat selesai. Tiga balasan sudah terkirim." : `Giliran ${turnIndex + 1} dari ${activity.turns.length}. Pilih balasan untuk Raka.`}
+        {finished ? "Chat selesai. Tiga balasan sudah terkirim." : `Giliran ${turnIndex + 1} dari ${activity.turns.length}.`}
       </p>
     </div>
   );

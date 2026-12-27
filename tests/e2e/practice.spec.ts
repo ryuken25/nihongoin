@@ -223,21 +223,30 @@ test("panel memperlihatkan pilihan dan kedua jawaban saat salah", async ({ page 
   await page.getByRole("button", { name: "Cek jawaban" }).click();
   const panel = page.getByRole("dialog", { name: "Pembahasan" });
   await expect(panel).toBeVisible();
+  await expect(panel).not.toHaveAttribute("aria-modal", "true");
+  await expect(page.locator("[data-panel-overlay]")).toHaveCount(0);
   await expect(panel.locator("[data-genkouyoushi]")).toBeVisible();
-  await expect(panel).toContainText(`Belum tepat. Yang benar ${correctText}`);
+  await expect(panel).toContainText(`Belum tepat, yang benar ${correctText}`);
   await expect(panel).toContainText(`Jawabanmu ${wrongText}`);
   await expect(progress).toHaveAttribute("aria-valuenow", "1");
   await expect.poll(async () => {
-    const choice = await choices.nth(1).boundingBox();
+    const visible = await Promise.all(
+      [wrongIndex, question.answerIndex].map((index) => choices.nth(index).boundingBox()),
+    );
     const panelBox = await panel.boundingBox();
-    return Boolean(choice && panelBox && choice.y >= 0 && choice.y + choice.height <= panelBox.y);
+    return Boolean(
+      panelBox
+      && visible.every((choice) => choice && choice.y >= 0 && choice.y + choice.height <= panelBox.y),
+    );
   }).toBe(true);
   await expect.poll(() => panel.locator("[data-panel-scroll]").evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true);
 
-  const overlay = page.locator("[data-panel-overlay]");
-  await expect(overlay).toHaveCSS("background-color", "rgba(7, 11, 23, 0.62)");
-  await page.evaluate(() => { document.documentElement.dataset.theme = "dark"; });
-  await expect(overlay).toHaveCSS("background-color", "rgba(3, 6, 16, 0.7)");
+  const panelBox = await panel.boundingBox();
+  expect(panelBox!.height).toBeLessThanOrEqual(640 * 0.55 + 1);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.mouse.move(180, 100);
+  await page.mouse.wheel(0, 240);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
 });
 
 test("tombol berikutnya menempel di panel panjang pada 390x844", async ({ page }) => {
@@ -261,6 +270,7 @@ test("tombol berikutnya menempel di panel panjang pada 390x844", async ({ page }
   const panelBox = await panel.boundingBox();
   expect(buttonBox).not.toBeNull();
   expect(panelBox).not.toBeNull();
+  expect(panelBox!.height).toBeLessThanOrEqual(844 * 0.55 + 1);
   expect(buttonBox!.y + buttonBox!.height).toBeLessThanOrEqual(panelBox!.y + panelBox!.height);
   await expect.poll(() => panel.locator("[data-panel-scroll]").evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true);
 });
@@ -283,7 +293,7 @@ test("jawaban bertitik Jepang tidak mendapat titik kedua", async ({ page }) => {
   await page.locator('[role="group"][aria-label="Pilihan jawaban"] button').nth((question.answerIndex + 1) % question.choices.length).click();
   await page.getByRole("button", { name: "Cek jawaban" }).click();
   const panel = page.getByRole("dialog", { name: "Pembahasan" });
-  await expect(panel).toContainText(`Yang benar ${correctText}`);
+  await expect(panel).toContainText(`yang benar ${correctText}`);
   await expect(panel).not.toContainText("。.");
 });
 

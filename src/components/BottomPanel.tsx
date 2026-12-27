@@ -44,24 +44,6 @@ export function BottomPanel({
       if (event.key === "Escape") {
         onClose?.();
       }
-      if (event.key === "Tab") {
-        const focusable = panelRef.current?.querySelectorAll<HTMLElement>(
-          'button:not([disabled]), summary, a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])',
-        );
-        if (!focusable || focusable.length === 0) {
-          event.preventDefault();
-          return;
-        }
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (event.shiftKey && (document.activeElement === panelRef.current || document.activeElement === first)) {
-          event.preventDefault();
-          last?.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first?.focus();
-        }
-      }
     }
 
     document.addEventListener("keydown", handleKeyDown);
@@ -92,7 +74,17 @@ export function BottomPanel({
     return null;
   }
 
-  const header =
+  const closeButton = onClose ? (
+    <button
+      type="button"
+      onClick={onClose}
+      aria-label="Tutup panel"
+      className="press-light inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border-2 border-line bg-paper text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
+    >
+      <X aria-hidden size={20} />
+    </button>
+  ) : null;
+  const header = inline ? (
     title || onClose ? (
       <div className="mb-3 flex items-start justify-between gap-3">
         {title ? (
@@ -102,18 +94,17 @@ export function BottomPanel({
         ) : (
           <span />
         )}
-        {onClose ? (
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Tutup panel"
-            className="press-light inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border-2 border-line bg-paper text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
-          >
-            <X aria-hidden size={20} />
-          </button>
-        ) : null}
+        {closeButton}
       </div>
-    ) : null;
+    ) : null
+  ) : onClose ? (
+    <div className="mb-3 flex items-start justify-between gap-3">
+      {title ? <h2 id={titleId} className="sr-only">{title}</h2> : <span />}
+      {closeButton}
+    </div>
+  ) : title ? (
+    <h2 id={titleId} className="sr-only">{title}</h2>
+  ) : null;
 
   if (inline) {
     return (
@@ -132,27 +123,14 @@ export function BottomPanel({
   }
 
   return (
-    <div className="fixed inset-0 z-40 flex items-end justify-center">
-      {onClose ? (
-        <button
-          type="button"
-          aria-label="Tutup panel"
-          data-panel-overlay
-          tabIndex={-1}
-          onClick={onClose}
-          className="absolute inset-0 bg-overlay"
-        />
-      ) : (
-        <div aria-hidden data-panel-overlay className="absolute inset-0 bg-overlay" />
-      )}
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center">
       <section
         ref={panelRef}
         tabIndex={-1}
         role="dialog"
-        aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
         className={cn(
-          "bottom-panel-rise relative flex max-h-[75dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-lg border-2 border-b-0 border-line bg-surface p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-ink focus:outline-none",
+          "bottom-panel-rise pointer-events-auto relative flex max-h-[55dvh] w-full max-w-[40rem] flex-col overflow-hidden rounded-t-lg border-2 border-b-0 border-line bg-surface p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-ink focus:outline-none sm:max-h-[65dvh]",
           className,
         )}
       >

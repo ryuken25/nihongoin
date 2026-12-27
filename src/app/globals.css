@@ -268,6 +268,32 @@
   }
 }
 
+.session-flush {
+  padding-left: 0;
+  padding-right: 0;
+  justify-content: flex-start;
+}
+
+@keyframes match-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-3px);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+}
+
+.match-shake {
+  animation: match-shake 220ms ease-in-out;
+}
+
 @keyframes station-pulse {
   0%,
   100% {
@@ -297,5 +323,9 @@
   .press,
   .press-light {
     transition: none;
+  }
+
+  .match-shake {
+    animation: none;
   }
 }

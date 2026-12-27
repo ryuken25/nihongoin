@@ -102,10 +102,10 @@ async function answerCurrent(page: Page, correct: boolean, keyboard = false) {
   const panel = page.getByRole("dialog", { name: "Pembahasan" });
   await expect(panel).toBeVisible();
   if (correct) {
-    await expect(panel).toContainText("Benar.");
-    await expect(panel).not.toContainText("Benar. Yang benar");
+    await expect(panel).toContainText("Benar");
+    await expect(panel).not.toContainText("Benar Yang benar");
   } else {
-    await expect(panel).toContainText("Belum tepat. Yang benar");
+    await expect(panel).toContainText("Belum tepat, yang benar");
   }
   return id!;
 }
@@ -304,10 +304,10 @@ test("hasil memakai nama konsep yang enak dibaca", async ({ page }) => {
   }
   await expect(page.locator("[data-session-result]")).toBeVisible();
   expect(answeredWrong).toBe(true);
-  const review = page.getByRole("heading", { name: "Bagian yang perlu diulang" }).locator("..");
-  await expect(review).toContainText("menjawab tawaran kantong");
-  await expect(review).not.toContainText("fukuro response");
-  await expect(review).not.toContainText("fukuro-response");
+  const result = page.locator("[data-session-result]");
+  await expect(result).toContainText("menjawab tawaran kantong");
+  await expect(result).not.toContainText("fukuro response");
+  await expect(result).not.toContainText("fukuro-response");
 });
 
 test("soal utama dan ulangan memakai penomoran sendiri dengan progres yang tidak mundur", async ({ page }) => {

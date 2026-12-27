@@ -3,6 +3,7 @@ import path from "node:path";
 
 import { expect, test, type Page } from "@playwright/test";
 
+import { loadActivityFile } from "@/content/activity-reader";
 import { loadPracticeContent } from "@/content/practice-reader";
 import type { Question } from "@/content/schema";
 import { createDefaultGuestState, type ActiveSession } from "@/lib/guest";
@@ -97,7 +98,8 @@ async function answerN3WithKeyboard(page: Page, question: Question) {
   const panel = page.getByRole("dialog", { name: "Pembahasan" });
   await expect(panel).toBeVisible();
   await expect(panel).toBeFocused();
-  await expect(panel).toContainText("Benar.");
+  await expect(panel).toContainText("Benar");
+  await expect(page.locator("[data-panel-overlay]")).toHaveCount(0);
   await activateWithKeyboard(page, page.getByRole("button", { name: /Soal berikutnya|Lihat hasil/ }));
 }
 
@@ -144,8 +146,8 @@ test("sesi acak N3 seluruhnya selesai dengan keyboard di lebar 360px", async ({ 
   await expect(page.locator('img[src="/lulu/correct.webp"]')).toBeVisible();
   await expectNoHorizontalOverflow(page);
 
-  await expect(page.getByRole("heading", { name: "Soal yang perlu diulang" })).toBeVisible();
-  await expect(page.getByText("Tidak ada soal yang perlu diulang dari sesi ini.")).toBeVisible();
+  await expect(page.getByText("Tidak ada soal yang perlu diulang.", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Soal yang perlu diulang" })).toHaveCount(0);
   await expect(page.locator("[data-result-explanation]")).toHaveCount(0);
   await expectNoHorizontalOverflow(page);
 });
@@ -225,18 +227,26 @@ test("kartu susun kalimat bisa digeser dengan mouse lalu diatur dengan panah key
   await expect(keyboardCard).toBeFocused();
 });
 
-test("suara bisa dimatikan dari sesi dan tetap mati setelah muat ulang", async ({ page }) => {
+test("suara bisa dimatikan dari Aku atau sesi dan pilihannya tersimpan", async ({ page }) => {
   await seedCompletedGuest(page, {
     activeSession: seededSession(["n5-konbini-001"], { seed: "suara" }),
   });
-  await page.goto("/latihan/sesi");
-  const toggle = page.getByRole("button", { name: "Suara efek" });
-  await expect(toggle).toHaveAttribute("aria-pressed", "true");
-  await toggle.click();
-  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await page.goto("/aku");
+  const soundSetting = page.getByLabel("Suara efek");
+  await expect(soundSetting).toBeChecked();
+  await soundSetting.uncheck();
   await waitForProgressSaved(page);
   await page.reload();
-  await expect(page.getByRole("button", { name: "Suara efek" })).toHaveAttribute("aria-pressed", "false");
+  await expect(page.getByLabel("Suara efek")).not.toBeChecked();
+  await expect(page.getByLabel("Suara efek")).toBeVisible();
+  await page.goto("/latihan/sesi");
+  const toggle = page.getByRole("button", { name: "Suara efek" });
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await waitForProgressSaved(page);
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Suara efek" })).toHaveAttribute("aria-pressed", "true");
 });
 
 test("aktivitas urutkan kartu bisa digeser dengan mouse dan panah keyboard", async ({ page }) => {
@@ -270,6 +280,60 @@ test("aktivitas urutkan kartu bisa digeser dengan mouse dan panah keyboard", asy
   await expect(page.locator('p.sr-only[aria-live="polite"]')).toContainText("pindah ke posisi 2 dari 4.");
 });
 
+test("selingan cocokkan kata: yang salah lepas, yang cocok terkunci", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const simpleIds = n5Questions.filter((question) =>
+    question.type !== "sentence_ordering"
+    && question.choiceMode === "text"
+    && question.choices.length === 4
+    && question.choices.every((choice) => Boolean(choice.text))
+    && !question.stimulusId
+  ).slice(0, 4).map((question) => question.id);
+  await seedCompletedGuest(page, {
+    activeSession: seededSession(simpleIds, { seed: "tangkapan-kata", mode: "random" }),
+  });
+  await page.goto("/latihan/sesi");
+  for (let index = 0; index < 2; index += 1) {
+    await page.getByRole("group", { name: "Pilihan jawaban" }).getByRole("button").first().click();
+    await page.getByRole("button", { name: "Cek jawaban", exact: true }).click();
+    await expect(page.getByRole("dialog", { name: "Pembahasan" })).toBeVisible();
+    await page.getByRole("button", { name: /Soal berikutnya|Lihat hasil/ }).click();
+  }
+  await expect(page.getByRole("heading", { name: "Cocokkan kata", exact: true })).toBeVisible();
+  await expect(page.getByText("Aktivitas ringan di antara soal")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Lanjut ke soal", exact: true })).toHaveCount(0);
+
+  const bank = loadActivityFile("n5");
+  const wordGroup = page.getByRole("group", { name: "Kata", exact: true });
+  const meaningGroup = page.getByRole("group", { name: "Arti", exact: true });
+  const wordLabels = await wordGroup.getByRole("button").evaluateAll((buttons) =>
+    buttons.map((button) => button.getAttribute("aria-label")!),
+  );
+  const meaningLabels = await meaningGroup.getByRole("button").evaluateAll((buttons) =>
+    buttons.map((button) => button.getAttribute("aria-label")!),
+  );
+  const firstWord = wordLabels[0]!;
+  const pair = bank!.words.find((item) => stripFurigana(item.word) === firstWord);
+  const correctMeaning = stripFurigana(pair!.meaning);
+  const wrongMeaning = meaningLabels.find((label) => label !== correctMeaning)!;
+  const wordButton = wordGroup.getByRole("button", { name: firstWord, exact: true });
+  const wrongButton = meaningGroup.getByRole("button", { name: wrongMeaning, exact: true });
+  await wordButton.click();
+  await wrongButton.click();
+  await expect(wordButton).toHaveClass(/match-shake/);
+  await expect(wrongButton).toHaveClass(/match-shake/);
+  await expect(wordButton).toHaveAttribute("aria-pressed", "false");
+  await expect(wrongButton).toHaveAttribute("aria-pressed", "false");
+
+  const correctButton = meaningGroup.getByRole("button", { name: correctMeaning, exact: true });
+  await wordButton.click();
+  await correctButton.click();
+  await expect(wordButton).toBeDisabled();
+  await expect(correctButton).toBeDisabled();
+  await expect(wordButton).toHaveClass(/border-correct/);
+  await expect(correctButton).toHaveClass(/border-correct/);
+});
+
 test("reduced motion menampilkan hasil akhir tanpa gerak", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 390, height: 844 });
@@ -283,6 +347,8 @@ test("reduced motion menampilkan hasil akhir tanpa gerak", async ({ page }) => {
   await page.getByRole("button", { name: "Cek jawaban", exact: true }).click();
   const panel = page.getByRole("dialog", { name: "Pembahasan" });
   await expect(panel).toBeVisible();
+  await expect(panel).not.toHaveAttribute("aria-modal", "true");
+  await expect(page.locator("[data-panel-overlay]")).toHaveCount(0);
   await expect(panel).toHaveCSS("animation-name", "none");
   await expect(page.locator('[data-pen-mark="slash"] path')).toHaveCSS("animation-name", "none");
   await expect(page.locator('[data-pen-mark="circle"] path')).toHaveCSS("animation-name", "none");
@@ -300,6 +366,8 @@ test("reduced motion menampilkan hasil akhir tanpa gerak", async ({ page }) => {
   await expect(stamp).toHaveCSS("animation-name", "none");
   await expect(stamp).toHaveCSS("opacity", "1");
   await expect(page.locator("[data-result-explanation]")).toHaveCount(1);
+  await expect(page.locator("[data-result-explanation]")).toBeHidden();
+  await page.locator("details summary").first().click();
   await expect(page.locator("[data-result-explanation]")).toBeVisible();
 });
 
@@ -328,10 +396,13 @@ test("soal salah mampir ke layar coba lagi dan yang benar diulang tercatat", asy
   await expect(page.getByRole("heading", { name: "0 dari 1 benar" })).toBeVisible();
   await expect(page.locator("[data-retry-summary]")).toContainText("1 dari 1 soal coba lagi jadi benar.");
   await expect(page.locator("[data-date-stamp]")).toBeVisible();
-  const explanationLink = page.getByRole("link", { name: "Lihat pembahasan" }).first();
-  await expect(explanationLink).toBeVisible();
-  await explanationLink.click();
-  await expect(page.locator("[data-result-explanation]").first()).toBeInViewport();
+  await expect(page.getByRole("heading", { name: "Pembahasan soal salah" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Bagian yang perlu diulang" })).toHaveCount(0);
+  await expect(page.getByText(/% jawaban benar/)).toHaveCount(0);
+  const summary = page.locator("details summary").first();
+  await expect(summary).toBeVisible();
+  await summary.click();
+  await expect(page.locator("[data-result-explanation]").first()).toBeVisible();
   await expect(page.locator("[data-result-explanation]")).toContainText("Di coba lagi dan jadi benar.");
   await expect(page.getByRole("button", { name: "Ulangi soal salah", exact: true })).toBeVisible();
 });
