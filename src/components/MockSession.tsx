@@ -49,15 +49,15 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
         return;
       }
       const body: unknown = await response.json();
-      if (!response.ok) throw new Error("Sesi belum bisa dibuka. Coba lagi.");
+      if (!response.ok) throw new Error("Simulasi belum bisa dibuka. Coba lagi.");
       const next = body as PublicMockSession;
       applyView(next);
       setError(null);
     } catch (cause) {
-      if (!quiet || !(cause instanceof TypeError)) {
-        setError(cause instanceof Error ? cause.message : "Koneksi putus. Coba lagi.");
+      if (cause instanceof TypeError) {
+        setError(quiet ? "Koneksi putus. Jawaban yang sudah tersimpan tetap aman." : "Koneksi putus. Coba lagi.");
       } else {
-        setError("Koneksi putus. Jawaban yang sudah tersimpan tetap aman di server.");
+        setError(cause instanceof SyntaxError ? "Simulasi belum bisa dibuka. Coba lagi." : cause instanceof Error ? cause.message : "Koneksi putus. Coba lagi.");
       }
     } finally {
       setLoading(false);
@@ -136,7 +136,7 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
       const next = body as PublicMockSession;
       applyView(next);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Simulasi belum bisa dimulai.");
+      setError(cause instanceof TypeError ? "Simulasi belum bisa dimulai. Cek internetmu, lalu coba lagi." : cause instanceof SyntaxError ? "Simulasi belum bisa dimulai. Coba lagi." : cause instanceof Error ? cause.message : "Simulasi belum bisa dimulai.");
     } finally {
       setBusy(false);
     }
@@ -155,14 +155,14 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
       });
       const body: unknown = await response.json();
       if (!response.ok) {
-        const message = typeof body === "object" && body !== null && "message" in body && typeof body.message === "string" ? body.message : "Aksi ditolak server.";
+        const message = typeof body === "object" && body !== null && "message" in body && typeof body.message === "string" ? body.message : "Belum berhasil. Coba lagi.";
         throw new Error(message);
       }
       const next = body as PublicMockSession;
       applyView(next);
       return true;
     } catch (cause) {
-      setError(cause instanceof TypeError ? "Koneksi putus. Jawaban terakhir mungkin belum tersimpan. Coba lagi." : cause instanceof Error ? cause.message : "Aksi gagal.");
+      setError(cause instanceof TypeError ? "Koneksi putus. Jawaban terakhir mungkin belum tersimpan. Coba lagi." : cause instanceof SyntaxError ? "Belum berhasil. Coba lagi." : cause instanceof Error ? cause.message : "Belum berhasil. Coba lagi.");
       return false;
     } finally {
       setBusy(false);
@@ -173,9 +173,9 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
     return <div className="rounded-[10px] border border-line bg-surface p-4"><h1 className="font-display text-2xl font-bold">Masih disiapkan</h1><p className="mt-2 text-sm text-ink/70">Soal simulasi untuk ujian ini belum tersedia.</p><Button className="mt-4" onClick={() => router.push("/ujian")}>Kembali ke Ujian</Button></div>;
   }
   if (!simulationAvailable) {
-    return <div className="rounded-[10px] border border-line bg-surface p-4"><h1 className="font-display text-2xl font-bold">Simulasi belum tersedia</h1><p className="mt-2 text-sm text-ink/70">Penyimpanan server belum terhubung. Halaman ini tetap bisa dibuka tanpa memulai sesi.</p><Button className="mt-4" onClick={() => router.push("/ujian")}>Kembali ke Ujian</Button></div>;
+    return <div className="rounded-[10px] border border-line bg-surface p-4"><h1 className="font-display text-2xl font-bold">Simulasi belum tersedia</h1><p className="mt-2 text-sm text-ink/70">Simulasi belum bisa dipakai saat ini. Kamu tetap bisa belajar lewat latihan lain.</p><Button className="mt-4" onClick={() => router.push("/ujian")}>Kembali ke Ujian</Button></div>;
   }
-  if (loading) return <p className="py-10 text-ink/70">Memuat sesi dari server…</p>;
+  if (loading) return <p className="py-10 text-ink/70">Memuat simulasi…</p>;
   if (view?.result) return <MockResultView result={view.result} furigana={state.settings.furigana} onDone={() => router.push("/ujian")} />;
 
   if (!view) {
@@ -184,10 +184,10 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
     return (
       <div className="flex max-w-xl flex-col gap-5">
         <h1 className="font-display text-3xl font-bold">Simulasi mini 12 soal</h1>
-        <p className="text-ink/75">Timer mengikuti server. Kamu boleh refresh atau menutup tab, tetapi waktu tetap berjalan.</p>
+        <p className="text-ink/75">Waktu tetap berjalan walaupun halaman ini ditutup atau dimuat ulang.</p>
         <ul className="list-disc pl-5 text-sm text-ink/75"><li>Jawaban tersimpan setiap kali kamu memilih.</li>{exam === "jft" ? <><li>Satu sisa waktu total dipakai untuk semua bagian. Waktu habis langsung mengumpulkan simulasi.</li><li>Kamu boleh kembali dan mengubah jawaban di dalam bagian, kecuali bagian mendengar. Pindah bagian tidak bisa balik dan audio maksimal 2 kali.</li></> : <><li>Waktu habis memindahkan blok atau mengumpulkan otomatis.</li><li>Kamu bebas berpindah soal di dalam blok aktif.</li></>}</ul>
         <p className="rounded-[10px] border border-line bg-surface p-4 text-sm">Soal contoh untuk latihan, bukan soal resmi.</p>
-        {!contentAvailable ? <p role="status" className="font-medium">Masih disiapkan</p> : <Button size="lg" disabled={busy} onClick={() => void start()}>{busy ? "Menyiapkan sesi…" : "Mulai simulasi"}</Button>}
+        {!contentAvailable ? <p role="status" className="font-medium">Masih disiapkan</p> : <Button size="lg" disabled={busy} onClick={() => void start()}>{busy ? "Menyiapkan simulasi…" : "Mulai simulasi"}</Button>}
         <Button variant="ghost" className="self-start" onClick={() => router.push("/ujian")}>Kembali ke Ujian</Button>
       </div>
     );
@@ -197,7 +197,7 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
     (item) => item.questionIndex === view.currentQuestionIndex,
   );
   const section = view.sections[view.activeSectionIndex];
-  if (!question || !section) return <p role="alert">Data sesi tidak lengkap. Muat ulang halaman.</p>;
+  if (!question || !section) return <p role="alert">Data simulasi tidak lengkap. Muat ulang halaman.</p>;
   const sectionIndexes = Array.from(
     { length: section.questionCount },
     (_, offset) => section.firstQuestionIndex + offset,
@@ -217,7 +217,7 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
         <div className="rounded-[10px] border border-line bg-surface px-4 py-2 text-right"><p className="flex items-center gap-2 text-xs text-ink/65"><Clock3 aria-hidden size={16} /> {view.exam === "jft" ? "Sisa waktu total" : "Sisa waktu blok"}</p><p aria-label={view.exam === "jft" ? "Sisa waktu total" : "Sisa waktu blok"} role="timer" className="font-display text-2xl font-bold tabular-nums">{formatClock((deadline ?? now) - now)}</p></div>
       </div>
       {error ? <p role="alert" className="rounded-[10px] border border-wrong bg-surface p-3 text-sm text-wrong">{error}</p> : null}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-ink/70"><span>{view.exam === "jft" ? "Bagian" : "Blok"} {view.activeSectionIndex + 1} dari {view.sections.length}</span><span>Soal {position + 1} dari {section.questionCount}</span><span aria-live="polite">{busy ? "Menyimpan di server…" : "Tersimpan di server"}</span></div>
+      <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-ink/70"><span>{view.exam === "jft" ? "Bagian" : "Blok"} {view.activeSectionIndex + 1} dari {view.sections.length}</span><span>Soal {position + 1} dari {section.questionCount}</span><span aria-live="polite">{busy ? "Menyimpan jawaban…" : "Jawaban tersimpan"}</span></div>
       <nav aria-label={view.exam === "jft" ? "Soal dalam bagian" : "Soal dalam blok"} className="flex flex-wrap gap-2">{sectionIndexes.map((index) => {
         const item = view.questions.find((entry) => entry.questionIndex === index);
         const nextLinear = isLinearListening && index === view.currentQuestionIndex + 1;

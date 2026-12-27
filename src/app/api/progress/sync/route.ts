@@ -21,6 +21,6 @@ export async function POST(request: Request) {
     }
     return apiJson(result);
   } catch (error) {
-    return apiError(error, "Progres belum bisa disinkronkan");
+    return apiError(error, "Progres belum bisa disimpan ke akun. Coba lagi.");
   }
 }

@@ -16,7 +16,7 @@ test("paket yang gagal dimuat bisa dicoba lagi tanpa memuat ujian lain", async (
   });
   await page.route("/konten/n3", (route) => route.abort("failed"));
   await page.goto("/latihan");
-  await expect(page.getByText("Paket soal belum bisa dimuat. Periksa koneksi, lalu coba lagi.", { exact: true })).toBeVisible();
+  await expect(page.getByText("Soal belum bisa dimuat. Cek internetmu, lalu coba lagi.", { exact: true })).toBeVisible();
   await page.unroute("/konten/n3");
   await page.getByRole("button", { name: "Coba lagi", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Atur latihan" })).toBeVisible();

@@ -24,7 +24,7 @@ async function openMock(page: Page, exam: "n5" | "jft") {
   await page.goto("/ujian");
   await page.getByRole("button", { name: "Mulai simulasi mini" }).click();
   await page.getByRole("button", { name: "Mulai simulasi", exact: true }).click();
-  await expect(page.getByText("Tersimpan di server", { exact: true })).toBeVisible();
+  await expect(page.getByText("Jawaban tersimpan", { exact: true })).toBeVisible();
   await expect(page.locator("footer")).toHaveCount(0);
 }
 
@@ -33,7 +33,7 @@ async function choose(page: Page, answerIndex: number | null) {
   const choice = page.locator('[role="group"][aria-label="Pilihan jawaban simulasi"] button').nth(answerIndex);
   await choice.click();
   await expect(choice).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByText("Tersimpan di server", { exact: true })).toBeVisible();
+  await expect(page.getByText("Jawaban tersimpan", { exact: true })).toBeVisible();
 }
 
 test("alur penuh N5 bertahan setelah refresh dan menyimpan riwayat perangkat", async ({ page }) => {

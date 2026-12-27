@@ -68,10 +68,10 @@ export async function GET() {
     const store = mockStoreOrThrow();
     if (!store) return json({ code: "UNAVAILABLE", message: "Simulasi belum tersedia" }, 503);
     const { ownerId, sessionId } = await identity();
-    if (!ownerId || !sessionId) return json({ code: "NO_SESSION", message: "Belum ada sesi" }, 404);
+    if (!ownerId || !sessionId) return json({ code: "NO_SESSION", message: "Simulasi belum dimulai" }, 404);
     const now = mockServerNow();
     const existing = await store.get(sessionId);
-    if (!existing) return json({ code: "SESSION_NOT_FOUND", message: "Sesi tidak ditemukan" }, 404);
+    if (!existing) return json({ code: "SESSION_NOT_FOUND", message: "Simulasi tidak ditemukan. Mulai simulasi baru." }, 404);
     const content = await loadMockContent(existing.exam);
     const user = await readRequestUser();
     const session = await loadOwnedSession(store, content, ownerId, sessionId, now, user?.id);
@@ -113,7 +113,7 @@ export async function POST(request: Request) {
     response.cookies.set(MOCK_SESSION_COOKIE, session.id, cookieOptions);
     return response;
   } catch (error) {
-    if (error instanceof SyntaxError) return json({ code: "REQUEST_INVALID", message: "JSON tidak valid" }, 400);
+    if (error instanceof SyntaxError) return json({ code: "REQUEST_INVALID", message: "Permintaan tidak valid" }, 400);
     return errorResponse(error);
   }
 }
@@ -124,18 +124,18 @@ export async function PATCH(request: Request) {
     const store = mockStoreOrThrow();
     if (!store) return json({ code: "UNAVAILABLE", message: "Simulasi belum tersedia" }, 503);
     const { ownerId, sessionId } = await identity();
-    if (!ownerId || !sessionId) return json({ code: "NO_SESSION", message: "Sesi tidak ditemukan" }, 404);
+    if (!ownerId || !sessionId) return json({ code: "NO_SESSION", message: "Simulasi tidak ditemukan. Mulai simulasi baru." }, 404);
     const parsed = actionSchema.safeParse(await request.json());
     if (!parsed.success) return json({ code: "REQUEST_INVALID", message: "Permintaan tidak valid" }, 400);
     const now = mockServerNow();
     const existing = await store.get(sessionId);
-    if (!existing) return json({ code: "SESSION_NOT_FOUND", message: "Sesi tidak ditemukan" }, 404);
+    if (!existing) return json({ code: "SESSION_NOT_FOUND", message: "Simulasi tidak ditemukan. Mulai simulasi baru." }, 404);
     const content = await loadMockContent(existing.exam);
     const user = await readRequestUser();
     const session = await applyMockAction(store, content, ownerId, sessionId, parsed.data, now, user?.id);
     return json(toPublicMockSession(session, content, now));
   } catch (error) {
-    if (error instanceof SyntaxError) return json({ code: "REQUEST_INVALID", message: "JSON tidak valid" }, 400);
+    if (error instanceof SyntaxError) return json({ code: "REQUEST_INVALID", message: "Permintaan tidak valid" }, 400);
     return errorResponse(error);
   }
 }

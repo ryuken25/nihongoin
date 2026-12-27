@@ -257,6 +257,7 @@ export interface TimedSection {
   label: string;
   minutes?: number;
   partCount?: number;
+  // Patokan tempo simulasi mini, bukan jumlah soal resmi ujian.
   approxQuestionCount?: number;
   canReturnToPreviousSection?: boolean;
   canGoBackward?: boolean;

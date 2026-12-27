@@ -21,7 +21,7 @@ export function assertSameOrigin(request: Request): void {
     if (host) allowed.add(`${protocol}://${host}`);
   }
   if (!origin || !allowed.has(origin)) {
-    throw new HttpError(403, "ORIGIN_INVALID", "Asal permintaan tidak cocok");
+    throw new HttpError(403, "ORIGIN_INVALID", "Permintaan tidak bisa diverifikasi. Muat ulang halaman, lalu coba lagi.");
   }
 }
 

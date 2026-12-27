@@ -30,7 +30,7 @@ async function loginWithDevelopmentCode(page: Page) {
   await page.getByRole("textbox", { name: "Kode 6 angka", exact: true }).fill(code!);
   await page.getByRole("button", { name: "Masuk dan gabungkan progres" }).click();
   await expect(page).toHaveURL(/\/aku$/);
-  await expect(page.getByText("Progres akun tersinkron.", { exact: true })).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText("Progres tersimpan di akun.", { exact: true })).toBeVisible({ timeout: 20_000 });
 }
 
 test("login kode development, gabung progres, keluar, dan hapus akun", async ({ page }) => {
@@ -57,7 +57,7 @@ test("login kode development, gabung progres, keluar, dan hapus akun", async ({ 
   await page.getByRole("button", { name: "Hapus akun", exact: true }).click();
   await page.getByLabel("Konfirmasi").fill("HAPUS AKUN");
   await page.getByRole("button", { name: "Ya, hapus akun" }).click();
-  await expect(page.getByText(/Akun dan data server sudah dihapus/)).toBeVisible();
+  await expect(page.getByText(/Akun dan semua datanya sudah dihapus/)).toBeVisible();
   expect((await page.context().cookies()).some((cookie) => cookie.name.startsWith("nihongoin_mock_"))).toBe(false);
   expect((await page.request.get("/api/account/export")).status()).toBe(401);
 });

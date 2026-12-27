@@ -33,7 +33,7 @@ async function login(page: Page, email: string) {
   await page.getByRole("textbox", { name: "Kode 6 angka", exact: true }).fill(code!);
   await page.getByRole("button", { name: "Masuk dan gabungkan progres" }).click();
   await expect(page).toHaveURL(/\/aku$/);
-  await expect(page.getByText("Progres akun tersinkron.", { exact: true })).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText("Progres tersimpan di akun.", { exact: true })).toBeVisible({ timeout: 20_000 });
 }
 
 test("progres A tidak terkirim atau tergabung ke B pada perangkat yang sama", async ({ page }) => {

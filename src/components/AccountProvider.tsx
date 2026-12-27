@@ -44,7 +44,7 @@ async function postProgress(input: ProgressSyncInput, includeSnapshot: boolean):
     body: JSON.stringify({ ...input, includeSnapshot }),
   });
   if (response.status === 401) throw new Unauthorized();
-  if (!response.ok) throw new Error("Sinkronisasi gagal");
+  if (!response.ok) throw new Error("Progres belum tersimpan di akun");
   return response.json() as Promise<SyncServerResult>;
 }
 
@@ -191,8 +191,8 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     await sync();
     if (!userRef.current) return;
     if (hasPendingProgress(stateRef.current)) {
-      const approved = window.confirm("Sebagian progres belum tersinkron. Jika tetap keluar, progres yang belum tersimpan di akun akan dihapus dari perangkat ini. Lanjutkan?");
-      if (!approved) throw new Error("Keluar dibatalkan. Progres yang belum tersinkron masih tersimpan di perangkat ini.");
+      const approved = window.confirm("Sebagian progres belum tersimpan di akun. Jika tetap keluar, progres itu akan dihapus dari perangkat ini. Lanjutkan?");
+      if (!approved) throw new Error("Keluar dibatalkan. Progres yang belum tersimpan di akun masih ada di perangkat ini.");
     }
     if (stateRef.current.mockHistory.length > 0) {
       let localOnly = stateRef.current.mockHistory;
@@ -209,7 +209,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
         const approved = window.confirm(
           "Riwayat simulasi tamu atau riwayat lain yang hanya ada di perangkat ini akan dihapus saat keluar dan tidak bisa dipulihkan. Lanjutkan?",
         );
-        if (!approved) throw new Error("Keluar dibatalkan. Riwayat simulasi lokal masih tersimpan di perangkat ini.");
+        if (!approved) throw new Error("Keluar dibatalkan. Riwayat simulasi di perangkat ini tetap tersimpan.");
       }
     }
     const response = await fetch(allDevices ? "/api/auth/logout-all" : "/api/auth/logout", {

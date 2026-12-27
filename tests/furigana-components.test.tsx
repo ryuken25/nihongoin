@@ -584,6 +584,39 @@ describe("latihan dan hasil", () => {
 });
 
 describe("stempel dan profil", () => {
+  it("tetap menampilkan akun dan pengaturan saat paket soal gagal dimuat", () => {
+    const state = createDefaultGuestState();
+    mockGuest(state);
+    mocks.useAccount.mockReturnValue({
+      user: { id: "akun-contoh", email: "pengguna@example.test", emailVerified: true, createdAt: "2026-01-01T00:00:00.000Z" },
+      capabilities: { email: true, google: false },
+      loading: false,
+      syncStatus: "saved",
+      logout: vi.fn(),
+      accountDeleted: vi.fn(),
+    });
+    mocks.useExamContent.mockReturnValue({
+      exam: "n5",
+      content: null,
+      loading: false,
+      error: "Soal belum bisa dimuat. Cek internetmu, lalu coba lagi.",
+      retry: vi.fn(),
+    });
+
+    const html = renderToStaticMarkup(<ProfilePage />);
+
+    expect(html).toContain("Akun dan penyimpanan");
+    expect(html).toContain("Unduh datamu");
+    expect(html).toContain("Keluar dari semua perangkat");
+    expect(html).toContain("Hapus akun");
+    expect(html).toContain("Target harian");
+    expect(html).toContain("Tampilan");
+    expect(html).toContain("Hapus data di perangkat");
+    expect(html.match(/Soal belum bisa dimuat\. Cek internetmu, lalu coba lagi\./g)).toHaveLength(3);
+    expect(html).not.toContain("Belum ada soal yang perlu diulang");
+    expect(html).not.toContain("Belum ada soal tersimpan");
+  });
+
   it("membersihkan judul StampBook serta label dan aria-label HankoStamp", () => {
     const book = renderClean(
       <StampBook story={story} earnedAt="2026-01-02T00:00:00.000Z" furigana={true} />,

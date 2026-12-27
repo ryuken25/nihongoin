@@ -32,7 +32,7 @@ export function LoginPage({ next, oauthError }: { next: string; oauthError: bool
       setCodeRequested(true);
       setMessage(body.message ?? "Kode sudah dikirim.");
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Kode belum bisa dibuat");
+      setError(cause instanceof TypeError ? "Kode belum bisa dibuat. Cek internetmu, lalu coba lagi." : cause instanceof SyntaxError ? "Kode belum bisa dibuat. Coba lagi." : cause instanceof Error ? cause.message : "Kode belum bisa dibuat");
     } finally {
       setBusy(false);
     }
@@ -52,7 +52,7 @@ export function LoginPage({ next, oauthError }: { next: string; oauthError: bool
       if (!response.ok || !body.next) throw new Error(body.message ?? "Kode tidak valid");
       window.location.assign(body.next);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Kode tidak valid");
+      setError(cause instanceof TypeError ? "Login belum berhasil. Cek internetmu, lalu coba lagi." : cause instanceof SyntaxError ? "Kode belum bisa diperiksa. Coba lagi." : cause instanceof Error ? cause.message : "Kode tidak valid");
       setBusy(false);
     }
   }

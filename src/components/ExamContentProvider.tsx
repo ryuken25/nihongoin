@@ -76,13 +76,11 @@ export function ExamContentProvider({ children }: { children: ReactNode }) {
         }
         updateEntry(exam, { status: "ready", content: body, error: null });
       })
-      .catch((error: unknown) => {
+      .catch(() => {
         updateEntry(exam, {
           status: "error",
           content: null,
-          error: error instanceof TypeError
-            ? "Paket soal belum bisa dimuat. Periksa koneksi, lalu coba lagi."
-            : error instanceof Error ? error.message : "Paket soal belum bisa dimuat.",
+          error: "Soal belum bisa dimuat. Cek internetmu, lalu coba lagi.",
         });
       })
       .finally(() => {

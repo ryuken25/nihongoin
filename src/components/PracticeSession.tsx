@@ -207,7 +207,7 @@ export function PracticeSession() {
   }
 
   if (!session || !question) {
-    return <p className="mx-auto max-w-xl px-4 py-10">Sesi tidak ditemukan. Kembali ke pengaturan latihan…</p>;
+    return <p className="mx-auto max-w-xl px-4 py-10">Latihan tidak ditemukan. Kembali ke pengaturan latihan…</p>;
   }
 
   if (interlude && interludeActivity) {

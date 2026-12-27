@@ -35,20 +35,20 @@ export async function GET(
     const jar = await cookies();
     const ownerId = jar.get(MOCK_OWNER_COOKIE)?.value;
     const sessionId = jar.get(MOCK_SESSION_COOKIE)?.value;
-    if (!ownerId || !sessionId) return error("Sesi tidak ditemukan", 404);
+    if (!ownerId || !sessionId) return error("Simulasi tidak ditemukan", 404);
     const { questionId } = await context.params;
     const existing = await store.get(sessionId);
-    if (!existing) return error("Sesi tidak ditemukan", 404);
+    if (!existing) return error("Simulasi tidak ditemukan", 404);
     const content = await loadMockContent(existing.exam);
     const user = await readRequestUser();
     const session = await loadOwnedSession(store, content, ownerId, sessionId, mockServerNow(), user?.id);
-    if (session.status !== "active") return error("Sesi sudah dikumpulkan", 409);
+    if (session.status !== "active") return error("Simulasi sudah dikumpulkan", 409);
     const section = timedSections[session.exam][session.activeSectionIndex];
     const question = content.questions.find((item) => item.id === questionId);
     const questionIndex = session.questionIds.indexOf(questionId);
     const linear = section && section.canGoBackward === false && section.canSkip === false;
     if (!section || !question || question.timedSection !== section.id || (linear && questionIndex !== session.currentQuestionIndex)) {
-      return error("Audio bukan bagian aktif", 403);
+      return error("Audio ini bukan bagian dari soal yang sedang dikerjakan", 403);
     }
     const plays = session.audioPlays[questionId] ?? 0;
     const limit = section.maxAudioPlays ?? 2;

@@ -57,7 +57,7 @@ export function miniSectionDurationMs(
   const section = timedSections[exam].find((item) => item.id === sectionId);
   const reference = section?.approxQuestionCount;
   if (!section || section.minutes === undefined || !reference || questionCount < 1) {
-    throw new MockRuleError("CONTENT_UNAVAILABLE", "Blok simulasi belum tersedia", 503);
+    throw new MockRuleError("CONTENT_UNAVAILABLE", "Bagian simulasi belum tersedia", 503);
   }
   return Math.round((section.minutes * 60_000 * questionCount) / reference);
 }
@@ -109,7 +109,7 @@ function questionFor(session: MockSessionRecord, content: MockContent): Question
   const byId = new Map(content.questions.map((question) => [question.id, question]));
   return session.questionIds.map((id) => {
     const question = byId.get(id);
-    if (!question) throw new MockRuleError("CONTENT_UNAVAILABLE", "Soal sesi tidak ditemukan", 503);
+    if (!question) throw new MockRuleError("CONTENT_UNAVAILABLE", "Soal dalam simulasi ini tidak ditemukan. Muat ulang halaman.", 503);
     return question;
   });
 }
@@ -118,7 +118,7 @@ function activeClock(session: MockSessionRecord) {
   const clock = session.sections[session.activeSectionIndex];
   const deadlineAt = session.exam === "jft" ? jftDeadline(session) : clock?.deadlineAt;
   if (!clock || deadlineAt === null || deadlineAt === undefined) {
-    throw new MockRuleError("SESSION_INVALID", "Waktu blok tidak valid", 500);
+    throw new MockRuleError("SESSION_INVALID", "Waktu bagian ini tidak valid. Muat ulang halaman.", 500);
   }
   return { ...clock, deadlineAt };
 }
@@ -374,7 +374,7 @@ export function assertMockAccountAccess(
 ): void {
   if (session.userId && session.userId !== userId) {
     // Samakan dengan sesi yang tidak ada agar cookie lama tidak menjadi oracle.
-    throw new MockRuleError("SESSION_NOT_FOUND", "Sesi tidak ditemukan", 404);
+    throw new MockRuleError("SESSION_NOT_FOUND", "Simulasi tidak ditemukan. Mulai simulasi baru.", 404);
   }
 }
 
@@ -388,7 +388,7 @@ export async function loadOwnedSession(
 ): Promise<MockSessionRecord> {
   return store.transaction(sessionId, ownerId, async (session, save) => {
     if (!session) {
-      throw new MockRuleError("SESSION_NOT_FOUND", "Sesi tidak ditemukan", 404);
+      throw new MockRuleError("SESSION_NOT_FOUND", "Simulasi tidak ditemukan. Mulai simulasi baru.", 404);
     }
     assertMockAccountAccess(session, userId);
     if (settle(session, content, now)) await save(session);
@@ -408,13 +408,13 @@ export async function applyMockAction(
   try {
     return await store.transaction(sessionId, ownerId, async (before, save) => {
       if (!before) {
-        throw new MockRuleError("SESSION_NOT_FOUND", "Sesi tidak ditemukan", 404);
+        throw new MockRuleError("SESSION_NOT_FOUND", "Simulasi tidak ditemukan. Mulai simulasi baru.", 404);
       }
       assertMockAccountAccess(before, userId);
       const wasExpired = before.status === "active" && now >= activeClock(before).deadlineAt;
       const expiredMessage = before.exam === "jft"
-        ? "Waktu total simulasi sudah habis. Jawaban telat ditolak."
-        : "Waktu blok sudah habis. Jawaban telat ditolak.";
+        ? "Waktu simulasi sudah habis. Jawaban terakhir tidak bisa disimpan."
+        : "Waktu bagian ini sudah habis. Jawaban terakhir tidak bisa disimpan.";
       const session = structuredClone(before);
       if (settle(session, content, now)) await save(session);
       if (wasExpired) {
@@ -427,7 +427,7 @@ export async function applyMockAction(
   const questions = questionFor(session, content);
   const section = timedSections[session.exam][session.activeSectionIndex];
   const clock = activeClock(session);
-  if (!section) throw new MockRuleError("SESSION_INVALID", "Bagian aktif tidak valid", 500);
+  if (!section) throw new MockRuleError("SESSION_INVALID", "Bagian simulasi tidak valid. Muat ulang halaman.", 500);
   const activeSectionId = section.id;
   const canGoBackward = section.canGoBackward ?? true;
   const canSkip = section.canSkip ?? true;
@@ -437,17 +437,17 @@ export async function applyMockAction(
     const index = questions.findIndex((item) => item.id === questionId);
     const question = questions[index];
     if (!question || question.timedSection !== activeSectionId) {
-      throw new MockRuleError("SECTION_CLOSED", "Soal bukan bagian dari blok aktif");
+      throw new MockRuleError("SECTION_CLOSED", "Soal ini tidak ada di bagian yang sedang dikerjakan");
     }
     return { question, index };
   }
 
   function checkLinearAccess(index: number) {
     if (!canGoBackward && index < session.currentQuestionIndex) {
-      throw new MockRuleError("BACKWARD_FORBIDDEN", "Bagian ini tidak bisa dimundurkan");
+      throw new MockRuleError("BACKWARD_FORBIDDEN", "Kamu tidak bisa kembali ke soal sebelumnya di bagian ini");
     }
     if (!canSkip && index > session.currentQuestionIndex + 1) {
-      throw new MockRuleError("SKIP_FORBIDDEN", "Bagian ini tidak bisa dilompati");
+      throw new MockRuleError("SKIP_FORBIDDEN", "Soal di bagian ini harus dikerjakan berurutan");
     }
   }
 
@@ -455,7 +455,7 @@ export async function applyMockAction(
     if (linearListening && index !== session.currentQuestionIndex) {
       throw new MockRuleError(
         "QUESTION_NOT_ACTIVE",
-        "Pada blok ini hanya soal yang sedang aktif yang bisa diubah",
+        "Di bagian ini, hanya soal yang sedang dibuka yang bisa diubah",
       );
     }
   }
@@ -481,13 +481,13 @@ export async function applyMockAction(
     }
     case "navigateSection": {
       if (action.sectionId !== section.id) {
-        throw new MockRuleError("SECTION_MOVE_FORBIDDEN", "Pindah bagian hanya bisa maju lewat akhir blok");
+        throw new MockRuleError("SECTION_MOVE_FORBIDDEN", "Selesaikan bagian ini sebelum pindah ke bagian berikutnya");
       }
       break;
     }
     case "finishSection": {
       if (session.activeSectionIndex >= session.sections.length - 1) {
-        throw new MockRuleError("SUBMIT_REQUIRED", "Blok terakhir harus dikumpulkan");
+        throw new MockRuleError("SUBMIT_REQUIRED", "Kumpulkan simulasi pada bagian terakhir");
       }
       if (linearListening) {
         const lastQuestionIndex = questions.reduce(
@@ -498,7 +498,7 @@ export async function applyMockAction(
         if (session.currentQuestionIndex !== lastQuestionIndex) {
           throw new MockRuleError(
             "SECTION_NOT_FINISHED",
-            "Selesaikan soal mendengar terakhir sebelum pindah blok",
+            "Selesaikan soal mendengar terakhir sebelum pindah bagian",
           );
         }
       }
@@ -509,7 +509,7 @@ export async function applyMockAction(
       const { question, index } = requireQuestion(action.questionId);
       requireActiveForLinear(index);
       if (section.canMark === false) {
-        throw new MockRuleError("MARK_FORBIDDEN", "Blok ini tidak mengizinkan penanda");
+        throw new MockRuleError("MARK_FORBIDDEN", "Soal di bagian ini tidak bisa ditandai");
       }
       const marked = new Set(session.markedQuestionIds);
       if (action.marked) marked.add(question.id);
@@ -536,7 +536,7 @@ export async function applyMockAction(
         throw new MockRuleError("CONFIRM_REQUIRED", "Pengumpulan harus dikonfirmasi", 400);
       }
       if (session.activeSectionIndex !== session.sections.length - 1) {
-        throw new MockRuleError("SECTION_MOVE_FORBIDDEN", "Selesaikan blok aktif sebelum mengumpulkan");
+        throw new MockRuleError("SECTION_MOVE_FORBIDDEN", "Selesaikan bagian ini sebelum mengumpulkan simulasi");
       }
       session.status = "submitted";
       session.submittedAt = now;

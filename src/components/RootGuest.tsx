@@ -22,7 +22,7 @@ export function RootGuest() {
   }
   return (
     <>
-      {storageError ? <p role="alert" className="border-b border-wrong px-4 py-2 text-sm text-wrong">Progres belum bisa disimpan. {storageError}</p> : null}
+      {storageError ? <p role="alert" className="border-b border-wrong px-4 py-2 text-sm text-wrong">Progres belum bisa disimpan di perangkat ini. Coba lagi.</p> : null}
       <Onboarding />
     </>
   );
