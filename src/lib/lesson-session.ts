@@ -146,13 +146,31 @@ function orderUnits(units: QuestionUnit[], seed: string): QuestionUnit[] {
   return ordered;
 }
 
-function stateKey(state: SearchState, taughtGoal: number): string {
+const SEARCH_POOL_SIZE = 30;
+
+// Jenis yang sudah cukup beragam digabung agar pencarian tetap cepat saat bank soal membesar.
+function stateKey(state: SearchState, taughtGoal: number, typeGoal: number): string {
   return [
     state.count,
     state.reviewCount,
     Math.min(state.taughtCount, taughtGoal),
-    state.types.join(","),
+    state.types.length >= typeGoal ? "cukup" : state.types.join(","),
   ].join("|");
+}
+
+function exceedsTypeLimit(
+  state: SearchState,
+  unit: QuestionUnit,
+  units: readonly QuestionUnit[],
+  maxPerType: number,
+): boolean {
+  const counts = new Map<string, number>();
+  for (const question of [...state.unitIndices.flatMap((index) => units[index]!.questions), ...unit.questions]) {
+    const total = (counts.get(question.type) ?? 0) + 1;
+    if (total > maxPerType) return true;
+    counts.set(question.type, total);
+  }
+  return false;
 }
 
 function searchSelections(
@@ -160,6 +178,7 @@ function searchSelections(
   count: number,
   taughtGoal: number,
   typeGoal: number,
+  maxPerType: number,
 ): SearchState[] {
   let states: SearchState[] = [{
     unitIndices: [],
@@ -173,12 +192,13 @@ function searchSelections(
     const unit = units[unitIndex]!;
     const next = new Map<string, SearchState>();
     for (const state of states) {
-      next.set(stateKey(state, taughtGoal), state);
+      next.set(stateKey(state, taughtGoal, typeGoal), state);
     }
     for (const state of states) {
       const nextCount = state.count + unit.questions.length;
       const nextReviews = state.reviewCount + unit.reviewCount;
       if (nextCount > count || nextReviews > STORY_SESSION_MAX_REVIEWS) continue;
+      if (exceedsTypeLimit(state, unit, units, maxPerType)) continue;
       const added: SearchState = {
         unitIndices: [...state.unitIndices, unitIndex],
         count: nextCount,
@@ -187,7 +207,7 @@ function searchSelections(
         types: [...new Set([...state.types, ...unit.questions.map((question) => question.type)])].sort(),
         rankScore: state.rankScore + unit.rank,
       };
-      const key = stateKey(added, taughtGoal);
+      const key = stateKey(added, taughtGoal, typeGoal);
       if (!next.has(key)) next.set(key, added);
     }
     states = [...next.values()];
@@ -246,16 +266,22 @@ function buildSession(
 ): SessionPlan | null {
   const count = options.count ?? STORY_SESSION_QUESTION_COUNT;
   if (count < 1) return null;
-  const units = makeUnits(options, mode, lessonId);
+  const units = makeUnits(options, mode, lessonId).filter((unit) => !hasTypeRunOverTwo(unit.questions));
   if (units.reduce((total, unit) => total + unit.questions.length, 0) < count) return null;
   const orderedUnits = orderUnits(units, options.seed);
   const taughtGoal = mode === "level" ? Math.min(LEVEL_SESSION_MIN_TAUGHT, count) : 0;
   const typeGoal = Math.min(STORY_SESSION_MIN_TYPES, count);
-  const candidates = searchSelections(orderedUnits, count, taughtGoal, typeGoal);
   const recent = recentQuestionIds(options.recentSessions ?? []);
   const reviews = options.reviews ?? {};
-  for (const candidate of candidates) {
-    const selectedUnits = candidate.unitIndices.map((index) => orderedUnits[index]!);
+  const typeLimit = Math.ceil(count * 0.4);
+  // Coba bagian teratas dulu. Seluruh bank soal hanya dicari kalau bagian itu tidak cukup.
+  const attempts: [QuestionUnit[], number][] = [
+    [orderedUnits.slice(0, SEARCH_POOL_SIZE), typeLimit],
+    [orderedUnits, typeLimit],
+    [orderedUnits, count],
+  ];
+  for (const [pool, maxPerType] of attempts) for (const candidate of searchSelections(pool, count, taughtGoal, typeGoal, maxPerType)) {
+    const selectedUnits = candidate.unitIndices.map((index) => pool[index]!);
     const questions = arrangeUnits(selectedUnits, options.seed);
     if (!questions || hasTypeRunOverTwo(questions)) continue;
     return {

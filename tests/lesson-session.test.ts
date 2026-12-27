@@ -97,6 +97,21 @@ describe("penyusun sesi bercerita", () => {
     expectTypeRunsAtMostTwo(first.questions);
   });
 
+  it("menyusun sesi kelima level dengan cepat untuk banyak seed", () => {
+    const questions = loadPracticeContent("n5").questions;
+    const start = performance.now();
+    let built = 0;
+    for (const id of ["kenalan", "belanja-konbini", "angka-harga", "naik-kereta", "janjian"]) {
+      for (let seed = 0; seed < 6; seed += 1) {
+        const plan = buildLevelSession({ exam: "n5", lessonId: `n5/baru-sampai/${id}`, questions, seed: `cepat-${seed}`, todayKey: "2026-01-10" })!;
+        expect(plan.questions).toHaveLength(10);
+        expectTypeRunsAtMostTwo(plan.questions);
+        built += 1;
+      }
+    }
+    expect((performance.now() - start) / built).toBeLessThan(500);
+  });
+
   it("membatasi ulangan dan menghindari tiga sesi terakhir saat stok cukup", () => {
     const questions = makePool(24);
     const reviews = Object.fromEntries(

@@ -35,11 +35,11 @@ describe("materi konbini", () => {
     const chapters = listLessonChapters("n5");
     expect(chapters).toHaveLength(1);
     expect(chapters[0]?.levels.map((level) => [level.id, level.status])).toEqual([
-      ["kenalan", "preparing"],
+      ["kenalan", "ready"],
       ["belanja-konbini", "ready"],
-      ["angka-harga", "preparing"],
-      ["naik-kereta", "preparing"],
-      ["janjian", "preparing"],
+      ["angka-harga", "ready"],
+      ["naik-kereta", "ready"],
+      ["janjian", "ready"],
     ]);
     expect(chapters[0]?.levels[1]).toMatchObject({ cardCount: 6, questionCount: 12 });
   });
