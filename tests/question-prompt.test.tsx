@@ -29,7 +29,7 @@ describe("tampilan prompt soal", () => {
       />,
     );
     expect(html).toContain('<h1 lang="id"');
-    expect(html).toContain(">Susun potongan katanya jadi kalimat yang benar.</h1>");
+    expect(html).toContain("Susun potongan katanya jadi kalimat yang benar.");
     expect(html).not.toContain("＿＿");
   });
 

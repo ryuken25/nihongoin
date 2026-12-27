@@ -1,6 +1,8 @@
 import type { CSSProperties } from "react";
 
+import { Furigana } from "@/components/Furigana";
 import type { LessonStory } from "@/content/story-schema";
+import { stripFurigana } from "@/lib/furigana";
 
 function StampMotif({ motif }: { motif: LessonStory["stamp"]["motif"] }) {
   const common = {
@@ -55,10 +57,11 @@ function StampMotif({ motif }: { motif: LessonStory["stamp"]["motif"] }) {
 }
 
 export function HankoStamp({ story, className = "h-28 w-28" }: { story: LessonStory; className?: string }) {
+  const label = stripFurigana(story.stamp.label);
   return (
     <svg
       role="img"
-      aria-label={`Stempel ${story.stamp.label}`}
+      aria-label={`Stempel ${label}`}
       viewBox="0 0 120 120"
       className={`hanko-stamp shrink-0 ${className}`}
       style={{ "--stamp-ink": story.stamp.inkColor } as CSSProperties}
@@ -72,23 +75,23 @@ export function HankoStamp({ story, className = "h-28 w-28" }: { story: LessonSt
         y="99"
         lang="ja"
         fill="currentColor"
-        fontSize={story.stamp.label.length > 4 ? 13 : 17}
+        fontSize={label.length > 4 ? 13 : 17}
         fontWeight="700"
         textAnchor="middle"
         fontFamily="sans-serif"
-      >{story.stamp.label}</text>
+      >{label}</text>
     </svg>
   );
 }
 
-export function StampBook({ story, earnedAt }: { story: LessonStory; earnedAt: string }) {
+export function StampBook({ story, earnedAt, furigana }: { story: LessonStory; earnedAt: string; furigana: boolean }) {
   return (
     <section aria-labelledby="buku-stempel" className="w-full rounded-[10px] border border-line bg-surface p-4">
       <h2 id="buku-stempel" className="font-display text-xl font-bold">Buku stempel</h2>
       <div className="mt-4 flex items-center gap-4 border-y border-line py-4">
         <HankoStamp story={story} />
         <div className="min-w-0">
-          <p className="font-display text-lg font-bold">{story.title}</p>
+          <p className="font-display text-lg font-bold"><Furigana text={story.title} enabled={furigana} /></p>
           <p className="mt-1 text-sm text-ink/70">Stempel didapat {new Intl.DateTimeFormat("id-ID", { dateStyle: "long" }).format(new Date(earnedAt))}.</p>
           <p className="mt-2 text-sm text-ink/70">Stempelmu tetap tersimpan.</p>
         </div>

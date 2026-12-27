@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { Button } from "@/components/Button";
+import { Furigana } from "@/components/Furigana";
 import { Lulu } from "@/components/Lulu";
 import { ProgressBar } from "@/components/ProgressBar";
 import { useGuest } from "@/components/GuestProvider";
@@ -88,13 +89,13 @@ export function HomeDashboard({ questions, chapters }: { questions: Question[]; 
       {visibleChapters.map((chapter) => (
         <section key={chapter.id} aria-labelledby={`bab-${chapter.id}`} className="rounded-[10px] border border-line bg-surface p-4">
           <p className="text-sm font-medium text-action">Hidup di Jepang bareng Raka</p>
-          <h2 id={`bab-${chapter.id}`} className="mt-1 font-display text-xl font-bold">{chapter.title}</h2>
+          <h2 id={`bab-${chapter.id}`} className="mt-1 font-display text-xl font-bold"><Furigana text={chapter.title} enabled={state.settings.furigana} /></h2>
           <div className="mt-3">
             {chapter.levels.map((level) => {
               const content = (
                 <>
                   <span className="min-w-0">
-                    <span className="block break-words font-medium">{level.title}</span>
+                    <Furigana text={level.title} enabled={state.settings.furigana} className="block font-medium" />
                     <span className="mt-1 block text-sm text-ink/65">
                       {level.status === "ready" ? `${level.cardCount} kartu, ${Math.min(10, level.questionCount)} soal` : "Masih disiapkan"}
                     </span>

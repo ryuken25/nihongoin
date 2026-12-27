@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 import { Button } from "@/components/Button";
+import { Furigana } from "@/components/Furigana";
 import { LessonCardBody } from "@/components/LessonCard";
 import { Lulu } from "@/components/Lulu";
 import { useGuest } from "@/components/GuestProvider";
@@ -74,7 +75,7 @@ export function LessonReader({ lesson, questions }: { lesson: LessonLevel; quest
       </ol>
       <article key={card.id} aria-labelledby="judul-kartu" className="min-w-0 rounded-[10px] border border-line bg-surface p-4 sm:p-5">
         <div className="mb-5 flex items-start justify-between gap-3">
-          <h1 id="judul-kartu" ref={headingRef} tabIndex={-1} className="min-w-0 font-display text-2xl font-bold focus:outline-none">{card.title}</h1>
+          <h1 id="judul-kartu" ref={headingRef} tabIndex={-1} className="min-w-0 font-display text-2xl font-bold focus:outline-none"><Furigana text={card.title} enabled={state.settings.furigana} /></h1>
           <Lulu scene="belajar" className="h-16 w-16 shrink-0" />
         </div>
         <LessonCardBody key={card.id} card={card} furigana={state.settings.furigana} />

@@ -14,10 +14,10 @@ import { LessonCardBody } from "@/components/LessonCard";
 import { ChatReplyBoard, OrderingBoard, TapSentenceInput, WordPairBoard } from "@/components/LightActivities";
 import { Lulu } from "@/components/Lulu";
 import { PracticeAudio } from "@/components/PracticeAudio";
+import { PracticeResultView } from "@/components/PracticeResultView";
 import { ProgressBar } from "@/components/ProgressBar";
 import { QuestionPrompt } from "@/components/QuestionPrompt";
 import { SaveStatus } from "@/components/SaveStatus";
-import { StampBook } from "@/components/StampBook";
 import { StoryLineView } from "@/components/StoryLineView";
 import { useGuest } from "@/components/GuestProvider";
 import { QUESTION_TYPE_META } from "@/config/exams";
@@ -82,17 +82,6 @@ function relatedLessonCard(lesson: LessonLevel, question: Question): LessonCard 
     if (card.type === "mistake" && card.mistakes.some((mistake) => mistake.conceptIds.some((id) => concepts.includes(id)))) return card;
   }
   return null;
-}
-
-function Hanamaru() {
-  return (
-    <svg role="img" aria-label="Hanamaru" viewBox="0 0 120 120" className="h-28 w-28 text-hanamaru" fill="none">
-      <g stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M61 55 C56 51 49 55 50 62 C51 70 62 73 68 67 C77 58 70 45 59 44 C45 43 37 55 40 68 C43 82 58 88 71 82 C80 78 84 68 81 59" />
-        <path d="M59 17 C67 12 75 20 79 27 C87 24 98 27 99 37 C101 45 94 49 98 57 C105 64 106 74 98 80 C91 85 84 80 80 88 C77 98 68 103 59 98 C51 94 49 88 41 92 C31 97 23 90 24 80 C25 72 18 70 15 63 C11 53 18 45 27 43 C32 41 29 32 35 26 C42 18 50 23 59 17 Z" />
-      </g>
-    </svg>
-  );
 }
 
 export function PracticeSession({ questions, stimuli, lessons = [], stories = [] }: PracticeSessionProps) {
@@ -209,34 +198,8 @@ export function PracticeSession({ questions, stimuli, lessons = [], stories = []
   }
 
   if (result) {
-    const percentage = result.total > 0 ? Math.round((result.correct / result.total) * 100) : 0;
-    const resultStory = resultDetails?.lessonId
-      ? stories.find((item) => item.lessonId === resultDetails.lessonId) ?? null
-      : null;
     const earnedAt = resultDetails?.lessonId ? state.stamps[resultDetails.lessonId]?.earnedAt : undefined;
-    return (
-      <div data-session-result className="mx-auto flex w-full max-w-3xl flex-col items-start gap-5 px-4 py-8">
-        {resultDetails?.mode === "level" && resultStory ? (
-          <>
-            <Lulu scene="hasil" />
-            <div><p className="text-sm font-medium text-action">Latihan selesai</p><h1 className="mt-1 font-display text-3xl font-bold">{result.correct} dari {result.total} benar</h1><p className="mt-2 text-xl text-ink/75">{percentage}% jawaban benar</p></div>
-            {state.settings.story ? <StoryLineView line={resultStory.closing} /> : null}
-            {earnedAt ? <StampBook story={resultStory} earnedAt={earnedAt} /> : null}
-          </>
-        ) : (
-          <div className="w-full">
-            <div className="flex flex-col items-start gap-4">
-              {percentage >= 80 ? <Hanamaru /> : <Lulu scene="hasil" />}
-              <div><p className="text-sm font-medium text-action">Latihan selesai</p><h1 className="mt-1 font-display text-3xl font-bold">{result.correct} dari {result.total} benar</h1><p className="mt-2 text-xl text-ink/75">{percentage}% jawaban benar</p></div>
-            </div>
-          </div>
-        )}
-        <section className="w-full rounded-[10px] border border-line bg-surface p-4"><h2 className="font-display text-lg font-bold">Bagian yang perlu diulang</h2>{resultWrongTypes.length > 0 ? <ul className="mt-2 list-disc pl-5 text-ink/75">{resultWrongTypes.map((label) => <li key={label}>{label}</li>)}</ul> : <p className="mt-2 text-sm text-ink/70">Tidak ada bagian yang perlu diulang dari sesi ini.</p>}</section>
-        <p className="text-sm text-ink/70">Ini hasil soal latihan, bukan nilai resmi atau prediksi kelulusan.</p>
-        <SaveStatus />
-        <div className="flex flex-wrap gap-3"><Button size="lg" onClick={practiceAgain}>Latihan lagi</Button><Button size="lg" variant="secondary" onClick={() => router.push("/belajar")}>Kembali ke Belajar</Button></div>
-      </div>
-    );
+    return <PracticeResultView result={result} resultDetails={resultDetails} resultWrongTypes={resultWrongTypes} stories={stories} furigana={state.settings.furigana} storyEnabled={state.settings.story} earnedAt={earnedAt} onPracticeAgain={practiceAgain} onBack={() => router.push("/belajar")} />;
   }
 
   if (!session || !question) {
@@ -255,10 +218,10 @@ export function PracticeSession({ questions, stimuli, lessons = [], stories = []
         <div className="flex flex-1 flex-col gap-5 py-6">
           <p className="text-sm text-ink/70">Aktivitas ringan di antara soal</p>
           <h1 ref={headingRef} tabIndex={-1} className="font-display text-2xl font-bold focus:outline-none">{interludeTitle}</h1>
-          <p className="text-ink/75">{interludeActivity.prompt}</p>
-          {interludeActivity.kind === "match_words" ? <WordPairBoard activity={interludeActivity} onComplete={() => setInterludeComplete(true)} /> : null}
-          {interludeActivity.kind === "urutkan" ? <OrderingBoard activity={interludeActivity} onComplete={() => setInterludeComplete(true)} /> : null}
-          {interludeActivity.kind === "balas-chat" ? <ChatReplyBoard activity={interludeActivity} onComplete={() => setInterludeComplete(true)} /> : null}
+          <p className="text-ink/75"><Furigana text={interludeActivity.prompt} enabled={state.settings.furigana} /></p>
+          {interludeActivity.kind === "match_words" ? <WordPairBoard activity={interludeActivity} furigana={state.settings.furigana} onComplete={() => setInterludeComplete(true)} /> : null}
+          {interludeActivity.kind === "urutkan" ? <OrderingBoard activity={interludeActivity} furigana={state.settings.furigana} onComplete={() => setInterludeComplete(true)} /> : null}
+          {interludeActivity.kind === "balas-chat" ? <ChatReplyBoard activity={interludeActivity} furigana={state.settings.furigana} onComplete={() => setInterludeComplete(true)} /> : null}
           <Button size="lg" disabled={!interludeComplete} onClick={() => {
             const nextIndex = currentIndex + 1;
             updateGuest((current) => current.activeSession ? { ...current, activeSession: { ...current.activeSession, currentIndex: nextIndex } } : current);
@@ -464,16 +427,16 @@ export function PracticeSession({ questions, stimuli, lessons = [], stories = []
       <div className="mt-3"><ProgressBar value={progress.value} max={progress.max} label={progress.label} ariaLabel="Progres sesi latihan" /></div>
       <SaveStatus />
       <div className="flex flex-1 flex-col gap-5 py-6" style={{ paddingBottom: checked ? panelHeight : undefined }}>
-        {stimulus ? <section className="rounded-[10px] border border-line bg-surface p-4"><h2 className="font-display text-lg font-bold" lang="ja">{stimulus.title}</h2><p className="mt-3 leading-8"><Furigana text={stimulus.text} enabled={state.settings.furigana} /></p></section> : null}
+        {stimulus ? <section className="rounded-[10px] border border-line bg-surface p-4"><h2 className="font-display text-lg font-bold" lang="ja"><Furigana text={stimulus.title ?? ""} enabled={state.settings.furigana} /></h2><p className="mt-3 leading-8"><Furigana text={stimulus.text} enabled={state.settings.furigana} /></p></section> : null}
         {question.audioSegments.length > 0 ? <PracticeAudio key={question.id} segments={question.audioSegments} /> : null}
         {promptContent}
         {tapActivity ? (
-          <div ref={choicesRef}><TapSentenceInput activity={tapActivity} value={responseOrder} disabled={checked} onChange={(order) => setInteraction({ questionId: question.id, questionIndex: currentIndex, choiceIndex: order[starPosition - 1] ?? null, checked: false, responseOrder: order })} /></div>
+          <div ref={choicesRef}><TapSentenceInput activity={tapActivity} value={responseOrder} disabled={checked} furigana={state.settings.furigana} onChange={(order) => setInteraction({ questionId: question.id, questionIndex: currentIndex, choiceIndex: order[starPosition - 1] ?? null, checked: false, responseOrder: order })} /></div>
         ) : (
           <div ref={choicesRef} className="flex flex-col gap-3" role="group" aria-label="Pilihan jawaban">
             {question.choices.map((choice, index) => {
               const status = checked && index === question.answerIndex ? "correct" : checked && index === selected ? "wrong" : undefined;
-              return <AnswerChoice key={index} marker={String(index + 1)} selected={selected === index} status={status} disabled={checked} onSelect={() => setInteraction({ questionId: question.id, questionIndex: currentIndex, choiceIndex: index, checked: false })}>{choice.imageSrc ? <Image src={choice.imageSrc} alt={choice.imageAlt ?? ""} width={140} height={105} unoptimized className="max-w-full rounded-[10px]" /> : <Furigana text={choice.text ?? ""} enabled={state.settings.furigana} />}</AnswerChoice>;
+              return <AnswerChoice key={index} marker={String(index + 1)} selected={selected === index} status={status} disabled={checked} onSelect={() => setInteraction({ questionId: question.id, questionIndex: currentIndex, choiceIndex: index, checked: false })}>{choice.imageSrc ? <Image src={choice.imageSrc} alt={stripFurigana(choice.imageAlt ?? "")} width={140} height={105} unoptimized className="max-w-full rounded-[10px]" /> : <Furigana text={choice.text ?? ""} enabled={state.settings.furigana} />}</AnswerChoice>;
             })}
           </div>
         )}
@@ -488,20 +451,20 @@ export function PracticeSession({ questions, stimuli, lessons = [], stories = []
       >
         {referenceCard ? (
           <div className="flex min-w-0 flex-col gap-4">
-            <h3 ref={referenceHeadingRef} tabIndex={-1} className="font-display text-xl font-bold focus:outline-none">{referenceCard.title}</h3>
+            <h3 ref={referenceHeadingRef} tabIndex={-1} className="font-display text-xl font-bold focus:outline-none"><Furigana text={referenceCard.title} enabled={state.settings.furigana} /></h3>
             <LessonCardBody key={referenceCard.id} card={referenceCard} furigana={state.settings.furigana} />
           </div>
         ) : (
           <div className="flex min-w-0 flex-col gap-4">
-            {storyReaction ? <StoryLineView line={storyReaction} /> : null}
+            {storyReaction ? <StoryLineView line={storyReaction} furigana={state.settings.furigana} /> : null}
             {!storyReaction && !isCorrect && state.settings.story && session.mode === "level" && story ? <Lulu scene="pembahasan" className="h-20 w-20" /> : null}
             <p className={`flex items-start gap-2 font-medium ${isCorrect ? "text-correct" : "text-wrong"}`}>{isCorrect ? <Check aria-hidden className="shrink-0" /> : <X aria-hidden className="shrink-0" />}<span>{isCorrect ? "Benar. " : "Belum tepat. Yang benar "}<Furigana text={correctAnswerText} enabled={state.settings.furigana} />{sentenceEnd(correctAnswerText)}</span></p>
             {!isCorrect ? <p className="text-sm text-ink/75">Jawabanmu <Furigana text={selectedAnswerText} enabled={state.settings.furigana} />{sentenceEnd(selectedAnswerText)}</p> : null}
             {kanjiPanelText ? <div><h3 className="font-medium">{question.type === "kanji_writing" ? "Jawaban kanji" : "Kata yang diuji"}</h3><Genkouyoushi text={kanjiPanelText} className="mt-2" /></div> : null}
-            <div data-explanation><h3 className="font-medium">Alasan</h3><p className="mt-1 text-sm text-ink/75">{question.explanation}</p></div>
-            <div><h3 className="font-medium">Arti kalimat</h3><p className="mt-1 text-sm text-ink/75">{question.translation}</p></div>
+            <div data-explanation><h3 className="font-medium">Alasan</h3><p className="mt-1 text-sm text-ink/75"><Furigana text={question.explanation} enabled={state.settings.furigana} /></p></div>
+            <div><h3 className="font-medium">Arti kalimat</h3><p className="mt-1 text-sm text-ink/75"><Furigana text={question.translation} enabled={state.settings.furigana} /></p></div>
             {materialCard ? <button ref={materialLinkRef} type="button" onClick={() => setReferenceCardId(materialCard.id)} className="min-h-11 self-start px-0 text-left font-medium text-action underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">Lihat lagi materinya</button> : null}
-            <details className="border-t border-line pt-3"><summary className="min-h-11 cursor-pointer py-2 text-sm font-medium text-action">Kenapa pilihan lain salah</summary><ul className="flex flex-col gap-3 pt-2">{question.whyWrong.map((entry) => <li key={entry.choiceIndex} className="text-sm text-ink/75"><span className="font-medium text-ink">{entry.choiceIndex + 1}. <Furigana text={question.choices[entry.choiceIndex]?.text ?? ""} enabled={state.settings.furigana} /></span><p className="mt-1">{entry.reason}</p></li>)}</ul></details>
+            <details className="border-t border-line pt-3"><summary className="min-h-11 cursor-pointer py-2 text-sm font-medium text-action">Kenapa pilihan lain salah</summary><ul className="flex flex-col gap-3 pt-2">{question.whyWrong.map((entry) => <li key={entry.choiceIndex} className="text-sm text-ink/75"><span className="font-medium text-ink">{entry.choiceIndex + 1}. <Furigana text={question.choices[entry.choiceIndex]?.text ?? ""} enabled={state.settings.furigana} /></span><p className="mt-1"><Furigana text={entry.reason} enabled={state.settings.furigana} /></p></li>)}</ul></details>
             {question.audioSegments.some((segment) => segment.audioSrc) ? <details className="border-t border-line pt-3"><summary className="min-h-11 cursor-pointer py-2 text-sm font-medium text-action">Transkrip dan bacaan audio</summary><div className="flex flex-col gap-3 pt-2">{question.audioSegments.map((segment, index) => <div key={index}><p className="text-sm font-medium">{PEMERAN[segment.speaker].name}</p><p lang="ja" className="mt-1 text-sm text-ink/75">{segment.reading}</p><p className="mt-1 text-sm"><Furigana text={segment.script} enabled={state.settings.furigana} /></p></div>)}</div></details> : null}
             <Button variant="ghost" className="self-start px-0" disabled={reported} onClick={reportQuestion}><Flag aria-hidden size={18} />{reported ? "Laporan tersimpan" : "Laporkan soal ini"}</Button>
           </div>

@@ -33,7 +33,7 @@ export function QuestionPrompt({
     <div className={className}>
       {instruction ? (
         <p lang={instructionLanguage} className="mb-2 text-sm font-medium text-ink/65">
-          {instruction}
+          <Furigana text={instruction} enabled={furigana} />
         </p>
       ) : null}
       <Heading
@@ -46,7 +46,7 @@ export function QuestionPrompt({
           headingClassName,
         )}
       >
-        {promptLanguage === "id" ? prompt : <Furigana text={prompt} enabled={furigana} />}
+        <Furigana text={prompt} enabled={furigana} />
       </Heading>
     </div>
   );

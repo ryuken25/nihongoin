@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { AnswerChoice } from "@/components/AnswerChoice";
 import { Button } from "@/components/Button";
+import { Furigana } from "@/components/Furigana";
 import { SpeakerPortrait } from "@/components/SpeakerPortrait";
 import { PEMERAN } from "@/config/pemeran";
 import type { StoryLine } from "@/content/story-schema";
@@ -14,23 +15,26 @@ import type {
   WordPairActivity,
 } from "@/lib/light-activities";
 import { sentenceFromTokenOrder } from "@/lib/practice-display";
+import { stripFurigana } from "@/lib/furigana";
 
 export function TapSentenceInput({
   activity,
   value,
   disabled,
+  furigana,
   onChange,
 }: {
   activity: TapSentenceActivity;
   value: number[];
   disabled: boolean;
+  furigana: boolean;
   onChange: (order: number[]) => void;
 }) {
   const sentence = sentenceFromTokenOrder(activity, value);
   return (
     <div className="flex min-w-0 flex-col gap-4">
       <div className="min-h-14 border-y border-line py-3" aria-live="polite" aria-label="Susunan kalimatmu">
-        <p lang="ja" className="break-words text-lg">{sentence || "Pilih potongan kata di bawah."}</p>
+        <p lang="ja" className="break-words text-lg"><Furigana text={sentence || "Pilih potongan kata di bawah."} enabled={furigana} /></p>
       </div>
       <div className="flex flex-wrap gap-2" role="group" aria-label="Potongan kata">
         {activity.tokens.map((token) => {
@@ -44,7 +48,7 @@ export function TapSentenceInput({
               onClick={() => onChange([...value, token.choiceIndex])}
               className="min-h-11 max-w-full break-words rounded-[10px] border border-line bg-surface px-3 py-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:cursor-not-allowed disabled:opacity-45"
             >
-              <span lang="ja">{token.text}</span>
+              <Furigana text={token.text} enabled={furigana} />
             </button>
           );
         })}
@@ -54,7 +58,7 @@ export function TapSentenceInput({
   );
 }
 
-export function WordPairBoard({ activity, onComplete }: { activity: WordPairActivity; onComplete: () => void }) {
+export function WordPairBoard({ activity, furigana, onComplete }: { activity: WordPairActivity; furigana: boolean; onComplete: () => void }) {
   const [word, setWord] = useState<string | null>(null);
   const [meaning, setMeaning] = useState<string | null>(null);
   const [matched, setMatched] = useState<string[]>([]);
@@ -101,7 +105,7 @@ export function WordPairBoard({ activity, onComplete }: { activity: WordPairActi
               onClick={() => side === "word" ? chooseWord(item.pairId) : chooseMeaning(item.pairId)}
               className={`min-h-11 min-w-0 break-words rounded-[10px] border bg-surface px-3 py-2 text-left text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:cursor-default ${done ? "border-correct text-correct" : selected ? "border-action" : "border-line"}`}
             >
-              <span lang={side === "word" ? "ja" : undefined}>{item.text}</span>
+              <Furigana text={item.text} enabled={furigana} />
             </button>
           );
         })}
@@ -121,7 +125,7 @@ export function WordPairBoard({ activity, onComplete }: { activity: WordPairActi
   );
 }
 
-export function OrderingBoard({ activity, onComplete }: { activity: OrderingActivity; onComplete: () => void }) {
+export function OrderingBoard({ activity, furigana, onComplete }: { activity: OrderingActivity; furigana: boolean; onComplete: () => void }) {
   const [order, setOrder] = useState(() => activity.items.map((item) => item.id));
   const [message, setMessage] = useState("Gunakan tombol naik atau turun, lalu cek urutanmu.");
   const items = new Map(activity.items.map((item) => [item.id, item]));
@@ -149,18 +153,18 @@ export function OrderingBoard({ activity, onComplete }: { activity: OrderingActi
           return (
             <li key={id} data-order-id={id} className="flex min-w-0 items-center gap-2 rounded-[10px] border border-line bg-surface p-2">
               <span className="w-6 shrink-0 text-center text-sm text-ink/65" aria-hidden>{index + 1}</span>
-              <span className="min-w-0 flex-1 break-words font-medium">{item.text}</span>
+              <span className="min-w-0 flex-1 break-words font-medium"><Furigana text={item.text} enabled={furigana} /></span>
               <div className="flex shrink-0 gap-1">
                 <button
                   type="button"
-                  aria-label={`Pindahkan ${item.text} ke atas`}
+                  aria-label={`Pindahkan ${stripFurigana(item.text)} ke atas`}
                   disabled={index === 0}
                   onClick={() => move(index, -1)}
                   className="min-h-11 rounded-[10px] border border-line px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:opacity-40"
                 >Naik</button>
                 <button
                   type="button"
-                  aria-label={`Pindahkan ${item.text} ke bawah`}
+                  aria-label={`Pindahkan ${stripFurigana(item.text)} ke bawah`}
                   disabled={index === order.length - 1}
                   onClick={() => move(index, 1)}
                   className="min-h-11 rounded-[10px] border border-line px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:opacity-40"
@@ -170,7 +174,7 @@ export function OrderingBoard({ activity, onComplete }: { activity: OrderingActi
           );
         })}
       </ol>
-      <p className="sr-only" aria-live="polite">Urutan sekarang: {order.map((id) => items.get(id)?.text).join(", ")}</p>
+      <p className="sr-only" aria-live="polite">Urutan sekarang: {order.map((id) => stripFurigana(items.get(id)?.text ?? "")).join(", ")}</p>
       <Button className="self-start" onClick={check}>Cek urutan</Button>
       <p role="status" className="text-sm text-ink/75">{message}</p>
     </div>
@@ -181,7 +185,7 @@ interface DialogueLine extends StoryLine {
   id?: string;
 }
 
-export function DialogBubbles({ lines }: { lines: readonly DialogueLine[] }) {
+export function DialogBubbles({ lines, furigana }: { lines: readonly DialogueLine[]; furigana: boolean }) {
   return (
     <ol aria-label="Percakapan" className="flex min-w-0 flex-col gap-3">
       {lines.map((line, index) => {
@@ -192,8 +196,8 @@ export function DialogBubbles({ lines }: { lines: readonly DialogueLine[] }) {
             {right ? null : portrait}
             <div className={`min-w-0 max-w-[85%] rounded-[10px] border border-line p-3 ${right ? "bg-action text-action-contrast" : "bg-surface"}`}>
               <p className="text-xs font-medium">{PEMERAN[line.speaker].name}</p>
-              <p className="mt-1 break-words" lang={/[\u3040-\u30ff\u3400-\u9fff]/.test(line.text) ? "ja" : undefined}>{line.text}</p>
-              {line.translation ? <p className={`mt-1 break-words text-sm ${right ? "text-action-contrast/80" : "text-ink/70"}`}>{line.translation}</p> : null}
+              <p className="mt-1 break-words"><Furigana text={line.text} enabled={furigana} /></p>
+              {line.translation ? <p className={`mt-1 break-words text-sm ${right ? "text-action-contrast/80" : "text-ink/70"}`}><Furigana text={line.translation} enabled={furigana} /></p> : null}
             </div>
             {right ? portrait : null}
           </li>
@@ -203,7 +207,7 @@ export function DialogBubbles({ lines }: { lines: readonly DialogueLine[] }) {
   );
 }
 
-export function ChatReplyBoard({ activity, onComplete }: { activity: ChatReplyActivity; onComplete: () => void }) {
+export function ChatReplyBoard({ activity, furigana, onComplete }: { activity: ChatReplyActivity; furigana: boolean; onComplete: () => void }) {
   const first = activity.turns[0]!;
   const [turnIndex, setTurnIndex] = useState(0);
   const [messages, setMessages] = useState<DialogueLine[]>([{
@@ -243,14 +247,14 @@ export function ChatReplyBoard({ activity, onComplete }: { activity: ChatReplyAc
   return (
     <div className="flex min-w-0 flex-col gap-4">
       <div role="log" aria-live="polite" aria-relevant="additions" aria-label="Chat dengan tokoh">
-        <DialogBubbles lines={messages} />
+        <DialogBubbles lines={messages} furigana={furigana} />
       </div>
       {turn ? (
         <div className="flex flex-col gap-2" role="group" aria-label={`Pilihan balasan untuk giliran ${turnIndex + 1}`}>
           {turn.choices.map((choice, index) => (
             <AnswerChoice key={choice.id} marker={String(index + 1)} onSelect={() => reply(choice.id)}>
-              <span className="block" lang={/[\u3040-\u30ff\u3400-\u9fff]/.test(choice.text) ? "ja" : undefined}>{choice.text}</span>
-              {choice.translation ? <span className="mt-1 block text-sm text-ink/65">{choice.translation}</span> : null}
+              <Furigana text={choice.text} enabled={furigana} className="block" />
+              {choice.translation ? <Furigana text={choice.translation} enabled={furigana} className="mt-1 block text-sm text-ink/65" /> : null}
             </AnswerChoice>
           ))}
         </div>

@@ -115,7 +115,7 @@ export function Onboarding({ questions }: { questions: Question[] }) {
               answers[index] = choiceIndex;
               return { ...current, onboarding: { ...current.onboarding, levelCheckAnswers: answers } };
             })} className={`min-h-11 rounded-[10px] border px-4 py-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action ${selected === choiceIndex ? "border-action bg-surface font-semibold" : "border-line bg-surface"}`}>
-              <span lang="ja">{choiceIndex + 1}. {choice}</span>
+              <span lang="ja">{choiceIndex + 1}. <Furigana text={choice} enabled={false} /></span>
             </button>
           ))}
         </div>

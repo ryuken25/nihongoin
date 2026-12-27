@@ -20,6 +20,7 @@ import {
 import type { Choice, Question } from "@/content/schema";
 import { PEMERAN } from "@/config/pemeran";
 import type { DevSamples } from "@/dev/load-dev-samples";
+import { stripFurigana } from "@/lib/furigana";
 
 interface DevKomponenProps {
   samples: DevSamples;
@@ -67,7 +68,7 @@ function ChoiceContent({
       <span className="flex flex-col gap-2">
         <Image
           src={choice.imageSrc}
-          alt={choice.imageAlt ?? ""}
+          alt={stripFurigana(choice.imageAlt ?? "")}
           width={160}
           height={120}
           unoptimized
@@ -89,7 +90,7 @@ function ChoiceContent({
       <span className="flex flex-col gap-2">
         <Image
           src={choice.imageSrc}
-          alt={choice.imageAlt ?? ""}
+          alt={stripFurigana(choice.imageAlt ?? "")}
           width={160}
           height={120}
           unoptimized
@@ -228,8 +229,8 @@ export function DevKomponen({ samples }: DevKomponenProps) {
           .
         </span>
       </p>
-      <p className="break-words text-sm text-ink/80">{samples.text.translation}</p>
-      <p className="break-words text-sm text-ink/80">{samples.text.explanation}</p>
+      <p className="break-words text-sm text-ink/80"><Furigana text={samples.text.translation} enabled={furiganaOn} /></p>
+      <p className="break-words text-sm text-ink/80"><Furigana text={samples.text.explanation} enabled={furiganaOn} /></p>
       <details className="min-w-0 border-t border-line pt-3">
         <summary className="cursor-pointer break-words text-sm font-medium text-action">
           Kenapa pilihan lain salah
@@ -249,7 +250,7 @@ export function DevKomponen({ samples }: DevKomponenProps) {
                     enabled={furiganaOn}
                   />
                 </span>{" "}
-                {entry.reason}
+                <Furigana text={entry.reason} enabled={furiganaOn} />
               </li>
             );
           })}
@@ -347,15 +348,15 @@ export function DevKomponen({ samples }: DevKomponenProps) {
       </Section>
 
       <Section title="Urutkan" description="Empat kartu bisa digeser dengan tombol naik dan turun. Tidak masuk nilai.">
-        <OrderingBoard activity={samples.ordering} onComplete={() => undefined} />
+        <OrderingBoard activity={samples.ordering} furigana={furiganaOn} onComplete={() => undefined} />
       </Section>
 
       <Section title="Balas chat" description="Tiga giliran dengan dua atau tiga pilihan balasan. Tidak ada jawaban yang dinilai.">
-        <ChatReplyBoard activity={samples.chatReply} onComplete={() => undefined} />
+        <ChatReplyBoard activity={samples.chatReply} furigana={furiganaOn} onComplete={() => undefined} />
       </Section>
 
       <Section title="Dialog dan stempel" description="Dialog memakai foto tokoh. Semua motif stempel terlihat pada ukuran 64px dan mengikuti tema.">
-        <DialogBubbles lines={samples.dialog.lines} />
+        <DialogBubbles lines={samples.dialog.lines} furigana={furiganaOn} />
         <div className="mt-5 flex flex-wrap gap-4">
           {samples.stamps.map((story) => (
             <div key={story.stamp.motif} className="flex w-24 flex-col items-center gap-2 text-center">
@@ -434,7 +435,7 @@ export function DevKomponen({ samples }: DevKomponenProps) {
             <div className="min-w-0 border-l-2 border-line pl-3">
               {samples.sharedStimulus.title ? (
                 <p className="font-display text-sm font-bold text-ink">
-                  {samples.sharedStimulus.title}
+                  <Furigana text={samples.sharedStimulus.title} enabled={furiganaOn} />
                 </p>
               ) : null}
               <p className="mt-1 break-words text-base text-ink">
@@ -444,7 +445,7 @@ export function DevKomponen({ samples }: DevKomponenProps) {
                 />
               </p>
               <p className="mt-2 break-words text-sm text-ink/70">
-                {samples.sharedStimulus.translation}
+                <Furigana text={samples.sharedStimulus.translation} enabled={furiganaOn} />
               </p>
             </div>
             <div className="flex min-w-0 flex-col gap-3">

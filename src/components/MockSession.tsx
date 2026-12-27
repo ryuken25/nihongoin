@@ -14,6 +14,7 @@ import { QuestionPrompt } from "@/components/QuestionPrompt";
 import { useGuest } from "@/components/GuestProvider";
 import { QUESTION_TYPE_META, type ExamId } from "@/config/exams";
 import { getQuestionInstruction } from "@/config/question-instructions";
+import { stripFurigana } from "@/lib/furigana";
 import { mockHistoryId, type MockAction, type PublicMockSession } from "@/lib/mock/types";
 
 function formatClock(milliseconds: number): string {
@@ -223,14 +224,14 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
         const answeredItem = item ? view.answers[item.id] !== undefined : false;
         return <button key={item?.id ?? `belum-dibuka-${index}`} type="button" aria-label={`Soal ${sectionIndexes.indexOf(index) + 1}${markedItem ? ", ditandai" : ""}`} aria-current={index === view.currentQuestionIndex ? "true" : undefined} disabled={busy || forbidden || (!item && !nextLinear)} onClick={() => void act({ type: "navigate", questionIndex: index })} className="relative min-h-11 min-w-11 rounded-[10px] border border-line bg-surface px-3 font-medium disabled:cursor-not-allowed disabled:opacity-40 aria-current:border-action aria-current:bg-action aria-current:text-action-contrast">{sectionIndexes.indexOf(index) + 1}{answeredItem ? <span className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-current" aria-hidden /> : null}{markedItem ? <Bookmark aria-hidden className="absolute -right-1 -top-1 bg-surface" size={14} /> : null}</button>;
       })}</nav>
-      {stimulus ? <section className="rounded-[10px] border border-line bg-surface p-4"><h2 className="font-display text-lg font-bold" lang="ja">{stimulus.title}</h2><p className="mt-3 leading-8"><Furigana text={stimulus.text} enabled={state.settings.furigana} /></p></section> : null}
+      {stimulus ? <section className="rounded-[10px] border border-line bg-surface p-4"><h2 className="font-display text-lg font-bold" lang="ja"><Furigana text={stimulus.title ?? ""} enabled={state.settings.furigana} /></h2><p className="mt-3 leading-8"><Furigana text={stimulus.text} enabled={state.settings.furigana} /></p></section> : null}
       <MockAudio question={question} plays={view.audioPlays[question.id] ?? 0} maxPlays={section.maxAudioPlays} disabled={busy} onPlay={() => act({ type: "playAudio", questionId: question.id })} />
       <section aria-labelledby="pertanyaan-simulasi">
         <p className="text-sm text-ink/65">{QUESTION_TYPE_META[question.type].label}</p>
         <QuestionPrompt as="h2" headingId="pertanyaan-simulasi" headingClassName="mt-2" prompt={question.prompt} instruction={getQuestionInstruction(question.type, view.exam === "jft" ? "id" : "ja")} instructionLanguage={view.exam === "jft" ? "id" : "ja"} furigana={state.settings.furigana} />
         {question.starPosition ? <p className="mt-2 text-sm text-ink/70">Bintang ★ ada di posisi {question.starPosition}.</p> : null}
       </section>
-      <div className="flex flex-col gap-3" role="group" aria-label="Pilihan jawaban simulasi">{question.choices.map((choice, index) => <AnswerChoice key={index} marker={String(index + 1)} selected={selected === index} disabled={busy} onSelect={() => void act({ type: "answer", questionId: question.id, choiceIndex: index })}>{choice.imageSrc ? <Image src={choice.imageSrc} alt={choice.imageAlt ?? ""} width={140} height={105} unoptimized /> : <Furigana text={choice.text ?? ""} enabled={state.settings.furigana} />}</AnswerChoice>)}</div>
+      <div className="flex flex-col gap-3" role="group" aria-label="Pilihan jawaban simulasi">{question.choices.map((choice, index) => <AnswerChoice key={index} marker={String(index + 1)} selected={selected === index} disabled={busy} onSelect={() => void act({ type: "answer", questionId: question.id, choiceIndex: index })}>{choice.imageSrc ? <Image src={choice.imageSrc} alt={stripFurigana(choice.imageAlt ?? "")} width={140} height={105} unoptimized /> : <Furigana text={choice.text ?? ""} enabled={state.settings.furigana} />}</AnswerChoice>)}</div>
       {section.canMark ? <Button variant="ghost" className="self-start px-2" disabled={busy} aria-pressed={marked} onClick={() => void act({ type: "mark", questionId: question.id, marked: !marked })}>{marked ? <BookmarkCheck aria-hidden size={19} /> : <Bookmark aria-hidden size={19} />}{marked ? "Ditandai untuk dilihat lagi" : "Tandai untuk dilihat lagi"}</Button> : null}
       <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
         <Button variant="secondary" disabled={busy || position <= 0 || !section.canGoBackward} onClick={() => void act({ type: "navigate", questionIndex: sectionIndexes[position - 1] ?? view.currentQuestionIndex })}><ArrowLeft aria-hidden size={18} /> Sebelumnya</Button>

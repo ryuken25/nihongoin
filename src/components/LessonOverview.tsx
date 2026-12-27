@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { Button } from "@/components/Button";
+import { Furigana } from "@/components/Furigana";
 import { SpeakerPortrait } from "@/components/SpeakerPortrait";
 import { StampBook } from "@/components/StampBook";
 import { StoryLineView } from "@/components/StoryLineView";
@@ -45,16 +46,16 @@ export function LessonOverview({ lesson, story, questions, questionCount }: {
     <div className="flex min-w-0 flex-col gap-6">
       <Button variant="ghost" className="self-start px-2" onClick={() => router.push("/belajar")}>Kembali ke Belajar</Button>
       <header>
-        {story && state.settings.story ? <p className="text-sm font-medium text-action">{story.title}</p> : null}
-        <h1 className="mt-1 font-display text-3xl font-bold">{lesson.title}</h1>
-        <p className="mt-3 text-lg leading-8 text-ink/80">{lesson.goal}</p>
+        {story && state.settings.story ? <p className="text-sm font-medium text-action"><Furigana text={story.title} enabled={state.settings.furigana} /></p> : null}
+        <h1 className="mt-1 font-display text-3xl font-bold"><Furigana text={lesson.title} enabled={state.settings.furigana} /></h1>
+        <p className="mt-3 text-lg leading-8 text-ink/80"><Furigana text={lesson.goal} enabled={state.settings.furigana} /></p>
       </header>
       {story && state.settings.story ? (
         <>
           <div className="flex flex-wrap gap-5 border-y border-line py-3">
             {storySpeakers.map((speaker) => <div key={speaker} className="flex items-center gap-2"><SpeakerPortrait id={speaker} /><span className="font-medium">{PEMERAN[speaker].name}</span></div>)}
           </div>
-          <StoryLineView line={story.opening} />
+          <StoryLineView line={story.opening} furigana={state.settings.furigana} />
         </>
       ) : null}
       <p className="border-y border-line py-3 text-ink/75">{lesson.cards.length} kartu materi, lalu {questionCount} soal latihan.</p>
@@ -64,7 +65,7 @@ export function LessonOverview({ lesson, story, questions, questionCount }: {
         <Button size="lg" variant="secondary" onClick={start}>Langsung latihan <ArrowRight aria-hidden size={20} /></Button>
       </div>
       <p className="text-sm text-ink/65">Materi boleh dilewati. Kamu tetap bisa mendapat stempel setelah latihan selesai.</p>
-      {story && earnedAt ? <StampBook story={story} earnedAt={earnedAt} /> : null}
+      {story && earnedAt ? <StampBook story={story} earnedAt={earnedAt} furigana={state.settings.furigana} /> : null}
     </div>
   );
 }

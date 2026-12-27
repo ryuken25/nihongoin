@@ -75,3 +75,19 @@ test("tab Aku menampilkan stempel dari data cerita", async ({ page }) => {
   await expect(page.getByRole("img", { name: "Stempel コンビニ" })).toBeVisible();
   await expect(page.getByText("Malam pertama di konbini", { exact: true })).toBeVisible();
 });
+
+test("kartu keenam Janjian dan Naik kereta tidak menampilkan furigana mentah", async ({ page }) => {
+  const levels = ["janjian", "naik-kereta"] as const;
+  await seedCompletedGuest(page, {
+    lessonProgress: Object.fromEntries(levels.map((level) => [
+      `n5/baru-sampai/${level}`,
+      { cardIndex: 5, updatedAt: "2026-01-10T08:00:00.000Z", completedAt: null },
+    ])),
+  });
+
+  for (const level of levels) {
+    await page.goto(`/belajar/n5/baru-sampai/${level}/materi`);
+    await expect(page.getByText("Kartu 6 dari 6", { exact: true })).toBeVisible();
+    expect(await page.locator("body").innerText()).not.toMatch(/\{[^{}|]*\|[^{}]*\}/);
+  }
+});

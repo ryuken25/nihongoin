@@ -105,7 +105,7 @@ export function ProfilePage({ questions, stories }: { questions: Question[]; sto
                 <li key={story.id} className="flex min-w-0 items-center gap-4 border-t border-line py-3">
                   <HankoStamp story={story} />
                   <div className="min-w-0">
-                    <p className="break-words font-medium">{story.title}</p>
+                    <p className="break-words font-medium"><Furigana text={story.title} enabled={state.settings.furigana} /></p>
                     <p className="mt-1 text-sm text-ink/70">Didapat {new Intl.DateTimeFormat("id-ID", { dateStyle: "long" }).format(new Date(earnedAt))}.</p>
                   </div>
                 </li>
