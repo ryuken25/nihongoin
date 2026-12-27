@@ -21,7 +21,7 @@ export function Genkouyoushi({ text, className }: GenkouyoushiProps) {
         <span
           key={`${letter}-${index}`}
           aria-hidden="true"
-          className="flex aspect-square w-[1.25em] shrink-0 items-center justify-center border border-line bg-surface font-display text-2xl leading-none"
+          className="flex aspect-square w-[1.25em] shrink-0 items-center justify-center rounded-lg border-2 border-line bg-surface font-display text-2xl leading-none"
         >
           {letter}
         </span>

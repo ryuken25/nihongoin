@@ -32,7 +32,7 @@ export function DateStamp({ exam, dateKey, seed, animate }: DateStampProps) {
       data-date-stamp
       data-exam={exam}
       viewBox="0 0 120 120"
-      className={animate ? "date-stamp date-stamp-drop h-28 w-28 shrink-0 text-hanamaru" : "date-stamp h-28 w-28 shrink-0 text-hanamaru"}
+      className={animate ? "date-stamp date-stamp-drop h-24 w-24 shrink-0 text-wrong sm:h-28 sm:w-28" : "date-stamp h-24 w-24 shrink-0 text-wrong sm:h-28 sm:w-28"}
       style={{ "--stamp-tilt": `${tilt}deg` } as CSSProperties}
       fill="none"
     >

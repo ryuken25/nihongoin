@@ -1,0 +1,256 @@
+{
+  "exam": "n5",
+  "words": [
+    {
+      "id": "n5-kata-01",
+      "word": "{水|みず}",
+      "meaning": "air"
+    },
+    {
+      "id": "n5-kata-02",
+      "word": "{火|ひ}",
+      "meaning": "api"
+    },
+    {
+      "id": "n5-kata-03",
+      "word": "{山|やま}",
+      "meaning": "gunung"
+    },
+    {
+      "id": "n5-kata-04",
+      "word": "{川|かわ}",
+      "meaning": "sungai"
+    },
+    {
+      "id": "n5-kata-05",
+      "word": "{空|そら}",
+      "meaning": "langit"
+    },
+    {
+      "id": "n5-kata-06",
+      "word": "{海|うみ}",
+      "meaning": "laut"
+    },
+    {
+      "id": "n5-kata-07",
+      "word": "{花|はな}",
+      "meaning": "bunga"
+    },
+    {
+      "id": "n5-kata-08",
+      "word": "{猫|ねこ}",
+      "meaning": "kucing"
+    },
+    {
+      "id": "n5-kata-09",
+      "word": "{犬|いぬ}",
+      "meaning": "anjing"
+    },
+    {
+      "id": "n5-kata-10",
+      "word": "{朝|あさ}",
+      "meaning": "pagi"
+    },
+    {
+      "id": "n5-kata-11",
+      "word": "{夜|よる}",
+      "meaning": "malam"
+    },
+    {
+      "id": "n5-kata-12",
+      "word": "{友達|ともだち}",
+      "meaning": "teman"
+    },
+    {
+      "id": "n5-kata-13",
+      "word": "{部屋|へや}",
+      "meaning": "kamar"
+    },
+    {
+      "id": "n5-kata-14",
+      "word": "{台所|だいどころ}",
+      "meaning": "dapur"
+    },
+    {
+      "id": "n5-kata-15",
+      "word": "{電車|でんしゃ}",
+      "meaning": "kereta"
+    },
+    {
+      "id": "n5-kata-16",
+      "word": "{自転車|じてんしゃ}",
+      "meaning": "sepeda"
+    },
+    {
+      "id": "n5-kata-17",
+      "word": "{切符|きっぷ}",
+      "meaning": "tiket"
+    },
+    {
+      "id": "n5-kata-18",
+      "word": "{時計|とけい}",
+      "meaning": "jam"
+    },
+    {
+      "id": "n5-kata-19",
+      "word": "{傘|かさ}",
+      "meaning": "payung"
+    },
+    {
+      "id": "n5-kata-20",
+      "word": "{財布|さいふ}",
+      "meaning": "dompet"
+    },
+    {
+      "id": "n5-kata-21",
+      "word": "{食|た}べる",
+      "meaning": "makan"
+    },
+    {
+      "id": "n5-kata-22",
+      "word": "{飲|の}む",
+      "meaning": "minum"
+    },
+    {
+      "id": "n5-kata-23",
+      "word": "{見|み}る",
+      "meaning": "melihat"
+    },
+    {
+      "id": "n5-kata-24",
+      "word": "{聞|き}く",
+      "meaning": "mendengar"
+    },
+    {
+      "id": "n5-kata-25",
+      "word": "{話|はな}す",
+      "meaning": "berbicara"
+    },
+    {
+      "id": "n5-kata-26",
+      "word": "{読|よ}む",
+      "meaning": "membaca"
+    },
+    {
+      "id": "n5-kata-27",
+      "word": "{書|か}く",
+      "meaning": "menulis"
+    },
+    {
+      "id": "n5-kata-28",
+      "word": "{行|い}く",
+      "meaning": "pergi"
+    },
+    {
+      "id": "n5-kata-29",
+      "word": "{来|く}る",
+      "meaning": "datang"
+    },
+    {
+      "id": "n5-kata-30",
+      "word": "{帰|かえ}る",
+      "meaning": "pulang"
+    },
+    {
+      "id": "n5-kata-31",
+      "word": "{買|か}う",
+      "meaning": "membeli"
+    },
+    {
+      "id": "n5-kata-32",
+      "word": "{待|ま}つ",
+      "meaning": "menunggu"
+    },
+    {
+      "id": "n5-kata-33",
+      "word": "{走|はし}る",
+      "meaning": "berlari"
+    },
+    {
+      "id": "n5-kata-34",
+      "word": "{泳|およ}ぐ",
+      "meaning": "berenang"
+    },
+    {
+      "id": "n5-kata-35",
+      "word": "{寝|ね}る",
+      "meaning": "tidur"
+    },
+    {
+      "id": "n5-kata-36",
+      "word": "{大|おお}きい",
+      "meaning": "besar"
+    },
+    {
+      "id": "n5-kata-37",
+      "word": "{暑|あつ}い",
+      "meaning": "panas"
+    },
+    {
+      "id": "n5-kata-38",
+      "word": "{寒|さむ}い",
+      "meaning": "dingin"
+    },
+    {
+      "id": "n5-kata-39",
+      "word": "{楽|たの}しい",
+      "meaning": "menyenangkan"
+    },
+    {
+      "id": "n5-kata-40",
+      "word": "とても",
+      "meaning": "sangat"
+    }
+  ],
+  "listenOrder": [
+    {
+      "questionId": "n5-ls-001",
+      "chunks": [
+        "どうぞ、",
+        "{食|た}べて",
+        "ください。"
+      ]
+    },
+    {
+      "questionId": "n5-draft-020",
+      "chunks": [
+        "もう{少|すこ}し",
+        "ゆっくり",
+        "{話|はな}してください。"
+      ]
+    },
+    {
+      "questionId": "n5-lqr-001",
+      "chunks": [
+        "ここで",
+        "{写真|しゃしん}を",
+        "とってもいいですか。"
+      ]
+    },
+    {
+      "questionId": "n5-lqr-003",
+      "chunks": [
+        "このコートは",
+        "あなたの",
+        "ですか。"
+      ]
+    },
+    {
+      "questionId": "n5-kenalan-011",
+      "chunks": [
+        "はじめまして。",
+        "となりの{花屋|はなや}の",
+        "ミサキです。"
+      ]
+    },
+    {
+      "questionId": "n5-naik-kereta-010",
+      "chunks": [
+        "すみません、",
+        "{東川駅|ひがしかわえき}へ",
+        "{行|い}きます。",
+        "なんばんせんですか。"
+      ]
+    }
+  ]
+}

@@ -17,9 +17,9 @@ import { ChatReplyBoard, ListenOrderBoard, OrderingBoard, TapSentenceInput, Word
 import { Lulu } from "@/components/Lulu";
 import { PracticeAudio } from "@/components/PracticeAudio";
 import { PracticeResultView, type ResultAnswerRow } from "@/components/PracticeResultView";
-import { ProgressBar } from "@/components/ProgressBar";
 import { QuestionPrompt } from "@/components/QuestionPrompt";
 import { SaveStatus } from "@/components/SaveStatus";
+import { SessionProgressTrack } from "@/components/SessionProgressTrack";
 import { SoundToggle } from "@/components/SoundToggle";
 import { StoryLineView } from "@/components/StoryLineView";
 import { StimulusText } from "@/components/StimulusText";
@@ -41,7 +41,7 @@ import { isSentenceOrderingScaffold, practiceProgress, sentenceEnd, sentenceFrom
 import { changeSavedQuestion } from "@/lib/progress";
 import { buildRandomInterludes, type ListenOrderActivity } from "@/lib/random-activities";
 import { scheduleReview, toLocalDateKey } from "@/lib/review";
-import { stimulusForQuestion } from "@/lib/practice";
+import { createSessionSeed, makeActiveSession, stimulusForQuestion } from "@/lib/practice";
 import { playSound, setSoundEnabled } from "@/lib/sound";
 import { drawStoryReaction } from "@/lib/story-reactions";
 
@@ -217,11 +217,11 @@ export function PracticeSession() {
   }, [session?.retryIntroPending]);
 
   if (loading) {
-    return <p className="mx-auto max-w-xl px-4 py-10">Memuat sesi…</p>;
+    return <p className="session-shell mx-auto max-w-xl px-4 py-10 text-ink/75">Memuat sesi…</p>;
   }
 
   if (!contentState.content) {
-    return <div className="mx-auto max-w-xl px-4 py-10"><ExamContentNotice state={contentState} /></div>;
+    return <div className="session-shell mx-auto max-w-xl px-4 py-10"><ExamContentNotice state={contentState} /></div>;
   }
 
   function practiceAgain() {
@@ -230,6 +230,28 @@ export function PracticeSession() {
       return;
     }
     const next = makePlannedSession(state, questions, resultDetails.mode, resultDetails.lessonId, result?.exam);
+    if (!next) return;
+    updateGuest((current) => ({ ...current, activeSession: next }));
+    setInteraction(null);
+    setResult(null);
+    setResultDetails(null);
+    setResultWrongTypes([]);
+    setReferenceCardId(null);
+    setInterlude(null);
+    setInterludeComplete(false);
+    setSeenInterludeIds([]);
+  }
+
+  function retryWrong(questionIds: string[]) {
+    const selected = questionIds
+      .map((id) => questions.find((item) => item.id === id))
+      .filter((item): item is Question => Boolean(item));
+    const next = makeActiveSession(
+      selected,
+      result?.exam ?? state.onboarding.exam,
+      false,
+      createSessionSeed(),
+    );
     if (!next) return;
     updateGuest((current) => ({ ...current, activeSession: next }));
     setInteraction(null);
@@ -334,6 +356,7 @@ export function PracticeSession() {
         storyEnabled={state.settings.story}
         earnedAt={earnedAt}
         onPracticeAgain={practiceAgain}
+        onRetryWrong={retryWrong}
         onBack={() => router.push("/belajar")}
         questions={questions}
         answerRows={resultDetails?.answers ?? []}
@@ -343,14 +366,14 @@ export function PracticeSession() {
   }
 
   if (!session) {
-    return <p className="mx-auto max-w-xl px-4 py-10">Latihan tidak ditemukan. Kembali ke pengaturan latihan…</p>;
+    return <p className="session-shell mx-auto max-w-xl px-4 py-10 text-ink/75">Latihan tidak ditemukan. Kembali ke pengaturan latihan…</p>;
   }
 
   if (session.retryIntroPending) {
     const retryCount = session.retryQueuedIds?.length ?? 0;
     return (
-      <div className="mx-auto flex min-h-dvh w-full max-w-2xl min-w-0 flex-col px-4 pt-4">
-        <div className="flex items-center justify-between gap-2">
+      <div className="session-shell mx-auto flex min-h-dvh w-full max-w-2xl min-w-0 flex-col px-4 pt-4">
+        <header className="flex items-center justify-between gap-2">
           <Button variant="ghost" className="px-2" onClick={() => router.push(session.firstPractice || session.mode ? "/belajar" : "/latihan")}>Simpan dan keluar</Button>
           <SoundToggle
             enabled={state.settings.sound}
@@ -360,10 +383,10 @@ export function PracticeSession() {
               updateGuest((current) => ({ ...current, settings: { ...current.settings, sound: next } }));
             }}
           />
-        </div>
+        </header>
         <div className="flex flex-1 flex-col justify-center gap-4 py-10">
           <p className="text-sm font-medium text-action">Coba lagi</p>
-          <h1 ref={headingRef} tabIndex={-1} className="font-display text-3xl font-bold focus:outline-none">{retryCount} soal mau dicoba lagi</h1>
+          <h1 ref={headingRef} tabIndex={-1} className="font-display text-3xl font-extrabold focus:outline-none">{retryCount} soal mau dicoba lagi</h1>
           <p className="text-ink/75">Soal yang tadi belum tepat ditanyakan sekali lagi. Nilai utama tidak berubah.</p>
           <div className="mt-2 flex flex-wrap gap-3">
             <Button
@@ -388,13 +411,13 @@ export function PracticeSession() {
   }
 
   if (!question) {
-    return <p className="mx-auto max-w-xl px-4 py-10">Latihan tidak ditemukan. Kembali ke pengaturan latihan…</p>;
+    return <p className="session-shell mx-auto max-w-xl px-4 py-10 text-ink/75">Latihan tidak ditemukan. Kembali ke pengaturan latihan…</p>;
   }
 
   if (interlude) {
     return (
-      <div className="mx-auto flex min-h-dvh w-full max-w-2xl min-w-0 flex-col px-4 pt-4">
-        <div className="flex items-center justify-between gap-2">
+      <div className="session-shell mx-auto flex min-h-dvh w-full max-w-2xl min-w-0 flex-col px-4 pt-4">
+        <header className="flex items-center justify-between gap-2">
           <Button variant="ghost" className="px-2" onClick={() => router.push("/belajar")}>Simpan dan keluar</Button>
           <SoundToggle
             enabled={state.settings.sound}
@@ -404,11 +427,13 @@ export function PracticeSession() {
               updateGuest((current) => ({ ...current, settings: { ...current.settings, sound: next } }));
             }}
           />
-        </div>
+        </header>
         <div className="flex flex-1 flex-col gap-5 py-6">
-          <p className="text-sm text-ink/70">Aktivitas ringan di antara soal</p>
-          <h1 ref={headingRef} tabIndex={-1} className="font-display text-2xl font-bold focus:outline-none">{interludeTitle(interlude)}</h1>
-          <p className="text-ink/75"><Furigana text={interlude.prompt} enabled={state.settings.furigana} /></p>
+          <div className="flex flex-col gap-1">
+            <p className="text-sm font-medium text-action">Aktivitas ringan di antara soal</p>
+            <h1 ref={headingRef} tabIndex={-1} className="font-display text-2xl font-extrabold focus:outline-none">{interludeTitle(interlude)}</h1>
+            <p className="text-ink/75"><Furigana text={interlude.prompt} enabled={state.settings.furigana} /></p>
+          </div>
           {interlude.kind === "match_words" ? <WordPairBoard activity={interlude} furigana={state.settings.furigana} onComplete={() => setInterludeComplete(true)} /> : null}
           {interlude.kind === "urutkan" ? <OrderingBoard activity={interlude} furigana={state.settings.furigana} onComplete={() => setInterludeComplete(true)} /> : null}
           {interlude.kind === "balas-chat" ? <ChatReplyBoard activity={interlude} furigana={state.settings.furigana} onComplete={() => setInterludeComplete(true)} /> : null}
@@ -472,7 +497,7 @@ export function PracticeSession() {
       instruction={tapActivity ? (scaffoldOnlyPrompt ? null : tapActivity.prompt) : getQuestionInstruction(question.type, "id")}
       furigana={checked ? state.settings.furigana : furiganaBeforeAnswer}
     />
-    {question.type === "sentence_ordering" && !tapActivity ? <p className="mt-2 text-sm text-ink/70">Bintang ★ ada di posisi {question.starPosition}.</p> : null}
+    {question.type === "sentence_ordering" && !tapActivity ? <p className="mt-2 text-sm text-ink/75">Bintang ★ ada di posisi {question.starPosition}.</p> : null}
   </>;
 
   function interludeAfter(index: number): SessionInterlude | null {
@@ -614,11 +639,11 @@ export function PracticeSession() {
   }
 
   return (
-    <div data-question-id={question.id} data-session-mode={session.mode ?? "classic"} data-retry={isRetry ? "true" : "false"} className="mx-auto flex min-h-dvh w-full max-w-2xl min-w-0 flex-col px-4 pt-4">
-      <div className="flex items-center justify-between gap-2">
+    <div data-question-id={question.id} data-session-mode={session.mode ?? "classic"} data-retry={isRetry ? "true" : "false"} className="session-shell mx-auto flex min-h-dvh w-full max-w-2xl min-w-0 flex-col px-4 pt-4">
+      <header className="flex items-center justify-between gap-2">
         <Button variant="ghost" className="shrink-0 px-2" onClick={() => router.push(session.firstPractice || session.mode ? "/belajar" : "/latihan")}>Simpan dan keluar</Button>
         <div className="flex min-w-0 items-center gap-2">
-          <span className="min-w-0 truncate text-sm text-ink/70">{isRetry ? "Coba lagi" : QUESTION_TYPE_META[question.type].label}</span>
+          <span className="min-w-0 truncate text-sm font-medium text-ink/75">{isRetry ? "Coba lagi" : QUESTION_TYPE_META[question.type].label}</span>
           <SoundToggle
             enabled={state.settings.sound}
             onToggle={() => {
@@ -628,13 +653,15 @@ export function PracticeSession() {
             }}
           />
         </div>
-      </div>
-      <div className="mt-3"><ProgressBar value={progress.value} max={progress.max} label={progress.label} ariaLabel="Progres sesi latihan" /></div>
+      </header>
+      <div className="mt-4"><SessionProgressTrack value={progress.value} max={progress.max} currentIndex={currentIndex} label={progress.label} ariaLabel="Progres sesi latihan" /></div>
       <SaveStatus />
       <div className="flex flex-1 flex-col gap-5 py-6" style={{ paddingBottom: checked ? panelHeight : undefined }}>
-        {stimulus ? <section className="rounded-[10px] border border-line bg-surface p-4"><h2 className="font-display text-lg font-bold" lang="ja"><Furigana text={stimulus.title ?? ""} enabled={state.settings.furigana} /></h2><div className="mt-3"><StimulusText text={stimulus.text} enabled={state.settings.furigana} /></div></section> : null}
-        {question.audioSegments.length > 0 ? <PracticeAudio key={question.id} segments={question.audioSegments} /> : null}
-        {promptContent}
+        {stimulus ? <section className="rounded-lg border-2 border-line bg-soft p-4"><h2 className="font-display text-lg font-extrabold" lang="ja"><Furigana text={stimulus.title ?? ""} enabled={state.settings.furigana} /></h2><div className="mt-3"><StimulusText text={stimulus.text} enabled={state.settings.furigana} /></div></section> : null}
+        {question.audioSegments.some((segment) => segment.audioSrc) ? <section className="rounded-lg bg-soft p-4"><PracticeAudio key={question.id} segments={question.audioSegments} framed={false} /></section> : null}
+        <section className="flex min-w-0 flex-col gap-2">
+          {promptContent}
+        </section>
         {tapActivity ? (
           <div ref={choicesRef}><TapSentenceInput activity={tapActivity} value={responseOrder} disabled={checked} furigana={state.settings.furigana} onChange={(order) => setInteraction({ questionId: question.id, questionIndex: currentIndex, choiceIndex: order[starPosition - 1] ?? null, checked: false, responseOrder: order })} /></div>
         ) : (
@@ -645,13 +672,13 @@ export function PracticeSession() {
               return <AnswerChoice key={index} marker={String(index + 1)} selected={selected === index} status={status} disabled={checked} markDelay={markDelay} onSelect={() => {
                 playSound("select");
                 setInteraction({ questionId: question.id, questionIndex: currentIndex, choiceIndex: index, checked: false });
-              }}>{choice.imageSrc ? <Image src={choice.imageSrc} alt={stripFurigana(choice.imageAlt ?? "")} width={140} height={105} unoptimized className="max-w-full rounded-[10px]" /> : <Furigana text={choice.text ?? ""} enabled={state.settings.furigana} />}</AnswerChoice>;
+              }}>{choice.imageSrc ? <Image src={choice.imageSrc} alt={stripFurigana(choice.imageAlt ?? "")} width={140} height={105} unoptimized className="max-w-full rounded-lg border-2 border-line" /> : <Furigana text={choice.text ?? ""} enabled={state.settings.furigana} />}</AnswerChoice>;
             })}
           </div>
         )}
         <Button variant="ghost" className="self-start px-2" aria-pressed={saved} onClick={() => updateGuest((current) => changeSavedQuestion(current, question.id, saved, new Date().toISOString(), createId()))}>{saved ? <BookmarkCheck aria-hidden size={19} /> : <Bookmark aria-hidden size={19} />}{saved ? "Tersimpan" : "Simpan soal"}</Button>
       </div>
-      {!checked ? <div className="sticky bottom-0 border-t border-line bg-paper py-4 pb-[calc(1rem+env(safe-area-inset-bottom))]"><Button size="lg" className="w-full" disabled={!canCheck} onClick={checkAnswer}>Cek jawaban</Button></div> : null}
+      {!checked ? <div className="sticky bottom-0 border-t-2 border-line bg-paper py-4 pb-[calc(1rem+env(safe-area-inset-bottom))]"><Button size="lg" className="w-full" disabled={!canCheck} onClick={checkAnswer}>Cek jawaban</Button></div> : null}
       <BottomPanel
         open={checked}
         title={referenceCard ? "Materi terkait" : "Pembahasan"}
@@ -660,21 +687,21 @@ export function PracticeSession() {
       >
         {referenceCard ? (
           <div className="flex min-w-0 flex-col gap-4">
-            <h3 ref={referenceHeadingRef} tabIndex={-1} className="font-display text-xl font-bold focus:outline-none"><Furigana text={referenceCard.title} enabled={state.settings.furigana} /></h3>
+            <h3 ref={referenceHeadingRef} tabIndex={-1} className="font-display text-xl font-extrabold focus:outline-none"><Furigana text={referenceCard.title} enabled={state.settings.furigana} /></h3>
             <LessonCardBody key={referenceCard.id} card={referenceCard} furigana={state.settings.furigana} />
           </div>
         ) : (
           <div className="flex min-w-0 flex-col gap-4">
             {storyReaction ? <StoryLineView line={storyReaction} furigana={state.settings.furigana} /> : null}
             {!storyReaction && !isCorrect && state.settings.story && session.mode === "level" && story ? <Lulu scene="pembahasan" className="h-20 w-20" /> : null}
-            <p className={`flex items-start gap-2 font-medium ${isCorrect ? "text-correct" : "text-wrong"}`}>{isCorrect ? <Check aria-hidden className="shrink-0" /> : <X aria-hidden className="shrink-0" />}<span>{isCorrect ? "Benar. " : "Belum tepat. Yang benar "}<Furigana text={correctAnswerText} enabled={state.settings.furigana} />{sentenceEnd(correctAnswerText)}</span></p>
+            <p className={`flex items-start gap-2 font-semibold ${isCorrect ? "text-correct" : "text-wrong"}`}>{isCorrect ? <Check aria-hidden className="shrink-0" /> : <X aria-hidden className="shrink-0" />}<span>{isCorrect ? "Benar. " : "Belum tepat. Yang benar "}<Furigana text={correctAnswerText} enabled={state.settings.furigana} />{sentenceEnd(correctAnswerText)}</span></p>
             {!isCorrect ? <p className="text-sm text-ink/75">Jawabanmu <Furigana text={selectedAnswerText} enabled={state.settings.furigana} />{sentenceEnd(selectedAnswerText)}</p> : null}
-            {kanjiPanelText ? <div><h3 className="font-medium">{question.type === "kanji_writing" ? "Jawaban kanji" : "Kata yang diuji"}</h3><Genkouyoushi text={kanjiPanelText} className="mt-2" /></div> : null}
-            <div data-explanation><h3 className="font-medium">Alasan</h3><p className="mt-1 text-sm text-ink/75"><Furigana text={question.explanation} enabled={state.settings.furigana} /></p></div>
-            <div><h3 className="font-medium">Arti kalimat</h3><p className="mt-1 whitespace-pre-line text-sm text-ink/75"><Furigana text={question.translation} enabled={state.settings.furigana} /></p></div>
+            {kanjiPanelText ? <div><h3 className="font-display font-bold">{question.type === "kanji_writing" ? "Jawaban kanji" : "Kata yang diuji"}</h3><Genkouyoushi text={kanjiPanelText} className="mt-2" /></div> : null}
+            <div data-explanation><h3 className="font-display font-bold">Alasan</h3><p className="mt-1 text-sm text-ink/75"><Furigana text={question.explanation} enabled={state.settings.furigana} /></p></div>
+            <div><h3 className="font-display font-bold">Arti kalimat</h3><p className="mt-1 whitespace-pre-line text-sm text-ink/75"><Furigana text={question.translation} enabled={state.settings.furigana} /></p></div>
             {materialCard ? <button ref={materialLinkRef} type="button" onClick={() => setReferenceCardId(materialCard.id)} className="min-h-11 self-start px-0 text-left font-medium text-action underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">Lihat lagi materinya</button> : null}
-            <details className="border-t border-line pt-3"><summary className="min-h-11 cursor-pointer py-2 text-sm font-medium text-action">Kenapa pilihan lain salah</summary><ul className="flex flex-col gap-3 pt-2">{question.whyWrong.map((entry) => <li key={entry.choiceIndex} className="text-sm text-ink/75"><span className="font-medium text-ink">{entry.choiceIndex + 1}. <Furigana text={question.choices[entry.choiceIndex]?.text ?? ""} enabled={state.settings.furigana} /></span><p className="mt-1"><Furigana text={entry.reason} enabled={state.settings.furigana} /></p></li>)}</ul></details>
-            {question.audioSegments.some((segment) => segment.audioSrc) ? <details className="border-t border-line pt-3"><summary className="min-h-11 cursor-pointer py-2 text-sm font-medium text-action">Transkrip dan bacaan audio</summary><div className="flex flex-col gap-3 pt-2">{question.audioSegments.map((segment, index) => <div key={index}><p className="text-sm font-medium">{PEMERAN[segment.speaker].name}</p><p lang="ja" className="mt-1 text-sm text-ink/75">{segment.reading}</p><p className="mt-1 text-sm"><Furigana text={segment.script} enabled={state.settings.furigana} /></p></div>)}</div></details> : null}
+            <details className="border-t-2 border-line pt-3"><summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-action">Kenapa pilihan lain salah</summary><ul className="flex flex-col gap-3 pt-2">{question.whyWrong.map((entry) => <li key={entry.choiceIndex} className="text-sm text-ink/75"><span className="font-medium text-ink">{entry.choiceIndex + 1}. <Furigana text={question.choices[entry.choiceIndex]?.text ?? ""} enabled={state.settings.furigana} /></span><p className="mt-1"><Furigana text={entry.reason} enabled={state.settings.furigana} /></p></li>)}</ul></details>
+            {question.audioSegments.some((segment) => segment.audioSrc) ? <details className="border-t-2 border-line pt-3"><summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-action">Transkrip dan bacaan audio</summary><div className="flex flex-col gap-3 pt-2">{question.audioSegments.map((segment, index) => <div key={index}><p className="text-sm font-medium">{PEMERAN[segment.speaker].name}</p><p lang="ja" className="mt-1 text-sm text-ink/75">{segment.reading}</p><p className="mt-1 text-sm"><Furigana text={segment.script} enabled={state.settings.furigana} /></p></div>)}</div></details> : null}
             <Button variant="ghost" className="self-start px-0" disabled={reported} onClick={reportQuestion}><Flag aria-hidden size={18} />{reported ? "Laporan tersimpan" : "Laporkan soal ini"}</Button>
           </div>
         )}

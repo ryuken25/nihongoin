@@ -1,0 +1,260 @@
+{
+  "exam": "n3",
+  "words": [
+    {
+      "id": "n3-kata-01",
+      "word": "{意見|いけん}",
+      "meaning": "pendapat"
+    },
+    {
+      "id": "n3-kata-02",
+      "word": "{関係|かんけい}",
+      "meaning": "hubungan"
+    },
+    {
+      "id": "n3-kata-03",
+      "word": "{原因|げんいん}",
+      "meaning": "penyebab"
+    },
+    {
+      "id": "n3-kata-04",
+      "word": "{結果|けっか}",
+      "meaning": "hasil"
+    },
+    {
+      "id": "n3-kata-05",
+      "word": "{方法|ほうほう}",
+      "meaning": "metode"
+    },
+    {
+      "id": "n3-kata-06",
+      "word": "{目的|もくてき}",
+      "meaning": "tujuan"
+    },
+    {
+      "id": "n3-kata-07",
+      "word": "{条件|じょうけん}",
+      "meaning": "syarat"
+    },
+    {
+      "id": "n3-kata-08",
+      "word": "{影響|えいきょう}",
+      "meaning": "pengaruh"
+    },
+    {
+      "id": "n3-kata-09",
+      "word": "{努力|どりょく}",
+      "meaning": "kerja keras"
+    },
+    {
+      "id": "n3-kata-10",
+      "word": "{成功|せいこう}",
+      "meaning": "kesuksesan"
+    },
+    {
+      "id": "n3-kata-11",
+      "word": "{失敗|しっぱい}",
+      "meaning": "kegagalan"
+    },
+    {
+      "id": "n3-kata-12",
+      "word": "{成長|せいちょう}",
+      "meaning": "pertumbuhan"
+    },
+    {
+      "id": "n3-kata-13",
+      "word": "{環境|かんきょう}",
+      "meaning": "lingkungan"
+    },
+    {
+      "id": "n3-kata-14",
+      "word": "{社会|しゃかい}",
+      "meaning": "masyarakat"
+    },
+    {
+      "id": "n3-kata-15",
+      "word": "{地域|ちいき}",
+      "meaning": "wilayah"
+    },
+    {
+      "id": "n3-kata-16",
+      "word": "{人口|じんこう}",
+      "meaning": "populasi"
+    },
+    {
+      "id": "n3-kata-17",
+      "word": "{産業|さんぎょう}",
+      "meaning": "industri"
+    },
+    {
+      "id": "n3-kata-18",
+      "word": "{技術|ぎじゅつ}",
+      "meaning": "teknologi"
+    },
+    {
+      "id": "n3-kata-19",
+      "word": "{材料|ざいりょう}",
+      "meaning": "bahan"
+    },
+    {
+      "id": "n3-kata-20",
+      "word": "{製品|せいひん}",
+      "meaning": "produk"
+    },
+    {
+      "id": "n3-kata-21",
+      "word": "{増|ふ}える",
+      "meaning": "bertambah"
+    },
+    {
+      "id": "n3-kata-22",
+      "word": "{減|へ}る",
+      "meaning": "berkurang"
+    },
+    {
+      "id": "n3-kata-23",
+      "word": "{変|か}わる",
+      "meaning": "berubah"
+    },
+    {
+      "id": "n3-kata-24",
+      "word": "{比|くら}べる",
+      "meaning": "membandingkan"
+    },
+    {
+      "id": "n3-kata-25",
+      "word": "{確|たし}かめる",
+      "meaning": "memastikan"
+    },
+    {
+      "id": "n3-kata-26",
+      "word": "{伝|つた}える",
+      "meaning": "menyampaikan"
+    },
+    {
+      "id": "n3-kata-27",
+      "word": "{頼|たよ}る",
+      "meaning": "mengandalkan"
+    },
+    {
+      "id": "n3-kata-28",
+      "word": "{諦|あきら}める",
+      "meaning": "menyerah"
+    },
+    {
+      "id": "n3-kata-29",
+      "word": "{挑戦|ちょうせん}する",
+      "meaning": "mencoba tantangan"
+    },
+    {
+      "id": "n3-kata-30",
+      "word": "{避|さ}ける",
+      "meaning": "menghindari"
+    },
+    {
+      "id": "n3-kata-31",
+      "word": "{支|ささ}える",
+      "meaning": "menopang"
+    },
+    {
+      "id": "n3-kata-32",
+      "word": "{含|ふく}む",
+      "meaning": "mengandung"
+    },
+    {
+      "id": "n3-kata-33",
+      "word": "{複雑|ふくざつ}",
+      "meaning": "rumit"
+    },
+    {
+      "id": "n3-kata-34",
+      "word": "{簡単|かんたん}",
+      "meaning": "sederhana"
+    },
+    {
+      "id": "n3-kata-35",
+      "word": "{厳|きび}しい",
+      "meaning": "ketat"
+    },
+    {
+      "id": "n3-kata-36",
+      "word": "{珍|めずら}しい",
+      "meaning": "langka"
+    },
+    {
+      "id": "n3-kata-37",
+      "word": "{突然|とつぜん}",
+      "meaning": "tiba-tiba"
+    },
+    {
+      "id": "n3-kata-38",
+      "word": "{特|とく}に",
+      "meaning": "terutama"
+    },
+    {
+      "id": "n3-kata-39",
+      "word": "{実|じつ}は",
+      "meaning": "sebenarnya"
+    },
+    {
+      "id": "n3-kata-40",
+      "word": "しばらく",
+      "meaning": "beberapa lama"
+    }
+  ],
+  "listenOrder": [
+    {
+      "questionId": "n3-ls-001",
+      "chunks": [
+        "コピーは",
+        "もう{全部|ぜんぶ}",
+        "やっておきましたよ。"
+      ]
+    },
+    {
+      "questionId": "n3-ls-002",
+      "chunks": [
+        "お{薬|くすり}について、",
+        "{何|なに}か",
+        "{聞|き}きたいことは",
+        "ありますか。"
+      ]
+    },
+    {
+      "questionId": "n3-lqr-001",
+      "chunks": [
+        "このアプリに",
+        "{登録|とうろく}したいんですが、",
+        "{何|なに}が",
+        "{必要|ひつよう}ですか。"
+      ]
+    },
+    {
+      "questionId": "n3-lqr-002",
+      "chunks": [
+        "あしたの{授業|じゅぎょう}の{発表|はっぴょう}、",
+        "プリントは",
+        "もう{配|くば}りましたか。"
+      ]
+    },
+    {
+      "questionId": "n3-lqr-003",
+      "chunks": [
+        "{夜|よる}、",
+        "ピアノの{音|おと}が",
+        "{大|おお}きくて、",
+        "なかなか{眠|ねむ}れないんです。"
+      ]
+    },
+    {
+      "questionId": "n3-lqr-004",
+      "chunks": [
+        "すみません、",
+        "{返却|へんきゃく}は",
+        "カウンターではなく、",
+        "{入口|いりぐち}の{箱|はこ}に",
+        "{入|い}れてください。"
+      ]
+    }
+  ]
+}

@@ -307,7 +307,7 @@ test("hasil tanpa genkouyoushi memakai hanamaru tinta dan footer sejajar", async
   const hanamaru = page.getByRole("img", { name: "Hanamaru" });
   await expect(hanamaru).toBeVisible();
   await expect(hanamaru).toHaveAttribute("fill", "none");
-  await expect(hanamaru).toHaveCSS("color", "rgb(209, 75, 67)");
+  await expect(hanamaru).toHaveCSS("color", "rgb(31, 122, 77)");
   await expect(hanamaru.locator("path")).toHaveCount(2);
   await expect(hanamaru.locator("circle, ellipse")).toHaveCount(0);
 

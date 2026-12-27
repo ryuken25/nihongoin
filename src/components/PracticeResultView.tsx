@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 import { Button } from "@/components/Button";
 import { DateStamp } from "@/components/DateStamp";
@@ -24,7 +24,7 @@ export interface ResultAnswerRow {
 
 function Hanamaru() {
   return (
-    <svg role="img" aria-label="Hanamaru" viewBox="0 0 120 120" className="h-28 w-28 text-hanamaru" fill="none">
+    <svg role="img" aria-label="Hanamaru" viewBox="0 0 120 120" className="h-16 w-16 shrink-0 text-correct sm:h-20 sm:w-20" fill="none">
       <g stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M61 55 C56 51 49 55 50 62 C51 70 62 73 68 67 C77 58 70 45 59 44 C45 43 37 55 40 68 C43 82 58 88 71 82 C80 78 84 68 81 59" />
         <path d="M59 17 C67 12 75 20 79 27 C87 24 98 27 99 37 C101 45 94 49 98 57 C105 64 106 74 98 80 C91 85 84 80 80 88 C77 98 68 103 59 98 C51 94 49 88 41 92 C31 97 23 90 24 80 C25 72 18 70 15 63 C11 53 18 45 27 43 C32 41 29 32 35 26 C42 18 50 23 59 17 Z" />
@@ -48,6 +48,7 @@ export function PracticeResultView({
   storyEnabled,
   earnedAt,
   onPracticeAgain,
+  onRetryWrong,
   onBack,
   questions = [],
   answerRows = [],
@@ -61,12 +62,12 @@ export function PracticeResultView({
   storyEnabled: boolean;
   earnedAt?: string;
   onPracticeAgain: () => void;
+  onRetryWrong?: (questionIds: string[]) => void;
   onBack: () => void;
   questions?: readonly Question[];
   answerRows?: readonly ResultAnswerRow[];
   soundEnabled?: boolean;
 }) {
-  const [openQuestionId, setOpenQuestionId] = useState<string | null>(null);
   const percentage = result.total > 0 ? Math.round((result.correct / result.total) * 100) : 0;
   const resultStory = resultDetails?.lessonId
     ? stories.find((item) => item.lessonId === resultDetails.lessonId) ?? null
@@ -74,15 +75,19 @@ export function PracticeResultView({
   const topWrong = resultWrongTypes[0];
   const questionMap = new Map(questions.map((question) => [question.id, question]));
   const rows = answerRows.filter((row) => questionMap.has(row.questionId));
-  const openIndex = rows.findIndex((row) => row.questionId === openQuestionId);
-  const openRow = openIndex >= 0 ? rows[openIndex] : undefined;
-  const openQuestion = openRow ? questionMap.get(openRow.questionId) : undefined;
-  const openCorrectText = openQuestion
-    ? openQuestion.choices[openQuestion.answerIndex]?.text ?? openQuestion.choices[openQuestion.answerIndex]?.imageAlt ?? ""
-    : "";
-  const openSelectedText = openQuestion && openRow?.choiceIndex !== null && openRow?.choiceIndex !== undefined
-    ? openQuestion.choices[openRow.choiceIndex]?.text ?? openQuestion.choices[openRow.choiceIndex]?.imageAlt ?? ""
-    : "";
+  const wrongItems = rows.flatMap((row, index) => {
+    const question = questionMap.get(row.questionId);
+    if (!question || row.correct) return [];
+    const correctChoice = question.choices[question.answerIndex];
+    const selectedChoice = row.choiceIndex !== null ? question.choices[row.choiceIndex] : undefined;
+    return [{
+      row,
+      question,
+      index,
+      correctText: correctChoice?.text ?? correctChoice?.imageAlt ?? "",
+      selectedText: selectedChoice?.text ?? selectedChoice?.imageAlt ?? "",
+    }];
+  });
   const dateKey = toLocalDateKey(new Date(result.completedAt));
 
   useEffect(() => {
@@ -98,97 +103,124 @@ export function PracticeResultView({
     : null;
 
   return (
-    <div data-session-result className="mx-auto flex w-full max-w-3xl flex-col items-start gap-5 px-4 py-8">
-      <div className="flex w-full flex-wrap items-start justify-between gap-4">
-        <div className="flex min-w-0 flex-1 flex-col items-start gap-4">
-          <div className="flex flex-wrap items-center gap-4">
-            <Lulu scene={luluSceneFor(percentage)} className="h-28 w-28" />
+    <div data-session-result className="mx-auto flex w-full max-w-3xl flex-col items-start gap-6 px-4 py-8">
+      <header className="w-full">
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex min-w-0 items-center gap-2">
+            <Lulu scene={luluSceneFor(percentage)} className="h-24 w-24 shrink-0 sm:h-28 sm:w-28" />
             {percentage >= 80 ? <Hanamaru /> : null}
           </div>
-          <div className="min-w-0">
-            <p className="text-sm font-medium text-action">Latihan selesai</p>
-            <h1 className="mt-1 font-display text-3xl font-bold">{result.correct} dari {result.total} benar</h1>
-            <p className="mt-2 text-xl text-ink/75">{percentage}% jawaban benar</p>
-            {topWrong ? (
-              <p className="mt-2 text-ink/80">
-                Bagian{" "}
-                <Furigana text={topWrong} enabled={furigana} />
-                {percentage >= 80
-                  ? " masih perlu diulang sedikit."
-                  : percentage < 50
-                    ? " paling banyak salah, ulangi pelan-pelan."
-                    : " belum stabil."}
-              </p>
-            ) : (
-              <p className="mt-2 text-ink/80">
-                {percentage >= 80
-                  ? "Semua jawaban benar, coba campur dengan jenis soal lain."
-                  : percentage < 50
-                    ? "Banyak soal belum tepat, ulangi dari bagian dasar."
-                    : "Masih ada soal yang perlu diulang."}
-              </p>
-            )}
-            {retryText ? <p className="mt-2 text-sm text-ink/75" data-retry-summary>{retryText}</p> : null}
-          </div>
+          <DateStamp exam={result.exam} dateKey={dateKey} seed={result.id} animate />
         </div>
-        <DateStamp exam={result.exam} dateKey={dateKey} seed={result.id} animate />
-      </div>
+        <div className="mt-3 min-w-0">
+          <p className="text-sm font-medium text-action">Latihan selesai</p>
+          <h1 className="mt-1 font-display text-3xl font-extrabold">{result.correct} dari {result.total} benar</h1>
+          <p className="mt-1 text-xl text-ink/75">{percentage}% jawaban benar</p>
+          {topWrong ? (
+            <p className="mt-2 text-ink/80">
+              Bagian{" "}
+              <Furigana text={topWrong} enabled={furigana} />
+              {percentage >= 80
+                ? " masih perlu diulang sedikit."
+                : percentage < 50
+                  ? " paling banyak salah, ulangi pelan-pelan."
+                  : " belum stabil."}
+            </p>
+          ) : (
+            <p className="mt-2 text-ink/80">
+              {percentage >= 80
+                ? "Semua jawaban benar."
+                : percentage < 50
+                  ? "Banyak soal belum tepat, ulangi dari bagian dasar."
+                  : "Masih ada soal yang perlu diulang."}
+            </p>
+          )}
+          {retryText ? <p className="mt-2 text-sm text-ink/75" data-retry-summary>{retryText}</p> : null}
+        </div>
+      </header>
       {resultDetails?.mode === "level" && resultStory && storyEnabled ? (
         <StoryLineView line={resultStory.closing} furigana={furigana} />
       ) : null}
       {earnedAt && resultStory ? <StampBook story={resultStory} earnedAt={earnedAt} furigana={furigana} /> : null}
-      <section className="w-full rounded-[10px] border border-line bg-surface p-4"><h2 className="font-display text-lg font-bold">Bagian yang perlu diulang</h2>{resultWrongTypes.length > 0 ? <ul className="mt-2 list-disc pl-5 text-ink/75">{resultWrongTypes.map((label) => <li key={label}><Furigana text={label} enabled={furigana} /></li>)}</ul> : <p className="mt-2 text-sm text-ink/70">Tidak ada bagian yang perlu diulang dari sesi ini.</p>}</section>
       {rows.length > 0 ? (
-        <section className="w-full rounded-[10px] border border-line bg-surface p-4" aria-labelledby="jawaban-per-soal">
-          <h2 id="jawaban-per-soal" className="font-display text-lg font-bold">Jawaban per soal</h2>
-          <p className="mt-1 text-sm text-ink/70">Ketuk satu tanda untuk membuka pembahasannya.</p>
-          <div role="group" aria-label="Jawaban per soal" className="mt-3 flex flex-wrap gap-1">
-            {rows.map((row, index) => (
-              <button
-                key={`${row.questionId}-${index}`}
-                type="button"
-                aria-label={`Soal ${index + 1}, ${row.correct ? "benar" : "salah"}`}
-                aria-expanded={openQuestionId === row.questionId}
-                aria-controls={openQuestionId === row.questionId ? `pembahasan-hasil-${index}` : undefined}
-                onClick={() => setOpenQuestionId((current) => current === row.questionId ? null : row.questionId)}
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[10px] border border-line bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
-              >
-                {row.correct ? (
-                  <span aria-hidden className="block h-4 w-4 rounded-full border-2 border-correct" />
-                ) : (
-                  <span aria-hidden className="block h-0.5 w-5 -rotate-45 bg-wrong" />
-                )}
-              </button>
-            ))}
+        <section className="w-full" aria-labelledby="soal-salah">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-line pb-3">
+            <h2 id="soal-salah" className="font-display text-xl font-extrabold">Soal yang perlu diulang</h2>
+            {wrongItems.length > 0 && onRetryWrong ? (
+              <Button onClick={() => onRetryWrong(wrongItems.map((item) => item.row.questionId))}>Ulangi soal salah</Button>
+            ) : null}
           </div>
-          {openRow && openQuestion ? (
-            <div id={`pembahasan-hasil-${openIndex}`} data-result-explanation className="mt-4 border-t border-line pt-4">
-              <p className="text-sm text-ink/70">Soal {openIndex + 1}</p>
-              <p lang="ja" className="mt-1 break-words font-medium"><Furigana text={openQuestion.prompt} enabled={furigana} /></p>
-              <p className={`mt-3 font-medium ${openRow.correct ? "text-correct" : "text-wrong"}`}>
-                {openRow.correct ? "Benar." : "Belum tepat. Yang benar "}
-                {!openRow.correct ? <Furigana text={openCorrectText} enabled={furigana} /> : null}
-                {!openRow.correct ? sentenceEnd(openCorrectText) : null}
-              </p>
-              {!openRow.correct && openRow.choiceIndex !== null ? (
-                <p className="mt-1 text-sm text-ink/75">
-                  Jawabanmu <Furigana text={openSelectedText} enabled={furigana} />{sentenceEnd(openSelectedText)}
-                </p>
-              ) : null}
-              {result.retry?.questionIds.includes(openQuestion.id) ? (
-                <p className="mt-1 text-sm text-correct">Di coba lagi dan jadi benar.</p>
-              ) : null}
-              <h3 className="mt-3 font-medium">Alasan</h3>
-              <p className="mt-1 break-words text-sm text-ink/75"><Furigana text={openQuestion.explanation} enabled={furigana} /></p>
-              <h3 className="mt-3 font-medium">Arti kalimat</h3>
-              <p className="mt-1 break-words text-sm text-ink/75"><Furigana text={openQuestion.translation} enabled={furigana} /></p>
-            </div>
-          ) : null}
+          {wrongItems.length > 0 ? (
+            <ol className="mt-4 flex flex-col gap-5">
+              {wrongItems.map((item) => (
+                <li key={`${item.row.questionId}-${item.index}`} className="flex flex-col gap-2 border-b-2 border-line pb-4 last:border-b-0">
+                  <p className="text-sm font-semibold text-wrong">Soal {item.index + 1}</p>
+                  <p lang="ja" className="break-words font-medium"><Furigana text={item.question.prompt} enabled={furigana} /></p>
+                  <p className="text-sm text-ink/75">
+                    Jawabanmu <Furigana text={item.selectedText} enabled={furigana} />{sentenceEnd(item.selectedText)}
+                  </p>
+                  <p className="text-sm text-correct">
+                    Yang benar <Furigana text={item.correctText} enabled={furigana} />{sentenceEnd(item.correctText)}
+                  </p>
+                  <a
+                    href={`#pembahasan-soal-${item.index}`}
+                    className="inline-flex min-h-11 items-center self-start font-semibold text-action underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
+                  >
+                    Lihat pembahasan
+                  </a>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p className="mt-3 text-sm text-ink/75">Tidak ada soal yang perlu diulang dari sesi ini.</p>
+          )}
         </section>
       ) : null}
+      {wrongItems.length > 0 ? (
+        <section className="w-full" aria-labelledby="pembahasan-soal-salah">
+          <h2 id="pembahasan-soal-salah" className="font-display text-xl font-extrabold">Pembahasan soal salah</h2>
+          <div className="mt-4 flex flex-col gap-6">
+            {wrongItems.map((item) => (
+              <article
+                key={`pembahasan-${item.row.questionId}-${item.index}`}
+                id={`pembahasan-soal-${item.index}`}
+                data-result-explanation
+                className="scroll-mt-4 border-t-2 border-line pt-4"
+              >
+                <h3 className="font-display text-lg font-bold">Soal {item.index + 1}</h3>
+                <p lang="ja" className="mt-2 break-words font-medium"><Furigana text={item.question.prompt} enabled={furigana} /></p>
+                <p className="mt-3 text-sm text-wrong">
+                  Jawabanmu <Furigana text={item.selectedText} enabled={furigana} />{sentenceEnd(item.selectedText)}
+                </p>
+                <p className="mt-1 text-sm text-correct">
+                  Yang benar <Furigana text={item.correctText} enabled={furigana} />{sentenceEnd(item.correctText)}
+                </p>
+                {result.retry?.questionIds.includes(item.question.id) ? (
+                  <p className="mt-1 text-sm text-correct">Di coba lagi dan jadi benar.</p>
+                ) : null}
+                <h4 className="mt-3 font-display font-bold">Alasan</h4>
+                <p className="mt-1 break-words text-sm text-ink/75"><Furigana text={item.question.explanation} enabled={furigana} /></p>
+                <h4 className="mt-3 font-display font-bold">Arti kalimat</h4>
+                <p className="mt-1 break-words text-sm text-ink/75"><Furigana text={item.question.translation} enabled={furigana} /></p>
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : null}
+      <section className="w-full border-t-2 border-line pt-4">
+        <h2 className="font-display text-xl font-extrabold">Bagian yang perlu diulang</h2>
+        {resultWrongTypes.length > 0 ? (
+          <ul className="mt-2 list-disc pl-5 text-ink/75">{resultWrongTypes.map((label) => <li key={label}><Furigana text={label} enabled={furigana} /></li>)}</ul>
+        ) : (
+          <p className="mt-2 text-sm text-ink/75">Tidak ada bagian yang perlu diulang dari sesi ini.</p>
+        )}
+      </section>
       <p className="text-sm text-ink/70">Ini hasil soal latihan, bukan nilai resmi atau prediksi kelulusan.</p>
       <SaveStatus />
-      <div className="flex flex-wrap gap-3"><Button size="lg" onClick={onPracticeAgain}>Latihan lagi</Button><Button size="lg" variant="secondary" onClick={onBack}>Kembali ke Belajar</Button></div>
+      <div className="flex flex-wrap gap-3">
+        <Button size="lg" variant={wrongItems.length > 0 ? "secondary" : "primary"} onClick={onPracticeAgain}>Latihan lagi</Button>
+        <Button size="lg" variant="secondary" onClick={onBack}>Kembali ke Belajar</Button>
+      </div>
     </div>
   );
 }

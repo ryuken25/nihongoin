@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
 import { expect, test, type Page } from "@playwright/test";
 
 import { loadPracticeContent } from "@/content/practice-reader";
@@ -16,6 +19,10 @@ const n3Questions = loadPracticeContent("n3").questions;
 const n3ById = new Map(n3Questions.map((question) => [question.id, question]));
 const n5Questions = loadPracticeContent("n5").questions;
 const n5ById = new Map(n5Questions.map((question) => [question.id, question]));
+const axeSource = readFileSync(
+  path.join(process.cwd(), "node_modules", "axe-core", "axe.min.js"),
+  "utf8",
+);
 
 function seededSession(questionIds: string[], overrides: Partial<ActiveSession> = {}): ActiveSession {
   return {
@@ -32,6 +39,44 @@ function seededSession(questionIds: string[], overrides: Partial<ActiveSession> 
 }
 
 const interludeHeading = /^(Cocokkan kata|Dengar lalu susun|Pasangkan kata dengan artinya|Urutkan kartunya|Balas chat)$/;
+
+async function expectNoAxeViolations(page: Page) {
+  const hasAxe = await page.evaluate(() =>
+    Boolean((window as unknown as { axe?: unknown }).axe),
+  );
+  if (!hasAxe) await page.addScriptTag({ content: axeSource });
+  const violations = await page.evaluate(async () => {
+    const axe = (window as unknown as {
+      axe: {
+        run: (
+          context: Document,
+          options: { runOnly: { type: string; values: string[] } },
+        ) => Promise<{
+          violations: Array<{
+            id: string;
+            help: string;
+            nodes: Array<{ target: Array<string | string[]>; failureSummary?: string }>;
+          }>;
+        }>;
+      };
+    }).axe;
+    const result = await axe.run(document, {
+      runOnly: {
+        type: "tag",
+        values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
+      },
+    });
+    return result.violations.map((violation) => ({
+      id: violation.id,
+      help: violation.help,
+      nodes: violation.nodes.map((node) => ({
+        target: node.target,
+        failureSummary: node.failureSummary,
+      })),
+    }));
+  });
+  expect(violations, JSON.stringify(violations, null, 2)).toEqual([]);
+}
 
 async function answerN3WithKeyboard(page: Page, question: Question) {
   const tokenGroup = page.getByRole("group", { name: "Potongan kata" });
@@ -99,10 +144,9 @@ test("sesi acak N3 seluruhnya selesai dengan keyboard di lebar 360px", async ({ 
   await expect(page.locator('img[src="/lulu/correct.webp"]')).toBeVisible();
   await expectNoHorizontalOverflow(page);
 
-  const rows = page.getByRole("group", { name: "Jawaban per soal" }).getByRole("button");
-  await expect(rows).toHaveCount(10);
-  await activateWithKeyboard(page, rows.first());
-  await expect(page.locator("[data-result-explanation]")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Soal yang perlu diulang" })).toBeVisible();
+  await expect(page.getByText("Tidak ada soal yang perlu diulang dari sesi ini.")).toBeVisible();
+  await expect(page.locator("[data-result-explanation]")).toHaveCount(0);
   await expectNoHorizontalOverflow(page);
 });
 
@@ -181,22 +225,16 @@ test("kartu susun kalimat bisa digeser dengan mouse lalu diatur dengan panah key
   await expect(keyboardCard).toBeFocused();
 });
 
-test("suara bisa dimatikan dari Aku dan tetap mati setelah muat ulang", async ({ page }) => {
+test("suara bisa dimatikan dari sesi dan tetap mati setelah muat ulang", async ({ page }) => {
   await seedCompletedGuest(page, {
     activeSession: seededSession(["n5-konbini-001"], { seed: "suara" }),
   });
-  await page.goto("/aku");
-  const soundSetting = page.getByLabel("Suara efek");
-  await expect(soundSetting).toBeChecked();
-  await soundSetting.uncheck();
-  await waitForProgressSaved(page);
-  await page.reload();
-  await expect(page.getByLabel("Suara efek")).not.toBeChecked();
-  await expect(page.getByLabel("Suara efek")).toBeVisible();
-
   await page.goto("/latihan/sesi");
   const toggle = page.getByRole("button", { name: "Suara efek" });
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await toggle.click();
   await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await waitForProgressSaved(page);
   await page.reload();
   await expect(page.getByRole("button", { name: "Suara efek" })).toHaveAttribute("aria-pressed", "false");
 });
@@ -261,7 +299,8 @@ test("reduced motion menampilkan hasil akhir tanpa gerak", async ({ page }) => {
   await expect(stamp).toBeVisible();
   await expect(stamp).toHaveCSS("animation-name", "none");
   await expect(stamp).toHaveCSS("opacity", "1");
-  await expect(page.locator("[data-result-explanation]")).toHaveCount(0);
+  await expect(page.locator("[data-result-explanation]")).toHaveCount(1);
+  await expect(page.locator("[data-result-explanation]")).toBeVisible();
 });
 
 test("soal salah mampir ke layar coba lagi dan yang benar diulang tercatat", async ({ page }) => {
@@ -289,7 +328,59 @@ test("soal salah mampir ke layar coba lagi dan yang benar diulang tercatat", asy
   await expect(page.getByRole("heading", { name: "0 dari 1 benar" })).toBeVisible();
   await expect(page.locator("[data-retry-summary]")).toContainText("1 dari 1 soal coba lagi jadi benar.");
   await expect(page.locator("[data-date-stamp]")).toBeVisible();
-  const row = page.getByRole("group", { name: "Jawaban per soal" }).getByRole("button").first();
-  await row.click();
+  const explanationLink = page.getByRole("link", { name: "Lihat pembahasan" }).first();
+  await expect(explanationLink).toBeVisible();
+  await explanationLink.click();
+  await expect(page.locator("[data-result-explanation]").first()).toBeInViewport();
   await expect(page.locator("[data-result-explanation]")).toContainText("Di coba lagi dan jadi benar.");
+  await expect(page.getByRole("button", { name: "Ulangi soal salah", exact: true })).toBeVisible();
 });
+
+const examTargets = (["n2", "jft"] as const).map((exam) => {
+  const questions = loadPracticeContent(exam).questions;
+  const target = questions.find((question) =>
+    question.choiceMode === "text"
+    && question.choices.length >= 3
+    && question.choices.every((choice) => Boolean(choice.text))
+    && !question.stimulusId
+    && question.type !== "sentence_ordering"
+    && question.audioSegments.length === 0
+  );
+  if (!target) throw new Error(`Soal ${exam} untuk pemeriksaan axe tidak ditemukan`);
+  return { exam, target };
+});
+
+for (const { exam, target } of examTargets) {
+  for (const theme of ["light", "dark"] as const) {
+    test(`sesi ${exam} tema ${theme} lolos axe sebelum dan sesudah menjawab`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.setViewportSize({ width: 390, height: 844 });
+      const initial = createDefaultGuestState();
+      await seedCompletedGuest(page, {
+        onboarding: {
+          ...initial.onboarding,
+          exam,
+          step: "complete",
+          targetMinutes: 5,
+          startMode: "basic",
+        },
+        settings: { ...initial.settings, theme },
+        activeSession: seededSession([target.id], { exam, seed: `axe-${exam}-${theme}` }),
+      });
+      await page.goto("/latihan/sesi");
+      await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+      await expect(page.locator("[data-question-id]")).toHaveAttribute("data-question-id", target.id);
+      await expectNoAxeViolations(page);
+
+      const wrongIndex = target.answerIndex === 0 ? 1 : 0;
+      await page.getByRole("group", { name: "Pilihan jawaban" }).getByRole("button").nth(wrongIndex).click();
+      await page.getByRole("button", { name: "Cek jawaban", exact: true }).click();
+      await expect(page.getByRole("dialog", { name: "Pembahasan" })).toBeVisible();
+      await expectNoAxeViolations(page);
+
+      await page.getByRole("button", { name: "Lihat hasil" }).click();
+      await expect(page.locator("[data-session-result]")).toBeVisible();
+      await expectNoAxeViolations(page);
+    });
+  }
+}

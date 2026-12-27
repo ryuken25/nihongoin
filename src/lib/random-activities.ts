@@ -102,7 +102,7 @@ function buildListenOrder(
     kind: "listen_order",
     id: `aktivitas/${exam}/dengar/${entry.questionId}`,
     sourceQuestionId: entry.questionId,
-    prompt: "Dengar audio, lalu susun potongan kalimatnya.",
+    prompt: "Dengar audio, lalu susun persis seperti yang kamu dengar.",
     audioSegments: [{ ...segment, audioSrc: segment.audioSrc! }],
     tokens,
     correctOrder: entry.chunks.map((_, index) => index),

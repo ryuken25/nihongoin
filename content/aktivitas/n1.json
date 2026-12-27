@@ -1,0 +1,249 @@
+{
+  "exam": "n1",
+  "words": [
+    {
+      "id": "n1-kata-01",
+      "word": "{概念|がいねん}",
+      "meaning": "konsep"
+    },
+    {
+      "id": "n1-kata-02",
+      "word": "{本質|ほんしつ}",
+      "meaning": "hakikat"
+    },
+    {
+      "id": "n1-kata-03",
+      "word": "{前提|ぜんてい}",
+      "meaning": "premis"
+    },
+    {
+      "id": "n1-kata-04",
+      "word": "{矛盾|むじゅん}",
+      "meaning": "kontradiksi"
+    },
+    {
+      "id": "n1-kata-05",
+      "word": "{葛藤|かっとう}",
+      "meaning": "konflik batin"
+    },
+    {
+      "id": "n1-kata-06",
+      "word": "{妥協|だきょう}",
+      "meaning": "kompromi"
+    },
+    {
+      "id": "n1-kata-07",
+      "word": "{恩恵|おんけい}",
+      "meaning": "manfaat"
+    },
+    {
+      "id": "n1-kata-08",
+      "word": "{弊害|へいがい}",
+      "meaning": "dampak buruk"
+    },
+    {
+      "id": "n1-kata-09",
+      "word": "{趣旨|しゅし}",
+      "meaning": "maksud"
+    },
+    {
+      "id": "n1-kata-10",
+      "word": "{経緯|けいい}",
+      "meaning": "kronologi"
+    },
+    {
+      "id": "n1-kata-11",
+      "word": "{措置|そち}",
+      "meaning": "tindakan"
+    },
+    {
+      "id": "n1-kata-12",
+      "word": "{懸念|けねん}",
+      "meaning": "kekhawatiran"
+    },
+    {
+      "id": "n1-kata-13",
+      "word": "{概要|がいよう}",
+      "meaning": "ringkasan"
+    },
+    {
+      "id": "n1-kata-14",
+      "word": "{抜粋|ばっすい}",
+      "meaning": "kutipan"
+    },
+    {
+      "id": "n1-kata-15",
+      "word": "{根拠|こんきょ}",
+      "meaning": "landasan"
+    },
+    {
+      "id": "n1-kata-16",
+      "word": "{偏見|へんけん}",
+      "meaning": "prasangka"
+    },
+    {
+      "id": "n1-kata-17",
+      "word": "{風潮|ふうちょう}",
+      "meaning": "tren"
+    },
+    {
+      "id": "n1-kata-18",
+      "word": "{兆|きざ}し",
+      "meaning": "pertanda"
+    },
+    {
+      "id": "n1-kata-19",
+      "word": "{余裕|よゆう}",
+      "meaning": "kelonggaran"
+    },
+    {
+      "id": "n1-kata-20",
+      "word": "{覚悟|かくご}",
+      "meaning": "tekad"
+    },
+    {
+      "id": "n1-kata-21",
+      "word": "{損|そこ}なう",
+      "meaning": "merusak"
+    },
+    {
+      "id": "n1-kata-22",
+      "word": "{伴|ともな}う",
+      "meaning": "menyertai"
+    },
+    {
+      "id": "n1-kata-23",
+      "word": "{促|うなが}す",
+      "meaning": "mendorong"
+    },
+    {
+      "id": "n1-kata-24",
+      "word": "{怠|おこた}る",
+      "meaning": "melalaikan"
+    },
+    {
+      "id": "n1-kata-25",
+      "word": "{覆|くつがえ}す",
+      "meaning": "membalikkan"
+    },
+    {
+      "id": "n1-kata-26",
+      "word": "{免|まぬが}れる",
+      "meaning": "terhindar"
+    },
+    {
+      "id": "n1-kata-27",
+      "word": "{携|たずさ}わる",
+      "meaning": "berkecimpung"
+    },
+    {
+      "id": "n1-kata-28",
+      "word": "{見極|みきわ}める",
+      "meaning": "menilai dengan cermat"
+    },
+    {
+      "id": "n1-kata-29",
+      "word": "{滞|とどこお}る",
+      "meaning": "tersendat"
+    },
+    {
+      "id": "n1-kata-30",
+      "word": "{見落|みおと}す",
+      "meaning": "melewatkan"
+    },
+    {
+      "id": "n1-kata-31",
+      "word": "{打|う}ち{明|あ}ける",
+      "meaning": "mengungkapkan"
+    },
+    {
+      "id": "n1-kata-32",
+      "word": "{立|た}ち{向|む}かう",
+      "meaning": "menghadapi"
+    },
+    {
+      "id": "n1-kata-33",
+      "word": "{紛|まぎ}らわしい",
+      "meaning": "mudah tertukar"
+    },
+    {
+      "id": "n1-kata-34",
+      "word": "{著|いちじる}しい",
+      "meaning": "mencolok"
+    },
+    {
+      "id": "n1-kata-35",
+      "word": "{険|けわ}しい",
+      "meaning": "terjal"
+    },
+    {
+      "id": "n1-kata-36",
+      "word": "{煩|わずら}わしい",
+      "meaning": "merepotkan"
+    },
+    {
+      "id": "n1-kata-37",
+      "word": "あえて",
+      "meaning": "dengan sengaja"
+    },
+    {
+      "id": "n1-kata-38",
+      "word": "ひたすら",
+      "meaning": "terus-menerus"
+    },
+    {
+      "id": "n1-kata-39",
+      "word": "もっぱら",
+      "meaning": "semata-mata"
+    },
+    {
+      "id": "n1-kata-40",
+      "word": "とりわけ",
+      "meaning": "khususnya"
+    }
+  ],
+  "listenOrder": [
+    {
+      "questionId": "n1-lqr-001",
+      "chunks": [
+        "{仕事|しごと}が",
+        "{早|はや}いのは",
+        "{結構|けっこう}だけど、",
+        "{確認|かくにん}を",
+        "おろそかにされちゃ{困|こま}るよ。"
+      ]
+    },
+    {
+      "questionId": "n1-lqr-002",
+      "chunks": [
+        "この{薬|くすり}で",
+        "{様子|ようす}を",
+        "{見|み}ていただき、",
+        "{痛|いた}みが",
+        "{引|ひ}かなければ",
+        "{明日|あした}もう{一度|いちど}",
+        "{受診|じゅしん}してください。"
+      ]
+    },
+    {
+      "questionId": "n1-lqr-003",
+      "chunks": [
+        "この{本|ほん}、",
+        "{来週|らいしゅう}までに",
+        "{返|かえ}さなきゃいけないんだけど、",
+        "もう{少|すこ}し",
+        "{延長|えんちょう}できないかな。"
+      ]
+    },
+    {
+      "questionId": "n1-lqr-004",
+      "chunks": [
+        "このアプリ、",
+        "{更新|こうしん}してから",
+        "{動|うご}きが{悪|わる}いんだよね。",
+        "{前|まえ}の{状態|じょうたい}に",
+        "{戻|もど}せないかな。"
+      ]
+    }
+  ]
+}

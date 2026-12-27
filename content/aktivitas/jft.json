@@ -1,0 +1,206 @@
+{
+  "exam": "jft",
+  "words": [
+    {
+      "id": "jft-kata-01",
+      "word": "{仕事|しごと}",
+      "meaning": "pekerjaan"
+    },
+    {
+      "id": "jft-kata-02",
+      "word": "{職場|しょくば}",
+      "meaning": "tempat kerja"
+    },
+    {
+      "id": "jft-kata-03",
+      "word": "{出勤|しゅっきん}",
+      "meaning": "masuk kerja"
+    },
+    {
+      "id": "jft-kata-04",
+      "word": "{退勤|たいきん}",
+      "meaning": "pulang kerja"
+    },
+    {
+      "id": "jft-kata-05",
+      "word": "{休憩|きゅうけい}",
+      "meaning": "istirahat"
+    },
+    {
+      "id": "jft-kata-06",
+      "word": "{給料|きゅうりょう}",
+      "meaning": "gaji"
+    },
+    {
+      "id": "jft-kata-07",
+      "word": "{面接|めんせつ}",
+      "meaning": "wawancara"
+    },
+    {
+      "id": "jft-kata-08",
+      "word": "{研修|けんしゅう}",
+      "meaning": "pelatihan"
+    },
+    {
+      "id": "jft-kata-09",
+      "word": "{報告|ほうこく}",
+      "meaning": "laporan"
+    },
+    {
+      "id": "jft-kata-10",
+      "word": "{連絡|れんらく}",
+      "meaning": "kabar"
+    },
+    {
+      "id": "jft-kata-11",
+      "word": "{受付|うけつけ}",
+      "meaning": "resepsionis"
+    },
+    {
+      "id": "jft-kata-12",
+      "word": "{書類|しょるい}",
+      "meaning": "dokumen"
+    },
+    {
+      "id": "jft-kata-13",
+      "word": "{手続|てつづ}き",
+      "meaning": "prosedur"
+    },
+    {
+      "id": "jft-kata-14",
+      "word": "{提出|ていしゅつ}",
+      "meaning": "penyerahan"
+    },
+    {
+      "id": "jft-kata-15",
+      "word": "{確認|かくにん}",
+      "meaning": "konfirmasi"
+    },
+    {
+      "id": "jft-kata-16",
+      "word": "{道具|どうぐ}",
+      "meaning": "alat"
+    },
+    {
+      "id": "jft-kata-17",
+      "word": "{機械|きかい}",
+      "meaning": "mesin"
+    },
+    {
+      "id": "jft-kata-18",
+      "word": "{配送|はいそう}",
+      "meaning": "pengiriman"
+    },
+    {
+      "id": "jft-kata-19",
+      "word": "{清掃|せいそう}",
+      "meaning": "pembersihan"
+    },
+    {
+      "id": "jft-kata-20",
+      "word": "{挨拶|あいさつ}",
+      "meaning": "sapaan"
+    },
+    {
+      "id": "jft-kata-21",
+      "word": "{働|はたら}く",
+      "meaning": "bekerja"
+    },
+    {
+      "id": "jft-kata-22",
+      "word": "{手伝|てつだ}う",
+      "meaning": "membantu"
+    },
+    {
+      "id": "jft-kata-23",
+      "word": "{覚|おぼ}える",
+      "meaning": "menghafal"
+    },
+    {
+      "id": "jft-kata-24",
+      "word": "{頼|たの}む",
+      "meaning": "meminta"
+    },
+    {
+      "id": "jft-kata-25",
+      "word": "{運|はこ}ぶ",
+      "meaning": "mengangkut"
+    },
+    {
+      "id": "jft-kata-26",
+      "word": "{片付|かたづ}ける",
+      "meaning": "merapikan"
+    },
+    {
+      "id": "jft-kata-27",
+      "word": "{洗|あら}う",
+      "meaning": "mencuci"
+    },
+    {
+      "id": "jft-kata-28",
+      "word": "{着|つ}く",
+      "meaning": "tiba"
+    },
+    {
+      "id": "jft-kata-29",
+      "word": "{急|いそ}ぐ",
+      "meaning": "bergegas"
+    },
+    {
+      "id": "jft-kata-30",
+      "word": "{止|と}まる",
+      "meaning": "berhenti"
+    },
+    {
+      "id": "jft-kata-31",
+      "word": "{並|なら}ぶ",
+      "meaning": "berjajar"
+    },
+    {
+      "id": "jft-kata-32",
+      "word": "{返|かえ}す",
+      "meaning": "mengembalikan"
+    },
+    {
+      "id": "jft-kata-33",
+      "word": "{丁寧|ていねい}",
+      "meaning": "sopan"
+    },
+    {
+      "id": "jft-kata-34",
+      "word": "{真面目|まじめ}",
+      "meaning": "serius"
+    },
+    {
+      "id": "jft-kata-35",
+      "word": "{正確|せいかく}",
+      "meaning": "akurat"
+    },
+    {
+      "id": "jft-kata-36",
+      "word": "{熱心|ねっしん}",
+      "meaning": "tekun"
+    },
+    {
+      "id": "jft-kata-37",
+      "word": "いつも",
+      "meaning": "selalu"
+    },
+    {
+      "id": "jft-kata-38",
+      "word": "すぐに",
+      "meaning": "segera"
+    },
+    {
+      "id": "jft-kata-39",
+      "word": "ゆっくり",
+      "meaning": "perlahan"
+    },
+    {
+      "id": "jft-kata-40",
+      "word": "{一緒|いっしょ}に",
+      "meaning": "bersama"
+    }
+  ],
+  "listenOrder": []
+}

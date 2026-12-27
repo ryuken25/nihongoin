@@ -29,15 +29,25 @@ export function AnswerChoice({
   markDelay = 0,
 }: AnswerChoiceProps) {
   const filled = selected || status === "correct" || status === "wrong";
+  const toneClass =
+    status === "correct"
+      ? "border-correct bg-surface"
+      : status === "wrong"
+        ? "border-wrong bg-surface"
+        : selected
+          ? "border-action bg-soft"
+          : disabled
+            ? "border-line bg-soft"
+            : "border-line bg-surface";
 
   const statusLabel =
     status === "correct" ? (
-      <span className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-correct">
+      <span className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-correct">
         <Check aria-hidden size={16} strokeWidth={2.5} />
         Benar
       </span>
     ) : status === "wrong" ? (
-      <span className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-wrong">
+      <span className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-wrong">
         <X aria-hidden size={16} strokeWidth={2.5} />
         Salah
       </span>
@@ -51,10 +61,9 @@ export function AnswerChoice({
       onClick={onSelect}
       data-answer-status={status ?? (selected ? "selected" : "idle")}
       className={cn(
-        "flex min-h-11 w-full items-center gap-3 rounded-[10px] border border-line bg-surface px-3 py-2 text-left text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:cursor-not-allowed",
-        !status && disabled && "opacity-60",
-        status === "correct" && "border-correct",
-        status === "wrong" && "border-wrong",
+        "press-light flex min-h-11 w-full items-center gap-3 rounded-lg border-2 px-3 py-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:cursor-not-allowed",
+        toneClass,
+        disabled && !selected && !status ? "text-ink/80" : "text-ink",
         className,
       )}
     >
@@ -76,7 +85,7 @@ export function AnswerChoice({
         {status === "correct" ? (
           <svg
             viewBox="0 0 36 36"
-            className="pointer-events-none absolute -inset-1.5 h-10 w-10 overflow-visible text-hanamaru"
+            className="pointer-events-none absolute -inset-1.5 h-10 w-10 overflow-visible text-correct"
             fill="none"
             aria-hidden
             data-pen-mark="circle"
@@ -95,7 +104,7 @@ export function AnswerChoice({
         ) : status === "wrong" ? (
           <svg
             viewBox="0 0 36 36"
-            className="pointer-events-none absolute -inset-1.5 h-10 w-10 overflow-visible text-hanamaru"
+            className="pointer-events-none absolute -inset-1.5 h-10 w-10 overflow-visible text-wrong"
             fill="none"
             aria-hidden
             data-pen-mark="slash"

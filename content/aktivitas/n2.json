@@ -1,0 +1,243 @@
+{
+  "exam": "n2",
+  "words": [
+    {
+      "id": "n2-kata-01",
+      "word": "{傾向|けいこう}",
+      "meaning": "kecenderungan"
+    },
+    {
+      "id": "n2-kata-02",
+      "word": "{状況|じょうきょう}",
+      "meaning": "situasi"
+    },
+    {
+      "id": "n2-kata-03",
+      "word": "{判断|はんだん}",
+      "meaning": "penilaian"
+    },
+    {
+      "id": "n2-kata-04",
+      "word": "{評判|ひょうばん}",
+      "meaning": "reputasi"
+    },
+    {
+      "id": "n2-kata-05",
+      "word": "{制度|せいど}",
+      "meaning": "sistem"
+    },
+    {
+      "id": "n2-kata-06",
+      "word": "{方針|ほうしん}",
+      "meaning": "kebijakan"
+    },
+    {
+      "id": "n2-kata-07",
+      "word": "{課題|かだい}",
+      "meaning": "permasalahan"
+    },
+    {
+      "id": "n2-kata-08",
+      "word": "{責任|せきにん}",
+      "meaning": "tanggung jawab"
+    },
+    {
+      "id": "n2-kata-09",
+      "word": "{役割|やくわり}",
+      "meaning": "peran"
+    },
+    {
+      "id": "n2-kata-10",
+      "word": "{対象|たいしょう}",
+      "meaning": "sasaran"
+    },
+    {
+      "id": "n2-kata-11",
+      "word": "{手段|しゅだん}",
+      "meaning": "sarana"
+    },
+    {
+      "id": "n2-kata-12",
+      "word": "{効果|こうか}",
+      "meaning": "efek"
+    },
+    {
+      "id": "n2-kata-13",
+      "word": "{苦労|くろう}",
+      "meaning": "kesusahan"
+    },
+    {
+      "id": "n2-kata-14",
+      "word": "{満足|まんぞく}",
+      "meaning": "kepuasan"
+    },
+    {
+      "id": "n2-kata-15",
+      "word": "{不安|ふあん}",
+      "meaning": "kecemasan"
+    },
+    {
+      "id": "n2-kata-16",
+      "word": "{意識|いしき}",
+      "meaning": "kesadaran"
+    },
+    {
+      "id": "n2-kata-17",
+      "word": "{記憶|きおく}",
+      "meaning": "ingatan"
+    },
+    {
+      "id": "n2-kata-18",
+      "word": "{想像|そうぞう}",
+      "meaning": "imajinasi"
+    },
+    {
+      "id": "n2-kata-19",
+      "word": "{現実|げんじつ}",
+      "meaning": "kenyataan"
+    },
+    {
+      "id": "n2-kata-20",
+      "word": "{資源|しげん}",
+      "meaning": "sumber daya"
+    },
+    {
+      "id": "n2-kata-21",
+      "word": "{縮|ちぢ}む",
+      "meaning": "menyusut"
+    },
+    {
+      "id": "n2-kata-22",
+      "word": "{広|ひろ}がる",
+      "meaning": "meluas"
+    },
+    {
+      "id": "n2-kata-23",
+      "word": "{遅|おく}れる",
+      "meaning": "terlambat"
+    },
+    {
+      "id": "n2-kata-24",
+      "word": "{間|ま}に{合|あ}う",
+      "meaning": "sempat"
+    },
+    {
+      "id": "n2-kata-25",
+      "word": "{取|と}り{組|く}む",
+      "meaning": "menggeluti"
+    },
+    {
+      "id": "n2-kata-26",
+      "word": "{支払|しはら}う",
+      "meaning": "membayar"
+    },
+    {
+      "id": "n2-kata-27",
+      "word": "{受|う}け{取|と}る",
+      "meaning": "menerima"
+    },
+    {
+      "id": "n2-kata-28",
+      "word": "{申|もう}し{込|こ}む",
+      "meaning": "mendaftar"
+    },
+    {
+      "id": "n2-kata-29",
+      "word": "{我慢|がまん}する",
+      "meaning": "menahan diri"
+    },
+    {
+      "id": "n2-kata-30",
+      "word": "{振|ふ}り{返|かえ}る",
+      "meaning": "melihat ke belakang"
+    },
+    {
+      "id": "n2-kata-31",
+      "word": "{落|お}ち{込|こ}む",
+      "meaning": "murung"
+    },
+    {
+      "id": "n2-kata-32",
+      "word": "{取|と}り{消|け}す",
+      "meaning": "membatalkan"
+    },
+    {
+      "id": "n2-kata-33",
+      "word": "{頼|たの}もしい",
+      "meaning": "dapat diandalkan"
+    },
+    {
+      "id": "n2-kata-34",
+      "word": "{懐|なつ}かしい",
+      "meaning": "membuat rindu"
+    },
+    {
+      "id": "n2-kata-35",
+      "word": "{激|はげ}しい",
+      "meaning": "intens"
+    },
+    {
+      "id": "n2-kata-36",
+      "word": "{豊|ゆた}か",
+      "meaning": "melimpah"
+    },
+    {
+      "id": "n2-kata-37",
+      "word": "あらかじめ",
+      "meaning": "sebelumnya"
+    },
+    {
+      "id": "n2-kata-38",
+      "word": "{思|おも}わず",
+      "meaning": "tanpa sadar"
+    },
+    {
+      "id": "n2-kata-39",
+      "word": "{少|すく}なくとも",
+      "meaning": "setidaknya"
+    },
+    {
+      "id": "n2-kata-40",
+      "word": "{次第|しだい}に",
+      "meaning": "bertahap"
+    }
+  ],
+  "listenOrder": [
+    {
+      "questionId": "n2-lqr-001",
+      "chunks": [
+        "この{資料|しりょう}、",
+        "{部長|ぶちょう}に",
+        "{確認|かくにん}してもらった{上|うえ}で、",
+        "{印刷|いんさつ}してくれますか。"
+      ]
+    },
+    {
+      "questionId": "n2-lqr-002",
+      "chunks": [
+        "{申|もう}し{訳|わけ}ありません。",
+        "この{商品|しょうひん}は",
+        "{部品|ぶひん}がないため、",
+        "{修理|しゅうり}しかねます。"
+      ]
+    },
+    {
+      "questionId": "n2-lqr-003",
+      "chunks": [
+        "{夜中|よなか}にもかかわらず、",
+        "{隣|となり}の{部屋|へや}の{音|おと}が",
+        "{大|おお}きくて",
+        "{眠|ねむ}れないんです。"
+      ]
+    },
+    {
+      "questionId": "n2-lqr-004",
+      "chunks": [
+        "{台風|たいふう}が",
+        "{近|ちか}づいているので、",
+        "{旅行|りょこう}は",
+        "{延期|えんき}せざるを{得|え}ません。"
+      ]
+    }
+  ]
+}

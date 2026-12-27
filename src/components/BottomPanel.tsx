@@ -96,7 +96,7 @@ export function BottomPanel({
     title || onClose ? (
       <div className="mb-3 flex items-start justify-between gap-3">
         {title ? (
-          <h2 id={titleId} className="pt-2 font-display text-lg font-bold text-ink">
+          <h2 id={titleId} className="pt-2 font-display text-lg font-extrabold text-ink">
             {title}
           </h2>
         ) : (
@@ -107,7 +107,7 @@ export function BottomPanel({
             type="button"
             onClick={onClose}
             aria-label="Tutup panel"
-            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-[10px] border border-line bg-surface text-ink hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
+            className="press-light inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border-2 border-line bg-paper text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
           >
             <X aria-hidden size={20} />
           </button>
@@ -120,7 +120,7 @@ export function BottomPanel({
       <section
         aria-labelledby={title ? titleId : undefined}
         className={cn(
-          "w-full rounded-[10px] border border-line bg-surface p-4",
+          "w-full rounded-lg border-2 border-line bg-surface p-4",
           className,
         )}
       >
@@ -152,13 +152,13 @@ export function BottomPanel({
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
         className={cn(
-          "bottom-panel-rise relative flex max-h-[75dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-[10px] border border-b-0 border-line bg-surface p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-ink focus:outline-none",
+          "bottom-panel-rise relative flex max-h-[75dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-lg border-2 border-b-0 border-line bg-surface p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-ink focus:outline-none",
           className,
         )}
       >
         {header}
         <div data-panel-scroll className="min-h-0 min-w-0 flex-1 overflow-y-auto">{children}</div>
-        {footer ? <div className="shrink-0 border-t border-line pt-3">{footer}</div> : null}
+        {footer ? <div className="shrink-0 border-t-2 border-line pt-3">{footer}</div> : null}
       </section>
     </div>
   );

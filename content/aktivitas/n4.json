@@ -1,0 +1,255 @@
+{
+  "exam": "n4",
+  "words": [
+    {
+      "id": "n4-kata-01",
+      "word": "{会社|かいしゃ}",
+      "meaning": "perusahaan"
+    },
+    {
+      "id": "n4-kata-02",
+      "word": "{会議|かいぎ}",
+      "meaning": "rapat"
+    },
+    {
+      "id": "n4-kata-03",
+      "word": "{予定|よてい}",
+      "meaning": "rencana"
+    },
+    {
+      "id": "n4-kata-04",
+      "word": "{約束|やくそく}",
+      "meaning": "janji"
+    },
+    {
+      "id": "n4-kata-05",
+      "word": "{経験|けいけん}",
+      "meaning": "pengalaman"
+    },
+    {
+      "id": "n4-kata-06",
+      "word": "{興味|きょうみ}",
+      "meaning": "minat"
+    },
+    {
+      "id": "n4-kata-07",
+      "word": "{習慣|しゅうかん}",
+      "meaning": "kebiasaan"
+    },
+    {
+      "id": "n4-kata-08",
+      "word": "{文化|ぶんか}",
+      "meaning": "budaya"
+    },
+    {
+      "id": "n4-kata-09",
+      "word": "{世界|せかい}",
+      "meaning": "dunia"
+    },
+    {
+      "id": "n4-kata-10",
+      "word": "{将来|しょうらい}",
+      "meaning": "masa depan"
+    },
+    {
+      "id": "n4-kata-11",
+      "word": "{空港|くうこう}",
+      "meaning": "bandara"
+    },
+    {
+      "id": "n4-kata-12",
+      "word": "{港|みなと}",
+      "meaning": "pelabuhan"
+    },
+    {
+      "id": "n4-kata-13",
+      "word": "{島|しま}",
+      "meaning": "pulau"
+    },
+    {
+      "id": "n4-kata-14",
+      "word": "{森|もり}",
+      "meaning": "hutan"
+    },
+    {
+      "id": "n4-kata-15",
+      "word": "{池|いけ}",
+      "meaning": "kolam"
+    },
+    {
+      "id": "n4-kata-16",
+      "word": "{橋|はし}",
+      "meaning": "jembatan"
+    },
+    {
+      "id": "n4-kata-17",
+      "word": "{棚|たな}",
+      "meaning": "rak"
+    },
+    {
+      "id": "n4-kata-18",
+      "word": "{布団|ふとん}",
+      "meaning": "kasur lipat"
+    },
+    {
+      "id": "n4-kata-19",
+      "word": "{交通|こうつう}",
+      "meaning": "lalu lintas"
+    },
+    {
+      "id": "n4-kata-20",
+      "word": "{準備|じゅんび}",
+      "meaning": "persiapan"
+    },
+    {
+      "id": "n4-kata-21",
+      "word": "{利用|りよう}する",
+      "meaning": "memanfaatkan"
+    },
+    {
+      "id": "n4-kata-22",
+      "word": "{相談|そうだん}する",
+      "meaning": "berkonsultasi"
+    },
+    {
+      "id": "n4-kata-23",
+      "word": "{説明|せつめい}する",
+      "meaning": "menjelaskan"
+    },
+    {
+      "id": "n4-kata-24",
+      "word": "{紹介|しょうかい}する",
+      "meaning": "memperkenalkan"
+    },
+    {
+      "id": "n4-kata-25",
+      "word": "{案内|あんない}する",
+      "meaning": "memandu"
+    },
+    {
+      "id": "n4-kata-26",
+      "word": "{招待|しょうたい}する",
+      "meaning": "mengundang"
+    },
+    {
+      "id": "n4-kata-27",
+      "word": "{断|ことわ}る",
+      "meaning": "menolak"
+    },
+    {
+      "id": "n4-kata-28",
+      "word": "{続|つづ}ける",
+      "meaning": "melanjutkan"
+    },
+    {
+      "id": "n4-kata-29",
+      "word": "{決|き}める",
+      "meaning": "memutuskan"
+    },
+    {
+      "id": "n4-kata-30",
+      "word": "{調|しら}べる",
+      "meaning": "mencari tahu"
+    },
+    {
+      "id": "n4-kata-31",
+      "word": "{集|あつ}める",
+      "meaning": "mengumpulkan"
+    },
+    {
+      "id": "n4-kata-32",
+      "word": "{捨|す}てる",
+      "meaning": "membuang"
+    },
+    {
+      "id": "n4-kata-33",
+      "word": "{直|なお}す",
+      "meaning": "memperbaiki"
+    },
+    {
+      "id": "n4-kata-34",
+      "word": "{届|とど}ける",
+      "meaning": "mengantarkan"
+    },
+    {
+      "id": "n4-kata-35",
+      "word": "{危|あぶ}ない",
+      "meaning": "berbahaya"
+    },
+    {
+      "id": "n4-kata-36",
+      "word": "{変|へん}",
+      "meaning": "aneh"
+    },
+    {
+      "id": "n4-kata-37",
+      "word": "{静|しず}か",
+      "meaning": "tenang"
+    },
+    {
+      "id": "n4-kata-38",
+      "word": "{便利|べんり}",
+      "meaning": "praktis"
+    },
+    {
+      "id": "n4-kata-39",
+      "word": "{必|かなら}ず",
+      "meaning": "pasti"
+    },
+    {
+      "id": "n4-kata-40",
+      "word": "{例|たと}えば",
+      "meaning": "misalnya"
+    }
+  ],
+  "listenOrder": [
+    {
+      "questionId": "n4-ls-001",
+      "chunks": [
+        "やっと{来|き}ましたね。",
+        "{電車|でんしゃ}が",
+        "{遅|おく}れたんですか。"
+      ]
+    },
+    {
+      "questionId": "n4-ls-002",
+      "chunks": [
+        "きのうの{授業|じゅぎょう}、",
+        "{大事|だいじ}な{話|はなし}が",
+        "ありましたよ。"
+      ]
+    },
+    {
+      "questionId": "n4-ls-003",
+      "chunks": [
+        "この{荷物|にもつ}、",
+        "ここに",
+        "{置|お}きますね。"
+      ]
+    },
+    {
+      "questionId": "n4-lqr-001",
+      "chunks": [
+        "すみません、",
+        "このプリンターを",
+        "{使|つか}ってもいいですか。"
+      ]
+    },
+    {
+      "questionId": "n4-lqr-002",
+      "chunks": [
+        "この{薬|くすり}は",
+        "{食後|しょくご}に",
+        "{飲|の}んでください。"
+      ]
+    },
+    {
+      "questionId": "n4-lqr-003",
+      "chunks": [
+        "この{公園|こうえん}では、",
+        "ごみは",
+        "{持|も}ち{帰|かえ}ることになっています。"
+      ]
+    }
+  ]
+}

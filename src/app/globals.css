@@ -261,6 +261,13 @@
   box-shadow: none;
 }
 
+/* Kelas khusus sesi latihan. Garis pena selesai dalam 240 ms. */
+@media (prefers-reduced-motion: no-preference) {
+  .session-shell .pen-circle {
+    animation-duration: 240ms;
+  }
+}
+
 @keyframes station-pulse {
   0%,
   100% {

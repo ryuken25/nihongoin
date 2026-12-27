@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowDown, ArrowUp } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 
 import { AnswerChoice } from "@/components/AnswerChoice";
@@ -249,15 +250,15 @@ export function SequenceBuilder({
   return (
     <div className="flex min-w-0 flex-col gap-4">
       <div className="flex min-w-0 flex-col gap-2">
-        <p className="text-xs font-medium text-ink/70">{dropLabel}</p>
+        <p className="text-sm font-medium text-ink/75">{dropLabel}</p>
         <div
           ref={dropRef}
           aria-label={dropLabel}
           data-dropzone="sequence"
-          className="flex min-h-14 min-w-0 flex-wrap items-center gap-2 rounded-[10px] border border-dashed border-line bg-surface p-2"
+          className="flex min-h-14 min-w-0 flex-wrap items-center gap-2 rounded-lg border-2 border-dashed border-line bg-soft p-2"
         >
           {renderedItems.length === 0 ? (
-            <p className="text-sm text-ink/70">{emptyHint}</p>
+            <p className="text-sm text-ink/75">{emptyHint}</p>
           ) : (
             renderedItems.map((item) => {
               if (item.kind === "placeholder") {
@@ -265,7 +266,7 @@ export function SequenceBuilder({
                   <span
                     key={item.key}
                     aria-hidden
-                    className="drag-placeholder inline-block h-11 w-11 rounded-[10px] border"
+                    className="drag-placeholder inline-block h-11 w-11 rounded-lg border-2"
                   />
                 );
               }
@@ -288,7 +289,7 @@ export function SequenceBuilder({
                     setSelected(token.choiceIndex);
                   }}
                   onKeyDown={handleArrangeKeyDown}
-                  className={`drag-source inline-flex min-h-11 min-w-11 max-w-full break-words rounded-[10px] border bg-surface px-3 py-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:cursor-not-allowed ${selected === token.choiceIndex ? "border-action" : "border-line"}`}
+                  className={`press-light drag-source inline-flex min-h-11 min-w-11 max-w-full break-words rounded-lg border-2 bg-surface px-3 py-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:cursor-not-allowed ${selected === token.choiceIndex ? "border-action" : "border-line"}`}
                 >
                   <Furigana text={token.text} enabled={furigana} />
                 </button>
@@ -318,7 +319,7 @@ export function SequenceBuilder({
                 playSound("select");
                 onChange([...value, token.choiceIndex]);
               }}
-              className="drag-source min-h-11 min-w-11 max-w-full break-words rounded-[10px] border border-line bg-surface px-3 py-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:cursor-not-allowed disabled:opacity-45"
+              className="press-light drag-source min-h-11 min-w-11 max-w-full break-words rounded-lg border-2 border-line bg-surface px-3 py-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:cursor-not-allowed disabled:border-line disabled:bg-soft disabled:text-ink/75"
             >
               <Furigana text={token.text} enabled={furigana} />
             </button>
@@ -329,7 +330,7 @@ export function SequenceBuilder({
       {ghost ? (
         <span
           aria-hidden
-          className="drag-ghost fixed z-50 inline-flex min-h-11 max-w-[70vw] items-center break-words rounded-[10px] border border-action bg-surface px-3 py-2 text-left"
+          className="drag-ghost fixed z-50 inline-flex min-h-11 max-w-[70vw] items-center break-words rounded-lg border-2 border-action bg-surface px-3 py-2 text-left"
           style={{
             left: ghost.x,
             top: ghost.y,
@@ -411,7 +412,7 @@ export function WordPairBoard({ activity, furigana, onComplete }: { activity: Wo
 
   const group = (items: WordPairActivity["terms"], side: "word" | "meaning") => (
     <div className="min-w-0" role="group" aria-label={side === "word" ? "Kata" : "Arti"}>
-      <p className="mb-2 font-medium">{side === "word" ? "Kata" : "Arti"}</p>
+      <p className="mb-2 font-display font-bold">{side === "word" ? "Kata" : "Arti"}</p>
       <div className="flex flex-col gap-2">
         {items.map((item) => {
           const done = matched.includes(item.pairId);
@@ -424,7 +425,7 @@ export function WordPairBoard({ activity, furigana, onComplete }: { activity: Wo
               aria-pressed={selected}
               disabled={done}
               onClick={() => side === "word" ? chooseWord(item.pairId) : chooseMeaning(item.pairId)}
-              className={`min-h-11 min-w-0 break-words rounded-[10px] border bg-surface px-3 py-2 text-left text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:cursor-default ${done ? "border-correct text-correct" : selected ? "border-action" : "border-line"}`}
+              className={`press-light min-h-11 min-w-0 break-words rounded-lg border-2 bg-surface px-3 py-2 text-left text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:cursor-default ${done ? "border-correct text-correct" : selected ? "border-action text-action" : "border-line text-ink"}`}
             >
               <Furigana text={item.text} enabled={furigana} />
             </button>
@@ -440,8 +441,8 @@ export function WordPairBoard({ activity, furigana, onComplete }: { activity: Wo
         {group(activity.terms, "word")}
         {group(activity.meanings, "meaning")}
       </div>
-      <p role="status" className="text-sm text-ink/75">{message}</p>
-      <p className="text-sm text-ink/65">{matched.length} dari {activity.pairs.length} pasangan selesai.</p>
+      <p role="status" className="text-sm font-medium text-ink/75">{message}</p>
+      <p className="text-sm text-ink/70">{matched.length} dari {activity.pairs.length} pasangan selesai.</p>
     </div>
   );
 }
@@ -626,7 +627,7 @@ export function OrderingBoard({ activity, furigana, onComplete }: { activity: Or
         ref={listRef}
         aria-label="Urutan kartu"
         data-dropzone="ordering"
-        className="flex min-w-0 flex-col gap-2 rounded-[10px] border border-dashed border-line p-2"
+        className="flex min-w-0 flex-col gap-2 rounded-lg border-2 border-dashed border-line bg-soft p-2"
       >
         {rendered.map((entry) => {
           if (entry.kind === "placeholder") {
@@ -634,7 +635,7 @@ export function OrderingBoard({ activity, furigana, onComplete }: { activity: Or
               <li
                 key={entry.key}
                 aria-hidden
-                className="drag-placeholder min-h-12 rounded-[10px] border"
+                className="drag-placeholder min-h-12 rounded-lg border-2"
               />
             );
           }
@@ -648,9 +649,9 @@ export function OrderingBoard({ activity, furigana, onComplete }: { activity: Or
               onFocus={() => setSelected(entry.id)}
               onPointerDown={startRowDrag}
               onKeyDown={handleRowKeyDown}
-              className={`drag-source flex min-w-0 items-center gap-2 rounded-[10px] border bg-surface p-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action ${selected === entry.id ? "border-action" : "border-line"}`}
+              className={`press-light drag-source flex min-w-0 items-center gap-2 rounded-lg border-2 bg-surface p-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action ${selected === entry.id ? "border-action" : "border-line"}`}
             >
-              <span className="w-6 shrink-0 text-center text-sm text-ink/65" aria-hidden>{entry.position + 1}</span>
+              <span className="w-6 shrink-0 text-center text-sm text-ink/70" aria-hidden>{entry.position + 1}</span>
               <span className="min-w-0 flex-1 break-words font-medium"><Furigana text={item.text} enabled={furigana} /></span>
               <div className="flex shrink-0 gap-1">
                 <button
@@ -658,15 +659,15 @@ export function OrderingBoard({ activity, furigana, onComplete }: { activity: Or
                   aria-label={`Pindahkan ${stripFurigana(item.text)} ke atas`}
                   disabled={order.indexOf(entry.id) === 0}
                   onClick={() => move(order.indexOf(entry.id), -1)}
-                  className="min-h-11 min-w-11 rounded-[10px] border border-line px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:opacity-40"
-                >Naik</button>
+                  className="press-light inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border-2 border-line bg-paper text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:opacity-40"
+                ><ArrowUp aria-hidden size={18} /></button>
                 <button
                   type="button"
                   aria-label={`Pindahkan ${stripFurigana(item.text)} ke bawah`}
                   disabled={order.indexOf(entry.id) === order.length - 1}
                   onClick={() => move(order.indexOf(entry.id), 1)}
-                  className="min-h-11 min-w-11 rounded-[10px] border border-line px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:opacity-40"
-                >Turun</button>
+                  className="press-light inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border-2 border-line bg-paper text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:opacity-40"
+                ><ArrowDown aria-hidden size={18} /></button>
               </div>
             </li>
           );
@@ -674,11 +675,11 @@ export function OrderingBoard({ activity, furigana, onComplete }: { activity: Or
       </ol>
       <p className="sr-only" aria-live="polite">{announcement || `Urutan sekarang: ${order.map((id) => stripFurigana(items.get(id)?.text ?? "")).join(", ")}`}</p>
       <Button className="self-start" onClick={check}>Cek urutan</Button>
-      <p role="status" className="text-sm text-ink/75">{message}</p>
+      <p role="status" className="text-sm font-medium text-ink/75">{message}</p>
       {drag ? (
         <span
           aria-hidden
-          className="drag-ghost fixed z-50 inline-flex min-h-11 max-w-[70vw] items-center break-words rounded-[10px] border border-action bg-surface px-3 py-2 text-left"
+          className="drag-ghost fixed z-50 inline-flex min-h-11 max-w-[70vw] items-center break-words rounded-lg border-2 border-action bg-surface px-3 py-2 text-left"
           style={{
             left: drag.x,
             top: drag.y,
@@ -722,7 +723,9 @@ export function ListenOrderBoard({
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
-      <PracticeAudio key={activity.sourceQuestionId} segments={activity.audioSegments} playLimit={null} />
+      <div className="rounded-lg bg-soft p-4">
+        <PracticeAudio key={activity.sourceQuestionId} segments={activity.audioSegments} framed={false} playLimit={null} />
+      </div>
       <SequenceBuilder
         tokens={activity.tokens}
         value={order}
@@ -734,7 +737,7 @@ export function ListenOrderBoard({
         tokenGroupLabel="Potongan kalimat"
       />
       <Button className="self-start" disabled={done || order.length === 0} onClick={check}>Cek susunan</Button>
-      <p role="status" className="text-sm text-ink/75">{message}</p>
+      <p role="status" className="text-sm font-medium text-ink/75">{message}</p>
     </div>
   );
 }
@@ -752,10 +755,10 @@ export function DialogBubbles({ lines, furigana }: { lines: readonly DialogueLin
         return (
           <li key={line.id ?? `${line.speaker}-${index}`} className={`flex min-w-0 items-start gap-2 ${right ? "justify-end" : "justify-start"}`}>
             {right ? null : portrait}
-            <div className={`min-w-0 max-w-[85%] rounded-[10px] border border-line p-3 ${right ? "bg-action text-action-contrast" : "bg-surface"}`}>
+            <div className={`min-w-0 max-w-[85%] rounded-lg border-2 p-3 ${right ? "border-action bg-action text-action-contrast" : "border-line bg-surface"}`}>
               <p className="text-xs font-medium">{PEMERAN[line.speaker].name}</p>
               <p className="mt-1 break-words"><Furigana text={line.text} enabled={furigana} /></p>
-              {line.translation ? <p className={`mt-1 break-words text-sm ${right ? "text-action-contrast/80" : "text-ink/70"}`}><Furigana text={line.translation} enabled={furigana} /></p> : null}
+              {line.translation ? <p className={`mt-1 break-words text-sm ${right ? "text-action-contrast" : "text-ink/75"}`}><Furigana text={line.translation} enabled={furigana} /></p> : null}
             </div>
             {right ? portrait : null}
           </li>
