@@ -107,6 +107,7 @@ export function PracticeSession() {
   const [referenceCardId, setReferenceCardId] = useState<string | null>(null);
   const [interlude, setInterlude] = useState<SessionInterlude | null>(null);
   const [interludeComplete, setInterludeComplete] = useState(false);
+  const [listenOrderCanCheck, setListenOrderCanCheck] = useState(false);
   const [seenInterludeIds, setSeenInterludeIds] = useState<string[]>([]);
   const contentState = useExamContent(session?.exam ?? result?.exam ?? state.onboarding.exam);
   const questions = contentState.content?.questions ?? emptyQuestions;
@@ -117,6 +118,7 @@ export function PracticeSession() {
   const choicesRef = useRef<HTMLDivElement>(null);
   const materialLinkRef = useRef<HTMLButtonElement>(null);
   const referenceHeadingRef = useRef<HTMLHeadingElement>(null);
+  const listenOrderCheckRef = useRef<(() => void) | null>(null);
 
   const sessionQuestions = useMemo(() => {
     if (!session) return [];
@@ -223,14 +225,23 @@ export function PracticeSession() {
   }, [referenceCardId]);
 
   useEffect(() => {
+    if (result || interlude || session?.retryIntroPending || !questionId) return;
+    window.scrollTo(0, 0);
+    const frame = requestAnimationFrame(() => headingRef.current?.focus({ preventScroll: true }));
+    return () => cancelAnimationFrame(frame);
+  }, [currentIndex, interlude, questionId, result, session?.retryIntroPending]);
+
+  useEffect(() => {
     if (!interlude) return;
-    const frame = requestAnimationFrame(() => headingRef.current?.focus());
+    window.scrollTo(0, 0);
+    const frame = requestAnimationFrame(() => headingRef.current?.focus({ preventScroll: true }));
     return () => cancelAnimationFrame(frame);
   }, [interlude]);
 
   useEffect(() => {
     if (!session?.retryIntroPending) return;
-    const frame = requestAnimationFrame(() => headingRef.current?.focus());
+    window.scrollTo(0, 0);
+    const frame = requestAnimationFrame(() => headingRef.current?.focus({ preventScroll: true }));
     return () => cancelAnimationFrame(frame);
   }, [session?.retryIntroPending]);
 
@@ -249,6 +260,7 @@ export function PracticeSession() {
     }
     const next = makePlannedSession(state, questions, resultDetails.mode, resultDetails.lessonId, result?.exam);
     if (!next) return;
+    window.scrollTo(0, 0);
     updateGuest((current) => ({ ...current, activeSession: next }));
     setInteraction(null);
     setResult(null);
@@ -271,6 +283,7 @@ export function PracticeSession() {
       createSessionSeed(),
     );
     if (!next) return;
+    window.scrollTo(0, 0);
     updateGuest((current) => ({ ...current, activeSession: next }));
     setInteraction(null);
     setResult(null);
@@ -284,6 +297,7 @@ export function PracticeSession() {
 
   function finishSession() {
     if (!session) return;
+    window.scrollTo(0, 0);
     const completedAt = new Date().toISOString();
     const originalIds = session.questionIds.slice(0, originalCount);
     const answerRows: ResultAnswerRow[] = originalIds.map((id) => {
@@ -410,6 +424,7 @@ export function PracticeSession() {
             <Button
               size="lg"
               onClick={() => {
+                window.scrollTo(0, 0);
                 updateGuest((current) => current.activeSession ? {
                   ...current,
                   activeSession: {
@@ -418,7 +433,6 @@ export function PracticeSession() {
                     currentIndex: originalCount,
                   },
                 } : current);
-                requestAnimationFrame(() => headingRef.current?.focus());
               }}
             >Lanjut</Button>
             <Button size="lg" variant="secondary" onClick={() => finishSession()}>Lewati</Button>
@@ -454,12 +468,19 @@ export function PracticeSession() {
           {interlude.kind === "match_words" ? <WordPairBoard activity={interlude} furigana={state.settings.furigana} onComplete={() => setInterludeComplete(true)} /> : null}
           {interlude.kind === "urutkan" ? <OrderingBoard activity={interlude} furigana={state.settings.furigana} onComplete={() => setInterludeComplete(true)} /> : null}
           {interlude.kind === "balas-chat" ? <ChatReplyBoard activity={interlude} furigana={state.settings.furigana} onComplete={() => setInterludeComplete(true)} /> : null}
-          {interlude.kind === "listen_order" ? <ListenOrderBoard activity={interlude} furigana={state.settings.furigana} onComplete={() => setInterludeComplete(true)} /> : null}
+          {interlude.kind === "listen_order" ? <ListenOrderBoard activity={interlude} furigana={state.settings.furigana} onComplete={() => setInterludeComplete(true)} checkRef={listenOrderCheckRef} onCanCheckChange={setListenOrderCanCheck} /> : null}
         </div>
         <div className="sticky bottom-0 z-10 -mx-4 border-t-2 border-line bg-paper px-4 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
-          {interludeComplete
-            ? <Button size="lg" className="w-full" onClick={advanceInterlude}>Lanjut ke soal</Button>
-            : <Button size="lg" variant="secondary" className="w-full" onClick={advanceInterlude}>Lewati</Button>}
+          {interludeComplete ? (
+            <Button size="lg" className="w-full" onClick={advanceInterlude}>Lanjut ke soal</Button>
+          ) : interlude.kind === "listen_order" ? (
+            <div className="flex items-center gap-3">
+              <Button size="lg" className="min-w-0 flex-1" disabled={!listenOrderCanCheck} onClick={() => listenOrderCheckRef.current?.()}>Cek susunan</Button>
+              <Button size="lg" variant="ghost" className="session-flush shrink-0" onClick={advanceInterlude}>Lewati</Button>
+            </div>
+          ) : (
+            <Button size="lg" variant="secondary" className="w-full" onClick={advanceInterlude}>Lewati</Button>
+          )}
         </div>
       </div>
     );
@@ -522,19 +543,24 @@ export function PracticeSession() {
   }
 
   function launchInterlude(activity: SessionInterlude) {
+    window.scrollTo(0, 0);
     setSeenInterludeIds((current) => current.includes(activity.id) ? current : [...current, activity.id]);
     setReferenceCardId(null);
+    setListenOrderCanCheck(false);
+    listenOrderCheckRef.current = null;
     setInterludeComplete(false);
     setInterlude(activity);
   }
 
   function advanceInterlude() {
     if (!session) return;
+    window.scrollTo(0, 0);
     const nextIndex = currentIndex + 1;
     updateGuest((current) => current.activeSession ? { ...current, activeSession: { ...current.activeSession, currentIndex: nextIndex } } : current);
+    setListenOrderCanCheck(false);
+    listenOrderCheckRef.current = null;
     setInterlude(null);
     setInterludeComplete(false);
-    requestAnimationFrame(() => headingRef.current?.focus());
   }
 
   function checkAnswer() {
@@ -633,6 +659,7 @@ export function PracticeSession() {
       currentIndex === originalCount - 1
       && (session.retryQueuedIds?.length ?? 0) > 0
     ) {
+      window.scrollTo(0, 0);
       updateGuest((current) => current.activeSession ? {
         ...current,
         activeSession: { ...current.activeSession, retryIntroPending: true },
@@ -640,9 +667,9 @@ export function PracticeSession() {
       return;
     }
     if (currentIndex < sessionQuestions.length - 1) {
+      window.scrollTo(0, 0);
       updateGuest((current) => current.activeSession ? { ...current, activeSession: { ...current.activeSession, currentIndex: currentIndex + 1 } } : current);
       setReferenceCardId(null);
-      requestAnimationFrame(() => headingRef.current?.focus());
       return;
     }
     finishSession();
@@ -666,7 +693,7 @@ export function PracticeSession() {
           }}
         />
       </header>
-      <div className="mt-4"><SessionProgressTrack value={progress.value} max={progress.max} currentIndex={currentIndex} label={progress.label} meta={isRetry ? "Coba lagi" : QUESTION_TYPE_META[question.type].label} ariaLabel="Progres sesi latihan" /></div>
+      <div className="mt-4"><SessionProgressTrack value={progress.value} max={progress.max} currentIndex={isRetry ? Math.max(0, currentIndex - originalCount) : currentIndex} label={progress.label} meta={isRetry ? "Coba lagi" : QUESTION_TYPE_META[question.type].label} ariaLabel="Progres sesi latihan" /></div>
       <SaveStatus />
       <div className="flex flex-1 flex-col gap-5 py-6 sm:flex-none" style={{ paddingBottom: checked ? panelHeight : undefined }}>
         {stimulus ? <section className="rounded-lg border-2 border-line bg-soft p-4"><h2 className="font-display text-lg font-extrabold" lang="ja"><Furigana text={stimulus.title ?? ""} enabled={state.settings.furigana} /></h2><div className="mt-3"><StimulusText text={stimulus.text} enabled={state.settings.furigana} /></div></section> : null}

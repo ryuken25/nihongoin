@@ -36,10 +36,15 @@ export function practiceProgress({
   answeredCount,
 }: PracticeProgressInput): { label: string; value: number; max: number } {
   const isRetry = currentIndex >= originalCount;
+  if (isRetry) {
+    return {
+      label: `Ulangan ${currentIndex - originalCount + 1} dari ${retryCount}`,
+      value: Math.min(Math.max(answeredCount - originalCount, 0), retryCount),
+      max: retryCount,
+    };
+  }
   return {
-    label: isRetry
-      ? `Ulangan ${currentIndex - originalCount + 1} dari ${retryCount}`
-      : `Soal ${currentIndex + 1} dari ${originalCount}`,
+    label: `Soal ${currentIndex + 1} dari ${originalCount}`,
     value: Math.min(Math.max(answeredCount, 0), originalCount),
     max: originalCount,
   };

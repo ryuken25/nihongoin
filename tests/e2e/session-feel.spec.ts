@@ -144,6 +144,7 @@ test("sesi acak N3 seluruhnya selesai dengan keyboard di lebar 360px", async ({ 
   await expect(page.locator('[data-date-stamp][data-exam="n3"]')).toBeVisible();
   await expect(page.getByRole("img", { name: /Stempel tanggal N3/ })).toHaveAttribute("aria-label", /済/);
   await expect(page.locator('img[src="/lulu/correct.webp"]')).toBeVisible();
+  await expect(page.locator("[data-lulu-line]")).toHaveText("Semua benar. Lulu ikut bangga!");
   await expectNoHorizontalOverflow(page);
 
   await expect(page.getByText("Tidak ada soal yang perlu diulang.", { exact: true })).toBeVisible();
@@ -334,6 +335,62 @@ test("selingan cocokkan kata: yang salah lepas, yang cocok terkunci", async ({ p
   await expect(correctButton).toHaveClass(/border-correct/);
 });
 
+test("selingan dengar lalu susun menaruh Cek susunan di bilah bawah", async ({ page }) => {
+  test.setTimeout(120000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const simpleIds = n5Questions.filter((question) =>
+    question.type !== "sentence_ordering"
+    && question.choiceMode === "text"
+    && question.choices.length === 4
+    && question.choices.every((choice) => Boolean(choice.text))
+    && !question.stimulusId
+  ).slice(0, 10).map((question) => question.id);
+  await seedCompletedGuest(page, {
+    activeSession: seededSession(simpleIds, { seed: "tangkapan", mode: "random" }),
+  });
+  await page.goto("/latihan/sesi");
+  for (let index = 0; index < 4; index += 1) {
+    await page.getByRole("group", { name: "Pilihan jawaban" }).getByRole("button").first().click();
+    await page.getByRole("button", { name: "Cek jawaban", exact: true }).click();
+    await expect(page.getByRole("dialog", { name: "Pembahasan" })).toBeVisible();
+    await page.getByRole("button", { name: /Soal berikutnya|Lihat hasil/ }).click();
+  }
+  await expect(page.getByRole("heading", { name: "Cocokkan kata", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Lewati", exact: true }).click();
+  for (let index = 0; index < 3; index += 1) {
+    await page.getByRole("group", { name: "Pilihan jawaban" }).getByRole("button").first().click();
+    await page.getByRole("button", { name: "Cek jawaban", exact: true }).click();
+    await expect(page.getByRole("dialog", { name: "Pembahasan" })).toBeVisible();
+    await page.getByRole("button", { name: /Soal berikutnya|Lihat hasil/ }).click();
+  }
+  await expect(page.getByRole("heading", { name: "Dengar lalu susun", exact: true })).toBeVisible();
+  const bottomBar = page.locator("div.sticky");
+  const check = bottomBar.getByRole("button", { name: "Cek susunan", exact: true });
+  await expect(check).toBeVisible();
+  await expect(check).toBeDisabled();
+  const skip = bottomBar.getByRole("button", { name: "Lewati", exact: true });
+  await expect(skip).toBeVisible();
+  await expect(skip).toHaveCSS("padding-left", "0px");
+
+  const bank = loadActivityFile("n5")!;
+  const tokenGroup = page.getByRole("group", { name: "Potongan kalimat" });
+  const labels = await tokenGroup.getByRole("button").evaluateAll((buttons) =>
+    buttons.map((button) => button.getAttribute("aria-label")!),
+  );
+  const entry = bank.listenOrder.find((item) =>
+    item.chunks.every((chunk) => labels.includes(stripFurigana(chunk))),
+  );
+  expect(entry).toBeTruthy();
+  for (const chunk of entry!.chunks) {
+    await tokenGroup.getByRole("button", { name: stripFurigana(chunk), exact: true }).click();
+  }
+  await expect(check).toBeEnabled();
+  await check.click();
+  await expect(page.getByText("Susunan sudah cocok.", { exact: true })).toBeVisible();
+  await expect(bottomBar.getByRole("button", { name: "Lanjut ke soal", exact: true })).toBeVisible();
+  await expect(bottomBar.getByRole("button", { name: "Lewati", exact: true })).toHaveCount(0);
+});
+
 test("reduced motion menampilkan hasil akhir tanpa gerak", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 390, height: 844 });
@@ -372,6 +429,7 @@ test("reduced motion menampilkan hasil akhir tanpa gerak", async ({ page }) => {
 });
 
 test("soal salah mampir ke layar coba lagi dan yang benar diulang tercatat", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   const question = n5ById.get("n5-konbini-001")!;
   await seedCompletedGuest(page, {
     activeSession: seededSession(["n5-konbini-001"], { seed: "coba-lagi", mode: "random" }),
@@ -382,18 +440,30 @@ test("soal salah mampir ke layar coba lagi dan yang benar diulang tercatat", asy
   await choices.nth(wrongIndex).click();
   await page.getByRole("button", { name: "Cek jawaban", exact: true }).click();
   await expect(page.getByRole("dialog", { name: "Pembahasan" })).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
   await page.getByRole("button", { name: /Soal berikutnya|Lihat hasil/ }).click();
 
-  await expect(page.getByRole("heading", { name: "1 soal mau dicoba lagi" })).toBeVisible();
+  const retryHeading = page.getByRole("heading", { name: "1 soal mau dicoba lagi" });
+  await expect(retryHeading).toBeVisible();
+  await expect(retryHeading).toBeFocused();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await page.getByRole("button", { name: "Lanjut", exact: true }).click();
   await expect(page.locator("[data-retry='true']")).toBeVisible();
   await expect(page.getByText("Coba lagi", { exact: true })).toBeVisible();
+  const progress = page.getByRole("progressbar", { name: "Progres sesi latihan" });
+  await expect(progress).toHaveAttribute("aria-valuemax", "1");
+  await expect(progress).toHaveAttribute("aria-valuenow", "0");
+  await expect(page.getByText("Ulangan 1 dari 1", { exact: true })).toBeVisible();
   await page.getByRole("group", { name: "Pilihan jawaban" }).getByRole("button").nth(question.answerIndex).click();
   await page.getByRole("button", { name: "Cek jawaban", exact: true }).click();
   await expect(page.getByRole("dialog", { name: "Pembahasan" })).toBeVisible();
+  await expect(progress).toHaveAttribute("aria-valuemax", "1");
+  await expect(progress).toHaveAttribute("aria-valuenow", "1");
   await page.getByRole("button", { name: "Lihat hasil" }).click();
 
   await expect(page.getByRole("heading", { name: "0 dari 1 benar" })).toBeVisible();
+  await expect(page.locator("[data-lulu-line]")).toHaveText("Pelan-pelan saja. Kita ulang bareng, ya.");
   await expect(page.locator("[data-retry-summary]")).toContainText("1 dari 1 soal coba lagi jadi benar.");
   await expect(page.locator("[data-date-stamp]")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Pembahasan soal salah" })).toHaveCount(0);
@@ -401,10 +471,94 @@ test("soal salah mampir ke layar coba lagi dan yang benar diulang tercatat", asy
   await expect(page.getByText(/% jawaban benar/)).toHaveCount(0);
   const summary = page.locator("details summary").first();
   await expect(summary).toBeVisible();
+  await expect(page.locator("li details").first()).toHaveCSS("border-top-width", "0px");
   await summary.click();
   await expect(page.locator("[data-result-explanation]").first()).toBeVisible();
   await expect(page.locator("[data-result-explanation]")).toContainText("Di coba lagi dan jadi benar.");
   await expect(page.getByRole("button", { name: "Ulangi soal salah", exact: true })).toBeVisible();
+});
+
+test("hasil dimulai dari atas dan fokus ke judul setelah soal terakhir yang panjang", async ({ page }) => {
+  test.setTimeout(90000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const question = n5ById.get("n5-rein-203")!;
+  expect(question.stimulusId).toBeTruthy();
+  await seedCompletedGuest(page, {
+    activeSession: seededSession([question.id], { seed: "hasil-atas" }),
+  });
+  await page.goto("/latihan/sesi");
+  await expect(page.locator("[data-question-id]")).toHaveAttribute("data-question-id", question.id);
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+
+  await page.getByRole("group", { name: "Pilihan jawaban" }).getByRole("button").nth(question.answerIndex).click();
+  await page.getByRole("button", { name: "Cek jawaban", exact: true }).click();
+  await expect(page.getByRole("dialog", { name: "Pembahasan" })).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  await page.getByRole("button", { name: "Lihat hasil", exact: true }).click();
+
+  const heading = page.locator("[data-result-heading]");
+  await expect(page.locator("[data-session-result]")).toBeVisible();
+  await expect(heading).toBeVisible();
+  await expect(heading).toBeInViewport();
+  await expect(heading).toBeFocused();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all(Array.from(document.images).map((image) =>
+      image.complete
+        ? Promise.resolve()
+        : new Promise<void>((resolve) => {
+          image.addEventListener("load", () => resolve(), { once: true });
+          image.addEventListener("error", () => resolve(), { once: true });
+        }),
+    ));
+  });
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(heading).toBeFocused();
+  await expect(heading).toBeInViewport();
+});
+
+test("bilah ulangan memakai hitungan sendiri", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const simple = n5Questions.filter((question) =>
+    question.type !== "sentence_ordering"
+    && question.choiceMode === "text"
+    && question.choices.length === 4
+    && question.choices.every((choice) => Boolean(choice.text))
+    && !question.stimulusId
+  ).slice(0, 8);
+  const ids = simple.map((question) => question.id);
+  const answers = Object.fromEntries(simple.map((question) => [
+    question.id,
+    { choiceIndex: question.answerIndex, correct: true },
+  ]));
+  const retryAnswers = Object.fromEntries([8, 9, 10, 11, 12].map((index) => [
+    index,
+    { choiceIndex: 0, correct: false },
+  ]));
+  await seedCompletedGuest(page, {
+    activeSession: seededSession([...ids, ...ids], {
+      currentIndex: 13,
+      answers,
+      retryAnswers,
+      retryQueuedIds: ids,
+      mode: "random",
+      seed: "ulangan-68",
+    }),
+  });
+  await page.goto("/latihan/sesi");
+  await expect(page.locator('[data-retry="true"]')).toBeVisible();
+  await expect(page.getByText("Ulangan 6 dari 8", { exact: true })).toBeVisible();
+  const progress = page.getByRole("progressbar", { name: "Progres sesi latihan" });
+  await expect(progress).toHaveAttribute("aria-valuemax", "8");
+  await expect(progress).toHaveAttribute("aria-valuenow", "5");
+  await expect(page.locator("[data-station-dot]")).toHaveCount(8);
+  await expect(page.locator('[data-station-dot="0"]')).toHaveAttribute("data-station-passed", "true");
+  await expect(page.locator('[data-station-dot="4"]')).toHaveAttribute("data-station-passed", "true");
+  await expect(page.locator('[data-station-dot="5"]')).toHaveAttribute("data-station-current", "true");
 });
 
 const examTargets = (["n2", "jft"] as const).map((exam) => {

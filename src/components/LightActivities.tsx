@@ -721,10 +721,14 @@ export function ListenOrderBoard({
   activity,
   furigana,
   onComplete,
+  checkRef,
+  onCanCheckChange,
 }: {
   activity: ListenOrderActivity;
   furigana: boolean;
   onComplete: () => void;
+  checkRef?: { current: (() => void) | null };
+  onCanCheckChange?: (canCheck: boolean) => void;
 }) {
   const [order, setOrder] = useState<number[]>([]);
   const [done, setDone] = useState(false);
@@ -744,6 +748,17 @@ export function ListenOrderBoard({
     }
   }
 
+  useEffect(() => {
+    if (checkRef) checkRef.current = check;
+    return () => {
+      if (checkRef) checkRef.current = null;
+    };
+  });
+
+  useEffect(() => {
+    onCanCheckChange?.(order.length > 0 && !done);
+  }, [done, onCanCheckChange, order.length]);
+
   return (
     <div className="flex min-w-0 flex-col gap-4">
       <div className="rounded-lg bg-soft p-4">
@@ -759,7 +774,6 @@ export function ListenOrderBoard({
         emptyHint=""
         tokenGroupLabel="Potongan kalimat"
       />
-      <Button className="self-start" disabled={done || order.length === 0} onClick={check}>Cek susunan</Button>
       {message ? <p role="status" className="text-sm font-medium text-ink/75">{message}</p> : null}
     </div>
   );

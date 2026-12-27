@@ -327,16 +327,28 @@ test("soal utama dan ulangan memakai penomoran sendiri dengan progres yang tidak
   }
 
   const retryLabels: string[] = [];
+  let previousRetryValue = -1;
   for (let guard = 0; guard < 15; guard += 1) {
     if (await page.locator("[data-session-result]").count()) break;
-    if (await page.locator('[data-retry="true"]').count()) {
+    const onRetry = await page.locator('[data-retry="true"]').count() > 0;
+    if (onRetry) {
       retryLabels.push(await page.getByText(/^Ulangan \d+ dari \d+$/).innerText());
+      await expect(progress).toHaveAttribute("aria-valuemax", "2");
+      await expect(progress).toHaveAttribute("aria-valuenow", String(retryLabels.length - 1));
     }
     await answerCurrent(page, true);
-    await expect(progress).toHaveAttribute("aria-valuemax", "10");
-    const currentValue = Number(await progress.getAttribute("aria-valuenow"));
-    expect(currentValue).toBeGreaterThanOrEqual(previousValue);
-    previousValue = currentValue;
+    if (onRetry) {
+      await expect(progress).toHaveAttribute("aria-valuemax", "2");
+      const currentRetryValue = Number(await progress.getAttribute("aria-valuenow"));
+      expect(currentRetryValue).toBeGreaterThan(previousRetryValue);
+      expect(currentRetryValue).toBe(retryLabels.length);
+      previousRetryValue = currentRetryValue;
+    } else {
+      await expect(progress).toHaveAttribute("aria-valuemax", "10");
+      const currentValue = Number(await progress.getAttribute("aria-valuenow"));
+      expect(currentValue).toBeGreaterThanOrEqual(previousValue);
+      previousValue = currentValue;
+    }
     await continueAfterAnswer(page, false);
   }
   await expect(page.locator("[data-session-result]")).toBeVisible();

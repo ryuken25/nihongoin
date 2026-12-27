@@ -2,11 +2,14 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { AnswerChoice } from "@/components/AnswerChoice";
 import { BottomPanel } from "@/components/BottomPanel";
+import { PracticeResultView } from "@/components/PracticeResultView";
 import { SessionProgressTrack } from "@/components/SessionProgressTrack";
+
+vi.mock("@/components/SaveStatus", () => ({ SaveStatus: () => null }));
 
 describe("jalur kemajuan sesi", () => {
   it("menampilkan satu titik per soal dengan titik sekarang lebih besar", () => {
@@ -63,6 +66,35 @@ describe("panel pembahasan", () => {
     expect(html).toContain("sr-only");
     expect(html).toContain("max-h-[55dvh]");
     expect(html).toContain("overflow-y-auto");
+  });
+});
+
+describe("kalimat Lulu di hasil", () => {
+  it.each([
+    { correct: 2, total: 2, line: "Semua benar. Lulu ikut bangga!" },
+    { correct: 1, total: 2, line: "Sedikit lagi. Yuk ulang yang tadi meleset." },
+    { correct: 0, total: 2, line: "Pelan-pelan saja. Kita ulang bareng, ya." },
+  ])("memakai kalimat sesuai hasil $correct dari $total", ({ correct, total, line }) => {
+    const html = renderToStaticMarkup(
+      <PracticeResultView
+        result={{
+          id: "hasil-kalimat",
+          exam: "n5",
+          total,
+          correct,
+          completedAt: "2026-01-02T00:00:00.000Z",
+          firstPractice: false,
+        }}
+        resultDetails={null}
+        resultWrongTypes={[]}
+        stories={[]}
+        furigana={false}
+        storyEnabled={false}
+        onPracticeAgain={() => undefined}
+        onBack={() => undefined}
+      />,
+    );
+    expect(html).toContain(line);
   });
 });
 

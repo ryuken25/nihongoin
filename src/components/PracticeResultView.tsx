@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 import { Button } from "@/components/Button";
 import { DateStamp } from "@/components/DateStamp";
@@ -42,9 +42,9 @@ function luluSceneFor(correct: number, total: number): "benar" | "belumTepat" | 
 }
 
 function luluLineFor(scene: "benar" | "belumTepat" | "hasil"): string {
-  if (scene === "benar") return "Semua jawabanmu benar.";
-  if (scene === "belumTepat") return "Masih banyak yang belum tepat.";
-  return "Sebagian jawabanmu sudah benar.";
+  if (scene === "benar") return "Semua benar. Lulu ikut bangga!";
+  if (scene === "belumTepat") return "Pelan-pelan saja. Kita ulang bareng, ya.";
+  return "Sedikit lagi. Yuk ulang yang tadi meleset.";
 }
 
 function lowerFirst(text: string): string {
@@ -102,10 +102,16 @@ export function PracticeResultView({
     }];
   });
   const dateKey = toLocalDateKey(new Date(result.completedAt));
+  const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     if (soundEnabled !== undefined) setSoundEnabled(soundEnabled);
   }, [soundEnabled]);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    headingRef.current?.focus({ preventScroll: true });
+  }, [result.id]);
 
   const retryText = result.retry
     ? result.retry.attempted === 0
@@ -138,7 +144,7 @@ export function PracticeResultView({
           </div>
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-          <h1 className="font-display text-2xl font-extrabold sm:text-4xl">{result.correct} dari {result.total} benar</h1>
+          <h1 ref={headingRef} tabIndex={-1} data-result-heading className="font-display text-2xl font-extrabold focus:outline-none sm:text-4xl">{result.correct} dari {result.total} benar</h1>
           <DateStamp exam={result.exam} dateKey={dateKey} seed={result.id} animate />
         </div>
         <div className="mt-3 min-w-0">
@@ -169,8 +175,8 @@ export function PracticeResultView({
                 <p className="text-sm text-correct">
                   Yang benar <Furigana text={item.correctText} enabled={furigana} />{sentenceEnd(item.correctText)}
                 </p>
-                <details className="border-t-2 border-line pt-2">
-                  <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-semibold text-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">Pembahasan</summary>
+                <details className="pt-2">
+                  <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">Pembahasan</summary>
                   <div data-result-explanation className="flex flex-col gap-3 pb-2 pt-1">
                     {result.retry?.questionIds.includes(item.question.id) ? (
                       <p className="text-sm text-correct">Di coba lagi dan jadi benar.</p>
