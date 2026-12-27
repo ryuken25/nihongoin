@@ -65,6 +65,7 @@ describe("aturan penyimpanan PWA", () => {
 
   it("memisahkan audio latihan dari audio simulasi", () => {
     expect(core.isAudioPath("/media/n5/latihan.mp3")).toBe(true);
+    expect(core.isAudioPath("/suara-soal/v1/0123456789abcd.mp3")).toBe(true);
     expect(core.isAudioPath("/media/mock/n5/rahasia.mp3")).toBe(false);
     expect(core.isMockMediaPath("/media/mock/n5/rahasia.mp3")).toBe(true);
     expect(core.isPublicAssetRequest("/ujian/simulasi", "image")).toBe(false);

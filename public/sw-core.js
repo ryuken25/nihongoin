@@ -16,7 +16,7 @@
     audio: `${CACHE_PREFIX}audio-${CACHE_VERSION}`,
     content: `${CACHE_PREFIX}content-${CACHE_VERSION}`,
   });
-  const AUDIO_CACHE_LIMIT = 60;
+  const AUDIO_CACHE_LIMIT = 120;
   const ASSET_CACHE_LIMIT = 80;
   const STATIC_CACHE_LIMIT = 200;
   const CONTENT_CACHE_LIMIT = 6;
@@ -64,7 +64,8 @@
   }
 
   function isAudioPath(pathname) {
-    return normalizedPathname(pathname).startsWith("/media/") && !isMockMediaPath(pathname);
+    const path = normalizedPathname(pathname);
+    return path.startsWith("/suara-soal/") || (path.startsWith("/media/") && !isMockMediaPath(path));
   }
 
   function isStaticPath(pathname) {

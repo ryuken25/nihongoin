@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { EXAM_IDS, QUESTION_TYPE_META } from "@/config/exams";
+import { questionVoiceUrl } from "@/config/voice";
 import { trainSummary } from "@/components/ResultTrain";
 import { loadExamContentPackage } from "@/content/exam-package";
 import { questionVoiceSchema } from "@/content/voice-schema";
@@ -16,6 +17,10 @@ describe("suara soal", () => {
     expect(choiceAt(marks, 1.9)).toBeNull();
     expect(choiceAt(marks, 2)).toBe(0);
     expect(choiceAt(marks, 9)).toBe(1);
+  });
+
+  it("diminta lewat alamat situs sendiri", () => {
+    expect(questionVoiceUrl("0123456789abcd")).toBe("/suara-soal/v1/0123456789abcd.mp3");
   });
 
   it("menolak suara soal tanpa tanda waktu", () => {
