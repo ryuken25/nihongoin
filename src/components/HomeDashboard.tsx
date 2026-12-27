@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, CalendarDays, RotateCcw } from "lucide-react";
+import { ArrowRight, RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -9,13 +9,28 @@ import { Button } from "@/components/Button";
 import { ExamContentNotice } from "@/components/ExamContentNotice";
 import { useExamContent } from "@/components/ExamContentProvider";
 import { Furigana } from "@/components/Furigana";
-import { Lulu } from "@/components/Lulu";
 import { ProgressBar } from "@/components/ProgressBar";
+import { HankoStamp } from "@/components/StampBook";
+import { StationScene } from "@/components/StationScene";
+import { StationNumber } from "@/components/StationSign";
 import { useGuest } from "@/components/GuestProvider";
+import { EXAM_INFO, QUESTION_TYPE_META, practiceQuotas, type QuestionType } from "@/config/exams";
+import { STATION_NAMES } from "@/config/stations";
 import type { LessonChapterListing } from "@/content/lesson-reader";
+import { cn } from "@/lib/cn";
 import { makePlannedSession } from "@/lib/planned-session";
 import { createSessionSeed, makeActiveSession, selectPracticeQuestions } from "@/lib/practice";
 import { addDaysToDateKey, isReviewDue, toLocalDateKey } from "@/lib/review";
+
+const WEEK = [
+  { id: "Senin", kanji: "月" },
+  { id: "Selasa", kanji: "火" },
+  { id: "Rabu", kanji: "水" },
+  { id: "Kamis", kanji: "木" },
+  { id: "Jumat", kanji: "金" },
+  { id: "Sabtu", kanji: "土" },
+  { id: "Minggu", kanji: "日" },
+] as const;
 
 export function HomeDashboard({ chapters }: { chapters: LessonChapterListing[] }) {
   const router = useRouter();
@@ -48,6 +63,23 @@ export function HomeDashboard({ chapters }: { chapters: LessonChapterListing[] }
     router.push("/latihan/sesi");
   }
 
+  function startType(type: QuestionType) {
+    const seed = createSessionSeed();
+    const selected = selectPracticeQuestions(questions, {
+      exam,
+      count: 10,
+      type,
+      seed,
+      todayKey: today,
+      reviews: state.reviews,
+      lastAnsweredAt: state.lastAnsweredAt,
+    });
+    const session = makeActiveSession(selected, exam, false, seed);
+    if (!session) return;
+    updateGuest((current) => ({ ...current, activeSession: session }));
+    router.push("/latihan/sesi");
+  }
+
   function startReview(questionIds: string[]) {
     const seed = createSessionSeed();
     const selected = selectPracticeQuestions(questions, {
@@ -69,77 +101,116 @@ export function HomeDashboard({ chapters }: { chapters: LessonChapterListing[] }
     return <ExamContentNotice state={contentState} />;
   }
 
+  const line = exam === "jft" ? "JFT" : exam.toUpperCase();
+  const answeredIds = state.lastAnsweredAt;
+  const types = (Object.keys(practiceQuotas[exam]) as QuestionType[])
+    .map((type) => {
+      const pool = questions.filter((question) => question.type === type && question.exam === exam);
+      return { type, total: pool.length, done: pool.filter((question) => answeredIds[question.id]).length };
+    })
+    .filter((item) => item.total > 0);
+  const nextLevel = visibleChapters.flatMap((chapter) => chapter.levels).find((level) => level.status === "ready" && !state.stamps[level.lessonId]);
+
   return (
-    <div className="flex min-w-0 flex-col gap-7">
-      <header>
-        <h1 className="mt-1 font-display text-3xl font-bold">Mau belajar apa hari ini?</h1>
+    <div className="flex min-w-0 flex-col gap-9">
+      <header className="-mx-4 -mt-6 sm:mx-0 sm:mt-0">
+        <StationScene lulu="sambutan" mountainShift={150} className="h-72 sm:rounded-lg">
+          <h1 className="max-w-[17rem] px-4 pt-5 font-display text-3xl font-extrabold leading-tight sm:max-w-sm sm:px-6 sm:text-4xl">Mau belajar apa hari ini?</h1>
+        </StationScene>
       </header>
 
       {state.activeSession ? (
-        <section className="rounded-[10px] border border-action bg-surface p-4">
+        <section className="rounded-lg border-2 border-action bg-surface p-4">
           <h2 className="font-display text-lg font-bold">Sesi masih tersimpan</h2>
           <p className="mt-1 text-sm text-ink/70">Lanjut dari soal {state.activeSession.currentIndex + 1} tanpa mengulang jawaban.</p>
           <Button className="mt-3" onClick={() => router.push("/latihan/sesi")}>Lanjutkan sesi <ArrowRight aria-hidden size={18} /></Button>
         </section>
       ) : null}
 
-      <section aria-labelledby="latihan-acak" className="rounded-[10px] border border-line bg-surface p-4">
-        <h2 id="latihan-acak" className="font-display text-xl font-bold">Latihan acak</h2>
-        <p className="mt-1 text-sm text-ink/70">Sepuluh soal campur dari ujian pilihanmu, langsung tanpa materi.</p>
-        <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-          <Button size="lg" onClick={startRandom}>Mulai latihan acak <ArrowRight aria-hidden size={20} /></Button>
-          <Button size="lg" variant="secondary" onClick={() => router.push("/ujian")}>Coba simulasi mini</Button>
+      <section aria-labelledby="latihan-acak">
+        <h2 id="latihan-acak" className="font-display text-2xl font-extrabold">Latihan acak</h2>
+        <p className="mt-1 text-ink/75">Sepuluh soal campur dari {questions.length} soal {EXAM_INFO[exam].name}.</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <Button size="lg" className="min-h-16 text-lg" onClick={startRandom}>Mulai latihan acak <ArrowRight aria-hidden size={22} /></Button>
+          <Button size="lg" className="sm:min-h-16" variant="secondary" onClick={() => router.push("/ujian")}>Coba simulasi mini</Button>
         </div>
         {notice ? <p role="alert" className="mt-3 text-sm text-wrong">{notice}</p> : null}
       </section>
 
-      {visibleChapters.map((chapter) => (
-        <section key={chapter.id} aria-labelledby={`bab-${chapter.id}`} className="rounded-[10px] border border-line bg-surface p-4">
-          <p className="text-sm font-medium text-action">Hidup di Jepang bareng Raka</p>
-          <h2 id={`bab-${chapter.id}`} className="mt-1 font-display text-xl font-bold"><Furigana text={chapter.title} enabled={state.settings.furigana} /></h2>
-          <div className="mt-3">
-            {chapter.levels.map((level) => {
-              const content = (
-                <>
-                  <span className="min-w-0">
-                    <Furigana text={level.title} enabled={state.settings.furigana} className="block font-medium" />
-                    <span className="mt-1 block text-sm text-ink/65">
-                      {level.status === "ready" ? `${level.cardCount} kartu, ${Math.min(10, level.questionCount)} soal` : "Masih disiapkan"}
-                    </span>
-                    {state.stamps[level.lessonId] ? <span className="mt-1 block text-sm text-correct">Stempel didapat</span> : null}
-                  </span>
-                  {level.status === "ready" ? <ArrowRight aria-hidden className="shrink-0 text-action" size={19} /> : null}
-                </>
-              );
-              return level.status === "ready" ? (
-                <Link key={level.id} href={`/belajar/${chapter.exam}/${chapter.id}/${level.id}`} className="flex min-h-16 items-center justify-between gap-3 border-t border-line py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">
-                  {content}
-                </Link>
-              ) : (
-                <div key={level.id} className="flex min-h-16 items-center border-t border-line py-3 text-ink/70">{content}</div>
-              );
-            })}
-          </div>
-        </section>
-      ))}
+      <section aria-labelledby="progres-hari-ini" className="grid gap-x-8 gap-y-4 rounded-lg bg-soft p-4 sm:grid-cols-[1fr_auto] sm:items-center">
+        <div className="min-w-0">
+          <h2 id="progres-hari-ini" className="font-display text-lg font-bold">Progres hari ini</h2>
+          <div className="mt-3"><ProgressBar value={activity.minutes} max={target} label={`${activity.minutes} dari ${target} menit`} ariaLabel="Progres target harian" /></div>
+          <p className="mt-3 text-sm text-ink/75">{activity.answered} soal dijawab, {activity.correct} benar.</p>
+        </div>
+        <ol aria-label={`${studyDays} hari belajar minggu ini`} className="flex justify-between gap-1.5 sm:justify-end">
+          {WEEK.map((day, index) => {
+            const key = weekDays[index];
+            const studied = key ? (state.activity[key]?.answered ?? 0) > 0 : false;
+            return <li key={day.id} aria-label={`${day.id}${studied ? ", belajar" : ""}`} className={cn("flex h-10 w-10 items-center justify-center rounded-full border-2 font-bold", studied ? "border-action bg-action text-action-contrast" : index === daysSinceMonday ? "border-action text-action" : "border-line text-ink/60")}><span aria-hidden lang="ja">{day.kanji}</span></li>;
+          })}
+        </ol>
+      </section>
 
-      {visibleChapters.length === 0 ? (
-        <section className="rounded-[10px] border border-line bg-surface p-4 text-sm text-ink/70">
-          <Lulu scene="kosong" />
-          <p>Materi untuk ujian ini masih disiapkan. Latihan acak tetap mengikuti soal yang tersedia.</p>
+      {dueIds.length > 0 ? (
+        <section aria-labelledby="judul-ulangan" className="flex flex-wrap items-center justify-between gap-3 border-y-2 border-line py-4">
+          <div><h2 id="judul-ulangan" className="font-display text-lg font-bold">Waktunya diulang</h2><p className="mt-1 text-sm text-ink/70">{dueIds.length} soal menunggu untuk diulang.</p></div>
+          <Button variant="secondary" onClick={() => startReview(dueIds)}><RotateCcw aria-hidden size={18} /> Mulai ulangan</Button>
         </section>
       ) : null}
 
-      <section aria-labelledby="progres-hari-ini" className="rounded-[10px] border border-line bg-surface p-4">
-        <h2 id="progres-hari-ini" className="font-display text-xl font-bold">Progres hari ini</h2>
-        <div className="mt-4"><ProgressBar value={activity.minutes} max={target} label={`${activity.minutes} dari ${target} menit`} ariaLabel="Progres target harian" /></div>
-        <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink/75"><span>{activity.answered} soal dijawab</span><span>{activity.correct} jawaban benar</span></div>
-        <p className="mt-3 flex items-center gap-2 text-sm text-ink/70"><CalendarDays aria-hidden size={18} /> {studyDays} hari belajar minggu ini</p>
-      </section>
+      {visibleChapters.map((chapter) => (
+        <section key={chapter.id} aria-labelledby={`bab-${chapter.id}`}>
+          <p className="font-medium text-action">Hidup di Jepang bareng Raka</p>
+          <h2 id={`bab-${chapter.id}`} className="mt-1 font-display text-2xl font-extrabold"><Furigana text={chapter.title} enabled={state.settings.furigana} /></h2>
+          <ol className="mt-4">
+            {chapter.levels.map((level, index) => {
+              const number = String(index + 1).padStart(2, "0");
+              const isNext = nextLevel?.lessonId === level.lessonId;
+              const story = contentState.content?.stories.find((item) => item.lessonId === level.lessonId);
+              const content = (
+                <>
+                  <StationNumber line="R" number={number} className={cn("relative z-10", isNext && "station-next", level.status !== "ready" && "border-line")} />
+                  <span className="min-w-0 flex-1">
+                    <Furigana text={level.title} enabled={state.settings.furigana} className="block font-display text-lg font-bold" />
+                    <span className="mt-0.5 block text-sm text-ink/70">
+                      {level.status === "ready" ? `${level.cardCount} kartu, ${Math.min(10, level.questionCount)} soal` : "Masih disiapkan"}
+                    </span>
+                    {state.stamps[level.lessonId] ? <span className="sr-only">Stempel didapat</span> : null}
+                  </span>
+                  {state.stamps[level.lessonId] && story ? <span aria-hidden><HankoStamp story={story} className="h-16 w-16 -rotate-12" /></span> : level.status === "ready" ? <ArrowRight aria-hidden className="shrink-0 text-action" size={22} /> : null}
+                </>
+              );
+              return (
+                <li key={level.id} className="relative">
+                  {index < chapter.levels.length - 1 ? <span aria-hidden className="absolute bottom-[-2.500rem] left-[1.125rem] top-10 w-3 bg-action" /> : null}
+                  {level.status === "ready"
+                    ? <Link href={`/belajar/${chapter.exam}/${chapter.id}/${level.id}`} className="flex min-h-20 items-center gap-4 rounded-lg py-2 pr-3 hover:bg-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">{content}</Link>
+                    : <div className="flex min-h-20 items-center gap-4 py-2 pr-3 text-ink/70">{content}</div>}
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      ))}
 
-      <section aria-labelledby="judul-ulangan" className="rounded-[10px] border border-line bg-surface p-4">
-        <div className="flex items-start gap-3"><RotateCcw aria-hidden className="mt-1 shrink-0 text-action" /><div><h2 id="judul-ulangan" className="font-display text-xl font-bold">Waktunya diulang</h2><p className="mt-1 text-sm text-ink/70">{dueIds.length} soal menunggu untuk diulang.</p></div></div>
-        {dueIds.length > 0 ? <Button className="mt-4" variant="secondary" onClick={() => startReview(dueIds)}>Mulai ulangan <ArrowRight aria-hidden size={18} /></Button> : null}
+      <section aria-labelledby="jalur-latihan">
+        <h2 id="jalur-latihan" className="font-display text-2xl font-extrabold">Jalur {EXAM_INFO[exam].name}</h2>
+        <p className="mt-1 text-ink/75">Tiap stasiun satu jenis soal. Pilih yang mau kamu kuatkan.</p>
+        <ol className="mt-4 sm:columns-2 sm:gap-8">
+          {types.map((item, index) => (
+            <li key={item.type} className="relative break-inside-avoid">
+              {index < types.length - 1 ? <span aria-hidden className={cn("absolute bottom-[-2.500rem] left-[1.125rem] top-10 w-3 bg-action", index === Math.ceil(types.length / 2) - 1 && "sm:hidden")} /> : null}
+              <button type="button" onClick={() => startType(item.type)} className="flex min-h-20 w-full items-center gap-4 rounded-lg py-2 pr-3 text-left hover:bg-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">
+                <StationNumber line={line} number={String(index + 1).padStart(2, "0")} className={cn("relative z-10", line === "JFT" && "text-[0.6875rem]")} />
+                <span className="min-w-0 flex-1">
+                  <span className="block font-display text-lg font-bold leading-snug">{QUESTION_TYPE_META[item.type].label}</span>
+                  <span className="mt-0.5 flex flex-wrap gap-x-3 text-sm text-ink/70"><span lang="ja">{STATION_NAMES[item.type]}</span><span>{item.done} dari {item.total} soal</span></span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ol>
       </section>
     </div>
   );

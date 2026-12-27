@@ -86,7 +86,7 @@ export function HankoStamp({ story, className = "h-28 w-28" }: { story: LessonSt
 
 export function StampBook({ story, earnedAt, furigana }: { story: LessonStory; earnedAt: string; furigana: boolean }) {
   return (
-    <section aria-labelledby="buku-stempel" className="w-full rounded-[10px] border border-line bg-surface p-4">
+    <section aria-labelledby="buku-stempel" className="w-full rounded-lg border-2 border-line bg-surface p-4">
       <h2 id="buku-stempel" className="font-display text-xl font-bold">Buku stempel</h2>
       <div className="mt-4 flex items-center gap-4 border-y border-line py-4">
         <HankoStamp story={story} />

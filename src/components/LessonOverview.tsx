@@ -10,11 +10,14 @@ import { useExamContent } from "@/components/ExamContentProvider";
 import { Furigana } from "@/components/Furigana";
 import { SpeakerPortrait } from "@/components/SpeakerPortrait";
 import { StampBook } from "@/components/StampBook";
+import { StationNumber, StationSign } from "@/components/StationSign";
 import { StoryLineView } from "@/components/StoryLineView";
 import { useGuest } from "@/components/GuestProvider";
+import { LESSON_CATALOG } from "@/config/lessons";
 import { PEMERAN } from "@/config/pemeran";
 import type { LessonLevel } from "@/content/lesson-schema";
 import type { LessonStory } from "@/content/story-schema";
+import { stripFurigana } from "@/lib/furigana";
 import { makePlannedSession } from "@/lib/planned-session";
 
 export function LessonOverview({ lesson, story, questionCount }: {
@@ -33,6 +36,10 @@ export function LessonOverview({ lesson, story, questionCount }: {
       .filter((speaker) => speaker !== "narator")
     : [];
 
+  const levels = LESSON_CATALOG.find((chapter) => chapter.id === lesson.chapterId && chapter.exam === lesson.exam)?.levels ?? [];
+  const position = Math.max(0, levels.findIndex((level) => level.id === lesson.levelId));
+  const siblings = levels.map((level) => stripFurigana(level.title));
+
   function start() {
     const session = makePlannedSession(state, contentState.content?.questions ?? [], "level", lesson.id, lesson.exam);
     if (!session) {
@@ -47,9 +54,16 @@ export function LessonOverview({ lesson, story, questionCount }: {
     <div className="flex min-w-0 flex-col gap-6">
       <Button variant="ghost" className="self-start px-2" onClick={() => router.push("/belajar")}>Kembali ke Belajar</Button>
       <header>
-        {story && state.settings.story ? <p className="text-sm font-medium text-action"><Furigana text={story.title} enabled={state.settings.furigana} /></p> : null}
-        <h1 className="mt-1 font-display text-3xl font-bold"><Furigana text={lesson.title} enabled={state.settings.furigana} /></h1>
-        <p className="mt-3 text-lg leading-8 text-ink/80"><Furigana text={lesson.goal} enabled={state.settings.furigana} /></p>
+        <StationSign previous={siblings[position - 1]} next={siblings[position + 1]}>
+          <div className="flex items-center gap-4 text-left">
+            <StationNumber line="R" number={String(position + 1).padStart(2, "0")} size="lg" />
+            <div className="min-w-0">
+              {story && state.settings.story ? <p className="text-sm font-medium"><Furigana text={story.title} enabled={state.settings.furigana} /></p> : null}
+              <h1 className="mt-1 font-display text-3xl font-extrabold"><Furigana text={lesson.title} enabled={state.settings.furigana} /></h1>
+            </div>
+          </div>
+        </StationSign>
+        <p className="mt-5 text-lg leading-8 text-ink/80"><Furigana text={lesson.goal} enabled={state.settings.furigana} /></p>
       </header>
       {story && state.settings.story ? (
         <>

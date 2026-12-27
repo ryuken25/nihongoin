@@ -13,16 +13,16 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "border-action bg-action text-action-contrast hover:bg-action/90 active:bg-action/80",
+    "press border-action bg-action text-action-contrast",
   secondary:
-    "border-line bg-surface text-ink hover:bg-paper active:bg-paper",
+    "press-light border-line bg-surface text-ink hover:border-action",
   ghost:
-    "border-transparent bg-transparent text-action hover:bg-surface active:bg-surface",
+    "border-transparent bg-transparent text-action hover:bg-soft active:bg-soft",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
   md: "min-h-11 px-4 text-base",
-  lg: "min-h-12 px-5 text-base font-semibold",
+  lg: "min-h-13 px-5 text-base font-bold",
 };
 
 export function Button({
@@ -37,7 +37,7 @@ export function Button({
     <button
       type={type}
       className={cn(
-        "inline-flex min-w-11 items-center justify-center gap-2 rounded-[10px] border px-4 font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:cursor-not-allowed disabled:opacity-50",
+        "inline-flex min-w-11 items-center justify-center gap-2 rounded-lg border px-4 font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:cursor-not-allowed disabled:opacity-50",
         variantClasses[variant],
         sizeClasses[size],
         className,

@@ -68,6 +68,10 @@ export function GuestProvider({ children }: { children: ReactNode }) {
   }, [state.settings.theme]);
 
   useEffect(() => {
+    document.documentElement.dataset.line = state.onboarding.exam;
+  }, [state.onboarding.exam]);
+
+  useEffect(() => {
     document.documentElement.dataset.saving = pendingWrites > 0 ? "true" : "false";
   }, [pendingWrites]);
 

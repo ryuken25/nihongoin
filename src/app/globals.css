@@ -4,40 +4,83 @@
 
 :root,
 [data-theme="light"] {
-  --c-paper: #f7f8fa;
+  --c-paper: #ffffff;
   --c-surface: #ffffff;
-  --c-ink: #1b2340;
-  --c-line: #d5dae5;
-  --c-action: #2b4c9b;
+  --c-ink: #16202c;
+  --c-line: #cdd5da;
+  --c-soft: #eef2f3;
+  --c-action: #1f4fb0;
   --c-action-contrast: #ffffff;
   --c-accent: #f26b3a;
   --c-correct: #1f7a4d;
   --c-wrong: #b92f27;
   --c-overlay: rgb(7 11 23 / 0.62);
   --c-hanamaru: #d14b43;
+  --sky: #bfe3f2;
+  --sky-low: #e6f4f3;
+  --hill: #8fbfae;
+  --town: #7fa3b5;
+  --town-window: #dff1f6;
+  --platform: #d9dcd8;
+  --platform-side: #aeb5b3;
+  --train: #f4f6f5;
+  --train-shade: #cfd6d7;
+  --train-window: #2c4356;
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --c-paper: #12172a;
-  --c-surface: #1b2238;
+  --c-paper: #101820;
+  --c-surface: #18232e;
   --c-ink: #eef1f8;
-  --c-line: #36405f;
+  --c-line: #3a4a59;
+  --c-soft: #22303d;
   --c-action: #9db4f5;
-  --c-action-contrast: #12172a;
+  --c-action-contrast: #101820;
   --c-accent: #f26b3a;
   --c-correct: #5bc793;
   --c-wrong: #f08a80;
   --c-overlay: rgb(3 6 16 / 0.7);
   --c-hanamaru: #f27a70;
+  --sky: #16283c;
+  --sky-low: #29435a;
+  --hill: #1c3a40;
+  --town: #1a2d3e;
+  --town-window: #f3cf7a;
+  --platform: #47535b;
+  --platform-side: #2c363d;
+  --train: #aeb9be;
+  --train-shade: #7f8c93;
+  --train-window: #f6dc9c;
   color-scheme: dark;
 }
+
+/* Warna jalur tiap ujian. Seluruh app ikut warna ini. */
+[data-line="n5"] { --c-action: #1f4fb0; }
+[data-line="n4"] { --c-action: #00737a; }
+[data-line="n3"] { --c-action: #b0246c; }
+[data-line="n2"] { --c-action: #865800; }
+[data-line="n1"] { --c-action: #33406b; }
+[data-line="jft"] { --c-action: #b4470f; }
+[data-theme="dark"][data-line="n5"],
+[data-theme="dark"] [data-line="n5"] { --c-action: #9db4f5; }
+[data-theme="dark"][data-line="n4"],
+[data-theme="dark"] [data-line="n4"] { --c-action: #5fd0d4; }
+[data-theme="dark"][data-line="n3"],
+[data-theme="dark"] [data-line="n3"] { --c-action: #ff9ac8; }
+[data-theme="dark"][data-line="n2"],
+[data-theme="dark"] [data-line="n2"] { --c-action: #f0c05a; }
+[data-theme="dark"][data-line="n1"],
+[data-theme="dark"] [data-line="n1"] { --c-action: #b9c5f2; }
+[data-theme="dark"][data-line="jft"],
+[data-theme="dark"] [data-line="jft"] { --c-action: #ffa877; }
 
 @theme inline {
   --color-paper: var(--c-paper);
   --color-surface: var(--c-surface);
   --color-ink: var(--c-ink);
   --color-line: var(--c-line);
+  --color-soft: var(--c-soft);
   --color-action: var(--c-action);
   --color-action-contrast: var(--c-action-contrast);
   --color-accent: var(--c-accent);
@@ -45,7 +88,7 @@
   --color-wrong: var(--c-wrong);
   --color-overlay: var(--c-overlay);
   --color-hanamaru: var(--c-hanamaru);
-  --radius-card: 10px;
+  --radius-card: 8px;
   --font-display: var(--font-mplus), "M PLUS Rounded 1c", sans-serif;
   --font-sans: var(--font-noto), "Noto Sans JP", sans-serif;
 }
@@ -99,8 +142,65 @@
   color: color-mix(in srgb, var(--stamp-ink) 48%, #ffffff);
 }
 
+/* Peron di halaman awal dan Belajar. Kereta masuk sekali lalu berhenti. */
+@keyframes train-arrive {
+  from {
+    transform: translateX(-105%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.train-arrive {
+  animation: train-arrive 1700ms cubic-bezier(0.12, 0.72, 0.2, 1) both;
+}
+
+/* Tombol terasa ditekan seperti tombol mesin tiket. */
+.press {
+  box-shadow: 0 3px 0 0 color-mix(in srgb, var(--c-action) 62%, #000000);
+  transition: transform 90ms ease-out, box-shadow 90ms ease-out;
+}
+
+.press-light {
+  box-shadow: 0 3px 0 0 var(--c-line);
+  transition: transform 90ms ease-out, box-shadow 90ms ease-out;
+}
+
+.press:active:not(:disabled),
+.press-light:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 0 transparent;
+}
+
+.press:disabled,
+.press-light:disabled {
+  box-shadow: none;
+}
+
+@keyframes station-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+.station-next {
+  animation: station-pulse 1.8s ease-in-out 3;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .answer-bubble-fill {
+  .answer-bubble-fill,
+  .train-arrive,
+  .station-next {
     animation: none;
+  }
+
+  .press,
+  .press-light {
+    transition: none;
   }
 }
