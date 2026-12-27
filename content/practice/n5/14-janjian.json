@@ -1,0 +1,847 @@
+[
+  {
+    "id": "n5-janjian-001",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 501,
+    "prompt": "{日曜日|にちようび}にレンさん＿＿＿{会|あ}います。",
+    "choices": [
+      {
+        "text": "を"
+      },
+      {
+        "text": "に"
+      },
+      {
+        "text": "へ"
+      },
+      {
+        "text": "で"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Saya bertemu Ren hari Minggu.",
+    "explanation": "Ren adalah orang yang kamu temui, jadi sebut namanya dengan レンさんに. Kalimat lengkapnya {日曜日|にちようび}にレンさんに{会|あ}います.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "を tidak dipakai sebelum {会|あ}います untuk orang yang kamu temui. Pilih に setelah レンさん."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "へ menunjuk arah pergi ke suatu tempat. Orang yang kamu temui ditandai dengan に."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "で bisa menunjuk tempat kegiatan. Kali ini yang disebut adalah orangnya, jadi kamu perlu に."
+      }
+    ],
+    "evidence": "レンさんに{会|あ}います berarti bertemu Ren.",
+    "tags": [
+      "umum",
+      "n5",
+      "concept:ni-aimasu"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/janjian"
+    ],
+    "themes": [
+      "umum"
+    ],
+    "difficulty": 1,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T01:16:46.695Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-janjian-002",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 502,
+    "prompt": "あした＿＿＿。",
+    "choices": [
+      {
+        "text": "アオイさんに{会|あ}いましょう"
+      },
+      {
+        "text": "にアオイさんに{会|あ}いましょう"
+      },
+      {
+        "text": "アオイさんを{会|あ}いましょう"
+      },
+      {
+        "text": "にアオイさんを{会|あ}いましょう"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Mari bertemu Aoi besok.",
+    "explanation": "あした berdiri tanpa に. Orang yang kamu temui tetap memakai に, jadi kalimatnya あしたアオイさんに{会|あ}いましょう.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "に setelah あした tidak dipakai. Besok adalah keterangan waktu yang langsung membuka kalimat."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Kamu bertemu Aoi, bukan melakukan sesuatu pada sebuah benda. Gunakan アオイさんに sebelum {会|あ}いましょう."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini menambah に setelah あした dan memakai を untuk Aoi. Keduanya tidak cocok dengan kalimat ini."
+      }
+    ],
+    "evidence": "あしたアオイさんに{会|あ}いましょう adalah ajakan bertemu Aoi besok yang wajar.",
+    "tags": [
+      "umum",
+      "n5",
+      "concept:hari-tanpa-ni"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/janjian"
+    ],
+    "themes": [
+      "umum"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T01:16:46.695Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-janjian-003",
+    "exam": "n5",
+    "type": "kanji_reading",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 503,
+    "prompt": "{映画|えいが}は[[四時]]からです。",
+    "choices": [
+      {
+        "text": "よじ"
+      },
+      {
+        "text": "よんじ"
+      },
+      {
+        "text": "しちじ"
+      },
+      {
+        "text": "くじ"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Filmnya dimulai pukul empat.",
+    "explanation": "{四時|よじ} punya bacaan khusus よじ. Kamu tidak membacanya sebagai よんじ.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "よんじ terbentuk seperti angka biasa, tetapi bacaan jam empat yang tepat adalah よじ."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "しちじ adalah bacaan {七時|しちじ}, yaitu pukul tujuh. Kata pada soal adalah {四時|よじ}."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "くじ adalah bacaan {九時|くじ}, yaitu pukul sembilan. Itu bukan bacaan pukul empat."
+      }
+    ],
+    "evidence": "{四時|よじ} dibaca よじ dan berarti pukul empat.",
+    "tags": [
+      "umum",
+      "n5",
+      "concept:jam-khusus"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/janjian"
+    ],
+    "themes": [
+      "umum"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T01:16:46.695Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-janjian-004",
+    "exam": "n5",
+    "type": "kanji_reading",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 504,
+    "prompt": "レンさんと[[九時]]に{会|あ}います。",
+    "choices": [
+      {
+        "text": "きゅうじ"
+      },
+      {
+        "text": "よじ"
+      },
+      {
+        "text": "くじ"
+      },
+      {
+        "text": "しちじ"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Saya bertemu Ren pukul sembilan.",
+    "explanation": "{九時|くじ} dibaca くじ. Bacaan ini khusus untuk pukul sembilan, jadi bukan きゅうじ.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "きゅう adalah bacaan angka sembilan dalam kata lain, tetapi pukul sembilan dibaca くじ."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "よじ berarti pukul empat. Kamu sedang membaca {九時|くじ}, bukan {四時|よじ}."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "しちじ berarti pukul tujuh. Kata yang ditandai adalah pukul sembilan."
+      }
+    ],
+    "evidence": "{九時|くじ} dibaca くじ dan berarti pukul sembilan.",
+    "tags": [
+      "umum",
+      "n5",
+      "concept:jam-khusus"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/janjian"
+    ],
+    "themes": [
+      "umum"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T01:16:46.695Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-janjian-005",
+    "exam": "n5",
+    "type": "vocabulary_context",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 505,
+    "prompt": "Raka tidak bisa hari Sabtu, tetapi bisa hari Minggu pukul sepuluh. Aoi bertanya 「{土曜日|どようび}の{九時|くじ}はどうですか」. Raka menjawab 「＿＿＿」.",
+    "choices": [
+      {
+        "text": "はい、{土曜日|どようび}の{九時|くじ}に{会|あ}いましょう。"
+      },
+      {
+        "text": "{土曜日|どようび}はちょっと…。{日曜日|にちようび}の{十時|じゅうじ}はどうですか。"
+      },
+      {
+        "text": "{日曜日|にちようび}はちょっと…。{土曜日|どようび}の{九時|くじ}はどうですか。"
+      },
+      {
+        "text": "{日曜日|にちようび}に{映画|えいが}を{見|み}ませんか。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Aoi menawarkan Sabtu pukul sembilan. Raka tidak bisa hari Sabtu, tetapi bisa hari Minggu pukul sepuluh.",
+    "explanation": "Kamu perlu menolak hari Sabtu dengan halus, lalu memberi waktu yang bisa. {土曜日|どようび}はちょっと… menyampaikan penolakan, lalu {日曜日|にちようび}の{十時|じゅうじ}はどうですか menawarkan gantinya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Jawaban ini menerima hari Sabtu pukul sembilan. Padahal kamu tidak bisa pada waktu itu."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Hari yang ditolak dan ditawarkan menjadi terbalik. Kamu bisa hari Minggu, bukan hari Sabtu."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Ini adalah ajakan baru untuk menonton. Kamu belum menjawab usulan Aoi atau menjelaskan bahwa hari Sabtu tidak bisa."
+      }
+    ],
+    "evidence": "〜はちょっと… dipakai untuk menolak halus dan 〜はどうですか dapat menawarkan waktu pengganti.",
+    "tags": [
+      "umum",
+      "n5",
+      "concept:ajak-tawar-dan-tolak"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/janjian"
+    ],
+    "themes": [
+      "umum"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T01:16:46.695Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-janjian-006",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 506,
+    "prompt": "{映画|えいが}は{十時|じゅうじ}＿＿＿{十二時|じゅうにじ}＿＿＿です。",
+    "choices": [
+      {
+        "text": "まで / から"
+      },
+      {
+        "text": "から / まで"
+      },
+      {
+        "text": "ごろ / まで"
+      },
+      {
+        "text": "に / から"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Filmnya berlangsung dari pukul sepuluh sampai pukul dua belas.",
+    "explanation": "Pukul sepuluh adalah waktu mulai, jadi diikuti から. Pukul dua belas adalah waktu selesai, jadi diikuti まで.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Urutannya terbalik. から menempel pada waktu mulai dan まで pada waktu selesai."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ごろ berarti sekitar, bukan penanda waktu mulai. Kamu perlu から setelah pukul sepuluh."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini tidak menutup rentang waktu dengan まで. Hasilnya tidak menyampaikan pukul sepuluh sampai dua belas."
+      }
+    ],
+    "evidence": "{十時|じゅうじ}から{十二時|じゅうにじ}まで berarti dari pukul sepuluh sampai pukul dua belas.",
+    "tags": [
+      "umum",
+      "n5",
+      "concept:waktu-dan-pertemuan"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/janjian"
+    ],
+    "themes": [
+      "umum"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T01:16:46.695Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-janjian-007",
+    "exam": "n5",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 507,
+    "prompt": "＿＿ ＿＿ ★ ＿＿。",
+    "choices": [
+      {
+        "text": "{見|み}ません"
+      },
+      {
+        "text": "{日曜日|にちようび}に"
+      },
+      {
+        "text": "か"
+      },
+      {
+        "text": "{映画|えいが}を"
+      }
+    ],
+    "answerIndex": 0,
+    "starPosition": 3,
+    "correctOrder": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "translation": "Mau menonton film hari Minggu?",
+    "explanation": "Mulai dengan hari, lalu sebut film yang akan ditonton. Kalimatnya {日曜日|にちようび}に{映画|えいが}を{見|み}ませんか. Bagian ★ berisi {見|み}ません sebelum か.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "{日曜日|にちようび}に membuka keterangan waktu. Potongan ini berada di awal, bukan setelah {映画|えいが}を."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "か menutup pertanyaan. Sebelum か kamu membutuhkan {見|み}ません."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "{映画|えいが}を menyebut kegiatan yang diajukan. Potongan ini berada sebelum {見|み}ません."
+      }
+    ],
+    "evidence": "Urutan 1,3,0,2 membentuk {日曜日|にちようび}に{映画|えいが}を{見|み}ませんか.",
+    "tags": [
+      "umum",
+      "n5",
+      "concept:ajak-tawar-dan-tolak"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/janjian"
+    ],
+    "themes": [
+      "umum"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T01:16:46.695Z",
+      "checkedVersion": 1,
+      "method": "Semua 24 susunan diperiksa sebagai kalimat lengkap. Hanya urutan 1,3,0,2 yang membentuk ajakan yang wajar. Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis.",
+      "notes": "Hanya urutan 1,3,0,2 yang diterima.",
+      "starOrderChecks": [
+        "0,1,2,3:ditolak",
+        "0,1,3,2:ditolak",
+        "0,2,1,3:ditolak",
+        "0,2,3,1:ditolak",
+        "0,3,1,2:ditolak",
+        "0,3,2,1:ditolak",
+        "1,0,2,3:ditolak",
+        "1,0,3,2:ditolak",
+        "1,2,0,3:ditolak",
+        "1,2,3,0:ditolak",
+        "1,3,0,2:diterima",
+        "1,3,2,0:ditolak",
+        "2,0,1,3:ditolak",
+        "2,0,3,1:ditolak",
+        "2,1,0,3:ditolak",
+        "2,1,3,0:ditolak",
+        "2,3,0,1:ditolak",
+        "2,3,1,0:ditolak",
+        "3,0,1,2:ditolak",
+        "3,0,2,1:ditolak",
+        "3,1,0,2:ditolak",
+        "3,1,2,0:ditolak",
+        "3,2,0,1:ditolak",
+        "3,2,1,0:ditolak"
+      ]
+    }
+  },
+  {
+    "id": "n5-janjian-008",
+    "exam": "n5",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 508,
+    "prompt": "＿＿ ★ ＿＿ ＿＿。",
+    "choices": [
+      {
+        "text": "{日曜日|にちようび}の{十時|じゅうじ}は"
+      },
+      {
+        "text": "どうですか"
+      },
+      {
+        "text": "{土曜日|どようび}は"
+      },
+      {
+        "text": "ちょっと…。"
+      }
+    ],
+    "answerIndex": 3,
+    "starPosition": 2,
+    "correctOrder": [
+      2,
+      3,
+      0,
+      1
+    ],
+    "translation": "Hari Sabtu agak sulit. Bagaimana kalau hari Minggu pukul sepuluh?",
+    "explanation": "Tolak hari Sabtu lebih dulu dengan {土曜日|どようび}はちょっと…. Setelah itu tawarkan {日曜日|にちようび}の{十時|じゅうじ}はどうですか. Bagian ★ berisi ちょっと….",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Waktu pengganti ini muncul setelah penolakan. Potongan ini berpasangan dengan どうですか di akhir."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "どうですか menutup usulan hari Minggu pukul sepuluh. Potongan ini bukan kelanjutan dari {土曜日|どようび}は."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "{土曜日|どようび}は membuka penolakan. Setelah itu kamu membutuhkan ちょっと…, jadi potongan ini berada sebelum ★."
+      }
+    ],
+    "evidence": "Urutan 2,3,0,1 membentuk {土曜日|どようび}はちょっと…。{日曜日|にちようび}の{十時|じゅうじ}はどうですか.",
+    "tags": [
+      "umum",
+      "n5",
+      "concept:ajak-tawar-dan-tolak"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/janjian"
+    ],
+    "themes": [
+      "umum"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T01:16:46.695Z",
+      "checkedVersion": 1,
+      "method": "Semua 24 susunan diperiksa sebagai kalimat lengkap. Hanya urutan 2,3,0,1 yang membentuk penolakan dan usulan yang wajar. Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis.",
+      "notes": "Hanya urutan 2,3,0,1 yang diterima.",
+      "starOrderChecks": [
+        "0,1,2,3:ditolak",
+        "0,1,3,2:ditolak",
+        "0,2,1,3:ditolak",
+        "0,2,3,1:ditolak",
+        "0,3,1,2:ditolak",
+        "0,3,2,1:ditolak",
+        "1,0,2,3:ditolak",
+        "1,0,3,2:ditolak",
+        "1,2,0,3:ditolak",
+        "1,2,3,0:ditolak",
+        "1,3,0,2:ditolak",
+        "1,3,2,0:ditolak",
+        "2,0,1,3:ditolak",
+        "2,0,3,1:ditolak",
+        "2,1,0,3:ditolak",
+        "2,1,3,0:ditolak",
+        "2,3,0,1:diterima",
+        "2,3,1,0:ditolak",
+        "3,0,1,2:ditolak",
+        "3,0,2,1:ditolak",
+        "3,1,0,2:ditolak",
+        "3,1,2,0:ditolak",
+        "3,2,0,1:ditolak",
+        "3,2,1,0:ditolak"
+      ]
+    }
+  },
+  {
+    "id": "n5-janjian-009",
+    "exam": "n5",
+    "type": "vocabulary_paraphrase",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 509,
+    "prompt": "{日曜日|にちようび}に{映画|えいが}を{見|み}ましょう。",
+    "choices": [
+      {
+        "text": "{土曜日|どようび}はちょっと…。"
+      },
+      {
+        "text": "{日曜日|にちようび}に{映画|えいが}を{見|み}ませんか。"
+      },
+      {
+        "text": "{日曜日|にちようび}の{十時|じゅうじ}はどうですか。"
+      },
+      {
+        "text": "{映画|えいが}は{十時|じゅうじ}から{十二時|じゅうにじ}までです。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Mari menonton film hari Minggu.",
+    "explanation": "Dua kalimat ini sama-sama mengajak menonton hari Minggu. {見|み}ましょう berbunyi mari menonton, sedangkan {見|み}ませんか berbunyi mau menonton.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Kalimat ini menolak hari Sabtu. Tidak ada ajakan menonton hari Minggu di dalamnya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Kalimat ini menanyakan kesesuaian jam. Kegiatan menontonnya belum disebut."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Kalimat ini memberi tahu rentang waktu film, bukan mengajak seseorang menonton."
+      }
+    ],
+    "evidence": "{見|み}ましょう dan {見|み}ませんか sama-sama dapat dipakai untuk mengajak menonton.",
+    "tags": [
+      "umum",
+      "n5",
+      "concept:ajak-tawar-dan-tolak"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/janjian"
+    ],
+    "themes": [
+      "umum"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T01:16:46.695Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-janjian-010",
+    "exam": "n5",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 510,
+    "prompt": "Kamu ingin menerima ajakan Aoi.",
+    "choices": [
+      {
+        "text": "{土曜日|どようび}はちょっと…。"
+      },
+      {
+        "text": "はい、{見|み}ましょう。"
+      },
+      {
+        "text": "{日曜日|にちようび}にレンさんに{会|あ}います。"
+      },
+      {
+        "text": "{映画|えいが}は{十時|じゅうじ}からです。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Aoi mengajak menonton film hari Minggu.",
+    "explanation": "Kamu mendengar ajakan {見|み}ませんか. Karena ingin ikut, jawab はい、{見|み}ましょう.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Jawaban ini menolak hari Sabtu. Aoi mengajak menonton hari Minggu dan kamu ingin ikut."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Kalimat ini memberi tahu rencana bertemu Ren. Itu bukan jawaban untuk ajakan menonton Aoi."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Kalimat ini menyebut waktu mulai film. Kamu perlu menyatakan bahwa kamu menerima ajakannya."
+      }
+    ],
+    "evidence": "Ajakan {映画|えいが}を{見|み}ませんか dapat diterima dengan はい、{見|み}ましょう.",
+    "tags": [
+      "umum",
+      "n5",
+      "concept:ajak-tawar-dan-tolak"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/janjian"
+    ],
+    "themes": [
+      "umum"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "text",
+    "audioSegments": [
+      {
+        "speaker": "aoi",
+        "script": "{日曜日|にちようび}に{映画|えいが}を{見|み}ませんか。",
+        "reading": "にちようびにえいがをみませんか。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T01:16:46.695Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-janjian-011",
+    "exam": "n5",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 511,
+    "prompt": "Kamu ingin ikut, tetapi pukul tujuh terlalu pagi. Kamu bisa sekitar pukul sembilan.",
+    "choices": [
+      {
+        "text": "{七時|しちじ}ごろに{会|あ}いましょう。"
+      },
+      {
+        "text": "{日曜日|にちようび}はちょっと…。{土曜日|どようび}はどうですか。"
+      },
+      {
+        "text": "{七時|しちじ}から{九時|くじ}までです。"
+      },
+      {
+        "text": "{七時|しちじ}はちょっと…。{九時|くじ}ごろはどうですか。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Ren mengajak bertemu sekitar pukul tujuh hari Minggu.",
+    "explanation": "Hari Minggunya tidak masalah, hanya jamnya yang perlu diganti. Tolak pukul tujuh dengan {七時|しちじ}はちょっと… lalu tawarkan {九時|くじ}ごろ.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Jawaban ini menerima pukul tujuh. Padahal kamu ingin bertemu sekitar pukul sembilan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Kamu tidak menolak hari Minggu. Masalahnya hanya pukul tujuh yang terlalu pagi."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Ini menyebut rentang dari pukul tujuh sampai sembilan. Kamu perlu menolak jam awal dan menawarkan jam pengganti."
+      }
+    ],
+    "evidence": "Usulan jam dapat ditolak dengan 〜はちょっと… lalu diganti melalui 〜はどうですか.",
+    "tags": [
+      "umum",
+      "n5",
+      "concept:ajak-tawar-dan-tolak"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/janjian"
+    ],
+    "themes": [
+      "umum"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "text",
+    "audioSegments": [
+      {
+        "speaker": "ren",
+        "script": "{日曜日|にちようび}の{七時|しちじ}ごろに{会|あ}いませんか。",
+        "reading": "にちようびのしちじごろにあいませんか。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T01:16:46.695Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-janjian-012",
+    "exam": "n5",
+    "type": "listening_specific",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 512,
+    "prompt": "ラカさんはいつアオイさんとレンさんに{会|あ}いますか。",
+    "choices": [
+      {
+        "text": "{土曜日|どようび}の{九時|くじ}"
+      },
+      {
+        "text": "{日曜日|にちようび}の{九時|くじ}"
+      },
+      {
+        "text": "{土曜日|どようび}の{十時|じゅうじ}"
+      },
+      {
+        "text": "{日曜日|にちようび}の{十時|じゅうじ}"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Kapan Raka akan bertemu Aoi dan Ren?",
+    "explanation": "Usulan pukul sembilan ditolak Aoi. Di akhir, Raka menyepakati {日曜日|にちようび}の{十時|じゅうじ}. Jadi hari dan jamnya adalah Minggu pukul sepuluh.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Hari Sabtu adalah hari Raka menyadari kesalahannya, bukan hari janjian. Pukul sembilan juga tidak disepakati."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Harinya sudah tepat, tetapi usulan pukul sembilan ditolak. Mereka memilih pukul sepuluh."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Jamnya cocok, tetapi harinya bukan Sabtu. Raka mengucapkan hari Minggu saat menyepakati janji."
+      }
+    ],
+    "evidence": "Raka menutup percakapan dengan {日曜日|にちようび}の{十時|じゅうじ}に{会|あ}いましょう.",
+    "tags": [
+      "umum",
+      "n5",
+      "concept:waktu-dan-pertemuan"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/janjian"
+    ],
+    "themes": [
+      "umum"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "aoi",
+        "script": "{日曜日|にちようび}に{映画|えいが}を{見|み}ませんか。{十時|じゅうじ}ごろ、さくら{駅|えき}で{会|あ}いましょう。",
+        "reading": "にちようびにえいがをみませんか。じゅうじごろ、さくらえきであいましょう。"
+      },
+      {
+        "speaker": "ren",
+        "script": "{九時|くじ}はどうですか。",
+        "reading": "くじはどうですか。"
+      },
+      {
+        "speaker": "aoi",
+        "script": "{九時|くじ}はちょっと…。{十時|じゅうじ}から{十二時|じゅうにじ}まで{映画|えいが}を{見|み}ます。",
+        "reading": "くじはちょっと…。じゅうじからじゅうにじまでえいがをみます。"
+      },
+      {
+        "speaker": "raka",
+        "script": "わかりました。{今日|きょう}は{土曜日|どようび}ですね。{日曜日|にちようび}の{十時|じゅうじ}に{会|あ}いましょう。",
+        "reading": "わかりました。きょうはどようびですね。にちようびのじゅうじにあいましょう。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T01:16:46.695Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  }
+]

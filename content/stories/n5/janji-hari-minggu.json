@@ -1,0 +1,289 @@
+{
+  "id": "janji-hari-minggu",
+  "lessonId": "n5/baru-sampai/janjian",
+  "title": "Janji hari Minggu",
+  "opening": {
+    "speaker": "raka",
+    "text": "Aku, Aoi, dan Ren janjian nonton hari Minggu pukul sepuluh di Bioskop Sakura. Sekarang aku sudah di depan bioskop dan jam menunjukkan pukul sepuluh tepat. Sayang sekali, hari ini baru Sabtu."
+  },
+  "reactions": [
+    {
+      "id": "q001-benar",
+      "questionIds": [
+        "n5-janjian-001"
+      ],
+      "outcome": "correct",
+      "speaker": "aoi",
+      "text": "レンさんに{会|あ}いますね。{約束|やくそく}の{時間|じかん}も{大丈夫|だいじょうぶ}です。",
+      "translation": "Kamu akan bertemu Ren, ya. Waktu janjiannya juga sudah tepat."
+    },
+    {
+      "id": "q001-salah",
+      "questionIds": [
+        "n5-janjian-001"
+      ],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Aku hampir memperlakukan Ren seperti barang bawaan. Dia tetap kujemput sebagai orang, bukan sebagai popcorn."
+    },
+    {
+      "id": "q002-benar",
+      "questionIds": [
+        "n5-janjian-002"
+      ],
+      "outcome": "correct",
+      "speaker": "ren",
+      "text": "あした{会|あ}いましょう。{今日|きょう}はもう{帰|かえ}ってください。",
+      "translation": "Mari bertemu besok. Hari ini silakan pulang saja."
+    },
+    {
+      "id": "q002-salah",
+      "questionIds": [
+        "n5-janjian-002"
+      ],
+      "outcome": "incorrect",
+      "speaker": "aoi",
+      "text": "あれ、だれに{会|あ}いますか。",
+      "translation": "Lho, kamu mau bertemu siapa?"
+    },
+    {
+      "id": "q003-benar",
+      "questionIds": [
+        "n5-janjian-003"
+      ],
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Jam empat terbaca benar. Sayangnya, kalenderku masih membaca hari sesuka hati."
+    },
+    {
+      "id": "q003-salah",
+      "questionIds": [
+        "n5-janjian-003"
+      ],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Angka di tiket terbaca, tetapi bunyi yang keluar dari mulutku berbeda. Bioskop belum menertawakanku, Ren hampir."
+    },
+    {
+      "id": "q004-benar",
+      "questionIds": [
+        "n5-janjian-004"
+      ],
+      "outcome": "correct",
+      "speaker": "aoi",
+      "text": "{九時|くじ}に{会|あ}いましょう。ラカさん、{日曜日|にちようび}ですよ。",
+      "translation": "Mari bertemu pukul sembilan. Raka, hari Minggu, ya."
+    },
+    {
+      "id": "q004-salah",
+      "questionIds": [
+        "n5-janjian-004"
+      ],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Aku salah melafalkan jamnya. Untung tidak ada loket yang menjual tiket pukul aduh."
+    },
+    {
+      "id": "q005-benar",
+      "questionIds": [
+        "n5-janjian-005"
+      ],
+      "outcome": "correct",
+      "speaker": "ren",
+      "text": "わかりました。{日曜日|にちようび}の{十時|じゅうじ}に{会|あ}いましょう。",
+      "translation": "Mengerti. Mari bertemu hari Minggu pukul sepuluh."
+    },
+    {
+      "id": "q005-salah",
+      "questionIds": [
+        "n5-janjian-005"
+      ],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Jawabanku tadi terbalik. Aoi sekarang mengira aku ingin datang pada hari yang justru tidak bisa."
+    },
+    {
+      "id": "q006-benar",
+      "questionIds": [
+        "n5-janjian-006"
+      ],
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Dari sepuluh sampai dua belas. Sekarang aku tahu kapan film selesai dan kapan popcorn boleh pensiun."
+    },
+    {
+      "id": "q006-salah",
+      "questionIds": [
+        "n5-janjian-006"
+      ],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Aku memutar waktu seperti memutar trailer. Filmnya belum mulai, kepalaku yang sudah selesai."
+    },
+    {
+      "id": "q007-benar",
+      "questionIds": [
+        "n5-janjian-007"
+      ],
+      "outcome": "correct",
+      "speaker": "aoi",
+      "text": "はい、{見|み}ましょう。でも、{日曜日|にちようび}ですよ。",
+      "translation": "Baik, mari menonton. Tapi hari Minggu, ya."
+    },
+    {
+      "id": "q007-salah",
+      "questionIds": [
+        "n5-janjian-007"
+      ],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Ajakan yang kususun membuat film datang sebelum hari Minggu. Aoi membacanya dua kali, lalu diam sebentar."
+    },
+    {
+      "id": "q008-benar",
+      "questionIds": [
+        "n5-janjian-008"
+      ],
+      "outcome": "correct",
+      "speaker": "aoi",
+      "text": "ラカさん、やさしいですね。{日曜日|にちようび}の{十時|じゅうじ}で{大丈夫|だいじょうぶ}です。",
+      "translation": "Raka, halus sekali. Hari Minggu pukul sepuluh tidak masalah."
+    },
+    {
+      "id": "q008-salah",
+      "questionIds": [
+        "n5-janjian-008"
+      ],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Susunan penolakanku berubah menjadi teka-teki jadwal. Ren mencoba membacanya dari kanan."
+    },
+    {
+      "id": "q009-benar",
+      "questionIds": [
+        "n5-janjian-009"
+      ],
+      "outcome": "correct",
+      "speaker": "aoi",
+      "text": "うん、{同|おな}じ{約束|やくそく}ですね。{映画|えいが}を{見|み}ましょう。",
+      "translation": "Ya, janjinya sama. Mari menonton film."
+    },
+    {
+      "id": "q009-salah",
+      "questionIds": [
+        "n5-janjian-009"
+      ],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Dua kalimat tadi ternyata tidak mengajak ke rencana yang sama. Aku hampir membeli tiket untuk percakapan yang berbeda."
+    },
+    {
+      "id": "q010-benar",
+      "questionIds": [
+        "n5-janjian-010"
+      ],
+      "outcome": "correct",
+      "speaker": "aoi",
+      "text": "はい、{見|み}ましょう。ポップコーンは{私|わたし}が{買|か}います。",
+      "translation": "Baik, mari menonton. Saya yang membeli popcorn."
+    },
+    {
+      "id": "q010-salah",
+      "questionIds": [
+        "n5-janjian-010"
+      ],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Aoi mengajak nonton, jawabanku malah membahas hal lain. Dia menunggu jawaban sambil memeluk daftar film."
+    },
+    {
+      "id": "q011-benar",
+      "questionIds": [
+        "n5-janjian-011"
+      ],
+      "outcome": "correct",
+      "speaker": "ren",
+      "text": "{九時|くじ}ごろにしましょう。{七時|しちじ}は{早|はや}いですね。",
+      "translation": "Kalau begitu, sekitar pukul sembilan. Pukul tujuh terlalu pagi, ya."
+    },
+    {
+      "id": "q011-salah",
+      "questionIds": [
+        "n5-janjian-011"
+      ],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Aku ingin mengubah jamnya, bukan membatalkan hari atau mengarang jadwal film. Ren masih menunggu kepastian."
+    },
+    {
+      "id": "q012-benar",
+      "questionIds": [
+        "n5-janjian-012"
+      ],
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Minggu pukul sepuluh. Kali ini tiket, kalender, dan kakiku akhirnya membaca halaman yang sama."
+    },
+    {
+      "id": "q012-salah",
+      "questionIds": [
+        "n5-janjian-012"
+      ],
+      "outcome": "incorrect",
+      "speaker": "aoi",
+      "text": "ラカさん、{曜日|ようび}と{時間|じかん}をもう{一度|いちど}{聞|き}きましょう。",
+      "translation": "Raka, mari dengar lagi hari dan jamnya."
+    },
+    {
+      "id": "cadangan-benar-1",
+      "outcome": "correct",
+      "speaker": "aoi",
+      "text": "その{約束|やくそく}で{大丈夫|だいじょうぶ}です。{日曜日|にちようび}に{会|あ}いましょう。",
+      "translation": "Janji itu tidak masalah. Mari bertemu hari Minggu."
+    },
+    {
+      "id": "cadangan-benar-2",
+      "outcome": "correct",
+      "speaker": "ren",
+      "text": "チケットは{私|わたし}が{買|か}います。ラカさんはカレンダーを{見|み}てください。",
+      "translation": "Saya yang membeli tiket. Raka, tolong lihat kalender."
+    },
+    {
+      "id": "cadangan-benar-3",
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Jam dan hari sudah cocok. Popcorn akhirnya punya kesempatan dimakan saat masih hangat."
+    },
+    {
+      "id": "cadangan-salah-1",
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Kalender dan chatku berdebat lagi. Kali ini aku berpihak pada kalender setelah membaca ulang."
+    },
+    {
+      "id": "cadangan-salah-2",
+      "outcome": "incorrect",
+      "speaker": "aoi",
+      "text": "ラカさん、もう{一度|いちど}{日付|ひづけ}を{見|み}ましょう。",
+      "translation": "Raka, mari lihat tanggalnya sekali lagi."
+    },
+    {
+      "id": "cadangan-salah-3",
+      "outcome": "incorrect",
+      "speaker": "ren",
+      "text": "{次|つぎ}は{一緒|いっしょ}に{時計|とけい}とカレンダーを{見|み}ましょう。",
+      "translation": "Lain kali kita lihat jam dan kalender bersama."
+    }
+  ],
+  "closing": {
+    "speaker": "raka",
+    "text": "Keesokan harinya aku benar-benar nonton bersama Aoi dan Ren. Kali ini hari Minggu, jamnya tepat, dan popcornnya masih hangat. Aku pulang dengan satu lingkaran besar baru di kalender."
+  },
+  "stamp": {
+    "id": "hanko-janjian",
+    "shape": "circle",
+    "motif": "jam",
+    "label": "やくそく",
+    "inkColor": "#8A4B6E"
+  }
+}

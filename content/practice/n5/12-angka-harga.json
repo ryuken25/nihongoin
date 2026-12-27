@@ -1,0 +1,847 @@
+[
+  {
+    "id": "n5-angka-harga-001",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 301,
+    "prompt": "この{紙|かみ}を{三|さん}＿＿＿ください。",
+    "choices": [
+      {
+        "text": "枚"
+      },
+      {
+        "text": "本"
+      },
+      {
+        "text": "つ"
+      },
+      {
+        "text": "円"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Tolong tiga lembar kertas ini.",
+    "explanation": "Kamu meminta tiga lembar kertas. Benda tipis dan datar memakai 枚, jadi ucapannya この紙を三枚ください.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "本 dipakai untuk benda panjang seperti daun bawang. Kertas ini tipis dan datar, jadi kamu perlu 枚."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "つ bisa dipakai untuk banyak benda umum, tetapi kertas yang dihitung per lembar memakai 枚."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "円 menunjukkan yen, bukan jumlah lembar. Setelah 三 kamu membutuhkan 枚."
+      }
+    ],
+    "evidence": "紙を三枚ください adalah ucapan yang tepat untuk meminta tiga lembar kertas.",
+    "tags": [
+      "umum",
+      "n5",
+      "concept:counters"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/angka-harga"
+    ],
+    "themes": [
+      "umum"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T00:34:56.834Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-angka-harga-002",
+    "exam": "n5",
+    "type": "vocabulary_context",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 302,
+    "prompt": "りんごの{値段|ねだん}がわかりません。{店|みせ}の{人|ひと}に「＿＿＿」と{聞|き}きます。",
+    "choices": [
+      {
+        "text": "{全部|ぜんぶ}で{八百円|はっぴゃくえん}です。"
+      },
+      {
+        "text": "もう{少|すこ}し{安|やす}いのはありますか。"
+      },
+      {
+        "text": "これはいくらですか。"
+      },
+      {
+        "text": "これを{三|みっ}つください。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Kamu tidak tahu harga apelnya, lalu bertanya kepada penjaga toko.",
+    "explanation": "Kamu belum tahu harga apelnya. Tanyakan dengan これはいくらですか, yang berarti berapa harga ini.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Kalimat ini menyebut total 800 yen. Kamu justru sedang menanyakan harga, bukan memberi tahu totalnya."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pertanyaan ini mencari barang yang lebih murah. Kalau kamu hanya ingin tahu harganya, tanyakan dengan いくらですか."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Kalimat ini meminta tiga barang. Harga apelnya belum kamu tanyakan, jadi pakai これはいくらですか."
+      }
+    ],
+    "evidence": "これはいくらですか dipakai untuk menanyakan harga suatu barang.",
+    "tags": [
+      "umum",
+      "n5",
+      "concept:ikura"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/angka-harga"
+    ],
+    "themes": [
+      "umum"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T00:34:56.834Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-angka-harga-003",
+    "exam": "n5",
+    "type": "kanji_reading",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 303,
+    "prompt": "このりんごは[[三百円]]です。",
+    "choices": [
+      {
+        "text": "さんじゅうえん"
+      },
+      {
+        "text": "さんびゃくえん"
+      },
+      {
+        "text": "さんぜんえん"
+      },
+      {
+        "text": "さんひゃくえん"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Apel ini harganya 300 yen.",
+    "explanation": "Tiga ratus dibaca さんびゃく, bukan さんひゃく. Setelah itu tambahkan えん, jadi 三百円 dibaca さんびゃくえん.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "さんじゅうえん berarti 30 yen. Ada 百 pada harga ini, jadi kamu membaca さんびゃくえん untuk 300 yen."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "さんぜんえん berarti 3.000 yen. Kata pada soal memakai 百 untuk ratus, bukan 千 untuk ribu."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Bunyi ひゃく berubah setelah さん. Bentuk yang tepat adalah さんびゃく, lalu えん."
+      }
+    ],
+    "evidence": "三百 dibaca さんびゃく dan 三百円 berarti 300 yen.",
+    "tags": [
+      "umum",
+      "n5",
+      "concept:hyaku"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/angka-harga"
+    ],
+    "themes": [
+      "umum"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T00:34:56.834Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-angka-harga-004",
+    "exam": "n5",
+    "type": "kanji_writing",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 304,
+    "prompt": "このメロンは[[はっせんえん]]です。",
+    "choices": [
+      {
+        "text": "八百円"
+      },
+      {
+        "text": "三千円"
+      },
+      {
+        "text": "八円"
+      },
+      {
+        "text": "八千円"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Melon ini harganya 8.000 yen.",
+    "explanation": "はっせん adalah delapan ribu, jadi ditulis 八千. Tambahkan 円 untuk えん. Hasilnya 八千円.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "八百円 dibaca はっぴゃくえん dan berarti 800 yen. Bunyi せん pada soal menunjukkan ribu, jadi kamu perlu 八千円."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "三千円 dibaca さんぜんえん dan berarti 3.000 yen. Angka pada soal adalah はち untuk delapan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "八円 hanya berarti 8 yen. Kamu membutuhkan 千 setelah 八 untuk bunyi はっせん."
+      }
+    ],
+    "evidence": "はっせんえん ditulis 八千円 dan berarti 8.000 yen.",
+    "tags": [
+      "umum",
+      "n5",
+      "concept:sen"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/angka-harga"
+    ],
+    "themes": [
+      "umum"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T00:34:56.834Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-angka-harga-005",
+    "exam": "n5",
+    "type": "vocabulary_context",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 305,
+    "prompt": "りんごを4つ{買|か}います。{店|みせ}の{人|ひと}に「りんごを＿＿＿ください」と{言|い}います。",
+    "choices": [
+      {
+        "text": "よっつ"
+      },
+      {
+        "text": "しつ"
+      },
+      {
+        "text": "よんほん"
+      },
+      {
+        "text": "よんまい"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Kamu membeli empat apel dan menyampaikan jumlahnya kepada penjaga toko.",
+    "explanation": "Apel memakai つ. Empat apel disebut よっつ, bukan しつ. Ucapannya りんごをよっつください.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Untuk jumlah barang ini, 四 dibaca よ, bukan し. Bunyinya menjadi よっつ."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "本 dipakai untuk benda panjang. Apelmu memakai つ dan empat buah dibaca よっつ."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "枚 dipakai untuk benda tipis dan datar. Kamu membeli apel, jadi gunakan よっつ."
+      }
+    ],
+    "evidence": "りんごを四つください dibaca りんごをよっつください dan berarti tolong empat apel.",
+    "tags": [
+      "umum",
+      "n5",
+      "concept:counters"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/angka-harga"
+    ],
+    "themes": [
+      "umum"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T00:34:56.834Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-angka-harga-006",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 306,
+    "prompt": "りんごは{三百円|さんびゃくえん}、ネギは{三百円|さんびゃくえん}です。＿＿＿{六百円|ろっぴゃくえん}です。",
+    "choices": [
+      {
+        "text": "もう{少|すこ}し"
+      },
+      {
+        "text": "いくら"
+      },
+      {
+        "text": "{全部|ぜんぶ}で"
+      },
+      {
+        "text": "{安|やす}いのは"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Apel 300 yen dan daun bawang 300 yen. Totalnya 600 yen.",
+    "explanation": "Kamu menjumlahkan dua harga menjadi 600 yen. Pakai 全部で sebelum harga total, jadi 全部で六百円です.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "もう少し berarti sedikit lagi dan biasanya dilanjutkan sifat seperti 安い. Di sini kamu menyebut total, jadi pakai 全部で."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "いくら menanyakan harga. Kalimatmu sudah menyebut 600 yen, jadi bagian kosongnya perlu 全部で."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "安いのは menunjuk barang yang murah. Dua harga sedang kamu jumlahkan, jadi gunakan 全部で."
+      }
+    ],
+    "evidence": "三百円 dan 三百円 berjumlah 六百円. Harga total disebut dengan 全部で六百円です.",
+    "tags": [
+      "umum",
+      "n5",
+      "concept:harga-total"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/angka-harga"
+    ],
+    "themes": [
+      "umum"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T00:34:56.834Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-angka-harga-007",
+    "exam": "n5",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 307,
+    "prompt": "＿＿ ★ ＿＿ ＿＿。",
+    "choices": [
+      {
+        "text": "{三|みっ}つ"
+      },
+      {
+        "text": "りんごを"
+      },
+      {
+        "text": "ください"
+      },
+      {
+        "text": "すみません、"
+      }
+    ],
+    "answerIndex": 1,
+    "starPosition": 2,
+    "correctOrder": [
+      3,
+      1,
+      0,
+      2
+    ],
+    "translation": "Permisi, tolong tiga apel.",
+    "explanation": "Kamu membuka dengan すみません、, lalu menyebut りんごを di bagian ★. Jumlah 三つ berdiri setelah barang dan sebelum ください.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "三つ adalah jumlah apelnya. Tempatkan setelah りんごを, bukan di bagian ★ yang mendahului barang."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ください menutup permintaan setelah jumlah barang. Di ★ kamu perlu menyebut りんごを."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "すみません、 membuka ucapan sebelum barangnya disebut. Potongan ini berada sebelum ★."
+      }
+    ],
+    "evidence": "Urutan 3,1,0,2 membentuk すみません、りんごを三つください.",
+    "tags": [
+      "umum",
+      "n5",
+      "concept:counter-order"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/angka-harga"
+    ],
+    "themes": [
+      "umum"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T00:34:56.834Z",
+      "checkedVersion": 1,
+      "method": "Semua 24 susunan diperiksa. Hanya urutan 3,1,0,2 yang membentuk permintaan yang wajar. Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis.",
+      "notes": "Hanya urutan 3,1,0,2 yang diterima.",
+      "starOrderChecks": [
+        "0,1,2,3:ditolak",
+        "0,1,3,2:ditolak",
+        "0,2,1,3:ditolak",
+        "0,2,3,1:ditolak",
+        "0,3,1,2:ditolak",
+        "0,3,2,1:ditolak",
+        "1,0,2,3:ditolak",
+        "1,0,3,2:ditolak",
+        "1,2,0,3:ditolak",
+        "1,2,3,0:ditolak",
+        "1,3,0,2:ditolak",
+        "1,3,2,0:ditolak",
+        "2,0,1,3:ditolak",
+        "2,0,3,1:ditolak",
+        "2,1,0,3:ditolak",
+        "2,1,3,0:ditolak",
+        "2,3,0,1:ditolak",
+        "2,3,1,0:ditolak",
+        "3,0,1,2:ditolak",
+        "3,0,2,1:ditolak",
+        "3,1,0,2:diterima",
+        "3,1,2,0:ditolak",
+        "3,2,0,1:ditolak",
+        "3,2,1,0:ditolak"
+      ]
+    }
+  },
+  {
+    "id": "n5-angka-harga-008",
+    "exam": "n5",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 308,
+    "prompt": "＿＿ ＿＿ ＿＿ ★。",
+    "choices": [
+      {
+        "text": "もう{少|すこ}し"
+      },
+      {
+        "text": "すみません、"
+      },
+      {
+        "text": "ありますか"
+      },
+      {
+        "text": "{安|やす}いのは"
+      }
+    ],
+    "answerIndex": 2,
+    "starPosition": 4,
+    "correctOrder": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "translation": "Permisi, apakah ada yang sedikit lebih murah?",
+    "explanation": "Susunannya すみません、もう少し安いのはありますか. Bagian ★ diisi ありますか untuk menutup pertanyaan tentang barang yang tersedia.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "もう少し berdiri sebelum 安いのは. Potongan ini muncul di awal pertanyaan, bukan di ★ pada bagian akhir."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "すみません、 membuka ucapan. Kamu memerlukan ありますか untuk menutup pertanyaan di ★."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "安いのは menunjuk barang yang lebih murah dan berdiri sebelum ありますか. Jadi potongan ini belum menutup kalimat."
+      }
+    ],
+    "evidence": "Urutan 1,0,3,2 membentuk すみません、もう少し安いのはありますか.",
+    "tags": [
+      "umum",
+      "n5",
+      "concept:harga-total"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/angka-harga"
+    ],
+    "themes": [
+      "umum"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T00:34:56.834Z",
+      "checkedVersion": 1,
+      "method": "Semua 24 susunan diperiksa. Hanya urutan 1,0,3,2 yang membentuk pertanyaan yang wajar. Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis.",
+      "notes": "Hanya urutan 1,0,3,2 yang diterima.",
+      "starOrderChecks": [
+        "0,1,2,3:ditolak",
+        "0,1,3,2:ditolak",
+        "0,2,1,3:ditolak",
+        "0,2,3,1:ditolak",
+        "0,3,1,2:ditolak",
+        "0,3,2,1:ditolak",
+        "1,0,2,3:ditolak",
+        "1,0,3,2:diterima",
+        "1,2,0,3:ditolak",
+        "1,2,3,0:ditolak",
+        "1,3,0,2:ditolak",
+        "1,3,2,0:ditolak",
+        "2,0,1,3:ditolak",
+        "2,0,3,1:ditolak",
+        "2,1,0,3:ditolak",
+        "2,1,3,0:ditolak",
+        "2,3,0,1:ditolak",
+        "2,3,1,0:ditolak",
+        "3,0,1,2:ditolak",
+        "3,0,2,1:ditolak",
+        "3,1,0,2:ditolak",
+        "3,1,2,0:ditolak",
+        "3,2,0,1:ditolak",
+        "3,2,1,0:ditolak"
+      ]
+    }
+  },
+  {
+    "id": "n5-angka-harga-009",
+    "exam": "n5",
+    "type": "vocabulary_paraphrase",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 309,
+    "prompt": "もう{少|すこ}し{安|やす}いのはありますか。",
+    "choices": [
+      {
+        "text": "{全部|ぜんぶ}でいくらですか。"
+      },
+      {
+        "text": "これを{三|みっ}つください。"
+      },
+      {
+        "text": "もう{少|すこ}し{安|やす}いのを{見|み}せてください。"
+      },
+      {
+        "text": "{八百円|はっぴゃくえん}です。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Apakah ada yang sedikit lebih murah?",
+    "explanation": "Kamu sedang mencari pilihan yang lebih murah. もう少し安いのを見せてください meminta penjual menunjukkan pilihan itu, jadi maksudnya sama.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "全部でいくらですか menanyakan total belanja. Kamu sedang mencari barang yang lebih murah, bukan menjumlahkan harga."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "これを三つください meminta tiga barang. Tidak ada maksud mencari harga yang lebih murah."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "八百円です hanya menyebut harga 800 yen. Kalimat ini tidak meminta pilihan yang lebih murah."
+      }
+    ],
+    "evidence": "もう少し安いのはありますか dan もう少し安いのを見せてください sama-sama dipakai untuk mencari pilihan yang lebih murah.",
+    "tags": [
+      "umum",
+      "n5",
+      "concept:harga-total"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/angka-harga"
+    ],
+    "themes": [
+      "umum"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T00:34:56.834Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-angka-harga-010",
+    "exam": "n5",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 310,
+    "prompt": "Pak Tanaka menyebut harga melon pada hari diskon.",
+    "choices": [
+      {
+        "text": "{三千円|さんぜんえん}ですね。"
+      },
+      {
+        "text": "{八千円|はっせんえん}ですね。"
+      },
+      {
+        "text": "{三百円|さんびゃくえん}ですね。"
+      },
+      {
+        "text": "{三十円|さんじゅうえん}ですね。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Melon ini 8.000 yen. Hari ini harganya 3.000 yen.",
+    "explanation": "Kamu perlu menangkap harga setelah 今日は. Bunyi さんぜん berarti 3.000, jadi tanggapan yang sesuai adalah 三千円ですね.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "八千円 adalah harga sebelum disebut harga hari ini. Pak Tanaka menutup ucapannya dengan harga diskon 三千円."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Tidak ada bunyi さんびゃく dalam harga yang disebut. Yang kamu dengar adalah さんぜん untuk 3.000."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "さんじゅう berarti tiga puluh. Pak Tanaka mengatakan さんぜん, jadi harga diskonnya 3.000 yen."
+      }
+    ],
+    "evidence": "今日は三千円です menyebut harga melon pada hari diskon, yaitu 3.000 yen.",
+    "tags": [
+      "umum",
+      "n5",
+      "concept:sen"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/angka-harga"
+    ],
+    "themes": [
+      "umum"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "text",
+    "audioSegments": [
+      {
+        "speaker": "tanaka",
+        "script": "このメロンは{八千円|はっせんえん}です。{今日|きょう}は{三千円|さんぜんえん}です。",
+        "reading": "このメロンははっせんえんです。きょうはさんぜんえんです。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T00:34:56.834Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-angka-harga-011",
+    "exam": "n5",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 311,
+    "prompt": "Raka ingin buah yang harganya di bawah 800 yen.",
+    "choices": [
+      {
+        "text": "はい、これは{千円|せんえん}です。"
+      },
+      {
+        "text": "はい、これは{六百円|ろっぴゃくえん}です。"
+      },
+      {
+        "text": "はい、これは{八百円|はっぴゃくえん}です。"
+      },
+      {
+        "text": "{全部|ぜんぶ}で{八百円|はっぴゃくえん}です。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Apel ini 800 yen. Apakah ada yang sedikit lebih murah?",
+    "explanation": "Raka mencari harga di bawah 800 yen. Hanya 六百円 yang lebih murah, jadi jawaban tokonya adalah はい、これは六百円です.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "千円 berarti 1.000 yen. Harga itu lebih mahal daripada apel 800 yen, bukan pilihan yang Raka cari."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "八百円 sama dengan harga apelnya. Raka menginginkan harga yang lebih rendah."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "全部で八百円です menyebut total 800 yen. Itu tidak menawarkan buah yang lebih murah."
+      }
+    ],
+    "evidence": "Raka menanyakan pilihan yang lebih murah dari 800 yen, dan 六百円 memenuhi maksudnya.",
+    "tags": [
+      "umum",
+      "n5",
+      "concept:harga-total"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/angka-harga"
+    ],
+    "themes": [
+      "umum"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "text",
+    "audioSegments": [
+      {
+        "speaker": "tanaka",
+        "script": "このりんごは{八百円|はっぴゃくえん}です。",
+        "reading": "このりんごははっぴゃくえんです。"
+      },
+      {
+        "speaker": "raka",
+        "script": "もう{少|すこ}し{安|やす}いのはありますか。",
+        "reading": "もうすこしやすいのはありますか。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T00:34:56.834Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-angka-harga-012",
+    "exam": "n5",
+    "type": "listening_specific",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 312,
+    "prompt": "ラカさんは{何|なに}を{買|か}いますか。{全部|ぜんぶ}でいくらですか。",
+    "choices": [
+      {
+        "text": "りんごを{三|みっ}つ / {三百円|さんびゃくえん}"
+      },
+      {
+        "text": "りんごを{三|みっ}つとネギを{二本|にほん} / {八百円|はっぴゃくえん}"
+      },
+      {
+        "text": "ネギを{二本|にほん} / {二百円|にひゃくえん}"
+      },
+      {
+        "text": "りんごを{三|みっ}つとネギを{二本|にほん} / {五百円|ごひゃくえん}"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Apa yang Raka beli dan berapa totalnya?",
+    "explanation": "Raka meminta tiga apel dan dua batang daun bawang. Harganya 300 yen dan 200 yen, jadi 全部で五百円です.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Raka juga meminta dua batang daun bawang. Tiga ratus yen hanya harga apelnya, bukan isi dan total belanjanya."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Barangnya sudah tepat, tetapi 300 yen ditambah 200 yen menjadi 500 yen, bukan 800 yen."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Dua ratus yen hanya harga daun bawangnya. Raka juga membeli tiga apel dan membayar total 500 yen."
+      }
+    ],
+    "evidence": "Raka meminta りんごを三つと、ネギを二本ください. Pak Tanaka menyebut totalnya 全部で五百円です.",
+    "tags": [
+      "umum",
+      "n5",
+      "concept:harga-total"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/angka-harga"
+    ],
+    "themes": [
+      "umum"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "tanaka",
+        "script": "こんにちは。{今日|きょう}はりんご{三|みっ}つ{三百円|さんびゃくえん}です。ネギ{二本|にほん}{二百円|にひゃくえん}です。",
+        "reading": "こんにちは。きょうはりんごみっつさんびゃくえんです。ネギにほんにひゃくえんです。"
+      },
+      {
+        "speaker": "raka",
+        "script": "りんごを{三|みっ}つと、ネギを{二本|にほん}ください。{全部|ぜんぶ}でいくらですか。",
+        "reading": "りんごをみっつと、ネギをにほんください。ぜんぶでいくらですか。"
+      },
+      {
+        "speaker": "tanaka",
+        "script": "{全部|ぜんぶ}で{五百円|ごひゃくえん}です。",
+        "reading": "ぜんぶでごひゃくえんです。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T00:34:56.834Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  }
+]

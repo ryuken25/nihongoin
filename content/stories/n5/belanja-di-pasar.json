@@ -1,0 +1,240 @@
+{
+  "id": "belanja-di-pasar",
+  "lessonId": "n5/baru-sampai/angka-harga",
+  "title": "Tiga ratus atau tiga puluh",
+  "opening": {
+    "speaker": "narator",
+    "text": "Hari diskon di toko Pak Tanaka. Raka membawa uang pas-pasan untuk membeli sayur dan buah. Ia salah mendengar さんびゃく menjadi さんじゅう, lalu mulai memandangi apel seperti menemukan harga ajaib."
+  },
+  "reactions": [
+    {
+      "id": "q001-benar",
+      "questionIds": ["n5-angka-harga-001"],
+      "outcome": "correct",
+      "speaker": "tanaka",
+      "text": "この{紙|かみ}ですね。{三枚|さんまい}どうぞ。",
+      "translation": "Kertas ini, ya. Ini tiga lembar."
+    },
+    {
+      "id": "q001-salah",
+      "questionIds": ["n5-angka-harga-001"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Pak Tanaka memegang kertasnya seperti aku baru meminta benda beruas panjang. Aku cocokkan lagi dengan bentuk barangnya."
+    },
+    {
+      "id": "q002-benar",
+      "questionIds": ["n5-angka-harga-002"],
+      "outcome": "correct",
+      "speaker": "tanaka",
+      "text": "そのりんごは{三|みっ}つで{三百円|さんびゃくえん}です。",
+      "translation": "Apel itu tiga buah seharga 300 yen."
+    },
+    {
+      "id": "q002-salah",
+      "questionIds": ["n5-angka-harga-002"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Aku menanyakan harga, tetapi ucapanku malah membuat keranjang bertambah. Dompetku ikut tegang."
+    },
+    {
+      "id": "q003-benar",
+      "questionIds": ["n5-angka-harga-003"],
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Bunyi khas tiga ratusnya tertangkap. Tiga apel itu tidak mendadak semurah permen."
+    },
+    {
+      "id": "q003-salah",
+      "questionIds": ["n5-angka-harga-003"],
+      "outcome": "incorrect",
+      "speaker": "tanaka",
+      "text": "いえ、{三十円|さんじゅうえん}ではありませんよ。",
+      "translation": "Bukan, harganya bukan 30 yen."
+    },
+    {
+      "id": "q004-benar",
+      "questionIds": ["n5-angka-harga-004"],
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Tulisan ribunya tepat. Melon itu tetap mahal, tetapi setidaknya aku tidak salah membaca dompet."
+    },
+    {
+      "id": "q004-salah",
+      "questionIds": ["n5-angka-harga-004"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Aku hampir mengira melon itu masuk harga ratusan. Jumlah nolnya perlu kuhitung sambil duduk."
+    },
+    {
+      "id": "q005-benar",
+      "questionIds": ["n5-angka-harga-005"],
+      "outcome": "correct",
+      "speaker": "tanaka",
+      "text": "りんご{四|よっ}つですね。こちらもどうぞ。",
+      "translation": "Empat apel, ya. Silakan yang ini juga."
+    },
+    {
+      "id": "q005-salah",
+      "questionIds": ["n5-angka-harga-005"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Bunyi kecil di tengah jumlahnya hilang. Pak Tanaka menunggu apel keempat kusebut dengan jelas."
+    },
+    {
+      "id": "q006-benar",
+      "questionIds": ["n5-angka-harga-006"],
+      "outcome": "correct",
+      "speaker": "tanaka",
+      "text": "りんごとネギ、{全部|ぜんぶ}で{六百円|ろっぴゃくえん}です。",
+      "translation": "Apel dan daun bawang, totalnya 600 yen."
+    },
+    {
+      "id": "q006-salah",
+      "questionIds": ["n5-angka-harga-006"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Dua harga tadi masih berdiri sendiri-sendiri. Aku belum menyatukannya untuk kasir."
+    },
+    {
+      "id": "q007-benar",
+      "questionIds": ["n5-angka-harga-007"],
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Permintaanku sampai dengan rapi. Tiga apel masuk keranjang tanpa ada kata yang nyasar."
+    },
+    {
+      "id": "q007-salah",
+      "questionIds": ["n5-angka-harga-007"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Jumlah apelnya berlari ke depan sebelum barangnya kusebut. Pak Tanaka menunggu kalimat yang lebih rapi."
+    },
+    {
+      "id": "q008-benar",
+      "questionIds": ["n5-angka-harga-008"],
+      "outcome": "correct",
+      "speaker": "tanaka",
+      "text": "{安|やす}いぶどうもありますよ。こちらです。",
+      "translation": "Ada anggur yang lebih murah juga. Yang ini."
+    },
+    {
+      "id": "q008-salah",
+      "questionIds": ["n5-angka-harga-008"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Kalimatku berhenti sebelum menjadi pertanyaan. Pak Tanaka mengira aku hanya sedang melihat-lihat."
+    },
+    {
+      "id": "q009-benar",
+      "questionIds": ["n5-angka-harga-009"],
+      "outcome": "correct",
+      "speaker": "tanaka",
+      "text": "こちらのぶどうは{六百円|ろっぴゃくえん}です。どうぞ。",
+      "translation": "Anggur ini 600 yen. Silakan."
+    },
+    {
+      "id": "q009-salah",
+      "questionIds": ["n5-angka-harga-009"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Aku meminta pilihan yang lebih ramah di dompet, tetapi ucapanku malah mengubah topik. Aku cari kalimat dengan maksud yang sama."
+    },
+    {
+      "id": "q010-benar",
+      "questionIds": ["n5-angka-harga-010"],
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Harga lamanya kulewati, harga diskonnya kutangkap. Melon itu masih di luar anggaranku."
+    },
+    {
+      "id": "q010-salah",
+      "questionIds": ["n5-angka-harga-010"],
+      "outcome": "incorrect",
+      "speaker": "tanaka",
+      "text": "ラカさん、{今日|きょう}の{値段|ねだん}はこちらですよ。",
+      "translation": "Raka, harga hari ini yang ini, lho."
+    },
+    {
+      "id": "q011-benar",
+      "questionIds": ["n5-angka-harga-011"],
+      "outcome": "correct",
+      "speaker": "tanaka",
+      "text": "こちらは{安|やす}いですよ。{今日|きょう}のおすすめです。",
+      "translation": "Yang ini lebih murah. Ini rekomendasi hari ini."
+    },
+    {
+      "id": "q011-salah",
+      "questionIds": ["n5-angka-harga-011"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Pilihanku tidak membuat harga turun satu yen pun. Dompetku belum merasakan diskonnya."
+    },
+    {
+      "id": "q012-benar",
+      "questionIds": ["n5-angka-harga-012"],
+      "outcome": "correct",
+      "speaker": "tanaka",
+      "text": "りんご{三|みっ}つとネギ{二本|にほん}ですね。{全部|ぜんぶ}で{五百円|ごひゃくえん}です。",
+      "translation": "Tiga apel dan dua batang daun bawang, ya. Totalnya 500 yen."
+    },
+    {
+      "id": "q012-salah",
+      "questionIds": ["n5-angka-harga-012"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Aku mencampur harga satuan dengan total. Pak Tanaka memeriksa ulang isi keranjangku."
+    },
+    {
+      "id": "cadangan-benar-1",
+      "outcome": "correct",
+      "speaker": "tanaka",
+      "text": "その{調子|ちょうし}です。{買|か}い{物|もの}も{数字|すうじ}もばっちりですね。",
+      "translation": "Begitu. Belanja dan angkanya sama-sama tepat."
+    },
+    {
+      "id": "cadangan-benar-2",
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Keranjang dan hitunganku sejalan. Hari ini dompetku tidak perlu berdoa."
+    },
+    {
+      "id": "cadangan-benar-3",
+      "outcome": "correct",
+      "speaker": "tanaka",
+      "text": "はい、ぴったりです。{今日|きょう}の{買|か}い{物|もの}は{大成功|だいせいこう}ですね。",
+      "translation": "Ya, pas sekali. Belanja hari ini berhasil besar."
+    },
+    {
+      "id": "cadangan-salah-1",
+      "outcome": "incorrect",
+      "speaker": "tanaka",
+      "text": "もう{一度|いちど}、ゆっくり{数|かぞ}えましょう。",
+      "translation": "Mari hitung sekali lagi dengan pelan."
+    },
+    {
+      "id": "cadangan-salah-2",
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Koinnya belum berpindah tangan, jadi masih ada waktu untuk memperbaiki hitungan."
+    },
+    {
+      "id": "cadangan-salah-3",
+      "outcome": "incorrect",
+      "speaker": "tanaka",
+      "text": "あら、{数字|すうじ}が{野菜|やさい}の{後|うし}ろに{隠|かく}れましたね。",
+      "translation": "Aduh, angkanya bersembunyi di balik sayur, ya."
+    }
+  ],
+  "closing": {
+    "speaker": "narator",
+    "text": "Raka pulang dengan tiga apel dan dua batang daun bawang seharga 500 yen. Dompetnya selamat, sedangkan melon 3.000 yen tetap menjadi penjaga rak."
+  },
+  "stamp": {
+    "id": "hanko-angka-harga",
+    "shape": "circle",
+    "motif": "koin",
+    "label": "おかね",
+    "inkColor": "#8A6635"
+  }
+}

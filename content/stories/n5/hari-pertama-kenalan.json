@@ -1,0 +1,241 @@
+{
+  "id": "hari-pertama-kenalan",
+  "lessonId": "n5/baru-sampai/kenalan",
+  "title": "Hari pertama, salamnya masih tidur",
+  "opening": {
+    "speaker": "narator",
+    "text": "Hari pertama Raka di kantor baru. Semalaman ia berlatih salam perkenalan, tetapi yang keluar saat melihat Misaki justru selamat tidur. Misaki menunggu jawaban Raka, dan Bu Yamada sudah menanti di kelas bahasa."
+  },
+  "reactions": [
+    {
+      "id": "q001-benar",
+      "questionIds": ["n5-kenalan-001"],
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Namaku akhirnya meluncur tanpa tersangkut. Misaki tidak perlu menebak siapa yang sedang bicara."
+    },
+    {
+      "id": "q001-salah",
+      "questionIds": ["n5-kenalan-001"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Namaku tadi nyangkut di jalan. Misaki masih menunggu kalimat perkenalan yang utuh."
+    },
+    {
+      "id": "q002-benar",
+      "questionIds": ["n5-kenalan-002"],
+      "outcome": "correct",
+      "speaker": "misaki",
+      "text": "さくらオフィスの{方|かた}ですね。となりの{花屋|はなや}へもどうぞ。",
+      "translation": "Rupanya Anda dari Sakura Office. Mampirlah juga ke toko bunga di sebelah."
+    },
+    {
+      "id": "q002-salah",
+      "questionIds": ["n5-kenalan-002"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Misaki kira kantor dan pekerjaanku dua lowongan berbeda. Aku rapikan sambungannya."
+    },
+    {
+      "id": "q003-benar",
+      "questionIds": ["n5-kenalan-003"],
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Sama-sama pegawai kantor. Akhirnya ada yang paham perjuangan mencari tombol balas ke semua."
+    },
+    {
+      "id": "q003-salah",
+      "questionIds": ["n5-kenalan-003"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Kalimatku membuat Ren dan aku seperti dua berkas yang belum disatukan. Padahal pekerjaan kami sama."
+    },
+    {
+      "id": "q004-benar",
+      "questionIds": ["n5-kenalan-004"],
+      "outcome": "correct",
+      "speaker": "yamada",
+      "text": "インドネシアから{来|き}ましたね。{遠|とお}いですね。",
+      "translation": "Anda berasal dari Indonesia, ya. Jauh, ya."
+    },
+    {
+      "id": "q004-salah",
+      "questionIds": ["n5-kenalan-004"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Asalku jadi seperti ikut pindah kantor. Aku ulangi bagian datangnya sebelum Bu Yamada membuka peta."
+    },
+    {
+      "id": "q005-benar",
+      "questionIds": ["n5-kenalan-005"],
+      "outcome": "correct",
+      "speaker": "yamada",
+      "text": "{山田|やまだ}です。よろしくお{願|ねが}いします。",
+      "translation": "Saya Yamada. Senang berkenalan denganmu."
+    },
+    {
+      "id": "q005-salah",
+      "questionIds": ["n5-kenalan-005"],
+      "outcome": "incorrect",
+      "speaker": "yamada",
+      "text": "もう{少|すこ}しやさしく{聞|き}きましょう。",
+      "translation": "Mari menanyakannya dengan lebih halus."
+    },
+    {
+      "id": "q006-benar",
+      "questionIds": ["n5-kenalan-006"],
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Tulisan namanya sekarang kebaca. Kartu namaku tidak lagi terasa seperti teka-teki berbingkai."
+    },
+    {
+      "id": "q006-salah",
+      "questionIds": ["n5-kenalan-006"],
+      "outcome": "incorrect",
+      "speaker": "misaki",
+      "text": "そのカード、もう{一度|いちど}ゆっくりお{願|ねが}いします。",
+      "translation": "Tolong baca kartu itu sekali lagi dengan pelan."
+    },
+    {
+      "id": "q007-benar",
+      "questionIds": ["n5-kenalan-007"],
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Salam dan asalku tersusun rapi. Kali ini tidak ada kata datang yang nyasar ke depan."
+    },
+    {
+      "id": "q007-salah",
+      "questionIds": ["n5-kenalan-007"],
+      "outcome": "incorrect",
+      "speaker": "misaki",
+      "text": "あの…、どこから{来|き}ましたか。",
+      "translation": "Ehm..., Anda berasal dari mana?"
+    },
+    {
+      "id": "q008-benar",
+      "questionIds": ["n5-kenalan-008"],
+      "outcome": "correct",
+      "speaker": "yamada",
+      "text": "はい、{山田|やまだ}です。ラカさん、よろしくお{願|ねが}いします。",
+      "translation": "Baik, saya Yamada. Raka, senang berkenalan denganmu."
+    },
+    {
+      "id": "q008-salah",
+      "questionIds": ["n5-kenalan-008"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Pertanyaan namanya jadi mirip susunan kotak pindahan. Bu Yamada menunggu aku menemukan pintunya."
+    },
+    {
+      "id": "q009-benar",
+      "questionIds": ["n5-kenalan-009"],
+      "outcome": "correct",
+      "speaker": "misaki",
+      "text": "こちらこそ、よろしくお{願|ねが}いします。",
+      "translation": "Sama-sama, senang berkenalan denganmu."
+    },
+    {
+      "id": "q009-salah",
+      "questionIds": ["n5-kenalan-009"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Salam penutupku meleset. Misaki belum tahu apakah aku mau kenalan atau membuka kuis berikutnya."
+    },
+    {
+      "id": "q010-benar",
+      "questionIds": ["n5-kenalan-010"],
+      "outcome": "correct",
+      "speaker": "yamada",
+      "text": "ラカさんですね。よろしくお{願|ねが}いします。",
+      "translation": "Raka, ya. Senang berkenalan denganmu."
+    },
+    {
+      "id": "q010-salah",
+      "questionIds": ["n5-kenalan-010"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Bu Yamada masih memegang pulpen di atas daftar nama. Jawabanku belum memberinya apa pun untuk ditulis."
+    },
+    {
+      "id": "q011-benar",
+      "questionIds": ["n5-kenalan-011"],
+      "outcome": "correct",
+      "speaker": "misaki",
+      "text": "こちらこそ、どうぞよろしく。あとでお{花|はな}をどうぞ。",
+      "translation": "Sama-sama, senang berkenalan denganmu. Nanti silakan ambil bunga."
+    },
+    {
+      "id": "q011-salah",
+      "questionIds": ["n5-kenalan-011"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Balasanku meleset. Misaki tetap tersenyum, tetapi pot bunganya tidak ikut berkenalan."
+    },
+    {
+      "id": "q012-benar",
+      "questionIds": ["n5-kenalan-012"],
+      "outcome": "correct",
+      "speaker": "misaki",
+      "text": "インドネシアとさくらオフィスですね。もう{忘|わす}れません。",
+      "translation": "Indonesia dan Sakura Office, ya. Saya tidak akan lupa lagi."
+    },
+    {
+      "id": "q012-salah",
+      "questionIds": ["n5-kenalan-012"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Aku mencampur data diriku dengan data Misaki. Kalau begini, besok aku bisa dianggap pegawai toko bunga dari Osaka."
+    },
+    {
+      "id": "cadangan-benar-1",
+      "outcome": "correct",
+      "speaker": "yamada",
+      "text": "その{調子|ちょうし}です。ラカさん、よくできました。",
+      "translation": "Begitu. Raka, kamu melakukannya dengan baik."
+    },
+    {
+      "id": "cadangan-benar-2",
+      "outcome": "correct",
+      "speaker": "misaki",
+      "text": "ラカさん、{上手|じょうず}ですね。お{花|はな}をひとつどうぞ。",
+      "translation": "Raka, bagus. Silakan ambil satu bunga."
+    },
+    {
+      "id": "cadangan-benar-3",
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Kenalan baru bertambah, kartu namaku masih utuh. Hari pertama yang cukup berhasil."
+    },
+    {
+      "id": "cadangan-salah-1",
+      "outcome": "incorrect",
+      "speaker": "yamada",
+      "text": "もう{一度|いちど}いきましょう。あわてなくてもいいですよ。",
+      "translation": "Mari coba sekali lagi. Tidak perlu terburu-buru."
+    },
+    {
+      "id": "cadangan-salah-2",
+      "outcome": "incorrect",
+      "speaker": "misaki",
+      "text": "ふふ、お{花|はな}も{首|くび}をかしげています。",
+      "translation": "Hehe, bunganya sampai ikut kebingungan."
+    },
+    {
+      "id": "cadangan-salah-3",
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Aku simpan dulu kartu namanya sebelum ikut malu. Besok kubalas salamnya dengan lebih siap."
+    }
+  ],
+  "closing": {
+    "speaker": "narator",
+    "text": "Raka pulang dengan kartu nama pertamanya dan setangkai bunga dari Misaki. Malam itu ia berlatih mengucapkan selamat tidur. Akhirnya salam itu dipakai pada waktu yang tepat."
+  },
+  "stamp": {
+    "id": "hanko-kenalan",
+    "shape": "circle",
+    "motif": "kartu-nama",
+    "label": "なまえ",
+    "inkColor": "#3E6F8E"
+  }
+}

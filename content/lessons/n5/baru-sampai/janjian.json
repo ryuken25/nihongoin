@@ -1,0 +1,380 @@
+{
+  "id": "n5/baru-sampai/janjian",
+  "exam": "n5",
+  "chapterId": "baru-sampai",
+  "levelId": "janjian",
+  "title": "Janjian",
+  "goal": "Bisa mengajak bertemu, menentukan hari, jam, dan tempat, serta menolak usulan dengan halus.",
+  "themes": ["umum"],
+  "prerequisites": [],
+  "conceptNames": {
+    "waktu-dan-pertemuan": "〜に会います, ごろ, dan 〜から〜まで",
+    "ajak-tawar-dan-tolak": "〜ませんか, 〜ましょう, 〜はどうですか, dan 〜はちょっと…",
+    "hari-tanpa-ni": "今日 dan あした tanpa に",
+    "ni-aimasu": "orang + に会います",
+    "jam-khusus": "よじ, しちじ, dan くじ"
+  },
+  "version": 1,
+  "status": "draft",
+  "cards": [
+    {
+      "id": "popcorn-sehari-lebih-awal",
+      "type": "dialog",
+      "title": "Popcorn datang sehari lebih awal",
+      "audioSegments": [
+        {
+          "speaker": "aoi",
+          "script": "{日曜日|にちようび}に{映画|えいが}を{見|み}ませんか。",
+          "reading": "にちようびにえいがをみませんか。"
+        },
+        {
+          "speaker": "raka",
+          "script": "いいですね。{十時|じゅうじ}ごろに{会|あ}いましょう。",
+          "reading": "いいですね。じゅうじごろにあいましょう。"
+        },
+        {
+          "speaker": "ren",
+          "script": "{駅前|えきまえ}の{映画館|えいがかん}はどうですか。",
+          "reading": "えきまえのえいがかんはどうですか。"
+        },
+        {
+          "speaker": "aoi",
+          "script": "いいですね。ラカさん、{日曜日|にちようび}ですよ。{土曜日|どようび}ではありませんよ。",
+          "reading": "いいですね。ラカさん、にちようびですよ。どようびではありませんよ。"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "aoi",
+          "text": "{日曜日|にちようび}に{映画|えいが}を{見|み}ませんか。",
+          "translation": "Mau menonton film hari Minggu?"
+        },
+        {
+          "speaker": "raka",
+          "text": "いいですね。{十時|じゅうじ}ごろに{会|あ}いましょう。",
+          "translation": "Bagus. Mari bertemu sekitar pukul sepuluh."
+        },
+        {
+          "speaker": "ren",
+          "text": "{駅前|えきまえ}の{映画館|えいがかん}はどうですか。",
+          "translation": "Bagaimana kalau di bioskop depan stasiun?"
+        },
+        {
+          "speaker": "aoi",
+          "text": "いいですね。ラカさん、{日曜日|にちようび}ですよ。{土曜日|どようび}ではありませんよ。",
+          "translation": "Bagus. Raka, hari Minggu, ya. Bukan hari Sabtu."
+        }
+      ]
+    },
+    {
+      "id": "hari-dan-jam",
+      "type": "term",
+      "title": "Sebut hari dan jam dengan tepat",
+      "note": "Pakai に setelah nama hari atau jam, seperti 日曜日に dan 十時に. 今日 dan あした tidak memakai に. ごろ berarti sekitar dan menempel setelah jam.",
+      "audioSegments": [
+        {
+          "speaker": "raka",
+          "script": "{今日|きょう}は{土曜日|どようび}です。",
+          "reading": "きょうはどようびです。"
+        },
+        {
+          "speaker": "aoi",
+          "script": "{日曜日|にちようび}に{会|あ}いましょう。",
+          "reading": "にちようびにあいましょう。"
+        },
+        {
+          "speaker": "ren",
+          "script": "{四時|よじ}ごろです。",
+          "reading": "よじごろです。"
+        }
+      ],
+      "terms": [
+        {
+          "id": "kyou",
+          "word": "{今日|きょう}",
+          "reading": "きょう",
+          "meaning": "hari ini",
+          "example": {
+            "japanese": "{今日|きょう}は{土曜日|どようび}です。",
+            "translation": "Hari ini hari Sabtu."
+          },
+          "audioSegments": [
+            {
+              "speaker": "raka",
+              "script": "{今日|きょう}。",
+              "reading": "きょう。"
+            }
+          ]
+        },
+        {
+          "id": "ashita",
+          "word": "あした",
+          "reading": "あした",
+          "meaning": "besok",
+          "example": {
+            "japanese": "あした{会|あ}いましょう。",
+            "translation": "Mari bertemu besok."
+          },
+          "audioSegments": [
+            {
+              "speaker": "raka",
+              "script": "あした。",
+              "reading": "あした。"
+            }
+          ]
+        },
+        {
+          "id": "nichiyoubi",
+          "word": "{日曜日|にちようび}",
+          "reading": "にちようび",
+          "meaning": "hari Minggu",
+          "example": {
+            "japanese": "{日曜日|にちようび}に{会|あ}います。",
+            "translation": "Saya bertemu hari Minggu."
+          },
+          "audioSegments": [
+            {
+              "speaker": "aoi",
+              "script": "{日曜日|にちようび}。",
+              "reading": "にちようび。"
+            }
+          ]
+        },
+        {
+          "id": "nanji",
+          "word": "{何時|なんじ}",
+          "reading": "なんじ",
+          "meaning": "pukul berapa",
+          "example": {
+            "japanese": "{何時|なんじ}に{会|あ}いますか。",
+            "translation": "Pukul berapa kita bertemu?"
+          },
+          "audioSegments": [
+            {
+              "speaker": "ren",
+              "script": "{何時|なんじ}。",
+              "reading": "なんじ。"
+            }
+          ]
+        },
+        {
+          "id": "goro",
+          "word": "ごろ",
+          "reading": "ごろ",
+          "meaning": "sekitar, untuk perkiraan waktu",
+          "example": {
+            "japanese": "{四時|よじ}ごろです。",
+            "translation": "Sekitar pukul empat."
+          },
+          "audioSegments": [
+            {
+              "speaker": "ren",
+              "script": "ごろ。",
+              "reading": "ごろ。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "waktu-dan-orang-yang-ditemui",
+      "type": "pattern",
+      "conceptId": "waktu-dan-pertemuan",
+      "title": "Temu orangnya, lalu kunci waktunya",
+      "pattern": "〜に{会|あ}います / 〜ごろ / 〜から〜まで",
+      "form": "orang + に会います, jam + ごろ, lalu waktu mulai + から + waktu selesai + まで",
+      "whenToUse": "Pakai に setelah orang yang kamu temui. Hari dan jam tertentu juga bisa diikuti に. Tempelkan ごろ setelah jam untuk arti sekitar. から menandai waktu mulai dan まで menandai waktu selesai.",
+      "examples": [
+        {
+          "japanese": "{日曜日|にちようび}にアオイさんに{会|あ}います。{十時|じゅうじ}ごろです。",
+          "translation": "Saya bertemu Aoi hari Minggu. Sekitar pukul sepuluh."
+        },
+        {
+          "japanese": "{映画|えいが}は{十時|じゅうじ}から{十二時|じゅうにじ}までです。",
+          "translation": "Filmnya berlangsung dari pukul sepuluh sampai pukul dua belas."
+        }
+      ],
+      "indonesianDifference": "Dalam bahasa Indonesia, kamu cukup bilang bertemu Aoi. Dalam bahasa Jepang, sebut アオイさんに会います, bukan アオイさんを会います. Untuk 今日 dan あした, langsung lanjutkan kalimat tanpa に.",
+      "audioSegments": [
+        {
+          "speaker": "raka",
+          "script": "{日曜日|にちようび}にアオイさんに{会|あ}います。",
+          "reading": "にちようびにアオイさんにあいます。"
+        },
+        {
+          "speaker": "ren",
+          "script": "{十時|じゅうじ}ごろです。",
+          "reading": "じゅうじごろです。"
+        },
+        {
+          "speaker": "aoi",
+          "script": "{映画|えいが}は{十時|じゅうじ}から{十二時|じゅうにじ}までです。",
+          "reading": "えいがはじゅうじからじゅうにじまでです。"
+        }
+      ]
+    },
+    {
+      "id": "ajak-tawar-dan-menolak",
+      "type": "pattern",
+      "conceptId": "ajak-tawar-dan-tolak",
+      "title": "Ajak dulu, tawarkan gantinya kalau tidak cocok",
+      "pattern": "〜ませんか / 〜ましょう / 〜はどうですか / 〜はちょっと…",
+      "form": "bentuk ます tanpa ます + ませんか untuk mengajak, + ましょう untuk mengajak atau menyetujui, lalu waktu atau tempat + はどうですか",
+      "whenToUse": "Pakai 〜ませんか untuk mengajak dengan sopan dan 〜ましょう untuk mengatakan mari. Tanyakan waktu atau tempat yang cocok dengan 〜はどうですか. Kalau usulannya tidak bisa, tolak halus dengan 〜はちょっと… lalu tawarkan waktu lain.",
+      "examples": [
+        {
+          "japanese": "{日曜日|にちようび}に{映画|えいが}を{見|み}ませんか。はい、{見|み}ましょう。",
+          "translation": "Mau menonton film hari Minggu? Ya, mari menonton."
+        },
+        {
+          "japanese": "{土曜日|どようび}はちょっと…。{日曜日|にちようび}の{十時|じゅうじ}はどうですか。",
+          "translation": "Hari Sabtu agak sulit. Bagaimana kalau hari Minggu pukul sepuluh?"
+        }
+      ],
+      "indonesianDifference": "〜はちょっと… memang hanya berbunyi agak sulit, tetapi dalam percakapan ini sudah cukup untuk menolak halus. Kamu tidak perlu menambahkan penolakan keras. Setelah itu, berikan hari atau jam lain dengan 〜はどうですか.",
+      "audioSegments": [
+        {
+          "speaker": "aoi",
+          "script": "{日曜日|にちようび}に{映画|えいが}を{見|み}ませんか。",
+          "reading": "にちようびにえいがをみませんか。"
+        },
+        {
+          "speaker": "raka",
+          "script": "はい、{見|み}ましょう。",
+          "reading": "はい、みましょう。"
+        },
+        {
+          "speaker": "raka",
+          "script": "{土曜日|どようび}はちょっと…。",
+          "reading": "どようびはちょっと…。"
+        },
+        {
+          "speaker": "aoi",
+          "script": "{日曜日|にちようび}の{十時|じゅうじ}はどうですか。",
+          "reading": "にちようびのじゅうじはどうですか。"
+        }
+      ]
+    },
+    {
+      "id": "jangan-geser-hari-dan-orangnya",
+      "type": "mistake",
+      "title": "Jangan geser hari dan orangnya",
+      "mistakes": [
+        {
+          "conceptIds": ["hari-tanpa-ni", "waktu-dan-pertemuan"],
+          "context": "Kamu ingin mengatakan bahwa kamu bertemu Aoi hari ini.",
+          "wrong": "{今日|きょう}にアオイさんに{会|あ}います。",
+          "reason": "今日 tidak diikuti に. Langsung katakan 今日アオイさんに会います. に tetap dipakai setelah アオイさん karena dialah yang kamu temui.",
+          "correction": "{今日|きょう}アオイさんに{会|あ}います。"
+        },
+        {
+          "conceptIds": ["ni-aimasu", "waktu-dan-pertemuan"],
+          "context": "Kamu ingin mengatakan bahwa kamu bertemu Ren hari Minggu.",
+          "wrong": "{日曜日|にちようび}にレンさんを{会|あ}います。",
+          "reason": "Orang yang ditemui memakai に sebelum 会います. Jangan memakai を seperti saat menyebut benda yang ditonton atau dimakan.",
+          "correction": "{日曜日|にちようび}にレンさんに{会|あ}います。"
+        },
+        {
+          "conceptIds": ["jam-khusus"],
+          "context": "Kamu ingin menyebut pukul empat, tujuh, dan sembilan.",
+          "wrong": "よんじ、ななじ、きゅうじです。",
+          "reason": "Tiga jam ini punya bacaan khusus. Ingat よじ, しちじ, dan くじ. Jangan menyusunnya seperti angka biasa yang ditempel ke じ.",
+          "correction": "よじ、しちじ、くじです。"
+        }
+      ],
+      "audioSegments": [
+        {
+          "speaker": "raka",
+          "script": "{今日|きょう}アオイさんに{会|あ}います。",
+          "reading": "きょうアオイさんにあいます。"
+        },
+        {
+          "speaker": "raka",
+          "script": "{日曜日|にちようび}にレンさんに{会|あ}います。",
+          "reading": "にちようびにレンさんにあいます。"
+        },
+        {
+          "speaker": "ren",
+          "script": "よじ、しちじ、くじです。",
+          "reading": "よじ、しちじ、くじです。"
+        }
+      ]
+    },
+    {
+      "id": "chat-sebelum-beli-popcorn",
+      "type": "balas-chat",
+      "title": "Tiga pesan sebelum beli popcorn",
+      "prompt": "Balas ajakan Aoi, tolak usulan Ren dengan halus, lalu tentukan tempat bertemu.",
+      "audioSegments": [
+        {
+          "speaker": "aoi",
+          "script": "{日曜日|にちようび}に{映画|えいが}を{見|み}ませんか。",
+          "reading": "にちようびにえいがをみませんか。"
+        },
+        {
+          "speaker": "ren",
+          "script": "{土曜日|どようび}の{九時|くじ}ごろに{会|あ}いませんか。{駅前|えきまえ}の{映画館|えいがかん}はどうですか。",
+          "reading": "どようびのくじごろにあいませんか。えきまえのえいがかんはどうですか。"
+        },
+        {
+          "speaker": "aoi",
+          "script": "{日曜日|にちようび}の{十時|じゅうじ}ごろですね。どこで{会|あ}いましょうか。",
+          "reading": "にちようびのじゅうじごろですね。どこであいましょうか。"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "aoi",
+          "text": "{日曜日|にちようび}に{映画|えいが}を{見|み}ませんか。",
+          "translation": "Mau menonton film hari Minggu?",
+          "choices": [
+            {
+              "id": "terima-dan-tanya-jam",
+              "text": "いいですね。{何時|なんじ}に{会|あ}いますか。",
+              "translation": "Bagus. Pukul berapa kita bertemu?"
+            },
+            {
+              "id": "terima-dan-usul-jam",
+              "text": "{見|み}ましょう。{十時|じゅうじ}ごろに{会|あ}いましょう。",
+              "translation": "Mari menonton. Mari bertemu sekitar pukul sepuluh."
+            }
+          ]
+        },
+        {
+          "speaker": "ren",
+          "text": "{土曜日|どようび}の{九時|くじ}ごろに{会|あ}いませんか。{駅前|えきまえ}の{映画館|えいがかん}はどうですか。",
+          "translation": "Mau bertemu sekitar pukul sembilan hari Sabtu? Bagaimana kalau di bioskop depan stasiun?",
+          "choices": [
+            {
+              "id": "tolak-dan-tanya-minggu",
+              "text": "{土曜日|どようび}はちょっと…。{日曜日|にちようび}の{十時|じゅうじ}ごろはどうですか。",
+              "translation": "Hari Sabtu agak sulit. Bagaimana kalau hari Minggu sekitar pukul sepuluh?"
+            },
+            {
+              "id": "tolak-dan-usul-minggu",
+              "text": "{土曜日|どようび}はちょっと…。{日曜日|にちようび}の{十時|じゅうじ}ごろに{会|あ}いましょう。",
+              "translation": "Hari Sabtu agak sulit. Mari bertemu hari Minggu sekitar pukul sepuluh."
+            }
+          ]
+        },
+        {
+          "speaker": "aoi",
+          "text": "{日曜日|にちようび}の{十時|じゅうじ}ごろですね。どこで{会|あ}いましょうか。",
+          "translation": "Hari Minggu sekitar pukul sepuluh, ya. Di mana kita akan bertemu?",
+          "choices": [
+            {
+              "id": "tetapkan-bioskop",
+              "text": "{駅前|えきまえ}の{映画館|えいがかん}で{会|あ}いましょう。",
+              "translation": "Mari bertemu di bioskop depan stasiun."
+            },
+            {
+              "id": "tawarkan-bioskop",
+              "text": "{駅前|えきまえ}の{映画館|えいがかん}はどうですか。",
+              "translation": "Bagaimana kalau di bioskop depan stasiun?"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

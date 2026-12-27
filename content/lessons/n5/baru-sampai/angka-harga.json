@@ -1,0 +1,363 @@
+{
+  "id": "n5/baru-sampai/angka-harga",
+  "exam": "n5",
+  "chapterId": "baru-sampai",
+  "levelId": "angka-harga",
+  "title": "Angka dan harga",
+  "goal": "Bisa menyebut harga sampai ribuan yen, meminta jumlah barang dengan penghitung yang umum, menanyakan total, dan mencari pilihan yang lebih murah.",
+  "themes": ["umum"],
+  "prerequisites": [],
+  "conceptNames": {
+    "kazu-kihon": "angka dasar sampai ribuan",
+    "hyaku": "ratusan dan perubahan bunyinya",
+    "sen": "ribuan dan perubahan bunyinya",
+    "en": "〜円 untuk menyebut harga",
+    "ikura": "いくらですか untuk menanyakan harga",
+    "counters": "〜つ, 〜本, dan 〜枚",
+    "counter-order": "urutan barang dan jumlah dalam permintaan",
+    "harga-total": "harga satuan, total, dan pilihan lebih murah",
+    "yon-shi": "よん, bukan し, untuk harga",
+    "sanbyaku-sanjuu": "membedakan さんびゃく dan さんじゅう"
+  },
+  "version": 1,
+  "status": "draft",
+  "cards": [
+    {
+      "id": "harga-yang-kehilangan-nol",
+      "type": "dialog",
+      "title": "Harga yang kehilangan satu nol",
+      "audioSegments": [
+        {
+          "speaker": "tanaka",
+          "script": "こんにちは。{今日|きょう}は{野菜|やさい}と{果物|くだもの}が{安|やす}いですよ。",
+          "reading": "こんにちは。きょうはやさいとくだものがやすいですよ。"
+        },
+        {
+          "speaker": "raka",
+          "script": "お{金|かね}は{千円|せんえん}だけです。りんごはいくらですか。",
+          "reading": "おかねはせんえんだけです。りんごはいくらですか。"
+        },
+        {
+          "speaker": "tanaka",
+          "script": "{今日|きょう}は{三|みっ}つ{三百円|さんびゃくえん}です。",
+          "reading": "きょうはみっつさんびゃくえんです。"
+        },
+        {
+          "speaker": "raka",
+          "script": "え、{三十円|さんじゅうえん}ですか。{安|やす}いですね。",
+          "reading": "え、さんじゅうえんですか。やすいですね。"
+        },
+        {
+          "speaker": "tanaka",
+          "script": "いえ、{三百円|さんびゃくえん}です。{三十円|さんじゅうえん}ではありません。",
+          "reading": "いえ、さんびゃくえんです。さんじゅうえんではありません。"
+        },
+        {
+          "speaker": "raka",
+          "script": "あ、{三百円|さんびゃくえん}ですね。りんごを{三|みっ}つください。",
+          "reading": "あ、さんびゃくえんですね。りんごをみっつください。"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tanaka",
+          "text": "こんにちは。{今日|きょう}は{野菜|やさい}と{果物|くだもの}が{安|やす}いですよ。",
+          "translation": "Halo. Hari ini sayur dan buah sedang murah."
+        },
+        {
+          "speaker": "raka",
+          "text": "お{金|かね}は{千円|せんえん}だけです。りんごはいくらですか。",
+          "translation": "Uang saya hanya 1.000 yen. Berapa harga apel?"
+        },
+        {
+          "speaker": "tanaka",
+          "text": "{今日|きょう}は{三|みっ}つ{三百円|さんびゃくえん}です。",
+          "translation": "Hari ini tiga apel harganya 300 yen."
+        },
+        {
+          "speaker": "raka",
+          "text": "え、{三十円|さんじゅうえん}ですか。{安|やす}いですね。",
+          "translation": "Eh, 30 yen? Murah sekali."
+        },
+        {
+          "speaker": "tanaka",
+          "text": "いえ、{三百円|さんびゃくえん}です。{三十円|さんじゅうえん}ではありません。",
+          "translation": "Bukan, 300 yen. Bukan 30 yen."
+        },
+        {
+          "speaker": "raka",
+          "text": "あ、{三百円|さんびゃくえん}ですね。りんごを{三|みっ}つください。",
+          "translation": "Ah, 300 yen. Tolong tiga apel."
+        }
+      ]
+    },
+    {
+      "id": "angka-sampai-ribuan",
+      "type": "term",
+      "title": "Angka yang berubah di tengah jalan",
+      "note": "Susun angka dari satuan terbesar. Angka 1234 dibaca せんにひゃくさんじゅうよん. Untuk harga, empat dibaca よん dan tujuh dibaca なな. Perhatikan bunyi khusus さんびゃく, ろっぴゃく, はっぴゃく, さんぜん, dan はっせん. Tambahkan えん setelah angka untuk menyebut yen.",
+      "audioSegments": [
+        {
+          "speaker": "raka",
+          "script": "{一|いち}、{二|に}、{三|さん}、{四|よん}、{五|ご}。",
+          "reading": "いち、に、さん、よん、ご。"
+        },
+        {
+          "speaker": "tanaka",
+          "script": "{六|ろく}、{七|なな}、{八|はち}、{九|きゅう}、{十|じゅう}、{百|ひゃく}、{千|せん}。",
+          "reading": "ろく、なな、はち、きゅう、じゅう、ひゃく、せん。"
+        },
+        {
+          "speaker": "raka",
+          "script": "{三百|さんびゃく}、{六百|ろっぴゃく}、{八百|はっぴゃく}、{三千|さんぜん}、{八千|はっせん}。",
+          "reading": "さんびゃく、ろっぴゃく、はっぴゃく、さんぜん、はっせん。"
+        }
+      ],
+      "terms": [
+        {
+          "id": "kazu-kihon",
+          "word": "一、二、三、四、五、六、七、八、九、十",
+          "reading": "いち、に、さん、よん、ご、ろく、なな、はち、きゅう、じゅう",
+          "meaning": "angka dasar untuk membentuk puluhan, ratusan, dan ribuan",
+          "example": {
+            "japanese": "りんごを{四|よっ}つください。",
+            "translation": "Tolong empat apel."
+          },
+          "audioSegments": [
+            {
+              "speaker": "raka",
+              "script": "{一|いち}から{十|じゅう}まで。",
+              "reading": "いちからじゅうまで。"
+            }
+          ]
+        },
+        {
+          "id": "hyaku",
+          "word": "百、三百、六百、八百",
+          "reading": "ひゃく、さんびゃく、ろっぴゃく、はっぴゃく",
+          "meaning": "ratus, tiga ratus, enam ratus, dan delapan ratus",
+          "example": {
+            "japanese": "このぶどうは{六百円|ろっぴゃくえん}です。",
+            "translation": "Anggur ini harganya 600 yen."
+          },
+          "audioSegments": [
+            {
+              "speaker": "tanaka",
+              "script": "{三百|さんびゃく}、{六百|ろっぴゃく}、{八百|はっぴゃく}。",
+              "reading": "さんびゃく、ろっぴゃく、はっぴゃく。"
+            }
+          ]
+        },
+        {
+          "id": "sen",
+          "word": "千、三千、八千",
+          "reading": "せん、さんぜん、はっせん",
+          "meaning": "seribu, tiga ribu, dan delapan ribu",
+          "example": {
+            "japanese": "このメロンは{八千円|はっせんえん}です。",
+            "translation": "Melon ini harganya 8.000 yen."
+          },
+          "audioSegments": [
+            {
+              "speaker": "tanaka",
+              "script": "{三千|さんぜん}、{八千|はっせん}。",
+              "reading": "さんぜん、はっせん。"
+            }
+          ]
+        },
+        {
+          "id": "en",
+          "word": "円",
+          "reading": "えん",
+          "meaning": "yen, diletakkan setelah angka harga",
+          "example": {
+            "japanese": "これは{八百円|はっぴゃくえん}です。",
+            "translation": "Harga ini 800 yen."
+          },
+          "audioSegments": [
+            {
+              "speaker": "tanaka",
+              "script": "{八百円|はっぴゃくえん}です。",
+              "reading": "はっぴゃくえんです。"
+            }
+          ]
+        },
+        {
+          "id": "ikura",
+          "word": "いくら",
+          "reading": "いくら",
+          "meaning": "berapa harganya",
+          "example": {
+            "japanese": "これはいくらですか。",
+            "translation": "Berapa harga ini?"
+          },
+          "audioSegments": [
+            {
+              "speaker": "raka",
+              "script": "いくらですか。",
+              "reading": "いくらですか。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jumlah-mengikuti-bentuk",
+      "type": "pattern",
+      "conceptId": "counters",
+      "title": "Jumlah barang mengikuti bentuknya",
+      "pattern": "〜つ / 〜{本|ほん} / 〜{枚|まい}",
+      "form": "barang + を + jumlah + ください",
+      "whenToUse": "Pakai つ untuk benda umum seperti apel. Untuk benda panjang seperti daun bawang, pakai 本 dengan bacaan いっぽん, にほん, さんぼん. Untuk benda tipis dan datar seperti kertas, pakai 枚 dengan bacaan いちまい, にまい, さんまい. Hafalkan つ sebagai ひとつ, ふたつ, みっつ, よっつ, いつつ, むっつ, ななつ, やっつ, ここのつ, とお.",
+      "examples": [
+        {
+          "japanese": "りんごを{三|みっ}つください。",
+          "translation": "Tolong tiga apel."
+        },
+        {
+          "japanese": "ネギを{二本|にほん}ください。",
+          "translation": "Tolong dua batang daun bawang."
+        }
+      ],
+      "indonesianDifference": "Dalam bahasa Indonesia kamu bilang tiga apel. Dalam pola permintaan ini, apelnya disebut lebih dulu, yaitu りんごをみっつください. Jangan menaruh みっつ tepat sebelum りんご.",
+      "audioSegments": [
+        {
+          "speaker": "raka",
+          "script": "りんごを{三|みっ}つください。",
+          "reading": "りんごをみっつください。"
+        },
+        {
+          "speaker": "raka",
+          "script": "ネギを{二本|にほん}ください。",
+          "reading": "ネギをにほんください。"
+        },
+        {
+          "speaker": "raka",
+          "script": "{紙|かみ}を{三枚|さんまい}ください。",
+          "reading": "かみをさんまいください。"
+        }
+      ]
+    },
+    {
+      "id": "total-dan-pilihan-murah",
+      "type": "pattern",
+      "conceptId": "harga-total",
+      "title": "Tanya harga sebelum dompet terkejut",
+      "pattern": "いくらですか / {全部|ぜんぶ}で〜{円|えん}です / もう{少|すこ}し{安|やす}いのはありますか",
+      "form": "barang + はいくらですか, lalu 全部で + harga total + 円です. Untuk mencari pilihan lain, pakai もう少し安いのはありますか.",
+      "whenToUse": "Tanyakan これはいくらですか untuk satu barang. Setelah memilih semua barang, tanyakan ぜんぶでいくらですか. Kalau uangmu pas-pasan, pakai もうすこしやすいのはありますか. Kamu juga bisa meminta penjual menunjukkan pilihan itu dengan もうすこしやすいのをみせてください.",
+      "examples": [
+        {
+          "japanese": "{全部|ぜんぶ}で{六百円|ろっぴゃくえん}です。",
+          "translation": "Totalnya 600 yen."
+        },
+        {
+          "japanese": "もう{少|すこ}し{安|やす}いのはありますか。",
+          "translation": "Apakah ada yang sedikit lebih murah?"
+        }
+      ],
+      "indonesianDifference": "Kata total bisa berdiri sendiri dalam bahasa Indonesia. Di sini 全部で disebut sebelum harga total. Pada 安いのは, kata の menunjuk barang yang lebih murah. Jangan menghilangkannya saat menanyakan pilihan barang.",
+      "audioSegments": [
+        {
+          "speaker": "raka",
+          "script": "これはいくらですか。",
+          "reading": "これはいくらですか。"
+        },
+        {
+          "speaker": "tanaka",
+          "script": "{全部|ぜんぶ}で{六百円|ろっぴゃくえん}です。",
+          "reading": "ぜんぶでろっぴゃくえんです。"
+        },
+        {
+          "speaker": "raka",
+          "script": "もう{少|すこ}し{安|やす}いのはありますか。",
+          "reading": "もうすこしやすいのはありますか。"
+        },
+        {
+          "speaker": "raka",
+          "script": "もう{少|すこ}し{安|やす}いのを{見|み}せてください。",
+          "reading": "もうすこしやすいのをみせてください。"
+        }
+      ]
+    },
+    {
+      "id": "nol-dan-urutan-yang-hilang",
+      "type": "mistake",
+      "title": "Jangan biarkan dompet salah paham",
+      "mistakes": [
+        {
+          "conceptIds": ["yon-shi", "hyaku", "sen"],
+          "context": "Kamu ingin mengatakan bahwa harga sekantong sayur adalah 400 yen.",
+          "wrong": "{四百円|しひゃくえん}です。",
+          "reason": "Untuk harga, 四 dibaca よん, bukan し. Hal yang sama berlaku untuk 四千円 yang dibaca よんせんえん.",
+          "correction": "{四百円|よんひゃくえん}です。"
+        },
+        {
+          "conceptIds": ["counter-order", "counters"],
+          "context": "Kamu ingin meminta tiga apel kepada Pak Tanaka.",
+          "wrong": "{三|みっ}つりんごをください。",
+          "reason": "Dalam pola permintaan ini, sebut barangnya lebih dulu dengan を. Jumlahnya berdiri setelah barang dan tepat sebelum ください.",
+          "correction": "りんごを{三|みっ}つください。"
+        },
+        {
+          "conceptIds": ["sanbyaku-sanjuu", "hyaku", "en"],
+          "context": "Pak Tanaka mengatakan bahwa tiga apel berharga 300 yen, tetapi kamu menangkap harga 30 yen.",
+          "wrong": "りんごは{三十円|さんじゅうえん}です。",
+          "reason": "さんじゅう berarti tiga puluh, sedangkan さんびゃく berarti tiga ratus. Dengarkan bunyi びゃく supaya satu nolnya tidak hilang.",
+          "correction": "りんごは{三百円|さんびゃくえん}です。"
+        }
+      ],
+      "audioSegments": [
+        {
+          "speaker": "raka",
+          "script": "{四百円|よんひゃくえん}です。",
+          "reading": "よんひゃくえんです。"
+        },
+        {
+          "speaker": "raka",
+          "script": "りんごを{三|みっ}つください。",
+          "reading": "りんごをみっつください。"
+        },
+        {
+          "speaker": "tanaka",
+          "script": "りんごは{三百円|さんびゃくえん}です。",
+          "reading": "りんごはさんびゃくえんです。"
+        }
+      ]
+    },
+    {
+      "id": "harga-dari-termurah",
+      "type": "urutkan",
+      "title": "Dompet memilih urutan",
+      "prompt": "Urutkan harga dari yang termurah ke yang termahal.",
+      "items": [
+        { "id": "tomat-80", "text": "Tomat 80円 (はちじゅうえん)" },
+        { "id": "apel-300", "text": "Tiga apel 300円 (さんびゃくえん)" },
+        { "id": "anggur-600", "text": "Anggur 600円 (ろっぴゃくえん)" },
+        { "id": "semangka-800", "text": "Semangka 800円 (はっぴゃくえん)" }
+      ],
+      "audioSegments": [
+        {
+          "speaker": "tanaka",
+          "script": "トマトは{八十円|はちじゅうえん}です。",
+          "reading": "トマトははちじゅうえんです。"
+        },
+        {
+          "speaker": "raka",
+          "script": "りんごは{三|みっ}つ{三百円|さんびゃくえん}です。",
+          "reading": "りんごはみっつさんびゃくえんです。"
+        },
+        {
+          "speaker": "tanaka",
+          "script": "ぶどうは{六百円|ろっぴゃくえん}です。",
+          "reading": "ぶどうはろっぴゃくえんです。"
+        },
+        {
+          "speaker": "raka",
+          "script": "すいかは{八百円|はっぴゃくえん}です。",
+          "reading": "すいかははっぴゃくえんです。"
+        }
+      ]
+    }
+  ]
+}

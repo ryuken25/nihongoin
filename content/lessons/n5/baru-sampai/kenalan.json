@@ -1,0 +1,336 @@
+{
+  "id": "n5/baru-sampai/kenalan",
+  "exam": "n5",
+  "chapterId": "baru-sampai",
+  "levelId": "kenalan",
+  "title": "Kenalan",
+  "goal": "Bisa memperkenalkan nama, asal, dan tempat kerja, menanyakan nama, serta menutup perkenalan dengan sopan.",
+  "themes": ["kerja"],
+  "prerequisites": [],
+  "conceptNames": {
+    "hajimemashite": "はじめまして",
+    "onamae-wa-nan-desu-ka": "お名前は何ですか",
+    "douzo-yoroshiku": "どうぞよろしく",
+    "wa-desu-no": "は/です dan の untuk perkenalan",
+    "mo-kara-kimashita": "も dan 〜から来ました",
+    "nama-tanpa-san": "nama sendiri tanpa さん",
+    "tanya-nama-tanpa-anata": "menanyakan nama tanpa あなた"
+  },
+  "version": 1,
+  "status": "draft",
+  "cards": [
+    {
+      "id": "salah-salam-di-pagi-hari",
+      "type": "dialog",
+      "title": "Salam yang baru bangun tidur",
+      "audioSegments": [
+        {
+          "speaker": "raka",
+          "script": "おやすみなさい。…あ、ちがいます。はじめまして。",
+          "reading": "おやすみなさい。…あ、ちがいます。はじめまして。"
+        },
+        {
+          "speaker": "misaki",
+          "script": "はじめまして。お{名前|なまえ}は{何|なん}ですか。",
+          "reading": "はじめまして。おなまえはなんですか。"
+        },
+        {
+          "speaker": "raka",
+          "script": "ラカです。インドネシアから{来|き}ました。さくらオフィスの{会社員|かいしゃいん}です。",
+          "reading": "ラカです。インドネシアからきました。さくらオフィスのかいしゃいんです。"
+        },
+        {
+          "speaker": "misaki",
+          "script": "となりの{花屋|はなや}の三崎です。どうぞよろしく。",
+          "reading": "となりのはなやのみさきです。どうぞよろしく。"
+        },
+        {
+          "speaker": "raka",
+          "script": "こちらこそ、どうぞよろしく。",
+          "reading": "こちらこそ、どうぞよろしく。"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "raka",
+          "text": "おやすみなさい。…あ、ちがいます。はじめまして。",
+          "translation": "Selamat tidur. ...Ah, salah. Perkenalkan."
+        },
+        {
+          "speaker": "misaki",
+          "text": "はじめまして。お{名前|なまえ}は{何|なん}ですか。",
+          "translation": "Perkenalkan. Siapa namamu?"
+        },
+        {
+          "speaker": "raka",
+          "text": "ラカです。インドネシアから{来|き}ました。さくらオフィスの{会社員|かいしゃいん}です。",
+          "translation": "Saya Raka. Saya berasal dari Indonesia dan bekerja di Sakura Office."
+        },
+        {
+          "speaker": "misaki",
+          "text": "となりの{花屋|はなや}の三崎です。どうぞよろしく。",
+          "translation": "Saya Misaki dari toko bunga di sebelah. Senang berkenalan denganmu."
+        },
+        {
+          "speaker": "raka",
+          "text": "こちらこそ、どうぞよろしく。",
+          "translation": "Sama-sama, senang berkenalan denganmu."
+        }
+      ]
+    },
+    {
+      "id": "tiga-salam-penting",
+      "type": "term",
+      "title": "Buka obrolan, jangan langsung tidur",
+      "note": "Pakai はじめまして saat pertama kali berkenalan. おやすみなさい berarti selamat tidur. Setelah menyebut nama, tutup dengan どうぞよろしく. Salam よろしくお{願|ねが}いします punya arti yang sama.",
+      "audioSegments": [
+        {
+          "speaker": "raka",
+          "script": "はじめまして。ラカです。",
+          "reading": "はじめまして。ラカです。"
+        },
+        {
+          "speaker": "misaki",
+          "script": "お{名前|なまえ}は{何|なん}ですか。",
+          "reading": "おなまえはなんですか。"
+        },
+        {
+          "speaker": "raka",
+          "script": "こちらこそ、どうぞよろしく。",
+          "reading": "こちらこそ、どうぞよろしく。"
+        }
+      ],
+      "terms": [
+        {
+          "id": "hajimemashite",
+          "word": "はじめまして",
+          "reading": "はじめまして",
+          "meaning": "salam saat pertama kali berkenalan",
+          "example": {
+            "japanese": "はじめまして。ラカです。",
+            "translation": "Perkenalkan, saya Raka."
+          },
+          "audioSegments": [
+            {
+              "speaker": "raka",
+              "script": "はじめまして。",
+              "reading": "はじめまして。"
+            }
+          ]
+        },
+        {
+          "id": "onamae-wa-nan-desu-ka",
+          "word": "お{名前|なまえ}は{何|なん}ですか",
+          "reading": "おなまえはなんですか",
+          "meaning": "siapa namamu, dengan sopan",
+          "example": {
+            "japanese": "お{名前|なまえ}は{何|なん}ですか。",
+            "translation": "Siapa namamu?"
+          },
+          "audioSegments": [
+            {
+              "speaker": "misaki",
+              "script": "お{名前|なまえ}は{何|なん}ですか。",
+              "reading": "おなまえはなんですか。"
+            }
+          ]
+        },
+        {
+          "id": "douzo-yoroshiku",
+          "word": "どうぞよろしく",
+          "reading": "どうぞよろしく",
+          "meaning": "penutup perkenalan yang sopan",
+          "example": {
+            "japanese": "こちらこそ、どうぞよろしく。",
+            "translation": "Sama-sama, senang berkenalan denganmu."
+          },
+          "audioSegments": [
+            {
+              "speaker": "raka",
+              "script": "どうぞよろしく。",
+              "reading": "どうぞよろしく。"
+            },
+            {
+              "speaker": "misaki",
+              "script": "よろしくお{願|ねが}いします。",
+              "reading": "よろしくおねがいします。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nama-asal-dan-tempat-kerja",
+      "type": "pattern",
+      "conceptId": "wa-desu-no",
+      "title": "Sebut nama dan tempatmu",
+      "pattern": "AはBです / AのB",
+      "form": "diri sendiri + は + nama atau keterangan + です, lalu tempat + の + orang atau pekerjaan",
+      "whenToUse": "Pakai わたしはラカです untuk menyebut nama. の menghubungkan tempat dengan orang atau pekerjaan, seperti インドネシアのラカです dan さくらオフィスの{会社員|かいしゃいん}です.",
+      "examples": [
+        {
+          "japanese": "わたしはラカです。",
+          "translation": "Saya Raka."
+        },
+        {
+          "japanese": "わたしはさくらオフィスの{会社員|かいしゃいん}です。",
+          "translation": "Saya pegawai kantor di Sakura Office."
+        }
+      ],
+      "indonesianDifference": "Dalam pola ini, の mirip kata dari. インドネシアのラカ berarti Raka dari Indonesia. さくらオフィスの{会社員|かいしゃいん} berarti pegawai kantor di Sakura Office. Tempatnya disebut lebih dulu.",
+      "audioSegments": [
+        {
+          "speaker": "raka",
+          "script": "わたしはラカです。",
+          "reading": "わたしはラカです。"
+        },
+        {
+          "speaker": "raka",
+          "script": "わたしはさくらオフィスの{会社員|かいしゃいん}です。",
+          "reading": "わたしはさくらオフィスのかいしゃいんです。"
+        }
+      ]
+    },
+    {
+      "id": "juga-dan-asal",
+      "type": "pattern",
+      "conceptId": "mo-kara-kimashita",
+      "title": "Ikut sama dan ceritakan asalmu",
+      "pattern": "〜も / 〜から来ました",
+      "form": "orang atau hal + も untuk arti juga, lalu tempat asal + から来ました",
+      "whenToUse": "Pakai も kalau orang berikutnya punya keterangan yang sama. Pakai 〜から来ました untuk menyebut asal. Kalau ditanya どこから{来|き}ましたか, jawab dengan tempat asalmu sebelum から来ました.",
+      "examples": [
+        {
+          "japanese": "レンさんも{会社員|かいしゃいん}です。",
+          "translation": "Ren juga pegawai kantor."
+        },
+        {
+          "japanese": "わたしはインドネシアから{来|き}ました。",
+          "translation": "Saya berasal dari Indonesia."
+        }
+      ],
+      "indonesianDifference": "Dalam bahasa Indonesia, kata juga bisa berpindah posisi. Di sini, も menggantikan は setelah orang yang punya keterangan sama. Untuk asal, tempatnya berdiri sebelum から来ました, bukan sesudahnya.",
+      "audioSegments": [
+        {
+          "speaker": "raka",
+          "script": "レンさんも{会社員|かいしゃいん}です。",
+          "reading": "レンさんもかいしゃいんです。"
+        },
+        {
+          "speaker": "raka",
+          "script": "わたしはインドネシアから{来|き}ました。",
+          "reading": "わたしはインドネシアからきました。"
+        }
+      ]
+    },
+    {
+      "id": "nama-bukan-gelar",
+      "type": "mistake",
+      "title": "Nama sendiri tidak perlu gelar",
+      "mistakes": [
+        {
+          "conceptIds": ["nama-tanpa-san", "wa-desu-no"],
+          "context": "Kamu sedang memperkenalkan namamu sendiri kepada Misaki.",
+          "wrong": "わたしはラカさんです。",
+          "reason": "さん dipakai untuk nama orang lain, bukan namamu sendiri. Cukup sebut ラカです.",
+          "correction": "わたしはラカです。"
+        },
+        {
+          "conceptIds": ["tanya-nama-tanpa-anata", "onamae-wa-nan-desu-ka"],
+          "context": "Kamu baru bertemu Bu Yamada dan ingin menanyakan namanya.",
+          "wrong": "あなたの{名前|なまえ}は{何|なん}ですか。",
+          "reason": "あなた bisa terasa terlalu langsung kepada orang yang baru dikenal. Gunakan お名前は何ですか tanpa あなた.",
+          "correction": "お{名前|なまえ}は{何|なん}ですか。"
+        }
+      ],
+      "audioSegments": [
+        {
+          "speaker": "raka",
+          "script": "わたしはラカです。",
+          "reading": "わたしはラカです。"
+        },
+        {
+          "speaker": "raka",
+          "script": "お{名前|なまえ}は{何|なん}ですか。",
+          "reading": "おなまえはなんですか。"
+        }
+      ]
+    },
+    {
+      "id": "grup-kantor-hari-pertama",
+      "type": "balas-chat",
+      "title": "Masuk grup kantor",
+      "prompt": "Di grup kantor, sapa Bu Yamada, jawab Misaki, lalu tutup obrolan dengan Ren.",
+      "audioSegments": [
+        {
+          "speaker": "yamada",
+          "script": "はじめまして。{山田|やまだ}です。お{名前|なまえ}は{何|なん}ですか。",
+          "reading": "はじめまして。やまだです。おなまえはなんですか。"
+        },
+        {
+          "speaker": "misaki",
+          "script": "ラカさんはどこから{来|き}ましたか。",
+          "reading": "ラカさんはどこからきましたか。"
+        },
+        {
+          "speaker": "ren",
+          "script": "さくらオフィスの{会社員|かいしゃいん}ですね。どうぞよろしく。",
+          "reading": "さくらオフィスのかいしゃいんですね。どうぞよろしく。"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "yamada",
+          "text": "はじめまして。{山田|やまだ}です。お{名前|なまえ}は{何|なん}ですか。",
+          "translation": "Perkenalkan, saya Yamada. Siapa namamu?",
+          "choices": [
+            {
+              "id": "salam-dan-nama",
+              "text": "はじめまして。ラカです。",
+              "translation": "Perkenalkan, saya Raka."
+            },
+            {
+              "id": "salam-dan-diri",
+              "text": "はじめまして。わたしはラカです。",
+              "translation": "Perkenalkan, saya Raka."
+            }
+          ]
+        },
+        {
+          "speaker": "misaki",
+          "text": "ラカさんはどこから{来|き}ましたか。",
+          "translation": "Raka berasal dari mana?",
+          "choices": [
+            {
+              "id": "asal-singkat",
+              "text": "インドネシアから{来|き}ました。",
+              "translation": "Saya berasal dari Indonesia."
+            },
+            {
+              "id": "asal-lengkap",
+              "text": "わたしはインドネシアから{来|き}ました。",
+              "translation": "Saya berasal dari Indonesia."
+            }
+          ]
+        },
+        {
+          "speaker": "ren",
+          "text": "さくらオフィスの{会社員|かいしゃいん}ですね。どうぞよろしく。",
+          "translation": "Kamu pegawai Sakura Office, ya. Senang berkenalan denganmu.",
+          "choices": [
+            {
+              "id": "balas-salam",
+              "text": "こちらこそ、どうぞよろしく。",
+              "translation": "Sama-sama, senang berkenalan denganmu."
+            },
+            {
+              "id": "nama-dan-salam",
+              "text": "ラカです。どうぞよろしく。",
+              "translation": "Saya Raka. Senang berkenalan denganmu."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

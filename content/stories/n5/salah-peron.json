@@ -1,0 +1,240 @@
+{
+  "id": "salah-peron",
+  "lessonId": "n5/baru-sampai/naik-kereta",
+  "title": "Salah peron",
+  "opening": {
+    "speaker": "narator",
+    "text": "Raka mau ke rumah Ren dekat Stasiun Higashikawa. Ia menemukan kereta yang benar, tetapi naik ke arah Nishikawa. Dari telepon, Ren mendengar pengumuman yang tidak ia harapkan."
+  },
+  "reactions": [
+    {
+      "id": "q001-benar",
+      "questionIds": ["n5-naik-kereta-001"],
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Tujuanku akhirnya jelas. Ren boleh berhenti menunggu tamu yang tersesat di dalam kalimat sendiri."
+    },
+    {
+      "id": "q001-salah",
+      "questionIds": ["n5-naik-kereta-001"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Kalimatku tadi membuat rumah Ren terdengar seperti kendaraan. Untung Ren belum memasang roda di pintu."
+    },
+    {
+      "id": "q002-benar",
+      "questionIds": ["n5-naik-kereta-002"],
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Ucapanku cocok. Ren tahu aku datang dengan kereta, bukan berjalan sambil membawa rel."
+    },
+    {
+      "id": "q002-salah",
+      "questionIds": ["n5-naik-kereta-002"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Ren menunggu di rumah, bukan di ujung kalimatku. Aku keliru menyebut alat perjalanannya."
+    },
+    {
+      "id": "q003-benar",
+      "questionIds": ["n5-naik-kereta-003"],
+      "outcome": "correct",
+      "speaker": "stasiun",
+      "text": "その{電車|でんしゃ}です。{乗|の}ってください。",
+      "translation": "Kereta itu. Silakan naik."
+    },
+    {
+      "id": "q003-salah",
+      "questionIds": ["n5-naik-kereta-003"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Aku salah menyebut cara naiknya. Petugas menunjuk pintu sebelum aku mengucapkan selamat tinggal pada peron."
+    },
+    {
+      "id": "q004-benar",
+      "questionIds": ["n5-naik-kereta-004"],
+      "outcome": "correct",
+      "speaker": "stasiun",
+      "text": "{東川駅|ひがしかわえき}で{降|お}りてください。",
+      "translation": "Silakan turun di Stasiun Higashikawa."
+    },
+    {
+      "id": "q004-salah",
+      "questionIds": ["n5-naik-kereta-004"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Aku hampir memperlakukan stasiun seperti pintu yang bisa dilangkahi. Turunnya tetap butuh tempat yang tepat."
+    },
+    {
+      "id": "q005-benar",
+      "questionIds": ["n5-naik-kereta-005"],
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Nomor peron ketemu. Sekarang tinggal kakiku yang jangan salah belok."
+    },
+    {
+      "id": "q005-salah",
+      "questionIds": ["n5-naik-kereta-005"],
+      "outcome": "incorrect",
+      "speaker": "stasiun",
+      "text": "もう{一度|いちど}、{番線|ばんせん}を{見|み}ましょう。",
+      "translation": "Mari lihat nomor peronnya sekali lagi."
+    },
+    {
+      "id": "q006-benar",
+      "questionIds": ["n5-naik-kereta-006"],
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Tulisan kereta terbaca jelas. Sayangnya, arah keretanya masih punya rencana sendiri."
+    },
+    {
+      "id": "q006-salah",
+      "questionIds": ["n5-naik-kereta-006"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Aku salah membaca tulisan di tiket. Ren bertanya apakah aku berencana datang dengan peron."
+    },
+    {
+      "id": "q007-benar",
+      "questionIds": ["n5-naik-kereta-007"],
+      "outcome": "correct",
+      "speaker": "ren",
+      "text": "{東京駅|とうきょうえき}から{東川駅|ひがしかわえき}まで、{十分|じゅっぷん}ぐらいです。",
+      "translation": "Dari Stasiun Tokyo ke Stasiun Higashikawa sekitar sepuluh menit."
+    },
+    {
+      "id": "q007-salah",
+      "questionIds": ["n5-naik-kereta-007"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Rutenya kususun seperti kereta masuk dari belakang. Ren memintaku berhenti membuat perjalanan pulang sebelum berangkat."
+    },
+    {
+      "id": "q008-benar",
+      "questionIds": ["n5-naik-kereta-008"],
+      "outcome": "correct",
+      "speaker": "stasiun",
+      "text": "まもなく{東川|ひがしかわ}です。{次|つぎ}で{降|お}りてください。",
+      "translation": "Sebentar lagi Higashikawa. Silakan turun di pemberhentian berikutnya."
+    },
+    {
+      "id": "q008-salah",
+      "questionIds": ["n5-naik-kereta-008"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Susunanku membuat pengumuman datang setelah aku turun. Keretanya tidak mau ikut berimajinasi."
+    },
+    {
+      "id": "q009-benar",
+      "questionIds": ["n5-naik-kereta-009"],
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Dua kalimat, satu stasiun berikutnya. Aku paham sebelum pengumuman selesai."
+    },
+    {
+      "id": "q009-salah",
+      "questionIds": ["n5-naik-kereta-009"],
+      "outcome": "incorrect",
+      "speaker": "ren",
+      "text": "ラカさん、{次|つぎ}は{西川|にしかわ}ですよ。{反対|はんたい}です。",
+      "translation": "Raka, berikutnya Nishikawa. Itu arah sebaliknya."
+    },
+    {
+      "id": "q010-benar",
+      "questionIds": ["n5-naik-kereta-010"],
+      "outcome": "correct",
+      "speaker": "stasiun",
+      "text": "{二番線|にばんせん}です。{東川|ひがしかわ}へ{行|い}ってください。",
+      "translation": "Peron dua. Silakan pergi ke Higashikawa."
+    },
+    {
+      "id": "q010-salah",
+      "questionIds": ["n5-naik-kereta-010"],
+      "outcome": "incorrect",
+      "speaker": "ren",
+      "text": "ラカさん、ここは{三番線|さんばんせん}ですよ。{私|わたし}の{家|いえ}は{反対|はんたい}です。",
+      "translation": "Raka, ini peron tiga. Rumah saya di arah sebaliknya."
+    },
+    {
+      "id": "q011-benar",
+      "questionIds": ["n5-naik-kereta-011"],
+      "outcome": "correct",
+      "speaker": "ren",
+      "text": "{十分|じゅっぷん}ぐらいです。{今|いま}お{茶|ちゃ}を{入|い}れます。",
+      "translation": "Sekitar sepuluh menit. Saya buatkan teh sekarang."
+    },
+    {
+      "id": "q011-salah",
+      "questionIds": ["n5-naik-kereta-011"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Jawabanku tadi tidak membantu Ren menyiapkan teh. Ia masih menunggu kabar soal waktu, bukan nomor peron."
+    },
+    {
+      "id": "q012-benar",
+      "questionIds": ["n5-naik-kereta-012"],
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Peron dan tempat turun cocok. Ren boleh mulai memanaskan teh tanpa rasa waswas."
+    },
+    {
+      "id": "q012-salah",
+      "questionIds": ["n5-naik-kereta-012"],
+      "outcome": "incorrect",
+      "speaker": "stasiun",
+      "text": "{東川|ひがしかわ}ではありません。{次|つぎ}は{西川|にしかわ}です。",
+      "translation": "Bukan Higashikawa. Berikutnya Nishikawa."
+    },
+    {
+      "id": "cadangan-benar-1",
+      "outcome": "correct",
+      "speaker": "ren",
+      "text": "それで{大丈夫|だいじょうぶ}です。{駅|えき}の{前|まえ}で{待|ま}っています。",
+      "translation": "Itu sudah tepat. Saya tunggu di depan stasiun."
+    },
+    {
+      "id": "cadangan-benar-2",
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Kereta bergerak, arahku kali ini juga. Rasanya seperti menang tanpa perlu sprint di peron."
+    },
+    {
+      "id": "cadangan-benar-3",
+      "outcome": "correct",
+      "speaker": "stasiun",
+      "text": "その{電車|でんしゃ}は{東川|ひがしかわ}へ{行|い}きます。どうぞ。",
+      "translation": "Kereta itu menuju Higashikawa. Silakan."
+    },
+    {
+      "id": "cadangan-salah-1",
+      "outcome": "incorrect",
+      "speaker": "ren",
+      "text": "ラカさん、{今|いま}のは{反対|はんたい}です。{家|いえ}が{遠|とお}くなりますよ。",
+      "translation": "Raka, yang tadi arah sebaliknya. Rumahku jadi makin jauh."
+    },
+    {
+      "id": "cadangan-salah-2",
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Peronnya kelihatan dekat, ternyata rumah Ren yang makin jauh. Aku baca petunjuknya sekali lagi."
+    },
+    {
+      "id": "cadangan-salah-3",
+      "outcome": "incorrect",
+      "speaker": "stasiun",
+      "text": "{次|つぎ}の{電車|でんしゃ}を{待|ま}ちましょう。{今度|こんど}は{番線|ばんせん}を{見|み}てください。",
+      "translation": "Mari tunggu kereta berikutnya. Kali ini perhatikan nomor peronnya."
+    }
+  ],
+  "closing": {
+    "speaker": "narator",
+    "text": "Raka turun di Nishikawa, pindah ke kereta arah Higashikawa, dan akhirnya sampai di rumah Ren. Tehnya masih hangat. Peta saku Raka tetap terlipat rapi, bangga karena tidak pernah diminta bekerja."
+  },
+  "stamp": {
+    "id": "hanko-naik-kereta",
+    "shape": "circle",
+    "motif": "kereta",
+    "label": "でんしゃ",
+    "inkColor": "#35647C"
+  }
+}

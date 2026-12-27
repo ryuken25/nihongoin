@@ -1,0 +1,292 @@
+{
+  "id": "n5/baru-sampai/naik-kereta",
+  "exam": "n5",
+  "chapterId": "baru-sampai",
+  "levelId": "naik-kereta",
+  "title": "Naik kereta",
+  "goal": "Bisa menyebut tujuan dan alat perjalanan, menanyakan peron dan lama perjalanan, serta memahami kapan naik dan turun kereta.",
+  "themes": ["stasiun"],
+  "prerequisites": [],
+  "conceptNames": {
+    "tujuan-dan-alat": "〜へ/に行きます dan で untuk alat",
+    "rute-dan-peron": "〜から〜まで, 何番線ですか, dan どのぐらいかかりますか",
+    "naik-turun": "〜に乗ります, 〜で降ります, dan 次は〜です",
+    "de-kendaraan": "電車で行きます",
+    "ni-norimasu": "電車に乗ります",
+    "de-orimasu": "駅で降ります"
+  },
+  "version": 1,
+  "status": "draft",
+  "cards": [
+    {
+      "id": "peron-tiga-hampir-menang",
+      "type": "dialog",
+      "title": "Peron tiga hampir menang",
+      "audioSegments": [
+        {
+          "speaker": "stasiun",
+          "script": "まもなく、{三番線|さんばんせん}に{電車|でんしゃ}が{来|き}ます。{次|つぎ}は{西川|にしかわ}です。",
+          "reading": "まもなく、さんばんせんにでんしゃがきます。つぎはにしかわです。"
+        },
+        {
+          "speaker": "raka",
+          "script": "すみません、{東川駅|ひがしかわえき}へ{行|い}きます。{何番線|なんばんせん}ですか。",
+          "reading": "すみません、ひがしかわえきへいきます。なんばんせんですか。"
+        },
+        {
+          "speaker": "stasiun",
+          "script": "{東川駅|ひがしかわえき}は{二番線|にばんせん}です。{三番線|さんばんせん}は{反対|はんたい}ですよ。",
+          "reading": "ひがしかわえきはにばんせんです。さんばんせんははんたいですよ。"
+        },
+        {
+          "speaker": "raka",
+          "script": "あ、{反対|はんたい}ですね。ありがとうございます。{気|き}をつけます。",
+          "reading": "あ、はんたいですね。ありがとうございます。きをつけます。"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "stasiun",
+          "text": "まもなく、{三番線|さんばんせん}に{電車|でんしゃ}が{来|き}ます。{次|つぎ}は{西川|にしかわ}です。",
+          "translation": "Sebentar lagi kereta tiba di peron tiga. Berikutnya Nishikawa."
+        },
+        {
+          "speaker": "raka",
+          "text": "すみません、{東川駅|ひがしかわえき}へ{行|い}きます。{何番線|なんばんせん}ですか。",
+          "translation": "Permisi, saya mau ke Stasiun Higashikawa. Di peron berapa?"
+        },
+        {
+          "speaker": "stasiun",
+          "text": "{東川駅|ひがしかわえき}は{二番線|にばんせん}です。{三番線|さんばんせん}は{反対|はんたい}ですよ。",
+          "translation": "Untuk Stasiun Higashikawa di peron dua. Peron tiga arah sebaliknya."
+        },
+        {
+          "speaker": "raka",
+          "text": "あ、{反対|はんたい}ですね。ありがとうございます。{気|き}をつけます。",
+          "translation": "Ah, arah sebaliknya, ya. Terima kasih. Saya akan lebih hati-hati."
+        }
+      ]
+    },
+    {
+      "id": "tujuan-bukan-kendaraan",
+      "type": "pattern",
+      "conceptId": "tujuan-dan-alat",
+      "title": "Tujuan dan kendaraan punya tugas berbeda",
+      "pattern": "〜へ / 〜に{行|い}きます / {電車|でんしゃ}で{行|い}きます",
+      "form": "tempat tujuan + へ atau に + 行きます, lalu alat + で + 行きます",
+      "whenToUse": "Pakai へ atau に setelah tempat tujuan. Keduanya bisa dipakai untuk mengatakan ke mana kamu pergi. Kalau menyebut alat perjalanannya, letakkan で setelah 電車 atau alat lain.",
+      "examples": [
+        {
+          "japanese": "レンさんの{家|いえ}へ{行|い}きます。",
+          "translation": "Saya pergi ke rumah Ren."
+        },
+        {
+          "japanese": "{東川駅|ひがしかわえき}に{電車|でんしゃ}で{行|い}きます。",
+          "translation": "Saya pergi ke Stasiun Higashikawa dengan kereta."
+        }
+      ],
+      "indonesianDifference": "Dalam bahasa Indonesia, naik kereta dan pergi dengan kereta terasa mirip. Untuk 行きます, kereta adalah alat sehingga memakai で. Jangan memakai 電車に行きます. Bentuk 電車に baru cocok dengan 乗ります.",
+      "audioSegments": [
+        {
+          "speaker": "raka",
+          "script": "レンさんの{家|いえ}へ{行|い}きます。",
+          "reading": "レンさんのいえへいきます。"
+        },
+        {
+          "speaker": "raka",
+          "script": "{東川駅|ひがしかわえき}に{行|い}きます。",
+          "reading": "ひがしかわえきにいきます。"
+        },
+        {
+          "speaker": "raka",
+          "script": "{電車|でんしゃ}で{行|い}きます。",
+          "reading": "でんしゃでいきます。"
+        }
+      ]
+    },
+    {
+      "id": "rute-peron-dan-waktu",
+      "type": "pattern",
+      "conceptId": "rute-dan-peron",
+      "title": "Tanya rute, peron, dan waktu sebelum pintu menutup",
+      "pattern": "〜から〜まで / {何番線|なんばんせん}ですか / どのぐらいかかりますか",
+      "form": "titik awal + から + tujuan + まで. Tanyakan peron dengan 何番線ですか dan lama perjalanan dengan どのぐらいかかりますか.",
+      "whenToUse": "Pakai から untuk tempat berangkat dan まで untuk batas tujuan. Setelah menyebut tujuan, kamu bisa bertanya 何番線ですか untuk mencari peron. Pakai どのぐらいかかりますか untuk menanyakan lama perjalanan.",
+      "examples": [
+        {
+          "japanese": "{東京駅|とうきょうえき}から{東川駅|ひがしかわえき}まで{電車|でんしゃ}で{行|い}きます。",
+          "translation": "Saya pergi dari Stasiun Tokyo ke Stasiun Higashikawa dengan kereta."
+        },
+        {
+          "japanese": "{東川駅|ひがしかわえき}までどのぐらいかかりますか。",
+          "translation": "Berapa lama sampai Stasiun Higashikawa?"
+        }
+      ],
+      "indonesianDifference": "Dalam bahasa Indonesia, kamu bisa cukup bertanya ke Higashikawa berapa lama. Dalam bahasa Jepang, sebut tujuannya sebelum まで atau sebelum どのぐらいかかりますか. 何番線ですか menanyakan nomor peron, bukan lama perjalanan.",
+      "audioSegments": [
+        {
+          "speaker": "raka",
+          "script": "{東京駅|とうきょうえき}から{東川駅|ひがしかわえき}まで{電車|でんしゃ}で{行|い}きます。",
+          "reading": "とうきょうえきからひがしかわえきまででんしゃでいきます。"
+        },
+        {
+          "speaker": "raka",
+          "script": "{東川駅|ひがしかわえき}へ{行|い}きます。{何番線|なんばんせん}ですか。",
+          "reading": "ひがしかわえきへいきます。なんばんせんですか。"
+        },
+        {
+          "speaker": "raka",
+          "script": "{東川駅|ひがしかわえき}までどのぐらいかかりますか。",
+          "reading": "ひがしかわえきまでどのぐらいかかりますか。"
+        },
+        {
+          "speaker": "stasiun",
+          "script": "{十分|じゅっぷん}ぐらいです。",
+          "reading": "じゅっぷんぐらいです。"
+        }
+      ]
+    },
+    {
+      "id": "naik-dengan-ni-turun-dengan-de",
+      "type": "pattern",
+      "conceptId": "naik-turun",
+      "title": "Naik dengan に, turun di tempat dengan で",
+      "pattern": "〜に{乗|の}ります / 〜で{降|お}ります / {次|つぎ}は〜です",
+      "form": "kendaraan + に乗ります, tempat turun + で降ります, lalu 次は + tempat berikutnya + です",
+      "whenToUse": "Pakai 〜に乗ります untuk kendaraan yang kamu naiki dan 〜で降ります untuk tempat kamu turun. 次は〜です memberi tahu tempat berikutnya. Kamu juga bisa mengatakan 次の駅は〜です dengan arti yang sama.",
+      "examples": [
+        {
+          "japanese": "{二番線|にばんせん}の{電車|でんしゃ}に{乗|の}ります。{東川駅|ひがしかわえき}で{降|お}ります。",
+          "translation": "Saya naik kereta di peron dua dan turun di Stasiun Higashikawa."
+        },
+        {
+          "japanese": "{次|つぎ}は{東川|ひがしかわ}です。",
+          "translation": "Berikutnya Higashikawa."
+        }
+      ],
+      "indonesianDifference": "Kata naik dalam bahasa Indonesia tidak memberi petunjuk tentang に. Ingat pasangannya sebagai 電車に乗ります. Untuk tempat turun, gunakan で seperti pada 東川駅で降ります. Jangan memakai を setelah nama stasiun.",
+      "audioSegments": [
+        {
+          "speaker": "raka",
+          "script": "{二番線|にばんせん}の{電車|でんしゃ}に{乗|の}ります。",
+          "reading": "にばんせんのでんしゃにのります。"
+        },
+        {
+          "speaker": "raka",
+          "script": "{東川駅|ひがしかわえき}で{降|お}ります。",
+          "reading": "ひがしかわえきでおります。"
+        },
+        {
+          "speaker": "stasiun",
+          "script": "{次|つぎ}は{東川|ひがしかわ}です。",
+          "reading": "つぎはひがしかわです。"
+        },
+        {
+          "speaker": "stasiun",
+          "script": "{次|つぎ}の{駅|えき}は{東川|ひがしかわ}です。",
+          "reading": "つぎのえきはひがしかわです。"
+        }
+      ]
+    },
+    {
+      "id": "jangan-tertukar-di-pintu",
+      "type": "mistake",
+      "title": "Jangan tertukar di pintu kereta",
+      "mistakes": [
+        {
+          "conceptIds": ["de-kendaraan", "tujuan-dan-alat"],
+          "context": "Kamu ingin memberi tahu Ren bahwa kamu pergi dengan kereta.",
+          "wrong": "{電車|でんしゃ}に{行|い}きます。",
+          "reason": "Kali ini kereta adalah alat perjalananmu. Pakai で setelah 電車. に baru dipakai pada 電車に乗ります saat kamu naik kendaraannya.",
+          "correction": "{電車|でんしゃ}で{行|い}きます。"
+        },
+        {
+          "conceptIds": ["ni-norimasu", "naik-turun"],
+          "context": "Kamu akan naik kereta yang berhenti di peron dua.",
+          "wrong": "{電車|でんしゃ}で{乗|の}ります。",
+          "reason": "Untuk kendaraan yang kamu naiki, pakai に sebelum 乗ります. で dipakai pada 電車で行きます ketika kereta menjadi alat perjalanan.",
+          "correction": "{電車|でんしゃ}に{乗|の}ります。"
+        },
+        {
+          "conceptIds": ["de-orimasu", "naik-turun"],
+          "context": "Kamu akan turun di Stasiun Higashikawa.",
+          "wrong": "{東川駅|ひがしかわえき}を{降|お}ります。",
+          "reason": "Yang kamu sebut adalah stasiun tempat turun, jadi pakai で. Pada pola ini, jangan menaruh を antara nama stasiun dan 降ります.",
+          "correction": "{東川駅|ひがしかわえき}で{降|お}ります。"
+        }
+      ],
+      "audioSegments": [
+        {
+          "speaker": "raka",
+          "script": "{電車|でんしゃ}で{行|い}きます。",
+          "reading": "でんしゃでいきます。"
+        },
+        {
+          "speaker": "raka",
+          "script": "{電車|でんしゃ}に{乗|の}ります。",
+          "reading": "でんしゃにのります。"
+        },
+        {
+          "speaker": "raka",
+          "script": "{東川駅|ひがしかわえき}で{降|お}ります。",
+          "reading": "ひがしかわえきでおります。"
+        }
+      ]
+    },
+    {
+      "id": "langkah-sebelum-pintu-tertutup",
+      "type": "urutkan",
+      "title": "Dari bertanya sampai turun",
+      "prompt": "Urutkan langkah Raka dari mencari peron sampai turun di stasiun tujuan.",
+      "items": [
+        {
+          "id": "tanya-peron",
+          "text": "Bertanya kepada petugas, 「{東川駅|ひがしかわえき}へ{行|い}きます。{何番線|なんばんせん}ですか。」"
+        },
+        {
+          "id": "tanya-waktu",
+          "text": "Menanyakan lama perjalanan, 「{東川駅|ひがしかわえき}までどのぐらいかかりますか。」"
+        },
+        {
+          "id": "naik-peron-dua",
+          "text": "Naik di peron dua, 「{電車|でんしゃ}に{乗|の}ります。」"
+        },
+        {
+          "id": "dengar-tujuan",
+          "text": "Mendengar pengumuman, 「{次|つぎ}は{東川|ひがしかわ}です。」"
+        },
+        {
+          "id": "turun-di-higashikawa",
+          "text": "Turun di tujuan, 「{東川駅|ひがしかわえき}で{降|お}ります。」"
+        }
+      ],
+      "audioSegments": [
+        {
+          "speaker": "raka",
+          "script": "{東川駅|ひがしかわえき}へ{行|い}きます。{何番線|なんばんせん}ですか。",
+          "reading": "ひがしかわえきへいきます。なんばんせんですか。"
+        },
+        {
+          "speaker": "raka",
+          "script": "{東川駅|ひがしかわえき}までどのぐらいかかりますか。",
+          "reading": "ひがしかわえきまでどのぐらいかかりますか。"
+        },
+        {
+          "speaker": "raka",
+          "script": "{電車|でんしゃ}に{乗|の}ります。",
+          "reading": "でんしゃにのります。"
+        },
+        {
+          "speaker": "stasiun",
+          "script": "{次|つぎ}は{東川|ひがしかわ}です。",
+          "reading": "つぎはひがしかわです。"
+        },
+        {
+          "speaker": "raka",
+          "script": "{東川駅|ひがしかわえき}で{降|お}ります。",
+          "reading": "ひがしかわえきでおります。"
+        }
+      ]
+    }
+  ]
+}

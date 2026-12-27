@@ -1,0 +1,842 @@
+[
+  {
+    "id": "n5-kenalan-001",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 201,
+    "prompt": "はじめまして。わたし ＿＿＿ ラカです。",
+    "choices": [
+      {
+        "text": "の"
+      },
+      {
+        "text": "は"
+      },
+      {
+        "text": "を"
+      },
+      {
+        "text": "から"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Perkenalkan, saya Raka.",
+    "explanation": "Kamu sedang memperkenalkan dirimu. Pakai は setelah わたし, jadi kalimatnya わたしはラカです.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "の menghubungkan tempat dan keterangan, seperti インドネシアのラカ. Di sini kamu perlu は setelah わたし."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "を tidak dipakai antara わたし dan ラカです. Kalimat perkenalan ini perlu は."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "から dipakai dalam インドネシアから来ました untuk menyebut asal. Setelah わたし pada kalimat nama, pakai は."
+      }
+    ],
+    "evidence": "はじめまして、わたしはラカです adalah ucapan yang tepat untuk memperkenalkan nama.",
+    "tags": [
+      "kerja",
+      "n5",
+      "concept:wa-desu-no"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/kenalan"
+    ],
+    "themes": [
+      "kerja"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T00:14:29.437Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-kenalan-002",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 202,
+    "prompt": "ラカさんはさくらオフィス ＿＿＿ {会社員|かいしゃいん}です。",
+    "choices": [
+      {
+        "text": "から"
+      },
+      {
+        "text": "も"
+      },
+      {
+        "text": "の"
+      },
+      {
+        "text": "は"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Raka adalah pegawai kantor di Sakura Office.",
+    "explanation": "Kamu menghubungkan tempat kerja dengan pekerjaan Raka. Tempatnya disebut dulu, lalu の, jadi さくらオフィスの会社員です.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "から dipakai bersama 来ました untuk menyebut asal. Untuk menghubungkan kantor dan pekerjaan, pakai の."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "も berarti juga. Bagian kosong ini perlu menghubungkan さくらオフィス dengan 会社員, jadi pakai の."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "は sudah muncul setelah ラカさん. Untuk merangkai tempat kerja dan pekerjaannya, pakai の."
+      }
+    ],
+    "evidence": "さくらオフィスの会社員 berarti pegawai kantor di Sakura Office.",
+    "tags": [
+      "kerja",
+      "n5",
+      "concept:wa-desu-no"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/kenalan"
+    ],
+    "themes": [
+      "kerja"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T00:14:29.437Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-kenalan-003",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 203,
+    "prompt": "レンさんは{会社員|かいしゃいん}です。ラカさん ＿＿＿ {会社員|かいしゃいん}です。",
+    "choices": [
+      {
+        "text": "から"
+      },
+      {
+        "text": "も"
+      },
+      {
+        "text": "の"
+      },
+      {
+        "text": "を"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Ren pegawai kantor. Raka juga pegawai kantor.",
+    "explanation": "Ren dan Raka punya pekerjaan yang sama. Pada kalimat kedua, pakai も setelah ラカさん untuk arti juga.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "から menunjukkan asal sebelum 来ました. Di sini kamu mau menyamakan pekerjaan Raka dengan Ren, jadi pakai も."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "の menghubungkan tempat dengan keterangan. Setelah ラカさん, kamu perlu も untuk arti juga."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "を tidak cocok setelah ラカさん pada kalimat ini. Karena pekerjaannya sama dengan Ren, pilih も."
+      }
+    ],
+    "evidence": "ラカさんも会社員です berarti Raka juga pegawai kantor.",
+    "tags": [
+      "kerja",
+      "n5",
+      "concept:mo-kara-kimashita"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/kenalan"
+    ],
+    "themes": [
+      "kerja"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T00:14:29.437Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-kenalan-004",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 204,
+    "prompt": "わたしはインドネシア ＿＿＿ {来|き}ました。",
+    "choices": [
+      {
+        "text": "の"
+      },
+      {
+        "text": "は"
+      },
+      {
+        "text": "も"
+      },
+      {
+        "text": "から"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Saya berasal dari Indonesia.",
+    "explanation": "Kamu mau menyebut tempat asalmu. Letakkan から setelah インドネシア dan sebelum 来ました.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "の tidak dipakai sebelum 来ました untuk menyebut asal. Gunakan から setelah インドネシア."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "は membuat インドネシア terdengar seperti pihak yang datang. Yang datang adalah kamu, jadi pakai から."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "も berarti juga. Itu tidak menghubungkan tempat asal dengan 来ました, jadi pilih から."
+      }
+    ],
+    "evidence": "インドネシアから来ました berarti berasal dari Indonesia.",
+    "tags": [
+      "kerja",
+      "n5",
+      "concept:mo-kara-kimashita"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/kenalan"
+    ],
+    "themes": [
+      "kerja"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T00:14:29.437Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-kenalan-005",
+    "exam": "n5",
+    "type": "vocabulary_context",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 205,
+    "prompt": "Bu Yamada baru kamu kenal. Kamu ingin menanyakan namanya dengan sopan. 「＿＿＿」",
+    "choices": [
+      {
+        "text": "お{名前|なまえ}は{何|なん}ですか。"
+      },
+      {
+        "text": "あなたの{名前|なまえ}は{何|なん}ですか。"
+      },
+      {
+        "text": "わたしはラカさんです。"
+      },
+      {
+        "text": "おやすみなさい。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Siapa namamu?",
+    "explanation": "Kepada orang yang baru dikenal, kamu bisa langsung memakai お名前は何ですか. Tidak perlu memakai あなた.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "あなた bisa terasa terlalu langsung kepada Bu Yamada yang baru dikenal. Tanyakan dengan お名前は何ですか."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Kalimat ini memperkenalkan namamu sendiri dan masih memakai さん. Kamu justru ingin menanyakan nama Bu Yamada."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "おやすみなさい berarti selamat tidur. Itu bukan pertanyaan tentang nama."
+      }
+    ],
+    "evidence": "お名前は何ですか adalah cara sopan untuk menanyakan nama orang yang baru dikenal.",
+    "tags": [
+      "kerja",
+      "n5",
+      "concept:tanya-nama-tanpa-anata"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/kenalan"
+    ],
+    "themes": [
+      "kerja"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T00:14:29.437Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-kenalan-006",
+    "exam": "n5",
+    "type": "kanji_reading",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 206,
+    "prompt": "お[[名前]]は{何|なん}ですか。",
+    "choices": [
+      {
+        "text": "なめ"
+      },
+      {
+        "text": "なま"
+      },
+      {
+        "text": "なまえ"
+      },
+      {
+        "text": "まえ"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Siapa namamu?",
+    "explanation": "Kamu membaca 名前 sebagai なまえ. お di depannya membuat pertanyaan nama ini lebih sopan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "なめ kehilangan bunyi ま di tengah. Kata untuk nama dibaca なまえ."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "なま berhenti terlalu cepat. Ada bunyi え di akhir, jadi bacanya なまえ."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "まえ hanya mengeja bagian akhirnya. Bacaan lengkap 名前 adalah なまえ."
+      }
+    ],
+    "evidence": "Dalam お名前は何ですか, kata 名前 dibaca なまえ dan berarti nama.",
+    "tags": [
+      "kerja",
+      "n5",
+      "concept:onamae-wa-nan-desu-ka"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/kenalan"
+    ],
+    "themes": [
+      "kerja"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T00:14:29.437Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-kenalan-007",
+    "exam": "n5",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 207,
+    "prompt": "＿＿ ★ ＿＿ ＿＿。",
+    "choices": [
+      {
+        "text": "{来|き}ました"
+      },
+      {
+        "text": "はじめまして、"
+      },
+      {
+        "text": "インドネシアから"
+      },
+      {
+        "text": "わたしは"
+      }
+    ],
+    "answerIndex": 3,
+    "starPosition": 2,
+    "correctOrder": [
+      1,
+      3,
+      2,
+      0
+    ],
+    "translation": "Perkenalkan, saya berasal dari Indonesia.",
+    "explanation": "Kamu membuka dengan はじめまして、, lalu memakai わたしは di ★. Setelah itu, susun インドネシアから来ました.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "来ました menutup kalimat setelah tempat asal. Di ★ kamu perlu わたしは, bukan bagian penutup."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "はじめまして、 membuka ucapan sebelum わたしは. Potongan ini bukan isi ★."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "インドネシアから berdiri setelah わたしは dan sebelum 来ました. Posisinya sesudah ★."
+      }
+    ],
+    "evidence": "Urutan 1,3,2,0 membentuk はじめまして、わたしはインドネシアから来ました.",
+    "tags": [
+      "kerja",
+      "n5",
+      "concept:mo-kara-kimashita"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/kenalan"
+    ],
+    "themes": [
+      "kerja"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T00:14:29.437Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis.",
+      "notes": "Hanya urutan 1,3,2,0 yang diterima.",
+      "starOrderChecks": [
+        "0,1,2,3:ditolak",
+        "0,1,3,2:ditolak",
+        "0,2,1,3:ditolak",
+        "0,2,3,1:ditolak",
+        "0,3,1,2:ditolak",
+        "0,3,2,1:ditolak",
+        "1,0,2,3:ditolak",
+        "1,0,3,2:ditolak",
+        "1,2,0,3:ditolak",
+        "1,2,3,0:ditolak",
+        "1,3,0,2:ditolak",
+        "1,3,2,0:diterima",
+        "2,0,1,3:ditolak",
+        "2,0,3,1:ditolak",
+        "2,1,0,3:ditolak",
+        "2,1,3,0:ditolak",
+        "2,3,0,1:ditolak",
+        "2,3,1,0:ditolak",
+        "3,0,1,2:ditolak",
+        "3,0,2,1:ditolak",
+        "3,1,0,2:ditolak",
+        "3,1,2,0:ditolak",
+        "3,2,0,1:ditolak",
+        "3,2,1,0:ditolak"
+      ]
+    }
+  },
+  {
+    "id": "n5-kenalan-008",
+    "exam": "n5",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 208,
+    "prompt": "＿＿ ＿＿ ★ ＿＿。",
+    "choices": [
+      {
+        "text": "{名前|なまえ}は"
+      },
+      {
+        "text": "ですか"
+      },
+      {
+        "text": "お"
+      },
+      {
+        "text": "{何|なん}"
+      }
+    ],
+    "answerIndex": 3,
+    "starPosition": 3,
+    "correctOrder": [
+      2,
+      0,
+      3,
+      1
+    ],
+    "translation": "Siapa namamu?",
+    "explanation": "Kamu menyusun pertanyaan お名前は何ですか. Bagian ★ diisi 何, setelah お名前は dan sebelum ですか.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "名前は berdiri setelah お dan sebelum 何. Potongan ini berada tepat sebelum ★."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "ですか menutup pertanyaan setelah 何. Jadi potongan ini berada sesudah ★."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "お berdiri paling depan sebelum 名前は. Di ★ kamu membutuhkan 何."
+      }
+    ],
+    "evidence": "Urutan 2,0,3,1 membentuk お名前は何ですか.",
+    "tags": [
+      "kerja",
+      "n5",
+      "concept:onamae-wa-nan-desu-ka"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/kenalan"
+    ],
+    "themes": [
+      "kerja"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T00:14:29.437Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis.",
+      "notes": "Hanya urutan 2,0,3,1 yang diterima.",
+      "starOrderChecks": [
+        "0,1,2,3:ditolak",
+        "0,1,3,2:ditolak",
+        "0,2,1,3:ditolak",
+        "0,2,3,1:ditolak",
+        "0,3,1,2:ditolak",
+        "0,3,2,1:ditolak",
+        "1,0,2,3:ditolak",
+        "1,0,3,2:ditolak",
+        "1,2,0,3:ditolak",
+        "1,2,3,0:ditolak",
+        "1,3,0,2:ditolak",
+        "1,3,2,0:ditolak",
+        "2,0,1,3:ditolak",
+        "2,0,3,1:diterima",
+        "2,1,0,3:ditolak",
+        "2,1,3,0:ditolak",
+        "2,3,0,1:ditolak",
+        "2,3,1,0:ditolak",
+        "3,0,1,2:ditolak",
+        "3,0,2,1:ditolak",
+        "3,1,0,2:ditolak",
+        "3,1,2,0:ditolak",
+        "3,2,0,1:ditolak",
+        "3,2,1,0:ditolak"
+      ]
+    }
+  },
+  {
+    "id": "n5-kenalan-009",
+    "exam": "n5",
+    "type": "vocabulary_paraphrase",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 209,
+    "prompt": "どうぞよろしく。",
+    "choices": [
+      {
+        "text": "よろしくお{願|ねが}いします。"
+      },
+      {
+        "text": "はじめまして。"
+      },
+      {
+        "text": "おやすみなさい。"
+      },
+      {
+        "text": "お{名前|なまえ}は{何|なん}ですか。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Senang berkenalan denganmu.",
+    "explanation": "Kamu bisa menutup perkenalan dengan どうぞよろしく atau よろしくお願いします. Keduanya menyampaikan maksud yang sama dengan sopan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "はじめまして dipakai untuk membuka perkenalan. Kamu sedang mencari salam penutup dengan arti yang sama."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "おやすみなさい berarti selamat tidur. Artinya bukan senang berkenalan denganmu."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "お名前は何ですか menanyakan nama. Itu bukan salam penutup perkenalan."
+      }
+    ],
+    "evidence": "どうぞよろしく dan よろしくお願いします sama-sama dipakai untuk menutup perkenalan dengan sopan.",
+    "tags": [
+      "kerja",
+      "n5",
+      "concept:douzo-yoroshiku"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/kenalan"
+    ],
+    "themes": [
+      "kerja"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T00:14:29.437Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-kenalan-010",
+    "exam": "n5",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 210,
+    "prompt": "Bu Yamada baru saja bertemu Raka di kelas bahasa.",
+    "choices": [
+      {
+        "text": "わたしはラカさんです。"
+      },
+      {
+        "text": "インドネシアから{来|き}ました。"
+      },
+      {
+        "text": "ラカです。"
+      },
+      {
+        "text": "おやすみなさい。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Siapa namamu?",
+    "explanation": "Bu Yamada menanyakan nama. Kamu perlu menjawab ラカです tanpa さん untuk namamu sendiri.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "さん tidak dipakai untuk namamu sendiri. Cukup jawab ラカです."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Kalimat ini menjawab pertanyaan tentang asal. Bu Yamada sedang menanyakan nama."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "おやすみなさい berarti selamat tidur. Itu tidak menjawab pertanyaan nama."
+      }
+    ],
+    "evidence": "お名前は何ですか menanyakan nama, jadi jawaban yang sesuai adalah ラカです.",
+    "tags": [
+      "kerja",
+      "n5",
+      "concept:nama-tanpa-san"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/kenalan"
+    ],
+    "themes": [
+      "kerja"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "text",
+    "audioSegments": [
+      {
+        "speaker": "yamada",
+        "script": "お{名前|なまえ}は{何|なん}ですか。",
+        "reading": "おなまえはなんですか。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T00:14:29.437Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-kenalan-011",
+    "exam": "n5",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 211,
+    "prompt": "Raka berpapasan dengan Misaki sebelum masuk kantor.",
+    "choices": [
+      {
+        "text": "おやすみなさい。ラカです。"
+      },
+      {
+        "text": "わたしもインドネシアから{来|き}ました。"
+      },
+      {
+        "text": "あなたの{名前|なまえ}は{何|なん}ですか。"
+      },
+      {
+        "text": "はじめまして。ラカです。どうぞよろしく。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Perkenalkan, saya Misaki dari toko bunga di sebelah.",
+    "explanation": "Misaki membuka perkenalan dan menyebut namanya. Kamu bisa membalas dengan はじめまして, namamu, lalu どうぞよろしく.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Raka bertemu Misaki sebelum masuk kantor, bukan sebelum tidur. Salam ini tidak sesuai waktunya."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Misaki belum menyebut bahwa ia berasal dari Indonesia, jadi も tidak nyambung. Balasan ini juga belum memperkenalkan nama Raka."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Misaki sudah menyebut namanya. Selain itu, あなた bisa terasa terlalu langsung kepada orang yang baru dikenal."
+      }
+    ],
+    "evidence": "Perkenalan Misaki dapat dibalas dengan はじめまして、ラカです。どうぞよろしく.",
+    "tags": [
+      "kerja",
+      "n5",
+      "concept:hajimemashite"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/kenalan"
+    ],
+    "themes": [
+      "kerja"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "text",
+    "audioSegments": [
+      {
+        "speaker": "misaki",
+        "script": "はじめまして。となりの{花屋|はなや}の三崎です。",
+        "reading": "はじめまして。となりのはなやのみさきです。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T00:14:29.437Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-kenalan-012",
+    "exam": "n5",
+    "type": "listening_specific",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 212,
+    "prompt": "ラカさんはどこから{来|き}ましたか。どこの{会社員|かいしゃいん}ですか。",
+    "choices": [
+      {
+        "text": "{大阪|おおさか}から / さくらオフィス"
+      },
+      {
+        "text": "インドネシアから / さくらオフィス"
+      },
+      {
+        "text": "インドネシアから / となりの{花屋|はなや}"
+      },
+      {
+        "text": "{大阪|おおさか}から / となりの{花屋|はなや}"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Dari mana Raka berasal dan di kantor mana ia bekerja?",
+    "explanation": "Raka menyebut インドネシアから来ました dan さくらオフィスの会社員です. 大阪 dan toko bunga adalah keterangan tentang Misaki.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "さくらオフィス memang tempat kerja Raka, tetapi 大阪 adalah asal Misaki."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Asal Raka sudah tepat, tetapi toko bunga adalah tempat kerja Misaki. Raka bekerja di Sakura Office."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "大阪 dan toko bunga sama-sama keterangan tentang Misaki, bukan Raka."
+      }
+    ],
+    "evidence": "Raka mengatakan インドネシアから来ました dan さくらオフィスの会社員です.",
+    "tags": [
+      "kerja",
+      "n5",
+      "concept:mo-kara-kimashita"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/kenalan"
+    ],
+    "themes": [
+      "kerja"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "raka",
+        "script": "はじめまして。ラカです。インドネシアから{来|き}ました。",
+        "reading": "はじめまして。ラカです。インドネシアからきました。"
+      },
+      {
+        "speaker": "misaki",
+        "script": "となりの{花屋|はなや}の三崎です。わたしは{大阪|おおさか}から{来|き}ました。",
+        "reading": "となりのはなやのみさきです。わたしはおおさかからきました。"
+      },
+      {
+        "speaker": "raka",
+        "script": "わたしはさくらオフィスの{会社員|かいしゃいん}です。どうぞよろしく。",
+        "reading": "わたしはさくらオフィスのかいしゃいんです。どうぞよろしく。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T00:14:29.437Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  }
+]

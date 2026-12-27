@@ -1,0 +1,847 @@
+[
+  {
+    "id": "n5-naik-kereta-001",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 401,
+    "prompt": "レンさんの{家|いえ}＿＿＿{行|い}きます。",
+    "choices": [
+      {
+        "text": "で"
+      },
+      {
+        "text": "に"
+      },
+      {
+        "text": "を"
+      },
+      {
+        "text": "が"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Saya pergi ke rumah Ren.",
+    "explanation": "Kamu menuju rumah Ren, jadi tempat tujuan diikuti に. へ juga bisa dipakai, tetapi tidak ada di pilihan. で dipakai untuk alat seperti {電車|でんしゃ}で{行|い}きます.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "で menunjuk alat, bukan tempat tujuan pada kalimat ini. Kamu perlu に setelah {家|いえ}."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "を tidak menandai tempat tujuan di sini. Rumah Ren adalah tujuanmu, jadi pilih に."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "が membuat rumah menjadi pelaku. Di sini kamu yang pergi ke rumah Ren, jadi pakai に."
+      }
+    ],
+    "evidence": "レンさんの{家|いえ}へ{行|い}きます dan レンさんの{家|いえ}に{行|い}きます sama-sama menyatakan pergi ke rumah Ren.",
+    "tags": [
+      "stasiun",
+      "n5",
+      "concept:tujuan-dan-alat"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/naik-kereta"
+    ],
+    "themes": [
+      "stasiun"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T01:18:33.993Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-naik-kereta-002",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 402,
+    "prompt": "{東川駅|ひがしかわえき}まで{電車|でんしゃ}＿＿＿{行|い}きます。",
+    "choices": [
+      {
+        "text": "に"
+      },
+      {
+        "text": "を"
+      },
+      {
+        "text": "で"
+      },
+      {
+        "text": "へ"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Saya pergi ke Stasiun Higashikawa dengan kereta.",
+    "explanation": "Kereta adalah alat perjalananmu, jadi pakai で sebelum {行|い}きます. Kamu bisa membedakannya dari {電車|でんしゃ}に{乗|の}ります yang berarti naik kereta.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "に cocok untuk {電車|でんしゃ}に{乗|の}ります. Kali ini kata kerjanya {行|い}きます dan kereta adalah alatnya, jadi kamu perlu で."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "を tidak membentuk ucapan pergi dengan kereta pada pola ini. Kamu perlu で untuk menyebut alatnya."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "へ menunjuk arah atau tujuan. Kamu sedang menyebut kereta sebagai alat, jadi pilih で."
+      }
+    ],
+    "evidence": "{電車|でんしゃ}で{行|い}きます adalah ucapan untuk pergi dengan kereta.",
+    "tags": [
+      "stasiun",
+      "n5",
+      "concept:de-kendaraan"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/naik-kereta"
+    ],
+    "themes": [
+      "stasiun"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T01:18:33.993Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-naik-kereta-003",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 403,
+    "prompt": "にばんせんの{電車|でんしゃ}＿＿＿{乗|の}ります。",
+    "choices": [
+      {
+        "text": "に"
+      },
+      {
+        "text": "で"
+      },
+      {
+        "text": "を"
+      },
+      {
+        "text": "から"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Saya naik kereta di peron dua.",
+    "explanation": "Kamu naik ke kereta, jadi sebut kendaraannya dengan {電車|でんしゃ}に{乗|の}ります. Kalau kereta hanya menjadi alat untuk pergi, kamu memakai {電車|でんしゃ}で{行|い}きます.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "で dipakai pada {電車|でんしゃ}で{行|い}きます. Sebelum {乗|の}ります, kendaraan yang kamu naiki memakai に."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "を tidak dipakai untuk kendaraan yang kamu naiki dalam pola ini. Sebut {電車|でんしゃ}に sebelum {乗|の}ります."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "から menunjuk titik awal, bukan kendaraan yang kamu naiki. Di sini kamu perlu に."
+      }
+    ],
+    "evidence": "{電車|でんしゃ}に{乗|の}ります berarti naik kereta.",
+    "tags": [
+      "stasiun",
+      "n5",
+      "concept:ni-norimasu"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/naik-kereta"
+    ],
+    "themes": [
+      "stasiun"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T01:18:33.993Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-naik-kereta-004",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 404,
+    "prompt": "{次|つぎ}は{東川|ひがしかわ}です。{東川駅|ひがしかわえき}＿＿＿{降|お}ります。",
+    "choices": [
+      {
+        "text": "と"
+      },
+      {
+        "text": "まで"
+      },
+      {
+        "text": "から"
+      },
+      {
+        "text": "で"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Berikutnya Higashikawa. Saya turun di Stasiun Higashikawa.",
+    "explanation": "Kamu menyebut stasiun tempat turun, jadi pakai で setelah {東川駅|ひがしかわえき}. Kalimatnya menjadi {東川駅|ひがしかわえき}で{降|お}ります.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "と berarti bersama atau dan. Stasiun adalah tempat kamu turun, bukan teman turunmu. Gunakan で."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "まで berarti sampai, misalnya {東川駅|ひがしかわえき}まで{行|い}きます. Untuk tempat turun, gunakan で."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "から berarti dari. Kamu menyebut tempat turun, bukan titik berangkat, jadi gunakan で."
+      }
+    ],
+    "evidence": "{東川駅|ひがしかわえき}で{降|お}ります berarti turun di Stasiun Higashikawa.",
+    "tags": [
+      "stasiun",
+      "n5",
+      "concept:de-orimasu"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/naik-kereta"
+    ],
+    "themes": [
+      "stasiun"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T01:18:33.993Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-naik-kereta-005",
+    "exam": "n5",
+    "type": "vocabulary_context",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 405,
+    "prompt": "ラカさんは{東川駅|ひがしかわえき}へ{行|い}きます。{電車|でんしゃ}の{場所|ばしょ}がわかりません。{駅|えき}の{人|ひと}に「＿＿＿」と{聞|き}きます。",
+    "choices": [
+      {
+        "text": "{東川駅|ひがしかわえき}までどのぐらいかかりますか。"
+      },
+      {
+        "text": "{次|つぎ}は{東川|ひがしかわ}ですか。"
+      },
+      {
+        "text": "{東川駅|ひがしかわえき}へ{行|い}きます。なんばんせんですか。"
+      },
+      {
+        "text": "{東川駅|ひがしかわえき}で{降|お}りますか。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Raka akan pergi ke Stasiun Higashikawa. Ia tidak tahu tempat keretanya, lalu bertanya kepada petugas stasiun.",
+    "explanation": "Raka belum tahu peronnya. Kamu perlu menanyakan なんばんせんですか setelah menyebut tujuan. どのぐらい menanyakan waktu, bukan nomor peron.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pertanyaan ini menanyakan lama perjalanan. Raka sedang mencari peron, jadi kamu perlu なんばんせんですか."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pertanyaan ini menanyakan tempat berikutnya. Itu tidak membantu Raka menemukan peronnya."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pertanyaan ini menanyakan tempat turun. Raka bahkan belum tahu tempat naiknya, jadi tanyakan nomor peronnya."
+      }
+    ],
+    "evidence": "なんばんせんですか dipakai untuk menanyakan nomor peron.",
+    "tags": [
+      "stasiun",
+      "n5",
+      "concept:rute-dan-peron"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/naik-kereta"
+    ],
+    "themes": [
+      "stasiun"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T01:18:33.993Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-naik-kereta-006",
+    "exam": "n5",
+    "type": "kanji_reading",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 406,
+    "prompt": "ラカさんは[[電車]]に{乗|の}ります。",
+    "choices": [
+      {
+        "text": "でんしゃ"
+      },
+      {
+        "text": "えき"
+      },
+      {
+        "text": "ばんせん"
+      },
+      {
+        "text": "つぎ"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Raka naik kereta.",
+    "explanation": "Kamu membaca {電車|でんしゃ} sebagai でんしゃ. Pada kata ini, {電|でん} berbunyi でん dan {車|しゃ} berbunyi しゃ. Setelah itu ada に{乗|の}ります, jadi Raka naik kereta.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "えき adalah bacaan {駅|えき}, yang berarti stasiun. Kata pada soal adalah {電車|でんしゃ}."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ばんせん adalah bacaan {番線|ばんせん} untuk nomor peron. Yang kamu baca kali ini adalah {電車|でんしゃ}."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "つぎ adalah bacaan {次|つぎ}, yang berarti berikutnya. Itu bukan bacaan {電車|でんしゃ}."
+      }
+    ],
+    "evidence": "{電車|でんしゃ} dibaca でんしゃ dan berarti kereta.",
+    "tags": [
+      "stasiun",
+      "n5",
+      "concept:de-kendaraan"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/naik-kereta"
+    ],
+    "themes": [
+      "stasiun"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T01:18:33.993Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-naik-kereta-007",
+    "exam": "n5",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 407,
+    "prompt": "＿＿ ★ ＿＿ ＿＿。",
+    "choices": [
+      {
+        "text": "{東京駅|とうきょうえき}から{東川駅|ひがしかわえき}まで"
+      },
+      {
+        "text": "どのぐらい"
+      },
+      {
+        "text": "すみません、"
+      },
+      {
+        "text": "かかりますか"
+      }
+    ],
+    "answerIndex": 0,
+    "starPosition": 2,
+    "correctOrder": [
+      2,
+      0,
+      1,
+      3
+    ],
+    "translation": "Permisi, berapa lama dari Stasiun Tokyo ke Stasiun Higashikawa?",
+    "explanation": "すみません、 membuka pertanyaan. Setelah itu kamu menyebut rutenya di ★, lalu どのぐらいかかりますか. Kamu menanyakan lama perjalanan dari Tokyo sampai Higashikawa.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "どのぐらい berdiri setelah rute dan sebelum かかりますか. Di ★ kamu perlu menyebut rutenya dulu."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "すみません、 membuka ucapan sebelum rutenya. Potongan ini berada sebelum ★."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "かかりますか menutup pertanyaan setelah どのぐらい. Di ★ kamu masih perlu menyebut rutenya."
+      }
+    ],
+    "evidence": "Urutan 2,0,1,3 membentuk すみません、{東京駅|とうきょうえき}から{東川駅|ひがしかわえき}までどのぐらいかかりますか.",
+    "tags": [
+      "stasiun",
+      "n5",
+      "concept:rute-dan-peron"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/naik-kereta"
+    ],
+    "themes": [
+      "stasiun"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T01:18:33.993Z",
+      "checkedVersion": 1,
+      "method": "Semua 24 susunan diperiksa. Hanya urutan 2,0,1,3 yang membentuk pertanyaan yang wajar. Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis. Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis.",
+      "notes": "Hanya urutan 2,0,1,3 yang diterima.",
+      "starOrderChecks": [
+        "0,1,2,3:ditolak",
+        "0,1,3,2:ditolak",
+        "0,2,1,3:ditolak",
+        "0,2,3,1:ditolak",
+        "0,3,1,2:ditolak",
+        "0,3,2,1:ditolak",
+        "1,0,2,3:ditolak",
+        "1,0,3,2:ditolak",
+        "1,2,0,3:ditolak",
+        "1,2,3,0:ditolak",
+        "1,3,0,2:ditolak",
+        "1,3,2,0:ditolak",
+        "2,0,1,3:diterima",
+        "2,0,3,1:ditolak",
+        "2,1,0,3:ditolak",
+        "2,1,3,0:ditolak",
+        "2,3,0,1:ditolak",
+        "2,3,1,0:ditolak",
+        "3,0,1,2:ditolak",
+        "3,0,2,1:ditolak",
+        "3,1,0,2:ditolak",
+        "3,1,2,0:ditolak",
+        "3,2,0,1:ditolak",
+        "3,2,1,0:ditolak"
+      ]
+    }
+  },
+  {
+    "id": "n5-naik-kereta-008",
+    "exam": "n5",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 408,
+    "prompt": "＿＿ ＿＿ ＿＿ ★。",
+    "choices": [
+      {
+        "text": "{東川駅|ひがしかわえき}で"
+      },
+      {
+        "text": "{降|お}ります"
+      },
+      {
+        "text": "{次|つぎ}は"
+      },
+      {
+        "text": "{東川|ひがしかわ}です。"
+      }
+    ],
+    "answerIndex": 1,
+    "starPosition": 4,
+    "correctOrder": [
+      2,
+      3,
+      0,
+      1
+    ],
+    "translation": "Berikutnya Higashikawa. Saya turun di Stasiun Higashikawa.",
+    "explanation": "Pengumumannya dimulai dengan {次|つぎ}は{東川|ひがしかわ}です. Setelah itu kamu mengatakan tempat turun dengan {東川駅|ひがしかわえき}で{降|お}ります. Bagian ★ diisi {降|お}ります.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "{東川駅|ひがしかわえき}で menyebut tempat turun dan berdiri sebelum kata kerjanya. Potongan ini mendahului ★."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "{次|つぎ}は membuka pengumuman tentang tempat berikutnya. Potongan ini berada di awal, bukan di ★."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "{東川|ひがしかわ}です。 menyelesaikan pengumuman pertama. Kalimat berikutnya masih membutuhkan tempat turun dan kata kerjanya."
+      }
+    ],
+    "evidence": "Urutan 2,3,0,1 membentuk {次|つぎ}は{東川|ひがしかわ}です。{東川駅|ひがしかわえき}で{降|お}ります.",
+    "tags": [
+      "stasiun",
+      "n5",
+      "concept:naik-turun"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/naik-kereta"
+    ],
+    "themes": [
+      "stasiun"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T01:18:33.993Z",
+      "checkedVersion": 1,
+      "method": "Semua 24 susunan diperiksa. Hanya urutan 2,3,0,1 yang membentuk pengumuman dan tindakan yang wajar. Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis. Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis.",
+      "notes": "Hanya urutan 2,3,0,1 yang diterima.",
+      "starOrderChecks": [
+        "0,1,2,3:ditolak",
+        "0,1,3,2:ditolak",
+        "0,2,1,3:ditolak",
+        "0,2,3,1:ditolak",
+        "0,3,1,2:ditolak",
+        "0,3,2,1:ditolak",
+        "1,0,2,3:ditolak",
+        "1,0,3,2:ditolak",
+        "1,2,0,3:ditolak",
+        "1,2,3,0:ditolak",
+        "1,3,0,2:ditolak",
+        "1,3,2,0:ditolak",
+        "2,0,1,3:ditolak",
+        "2,0,3,1:ditolak",
+        "2,1,0,3:ditolak",
+        "2,1,3,0:ditolak",
+        "2,3,0,1:diterima",
+        "2,3,1,0:ditolak",
+        "3,0,1,2:ditolak",
+        "3,0,2,1:ditolak",
+        "3,1,0,2:ditolak",
+        "3,1,2,0:ditolak",
+        "3,2,0,1:ditolak",
+        "3,2,1,0:ditolak"
+      ]
+    }
+  },
+  {
+    "id": "n5-naik-kereta-009",
+    "exam": "n5",
+    "type": "vocabulary_paraphrase",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 409,
+    "prompt": "{次|つぎ}は{東川|ひがしかわ}です。",
+    "choices": [
+      {
+        "text": "{東川駅|ひがしかわえき}で{降|お}ります。"
+      },
+      {
+        "text": "{東川駅|ひがしかわえき}から{乗|の}ります。"
+      },
+      {
+        "text": "{東川駅|ひがしかわえき}まで{行|い}きます。"
+      },
+      {
+        "text": "{次|つぎ}の{駅|えき}は{東川|ひがしかわ}です。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Berikutnya Higashikawa.",
+    "explanation": "{次|つぎ}は{東川|ひがしかわ}です memberi tahu stasiun berikutnya. {次|つぎ}の{駅|えき}は{東川|ひがしかわ}です punya arti yang sama. Kamu tinggal menambahkan の{駅|えき} setelah {次|つぎ}.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Kalimat ini menyatakan bahwa kamu turun di Higashikawa. Pengumuman pada soal belum menyatakan tindakanmu."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Kalimat ini menyatakan bahwa kamu naik dari Stasiun Higashikawa. Artinya berbeda dari stasiun berikutnya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Kalimat ini menyatakan tujuan perjalananmu. Kamu tidak sedang menyebut stasiun berikutnya."
+      }
+    ],
+    "evidence": "{次|つぎ}は{東川|ひがしかわ}です dan {次|つぎ}の{駅|えき}は{東川|ひがしかわ}です sama-sama berarti stasiun berikutnya adalah Higashikawa.",
+    "tags": [
+      "stasiun",
+      "n5",
+      "concept:naik-turun"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/naik-kereta"
+    ],
+    "themes": [
+      "stasiun"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "audioSegments": [],
+    "review": {
+      "checkedAt": "2026-12-27T01:18:33.993Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-naik-kereta-010",
+    "exam": "n5",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 410,
+    "prompt": "Raka ingin naik kereta ke Stasiun Higashikawa.",
+    "choices": [
+      {
+        "text": "{十分|じゅっぷん}ぐらいです。"
+      },
+      {
+        "text": "にばんせんです。"
+      },
+      {
+        "text": "{次|つぎ}は{西川|にしかわ}です。"
+      },
+      {
+        "text": "{東川駅|ひがしかわえき}で{降|お}りてください。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Permisi, saya mau ke Stasiun Higashikawa. Di peron berapa?",
+    "explanation": "Raka menanyakan nomor peron dengan なんばんせんですか. Kamu perlu jawaban にばんせんです. Sepuluh menit menjawab lama perjalanan, bukan peron.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Jawaban ini menyebut lama perjalanan. Raka menanyakan nomor peron, bukan waktu."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Kalimat ini memberi tahu tempat berikutnya. Raka masih menunggu jawaban tentang nomor peronnya."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Petunjuk ini memberi tahu tempat turun. Raka bertanya tentang tempat naik, jadi jawabannya perlu berupa nomor peron."
+      }
+    ],
+    "evidence": "なんばんせんですか menanyakan nomor peron, jadi dijawab にばんせんです.",
+    "tags": [
+      "stasiun",
+      "n5",
+      "concept:rute-dan-peron"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/naik-kereta"
+    ],
+    "themes": [
+      "stasiun"
+    ],
+    "difficulty": 1,
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "text",
+    "audioSegments": [
+      {
+        "speaker": "raka",
+        "script": "すみません、{東川駅|ひがしかわえき}へ{行|い}きます。なんばんせんですか。",
+        "reading": "すみません、ひがしかわえきへいきます。なんばんせんですか。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T01:18:33.993Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-naik-kereta-011",
+    "exam": "n5",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 411,
+    "prompt": "Raka ingin tahu lama perjalanan ke Stasiun Higashikawa.",
+    "choices": [
+      {
+        "text": "{二番線|にばんせん}です。"
+      },
+      {
+        "text": "{次|つぎ}は{東川|ひがしかわ}です。"
+      },
+      {
+        "text": "{十分|じゅっぷん}ぐらいです。"
+      },
+      {
+        "text": "{次|つぎ}の{電車|でんしゃ}です。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Permisi, berapa lama sampai Stasiun Higashikawa?",
+    "explanation": "Kamu mendengar どのぐらいかかりますか, jadi jawabannya harus menyebut waktu. {十分|じゅっぷん}ぐらいです berarti sekitar sepuluh menit.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Ini adalah nomor peron. Raka menanyakan lama perjalanan, jadi kamu perlu jawaban yang menyebut waktu."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Kalimat ini memberi tahu stasiun berikutnya. Tidak ada keterangan waktu di dalamnya."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Ini berarti kereta berikutnya. Raka bertanya berapa lama, bukan kereta mana yang akan datang."
+      }
+    ],
+    "evidence": "どのぐらいかかりますか menanyakan lama perjalanan dan dapat dijawab {十分|じゅっぷん}ぐらいです.",
+    "tags": [
+      "stasiun",
+      "n5",
+      "concept:rute-dan-peron"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/naik-kereta"
+    ],
+    "themes": [
+      "stasiun"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "text",
+    "audioSegments": [
+      {
+        "speaker": "raka",
+        "script": "すみません、{東川駅|ひがしかわえき}までどのぐらいかかりますか。",
+        "reading": "すみません、ひがしかわえきまでどのぐらいかかりますか。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T01:18:33.993Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n5-naik-kereta-012",
+    "exam": "n5",
+    "type": "listening_specific",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 412,
+    "prompt": "ラカさんはなんばんせんの{電車|でんしゃ}に{乗|の}りますか。どこで{降|お}りますか。",
+    "choices": [
+      {
+        "text": "さんばんせん / {西川駅|にしかわえき}"
+      },
+      {
+        "text": "にばんせん / {西川駅|にしかわえき}"
+      },
+      {
+        "text": "さんばんせん / {東川駅|ひがしかわえき}"
+      },
+      {
+        "text": "にばんせん / {東川駅|ひがしかわえき}"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Di peron berapa Raka naik kereta dan di mana ia turun?",
+    "explanation": "Petugas menyebut にばんせん. Raka lalu mengatakan {東川駅|ひがしかわえき}で{降|お}ります. Jadi kamu perlu memasangkan peron dua dengan Stasiun Higashikawa.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Peron tiga dan Stasiun Nishikawa adalah arah yang salah. Petugas menyebut peron dua dan Raka menyebut Higashikawa."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Peronnya sudah tepat, tetapi Raka tidak turun di Nishikawa. Ia menyebut Stasiun Higashikawa sebagai tempat turun."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Tempat turunnya sudah tepat, tetapi peronnya bukan tiga. Petugas menyebut peron dua."
+      }
+    ],
+    "evidence": "にばんせんです dan {東川駅|ひがしかわえき}で{降|お}ります terdengar jelas dalam percakapan.",
+    "tags": [
+      "stasiun",
+      "n5",
+      "concept:naik-turun"
+    ],
+    "lessonIds": [
+      "n5/baru-sampai/naik-kereta"
+    ],
+    "themes": [
+      "stasiun"
+    ],
+    "difficulty": 3,
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "raka",
+        "script": "すみません、{東川駅|ひがしかわえき}へ{行|い}きます。なんばんせんですか。",
+        "reading": "すみません、ひがしかわえきへいきます。なんばんせんですか。"
+      },
+      {
+        "speaker": "stasiun",
+        "script": "にばんせんです。{十分|じゅっぷん}ぐらいです。",
+        "reading": "にばんせんです。じゅっぷんぐらいです。"
+      },
+      {
+        "speaker": "raka",
+        "script": "にばんせんの{電車|でんしゃ}に{乗|の}ります。{東川駅|ひがしかわえき}で{降|お}ります。",
+        "reading": "にばんせんのでんしゃにのります。ひがしかわえきでおります。"
+      },
+      {
+        "speaker": "stasiun",
+        "script": "はい。{次|つぎ}は{東川|ひがしかわ}です。",
+        "reading": "はい。つぎはひがしかわです。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T01:18:33.993Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  }
+]
