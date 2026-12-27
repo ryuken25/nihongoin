@@ -83,7 +83,8 @@ export function ExamContentProvider({ children }: { children: ReactNode }) {
         if (!isExamContentPackage(body, exam)) {
           throw new Error("Paket soal tidak cocok dengan ujian pilihanmu.");
         }
-        updateEntry(exam, { status: "ready", content: body, error: null });
+        // Paket lama di cache HP belum membawa daftar suara.
+        updateEntry(exam, { status: "ready", content: { ...body, voices: body.voices ?? {} }, error: null });
       })
       .catch(() => {
         updateEntry(exam, {

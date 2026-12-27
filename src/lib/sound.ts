@@ -1,4 +1,4 @@
-export type SoundName = "select" | "correct" | "wrong" | "place" | "stamp";
+export type SoundName = "select" | "correct" | "wrong" | "place" | "stamp" | "departure";
 
 type AudioContextConstructor = new () => AudioContext;
 
@@ -137,7 +137,34 @@ function noise(
   source.stop(endAt + 0.01);
 }
 
-function playPattern(context: AudioContext, name: SoundName): void {
+/** Nada benar naik sedikit selama jawaban benar berturut-turut, lalu kembali ke awal. */
+const STREAK_STEPS = [0, 2, 4, 7, 9, 12];
+
+/** Tiga melodi keberangkatan buatan sendiri. Tiap nada berisi jarak dari C5 dan lamanya dalam ketuk. */
+const DEPARTURES: ReadonlyArray<ReadonlyArray<readonly [number, number]>> = [
+  [[0, 1], [4, 1], [7, 1], [9, 1], [7, 1], [12, 2], [11, 1], [7, 1], [9, 1], [5, 1], [7, 3]],
+  [[7, 1], [4, 1], [7, 1], [12, 2], [9, 1], [7, 1], [5, 1], [9, 1], [2, 1], [4, 1], [0, 3]],
+  [[4, 1], [5, 1], [7, 2], [2, 1], [4, 1], [5, 2], [9, 1], [7, 1], [11, 1], [12, 3]],
+];
+const BEAT_SECONDS = 0.19;
+
+function playDeparture(context: AudioContext, variant: number): void {
+  const melody = DEPARTURES[Math.abs(variant) % DEPARTURES.length]!;
+  let start = 0;
+  for (const [step, beats] of melody) {
+    const frequency = 523.25 * 2 ** (step / 12);
+    const duration = beats * BEAT_SECONDS + 0.45;
+    tone(context, { frequency, start, duration, gain: 0.03, type: "sine" });
+    tone(context, { frequency: frequency * 2, start, duration: duration * 0.5, gain: 0.009, type: "triangle" });
+    start += beats * BEAT_SECONDS;
+  }
+}
+
+function playPattern(context: AudioContext, name: SoundName, variant: number): void {
+  if (name === "departure") {
+    playDeparture(context, variant);
+    return;
+  }
   if (name === "select") {
     noise(context, {
       start: 0,
@@ -149,8 +176,9 @@ function playPattern(context: AudioContext, name: SoundName): void {
     return;
   }
   if (name === "correct") {
-    tone(context, { frequency: 523.25, start: 0, duration: 0.11, gain: 0.028, type: "sine" });
-    tone(context, { frequency: 659.25, start: 0.085, duration: 0.14, gain: 0.026, type: "sine" });
+    const lift = 2 ** ((STREAK_STEPS[Math.min(Math.max(variant, 0), STREAK_STEPS.length - 1)] ?? 0) / 12);
+    tone(context, { frequency: 523.25 * lift, start: 0, duration: 0.11, gain: 0.028, type: "sine" });
+    tone(context, { frequency: 659.25 * lift, start: 0.085, duration: 0.14, gain: 0.026, type: "sine" });
     return;
   }
   if (name === "wrong") {
@@ -206,14 +234,15 @@ function vibrate(name: SoundName): void {
   if (name === "wrong") navigator.vibrate([28, 50, 28]);
 }
 
-export function playSound(name: SoundName): void {
+/** `variant` adalah jumlah benar beruntun sebelum ini, atau nomor melodi keberangkatan. */
+export function playSound(name: SoundName, variant = 0): void {
   if (!soundEnabled || !unlocked) return;
   vibrate(name);
   if (isQuestionAudioPlaying()) return;
   const context = getContext();
   if (!context) return;
   try {
-    playPattern(context, name);
+    playPattern(context, name, variant);
   } catch {
     // Web Audio tidak tersedia atau diblokir browser. Diamkan saja.
   }

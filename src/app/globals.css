@@ -308,7 +308,82 @@
   animation: station-pulse 1.8s ease-in-out 3;
 }
 
+/* Tiket ulangan, dua sisi berlubang seperti sobekan tiket kereta. */
+.ticket {
+  -webkit-mask: radial-gradient(circle 9px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 9px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+  border-radius: 8px;
+}
+
+/* Gelembung chat yang sedang bicara dan titik tiga saat lawan bicara mengetik. */
+.speech-bubble {
+  transition: box-shadow 140ms ease-out;
+}
+
+.speech-bubble[data-speaking],
+.choice-speaking {
+  border-color: var(--c-action);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-action) 45%, transparent);
+}
+
+@keyframes typing-dot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.typing-dots > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--c-ink);
+  animation: typing-dot 900ms ease-in-out infinite;
+}
+
+.typing-dots > span:nth-child(2) {
+  animation-delay: 130ms;
+}
+
+.typing-dots > span:nth-child(3) {
+  animation-delay: 260ms;
+}
+
+@keyframes voice-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.voice-bars > span {
+  width: 3px;
+  height: 16px;
+  border-radius: 2px;
+  background: currentColor;
+  animation: voice-bar 620ms ease-in-out infinite;
+}
+
+.voice-bars > span:nth-child(2) {
+  animation-duration: 480ms;
+}
+
+.voice-bars > span:nth-child(3) {
+  animation-duration: 760ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .typing-dots > span,
+  .voice-bars > span,
   .answer-bubble-fill,
   .pen-stroke,
   .pen-circle,

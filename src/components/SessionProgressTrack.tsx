@@ -8,6 +8,8 @@ interface SessionProgressTrackProps {
   meta?: string;
   ariaLabel?: string;
   className?: string;
+  /** Hasil tiap soal yang sudah dijawab. Titik soal yang meleset dibiarkan kosong. */
+  outcomes?: ReadonlyArray<boolean | undefined>;
 }
 
 /** Jalur kereta sesi: satu titik stasiun per soal, atau satu penanda kalau soal lebih dari 12. */
@@ -19,6 +21,7 @@ export function SessionProgressTrack({
   meta,
   ariaLabel = "Progres sesi latihan",
   className,
+  outcomes,
 }: SessionProgressTrackProps) {
   const safeMax = max > 0 ? max : 1;
   const clamped = Math.min(Math.max(value, 0), safeMax);
@@ -51,13 +54,17 @@ export function SessionProgressTrack({
                   <span
                     data-station-dot={index}
                     data-station-current={current ? "true" : undefined}
+                    data-station-missed={passed && outcomes?.[index] === false ? "true" : undefined}
                     data-station-passed={passed ? "true" : undefined}
                     className={cn(
-                      "flex items-center justify-center rounded-full border-2 border-action",
+                      "flex items-center justify-center rounded-full border-2",
+                      !current && passed && outcomes?.[index] === false ? "border-wrong" : "border-action",
                       current
                         ? "h-5 w-5 bg-action"
                         : passed
-                          ? "h-3 w-3 bg-action"
+                          ? outcomes?.[index] === false
+                            ? "h-3 w-3 bg-paper"
+                            : "h-3 w-3 bg-action"
                           : "h-3 w-3 bg-paper",
                     )}
                   >

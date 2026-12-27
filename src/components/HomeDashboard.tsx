@@ -20,6 +20,7 @@ import type { LessonChapterListing } from "@/content/lesson-reader";
 import { cn } from "@/lib/cn";
 import { makePlannedSession } from "@/lib/planned-session";
 import { createSessionSeed, makeActiveSession, selectPracticeQuestions } from "@/lib/practice";
+import { canRecall } from "@/lib/recall";
 import { addDaysToDateKey, isReviewDue, toLocalDateKey } from "@/lib/review";
 
 const WEEK = [
@@ -31,6 +32,10 @@ const WEEK = [
   { id: "Sabtu", kanji: "土" },
   { id: "Minggu", kanji: "日" },
 ] as const;
+
+function formatTicketDate(iso: string): string {
+  return new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long" }).format(new Date(iso));
+}
 
 export function HomeDashboard({ chapters }: { chapters: LessonChapterListing[] }) {
   const router = useRouter();
@@ -46,6 +51,8 @@ export function HomeDashboard({ chapters }: { chapters: LessonChapterListing[] }
     .filter(([, review]) => isReviewDue(review, today))
     .map(([id]) => id)
     .filter((id) => questions.some((question) => question.id === id && question.exam === exam));
+  const ticket = questions.find((question) => dueIds.includes(question.id) && canRecall(question));
+  const ticketDate = ticket ? formatTicketDate(state.reviews[ticket.id]!.lastReviewedAt) : null;
   const daysSinceMonday = (new Date().getDay() + 6) % 7;
   const weekDays = Array.from({ length: daysSinceMonday + 1 }, (_, index) =>
     addDaysToDateKey(today, index - daysSinceMonday),
@@ -91,9 +98,11 @@ export function HomeDashboard({ chapters }: { chapters: LessonChapterListing[] }
       reviews: state.reviews,
       lastAnsweredAt: state.lastAnsweredAt,
     });
-    const session = makeActiveSession(selected, exam, false, seed);
+    // Soal yang tercetak di tiket muncul paling dulu.
+    const ordered = [...selected].sort((left, right) => Number(right.id === ticket?.id) - Number(left.id === ticket?.id));
+    const session = makeActiveSession(ordered, exam, false, seed);
     if (!session) return;
-    updateGuest((current) => ({ ...current, activeSession: session }));
+    updateGuest((current) => ({ ...current, activeSession: { ...session, recall: true } }));
     router.push("/latihan/sesi");
   }
 
@@ -154,15 +163,19 @@ export function HomeDashboard({ chapters }: { chapters: LessonChapterListing[] }
           {WEEK.map((day, index) => {
             const key = weekDays[index];
             const studied = key ? (state.activity[key]?.answered ?? 0) > 0 : false;
-            return <li key={day.id} aria-label={`${day.id}${studied ? ", belajar" : ""}`} className={cn("flex h-10 w-10 items-center justify-center rounded-full border-2 font-bold xl:h-9 xl:w-9 xl:text-sm", studied ? "border-action bg-action text-action-contrast" : index === daysSinceMonday ? "border-action text-action" : "border-line text-ink/60")}><span aria-hidden lang="ja">{day.kanji}</span></li>;
+            return <li key={day.id} aria-label={`${day.id}${studied ? ", belajar" : ""}`} className={cn("flex h-9 w-9 items-center justify-center rounded-full border-2 text-sm font-bold sm:max-xl:h-10 sm:max-xl:w-10 sm:max-xl:text-base", studied ? "border-action bg-action text-action-contrast" : index === daysSinceMonday ? "border-action text-action" : "border-line text-ink/60")}><span aria-hidden lang="ja">{day.kanji}</span></li>;
           })}
         </ol>
       </section>
 
       {dueIds.length > 0 ? (
-        <section aria-labelledby="judul-ulangan" className="flex flex-wrap items-center justify-between gap-3 border-y-2 border-line py-4">
-          <div><h2 id="judul-ulangan" className="font-display text-lg font-bold">Waktunya diulang</h2><p className="mt-1 text-sm text-ink/70">{dueIds.length} soal menunggu untuk diulang.</p></div>
-          <Button variant="secondary" onClick={() => startReview(dueIds)}><RotateCcw aria-hidden size={18} /> Mulai ulangan</Button>
+        <section aria-labelledby="judul-ulangan" className="ticket flex flex-col gap-3 bg-soft px-6 py-4">
+          <div>
+            <h2 id="judul-ulangan" className="font-display text-lg font-bold">{ticketDate ? `Tiket dari ${ticketDate}` : "Tiket ulangan"}</h2>
+            <p className="mt-1 text-sm text-ink/75">{dueIds.length} soal lama sudah waktunya diingat lagi.</p>
+          </div>
+          {ticket ? <p lang="ja" className="line-clamp-3 border-t-2 border-dashed border-ink/30 pt-3 text-lg leading-loose"><Furigana text={ticket.prompt} enabled={false} /></p> : null}
+          <Button variant="secondary" className="self-start" onClick={() => startReview(dueIds)}><RotateCcw aria-hidden size={18} /> Mulai ulangan</Button>
         </section>
       ) : null}
 

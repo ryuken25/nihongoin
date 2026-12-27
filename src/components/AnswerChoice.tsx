@@ -16,6 +16,8 @@ interface AnswerChoiceProps {
   onSelect?: () => void;
   className?: string;
   markDelay?: number;
+  /** Sedang dibacakan. */
+  speaking?: boolean;
 }
 
 export function AnswerChoice({
@@ -27,6 +29,7 @@ export function AnswerChoice({
   onSelect,
   className,
   markDelay = 0,
+  speaking = false,
 }: AnswerChoiceProps) {
   const filled = selected || status === "correct" || status === "wrong";
   const toneClass =
@@ -59,11 +62,13 @@ export function AnswerChoice({
       aria-pressed={selected}
       disabled={disabled}
       onClick={onSelect}
+      data-speaking={speaking || undefined}
       data-answer-status={status ?? (selected ? "selected" : "idle")}
       className={cn(
         "press-light flex min-h-13 w-full items-center gap-3 rounded-lg border-2 px-3 py-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action enabled:hover:border-action disabled:cursor-not-allowed",
         toneClass,
         disabled && !selected && !status ? "text-ink/80" : "text-ink",
+        speaking && "choice-speaking",
         className,
       )}
     >

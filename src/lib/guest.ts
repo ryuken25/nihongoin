@@ -56,6 +56,8 @@ export interface ActiveSession {
   firstPractice: boolean;
   mode?: "random" | "level";
   lessonId?: string;
+  /** Sesi ulangan. Pilihan jawaban ditutup dulu supaya diingat sendiri. */
+  recall?: boolean;
   retryQueuedIds?: string[];
   retryAnswers?: Record<string, SessionAnswer>;
   retryIntroPending?: boolean;
@@ -129,6 +131,8 @@ export interface GuestState {
     theme: Theme;
     story: boolean;
     sound: boolean;
+    /** Soal dibacakan begitu muncul. */
+    autoRead: boolean;
   };
   reviews: Record<string, ReviewRecord>;
   lastAnsweredAt: Record<string, string>;
@@ -160,7 +164,7 @@ export function createDefaultGuestState(): GuestState {
       levelCheckAnswers: [],
       suggestedExam: null,
     },
-    settings: { furigana: true, theme: "light", story: true, sound: true },
+    settings: { furigana: true, theme: "light", story: true, sound: true, autoRead: false },
     reviews: {},
     lastAnsweredAt: {},
     activity: {},

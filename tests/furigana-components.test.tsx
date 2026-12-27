@@ -477,7 +477,7 @@ describe("latihan dan hasil", () => {
       status: "draft",
     } as Stimulus;
     const state = createDefaultGuestState();
-    state.settings = { furigana: true, theme: "light", story: true, sound: true };
+    state.settings = { furigana: true, theme: "light", story: true, sound: true, autoRead: false };
     state.activeSession = {
       id: "sesi-aktif",
       seed: "benih-contoh",
@@ -491,7 +491,7 @@ describe("latihan dan hasil", () => {
     mockGuest(state);
     mocks.useExamContent.mockReturnValue({
       exam: "n5",
-      content: { exam: "n5", questions: [question], stimuli: [stimulus], lessons: [], stories: [] },
+      content: { exam: "n5", questions: [question], stimuli: [stimulus], lessons: [], stories: [], voices: {} },
       loading: false,
       error: null,
       retry: vi.fn(),
@@ -636,7 +636,7 @@ describe("stempel dan profil", () => {
     const reviewQuestion = questionFixture("soal-ulangan", "{復習|ふくしゅう}の{問題|もんだい}");
     const savedQuestion = questionFixture("soal-simpanan", "{保存|ほぞん}した{問題|もんだい}");
     const state = createDefaultGuestState();
-    state.settings = { furigana: true, theme: "light", story: true, sound: true };
+    state.settings = { furigana: true, theme: "light", story: true, sound: true, autoRead: false };
     state.stamps[story.lessonId] = {
       id: story.stamp.id,
       lessonId: story.lessonId,
@@ -655,7 +655,7 @@ describe("stempel dan profil", () => {
 
     mocks.useExamContent.mockReturnValue({
       exam: "n5",
-      content: { exam: "n5", questions: [reviewQuestion, savedQuestion], stimuli: [], lessons: [], stories: [story] },
+      content: { exam: "n5", questions: [reviewQuestion, savedQuestion], stimuli: [], lessons: [], stories: [story], voices: {} },
       loading: false,
       error: null,
       retry: vi.fn(),

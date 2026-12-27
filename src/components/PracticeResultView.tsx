@@ -7,6 +7,7 @@ import { DateStamp } from "@/components/DateStamp";
 import { Furigana } from "@/components/Furigana";
 import { HomeButton } from "@/components/HomeButton";
 import { Lulu } from "@/components/Lulu";
+import { ResultTrain, type CarOutcome } from "@/components/ResultTrain";
 import { SaveStatus } from "@/components/SaveStatus";
 import { StampBook } from "@/components/StampBook";
 import { StoryLineView } from "@/components/StoryLineView";
@@ -16,7 +17,7 @@ import type { CompletedSession } from "@/lib/guest";
 import { cn } from "@/lib/cn";
 import { sentenceEnd } from "@/lib/practice-display";
 import { toLocalDateKey } from "@/lib/review";
-import { setSoundEnabled } from "@/lib/sound";
+import { playSound, setSoundEnabled } from "@/lib/sound";
 
 export interface ResultAnswerRow {
   questionId: string;
@@ -102,6 +103,8 @@ export function PracticeResultView({
       selectedText: selectedChoice?.text ?? selectedChoice?.imageAlt ?? "",
     }];
   });
+  const cars = rows.map((row): CarOutcome =>
+    row.correct ? "right" : result.retry?.questionIds.includes(row.questionId) ? "fixed" : "missed");
   const dateKey = toLocalDateKey(new Date(result.completedAt));
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -110,17 +113,16 @@ export function PracticeResultView({
   }, [soundEnabled]);
 
   useEffect(() => {
+    const variant = [...result.id].reduce((total, letter) => total + letter.charCodeAt(0), 0);
+    const timer = window.setTimeout(() => playSound("departure", variant), 450);
+    return () => window.clearTimeout(timer);
+  }, [result.id]);
+
+  useEffect(() => {
     window.scrollTo(0, 0);
     headingRef.current?.focus({ preventScroll: true });
   }, [result.id]);
 
-  const retryText = result.retry
-    ? result.retry.attempted === 0
-      ? `${result.retry.total} soal belum dicoba lagi.`
-      : result.retry.correct > 0
-        ? `${result.retry.correct} dari ${result.retry.total} soal coba lagi jadi benar.`
-        : "Belum ada soal coba lagi yang jadi benar."
-    : null;
   const summarySentence = topWrong ? (
     <>
       Paling banyak meleset di <Furigana text={lowerFirst(topWrong)} enabled={furigana} />.
@@ -152,8 +154,8 @@ export function PracticeResultView({
         </div>
         <div className="mt-3 min-w-0">
           <p className="text-ink/80">{summarySentence}</p>
-          {retryText ? <p className="mt-2 text-sm text-ink/75" data-retry-summary>{retryText}</p> : null}
         </div>
+        <div className="mt-5"><ResultTrain cars={cars} /></div>
       </header>
       {resultDetails?.mode === "level" && resultStory && storyEnabled ? (
         <StoryLineView line={resultStory.closing} furigana={furigana} />

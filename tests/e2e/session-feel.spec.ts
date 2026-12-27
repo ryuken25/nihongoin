@@ -464,7 +464,7 @@ test("soal salah mampir ke layar coba lagi dan yang benar diulang tercatat", asy
 
   await expect(page.getByRole("heading", { name: "0 dari 1 benar" })).toBeVisible();
   await expect(page.locator("[data-lulu-line]")).toHaveText("Pelan-pelan saja. Kita ulang bareng, ya.");
-  await expect(page.locator("[data-retry-summary]")).toContainText("1 dari 1 soal coba lagi jadi benar.");
+  await expect(page.locator("[data-retry-summary]")).toContainText("1 diperbaiki");
   await expect(page.locator("[data-date-stamp]")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Pembahasan soal salah" })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Bagian yang perlu diulang" })).toHaveCount(0);

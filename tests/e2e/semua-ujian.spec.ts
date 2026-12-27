@@ -102,7 +102,11 @@ async function completeInterludeIfShown(page: Page) {
     await page.getByRole("button", { name: "Cek urutan" }).click();
   } else {
     const choices = page.getByRole("group", { name: /^Pilihan balasan untuk giliran/ });
-    while (await choices.count()) await choices.getByRole("button").first().click();
+    for (let turn = 1; turn <= 3; turn += 1) {
+    // Lawan bicara baru mengirim pesan berikutnya setelah balasanmu selesai terdengar.
+    await expect(page.getByRole("group", { name: `Pilihan balasan untuk giliran ${turn}` })).toBeVisible({ timeout: 15_000 });
+    await choices.getByRole("button").first().click();
+  }
   }
   const next = page.getByRole("button", { name: "Lanjut ke soal" });
   await expect(next).toBeEnabled();

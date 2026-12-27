@@ -17,6 +17,7 @@ describe("pengaturan suara", () => {
     } as unknown as ReturnType<typeof createDefaultGuestState>;
     const migrated = normalizeGuestState(legacy);
     expect(migrated.settings).toEqual({
+      autoRead: false,
       furigana: false,
       theme: "dark",
       story: false,
