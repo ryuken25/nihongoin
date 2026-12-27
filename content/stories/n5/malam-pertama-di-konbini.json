@@ -20,8 +20,8 @@
       "questionIds": ["n5-konbini-001"],
       "outcome": "incorrect",
       "speaker": "tanaka",
-      "text": "ご注文はおにぎりですね。ごゆっくりどうぞ。",
-      "translation": "Pesanannya onigiri, ya. Silakan pelan-pelan."
+      "text": "はい、おにぎりですね。",
+      "translation": "Baik, onigiri, ya."
     },
     {
       "id": "q002-benar",
@@ -57,7 +57,7 @@
       "questionIds": ["n5-konbini-004"],
       "outcome": "correct",
       "speaker": "tanaka",
-      "text": "100円になります。",
+      "text": "{百円|ひゃくえん}になります。",
       "translation": "Harganya 100 yen."
     },
     {
@@ -87,7 +87,7 @@
       "questionIds": ["n5-konbini-006"],
       "outcome": "correct",
       "speaker": "tanaka",
-      "text": "ふくろにお入れしますね。",
+      "text": "ふくろにお{入|い}れしますね。",
       "translation": "Saya masukkan ke kantong, ya."
     },
     {
@@ -123,7 +123,7 @@
       "questionIds": ["n5-konbini-008"],
       "outcome": "incorrect",
       "speaker": "tanaka",
-      "text": "おはしですね。少々お待ちください。",
+      "text": "おはしですね。{少々|しょうしょう}お{待|ま}ちください。",
       "translation": "Sumpit, ya. Tunggu sebentar."
     },
     {
@@ -145,7 +145,7 @@
       "questionIds": ["n5-konbini-010"],
       "outcome": "correct",
       "speaker": "tanaka",
-      "text": "おはしをお付けしますね。",
+      "text": "おはしをお{付|つ}けしますね。",
       "translation": "Saya sertakan sumpitnya, ya."
     },
     {

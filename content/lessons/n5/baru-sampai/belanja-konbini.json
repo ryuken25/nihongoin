@@ -18,7 +18,7 @@
     "fukuro-response": "menjawab tawaran kantong"
   },
   "version": 2,
-  "status": "draft",
+  "status": "ai_checked",
   "cards": [
     {
       "id": "kata-di-kasir",

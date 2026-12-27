@@ -22,7 +22,7 @@
     "sanbyaku-sanjuu": "membedakan さんびゃく dan さんじゅう"
   },
   "version": 1,
-  "status": "draft",
+  "status": "ai_checked",
   "cards": [
     {
       "id": "harga-yang-kehilangan-nol",
@@ -103,7 +103,7 @@
       "id": "angka-sampai-ribuan",
       "type": "term",
       "title": "Angka yang berubah di tengah jalan",
-      "note": "Susun angka dari satuan terbesar. Angka 1234 dibaca せんにひゃくさんじゅうよん. Untuk harga, empat dibaca よん dan tujuh dibaca なな. Perhatikan bunyi khusus さんびゃく, ろっぴゃく, はっぴゃく, さんぜん, dan はっせん. Tambahkan えん setelah angka untuk menyebut yen.",
+      "note": "Susun angka dari satuan terbesar. Angka 1234 dibaca せんにひゃくさんじゅうよん. Pada 四百円 dan 四千円, empat dibaca よん, tetapi 四円 dibaca よえん. Tujuh dibaca なな. Perhatikan bunyi khusus さんびゃく, ろっぴゃく, はっぴゃく, さんぜん, dan はっせん. Tambahkan えん setelah angka untuk menyebut yen.",
       "audioSegments": [
         {
           "speaker": "raka",
@@ -316,7 +316,7 @@
           ],
           "context": "Kamu ingin mengatakan bahwa harga sekantong sayur adalah 400 yen.",
           "wrong": "{四百円|しひゃくえん}です。",
-          "reason": "Untuk harga, 四 dibaca よん, bukan し. Hal yang sama berlaku untuk 四千円 yang dibaca よんせんえん.",
+          "reason": "Di depan 百, 四 dibaca よん, bukan し. Hal yang sama berlaku untuk 四千円 yang dibaca よんせんえん.",
           "correction": "{四百円|よんひゃくえん}です。"
         },
         {
