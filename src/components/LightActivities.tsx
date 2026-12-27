@@ -43,6 +43,7 @@ export function TapSentenceInput({
             <button
               key={token.id}
               type="button"
+              aria-label={stripFurigana(token.text)}
               aria-pressed={used}
               disabled={disabled || used}
               onClick={() => onChange([...value, token.choiceIndex])}
@@ -100,6 +101,7 @@ export function WordPairBoard({ activity, furigana, onComplete }: { activity: Wo
             <button
               key={item.pairId}
               type="button"
+              aria-label={stripFurigana(item.text)}
               aria-pressed={selected}
               disabled={done}
               onClick={() => side === "word" ? chooseWord(item.pairId) : chooseMeaning(item.pairId)}

@@ -1,8 +1,9 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
-import { loadLessonLevel } from "@/content/lesson-reader";
+import { listLessonChapters, loadLessonLevel } from "@/content/lesson-reader";
 import { loadPracticeContent } from "@/content/practice-reader";
 import type { Question } from "@/content/schema";
+import { stripFurigana } from "@/lib/furigana";
 import type { ActiveSession } from "@/lib/guest";
 import {
   activateWithKeyboard,
@@ -13,6 +14,10 @@ import {
 const lesson = loadLessonLevel("n5", "baru-sampai", "belanja-konbini")!;
 const questions = loadPracticeContent("n5").questions;
 const questionMap = new Map(questions.map((question) => [question.id, question]));
+const allCards = listLessonChapters("n5").flatMap((chapter) =>
+  chapter.levels.flatMap((level) => loadLessonLevel("n5", chapter.id, level.id)?.cards ?? []),
+);
+const interludeTitle = /^(Pasangkan kata dengan artinya|Urutkan kartunya|Balas chat)$/;
 const levelPath = "/belajar/n5/baru-sampai/belanja-konbini";
 
 async function openLevel(page: Page) {
@@ -66,7 +71,7 @@ async function chooseTokens(page: Page, question: Question, order: readonly numb
   if (question.type !== "sentence_ordering") throw new Error("Aktivitas ketuk harus berasal dari soal susun kalimat");
   const group = page.getByRole("group", { name: "Potongan kata" });
   for (const choiceIndex of order) {
-    const button = group.getByRole("button", { name: question.choices[choiceIndex]!.text!, exact: true });
+    const button = group.getByRole("button", { name: stripFurigana(question.choices[choiceIndex]!.text!), exact: true });
     if (keyboard) await activateWithKeyboard(page, button);
     else await button.click();
   }
@@ -104,32 +109,61 @@ async function answerCurrent(page: Page, correct: boolean, keyboard = false) {
   return id!;
 }
 
+async function press(page: Page, button: Locator, keyboard: boolean) {
+  if (keyboard) await activateWithKeyboard(page, button);
+  else await button.click();
+}
+
 async function completeWordPairs(page: Page, keyboard: boolean) {
-  await expect(page.getByRole("heading", { name: "Pasangkan kata dengan artinya" })).toBeVisible();
-  const card = lesson.cards.find((item) => item.type === "term");
-  if (card?.type !== "term") throw new Error("Kartu kata tidak ditemukan");
-  for (const term of card.terms) {
-    const word = page.getByRole("group", { name: "Kata", exact: true }).getByRole("button", { name: term.word, exact: true });
-    if (keyboard) await activateWithKeyboard(page, word);
-    else await word.click();
-    const meaning = page.getByRole("group", { name: "Arti", exact: true }).getByRole("button", { name: term.meaning, exact: true });
-    if (keyboard) await activateWithKeyboard(page, meaning);
-    else await meaning.click();
+  const wordGroup = page.getByRole("group", { name: "Kata", exact: true });
+  const meaningGroup = page.getByRole("group", { name: "Arti", exact: true });
+  const words = await wordGroup.getByRole("button").evaluateAll((items) => items.map((item) => item.getAttribute("aria-label")));
+  const meanings = await meaningGroup.getByRole("button").evaluateAll((items) => items.map((item) => item.getAttribute("aria-label")));
+  const terms = allCards.flatMap((card) => card.type === "term" ? card.terms : []);
+  for (const word of words) {
+    const term = terms.find((item) => stripFurigana(item.word) === word && meanings.includes(stripFurigana(item.meaning)));
+    if (!term) throw new Error(`Pasangan kata ${word} tidak ditemukan`);
+    await press(page, wordGroup.getByRole("button", { name: word!, exact: true }), keyboard);
+    await press(page, meaningGroup.getByRole("button", { name: stripFurigana(term.meaning), exact: true }), keyboard);
   }
+}
+
+async function completeOrdering(page: Page, keyboard: boolean) {
+  const rows = page.locator("[data-order-id]");
+  const readIds = () => rows.evaluateAll((items) => items.map((item) => item.getAttribute("data-order-id")!));
+  const shown = await readIds();
+  const card = allCards.find((item) => item.type === "urutkan" && item.items.every((entry) => shown.includes(entry.id)));
+  if (card?.type !== "urutkan") throw new Error("Kartu urutkan tidak ditemukan");
+  for (const [target, id] of card.items.map((item) => item.id).entries()) {
+    for (let index = (await readIds()).indexOf(id); index > target; index -= 1) {
+      await press(page, page.locator(`[data-order-id="${id}"]`).getByRole("button").first(), keyboard);
+    }
+  }
+  await press(page, page.getByRole("button", { name: "Cek urutan" }), keyboard);
+}
+
+async function completeChat(page: Page, keyboard: boolean) {
+  const choices = page.getByRole("group", { name: /^Pilihan balasan untuk giliran/ });
+  while (await choices.count()) await press(page, choices.getByRole("button").first(), keyboard);
+}
+
+async function completeInterlude(page: Page, keyboard: boolean) {
+  if (await page.getByRole("heading", { name: "Pasangkan kata dengan artinya" }).count()) await completeWordPairs(page, keyboard);
+  else if (await page.getByRole("heading", { name: "Urutkan kartunya" }).count()) await completeOrdering(page, keyboard);
+  else await completeChat(page, keyboard);
   const next = page.getByRole("button", { name: "Lanjut ke soal" });
   await expect(next).toBeEnabled();
-  if (keyboard) await activateWithKeyboard(page, next);
-  else await next.click();
+  await press(page, next, keyboard);
 }
 
 async function continueAfterAnswer(page: Page, keyboard: boolean) {
   const next = page.getByRole("button", { name: /Soal berikutnya|Lihat hasil/ });
   if (keyboard) await activateWithKeyboard(page, next);
   else await next.click();
-  const ready = page.locator("[data-question-id]").or(page.locator("[data-session-result]")).or(page.getByRole("heading", { name: "Pasangkan kata dengan artinya" }));
+  const ready = page.locator("[data-question-id]").or(page.locator("[data-session-result]")).or(page.getByRole("heading", { name: interludeTitle }));
   await expect(ready.first()).toBeVisible();
-  if (await page.getByRole("heading", { name: "Pasangkan kata dengan artinya" }).count()) {
-    await completeWordPairs(page, keyboard);
+  if (await page.getByRole("heading", { name: interludeTitle }).count()) {
+    await completeInterlude(page, keyboard);
     await expect(page.locator("[data-question-id]")).toBeVisible();
   }
 }
