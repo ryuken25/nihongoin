@@ -5,7 +5,9 @@
   "levelId": "angka-harga",
   "title": "Angka dan harga",
   "goal": "Bisa menyebut harga sampai ribuan yen, meminta jumlah barang dengan penghitung yang umum, menanyakan total, dan mencari pilihan yang lebih murah.",
-  "themes": ["umum"],
+  "themes": [
+    "umum"
+  ],
   "prerequisites": [],
   "conceptNames": {
     "kazu-kihon": "angka dasar sampai ribuan",
@@ -30,32 +32,38 @@
         {
           "speaker": "tanaka",
           "script": "こんにちは。{今日|きょう}は{野菜|やさい}と{果物|くだもの}が{安|やす}いですよ。",
-          "reading": "こんにちは。きょうはやさいとくだものがやすいですよ。"
+          "reading": "こんにちは。きょうはやさいとくだものがやすいですよ。",
+          "audioSrc": "/media/n5/materi/angka-harga-1.mp3"
         },
         {
           "speaker": "raka",
           "script": "お{金|かね}は{千円|せんえん}だけです。りんごはいくらですか。",
-          "reading": "おかねはせんえんだけです。りんごはいくらですか。"
+          "reading": "おかねはせんえんだけです。りんごはいくらですか。",
+          "audioSrc": "/media/n5/materi/angka-harga-1.mp3"
         },
         {
           "speaker": "tanaka",
           "script": "{今日|きょう}は{三|みっ}つ{三百円|さんびゃくえん}です。",
-          "reading": "きょうはみっつさんびゃくえんです。"
+          "reading": "きょうはみっつさんびゃくえんです。",
+          "audioSrc": "/media/n5/materi/angka-harga-1.mp3"
         },
         {
           "speaker": "raka",
           "script": "え、{三十円|さんじゅうえん}ですか。{安|やす}いですね。",
-          "reading": "え、さんじゅうえんですか。やすいですね。"
+          "reading": "え、さんじゅうえんですか。やすいですね。",
+          "audioSrc": "/media/n5/materi/angka-harga-1.mp3"
         },
         {
           "speaker": "tanaka",
           "script": "いえ、{三百円|さんびゃくえん}です。{三十円|さんじゅうえん}ではありません。",
-          "reading": "いえ、さんびゃくえんです。さんじゅうえんではありません。"
+          "reading": "いえ、さんびゃくえんです。さんじゅうえんではありません。",
+          "audioSrc": "/media/n5/materi/angka-harga-1.mp3"
         },
         {
           "speaker": "raka",
           "script": "あ、{三百円|さんびゃくえん}ですね。りんごを{三|みっ}つください。",
-          "reading": "あ、さんびゃくえんですね。りんごをみっつください。"
+          "reading": "あ、さんびゃくえんですね。りんごをみっつください。",
+          "audioSrc": "/media/n5/materi/angka-harga-1.mp3"
         }
       ],
       "lines": [
@@ -100,17 +108,20 @@
         {
           "speaker": "raka",
           "script": "{一|いち}、{二|に}、{三|さん}、{四|よん}、{五|ご}。",
-          "reading": "いち、に、さん、よん、ご。"
+          "reading": "いち、に、さん、よん、ご。",
+          "audioSrc": "/media/n5/materi/angka-harga-2.mp3"
         },
         {
           "speaker": "tanaka",
           "script": "{六|ろく}、{七|なな}、{八|はち}、{九|きゅう}、{十|じゅう}、{百|ひゃく}、{千|せん}。",
-          "reading": "ろく、なな、はち、きゅう、じゅう、ひゃく、せん。"
+          "reading": "ろく、なな、はち、きゅう、じゅう、ひゃく、せん。",
+          "audioSrc": "/media/n5/materi/angka-harga-2.mp3"
         },
         {
           "speaker": "raka",
           "script": "{三百|さんびゃく}、{六百|ろっぴゃく}、{八百|はっぴゃく}、{三千|さんぜん}、{八千|はっせん}。",
-          "reading": "さんびゃく、ろっぴゃく、はっぴゃく、さんぜん、はっせん。"
+          "reading": "さんびゃく、ろっぴゃく、はっぴゃく、さんぜん、はっせん。",
+          "audioSrc": "/media/n5/materi/angka-harga-2.mp3"
         }
       ],
       "terms": [
@@ -125,9 +136,10 @@
           },
           "audioSegments": [
             {
-              "speaker": "raka",
+              "speaker": "aoi",
               "script": "{一|いち}から{十|じゅう}まで。",
-              "reading": "いちからじゅうまで。"
+              "reading": "いちからじゅうまで。",
+              "audioSrc": "/media/n5/materi/angka-harga-2-kazu-kihon.mp3"
             }
           ]
         },
@@ -144,7 +156,8 @@
             {
               "speaker": "tanaka",
               "script": "{三百|さんびゃく}、{六百|ろっぴゃく}、{八百|はっぴゃく}。",
-              "reading": "さんびゃく、ろっぴゃく、はっぴゃく。"
+              "reading": "さんびゃく、ろっぴゃく、はっぴゃく。",
+              "audioSrc": "/media/n5/materi/angka-harga-2-hyaku.mp3"
             }
           ]
         },
@@ -161,7 +174,8 @@
             {
               "speaker": "tanaka",
               "script": "{三千|さんぜん}、{八千|はっせん}。",
-              "reading": "さんぜん、はっせん。"
+              "reading": "さんぜん、はっせん。",
+              "audioSrc": "/media/n5/materi/angka-harga-2-sen.mp3"
             }
           ]
         },
@@ -178,7 +192,8 @@
             {
               "speaker": "tanaka",
               "script": "{八百円|はっぴゃくえん}です。",
-              "reading": "はっぴゃくえんです。"
+              "reading": "はっぴゃくえんです。",
+              "audioSrc": "/media/n5/materi/angka-harga-2-en.mp3"
             }
           ]
         },
@@ -193,9 +208,10 @@
           },
           "audioSegments": [
             {
-              "speaker": "raka",
+              "speaker": "aoi",
               "script": "いくらですか。",
-              "reading": "いくらですか。"
+              "reading": "いくらですか。",
+              "audioSrc": "/media/n5/materi/angka-harga-2-ikura.mp3"
             }
           ]
         }
@@ -224,17 +240,20 @@
         {
           "speaker": "raka",
           "script": "りんごを{三|みっ}つください。",
-          "reading": "りんごをみっつください。"
+          "reading": "りんごをみっつください。",
+          "audioSrc": "/media/n5/materi/angka-harga-3.mp3"
         },
         {
           "speaker": "raka",
           "script": "ネギを{二本|にほん}ください。",
-          "reading": "ネギをにほんください。"
+          "reading": "ネギをにほんください。",
+          "audioSrc": "/media/n5/materi/angka-harga-3.mp3"
         },
         {
           "speaker": "raka",
           "script": "{紙|かみ}を{三枚|さんまい}ください。",
-          "reading": "かみをさんまいください。"
+          "reading": "かみをさんまいください。",
+          "audioSrc": "/media/n5/materi/angka-harga-3.mp3"
         }
       ]
     },
@@ -261,22 +280,26 @@
         {
           "speaker": "raka",
           "script": "これはいくらですか。",
-          "reading": "これはいくらですか。"
+          "reading": "これはいくらですか。",
+          "audioSrc": "/media/n5/materi/angka-harga-4.mp3"
         },
         {
           "speaker": "tanaka",
           "script": "{全部|ぜんぶ}で{六百円|ろっぴゃくえん}です。",
-          "reading": "ぜんぶでろっぴゃくえんです。"
+          "reading": "ぜんぶでろっぴゃくえんです。",
+          "audioSrc": "/media/n5/materi/angka-harga-4.mp3"
         },
         {
           "speaker": "raka",
           "script": "もう{少|すこ}し{安|やす}いのはありますか。",
-          "reading": "もうすこしやすいのはありますか。"
+          "reading": "もうすこしやすいのはありますか。",
+          "audioSrc": "/media/n5/materi/angka-harga-4.mp3"
         },
         {
           "speaker": "raka",
           "script": "もう{少|すこ}し{安|やす}いのを{見|み}せてください。",
-          "reading": "もうすこしやすいのをみせてください。"
+          "reading": "もうすこしやすいのをみせてください。",
+          "audioSrc": "/media/n5/materi/angka-harga-4.mp3"
         }
       ]
     },
@@ -286,21 +309,32 @@
       "title": "Jangan biarkan dompet salah paham",
       "mistakes": [
         {
-          "conceptIds": ["yon-shi", "hyaku", "sen"],
+          "conceptIds": [
+            "yon-shi",
+            "hyaku",
+            "sen"
+          ],
           "context": "Kamu ingin mengatakan bahwa harga sekantong sayur adalah 400 yen.",
           "wrong": "{四百円|しひゃくえん}です。",
           "reason": "Untuk harga, 四 dibaca よん, bukan し. Hal yang sama berlaku untuk 四千円 yang dibaca よんせんえん.",
           "correction": "{四百円|よんひゃくえん}です。"
         },
         {
-          "conceptIds": ["counter-order", "counters"],
+          "conceptIds": [
+            "counter-order",
+            "counters"
+          ],
           "context": "Kamu ingin meminta tiga apel kepada Pak Tanaka.",
           "wrong": "{三|みっ}つりんごをください。",
           "reason": "Dalam pola permintaan ini, sebut barangnya lebih dulu dengan を. Jumlahnya berdiri setelah barang dan tepat sebelum ください.",
           "correction": "りんごを{三|みっ}つください。"
         },
         {
-          "conceptIds": ["sanbyaku-sanjuu", "hyaku", "en"],
+          "conceptIds": [
+            "sanbyaku-sanjuu",
+            "hyaku",
+            "en"
+          ],
           "context": "Pak Tanaka mengatakan bahwa tiga apel berharga 300 yen, tetapi kamu menangkap harga 30 yen.",
           "wrong": "りんごは{三十円|さんじゅうえん}です。",
           "reason": "さんじゅう berarti tiga puluh, sedangkan さんびゃく berarti tiga ratus. Dengarkan bunyi びゃく supaya satu nolnya tidak hilang.",
@@ -311,17 +345,20 @@
         {
           "speaker": "raka",
           "script": "{四百円|よんひゃくえん}です。",
-          "reading": "よんひゃくえんです。"
+          "reading": "よんひゃくえんです。",
+          "audioSrc": "/media/n5/materi/angka-harga-5.mp3"
         },
         {
           "speaker": "raka",
           "script": "りんごを{三|みっ}つください。",
-          "reading": "りんごをみっつください。"
+          "reading": "りんごをみっつください。",
+          "audioSrc": "/media/n5/materi/angka-harga-5.mp3"
         },
         {
           "speaker": "tanaka",
           "script": "りんごは{三百円|さんびゃくえん}です。",
-          "reading": "りんごはさんびゃくえんです。"
+          "reading": "りんごはさんびゃくえんです。",
+          "audioSrc": "/media/n5/materi/angka-harga-5.mp3"
         }
       ]
     },
@@ -331,31 +368,47 @@
       "title": "Dompet memilih urutan",
       "prompt": "Urutkan harga dari yang termurah ke yang termahal.",
       "items": [
-        { "id": "tomat-80", "text": "Tomat 80円 (はちじゅうえん)" },
-        { "id": "apel-300", "text": "Tiga apel 300円 (さんびゃくえん)" },
-        { "id": "anggur-600", "text": "Anggur 600円 (ろっぴゃくえん)" },
-        { "id": "semangka-800", "text": "Semangka 800円 (はっぴゃくえん)" }
+        {
+          "id": "tomat-80",
+          "text": "Tomat 80円 (はちじゅうえん)"
+        },
+        {
+          "id": "apel-300",
+          "text": "Tiga apel 300円 (さんびゃくえん)"
+        },
+        {
+          "id": "anggur-600",
+          "text": "Anggur 600円 (ろっぴゃくえん)"
+        },
+        {
+          "id": "semangka-800",
+          "text": "Semangka 800円 (はっぴゃくえん)"
+        }
       ],
       "audioSegments": [
         {
           "speaker": "tanaka",
           "script": "トマトは{八十円|はちじゅうえん}です。",
-          "reading": "トマトははちじゅうえんです。"
+          "reading": "トマトははちじゅうえんです。",
+          "audioSrc": "/media/n5/materi/angka-harga-6.mp3"
         },
         {
           "speaker": "raka",
           "script": "りんごは{三|みっ}つ{三百円|さんびゃくえん}です。",
-          "reading": "りんごはみっつさんびゃくえんです。"
+          "reading": "りんごはみっつさんびゃくえんです。",
+          "audioSrc": "/media/n5/materi/angka-harga-6.mp3"
         },
         {
           "speaker": "tanaka",
           "script": "ぶどうは{六百円|ろっぴゃくえん}です。",
-          "reading": "ぶどうはろっぴゃくえんです。"
+          "reading": "ぶどうはろっぴゃくえんです。",
+          "audioSrc": "/media/n5/materi/angka-harga-6.mp3"
         },
         {
           "speaker": "raka",
           "script": "すいかは{八百円|はっぴゃくえん}です。",
-          "reading": "すいかははっぴゃくえんです。"
+          "reading": "すいかははっぴゃくえんです。",
+          "audioSrc": "/media/n5/materi/angka-harga-6.mp3"
         }
       ]
     }

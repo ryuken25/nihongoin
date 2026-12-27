@@ -6,7 +6,7 @@ import { useState } from "react";
 import { AnswerChoice } from "@/components/AnswerChoice";
 import { Furigana } from "@/components/Furigana";
 import { ChatReplyBoard, DialogBubbles, OrderingBoard } from "@/components/LightActivities";
-import { PracticeAudio } from "@/components/PracticeAudio";
+import { PracticeAudio, WordAudio } from "@/components/PracticeAudio";
 import { StoryLineView } from "@/components/StoryLineView";
 import type { LessonCard as LessonCardData } from "@/content/lesson-schema";
 import { chatReplyActivityFromCard, orderingActivityFromCard } from "@/lib/light-activities";
@@ -62,6 +62,8 @@ function CheckCard({ card, furigana }: { card: Extract<LessonCardData, { type: "
             <span>{correct ? "Benar." : "Belum tepat."} <Japanese text={card.choices[card.answerIndex]!} furigana={furigana} /></span>
           </p>
           <p className="mt-2 text-sm text-ink/75"><Furigana text={card.explanation} enabled={furigana} /></p>
+          {/* Audio memuat jawabannya, jadi baru tampil setelah dicek. */}
+          <div className="mt-4"><PracticeAudio segments={card.audioSegments} framed={false} playLimit={null} /></div>
         </div>
       ) : null}
     </div>
@@ -73,7 +75,7 @@ export function LessonCardBody({ card, furigana }: { card: LessonCardData; furig
 
   return (
     <div className="flex min-w-0 flex-col gap-5">
-      {audioReady ? <PracticeAudio segments={card.audioSegments} framed={false} /> : null}
+      {audioReady && card.type !== "check" ? <PracticeAudio segments={card.audioSegments} framed={false} playLimit={null} /> : null}
 
       {card.type === "hook" ? <div className="text-lg leading-8"><StoryLineView line={{ speaker: card.speaker, text: card.situation }} furigana={furigana} /></div> : null}
 
@@ -83,10 +85,11 @@ export function LessonCardBody({ card, furigana }: { card: LessonCardData; furig
           <div className="mt-3">
             {card.terms.map((term) => (
               <section key={term.id} className="border-t border-line py-4" aria-label={stripFurigana(term.meaning)}>
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   <p className="font-display text-2xl font-bold" lang="ja">
                     <Furigana text={term.word === term.reading || stripFurigana(term.word) !== term.word ? term.word : `{${term.word}|${term.reading}}`} enabled={furigana} />
                   </p>
+                  <WordAudio audioSrc={term.audioSegments[0]?.audioSrc} label={`Putar suara ${stripFurigana(term.word)}`} />
                   <p className="text-ink/75"><Furigana text={term.meaning} enabled={furigana} /></p>
                 </div>
                 <p className="mt-3 text-lg"><Japanese text={term.example.japanese} furigana={furigana} /></p>

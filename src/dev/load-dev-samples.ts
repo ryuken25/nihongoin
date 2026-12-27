@@ -73,7 +73,7 @@ export function loadDevSamples(): DevSamples {
     turns: [
       {
         speaker: "misaki",
-        text: "はじめまして。三崎です。",
+        text: "はじめまして。ミサキです。",
         translation: "Perkenalkan, saya Misaki.",
         choices: [
           { id: "salam-kenal", text: "はじめまして。ラカです。", translation: "Perkenalkan, saya Raka." },
@@ -108,7 +108,7 @@ export function loadDevSamples(): DevSamples {
     audioSegments: [{ speaker: "raka", script: "はじめまして。", reading: "はじめまして。" }],
     lines: [
       { speaker: "raka", text: "はじめまして。ラカです。", translation: "Perkenalkan, saya Raka." },
-      { speaker: "misaki", text: "三崎です。よろしくお願いします。", translation: "Saya Misaki. Senang berkenalan denganmu." },
+      { speaker: "misaki", text: "ミサキです。よろしくお願いします。", translation: "Saya Misaki. Senang berkenalan denganmu." },
     ],
   });
   const story = loadStoryForLesson("n5/baru-sampai/belanja-konbini")!;

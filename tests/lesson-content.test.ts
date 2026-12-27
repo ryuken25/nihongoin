@@ -29,7 +29,6 @@ describe("materi konbini", () => {
     expect(term?.type === "term" && term.terms.map((item) => item.word)).toEqual([
       "これ", "それ", "いくら", "ふくろ", "おはし",
     ]);
-    expect(JSON.stringify(lesson)).not.toContain("audioSrc");
     expect(lesson.cards.every((card) => card.audioSegments.length > 0)).toBe(true);
 
     const chapters = listLessonChapters("n5");

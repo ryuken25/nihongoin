@@ -678,13 +678,14 @@
     ],
     "difficulty": 2,
     "version": 1,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "text",
     "audioSegments": [
       {
         "speaker": "tanaka",
         "script": "このメロンは{八千円|はっせんえん}です。{今日|きょう}は{三千円|さんぜんえん}です。",
-        "reading": "このメロンははっせんえんです。きょうはさんぜんえんです。"
+        "reading": "このメロンははっせんえんです。きょうはさんぜんえんです。",
+        "audioSrc": "/media/n5/n5-angka-harga-010.mp3"
       }
     ],
     "review": {
@@ -746,18 +747,20 @@
     ],
     "difficulty": 2,
     "version": 1,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "text",
     "audioSegments": [
       {
         "speaker": "tanaka",
         "script": "このりんごは{八百円|はっぴゃくえん}です。",
-        "reading": "このりんごははっぴゃくえんです。"
+        "reading": "このりんごははっぴゃくえんです。",
+        "audioSrc": "/media/n5/n5-angka-harga-011.mp3"
       },
       {
         "speaker": "raka",
         "script": "もう{少|すこ}し{安|やす}いのはありますか。",
-        "reading": "もうすこしやすいのはありますか。"
+        "reading": "もうすこしやすいのはありますか。",
+        "audioSrc": "/media/n5/n5-angka-harga-011.mp3"
       }
     ],
     "review": {
@@ -819,23 +822,26 @@
     ],
     "difficulty": 3,
     "version": 1,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
         "speaker": "tanaka",
         "script": "こんにちは。{今日|きょう}はりんご{三|みっ}つ{三百円|さんびゃくえん}です。ネギ{二本|にほん}{二百円|にひゃくえん}です。",
-        "reading": "こんにちは。きょうはりんごみっつさんびゃくえんです。ネギにほんにひゃくえんです。"
+        "reading": "こんにちは。きょうはりんごみっつさんびゃくえんです。ネギにほんにひゃくえんです。",
+        "audioSrc": "/media/n5/n5-angka-harga-012.mp3"
       },
       {
         "speaker": "raka",
         "script": "りんごを{三|みっ}つと、ネギを{二本|にほん}ください。{全部|ぜんぶ}でいくらですか。",
-        "reading": "りんごをみっつと、ネギをにほんください。ぜんぶでいくらですか。"
+        "reading": "りんごをみっつと、ネギをにほんください。ぜんぶでいくらですか。",
+        "audioSrc": "/media/n5/n5-angka-harga-012.mp3"
       },
       {
         "speaker": "tanaka",
         "script": "{全部|ぜんぶ}で{五百円|ごひゃくえん}です。",
-        "reading": "ぜんぶでごひゃくえんです。"
+        "reading": "ぜんぶでごひゃくえんです。",
+        "audioSrc": "/media/n5/n5-angka-harga-012.mp3"
       }
     ],
     "review": {

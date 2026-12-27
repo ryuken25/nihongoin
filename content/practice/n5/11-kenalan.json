@@ -678,13 +678,14 @@
     ],
     "difficulty": 1,
     "version": 1,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "text",
     "audioSegments": [
       {
         "speaker": "yamada",
         "script": "お{名前|なまえ}は{何|なん}ですか。",
-        "reading": "おなまえはなんですか。"
+        "reading": "おなまえはなんですか。",
+        "audioSrc": "/media/n5/n5-kenalan-010.mp3"
       }
     ],
     "review": {
@@ -746,13 +747,14 @@
     ],
     "difficulty": 1,
     "version": 1,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "text",
     "audioSegments": [
       {
         "speaker": "misaki",
-        "script": "はじめまして。となりの{花屋|はなや}の三崎です。",
-        "reading": "はじめまして。となりのはなやのみさきです。"
+        "script": "はじめまして。となりの{花屋|はなや}のミサキです。",
+        "reading": "はじめまして。となりのはなやのみさきです。",
+        "audioSrc": "/media/n5/n5-kenalan-011.mp3"
       }
     ],
     "review": {
@@ -814,23 +816,26 @@
     ],
     "difficulty": 2,
     "version": 1,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
         "speaker": "raka",
         "script": "はじめまして。ラカです。インドネシアから{来|き}ました。",
-        "reading": "はじめまして。ラカです。インドネシアからきました。"
+        "reading": "はじめまして。ラカです。インドネシアからきました。",
+        "audioSrc": "/media/n5/n5-kenalan-012.mp3"
       },
       {
         "speaker": "misaki",
-        "script": "となりの{花屋|はなや}の三崎です。わたしは{大阪|おおさか}から{来|き}ました。",
-        "reading": "となりのはなやのみさきです。わたしはおおさかからきました。"
+        "script": "となりの{花屋|はなや}のミサキです。わたしは{大阪|おおさか}から{来|き}ました。",
+        "reading": "となりのはなやのみさきです。わたしはおおさかからきました。",
+        "audioSrc": "/media/n5/n5-kenalan-012.mp3"
       },
       {
         "speaker": "raka",
         "script": "わたしはさくらオフィスの{会社員|かいしゃいん}です。どうぞよろしく。",
-        "reading": "わたしはさくらオフィスのかいしゃいんです。どうぞよろしく。"
+        "reading": "わたしはさくらオフィスのかいしゃいんです。どうぞよろしく。",
+        "audioSrc": "/media/n5/n5-kenalan-012.mp3"
       }
     ],
     "review": {

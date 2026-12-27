@@ -678,13 +678,14 @@
     ],
     "difficulty": 1,
     "version": 2,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "text",
     "audioSegments": [
       {
         "speaker": "raka",
         "script": "すみません、{東川駅|ひがしかわえき}へ{行|い}きます。なんばんせんですか。",
-        "reading": "すみません、ひがしかわえきへいきます。なんばんせんですか。"
+        "reading": "すみません、ひがしかわえきへいきます。なんばんせんですか。",
+        "audioSrc": "/media/n5/n5-naik-kereta-010.mp3"
       }
     ],
     "review": {
@@ -746,13 +747,14 @@
     ],
     "difficulty": 1,
     "version": 1,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "text",
     "audioSegments": [
       {
         "speaker": "raka",
         "script": "すみません、{東川駅|ひがしかわえき}までどのぐらいかかりますか。",
-        "reading": "すみません、ひがしかわえきまでどのぐらいかかりますか。"
+        "reading": "すみません、ひがしかわえきまでどのぐらいかかりますか。",
+        "audioSrc": "/media/n5/n5-naik-kereta-011.mp3"
       }
     ],
     "review": {
@@ -814,28 +816,32 @@
     ],
     "difficulty": 3,
     "version": 2,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
         "speaker": "raka",
         "script": "すみません、{東川駅|ひがしかわえき}へ{行|い}きます。なんばんせんですか。",
-        "reading": "すみません、ひがしかわえきへいきます。なんばんせんですか。"
+        "reading": "すみません、ひがしかわえきへいきます。なんばんせんですか。",
+        "audioSrc": "/media/n5/n5-naik-kereta-012.mp3"
       },
       {
         "speaker": "stasiun",
         "script": "にばんせんです。{十分|じゅっぷん}ぐらいです。",
-        "reading": "にばんせんです。じゅっぷんぐらいです。"
+        "reading": "にばんせんです。じゅっぷんぐらいです。",
+        "audioSrc": "/media/n5/n5-naik-kereta-012.mp3"
       },
       {
         "speaker": "raka",
         "script": "にばんせんの{電車|でんしゃ}に{乗|の}ります。{東川駅|ひがしかわえき}で{降|お}ります。",
-        "reading": "にばんせんのでんしゃにのります。ひがしかわえきでおります。"
+        "reading": "にばんせんのでんしゃにのります。ひがしかわえきでおります。",
+        "audioSrc": "/media/n5/n5-naik-kereta-012.mp3"
       },
       {
         "speaker": "stasiun",
         "script": "はい。{次|つぎ}は{東川|ひがしかわ}です。",
-        "reading": "はい。つぎはひがしかわです。"
+        "reading": "はい。つぎはひがしかわです。",
+        "audioSrc": "/media/n5/n5-naik-kereta-012.mp3"
       }
     ],
     "review": {

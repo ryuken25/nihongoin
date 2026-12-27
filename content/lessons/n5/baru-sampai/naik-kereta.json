@@ -5,7 +5,9 @@
   "levelId": "naik-kereta",
   "title": "Naik kereta",
   "goal": "Bisa menyebut tujuan dan alat perjalanan, menanyakan peron dan lama perjalanan, serta memahami kapan naik dan turun kereta.",
-  "themes": ["stasiun"],
+  "themes": [
+    "stasiun"
+  ],
   "prerequisites": [],
   "conceptNames": {
     "tujuan-dan-alat": "〜へ/に行きます dan で untuk alat",
@@ -26,22 +28,26 @@
         {
           "speaker": "stasiun",
           "script": "まもなく、{三番線|さんばんせん}に{電車|でんしゃ}が{来|き}ます。{次|つぎ}は{西川|にしかわ}です。",
-          "reading": "まもなく、さんばんせんにでんしゃがきます。つぎはにしかわです。"
+          "reading": "まもなく、さんばんせんにでんしゃがきます。つぎはにしかわです。",
+          "audioSrc": "/media/n5/materi/naik-kereta-1.mp3"
         },
         {
           "speaker": "raka",
           "script": "すみません、{東川駅|ひがしかわえき}へ{行|い}きます。{何番線|なんばんせん}ですか。",
-          "reading": "すみません、ひがしかわえきへいきます。なんばんせんですか。"
+          "reading": "すみません、ひがしかわえきへいきます。なんばんせんですか。",
+          "audioSrc": "/media/n5/materi/naik-kereta-1.mp3"
         },
         {
           "speaker": "stasiun",
           "script": "{東川駅|ひがしかわえき}は{二番線|にばんせん}です。{三番線|さんばんせん}は{反対|はんたい}ですよ。",
-          "reading": "ひがしかわえきはにばんせんです。さんばんせんははんたいですよ。"
+          "reading": "ひがしかわえきはにばんせんです。さんばんせんははんたいですよ。",
+          "audioSrc": "/media/n5/materi/naik-kereta-1.mp3"
         },
         {
           "speaker": "raka",
           "script": "あ、{反対|はんたい}ですね。ありがとうございます。{気|き}をつけます。",
-          "reading": "あ、はんたいですね。ありがとうございます。きをつけます。"
+          "reading": "あ、はんたいですね。ありがとうございます。きをつけます。",
+          "audioSrc": "/media/n5/materi/naik-kereta-1.mp3"
         }
       ],
       "lines": [
@@ -90,17 +96,20 @@
         {
           "speaker": "raka",
           "script": "レンさんの{家|いえ}へ{行|い}きます。",
-          "reading": "レンさんのいえへいきます。"
+          "reading": "レンさんのいえへいきます。",
+          "audioSrc": "/media/n5/materi/naik-kereta-2.mp3"
         },
         {
           "speaker": "raka",
           "script": "{東川駅|ひがしかわえき}に{行|い}きます。",
-          "reading": "ひがしかわえきにいきます。"
+          "reading": "ひがしかわえきにいきます。",
+          "audioSrc": "/media/n5/materi/naik-kereta-2.mp3"
         },
         {
           "speaker": "raka",
           "script": "{電車|でんしゃ}で{行|い}きます。",
-          "reading": "でんしゃでいきます。"
+          "reading": "でんしゃでいきます。",
+          "audioSrc": "/media/n5/materi/naik-kereta-2.mp3"
         }
       ]
     },
@@ -127,22 +136,26 @@
         {
           "speaker": "raka",
           "script": "{東京駅|とうきょうえき}から{東川駅|ひがしかわえき}まで{電車|でんしゃ}で{行|い}きます。",
-          "reading": "とうきょうえきからひがしかわえきまででんしゃでいきます。"
+          "reading": "とうきょうえきからひがしかわえきまででんしゃでいきます。",
+          "audioSrc": "/media/n5/materi/naik-kereta-3.mp3"
         },
         {
           "speaker": "raka",
           "script": "{東川駅|ひがしかわえき}へ{行|い}きます。{何番線|なんばんせん}ですか。",
-          "reading": "ひがしかわえきへいきます。なんばんせんですか。"
+          "reading": "ひがしかわえきへいきます。なんばんせんですか。",
+          "audioSrc": "/media/n5/materi/naik-kereta-3.mp3"
         },
         {
           "speaker": "raka",
           "script": "{東川駅|ひがしかわえき}までどのぐらいかかりますか。",
-          "reading": "ひがしかわえきまでどのぐらいかかりますか。"
+          "reading": "ひがしかわえきまでどのぐらいかかりますか。",
+          "audioSrc": "/media/n5/materi/naik-kereta-3.mp3"
         },
         {
           "speaker": "stasiun",
           "script": "{十分|じゅっぷん}ぐらいです。",
-          "reading": "じゅっぷんぐらいです。"
+          "reading": "じゅっぷんぐらいです。",
+          "audioSrc": "/media/n5/materi/naik-kereta-3.mp3"
         }
       ]
     },
@@ -169,22 +182,26 @@
         {
           "speaker": "raka",
           "script": "{二番線|にばんせん}の{電車|でんしゃ}に{乗|の}ります。",
-          "reading": "にばんせんのでんしゃにのります。"
+          "reading": "にばんせんのでんしゃにのります。",
+          "audioSrc": "/media/n5/materi/naik-kereta-4.mp3"
         },
         {
           "speaker": "raka",
           "script": "{東川駅|ひがしかわえき}で{降|お}ります。",
-          "reading": "ひがしかわえきでおります。"
+          "reading": "ひがしかわえきでおります。",
+          "audioSrc": "/media/n5/materi/naik-kereta-4.mp3"
         },
         {
           "speaker": "stasiun",
           "script": "{次|つぎ}は{東川|ひがしかわ}です。",
-          "reading": "つぎはひがしかわです。"
+          "reading": "つぎはひがしかわです。",
+          "audioSrc": "/media/n5/materi/naik-kereta-4.mp3"
         },
         {
           "speaker": "stasiun",
           "script": "{次|つぎ}の{駅|えき}は{東川|ひがしかわ}です。",
-          "reading": "つぎのえきはひがしかわです。"
+          "reading": "つぎのえきはひがしかわです。",
+          "audioSrc": "/media/n5/materi/naik-kereta-4.mp3"
         }
       ]
     },
@@ -194,21 +211,30 @@
       "title": "Jangan tertukar di pintu kereta",
       "mistakes": [
         {
-          "conceptIds": ["de-kendaraan", "tujuan-dan-alat"],
+          "conceptIds": [
+            "de-kendaraan",
+            "tujuan-dan-alat"
+          ],
           "context": "Kamu ingin memberi tahu Ren bahwa kamu pergi dengan kereta.",
           "wrong": "{電車|でんしゃ}に{行|い}きます。",
           "reason": "Kali ini kereta adalah alat perjalananmu. Pakai で setelah 電車. に baru dipakai pada 電車に乗ります saat kamu naik kendaraannya.",
           "correction": "{電車|でんしゃ}で{行|い}きます。"
         },
         {
-          "conceptIds": ["ni-norimasu", "naik-turun"],
+          "conceptIds": [
+            "ni-norimasu",
+            "naik-turun"
+          ],
           "context": "Kamu akan naik kereta yang berhenti di peron dua.",
           "wrong": "{電車|でんしゃ}で{乗|の}ります。",
           "reason": "Untuk kendaraan yang kamu naiki, pakai に sebelum 乗ります. で dipakai pada 電車で行きます ketika kereta menjadi alat perjalanan.",
           "correction": "{電車|でんしゃ}に{乗|の}ります。"
         },
         {
-          "conceptIds": ["de-orimasu", "naik-turun"],
+          "conceptIds": [
+            "de-orimasu",
+            "naik-turun"
+          ],
           "context": "Kamu akan turun di Stasiun Higashikawa.",
           "wrong": "{東川駅|ひがしかわえき}を{降|お}ります。",
           "reason": "Yang kamu sebut adalah stasiun tempat turun, jadi pakai で. Pada pola ini, jangan menaruh を antara nama stasiun dan 降ります.",
@@ -219,17 +245,20 @@
         {
           "speaker": "raka",
           "script": "{電車|でんしゃ}で{行|い}きます。",
-          "reading": "でんしゃでいきます。"
+          "reading": "でんしゃでいきます。",
+          "audioSrc": "/media/n5/materi/naik-kereta-5.mp3"
         },
         {
           "speaker": "raka",
           "script": "{電車|でんしゃ}に{乗|の}ります。",
-          "reading": "でんしゃにのります。"
+          "reading": "でんしゃにのります。",
+          "audioSrc": "/media/n5/materi/naik-kereta-5.mp3"
         },
         {
           "speaker": "raka",
           "script": "{東川駅|ひがしかわえき}で{降|お}ります。",
-          "reading": "ひがしかわえきでおります。"
+          "reading": "ひがしかわえきでおります。",
+          "audioSrc": "/media/n5/materi/naik-kereta-5.mp3"
         }
       ]
     },
@@ -264,27 +293,32 @@
         {
           "speaker": "raka",
           "script": "{東川駅|ひがしかわえき}へ{行|い}きます。{何番線|なんばんせん}ですか。",
-          "reading": "ひがしかわえきへいきます。なんばんせんですか。"
+          "reading": "ひがしかわえきへいきます。なんばんせんですか。",
+          "audioSrc": "/media/n5/materi/naik-kereta-6.mp3"
         },
         {
           "speaker": "raka",
           "script": "{東川駅|ひがしかわえき}までどのぐらいかかりますか。",
-          "reading": "ひがしかわえきまでどのぐらいかかりますか。"
+          "reading": "ひがしかわえきまでどのぐらいかかりますか。",
+          "audioSrc": "/media/n5/materi/naik-kereta-6.mp3"
         },
         {
           "speaker": "raka",
           "script": "{電車|でんしゃ}に{乗|の}ります。",
-          "reading": "でんしゃにのります。"
+          "reading": "でんしゃにのります。",
+          "audioSrc": "/media/n5/materi/naik-kereta-6.mp3"
         },
         {
           "speaker": "stasiun",
           "script": "{次|つぎ}は{東川|ひがしかわ}です。",
-          "reading": "つぎはひがしかわです。"
+          "reading": "つぎはひがしかわです。",
+          "audioSrc": "/media/n5/materi/naik-kereta-6.mp3"
         },
         {
           "speaker": "raka",
           "script": "{東川駅|ひがしかわえき}で{降|お}ります。",
-          "reading": "ひがしかわえきでおります。"
+          "reading": "ひがしかわえきでおります。",
+          "audioSrc": "/media/n5/materi/naik-kereta-6.mp3"
         }
       ]
     }

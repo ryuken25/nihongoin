@@ -39,13 +39,14 @@
     ],
     "difficulty": 3,
     "version": 1,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
         "speaker": "tanaka",
         "reading": "コピーはもうぜんぶやっておきましたよ。",
-        "script": "コピーはもう{全部|ぜんぶ}やっておきましたよ。"
+        "script": "コピーはもう{全部|ぜんぶ}やっておきましたよ。",
+        "audioSrc": "/media/n3/n3-ls-001.mp3"
       }
     ],
     "review": {
@@ -94,13 +95,14 @@
     ],
     "difficulty": 3,
     "version": 1,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
         "speaker": "sato",
         "reading": "おくすりについて、なにかききたいことはありますか。",
-        "script": "お{薬|くすり}について、{何|なに}か{聞|き}きたいことはありますか。"
+        "script": "お{薬|くすり}について、{何|なに}か{聞|き}きたいことはありますか。",
+        "audioSrc": "/media/n3/n3-ls-002.mp3"
       }
     ],
     "review": {
@@ -149,13 +151,14 @@
     ],
     "difficulty": 3,
     "version": 1,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
         "speaker": "ren",
         "reading": "このアプリにとうろくしたいんですが、なにがひつようですか。",
-        "script": "このアプリに{登録|とうろく}したいんですが、{何|なに}が{必要|ひつよう}ですか。"
+        "script": "このアプリに{登録|とうろく}したいんですが、{何|なに}が{必要|ひつよう}ですか。",
+        "audioSrc": "/media/n3/n3-lqr-001.mp3"
       }
     ],
     "review": {
@@ -204,13 +207,14 @@
     ],
     "difficulty": 3,
     "version": 2,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
         "speaker": "aoi",
         "reading": "あしたのじゅぎょうのはっぴょう、プリントはもうくばりましたか。",
-        "script": "あしたの{授業|じゅぎょう}の{発表|はっぴょう}、プリントはもう{配|くば}りましたか。"
+        "script": "あしたの{授業|じゅぎょう}の{発表|はっぴょう}、プリントはもう{配|くば}りましたか。",
+        "audioSrc": "/media/n3/n3-lqr-002.mp3"
       }
     ],
     "review": {
@@ -259,13 +263,14 @@
     ],
     "difficulty": 3,
     "version": 1,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
         "speaker": "nenek",
         "reading": "よる、ピアノのおとがおおきくて、なかなかねむれないんです。",
-        "script": "{夜|よる}、ピアノの{音|おと}が{大|おお}きくて、なかなか{眠|ねむ}れないんです。"
+        "script": "{夜|よる}、ピアノの{音|おと}が{大|おお}きくて、なかなか{眠|ねむ}れないんです。",
+        "audioSrc": "/media/n3/n3-lqr-003.mp3"
       }
     ],
     "review": {
@@ -314,13 +319,14 @@
     ],
     "difficulty": 3,
     "version": 2,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
         "speaker": "misaki",
         "reading": "すみません、へんきゃくはカウンターではなく、いりぐちのはこにいれてください。",
-        "script": "すみません、{返却|へんきゃく}はカウンターではなく、{入口|いりぐち}の{箱|はこ}に{入|い}れてください。"
+        "script": "すみません、{返却|へんきゃく}はカウンターではなく、{入口|いりぐち}の{箱|はこ}に{入|い}れてください。",
+        "audioSrc": "/media/n3/n3-lqr-004.mp3"
       }
     ],
     "review": {

@@ -5,7 +5,9 @@
   "levelId": "kenalan",
   "title": "Kenalan",
   "goal": "Bisa memperkenalkan nama, asal, dan tempat kerja, menanyakan nama, serta menutup perkenalan dengan sopan.",
-  "themes": ["kerja"],
+  "themes": [
+    "kerja"
+  ],
   "prerequisites": [],
   "conceptNames": {
     "hajimemashite": "はじめまして",
@@ -27,27 +29,32 @@
         {
           "speaker": "raka",
           "script": "おやすみなさい。…あ、ちがいます。はじめまして。",
-          "reading": "おやすみなさい。…あ、ちがいます。はじめまして。"
+          "reading": "おやすみなさい。…あ、ちがいます。はじめまして。",
+          "audioSrc": "/media/n5/materi/kenalan-1.mp3"
         },
         {
           "speaker": "misaki",
           "script": "はじめまして。お{名前|なまえ}は{何|なん}ですか。",
-          "reading": "はじめまして。おなまえはなんですか。"
+          "reading": "はじめまして。おなまえはなんですか。",
+          "audioSrc": "/media/n5/materi/kenalan-1.mp3"
         },
         {
           "speaker": "raka",
           "script": "ラカです。インドネシアから{来|き}ました。さくらオフィスの{会社員|かいしゃいん}です。",
-          "reading": "ラカです。インドネシアからきました。さくらオフィスのかいしゃいんです。"
+          "reading": "ラカです。インドネシアからきました。さくらオフィスのかいしゃいんです。",
+          "audioSrc": "/media/n5/materi/kenalan-1.mp3"
         },
         {
           "speaker": "misaki",
-          "script": "となりの{花屋|はなや}の三崎です。どうぞよろしく。",
-          "reading": "となりのはなやのみさきです。どうぞよろしく。"
+          "script": "となりの{花屋|はなや}のミサキです。どうぞよろしく。",
+          "reading": "となりのはなやのみさきです。どうぞよろしく。",
+          "audioSrc": "/media/n5/materi/kenalan-1.mp3"
         },
         {
           "speaker": "raka",
           "script": "こちらこそ、どうぞよろしく。",
-          "reading": "こちらこそ、どうぞよろしく。"
+          "reading": "こちらこそ、どうぞよろしく。",
+          "audioSrc": "/media/n5/materi/kenalan-1.mp3"
         }
       ],
       "lines": [
@@ -68,7 +75,7 @@
         },
         {
           "speaker": "misaki",
-          "text": "となりの{花屋|はなや}の三崎です。どうぞよろしく。",
+          "text": "となりの{花屋|はなや}のミサキです。どうぞよろしく。",
           "translation": "Saya Misaki dari toko bunga di sebelah. Senang berkenalan denganmu."
         },
         {
@@ -87,17 +94,20 @@
         {
           "speaker": "raka",
           "script": "はじめまして。ラカです。",
-          "reading": "はじめまして。ラカです。"
+          "reading": "はじめまして。ラカです。",
+          "audioSrc": "/media/n5/materi/kenalan-2.mp3"
         },
         {
           "speaker": "misaki",
           "script": "お{名前|なまえ}は{何|なん}ですか。",
-          "reading": "おなまえはなんですか。"
+          "reading": "おなまえはなんですか。",
+          "audioSrc": "/media/n5/materi/kenalan-2.mp3"
         },
         {
           "speaker": "raka",
           "script": "こちらこそ、どうぞよろしく。",
-          "reading": "こちらこそ、どうぞよろしく。"
+          "reading": "こちらこそ、どうぞよろしく。",
+          "audioSrc": "/media/n5/materi/kenalan-2.mp3"
         }
       ],
       "terms": [
@@ -112,9 +122,10 @@
           },
           "audioSegments": [
             {
-              "speaker": "raka",
+              "speaker": "aoi",
               "script": "はじめまして。",
-              "reading": "はじめまして。"
+              "reading": "はじめまして。",
+              "audioSrc": "/media/n5/materi/kenalan-2-hajimemashite.mp3"
             }
           ]
         },
@@ -131,7 +142,8 @@
             {
               "speaker": "misaki",
               "script": "お{名前|なまえ}は{何|なん}ですか。",
-              "reading": "おなまえはなんですか。"
+              "reading": "おなまえはなんですか。",
+              "audioSrc": "/media/n5/materi/kenalan-2-onamae-wa-nan-desu-ka.mp3"
             }
           ]
         },
@@ -146,14 +158,16 @@
           },
           "audioSegments": [
             {
-              "speaker": "raka",
+              "speaker": "aoi",
               "script": "どうぞよろしく。",
-              "reading": "どうぞよろしく。"
+              "reading": "どうぞよろしく。",
+              "audioSrc": "/media/n5/materi/kenalan-2-douzo-yoroshiku.mp3"
             },
             {
               "speaker": "misaki",
               "script": "よろしくお{願|ねが}いします。",
-              "reading": "よろしくおねがいします。"
+              "reading": "よろしくおねがいします。",
+              "audioSrc": "/media/n5/materi/kenalan-2-douzo-yoroshiku.mp3"
             }
           ]
         }
@@ -182,12 +196,14 @@
         {
           "speaker": "raka",
           "script": "わたしはラカです。",
-          "reading": "わたしはラカです。"
+          "reading": "わたしはラカです。",
+          "audioSrc": "/media/n5/materi/kenalan-3.mp3"
         },
         {
           "speaker": "raka",
           "script": "わたしはさくらオフィスの{会社員|かいしゃいん}です。",
-          "reading": "わたしはさくらオフィスのかいしゃいんです。"
+          "reading": "わたしはさくらオフィスのかいしゃいんです。",
+          "audioSrc": "/media/n5/materi/kenalan-3.mp3"
         }
       ]
     },
@@ -214,12 +230,14 @@
         {
           "speaker": "raka",
           "script": "レンさんも{会社員|かいしゃいん}です。",
-          "reading": "レンさんもかいしゃいんです。"
+          "reading": "レンさんもかいしゃいんです。",
+          "audioSrc": "/media/n5/materi/kenalan-4.mp3"
         },
         {
           "speaker": "raka",
           "script": "わたしはインドネシアから{来|き}ました。",
-          "reading": "わたしはインドネシアからきました。"
+          "reading": "わたしはインドネシアからきました。",
+          "audioSrc": "/media/n5/materi/kenalan-4.mp3"
         }
       ]
     },
@@ -229,14 +247,20 @@
       "title": "Nama sendiri tidak perlu gelar",
       "mistakes": [
         {
-          "conceptIds": ["nama-tanpa-san", "wa-desu-no"],
+          "conceptIds": [
+            "nama-tanpa-san",
+            "wa-desu-no"
+          ],
           "context": "Kamu sedang memperkenalkan namamu sendiri kepada Misaki.",
           "wrong": "わたしはラカさんです。",
           "reason": "さん dipakai untuk nama orang lain, bukan namamu sendiri. Cukup sebut ラカです.",
           "correction": "わたしはラカです。"
         },
         {
-          "conceptIds": ["tanya-nama-tanpa-anata", "onamae-wa-nan-desu-ka"],
+          "conceptIds": [
+            "tanya-nama-tanpa-anata",
+            "onamae-wa-nan-desu-ka"
+          ],
           "context": "Kamu baru bertemu Bu Yamada dan ingin menanyakan namanya.",
           "wrong": "あなたの{名前|なまえ}は{何|なん}ですか。",
           "reason": "あなた bisa terasa terlalu langsung kepada orang yang baru dikenal. Gunakan お名前は何ですか tanpa あなた.",
@@ -247,12 +271,14 @@
         {
           "speaker": "raka",
           "script": "わたしはラカです。",
-          "reading": "わたしはラカです。"
+          "reading": "わたしはラカです。",
+          "audioSrc": "/media/n5/materi/kenalan-5.mp3"
         },
         {
           "speaker": "raka",
           "script": "お{名前|なまえ}は{何|なん}ですか。",
-          "reading": "おなまえはなんですか。"
+          "reading": "おなまえはなんですか。",
+          "audioSrc": "/media/n5/materi/kenalan-5.mp3"
         }
       ]
     },
@@ -265,17 +291,20 @@
         {
           "speaker": "yamada",
           "script": "はじめまして。{山田|やまだ}です。お{名前|なまえ}は{何|なん}ですか。",
-          "reading": "はじめまして。やまだです。おなまえはなんですか。"
+          "reading": "はじめまして。やまだです。おなまえはなんですか。",
+          "audioSrc": "/media/n5/materi/kenalan-6.mp3"
         },
         {
           "speaker": "misaki",
           "script": "ラカさんはどこから{来|き}ましたか。",
-          "reading": "ラカさんはどこからきましたか。"
+          "reading": "ラカさんはどこからきましたか。",
+          "audioSrc": "/media/n5/materi/kenalan-6.mp3"
         },
         {
           "speaker": "ren",
           "script": "さくらオフィスの{会社員|かいしゃいん}ですね。どうぞよろしく。",
-          "reading": "さくらオフィスのかいしゃいんですね。どうぞよろしく。"
+          "reading": "さくらオフィスのかいしゃいんですね。どうぞよろしく。",
+          "audioSrc": "/media/n5/materi/kenalan-6.mp3"
         }
       ],
       "turns": [

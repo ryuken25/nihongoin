@@ -5,7 +5,9 @@
   "levelId": "janjian",
   "title": "Janjian",
   "goal": "Bisa mengajak bertemu, menentukan hari, jam, dan tempat, serta menolak usulan dengan halus.",
-  "themes": ["umum"],
+  "themes": [
+    "umum"
+  ],
   "prerequisites": [],
   "conceptNames": {
     "waktu-dan-pertemuan": "〜に会います, ごろ, dan 〜から〜まで",
@@ -25,22 +27,26 @@
         {
           "speaker": "aoi",
           "script": "{日曜日|にちようび}に{映画|えいが}を{見|み}ませんか。",
-          "reading": "にちようびにえいがをみませんか。"
+          "reading": "にちようびにえいがをみませんか。",
+          "audioSrc": "/media/n5/materi/janjian-1.mp3"
         },
         {
           "speaker": "raka",
           "script": "いいですね。{十時|じゅうじ}ごろに{会|あ}いましょう。",
-          "reading": "いいですね。じゅうじごろにあいましょう。"
+          "reading": "いいですね。じゅうじごろにあいましょう。",
+          "audioSrc": "/media/n5/materi/janjian-1.mp3"
         },
         {
           "speaker": "ren",
           "script": "{駅前|えきまえ}の{映画館|えいがかん}はどうですか。",
-          "reading": "えきまえのえいがかんはどうですか。"
+          "reading": "えきまえのえいがかんはどうですか。",
+          "audioSrc": "/media/n5/materi/janjian-1.mp3"
         },
         {
           "speaker": "aoi",
           "script": "いいですね。ラカさん、{日曜日|にちようび}ですよ。{土曜日|どようび}ではありませんよ。",
-          "reading": "いいですね。ラカさん、にちようびですよ。どようびではありませんよ。"
+          "reading": "いいですね。ラカさん、にちようびですよ。どようびではありませんよ。",
+          "audioSrc": "/media/n5/materi/janjian-1.mp3"
         }
       ],
       "lines": [
@@ -75,17 +81,20 @@
         {
           "speaker": "raka",
           "script": "{今日|きょう}は{土曜日|どようび}です。",
-          "reading": "きょうはどようびです。"
+          "reading": "きょうはどようびです。",
+          "audioSrc": "/media/n5/materi/janjian-2.mp3"
         },
         {
           "speaker": "aoi",
           "script": "{日曜日|にちようび}に{会|あ}いましょう。",
-          "reading": "にちようびにあいましょう。"
+          "reading": "にちようびにあいましょう。",
+          "audioSrc": "/media/n5/materi/janjian-2.mp3"
         },
         {
           "speaker": "ren",
           "script": "{四時|よじ}ごろです。",
-          "reading": "よじごろです。"
+          "reading": "よじごろです。",
+          "audioSrc": "/media/n5/materi/janjian-2.mp3"
         }
       ],
       "terms": [
@@ -100,9 +109,10 @@
           },
           "audioSegments": [
             {
-              "speaker": "raka",
+              "speaker": "aoi",
               "script": "{今日|きょう}。",
-              "reading": "きょう。"
+              "reading": "きょう。",
+              "audioSrc": "/media/n5/materi/janjian-2-kyou.mp3"
             }
           ]
         },
@@ -117,9 +127,10 @@
           },
           "audioSegments": [
             {
-              "speaker": "raka",
+              "speaker": "aoi",
               "script": "あした。",
-              "reading": "あした。"
+              "reading": "あした。",
+              "audioSrc": "/media/n5/materi/janjian-2-ashita.mp3"
             }
           ]
         },
@@ -136,7 +147,8 @@
             {
               "speaker": "aoi",
               "script": "{日曜日|にちようび}。",
-              "reading": "にちようび。"
+              "reading": "にちようび。",
+              "audioSrc": "/media/n5/materi/janjian-2-nichiyoubi.mp3"
             }
           ]
         },
@@ -153,7 +165,8 @@
             {
               "speaker": "ren",
               "script": "{何時|なんじ}。",
-              "reading": "なんじ。"
+              "reading": "なんじ。",
+              "audioSrc": "/media/n5/materi/janjian-2-nanji.mp3"
             }
           ]
         },
@@ -170,7 +183,8 @@
             {
               "speaker": "ren",
               "script": "ごろ。",
-              "reading": "ごろ。"
+              "reading": "ごろ。",
+              "audioSrc": "/media/n5/materi/janjian-2-goro.mp3"
             }
           ]
         }
@@ -199,17 +213,20 @@
         {
           "speaker": "raka",
           "script": "{日曜日|にちようび}にアオイさんに{会|あ}います。",
-          "reading": "にちようびにアオイさんにあいます。"
+          "reading": "にちようびにアオイさんにあいます。",
+          "audioSrc": "/media/n5/materi/janjian-3.mp3"
         },
         {
           "speaker": "ren",
           "script": "{十時|じゅうじ}ごろです。",
-          "reading": "じゅうじごろです。"
+          "reading": "じゅうじごろです。",
+          "audioSrc": "/media/n5/materi/janjian-3.mp3"
         },
         {
           "speaker": "aoi",
           "script": "{映画|えいが}は{十時|じゅうじ}から{十二時|じゅうにじ}までです。",
-          "reading": "えいがはじゅうじからじゅうにじまでです。"
+          "reading": "えいがはじゅうじからじゅうにじまでです。",
+          "audioSrc": "/media/n5/materi/janjian-3.mp3"
         }
       ]
     },
@@ -236,22 +253,26 @@
         {
           "speaker": "aoi",
           "script": "{日曜日|にちようび}に{映画|えいが}を{見|み}ませんか。",
-          "reading": "にちようびにえいがをみませんか。"
+          "reading": "にちようびにえいがをみませんか。",
+          "audioSrc": "/media/n5/materi/janjian-4.mp3"
         },
         {
           "speaker": "raka",
           "script": "はい、{見|み}ましょう。",
-          "reading": "はい、みましょう。"
+          "reading": "はい、みましょう。",
+          "audioSrc": "/media/n5/materi/janjian-4.mp3"
         },
         {
           "speaker": "raka",
           "script": "{土曜日|どようび}はちょっと…。",
-          "reading": "どようびはちょっと…。"
+          "reading": "どようびはちょっと…。",
+          "audioSrc": "/media/n5/materi/janjian-4.mp3"
         },
         {
           "speaker": "aoi",
           "script": "{日曜日|にちようび}の{十時|じゅうじ}はどうですか。",
-          "reading": "にちようびのじゅうじはどうですか。"
+          "reading": "にちようびのじゅうじはどうですか。",
+          "audioSrc": "/media/n5/materi/janjian-4.mp3"
         }
       ]
     },
@@ -261,21 +282,29 @@
       "title": "Jangan geser hari dan orangnya",
       "mistakes": [
         {
-          "conceptIds": ["hari-tanpa-ni", "waktu-dan-pertemuan"],
+          "conceptIds": [
+            "hari-tanpa-ni",
+            "waktu-dan-pertemuan"
+          ],
           "context": "Kamu ingin mengatakan bahwa kamu bertemu Aoi hari ini.",
           "wrong": "{今日|きょう}にアオイさんに{会|あ}います。",
           "reason": "今日 tidak diikuti に. Langsung katakan 今日アオイさんに会います. に tetap dipakai setelah アオイさん karena dialah yang kamu temui.",
           "correction": "{今日|きょう}アオイさんに{会|あ}います。"
         },
         {
-          "conceptIds": ["ni-aimasu", "waktu-dan-pertemuan"],
+          "conceptIds": [
+            "ni-aimasu",
+            "waktu-dan-pertemuan"
+          ],
           "context": "Kamu ingin mengatakan bahwa kamu bertemu Ren hari Minggu.",
           "wrong": "{日曜日|にちようび}にレンさんを{会|あ}います。",
           "reason": "Orang yang ditemui memakai に sebelum 会います. Jangan memakai を seperti saat menyebut benda yang ditonton atau dimakan.",
           "correction": "{日曜日|にちようび}にレンさんに{会|あ}います。"
         },
         {
-          "conceptIds": ["jam-khusus"],
+          "conceptIds": [
+            "jam-khusus"
+          ],
           "context": "Kamu ingin menyebut pukul empat, tujuh, dan sembilan.",
           "wrong": "よんじ、ななじ、きゅうじです。",
           "reason": "Tiga jam ini punya bacaan khusus. Ingat よじ, しちじ, dan くじ. Jangan menyusunnya seperti angka biasa yang ditempel ke じ.",
@@ -286,17 +315,20 @@
         {
           "speaker": "raka",
           "script": "{今日|きょう}アオイさんに{会|あ}います。",
-          "reading": "きょうアオイさんにあいます。"
+          "reading": "きょうアオイさんにあいます。",
+          "audioSrc": "/media/n5/materi/janjian-5.mp3"
         },
         {
           "speaker": "raka",
           "script": "{日曜日|にちようび}にレンさんに{会|あ}います。",
-          "reading": "にちようびにレンさんにあいます。"
+          "reading": "にちようびにレンさんにあいます。",
+          "audioSrc": "/media/n5/materi/janjian-5.mp3"
         },
         {
           "speaker": "ren",
           "script": "よじ、しちじ、くじです。",
-          "reading": "よじ、しちじ、くじです。"
+          "reading": "よじ、しちじ、くじです。",
+          "audioSrc": "/media/n5/materi/janjian-5.mp3"
         }
       ]
     },
@@ -309,17 +341,20 @@
         {
           "speaker": "aoi",
           "script": "{日曜日|にちようび}に{映画|えいが}を{見|み}ませんか。",
-          "reading": "にちようびにえいがをみませんか。"
+          "reading": "にちようびにえいがをみませんか。",
+          "audioSrc": "/media/n5/materi/janjian-6.mp3"
         },
         {
           "speaker": "ren",
           "script": "{土曜日|どようび}の{九時|くじ}ごろに{会|あ}いませんか。{駅前|えきまえ}の{映画館|えいがかん}はどうですか。",
-          "reading": "どようびのくじごろにあいませんか。えきまえのえいがかんはどうですか。"
+          "reading": "どようびのくじごろにあいませんか。えきまえのえいがかんはどうですか。",
+          "audioSrc": "/media/n5/materi/janjian-6.mp3"
         },
         {
           "speaker": "aoi",
           "script": "{日曜日|にちようび}の{十時|じゅうじ}ごろですね。どこで{会|あ}いましょうか。",
-          "reading": "にちようびのじゅうじごろですね。どこであいましょうか。"
+          "reading": "にちようびのじゅうじごろですね。どこであいましょうか。",
+          "audioSrc": "/media/n5/materi/janjian-6.mp3"
         }
       ],
       "turns": [
