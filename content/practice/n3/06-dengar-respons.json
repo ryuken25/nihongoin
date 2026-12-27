@@ -1,0 +1,332 @@
+[
+  {
+    "id": "n3-ls-001",
+    "exam": "n3",
+    "type": "listening_situation",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 1,
+    "prompt": "{会社|かいしゃ}で、{同僚|どうりょう}に{会議|かいぎ}の{資料|しりょう}のコピーを{手伝|てつだ}ってもらいました。お{礼|れい}に{何|なん}と{言|い}いますか。",
+    "choices": [
+      {
+        "text": "{手伝|てつだ}ってもらえませんか。"
+      },
+      {
+        "text": "{手伝|てつだ}ってくれて、ありがとうございます。"
+      },
+      {
+        "text": "お{手伝|てつだ}いできて、よかったです。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Rekan kerja telah membantu Anda menyalin bahan rapat. Apa yang Anda ucapkan untuk berterima kasih?",
+    "explanation": "Bantuannya sudah selesai, jadi ucapkan terima kasih dengan 手伝ってくれて. Bentuk ini menunjukkan kamu yang menerima bantuan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "手伝ってもらえませんか berarti bisakah kamu membantu saya, padahal pekerjaannya sudah selesai dan kamu ingin berterima kasih."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "お手伝いできて、よかったです berarti senang bisa membantu, padahal kamu penerima bantuan, bukan pemberi."
+      }
+    ],
+    "evidence": "もう全部やっておきましたよ dan 手伝ってもらいました menunjukkan bantuan sudah diterima, jadi ucapan terima kasih yang diperlukan.",
+    "tags": [
+      "mendengar",
+      "ungkapan",
+      "kantor"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "tanaka",
+        "reading": "コピーはもうぜんぶやっておきましたよ。",
+        "script": "コピーはもう{全部|ぜんぶ}やっておきましたよ。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T01:28:49.508Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n3-ls-002",
+    "exam": "n3",
+    "type": "listening_situation",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 2,
+    "prompt": "{薬|くすり}を{食事|しょくじ}の{前|まえ}に{飲|の}むかどうか{確|たし}かめたいです。{何|なん}と{言|い}いますか。",
+    "choices": [
+      {
+        "text": "この{薬|くすり}は{食事|しょくじ}のあとに{飲|の}めばいいですか。"
+      },
+      {
+        "text": "この{薬|くすり}は{食事|しょくじ}と{一緒|いっしょ}に{飲|の}めばいいですか。"
+      },
+      {
+        "text": "この{薬|くすり}は{食事|しょくじ}の{前|まえ}に{飲|の}めばいいですか。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Anda ingin memastikan apakah obat diminum sebelum makan. Apa yang Anda ucapkan?",
+    "explanation": "Waktu yang ingin kamu pastikan adalah sebelum makan, jadi pakai 食事の前に. 飲めばいいですか pas untuk menanyakan cara minum obat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "食事のあとに飲めばいいですか berarti menanyakan apakah obat diminum setelah makan, sedangkan kamu ingin tahu tentang sebelum makan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "食事と一緒に飲めばいいですか berarti menanyakan apakah obat diminum bersama makanan, bukan sebelum makan."
+      }
+    ],
+    "evidence": "Bagian 食事の前に飲むかどうか menentukan waktu yang harus muncul dalam pertanyaanmu.",
+    "tags": [
+      "mendengar",
+      "ungkapan",
+      "kesehatan"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "sato",
+        "reading": "おくすりについて、なにかききたいことはありますか。",
+        "script": "お{薬|くすり}について、{何|なに}か{聞|き}きたいことはありますか。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T01:28:49.508Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n3-lqr-001",
+    "exam": "n3",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 3,
+    "prompt": "{返事|へんじ}はどれですか。",
+    "choices": [
+      {
+        "text": "メールアドレスが{必要|ひつよう}です。"
+      },
+      {
+        "text": "はい、{登録|とうろく}が{必要|ひつよう}です。"
+      },
+      {
+        "text": "{登録|とうろく}の{締|し}め{切|き}りは{今週|こんしゅう}の{金曜日|きんようび}です。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Manakah balasan yang tepat?",
+    "explanation": "Tangkap 何が必要ですか: yang ditanya adalah hal yang dibutuhkan untuk mendaftar. メールアドレスが必要です menjawab langsung.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "はい、登録が必要です berarti ya, pendaftaran diperlukan, padahal yang ditanya adalah hal yang diperlukan untuk mendaftar."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "登録の締め切りは今週の金曜日です berarti batas pendaftarannya Jumat minggu ini, bukan syarat yang dibutuhkan untuk mendaftar."
+      }
+    ],
+    "evidence": "登録したいんですが、何が必要ですか meminta informasi tentang syarat pendaftaran, dan alamat surel adalah salah satu syaratnya.",
+    "tags": [
+      "mendengar",
+      "respons-cepat",
+      "teknologi"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "ren",
+        "reading": "このアプリにとうろくしたいんですが、なにがひつようですか。",
+        "script": "このアプリに{登録|とうろく}したいんですが、{何|なに}が{必要|ひつよう}ですか。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T01:28:49.508Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n3-lqr-002",
+    "exam": "n3",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 4,
+    "prompt": "{返事|へんじ}はどれですか。",
+    "choices": [
+      {
+        "text": "はい、もう{発表|はっぴょう}しました。"
+      },
+      {
+        "text": "はい、プリントをもらいました。"
+      },
+      {
+        "text": "いいえ、これから{配|くば}ります。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Manakah balasan yang tepat?",
+    "explanation": "もう配りましたか menanyakan apakah bahan presentasinya sudah dibagikan. いいえ、これから配ります menjawab bahwa kamu akan membagikannya setelah ini.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "もう発表しました berarti sudah melakukan presentasi, padahal presentasinya besok dan yang ditanya adalah pembagian bahan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "プリントをもらいました berarti menerima bahan presentasi, sedangkan pertanyaannya tentang membagikannya kepada orang lain."
+      }
+    ],
+    "evidence": "Kata kerja 配りましたか menentukan bahwa respons harus membahas pembagian bahan, bukan presentasi atau penerimaan bahan.",
+    "tags": [
+      "mendengar",
+      "respons-cepat",
+      "kampus"
+    ],
+    "difficulty": 3,
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "aoi",
+        "reading": "あしたのじゅぎょうのはっぴょう、プリントはもうくばりましたか。",
+        "script": "あしたの{授業|じゅぎょう}の{発表|はっぴょう}、プリントはもう{配|くば}りましたか。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T01:28:49.508Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n3-lqr-003",
+    "exam": "n3",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 5,
+    "prompt": "{返事|へんじ}はどれですか。",
+    "choices": [
+      {
+        "text": "よく{眠|ねむ}れてよかったですね。"
+      },
+      {
+        "text": "すみません。これから{音|おと}を{小|ちい}さくします。"
+      },
+      {
+        "text": "じゃ、ピアノの{音|おと}をもっと{大|おお}きくしますね。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Manakah balasan yang tepat?",
+    "explanation": "Tetangga terganggu karena volume piano, jadi minta maaf lalu kecilkan suaranya. 音を小さくします langsung menjawab keluhan 音が大きくて.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "よく眠れてよかったですね berarti senang kamu bisa tidur nyenyak, padahal tetangga justru sulit tidur karena suara piano."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "音をもっと大きくしますね berarti akan membuat suaranya lebih keras, sedangkan tetangga mengeluh karena suara pianonya sudah terlalu keras."
+      }
+    ],
+    "evidence": "音が大きくて、なかなか眠れない menunjukkan sumber masalahnya adalah volume, jadi respons perlu meminta maaf dan mengecilkannya.",
+    "tags": [
+      "mendengar",
+      "respons-cepat",
+      "tetangga"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "nenek",
+        "reading": "よる、ピアノのおとがおおきくて、なかなかねむれないんです。",
+        "script": "{夜|よる}、ピアノの{音|おと}が{大|おお}きくて、なかなか{眠|ねむ}れないんです。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T01:28:49.508Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n3-lqr-004",
+    "exam": "n3",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 6,
+    "prompt": "{返事|へんじ}はどれですか。",
+    "choices": [
+      {
+        "text": "わかりました。{入口|いりぐち}の{箱|はこ}に{入|い}れます。"
+      },
+      {
+        "text": "わかりました。カウンターで{返却|へんきゃく}します。"
+      },
+      {
+        "text": "わかりました。{入口|いりぐち}で{本|ほん}を{借|か}ります。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Manakah balasan yang tepat?",
+    "explanation": "Petugas meminta buku dimasukkan ke 箱 di pintu masuk. 入口の箱に入れます mengikuti tempat dan tindakan itu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "カウンターで返却します berarti mengembalikan buku di loket, padahal petugas secara khusus melarang pengembalian di sana."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "入口で本を借ります berarti meminjam buku di pintu masuk, sedangkan petugas membahas cara mengembalikan buku."
+      }
+    ],
+    "evidence": "返却はカウンターではなく、入口の箱に入れてください menetapkan cara dan tempat pengembalian yang harus diikuti.",
+    "tags": [
+      "mendengar",
+      "respons-cepat",
+      "layanan-umum"
+    ],
+    "difficulty": 3,
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "misaki",
+        "reading": "すみません、へんきゃくはカウンターではなく、いりぐちのはこにいれてください。",
+        "script": "すみません、{返却|へんきゃく}はカウンターではなく、{入口|いりぐち}の{箱|はこ}に{入|い}れてください。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T01:28:49.508Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  }
+]

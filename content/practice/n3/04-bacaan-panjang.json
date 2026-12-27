@@ -1,0 +1,480 @@
+[
+  {
+    "kind": "stimulus",
+    "id": "n3-stim-001",
+    "exam": "n3",
+    "title": "十五分の散歩",
+    "text": "毎日、長時間パソコンに向かうので、{肩|かた}や目が疲れます。昼休みは弁当を食べた後、スマートフォンでニュースを見ていましたが、休んだ気がしませんでした。\n\nある日、{同僚|どうりょう}が「少し外を歩かないか」と誘ってくれました。忙しかったので断ろうと思いましたが、十五分だけなら戻れると考え、一緒に出ました。会社の近くには、花が植えられた道があります。仕事の話をしないという約束で歩くと、思ったより気持ちが軽くなりました。[[これ]]は、外の景色を見たり、{同僚|どうりょう}と仕事以外の話をしたりしたからだと思います。\n\nそれからは、晴れた日に二人で歩いています。{同僚|どうりょう}が休みの日は一人で出かけ、雨の日は階段を上ったり、窓のそばに立ったりします。{肩|かた}の疲れが完全になくなったわけではありません。しかし、午後も頭がすっきりし、以前より仕事に集中できるようになりました。今では、昼休みの散歩は私にとって大切な仕事の準備です。",
+    "translation": "Setiap hari saya menghadap komputer untuk waktu lama, sehingga bahu dan mata saya lelah. Saat istirahat makan siang, setelah makan bekal, saya membaca berita di ponsel pintar, tetapi tidak merasa sudah beristirahat.\n\nSuatu hari, rekan kerja mengajak, 'Mau jalan di luar sebentar?' Karena sibuk, saya bermaksud menolak, tetapi saya berpikir bisa kembali jika hanya lima belas menit, lalu ikut keluar. Di dekat kantor ada jalan yang ditanami bunga. Kami berjanji tidak membicarakan pekerjaan; saat berjalan, perasaan saya menjadi lebih ringan dari dugaan. Saya rasa ini karena kami melihat pemandangan luar dan membicarakan hal selain pekerjaan.\n\nSejak itu, kami berjalan berdua pada hari cerah. Jika rekan kerja libur, saya pergi sendiri; saat hujan, saya menaiki tangga atau berdiri dekat jendela. Kelelahan bahu saya belum hilang sepenuhnya. Namun, pada sore hari kepala saya tetap jernih dan saya bisa lebih berkonsentrasi daripada sebelumnya. Kini, jalan santai saat istirahat makan siang merupakan persiapan kerja yang penting bagi saya.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T01:37:54.128Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n3-rm-001",
+    "exam": "n3",
+    "type": "reading_medium",
+    "timedSection": "grammar_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n3-stim-001",
+    "order": 1,
+    "prompt": "筆者は、以前の昼休みの過ごし方に、どのような問題を感じていましたか。",
+    "choices": [
+      {
+        "text": "弁当を食べる時間が短く、午後はおなかがすいたまま仕事をしていたこと。"
+      },
+      {
+        "text": "会社の人との会話が長く、昼休みにゆっくり食事ができなかったこと。"
+      },
+      {
+        "text": "食後にスマートフォンでニュースを見ても、休んだ気がしなかったこと。"
+      },
+      {
+        "text": "会社の外が遠く、十五分では歩いても戻れないと考えていたこと。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Masalah apa yang penulis rasakan mengenai cara menghabiskan istirahat makan siang sebelumnya?",
+    "explanation": "Perhatikan keluhan setelah makan siang. Penulis membuka berita di ponsel, tetapi 休んだ気がしませんでした berarti ia merasa belum beristirahat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "おなかがすいたまま berarti tetap lapar, padahal penulis makan bekal dan keluhannya adalah rasa belum beristirahat."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "会話が長く berarti percakapannya panjang, tetapi tidak ada bagian yang mengatakan rekan kerja membuatnya tidak bisa makan dengan tenang."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "戻れない berarti tidak bisa kembali, sedangkan penulis justru berpikir lima belas menit cukup untuk kembali."
+      }
+    ],
+    "evidence": "昼休みは弁当を食べた後、スマートフォンでニュースを見ていましたが、休んだ気がしませんでした menjelaskan kegiatan lama dan masalah yang dirasakan.",
+    "tags": [
+      "membaca-medium",
+      "istirahat-makan-siang",
+      "masalah-kebiasaan"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T01:37:54.128Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n3-rm-002",
+    "exam": "n3",
+    "type": "reading_medium",
+    "timedSection": "grammar_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n3-stim-001",
+    "order": 2,
+    "prompt": "筆者が最初の誘いを断らずに、一緒に外へ出たのはなぜですか。",
+    "choices": [
+      {
+        "text": "十五分だけなら、会社に戻れると考えたからです。"
+      },
+      {
+        "text": "ニュースを最後まで読み終わり、することがなくなったからです。"
+      },
+      {
+        "text": "肩や目の疲れを治すため、医者に歩くように言われたからです。"
+      },
+      {
+        "text": "会社の人が近くの道を知らず、案内を頼まれたからです。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Mengapa penulis tidak menolak ajakan pertama dan ikut keluar bersama rekan kerjanya?",
+    "explanation": "Kuncinya adalah 十五分だけなら戻れると考え. Penulis bersedia ikut karena yakin bisa kembali ke kantor setelah berjalan singkat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "することがなくなった berarti tidak ada lagi yang dilakukan, padahal saat itu penulis sedang sibuk dan hampir menolak."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "医者に歩くように言われた berarti disarankan dokter untuk berjalan, tetapi teks tidak memuat anjuran medis apa pun."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "案内を頼まれた berarti diminta menunjukkan jalan, sedangkan penulis diajak berjalan dan bukan menjadi pemandu."
+      }
+    ],
+    "evidence": "忙しかったので断ろうと思いましたが menunjukkan keraguan awal, lalu 十五分だけなら戻れると考え、一緒に出ました memberi alasan penulis akhirnya ikut.",
+    "tags": [
+      "membaca-medium",
+      "alasan-tindakan",
+      "ajakan-rekan"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T01:37:54.128Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n3-rm-003",
+    "exam": "n3",
+    "type": "reading_medium",
+    "timedSection": "grammar_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n3-stim-001",
+    "order": 3,
+    "prompt": "二段落目の[[これ]]は、どのようなことを指していますか。",
+    "choices": [
+      {
+        "text": "十五分歩いたので、肩や目の疲れが完全になくなったこと。"
+      },
+      {
+        "text": "仕事の話をしないと約束したので、会社の人と話せなくなったこと。"
+      },
+      {
+        "text": "花のある道を見つけて、歩く場所を初めて決められたこと。"
+      },
+      {
+        "text": "外の景色や仕事以外の話を楽しみ、気持ちが軽くなったこと。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Apa yang dirujuk oleh kata ini pada paragraf kedua?",
+    "explanation": "これ menunjuk pada perasaan tepat sebelumnya, yaitu 気持ちが軽くなりました. Penulis menduga rasa lebih ringan itu muncul dari pemandangan dan obrolan di luar pekerjaan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "完全になくなった berarti hilang sepenuhnya, padahal teks kemudian menegaskan bahwa kelelahan bahu belum hilang sepenuhnya."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "話せなくなった berarti menjadi tidak bisa mengobrol, sedangkan yang dihentikan hanya pembicaraan tentang pekerjaan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "歩く場所を初めて決められた berarti akhirnya dapat menentukan tempat berjalan, tetapi これ merujuk pada perasaan yang menjadi lebih ringan."
+      }
+    ],
+    "evidence": "思ったより気持ちが軽くなりました berada tepat sebelum これは. Bagian setelahnya memberi penyebab berupa 外の景色 dan 仕事以外の話.",
+    "tags": [
+      "membaca-medium",
+      "rujukan-kata",
+      "perasaan"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T01:37:54.128Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n3-rm-004",
+    "exam": "n3",
+    "type": "reading_medium",
+    "timedSection": "grammar_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n3-stim-001",
+    "order": 4,
+    "prompt": "筆者は現在、天気や同僚の休みによって、昼休みをどう過ごしていますか。",
+    "choices": [
+      {
+        "text": "晴れた日は一人で歩き、同僚が休みなら二人で出ます。雨の日はニュースを見ます。"
+      },
+      {
+        "text": "晴れた日は二人で歩き、同僚が休みなら一人で出ます。雨なら階段を上るか、窓のそばに立ちます。"
+      },
+      {
+        "text": "晴れた日も雨の日も同僚と外へ出ます。同僚が休みの日だけ、階段を上って過ごします。"
+      },
+      {
+        "text": "晴れた日は窓のそばに立ち、雨の日は花の道を歩きます。同僚が休みでも二人で出ます。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Bagaimana penulis kini menghabiskan istirahat makan siang sesuai cuaca dan libur rekan kerjanya?",
+    "explanation": "Cocokkan tiga keadaan: hari cerah, rekan kerja libur, dan hujan. Penulis berjalan berdua, berjalan sendiri, lalu memilih tangga atau jendela secara berurutan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "晴れた日は一人で歩き berarti berjalan sendiri saat cerah, padahal saat cerah penulis berjalan berdua dan hujan tidak diisi dengan membaca berita."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "雨の日も同僚と外へ出ます berarti tetap keluar bersama saat hujan, sedangkan kegiatan hujan adalah menaiki tangga atau berdiri dekat jendela."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "雨の日は花の道を歩きます berarti berjalan di jalan berbunga saat hujan, padahal itu kegiatan luar saat cerah dan rekan yang libur membuat penulis pergi sendiri."
+      }
+    ],
+    "evidence": "晴れた日に二人で、同僚が休みの日は一人で、雨の日は階段を上ったり、窓のそばに立ったりします memasangkan setiap keadaan dengan kegiatannya.",
+    "tags": [
+      "membaca-medium",
+      "rincian-kegiatan",
+      "cuaca"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T01:37:54.128Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n3-rm-005",
+    "exam": "n3",
+    "type": "reading_medium",
+    "timedSection": "grammar_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n3-stim-001",
+    "order": 5,
+    "prompt": "筆者が昼休みの散歩を大切な仕事の準備だと考えている理由は何ですか。",
+    "choices": [
+      {
+        "text": "肩の疲れが完全になくなり、毎朝早く出社できるようになったからです。"
+      },
+      {
+        "text": "同僚と仕事の悩みを話し合い、問題をすぐに解決できるからです。"
+      },
+      {
+        "text": "午後も頭がすっきりして、以前より仕事に集中できるからです。"
+      },
+      {
+        "text": "歩くたびに新しい道を見つけ、会社の近くに詳しくなったからです。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Mengapa penulis menganggap jalan santai saat istirahat makan siang sebagai persiapan kerja yang penting?",
+    "explanation": "Manfaatnya terlihat setelah istirahat. Kepala penulis lebih jernih pada sore hari dan ia bisa lebih berkonsentrasi daripada sebelumnya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "肩の疲れが完全になくなり berarti kelelahan bahu hilang sepenuhnya, padahal teks mengatakan sebaliknya dan tidak membahas berangkat lebih pagi."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "仕事の悩みを話し合い berarti membicarakan kesulitan pekerjaan, sedangkan mereka sepakat untuk tidak membicarakan pekerjaan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "会社の近くに詳しくなった berarti menjadi hafal daerah sekitar kantor, tetapi manfaat yang dihubungkan dengan kerja adalah konsentrasi pada sore hari."
+      }
+    ],
+    "evidence": "午後も頭がすっきりし、以前より仕事に集中できるようになりました menjelaskan manfaat bagi pekerjaan sebelum kesimpulan 大切な仕事の準備です.",
+    "tags": [
+      "membaca-medium",
+      "alasan-penilaian",
+      "konsentrasi"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T01:37:54.128Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n3-stim-002",
+    "exam": "n3",
+    "title": "本だけではない図書館",
+    "text": "私の町の図書館では、半年前から本だけでなく、家庭で使う道具も貸しています。ミシンや、家族用のテントなど、買うと高く、家に置く場所も必要な物がそろっています。利用するには、図書館のカードとは別に、道具の使い方について短い説明を一度受けなければなりません。\n\nこのサービスを考えたのは、図書館で働く職員です。町の人から、一度しか使わない物を買いたくないという声が多く聞かれたことがきっかけでした。また、捨てられる物を減らすことも目標でした。最初は職員の間にも、壊れたときの費用や、けがをしたときの責任について心配する声がありました。そこで、使いやすい道具だけを貸すことにし、利用者には必ず説明書を読んでもらうことにしました。\n\n私も先月、このサービスでミシンを借り、家で初めてカーテンを作りました。自分で買えば一万円以上するところを、無料で済みました。借りた日に使い方が分からなくなり、職員に相談すると、実際に動かしながら教えてくれました。おかげで、初心者の私でも安全に使えました。\n\n利用者が増えると、道具を借りに来た人同士が、使い方や家での工夫を話すようにもなりました。今、図書館は、本を読むだけの静かな場所ではなく、知識や経験を分け合う場所へ変わってきました。便利な物を安く使えることもうれしいですが、町の人同士が助け合うきっかけを作っている点に、このサービスの本当の良さがあると私は思います。",
+    "translation": "Sejak enam bulan lalu, perpustakaan di kota saya juga meminjamkan alat-alat yang dipakai rumah tangga, bukan cuma buku. Tersedia barang seperti mesin jahit dan tenda untuk keluarga, yang mahal jika dibeli dan membutuhkan tempat penyimpanan di rumah. Untuk menggunakannya, selain kartu perpustakaan, kita harus mengikuti satu penjelasan singkat tentang cara memakai alat.\n\nLayanan ini dipikirkan oleh petugas yang bekerja di perpustakaan. Awalnya, mereka sering mendengar warga mengeluh karena tidak ingin membeli barang yang hanya dipakai sekali. Tujuan lainnya adalah mengurangi barang yang dibuang. Pada mulanya, sebagian petugas juga khawatir tentang biaya jika alat rusak dan tanggung jawab jika pengguna terluka. Karena itu, mereka memutuskan hanya meminjamkan alat yang mudah digunakan dan mewajibkan pengguna membaca buku petunjuk.\n\nBulan lalu saya juga meminjam mesin jahit melalui layanan ini dan membuat gorden untuk pertama kalinya di rumah. Saya tidak mengeluarkan biaya, padahal jika membelinya sendiri harganya lebih dari sepuluh ribu yen. Pada hari meminjam, saya tidak memahami cara menggunakannya. Ketika saya bertanya kepada petugas, ia mengajari sambil benar-benar menggerakkan mesinnya. Berkat bantuan itu, saya yang masih pemula dapat menggunakannya dengan aman.\n\nKetika pengguna bertambah, orang-orang yang datang meminjam alat mulai membicarakan cara penggunaan dan akal-akalan di rumah. Kini perpustakaan berubah dari tempat sunyi yang hanya dipakai membaca buku menjadi tempat untuk berbagi pengetahuan dan pengalaman. Saya senang dapat memakai barang berguna dengan biaya murah, tetapi menurut saya nilai terbaik layanan ini terletak pada terciptanya kesempatan bagi warga untuk saling membantu.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T01:37:54.128Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n3-rl-001",
+    "exam": "n3",
+    "type": "reading_long",
+    "timedSection": "grammar_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n3-stim-002",
+    "order": 6,
+    "prompt": "図書館は、道具を貸し始める前に何を心配し、その問題にどう対応しましたか。",
+    "choices": [
+      {
+        "text": "本を読む人が減ることを心配し、新しい本を増やしてから道具を貸し始めました。"
+      },
+      {
+        "text": "壊れたときの費用やけがを心配し、使いやすい道具だけを貸して、説明書を読んでもらいました。"
+      },
+      {
+        "text": "説明を受ける人がいないことを心配し、カードがなくても自由に借りられるようにしました。"
+      },
+      {
+        "text": "同じ道具を使いたい人が増えることを心配し、一人が借りられるのを一日だけにしました。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Apa yang dikhawatirkan perpustakaan sebelum mulai meminjamkan alat, dan bagaimana mereka menanganinya?",
+    "explanation": "Kekhawatirannya adalah biaya kerusakan dan cedera pengguna. Solusinya berupa alat yang mudah dipakai serta kewajiban membaca buku petunjuk.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "本を読む人が減る berarti jumlah pembaca buku berkurang, padahal kekhawatiran petugas adalah biaya kerusakan dan cedera."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "カードがなくても自由に借りられる berarti dapat meminjam bebas tanpa kartu, sedangkan pengguna justru memerlukan kartu dan penjelasan singkat."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "一日だけ berarti dibatasi satu hari, tetapi teks tidak memuat batas hari dan kekhawatirannya bukan antrean pemakai alat."
+      }
+    ],
+    "evidence": "壊れたときの費用や、けがをしたときの責任について心配する声 diikuti oleh 使いやすい道具だけを貸すことにし dan 必ず説明書を読んでもらうことにしました.",
+    "tags": [
+      "membaca-panjang",
+      "layanan-publik",
+      "pencegahan-masalah"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T01:37:54.128Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n3-rl-002",
+    "exam": "n3",
+    "type": "reading_long",
+    "timedSection": "grammar_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n3-stim-002",
+    "order": 7,
+    "prompt": "筆者がこのサービスを利用したとき、特に助かったことは何ですか。",
+    "choices": [
+      {
+        "text": "ミシンを安く買える店を教えてもらい、一万円以上安く購入できたことです。"
+      },
+      {
+        "text": "自宅まで職員に来てもらい、カーテンの作り方を教えてもらえたことです。"
+      },
+      {
+        "text": "説明を受けずにミシンを借り、自分一人で安全に使えるようになったことです。"
+      },
+      {
+        "text": "無料でミシンを借り、分からない所を職員に動かしながら教えてもらえたことです。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Apa yang sangat membantu penulis ketika menggunakan layanan ini?",
+    "explanation": "Dalam pengalaman penulis, ada dua bantuan nyata. Mesin jahit dapat dipinjam gratis dan petugas mengajarinya sambil langsung menggerakkan mesin.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "購入できた berarti berhasil membeli, padahal penulis meminjam mesin jahit secara gratis dan bukan membelinya dengan potongan harga."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "自宅まで職員に来てもらい berarti meminta petugas datang ke rumah, sedangkan bantuan diberikan ketika penulis meminjam alat dan yang diajarkan adalah mesinnya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "説明を受けずに berarti tanpa menerima penjelasan, padahal penjelasan diwajibkan dan petugas membantu penulis menggerakkan mesin."
+      }
+    ],
+    "evidence": "無料で済みました menunjukkan biayanya, sedangkan 職員に相談すると、実際に動かしながら教えてくれました menjelaskan bantuan yang membuat pemula dapat memakai mesin dengan aman.",
+    "tags": [
+      "membaca-panjang",
+      "pengalaman-penulis",
+      "bantuan-praktis"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T01:37:54.128Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n3-rl-003",
+    "exam": "n3",
+    "type": "reading_long",
+    "timedSection": "grammar_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n3-stim-002",
+    "order": 8,
+    "prompt": "筆者は、このサービスの一番の良さは何だと考えていますか。",
+    "choices": [
+      {
+        "text": "町の人が知識や経験を分け合い、助け合う機会が生まれることです。"
+      },
+      {
+        "text": "本を読む人が増え、図書館が以前より静かになることです。"
+      },
+      {
+        "text": "高い道具を買う人が減り、図書館の職員の仕事が減ることです。"
+      },
+      {
+        "text": "利用者が自分の道具を図書館にあげ、家が広く使えるようになることです。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Menurut penulis, apa kelebihan terbaik layanan ini?",
+    "explanation": "Pada bagian akhir, manfaat murah dibandingkan dengan hal yang lebih bernilai. Jawabannya adalah tumbuhnya kesempatan bagi warga untuk berbagi pengetahuan, pengalaman, dan bantuan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "以前より静かになる berarti menjadi lebih sunyi daripada sebelumnya, padahal perpustakaan justru berkembang menjadi tempat berbagi dan mengobrol."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "職員の仕事が減る berarti pekerjaan petugas berkurang, sedangkan tujuan pengurangan barang yang dibuang tidak pernah dikaitkan dengan berkurangnya tugas petugas."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "自分の道具を図書館にあげ berarti memberikan alat milik sendiri kepada perpustakaan, tetapi layanan ini meminjamkan alat perpustakaan kepada warga."
+      }
+    ],
+    "evidence": "便利な物を安く使えることもうれしいですが mengakui manfaat biaya, lalu bagian sesudah が mengutamakan 町の人同士が助け合うきっかけを作っている点 sebagai 本当の良さ.",
+    "tags": [
+      "membaca-panjang",
+      "gagasan-utama",
+      "kegotongroyongan"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T01:37:54.128Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  }
+]

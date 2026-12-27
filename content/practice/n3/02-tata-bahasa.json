@@ -1,0 +1,596 @@
+[
+  {
+    "id": "n3-gf-001",
+    "exam": "n3",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "order": 1,
+    "prompt": "さっき、会議で使うプリントをコピーしている＿＿＿、田中さんが会議室の机を片づけてくれた。",
+    "choices": [
+      {
+        "text": "たびに"
+      },
+      {
+        "text": "ついでに"
+      },
+      {
+        "text": "うちに"
+      },
+      {
+        "text": "おかげで"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Tadi, saat saya sedang menggandakan bahan untuk rapat, Tanaka merapikan meja di ruang rapat untuk saya.",
+    "explanation": "Tanaka merapikan meja selama pekerjaan menggandakan bahan masih berlangsung, jadi うちに yang tepat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "たびに berarti 'setiap kali', tetapi さっき menunjukkan satu kejadian lampau saat kegiatan menggandakan masih berlangsung."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "ついでに berarti 'sekalian', tetapi pelaku menggandakan bahan adalah pembicara dan pelaku merapikan meja adalah Tanaka."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "おかげで berarti 'berkat', tetapi menggandakan bahan bukan sebab Tanaka membantu merapikan meja."
+      }
+    ],
+    "evidence": "さっき、会議で使うプリントをコピーしているうちに、田中さんが会議室の机を片づけてくれた。",
+    "tags": [
+      "tata-bahasa",
+      "kerja",
+      "waktu"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T01:09:57.017Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n3-gf-002",
+    "exam": "n3",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "order": 2,
+    "prompt": "前は夜ふかしばかりだった弟だが、仕事が朝早くなってから、十一時には寝る＿＿＿。",
+    "choices": [
+      {
+        "text": "ようになった"
+      },
+      {
+        "text": "わけがない"
+      },
+      {
+        "text": "ことはない"
+      },
+      {
+        "text": "べきではなかった"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Adik laki-laki saya dulu selalu begadang, tetapi sejak pekerjaannya dimulai pagi-pagi, ia menjadi terbiasa tidur pukul sebelas.",
+    "explanation": "Dulu begadang, lalu jam kerja berubah, jadi ようになった menunjukkan kebiasaan baru yang akhirnya terbentuk.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "わけがない berarti 'mustahil', padahal perubahan jam kerja justru menjelaskan kebiasaan tidur yang baru."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ことはない berarti 'tidak pernah', sehingga bertentangan dengan kebiasaan baru tidur pukul sebelas."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "べきではなかった berarti 'seharusnya tidak', padahal kalimat ini membahas perubahan kebiasaan, bukan penilaian atas tidur yang sudah terjadi."
+      }
+    ],
+    "evidence": "前は夜ふかしばかりだった弟だが、仕事が朝早くなってから、十一時には寝るようになった。",
+    "tags": [
+      "tata-bahasa",
+      "kesehatan",
+      "kebiasaan"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T01:09:57.017Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n3-gf-003",
+    "exam": "n3",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "order": 3,
+    "prompt": "パスワードを安全に保つためには、たとえ家族でも、ほかの人に＿＿＿。",
+    "choices": [
+      {
+        "text": "教えないわけがない"
+      },
+      {
+        "text": "教えないことはない"
+      },
+      {
+        "text": "教えないらしい"
+      },
+      {
+        "text": "教えるべきではない"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Agar kata sandi tetap aman, sebaiknya jangan memberitahukannya kepada orang lain, bahkan kepada keluarga.",
+    "explanation": "Kalau memakai べき untuk larangan, pakai 教えるべきではない yang berarti 'sebaiknya tidak memberitahukannya'.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "教えないわけがない berarti 'mustahil tidak memberitahukannya', jadi maknanya justru bertentangan dengan tujuan menjaga keamanan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "教えないことはない berarti 'tidak berarti tidak pernah memberitahukannya', sehingga malah membuka kemungkinan memberi tahu dan bukan anjuran menjaga keamanan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "教えないらしい berarti 'tampaknya tidak memberitahukannya', sedangkan ためには membutuhkan anjuran untuk menjaga keamanan, bukan dugaan."
+      }
+    ],
+    "evidence": "パスワードを安全に保つためには、たとえ家族でも、ほかの人に教えるべきではない。",
+    "tags": [
+      "tata-bahasa",
+      "teknologi",
+      "keamanan"
+    ],
+    "difficulty": 3,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T01:09:57.017Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n3-gf-004",
+    "exam": "n3",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "order": 4,
+    "prompt": "日本語のクラスは、学生のレベル＿＿＿、五つに分かれている。",
+    "choices": [
+      {
+        "text": "に対して"
+      },
+      {
+        "text": "によって"
+      },
+      {
+        "text": "について"
+      },
+      {
+        "text": "おかげで"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Kelas bahasa Jepang dibagi menjadi lima sesuai dengan tingkat kemampuan mahasiswa.",
+    "explanation": "Kelas dibagi berdasarkan tingkat kemampuan mahasiswa, jadi によって dipakai untuk arti 'sesuai dengan'.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "に対して berarti 'terhadap', tetapi レベル di sini adalah dasar pengelompokan, bukan sasaran sikap atau tindakan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "について berarti 'tentang', padahal kelas tidak membahas tingkat kemampuan, melainkan dibagi berdasarkannya."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "おかげで berarti 'berkat', padahal pembagian lima kelas bukan hasil baik yang disebabkan oleh tingkat kemampuan."
+      }
+    ],
+    "evidence": "日本語のクラスは、学生のレベルによって、五つに分かれている。",
+    "tags": [
+      "tata-bahasa",
+      "kampus",
+      "kemampuan"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T01:09:57.017Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n3-gf-005",
+    "exam": "n3",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "order": 5,
+    "prompt": "隣の木村さんは旅行に行く＿＿＿、留守の間の猫のえさやりを私に頼んでくる。",
+    "choices": [
+      {
+        "text": "うちに"
+      },
+      {
+        "text": "おかげで"
+      },
+      {
+        "text": "たびに"
+      },
+      {
+        "text": "とおりに"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Setiap kali Kimura, tetangga saya, pergi berwisata, ia meminta saya memberi makan kucingnya selama ia tidak di rumah.",
+    "explanation": "Permintaan ini berulang pada setiap kepergian Kimura, jadi たびに yang berarti 'setiap kali' adalah kuncinya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "うちに berarti 'selama', padahal permintaan kepada pembicara muncul setiap kali Kimura hendak bepergian, bukan berlangsung selama perjalanan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "おかげで berarti 'berkat', tetapi bepergian bukan sebab baik yang membuat Kimura meminta bantuan pada setiap kepergian."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "とおりに berarti 'sesuai dengan', tetapi tidak ada contoh atau aturan yang diikuti saat Kimura meminta bantuan."
+      }
+    ],
+    "evidence": "隣の木村さんは旅行に行くたびに、留守の間の猫のえさやりを私に頼んでくる。",
+    "tags": [
+      "tata-bahasa",
+      "tetangga",
+      "hewan"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T01:09:57.017Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n3-gf-006",
+    "exam": "n3",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "order": 6,
+    "prompt": "昨日、市役所へ住所変更の手続きに行った＿＿＿、隣の図書館で利用者カードも新しくした。",
+    "choices": [
+      {
+        "text": "ついでに"
+      },
+      {
+        "text": "くせに"
+      },
+      {
+        "text": "たびに"
+      },
+      {
+        "text": "せいで"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Kemarin, sekalian pergi ke kantor kota untuk mengurus perubahan alamat, saya juga memperbarui kartu anggota di perpustakaan sebelah.",
+    "explanation": "Kartu diperbarui sebagai kegiatan tambahan dalam perjalanan yang sama, jadi ついでに yang berarti 'sekalian' adalah jawabannya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "くせに berarti 'padahal' dengan nada menyalahkan, sedangkan memperbarui kartu perpustakaan tidak bertentangan dengan urusan di kantor kota."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "たびに berarti 'setiap kali', padahal 昨日 dan satu rangkaian urusan menunjukkan kejadian tunggal."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "せいで berarti 'gara-gara' untuk akibat buruk, sedangkan kartu yang diperbarui adalah kegiatan tambahan yang wajar."
+      }
+    ],
+    "evidence": "昨日、市役所へ住所変更の手続きに行ったついでに、隣の図書館で利用者カードも新しくした。",
+    "tags": [
+      "tata-bahasa",
+      "layanan-umum",
+      "kegiatan"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T01:09:57.017Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n3-so-007",
+    "exam": "n3",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "order": 7,
+    "prompt": "＿＿ ★ ＿＿ ＿＿。",
+    "choices": [
+      {
+        "text": "らしい"
+      },
+      {
+        "text": "あの店のケーキは"
+      },
+      {
+        "text": "ちょうどいい"
+      },
+      {
+        "text": "甘さが"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Katanya kue di toko itu punya rasa manis yang pas.",
+    "explanation": "Yang dinilai adalah 甘さ, 'rasa manis', jadi 甘さが harus mendahului ちょうどいい. Bintang berada tepat sebelum ちょうどいい, jadi jawabannya 甘さが.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "らしい berarti 'katanya' dan harus berada di akhir setelah ちょうどいい, bukan pada bintang yang perlu diisi 甘さが."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "あの店のケーキは berarti 'kue toko itu' dan menjadi topik di awal, sehingga tidak dapat mengisi bintang setelah topik itu sendiri."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ちょうどいい berarti 'pas' dan menerangkan 甘さ, jadi letaknya setelah 甘さが pada bintang."
+      }
+    ],
+    "evidence": "あの店のケーキは甘さがちょうどいいらしい。",
+    "tags": [
+      "susun-kalimat",
+      "makanan",
+      "pendapat"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "starPosition": 2,
+    "correctOrder": [
+      1,
+      3,
+      2,
+      0
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T01:09:57.017Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis.",
+      "starOrderChecks": [
+        "0,1,2,3:ditolak",
+        "0,1,3,2:ditolak",
+        "0,2,1,3:ditolak",
+        "0,2,3,1:ditolak",
+        "0,3,1,2:ditolak",
+        "0,3,2,1:ditolak",
+        "1,0,2,3:ditolak",
+        "1,0,3,2:ditolak",
+        "1,2,0,3:ditolak",
+        "1,2,3,0:ditolak",
+        "1,3,0,2:ditolak",
+        "1,3,2,0:diterima",
+        "2,0,1,3:ditolak",
+        "2,0,3,1:ditolak",
+        "2,1,0,3:ditolak",
+        "2,1,3,0:ditolak",
+        "2,3,0,1:ditolak",
+        "2,3,1,0:ditolak",
+        "3,0,1,2:ditolak",
+        "3,0,2,1:ditolak",
+        "3,1,0,2:ditolak",
+        "3,1,2,0:ditolak",
+        "3,2,0,1:ditolak",
+        "3,2,1,0:ditolak"
+      ]
+    }
+  },
+  {
+    "id": "n3-so-008",
+    "exam": "n3",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "order": 8,
+    "prompt": "説明書の ＿＿ ★ ＿＿ ＿＿、机を組み立てた。",
+    "choices": [
+      {
+        "text": "た後で"
+      },
+      {
+        "text": "部品を"
+      },
+      {
+        "text": "とおりに"
+      },
+      {
+        "text": "並べ"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Setelah menyusun bagian-bagiannya sesuai buku petunjuk, saya merakit meja.",
+    "explanation": "部品を並べた後で berarti 'setelah menyusun bagian-bagiannya', jadi urutannya とおりに → 部品を → 並べ → た後で. Bintang berada di urutan kedua dan harus diisi 部品を.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "た後で berarti 'setelah melakukan' dan harus mengikuti 並べ, bukan berada di bintang sebelum kegiatan menyusun disebut."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "とおりに berarti 'sesuai dengan' dan harus langsung mengikuti 説明書の, bukan mengisi bintang setelah bagian itu."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "並べ berarti 'menyusun' dan harus berada setelah 部品を serta sebelum た後で, sehingga tidak bisa menggantikan objeknya pada bintang."
+      }
+    ],
+    "evidence": "説明書のとおりに部品を並べた後で、机を組み立てた。",
+    "tags": [
+      "susun-kalimat",
+      "hobi",
+      "petunjuk"
+    ],
+    "difficulty": 3,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "starPosition": 2,
+    "correctOrder": [
+      2,
+      1,
+      3,
+      0
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T01:09:57.017Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis.",
+      "starOrderChecks": [
+        "0,1,2,3:ditolak",
+        "0,1,3,2:ditolak",
+        "0,2,1,3:ditolak",
+        "0,2,3,1:ditolak",
+        "0,3,1,2:ditolak",
+        "0,3,2,1:ditolak",
+        "1,0,2,3:ditolak",
+        "1,0,3,2:ditolak",
+        "1,2,0,3:ditolak",
+        "1,2,3,0:ditolak",
+        "1,3,0,2:ditolak",
+        "1,3,2,0:ditolak",
+        "2,0,1,3:ditolak",
+        "2,0,3,1:ditolak",
+        "2,1,0,3:ditolak",
+        "2,1,3,0:diterima",
+        "2,3,0,1:ditolak",
+        "2,3,1,0:ditolak",
+        "3,0,1,2:ditolak",
+        "3,0,2,1:ditolak",
+        "3,1,0,2:ditolak",
+        "3,1,2,0:ditolak",
+        "3,2,0,1:ditolak",
+        "3,2,1,0:ditolak"
+      ]
+    }
+  },
+  {
+    "id": "n3-so-009",
+    "exam": "n3",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "order": 9,
+    "prompt": "庭の花がたおれたのは ★ ＿＿ ＿＿ ＿＿。",
+    "choices": [
+      {
+        "text": "せい"
+      },
+      {
+        "text": "雨の"
+      },
+      {
+        "text": "強い"
+      },
+      {
+        "text": "だ"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Bunga-bunga di taman roboh karena hujan deras.",
+    "explanation": "Bentuk のは…せいだ menunjukkan penyebab, jadi bagian kosong harus menjadi 強い雨のせいだ. Bintang berada di awal bagian itu dan harus diisi 強い.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "せい berarti 'penyebab' dan harus berada setelah 雨の serta sebelum だ, bukan membuka bagian setelah のは."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "雨の berarti 'hujan' dengan penghubung の dan harus didahului 強い serta diikuti せい, sehingga tidak bisa menggantikan 強い pada bintang."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "だ berarti 'adalah' dan harus menutup kalimat setelah せい, bukan berada pada bintang sebelum 雨の."
+      }
+    ],
+    "evidence": "庭の花がたおれたのは強い雨のせいだ。",
+    "tags": [
+      "susun-kalimat",
+      "lingkungan",
+      "penyebab"
+    ],
+    "difficulty": 3,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "starPosition": 1,
+    "correctOrder": [
+      2,
+      1,
+      0,
+      3
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T01:09:57.017Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis.",
+      "starOrderChecks": [
+        "0,1,2,3:ditolak",
+        "0,1,3,2:ditolak",
+        "0,2,1,3:ditolak",
+        "0,2,3,1:ditolak",
+        "0,3,1,2:ditolak",
+        "0,3,2,1:ditolak",
+        "1,0,2,3:ditolak",
+        "1,0,3,2:ditolak",
+        "1,2,0,3:ditolak",
+        "1,2,3,0:ditolak",
+        "1,3,0,2:ditolak",
+        "1,3,2,0:ditolak",
+        "2,0,1,3:ditolak",
+        "2,0,3,1:ditolak",
+        "2,1,0,3:diterima",
+        "2,1,3,0:ditolak",
+        "2,3,0,1:ditolak",
+        "2,3,1,0:ditolak",
+        "3,0,1,2:ditolak",
+        "3,0,2,1:ditolak",
+        "3,1,0,2:ditolak",
+        "3,1,2,0:ditolak",
+        "3,2,0,1:ditolak",
+        "3,2,1,0:ditolak"
+      ]
+    }
+  }
+]
