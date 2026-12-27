@@ -5,9 +5,11 @@ import { useState } from "react";
 
 import { AnswerChoice } from "@/components/AnswerChoice";
 import { Furigana } from "@/components/Furigana";
+import { ChatReplyBoard, DialogBubbles, OrderingBoard } from "@/components/LightActivities";
 import { PracticeAudio } from "@/components/PracticeAudio";
 import { StoryLineView } from "@/components/StoryLineView";
 import type { LessonCard as LessonCardData } from "@/content/lesson-schema";
+import { chatReplyActivityFromCard, orderingActivityFromCard } from "@/lib/light-activities";
 
 function Japanese({ text, furigana }: { text: string; furigana: boolean }) {
   return <span lang="ja" className="break-words"><Furigana text={text} enabled={furigana} /></span>;
@@ -131,6 +133,16 @@ export function LessonCardBody({ card, furigana }: { card: LessonCardData; furig
           {card.points.map((point) => <li key={point} className="pl-1 text-lg leading-8">{point}</li>)}
         </ol>
       ) : null}
+
+      {card.type === "urutkan" ? (
+        <OrderingBoard activity={orderingActivityFromCard(card, card.id)} onComplete={() => undefined} />
+      ) : null}
+
+      {card.type === "balas-chat" ? (
+        <ChatReplyBoard activity={chatReplyActivityFromCard(card)} onComplete={() => undefined} />
+      ) : null}
+
+      {card.type === "dialog" ? <DialogBubbles lines={card.lines} /> : null}
     </div>
   );
 }

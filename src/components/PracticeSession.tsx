@@ -11,7 +11,7 @@ import { Button } from "@/components/Button";
 import { Furigana } from "@/components/Furigana";
 import { Genkouyoushi } from "@/components/Genkouyoushi";
 import { LessonCardBody } from "@/components/LessonCard";
-import { TapSentenceInput, WordPairBoard } from "@/components/LightActivities";
+import { ChatReplyBoard, OrderingBoard, TapSentenceInput, WordPairBoard } from "@/components/LightActivities";
 import { Lulu } from "@/components/Lulu";
 import { PracticeAudio } from "@/components/PracticeAudio";
 import { ProgressBar } from "@/components/ProgressBar";
@@ -153,6 +153,7 @@ export function PracticeSession({ questions, stimuli, lessons = [], stories = []
   const activities = activityLesson && session?.mode
     ? buildLightweightActivities(activityLesson, sessionQuestions, session.seed)
     : null;
+  const interludeActivity = activities?.interludes[0] ?? null;
   const tapActivity = question && session?.mode
     ? activities?.sentenceTaps.find((activity) => activity.sourceQuestionId === question.id) ?? null
     : null;
@@ -242,16 +243,22 @@ export function PracticeSession({ questions, stimuli, lessons = [], stories = []
     return <p className="mx-auto max-w-xl px-4 py-10">Sesi tidak ditemukan. Kembali ke pengaturan latihan…</p>;
   }
 
-  if (interlude && activities?.wordPairs[0]) {
-    const pairActivity = activities.wordPairs[0];
+  if (interlude && interludeActivity) {
+    const interludeTitle = interludeActivity.kind === "match_words"
+      ? "Pasangkan kata dengan artinya"
+      : interludeActivity.kind === "urutkan"
+        ? "Urutkan kartunya"
+        : "Balas chat";
     return (
       <div className="mx-auto flex min-h-dvh w-full max-w-2xl min-w-0 flex-col px-4 pt-4">
         <Button variant="ghost" className="self-start px-2" onClick={() => router.push("/belajar")}>Simpan dan keluar</Button>
         <div className="flex flex-1 flex-col gap-5 py-6">
           <p className="text-sm text-ink/70">Aktivitas ringan di antara soal</p>
-          <h1 ref={headingRef} tabIndex={-1} className="font-display text-2xl font-bold focus:outline-none">Pasangkan kata dengan artinya</h1>
-          <p className="text-ink/75">{pairActivity.prompt}</p>
-          <WordPairBoard activity={pairActivity} onComplete={() => setInterludeComplete(true)} />
+          <h1 ref={headingRef} tabIndex={-1} className="font-display text-2xl font-bold focus:outline-none">{interludeTitle}</h1>
+          <p className="text-ink/75">{interludeActivity.prompt}</p>
+          {interludeActivity.kind === "match_words" ? <WordPairBoard activity={interludeActivity} onComplete={() => setInterludeComplete(true)} /> : null}
+          {interludeActivity.kind === "urutkan" ? <OrderingBoard activity={interludeActivity} onComplete={() => setInterludeComplete(true)} /> : null}
+          {interludeActivity.kind === "balas-chat" ? <ChatReplyBoard activity={interludeActivity} onComplete={() => setInterludeComplete(true)} /> : null}
           <Button size="lg" disabled={!interludeComplete} onClick={() => {
             const nextIndex = currentIndex + 1;
             updateGuest((current) => current.activeSession ? { ...current, activeSession: { ...current.activeSession, currentIndex: nextIndex } } : current);
@@ -324,8 +331,9 @@ export function PracticeSession({ questions, stimuli, lessons = [], stories = []
         { usedReactionIds: session.usedReactionIds ?? [] },
         story.reactions,
         correct ? "correct" : "incorrect",
-        `${session.seed}:${currentIndex}:${question.id}`,
-      )
+      `${session.seed}:${currentIndex}:${question.id}`,
+      question.id,
+    )
       : null;
     updateGuest((current) => {
       if (!current.activeSession) return current;
@@ -391,7 +399,7 @@ export function PracticeSession({ questions, stimuli, lessons = [], stories = []
 
   function nextQuestion() {
     if (!session || !question) return;
-    if (session.mode && !interludeUsed && currentIndex === 1 && activities?.wordPairs[0]) {
+    if (session.mode && !interludeUsed && currentIndex === 1 && interludeActivity) {
       setReferenceCardId(null);
       setInterludeComplete(false);
       setInterlude(true);

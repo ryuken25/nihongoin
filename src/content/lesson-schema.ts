@@ -11,6 +11,7 @@ import {
   questionStatusSchema,
   reviewSchema,
 } from "@/content/schema";
+import { PEMERAN_IDS } from "@/config/pemeran";
 
 const textSchema = z.string().trim().min(1);
 const conceptIdSchema = z
@@ -116,6 +117,90 @@ export const recapCardSchema = z.strictObject({
   points: z.array(textSchema).length(3),
 });
 
+export const orderingCardSchema = z
+  .strictObject({
+    ...cardBase,
+    type: z.literal("urutkan"),
+    prompt: textSchema,
+    items: z
+      .array(
+        z.strictObject({
+          id: conceptIdSchema,
+          text: textSchema,
+        }),
+      )
+      .min(4)
+      .max(5),
+  })
+  .superRefine((card, ctx) => {
+    if (new Set(card.items.map((item) => item.id)).size !== card.items.length) {
+      ctx.addIssue({
+        code: "custom",
+        message: "Id kartu urutan tidak boleh ganda",
+        path: ["items"],
+      });
+    }
+  });
+
+const chatChoiceSchema = z.strictObject({
+  id: conceptIdSchema,
+  text: textSchema,
+  translation: textSchema.optional(),
+});
+
+export const chatReplyCardSchema = z
+  .strictObject({
+    ...cardBase,
+    type: z.literal("balas-chat"),
+    prompt: textSchema,
+    turns: z
+      .array(
+        z.strictObject({
+          speaker: z.enum(PEMERAN_IDS),
+          text: textSchema,
+          translation: textSchema.optional(),
+          choices: z.array(chatChoiceSchema).min(2).max(3),
+        }),
+      )
+      .length(3),
+  })
+  .superRefine((card, ctx) => {
+    card.turns.forEach((turn, turnIndex) => {
+      if (new Set(turn.choices.map((choice) => choice.id)).size !== turn.choices.length) {
+        ctx.addIssue({
+          code: "custom",
+          message: "Id pilihan balasan tidak boleh ganda dalam satu giliran",
+          path: ["turns", turnIndex, "choices"],
+        });
+      }
+    });
+  });
+
+export const dialogCardSchema = z
+  .strictObject({
+    ...cardBase,
+    type: z.literal("dialog"),
+    lines: z
+      .array(
+        z.strictObject({
+          speaker: z.enum(PEMERAN_IDS),
+          text: textSchema,
+          translation: textSchema.optional(),
+        }),
+      )
+      .min(2)
+      .max(8),
+  })
+  .superRefine((card, ctx) => {
+    if (card.lines.some((line, index) => index > 0 && line.speaker === card.lines[index - 1]?.speaker)) {
+      ctx.addIssue({
+        code: "custom",
+        message: "Penutur dialog harus bergantian",
+        path: ["lines"],
+      });
+    }
+  });
+
 export const lessonCardSchema = z.discriminatedUnion("type", [
   hookCardSchema,
   termCardSchema,
@@ -123,6 +208,9 @@ export const lessonCardSchema = z.discriminatedUnion("type", [
   mistakeCardSchema,
   checkCardSchema,
   recapCardSchema,
+  orderingCardSchema,
+  chatReplyCardSchema,
+  dialogCardSchema,
 ]);
 
 export const lessonLevelSchema = z
@@ -135,6 +223,7 @@ export const lessonLevelSchema = z
     goal: textSchema,
     themes: z.array(z.enum(LESSON_THEMES)).min(1),
     prerequisites: z.array(lessonIdSchema).default([]),
+    conceptNames: z.record(conceptIdSchema, textSchema).default({}),
     cards: z.array(lessonCardSchema).min(5).max(6),
     version: z.number().int().min(1),
     status: questionStatusSchema,
@@ -194,4 +283,7 @@ export function lessonConceptIds(lesson: LessonLevel): Set<string> {
 
 export type LessonCard = z.infer<typeof lessonCardSchema>;
 export type TermCard = z.infer<typeof termCardSchema>;
+export type OrderingCard = z.infer<typeof orderingCardSchema>;
+export type ChatReplyCard = z.infer<typeof chatReplyCardSchema>;
+export type DialogCard = z.infer<typeof dialogCardSchema>;
 export type LessonLevel = z.infer<typeof lessonLevelSchema>;

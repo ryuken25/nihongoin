@@ -89,6 +89,29 @@ describe("pemeriksa konten", () => {
     console.info(`Konten simulasi privat terdeteksi: ${result.counts.mock} soal diperiksa.`);
   });
 
+  it("menolak questionIds reaksi yang tidak termasuk dalam level cerita", () => {
+    const fixtureRoot = mkdtempSync(path.join(tmpdir(), "nihongoin-reaksi-"));
+    try {
+      cpSync(validRoot, fixtureRoot, { recursive: true });
+      const storyPath = path.join(fixtureRoot, "stories", "n5", "cerita-kecil.json");
+      const story = JSON.parse(readFileSync(storyPath, "utf8")) as {
+        reactions: Array<{ questionIds: string[] }>;
+      };
+      story.reactions[0]!.questionIds = ["n5-konbini-001"];
+      writeFileSync(storyPath, `${JSON.stringify(story, null, 2)}\n`);
+
+      const result = checkContentRoot(fixtureRoot, { publicDir, requireQuota: false });
+      expect(result.issues).toEqual(expect.arrayContaining([
+        expect.objectContaining({
+          code: "REAKSI_SOAL_TIDAK_DIKENAL",
+          file: "stories/n5/cerita-kecil.json",
+        }),
+      ]));
+    } finally {
+      rmSync(fixtureRoot, { recursive: true, force: true });
+    }
+  });
+
   it("menghitung huruf Jepang tanpa furigana, tanda baca, dan spasi", () => {
     expect(countJapaneseLetters("{漢字|かんじ}、 スーパー〜 アイウ")).toBe(9);
     expect(countJapaneseLetters("{東京|とうきょう}。１２３")).toBe(2);

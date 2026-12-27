@@ -1,0 +1,23 @@
+{
+  "id": "cerita-kecil",
+  "lessonId": "n5/baru-sampai/belanja-konbini",
+  "title": "Cerita kecil",
+  "opening": { "speaker": "misaki", "text": "Selamat datang." },
+  "reactions": [
+    {
+      "id": "jawab-benar",
+      "questionIds": ["n5-konbini-fixture"],
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Onigiri untuk makan malam."
+    }
+  ],
+  "closing": { "speaker": "misaki", "text": "Sampai jumpa." },
+  "stamp": {
+    "id": "stempel-kecil",
+    "shape": "circle",
+    "motif": "onigiri",
+    "label": "コンビニ",
+    "inkColor": "#B5443C"
+  }
+}

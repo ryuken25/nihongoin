@@ -324,7 +324,7 @@ test("latihan acak mengulang jawaban salah sekali dan hasilnya tetap sepuluh soa
   await page.goto("/belajar");
   await page.getByRole("button", { name: "Mulai latihan acak" }).click();
   await expect(page.locator("[data-session-mode]")).toHaveAttribute("data-session-mode", "random");
-  await expect(page.getByText(/Raka baru sampai di Jepang/)).toHaveCount(0);
+  await expect(page.getByText(/Raka baru mulai kerja di Jepang/)).toHaveCount(0);
   const first = await finishPlannedSession(page, { firstWrong: true });
   expect(first.answers).toBe(11);
   await expect(page.getByRole("heading", { name: "9 dari 10 benar" })).toBeVisible();
@@ -389,13 +389,13 @@ test("pilihan tanpa cerita menyembunyikan tokoh dan reaksi tanpa menghilangkan s
   test.setTimeout(120000);
   await seedCompletedGuest(page, { settings: { furigana: true, theme: "light", story: false } });
   await page.goto(levelPath);
-  await expect(page.getByText(/Raka baru sampai di Jepang/)).toHaveCount(0);
+  await expect(page.getByText(/Raka baru mulai kerja di Jepang/)).toHaveCount(0);
   await expect(page.locator('img[src="/pemeran/raka.webp"]')).toHaveCount(0);
   await page.getByRole("button", { name: "Langsung latihan" }).click();
   await answerCurrent(page, false);
   await expect(page.getByRole("dialog", { name: "Pembahasan" })).toBeVisible();
   await expect(page.locator('img[src="/lulu/review.webp"]')).toHaveCount(0);
-  await expect(page.getByText(/Untung kamu duluan|tadi aku bilang selamat pagi/)).toHaveCount(0);
+  await expect(page.getByText(/Onigiri, ya|Kantongnya memang mau kupakai/)).toHaveCount(0);
   await continueAfterAnswer(page, false);
   await finishPlannedSession(page);
   await expect(page.getByRole("img", { name: "Stempel コンビニ" })).toBeVisible();

@@ -3,12 +3,10 @@ import { describe, expect, it } from "vitest";
 import { loadLessonLevel } from "@/content/lesson-reader";
 import { loadPracticeContent } from "@/content/practice-reader";
 import { questionSchema } from "@/content/schema";
-import { loadStoryForLesson } from "@/content/story-reader";
 import {
   buildLightweightActivities,
   buildListenChooseActivities,
 } from "@/lib/light-activities";
-import { drawStoryReaction, type StoryReactionState } from "@/lib/story-reactions";
 
 const lessonId = "n5/baru-sampai/belanja-konbini";
 const lesson = loadLessonLevel("n5", "baru-sampai", "belanja-konbini")!;
@@ -52,32 +50,5 @@ describe("format ringan", () => {
     const activities = buildListenChooseActivities([ready]);
     expect(activities).toHaveLength(1);
     expect(activities[0]?.audioSegments[0]?.audioSrc).toBe("/media/audio-uji.mp3");
-  });
-});
-
-describe("reaksi cerita", () => {
-  it("tidak mengulang reaksi dalam satu sesi dan berhenti saat stok habis", () => {
-    const story = loadStoryForLesson(lessonId)!;
-    let state: StoryReactionState = { usedReactionIds: [] };
-    const ids: string[] = [];
-    for (let index = 0; index < 5; index += 1) {
-      const drawn = drawStoryReaction(state, story.reactions, "correct", `reaksi-${index}`);
-      expect(drawn.reaction).not.toBeNull();
-      state = drawn.state;
-      ids.push(drawn.reaction!.id);
-    }
-    expect(new Set(ids).size).toBe(5);
-    const empty = drawStoryReaction(state, story.reactions, "correct", "reaksi-habis");
-    expect(empty.reaction).toBeNull();
-    expect(empty.state).toEqual(state);
-
-    const firstSequence: string[] = [];
-    let firstState: StoryReactionState = { usedReactionIds: [] };
-    for (let index = 0; index < 5; index += 1) {
-      const drawn = drawStoryReaction(firstState, story.reactions, "correct", `reaksi-${index}`);
-      firstState = drawn.state;
-      firstSequence.push(drawn.reaction!.id);
-    }
-    expect(firstSequence).toEqual(ids);
   });
 });

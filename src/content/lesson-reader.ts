@@ -66,6 +66,7 @@ export function listLessonChapters(
       const lesson = loadLessonLevel(exam, chapter.id, level.id, rootDir);
       return {
         ...level,
+        title: lesson?.title ?? level.title,
         lessonId,
         status: lesson ? "ready" : "preparing",
         cardCount: lesson?.cards.length ?? 0,

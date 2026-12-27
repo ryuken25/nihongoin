@@ -1,5 +1,9 @@
 import { QUESTION_TYPE_META } from "@/config/exams";
-import type { LessonLevel } from "@/content/lesson-schema";
+import type {
+  ChatReplyCard,
+  LessonLevel,
+  OrderingCard,
+} from "@/content/lesson-schema";
 import type { AudioSegment, Question } from "@/content/schema";
 import { isQuestionReadyForSession } from "@/lib/lesson-session";
 import { shuffleWithSeed } from "@/lib/seeded-random";
@@ -18,6 +22,25 @@ export interface WordPairActivity {
   meanings: WordPairOption[];
   pairs: Array<{ pairId: string; reading: string }>;
 }
+
+export interface OrderingActivity {
+  kind: "urutkan";
+  id: string;
+  sourceCardId: string;
+  prompt: string;
+  items: OrderingCard["items"];
+  correctOrder: string[];
+}
+
+export interface ChatReplyActivity {
+  kind: "balas-chat";
+  id: string;
+  sourceCardId: string;
+  prompt: string;
+  turns: ChatReplyCard["turns"];
+}
+
+export type LightInterludeActivity = WordPairActivity | OrderingActivity | ChatReplyActivity;
 
 export interface SentenceToken {
   id: string;
@@ -50,8 +73,44 @@ export interface ListenChooseActivity {
 
 export interface LightweightActivitySet {
   wordPairs: WordPairActivity[];
+  orderings: OrderingActivity[];
+  chatReplies: ChatReplyActivity[];
+  interludes: LightInterludeActivity[];
   sentenceTaps: TapSentenceActivity[];
   listenChoices: ListenChooseActivity[];
+}
+
+export function orderingActivityFromCard(
+  card: OrderingCard,
+  seed: string,
+  activityId = `${card.id}/urutkan`,
+): OrderingActivity {
+  const correctOrder = card.items.map((item) => item.id);
+  let items = shuffleWithSeed(card.items, `${seed}:${card.id}:urutan`);
+  if (items.every((item, index) => item.id === correctOrder[index])) {
+    items = [...items.slice(1), items[0]!];
+  }
+  return {
+    kind: "urutkan",
+    id: activityId,
+    sourceCardId: card.id,
+    prompt: card.prompt,
+    items,
+    correctOrder,
+  };
+}
+
+export function chatReplyActivityFromCard(
+  card: ChatReplyCard,
+  activityId = `${card.id}/balas-chat`,
+): ChatReplyActivity {
+  return {
+    kind: "balas-chat",
+    id: activityId,
+    sourceCardId: card.id,
+    prompt: card.prompt,
+    turns: card.turns,
+  };
 }
 
 export function buildWordPairActivities(
@@ -135,8 +194,23 @@ export function buildLightweightActivities(
   questions: readonly Question[],
   seed: string,
 ): LightweightActivitySet {
+  const wordPairs = buildWordPairActivities(lesson, seed);
+  const orderings = lesson.cards.flatMap((card) => card.type === "urutkan"
+    ? [orderingActivityFromCard(card, seed, `${lesson.id}/${card.id}/urutkan`)]
+    : []);
+  const chatReplies = lesson.cards.flatMap((card) => card.type === "balas-chat"
+    ? [chatReplyActivityFromCard(card, `${lesson.id}/${card.id}/balas-chat`)]
+    : []);
+  const candidates: LightInterludeActivity[] = [...wordPairs, ...orderings, ...chatReplies];
+  const interludes = lesson.cards.flatMap((card) => {
+    const activity = candidates.find((candidate) => candidate.sourceCardId === card.id);
+    return activity ? [activity] : [];
+  });
   return {
-    wordPairs: buildWordPairActivities(lesson, seed),
+    wordPairs,
+    orderings,
+    chatReplies,
+    interludes,
     sentenceTaps: buildTapSentenceActivities(questions, seed),
     listenChoices: buildListenChooseActivities(questions),
   };

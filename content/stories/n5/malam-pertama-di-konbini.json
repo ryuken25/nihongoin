@@ -4,65 +4,186 @@
   "title": "Malam pertama di konbini",
   "opening": {
     "speaker": "narator",
-    "text": "Raka baru sampai di Jepang. Lapar, bingung, dan kasirnya sudah nanya sesuatu."
+    "text": "Raka baru mulai kerja di Jepang. Pulang kantor dia lapar, dan kasir konbini sudah menanyakan sesuatu."
   },
   "reactions": [
     {
-      "id": "benar-raka-jawab-duluan",
-      "outcome": "correct",
-      "speaker": "raka",
-      "text": "Nah, aku juga mau jawab itu. Untung kamu duluan."
-    },
-    {
-      "id": "benar-tanaka-onigiri-selamat",
+      "id": "q001-benar",
+      "questionIds": ["n5-konbini-001"],
       "outcome": "correct",
       "speaker": "tanaka",
-      "text": "はい、どうぞ。",
-      "translation": "Silakan. Onigirinya selamat."
+      "text": "おにぎりですね。どうぞ。",
+      "translation": "Onigiri, ya. Silakan."
     },
     {
-      "id": "benar-raka-catat-di-tangan",
-      "outcome": "correct",
-      "speaker": "raka",
-      "text": "Aku catat ya. Di tangan. Bukunya ketinggalan."
-    },
-    {
-      "id": "benar-tanaka-bagus",
-      "outcome": "correct",
-      "speaker": "tanaka",
-      "text": "いいですね。",
-      "translation": "Bagus."
-    },
-    {
-      "id": "benar-raka-kita-aman",
-      "outcome": "correct",
-      "speaker": "raka",
-      "text": "Kasirnya senyum. Kayaknya kita aman."
-    },
-    {
-      "id": "belum-raka-selamat-pagi",
-      "outcome": "incorrect",
-      "speaker": "raka",
-      "text": "Tenang, tadi aku bilang selamat pagi. Ini jam sembilan malam."
-    },
-    {
-      "id": "belum-tanaka-tidak-apa",
+      "id": "q001-salah",
+      "questionIds": ["n5-konbini-001"],
       "outcome": "incorrect",
       "speaker": "tanaka",
-      "text": "だいじょうぶですよ。",
-      "translation": "Tidak apa-apa."
+      "text": "ご注文はおにぎりですね。ごゆっくりどうぞ。",
+      "translation": "Pesanannya onigiri, ya. Silakan pelan-pelan."
     },
     {
-      "id": "belum-raka-lihat-pembahasan",
-      "outcome": "incorrect",
+      "id": "q002-benar",
+      "questionIds": ["n5-konbini-002"],
+      "outcome": "correct",
       "speaker": "raka",
-      "text": "Aku kira juga itu. Yuk lihat pembahasannya."
+      "text": "Sumpit ketemu sebelum makanan dingin. Makan malamku terselamatkan."
     },
     {
-      "id": "belum-raka-ulang-nanti",
+      "id": "q002-salah",
+      "questionIds": ["n5-konbini-002"],
       "outcome": "incorrect",
       "speaker": "raka",
-      "text": "Yang ini kita ulang nanti, sekalian aku hafalin."
+      "text": "Sumpitnya belum ke mana-mana. Aku cek lagi cara bertanya soal stok."
+    },
+    {
+      "id": "q003-benar",
+      "questionIds": ["n5-konbini-003"],
+      "outcome": "correct",
+      "speaker": "tanaka",
+      "text": "かしこまりました。ふくろはなしですね。",
+      "translation": "Baik. Tanpa kantong, ya."
+    },
+    {
+      "id": "q003-salah",
+      "questionIds": ["n5-konbini-003"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Kalau Pak Tanaka jadi mengambil kantong, jawabanku berarti kebalik. Aku baca lagi penolakannya."
+    },
+    {
+      "id": "q004-benar",
+      "questionIds": ["n5-konbini-004"],
+      "outcome": "correct",
+      "speaker": "tanaka",
+      "text": "100円になります。",
+      "translation": "Harganya 100 yen."
+    },
+    {
+      "id": "q004-salah",
+      "questionIds": ["n5-konbini-004"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Aku menanyakan angka, bukan mengajak kasir menawar. Cari jawaban yang menyebut harga."
+    },
+    {
+      "id": "q005-benar",
+      "questionIds": ["n5-konbini-005"],
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Tunjukannya pas ke dekat kasir. Onigiri itu akhirnya ikut pulang."
+    },
+    {
+      "id": "q005-salah",
+      "questionIds": ["n5-konbini-005"],
+      "outcome": "incorrect",
+      "speaker": "tanaka",
+      "text": "こちらのおにぎりですね。",
+      "translation": "Onigiri yang di dekat saya ini, ya."
+    },
+    {
+      "id": "q006-benar",
+      "questionIds": ["n5-konbini-006"],
+      "outcome": "correct",
+      "speaker": "tanaka",
+      "text": "ふくろにお入れしますね。",
+      "translation": "Saya masukkan ke kantong, ya."
+    },
+    {
+      "id": "q006-salah",
+      "questionIds": ["n5-konbini-006"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Kantongnya memang mau kupakai. Aneh kalau jawabanku malah membuatnya batal."
+    },
+    {
+      "id": "q007-benar",
+      "questionIds": ["n5-konbini-007"],
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Satu onigiri, disusun rapi sampai kasir langsung paham. Tidak perlu peta."
+    },
+    {
+      "id": "q007-salah",
+      "questionIds": ["n5-konbini-007"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Susunanku tadi bikin permisi datang terlambat. Aku rapikan sebelum kasir ikut bingung."
+    },
+    {
+      "id": "q008-benar",
+      "questionIds": ["n5-konbini-008"],
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Sumpit kutanyakan dengan urutan yang sopan. Meja daruratku siap."
+    },
+    {
+      "id": "q008-salah",
+      "questionIds": ["n5-konbini-008"],
+      "outcome": "incorrect",
+      "speaker": "tanaka",
+      "text": "おはしですね。少々お待ちください。",
+      "translation": "Sumpit, ya. Tunggu sebentar."
+    },
+    {
+      "id": "q009-benar",
+      "questionIds": ["n5-konbini-009"],
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Tanpa kantong, dua tangan masih cukup. Onigiri tidak perlu kamar sendiri."
+    },
+    {
+      "id": "q009-salah",
+      "questionIds": ["n5-konbini-009"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Aku hampir pulang dengan kantong yang tidak kuminta. Besok tanganku yang protes."
+    },
+    {
+      "id": "q010-benar",
+      "questionIds": ["n5-konbini-010"],
+      "outcome": "correct",
+      "speaker": "tanaka",
+      "text": "おはしをお付けしますね。",
+      "translation": "Saya sertakan sumpitnya, ya."
+    },
+    {
+      "id": "q010-salah",
+      "questionIds": ["n5-konbini-010"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Sumpitnya kubutuhkan, bukan cuma kucari di rak. Jangan sampai makan malam jadi latihan jari."
+    },
+    {
+      "id": "q011-benar",
+      "questionIds": ["n5-konbini-011"],
+      "outcome": "correct",
+      "speaker": "tanaka",
+      "text": "ふくろはいりますか。",
+      "translation": "Perlu kantong?"
+    },
+    {
+      "id": "q011-salah",
+      "questionIds": ["n5-konbini-011"],
+      "outcome": "incorrect",
+      "speaker": "raka",
+      "text": "Pak Tanaka menawarkan kantong, bukan menanyakan penghuninya. Aku cek lagi kata kerjanya."
+    },
+    {
+      "id": "q012-benar",
+      "questionIds": ["n5-konbini-012"],
+      "outcome": "correct",
+      "speaker": "raka",
+      "text": "Dua cara meminta, satu onigiri yang sama. Bahasanya sopan, perutku tidak pilih-pilih."
+    },
+    {
+      "id": "q012-salah",
+      "questionIds": ["n5-konbini-012"],
+      "outcome": "incorrect",
+      "speaker": "tanaka",
+      "text": "こちらでよろしいですか。",
+      "translation": "Apakah yang ini sudah sesuai?"
     }
   ],
   "closing": {

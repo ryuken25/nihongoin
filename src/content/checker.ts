@@ -33,6 +33,7 @@ import {
   lessonLevelSchema,
   type LessonLevel,
 } from "@/content/lesson-schema";
+import { storySchema, type LessonStory } from "@/content/story-schema";
 
 export type IssueCode =
   | "SKEMA_SALAH"
@@ -60,6 +61,7 @@ export type IssueCode =
   | "PROMPT_DENGAR_TANPA_FURIGANA"
   | "MATERI_TIDAK_DIKENAL"
   | "MATERI_DI_LUAR_CAKUPAN"
+  | "REAKSI_SOAL_TIDAK_DIKENAL"
   | "FIXTURE_SUITE_GAGAL";
 
 export interface ValidationIssue {
@@ -262,6 +264,18 @@ interface LoadedLesson {
   lesson: LessonLevel;
 }
 
+interface RawStoryDocument {
+  folderExam: string;
+  file: string;
+  data: unknown;
+}
+
+interface LoadedStory {
+  folderExam: string;
+  file: string;
+  story: LessonStory;
+}
+
 function toPosix(value: string): string {
   return value.split(path.sep).join("/");
 }
@@ -385,6 +399,53 @@ function readLessonDocuments(
             message: `JSON materi tidak bisa dibaca: ${error instanceof Error ? error.message : String(error)}`,
           });
         }
+      }
+    }
+  }
+  return documents;
+}
+
+function readStoryDocuments(
+  rootDir: string,
+  issues: ValidationIssue[],
+  exams?: readonly ExamId[],
+): RawStoryDocument[] {
+  const storiesDir = path.join(rootDir, "stories");
+  if (!existsSync(storiesDir)) return [];
+  const documents: RawStoryDocument[] = [];
+  const examEntries = readdirSync(storiesDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .sort((left, right) => left.name.localeCompare(right.name));
+
+  for (const examEntry of examEntries) {
+    if (exams && !exams.includes(examEntry.name as ExamId)) continue;
+    const examDir = path.join(storiesDir, examEntry.name);
+    const files = readdirSync(examDir, { withFileTypes: true })
+      .filter((entry) => entry.isFile() && entry.name.endsWith(".json"))
+      .sort((left, right) => left.name.localeCompare(right.name));
+    for (const file of files) {
+      const filePath = path.join(examDir, file.name);
+      const displayFile = relativeFile(rootDir, filePath);
+      if (!EXAM_IDS.includes(examEntry.name as ExamId)) {
+        issues.push({
+          code: "FOLDER_TIDAK_DIKENAL",
+          file: displayFile,
+          message: `Folder ujian ${examEntry.name} tidak dikenal`,
+        });
+        continue;
+      }
+      try {
+        documents.push({
+          folderExam: examEntry.name,
+          file: displayFile,
+          data: JSON.parse(readFileSync(filePath, "utf8")),
+        });
+      } catch (error) {
+        issues.push({
+          code: "SKEMA_SALAH",
+          file: displayFile,
+          message: `JSON cerita tidak bisa dibaca: ${error instanceof Error ? error.message : String(error)}`,
+        });
       }
     }
   }
@@ -831,6 +892,16 @@ export function checkContentRoot(
   validateLessonPrerequisites(lessons, issues);
   const lessonConceptCache = new Map<string, Set<string>>();
 
+  const stories: LoadedStory[] = [];
+  for (const doc of readStoryDocuments(rootDir, issues, options.exams)) {
+    const parsed = storySchema.safeParse(doc.data);
+    if (!parsed.success) {
+      issues.push(...mapSchemaIssues(parsed.error, doc.file));
+      continue;
+    }
+    stories.push({ folderExam: doc.folderExam, file: doc.file, story: parsed.data });
+  }
+
   const stimuli = new Map<string, LoadedStimulus>();
   const questions: LoadedQuestion[] = [];
 
@@ -972,6 +1043,42 @@ export function checkContentRoot(
             code: "PANJANG_STIMULUS_DI_LUAR_TOLERANSI",
             file: item.file,
             message: `Stimulus ${stimulus.stimulus.id} berisi ${count} huruf Jepang, di luar toleransi ${tolerance.min} sampai ${tolerance.max} untuk ${item.question.type} ${item.question.exam}`,
+          });
+        }
+      }
+    }
+  }
+
+  for (const loaded of stories) {
+    const { story, file, folderExam } = loaded;
+    const lesson = lessons.get(story.lessonId)?.lesson;
+    if (!lesson) {
+      issues.push({
+        code: "MATERI_TIDAK_DIKENAL",
+        file,
+        message: `Materi ${story.lessonId} untuk cerita ${story.id} tidak ditemukan`,
+      });
+      continue;
+    }
+    if (lesson.exam !== folderExam) {
+      issues.push({
+        code: "EXAM_TIDAK_SESUAI",
+        file,
+        message: `Cerita ${story.id} tidak berada di folder ujian ${lesson.exam}`,
+      });
+    }
+    for (const reaction of story.reactions) {
+      for (const questionId of reaction.questionIds ?? []) {
+        const belongsToLesson = questions.some((item) =>
+          item.collection === "practice" &&
+          item.question.id === questionId &&
+          item.question.lessonIds?.includes(story.lessonId)
+        );
+        if (!belongsToLesson) {
+          issues.push({
+            code: "REAKSI_SOAL_TIDAK_DIKENAL",
+            file,
+            message: `Reaksi ${reaction.id} menunjuk soal ${questionId} yang tidak ada di materi ${story.lessonId}`,
           });
         }
       }

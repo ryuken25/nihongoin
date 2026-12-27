@@ -7,6 +7,14 @@
   "goal": "Bisa meminta barang, menanyakan harga dan stok, serta menjawab tawaran kantong di konbini.",
   "themes": ["konbini"],
   "prerequisites": [],
+  "conceptNames": {
+    "irimasu": "いります",
+    "irimasen": "いりません",
+    "imasu": "います",
+    "irimasu-vs-imasu": "いります dan います",
+    "desu-request": "meminta barang dengan です",
+    "fukuro-response": "menjawab tawaran kantong"
+  },
   "version": 2,
   "status": "draft",
   "cards": [

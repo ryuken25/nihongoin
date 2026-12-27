@@ -10,15 +10,23 @@ export function drawStoryReaction(
   reactions: readonly StoryReaction[],
   outcome: StoryReaction["outcome"],
   seed: string,
+  questionId?: string,
 ): { state: StoryReactionState; reaction: StoryReaction | null } {
   const used = new Set(state.usedReactionIds);
-  const available = reactions.filter(
-    (reaction) => reaction.outcome === outcome && !used.has(reaction.id),
+  const targeted = reactions.filter(
+    (reaction) => reaction.outcome === outcome && reaction.questionIds?.includes(questionId ?? ""),
   );
-  const reaction = shuffleWithSeed(available, seed)[0] ?? null;
+  const fallback = reactions.filter(
+    (reaction) => reaction.outcome === outcome && !reaction.questionIds && !used.has(reaction.id),
+  );
+  const reaction = shuffleWithSeed(targeted, `${seed}:soal`)[0]
+    ?? shuffleWithSeed(fallback, `${seed}:cadangan`)[0]
+    ?? null;
   if (!reaction) return { state, reaction: null };
   return {
-    state: { usedReactionIds: [...state.usedReactionIds, reaction.id] },
+    state: reaction.questionIds
+      ? state
+      : { usedReactionIds: [...state.usedReactionIds, reaction.id] },
     reaction,
   };
 }

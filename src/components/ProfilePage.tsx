@@ -8,16 +8,18 @@ import { Button } from "@/components/Button";
 import { Furigana } from "@/components/Furigana";
 import { Lulu } from "@/components/Lulu";
 import { SaveStatus } from "@/components/SaveStatus";
+import { HankoStamp } from "@/components/StampBook";
 import { useGuest } from "@/components/GuestProvider";
 import { useAccount } from "@/components/AccountProvider";
 import type { Question } from "@/content/schema";
+import type { LessonStory } from "@/content/story-schema";
 import type { DailyTarget } from "@/lib/guest";
 import { createId } from "@/lib/id";
 import { createSessionSeed, makeActiveSession, selectPracticeQuestions } from "@/lib/practice";
 import { formatReviewDue, toLocalDateKey } from "@/lib/review";
 import { changeSavedQuestion } from "@/lib/progress";
 
-export function ProfilePage({ questions }: { questions: Question[] }) {
+export function ProfilePage({ questions, stories }: { questions: Question[]; stories: LessonStory[] }) {
   const router = useRouter();
   const { state, updateGuest, resetGuest } = useGuest();
   const { user, capabilities, loading, syncStatus, logout, accountDeleted } = useAccount();
@@ -32,6 +34,7 @@ export function ProfilePage({ questions }: { questions: Question[] }) {
   const percentage = answered > 0 ? Math.round((correct / answered) * 100) : 0;
   const reviewQuestions = questions.filter((question) => state.reviews[question.id]);
   const savedQuestions = questions.filter((question) => state.savedQuestions.includes(question.id));
+  const earnedStories = stories.filter((story) => state.stamps[story.lessonId]);
 
   function startReview() {
     const seed = createSessionSeed();
@@ -92,6 +95,25 @@ export function ProfilePage({ questions }: { questions: Question[] }) {
         {confirmAccountDelete && user ? <div role="alertdialog" aria-modal="true" aria-labelledby="hapus-akun" className="mt-4 rounded-[10px] border border-wrong p-4"><h3 id="hapus-akun" className="font-display text-lg font-bold">Hapus akun secara permanen?</h3><p className="mt-2 text-sm text-ink/70">Semua progres, riwayat dan sesi simulasi, laporan, dan sesi login milik akun di server akan dihapus. Cookie simulasi di perangkat ini juga dihapus. Ketik HAPUS AKUN untuk konfirmasi.</p><label className="mt-3 flex flex-col gap-2">Konfirmasi<input value={confirmation} onChange={(event) => setConfirmation(event.target.value)} className="min-h-11 rounded-[10px] border border-line bg-paper px-3" /></label><div className="mt-3 flex flex-wrap gap-2"><Button disabled={accountBusy || confirmation !== "HAPUS AKUN"} onClick={() => void removeAccount()}>Ya, hapus akun</Button><Button variant="secondary" disabled={accountBusy} onClick={() => { setConfirmAccountDelete(false); setConfirmation(""); }}>Batal</Button></div></div> : null}
       </section>
       <section aria-labelledby="total-progres" className="rounded-[10px] border border-line bg-surface p-4"><h2 id="total-progres" className="font-display text-xl font-bold">Progres latihan</h2><div className="mt-3 grid grid-cols-3 gap-2 text-center"><div><strong className="block text-2xl">{answered}</strong><span className="text-xs text-ink/70">Dijawab</span></div><div><strong className="block text-2xl">{correct}</strong><span className="text-xs text-ink/70">Benar</span></div><div><strong className="block text-2xl">{percentage}%</strong><span className="text-xs text-ink/70">Persentase</span></div></div><p className="mt-3 text-sm text-ink/70">Angka ini hanya hasil latihan, bukan nilai resmi.</p></section>
+      <section aria-labelledby="stempel-aku" className="rounded-[10px] border border-line bg-surface p-4">
+        <h2 id="stempel-aku" className="font-display text-xl font-bold">Buku stempel</h2>
+        {earnedStories.length === 0 ? <p className="mt-2 text-sm text-ink/70">Belum ada stempel. Selesaikan latihan level untuk mendapatkannya.</p> : (
+          <ul className="mt-3 flex flex-col gap-3">
+            {earnedStories.map((story) => {
+              const earnedAt = state.stamps[story.lessonId]!.earnedAt;
+              return (
+                <li key={story.id} className="flex min-w-0 items-center gap-4 border-t border-line py-3">
+                  <HankoStamp story={story} />
+                  <div className="min-w-0">
+                    <p className="break-words font-medium">{story.title}</p>
+                    <p className="mt-1 text-sm text-ink/70">Didapat {new Intl.DateTimeFormat("id-ID", { dateStyle: "long" }).format(new Date(earnedAt))}.</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
       <section aria-labelledby="soal-salah"><div className="flex items-center gap-2"><RotateCcw aria-hidden className="text-action" /><h2 id="soal-salah" className="font-display text-xl font-bold">Soal salah dan ulangan</h2></div>{reviewQuestions.length === 0 ? <div className="mt-3 text-sm text-ink/70"><Lulu scene="kosong" /><p>Belum ada soal yang perlu diulang.</p></div> : <><ul className="mt-3 flex flex-col gap-2">{reviewQuestions.map((question) => { const review = state.reviews[question.id]; return <li key={question.id} className="rounded-[10px] border border-line bg-surface p-3"><p lang="ja" className="break-words"><Furigana text={question.prompt} enabled={state.settings.furigana} /></p>{review ? <p className="mt-2 text-sm text-ink/70">{formatReviewDue(review.dueDate)}. Jadwal berikutnya {review.stage + 1} dari 5.</p> : null}</li>; })}</ul><Button variant="secondary" className="mt-3" onClick={startReview}>Latih ulang soal salah</Button></>}</section>
       <section aria-labelledby="soal-tersimpan"><div className="flex items-center gap-2"><Bookmark aria-hidden className="text-action" /><h2 id="soal-tersimpan" className="font-display text-xl font-bold">Soal tersimpan</h2></div>{savedQuestions.length === 0 ? <p className="mt-3 text-sm text-ink/70">Belum ada soal tersimpan. Gunakan tombol Simpan saat latihan.</p> : <ul className="mt-3 flex flex-col gap-2">{savedQuestions.map((question) => <li key={question.id} className="rounded-[10px] border border-line bg-surface p-3"><p lang="ja"><Furigana text={question.prompt} enabled={state.settings.furigana} /></p><Button variant="ghost" className="mt-1 px-0" onClick={() => updateGuest((current) => changeSavedQuestion(current, question.id, true, new Date().toISOString(), createId()))}>Hapus dari simpanan</Button></li>)}</ul>}</section>
       <section aria-labelledby="target-harian"><h2 id="target-harian" className="font-display text-xl font-bold">Target harian</h2><div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">{([5, 10, 15, 20] as DailyTarget[]).map((target) => <button key={target} type="button" aria-pressed={state.onboarding.targetMinutes === target} onClick={() => updateGuest((current) => ({ ...current, onboarding: { ...current.onboarding, targetMinutes: target } }))} className={`min-h-11 rounded-[10px] border px-3 ${state.onboarding.targetMinutes === target ? "border-action bg-action text-action-contrast" : "border-line bg-surface"}`}>{target} menit</button>)}</div></section>

@@ -8,8 +8,10 @@ import { AnswerChoice } from "@/components/AnswerChoice";
 import { BottomPanel } from "@/components/BottomPanel";
 import { Button } from "@/components/Button";
 import { Furigana } from "@/components/Furigana";
+import { ChatReplyBoard, DialogBubbles, OrderingBoard } from "@/components/LightActivities";
 import { ProgressBar } from "@/components/ProgressBar";
 import { SpeakerPortrait } from "@/components/SpeakerPortrait";
+import { HankoStamp } from "@/components/StampBook";
 import {
   EXAM_INFO,
   QUESTION_TYPE_META,
@@ -341,6 +343,26 @@ export function DevKomponen({ samples }: DevKomponenProps) {
         <div className="flex min-w-0 flex-col gap-4">
           <ProgressBar value={5} max={12} label="Soal 5 dari 12" />
           <ProgressBar value={100} max={100} ariaLabel="Progres selesai" />
+        </div>
+      </Section>
+
+      <Section title="Urutkan" description="Empat kartu bisa digeser dengan tombol naik dan turun. Tidak masuk nilai.">
+        <OrderingBoard activity={samples.ordering} onComplete={() => undefined} />
+      </Section>
+
+      <Section title="Balas chat" description="Tiga giliran dengan dua atau tiga pilihan balasan. Tidak ada jawaban yang dinilai.">
+        <ChatReplyBoard activity={samples.chatReply} onComplete={() => undefined} />
+      </Section>
+
+      <Section title="Dialog dan stempel" description="Dialog memakai foto tokoh. Semua motif stempel terlihat pada ukuran 64px dan mengikuti tema.">
+        <DialogBubbles lines={samples.dialog.lines} />
+        <div className="mt-5 flex flex-wrap gap-4">
+          {samples.stamps.map((story) => (
+            <div key={story.stamp.motif} className="flex w-24 flex-col items-center gap-2 text-center">
+              <HankoStamp story={story} className="h-16 w-16" />
+              <span className="text-xs text-ink/70">{story.stamp.motif}</span>
+            </div>
+          ))}
         </div>
       </Section>
 

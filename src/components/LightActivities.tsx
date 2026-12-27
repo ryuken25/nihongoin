@@ -2,8 +2,17 @@
 
 import { useState } from "react";
 
+import { AnswerChoice } from "@/components/AnswerChoice";
 import { Button } from "@/components/Button";
-import type { TapSentenceActivity, WordPairActivity } from "@/lib/light-activities";
+import { SpeakerPortrait } from "@/components/SpeakerPortrait";
+import { PEMERAN } from "@/config/pemeran";
+import type { StoryLine } from "@/content/story-schema";
+import type {
+  ChatReplyActivity,
+  OrderingActivity,
+  TapSentenceActivity,
+  WordPairActivity,
+} from "@/lib/light-activities";
 import { sentenceFromTokenOrder } from "@/lib/practice-display";
 
 export function TapSentenceInput({
@@ -108,6 +117,147 @@ export function WordPairBoard({ activity, onComplete }: { activity: WordPairActi
       </div>
       <p role="status" className="text-sm text-ink/75">{message}</p>
       <p className="text-sm text-ink/65">{matched.length} dari {activity.pairs.length} pasangan selesai.</p>
+    </div>
+  );
+}
+
+export function OrderingBoard({ activity, onComplete }: { activity: OrderingActivity; onComplete: () => void }) {
+  const [order, setOrder] = useState(() => activity.items.map((item) => item.id));
+  const [message, setMessage] = useState("Gunakan tombol naik atau turun, lalu cek urutanmu.");
+  const items = new Map(activity.items.map((item) => [item.id, item]));
+
+  function move(index: number, offset: -1 | 1) {
+    const target = index + offset;
+    if (target < 0 || target >= order.length) return;
+    const next = [...order];
+    [next[index], next[target]] = [next[target]!, next[index]!];
+    setOrder(next);
+    setMessage("Kartu dipindahkan. Cek urutan kalau sudah siap.");
+  }
+
+  function check() {
+    const correct = order.every((id, index) => id === activity.correctOrder[index]);
+    setMessage(correct ? "Urutannya sudah cocok." : "Belum cocok. Coba tukar posisi kartunya.");
+    if (correct) onComplete();
+  }
+
+  return (
+    <div className="flex min-w-0 flex-col gap-4">
+      <ol aria-label="Urutan kartu" className="flex min-w-0 flex-col gap-2">
+        {order.map((id, index) => {
+          const item = items.get(id)!;
+          return (
+            <li key={id} data-order-id={id} className="flex min-w-0 items-center gap-2 rounded-[10px] border border-line bg-surface p-2">
+              <span className="w-6 shrink-0 text-center text-sm text-ink/65" aria-hidden>{index + 1}</span>
+              <span className="min-w-0 flex-1 break-words font-medium">{item.text}</span>
+              <div className="flex shrink-0 gap-1">
+                <button
+                  type="button"
+                  aria-label={`Pindahkan ${item.text} ke atas`}
+                  disabled={index === 0}
+                  onClick={() => move(index, -1)}
+                  className="min-h-11 rounded-[10px] border border-line px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:opacity-40"
+                >Naik</button>
+                <button
+                  type="button"
+                  aria-label={`Pindahkan ${item.text} ke bawah`}
+                  disabled={index === order.length - 1}
+                  onClick={() => move(index, 1)}
+                  className="min-h-11 rounded-[10px] border border-line px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:opacity-40"
+                >Turun</button>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+      <p className="sr-only" aria-live="polite">Urutan sekarang: {order.map((id) => items.get(id)?.text).join(", ")}</p>
+      <Button className="self-start" onClick={check}>Cek urutan</Button>
+      <p role="status" className="text-sm text-ink/75">{message}</p>
+    </div>
+  );
+}
+
+interface DialogueLine extends StoryLine {
+  id?: string;
+}
+
+export function DialogBubbles({ lines }: { lines: readonly DialogueLine[] }) {
+  return (
+    <ol aria-label="Percakapan" className="flex min-w-0 flex-col gap-3">
+      {lines.map((line, index) => {
+        const right = index % 2 === 1;
+        const portrait = <SpeakerPortrait id={line.speaker} />;
+        return (
+          <li key={line.id ?? `${line.speaker}-${index}`} className={`flex min-w-0 items-start gap-2 ${right ? "justify-end" : "justify-start"}`}>
+            {right ? null : portrait}
+            <div className={`min-w-0 max-w-[85%] rounded-[10px] border border-line p-3 ${right ? "bg-action text-action-contrast" : "bg-surface"}`}>
+              <p className="text-xs font-medium">{PEMERAN[line.speaker].name}</p>
+              <p className="mt-1 break-words" lang={/[\u3040-\u30ff\u3400-\u9fff]/.test(line.text) ? "ja" : undefined}>{line.text}</p>
+              {line.translation ? <p className={`mt-1 break-words text-sm ${right ? "text-action-contrast/80" : "text-ink/70"}`}>{line.translation}</p> : null}
+            </div>
+            {right ? portrait : null}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+export function ChatReplyBoard({ activity, onComplete }: { activity: ChatReplyActivity; onComplete: () => void }) {
+  const first = activity.turns[0]!;
+  const [turnIndex, setTurnIndex] = useState(0);
+  const [messages, setMessages] = useState<DialogueLine[]>([{
+    id: "pesan-0",
+    speaker: first.speaker,
+    text: first.text,
+    translation: first.translation,
+  }]);
+  const finished = turnIndex >= activity.turns.length;
+  const turn = activity.turns[turnIndex];
+
+  function reply(choiceId: string) {
+    if (!turn || finished) return;
+    const choice = turn.choices.find((item) => item.id === choiceId);
+    if (!choice) return;
+    const nextIndex = turnIndex + 1;
+    const nextTurn = activity.turns[nextIndex];
+    const additions: DialogueLine[] = [{
+      id: `balasan-${turnIndex}`,
+      speaker: "raka",
+      text: choice.text,
+      translation: choice.translation,
+    }];
+    if (nextTurn) {
+      additions.push({
+        id: `pesan-${nextIndex}`,
+        speaker: nextTurn.speaker,
+        text: nextTurn.text,
+        translation: nextTurn.translation,
+      });
+    }
+    setMessages((current) => [...current, ...additions]);
+    setTurnIndex(nextIndex);
+    if (!nextTurn) onComplete();
+  }
+
+  return (
+    <div className="flex min-w-0 flex-col gap-4">
+      <div role="log" aria-live="polite" aria-relevant="additions" aria-label="Chat dengan tokoh">
+        <DialogBubbles lines={messages} />
+      </div>
+      {turn ? (
+        <div className="flex flex-col gap-2" role="group" aria-label={`Pilihan balasan untuk giliran ${turnIndex + 1}`}>
+          {turn.choices.map((choice, index) => (
+            <AnswerChoice key={choice.id} marker={String(index + 1)} onSelect={() => reply(choice.id)}>
+              <span className="block" lang={/[\u3040-\u30ff\u3400-\u9fff]/.test(choice.text) ? "ja" : undefined}>{choice.text}</span>
+              {choice.translation ? <span className="mt-1 block text-sm text-ink/65">{choice.translation}</span> : null}
+            </AnswerChoice>
+          ))}
+        </div>
+      ) : null}
+      <p role="status" className="text-sm text-ink/75">
+        {finished ? "Chat selesai. Tiga balasan sudah terkirim." : `Giliran ${turnIndex + 1} dari ${activity.turns.length}. Pilih balasan untuk Raka.`}
+      </p>
     </div>
   );
 }

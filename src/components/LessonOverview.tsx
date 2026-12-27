@@ -9,6 +9,7 @@ import { SpeakerPortrait } from "@/components/SpeakerPortrait";
 import { StampBook } from "@/components/StampBook";
 import { StoryLineView } from "@/components/StoryLineView";
 import { useGuest } from "@/components/GuestProvider";
+import { PEMERAN } from "@/config/pemeran";
 import type { LessonLevel } from "@/content/lesson-schema";
 import type { Question } from "@/content/schema";
 import type { LessonStory } from "@/content/story-schema";
@@ -25,6 +26,10 @@ export function LessonOverview({ lesson, story, questions, questionCount }: {
   const [notice, setNotice] = useState<string | null>(null);
   const basePath = `/belajar/${lesson.exam}/${lesson.chapterId}/${lesson.levelId}`;
   const earnedAt = state.stamps[lesson.id]?.earnedAt;
+  const storySpeakers = story
+    ? [...new Set([story.opening, ...story.reactions, story.closing].map((line) => line.speaker))]
+      .filter((speaker) => speaker !== "narator")
+    : [];
 
   function start() {
     const session = makePlannedSession(state, questions, "level", lesson.id);
@@ -47,8 +52,7 @@ export function LessonOverview({ lesson, story, questions, questionCount }: {
       {story && state.settings.story ? (
         <>
           <div className="flex flex-wrap gap-5 border-y border-line py-3">
-            <div className="flex items-center gap-2"><SpeakerPortrait id="raka" /><span className="font-medium">Raka</span></div>
-            <div className="flex items-center gap-2"><SpeakerPortrait id="tanaka" /><span className="font-medium">Pak Tanaka</span></div>
+            {storySpeakers.map((speaker) => <div key={speaker} className="flex items-center gap-2"><SpeakerPortrait id={speaker} /><span className="font-medium">{PEMERAN[speaker].name}</span></div>)}
           </div>
           <StoryLineView line={story.opening} />
         </>

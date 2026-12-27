@@ -91,6 +91,14 @@
   animation: pencil-fill 180ms ease-out;
 }
 
+.hanko-stamp {
+  color: var(--stamp-ink);
+}
+
+[data-theme="dark"] .hanko-stamp {
+  color: color-mix(in srgb, var(--stamp-ink) 48%, #ffffff);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .answer-bubble-fill {
     animation: none;

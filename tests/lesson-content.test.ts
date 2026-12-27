@@ -96,25 +96,29 @@ describe("materi konbini", () => {
 });
 
 describe("cerita konbini", () => {
-  it("menyimpan pembuka, reaksi, penutup, dan stempel sesuai naskah", () => {
+  it("punya reaksi khusus untuk setiap soal tanpa membocorkan kunci saat salah", () => {
     const story = loadStoryForLesson(lessonId)!;
     expect(story.opening.text).toBe(
-      "Raka baru sampai di Jepang. Lapar, bingung, dan kasirnya sudah nanya sesuatu.",
+      "Raka baru mulai kerja di Jepang. Pulang kantor dia lapar, dan kasir konbini sudah menanyakan sesuatu.",
     );
     expect(story.closing.text).toBe(
       "Raka pulang bawa onigiri, teh, dan tiga pasang sumpit. Makannya sendirian.",
     );
-    expect(story.reactions.map((reaction) => [reaction.speaker, reaction.text, reaction.translation ?? ""])).toEqual([
-      ["raka", "Nah, aku juga mau jawab itu. Untung kamu duluan.", ""],
-      ["tanaka", "はい、どうぞ。", "Silakan. Onigirinya selamat."],
-      ["raka", "Aku catat ya. Di tangan. Bukunya ketinggalan.", ""],
-      ["tanaka", "いいですね。", "Bagus."],
-      ["raka", "Kasirnya senyum. Kayaknya kita aman.", ""],
-      ["raka", "Tenang, tadi aku bilang selamat pagi. Ini jam sembilan malam.", ""],
-      ["tanaka", "だいじょうぶですよ。", "Tidak apa-apa."],
-      ["raka", "Aku kira juga itu. Yuk lihat pembahasannya.", ""],
-      ["raka", "Yang ini kita ulang nanti, sekalian aku hafalin.", ""],
-    ]);
+    expect(story.reactions).toHaveLength(24);
+    expect(new Set(story.reactions.map((reaction) => reaction.text)).size).toBe(24);
+    for (const question of questions) {
+      const reactions = story.reactions.filter((reaction) => reaction.questionIds?.includes(question.id));
+      expect(reactions, question.id).toHaveLength(2);
+      expect(reactions.map((reaction) => reaction.outcome).sort()).toEqual(["correct", "incorrect"]);
+      expect(reactions.every((reaction) => reaction.questionIds?.length === 1)).toBe(true);
+      const incorrect = reactions.find((reaction) => reaction.outcome === "incorrect")!;
+      const answer = question.choices[question.answerIndex]?.text ?? "";
+      expect(`${incorrect.text} ${incorrect.translation ?? ""}`, question.id).not.toContain(answer);
+    }
+    for (const reaction of story.reactions.filter((item) => item.speaker === "tanaka")) {
+      expect(reaction.text, reaction.id).toMatch(/[\u3040-\u30ff\u3400-\u9fff]/);
+      expect(reaction.translation?.trim(), reaction.id).toBeTruthy();
+    }
     expect(story.stamp).toMatchObject({
       shape: "circle",
       motif: "onigiri",
