@@ -116,7 +116,7 @@ export function HomeDashboard({ chapters }: { chapters: LessonChapterListing[] }
                   {content}
                 </Link>
               ) : (
-                <div key={level.id} className="flex min-h-16 items-center border-t border-line py-3 text-ink/55">{content}</div>
+                <div key={level.id} className="flex min-h-16 items-center border-t border-line py-3 text-ink/70">{content}</div>
               );
             })}
           </div>

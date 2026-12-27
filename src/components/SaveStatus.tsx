@@ -15,7 +15,7 @@ export function SaveStatus({ showSaved = false }: { showSaved?: boolean }) {
   }
 
   return (
-    <p role="status" aria-live="polite" className="text-xs text-ink/60">
+    <p role="status" aria-live="polite" className="text-xs text-ink/70">
       {storageError ? "Penyimpanan gagal" : saving ? "Menyimpan progres…" : "Progres tersimpan"}
     </p>
   );

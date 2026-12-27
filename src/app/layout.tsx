@@ -12,16 +12,19 @@ import "./globals.css";
 
 const displayFont = M_PLUS_Rounded_1c({
   subsets: ["latin"],
-  weight: ["500", "700", "800"],
+  weight: ["700", "800"],
   variable: "--font-mplus",
   display: "swap",
+  // Font Jepang dipecah ratusan berkas. Biarkan browser mengambil yang dipakai saja.
+  preload: false,
 });
 
 const bodyFont = Noto_Sans_JP({
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
   variable: "--font-noto",
   display: "swap",
+  // Font Jepang dipecah ratusan berkas. Biarkan browser mengambil yang dipakai saja.
+  preload: false,
 });
 
 export const metadata: Metadata = {
