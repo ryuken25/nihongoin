@@ -11,6 +11,7 @@ import { Furigana } from "@/components/Furigana";
 import { MockAudio } from "@/components/MockAudio";
 import { MockResultView } from "@/components/MockResultView";
 import { QuestionPrompt } from "@/components/QuestionPrompt";
+import { StimulusText } from "@/components/StimulusText";
 import { useGuest } from "@/components/GuestProvider";
 import { QUESTION_TYPE_META, type ExamId } from "@/config/exams";
 import { getQuestionInstruction } from "@/config/question-instructions";
@@ -228,7 +229,7 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
         const answeredItem = item ? view.answers[item.id] !== undefined : false;
         return <button key={item?.id ?? `belum-dibuka-${index}`} type="button" aria-label={`Soal ${sectionIndexes.indexOf(index) + 1}${markedItem ? ", ditandai" : ""}`} aria-current={index === view.currentQuestionIndex ? "true" : undefined} disabled={busy || forbidden || (!item && !nextLinear)} onClick={() => void act({ type: "navigate", questionIndex: index })} className="relative min-h-11 min-w-11 rounded-[10px] border border-line bg-surface px-3 font-medium disabled:cursor-not-allowed disabled:opacity-40 aria-current:border-action aria-current:bg-action aria-current:text-action-contrast">{sectionIndexes.indexOf(index) + 1}{answeredItem ? <span className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-current" aria-hidden /> : null}{markedItem ? <Bookmark aria-hidden className="absolute -right-1 -top-1 bg-surface" size={14} /> : null}</button>;
       })}</nav>
-      {stimulus ? <section className="rounded-[10px] border border-line bg-surface p-4"><h2 className="font-display text-lg font-bold" lang="ja"><Furigana text={stimulus.title ?? ""} enabled={state.settings.furigana} /></h2><p className="mt-3 leading-8"><Furigana text={stimulus.text} enabled={state.settings.furigana} /></p></section> : null}
+      {stimulus ? <section className="rounded-[10px] border border-line bg-surface p-4"><h2 className="font-display text-lg font-bold" lang="ja"><Furigana text={stimulus.title ?? ""} enabled={state.settings.furigana} /></h2><div className="mt-3"><StimulusText text={stimulus.text} enabled={state.settings.furigana} /></div></section> : null}
       <MockAudio question={question} plays={view.audioPlays[question.id] ?? 0} maxPlays={section.maxAudioPlays} disabled={busy} onPlay={() => act({ type: "playAudio", questionId: question.id })} />
       <section aria-labelledby="pertanyaan-simulasi">
         <p className="text-sm text-ink/65">{QUESTION_TYPE_META[question.type].label}</p>

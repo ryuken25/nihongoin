@@ -21,6 +21,7 @@ import { ProgressBar } from "@/components/ProgressBar";
 import { QuestionPrompt } from "@/components/QuestionPrompt";
 import { SaveStatus } from "@/components/SaveStatus";
 import { StoryLineView } from "@/components/StoryLineView";
+import { StimulusText } from "@/components/StimulusText";
 import { useGuest } from "@/components/GuestProvider";
 import { QUESTION_TYPE_META } from "@/config/exams";
 import { PEMERAN } from "@/config/pemeran";
@@ -431,7 +432,7 @@ export function PracticeSession() {
       <div className="mt-3"><ProgressBar value={progress.value} max={progress.max} label={progress.label} ariaLabel="Progres sesi latihan" /></div>
       <SaveStatus />
       <div className="flex flex-1 flex-col gap-5 py-6" style={{ paddingBottom: checked ? panelHeight : undefined }}>
-        {stimulus ? <section className="rounded-[10px] border border-line bg-surface p-4"><h2 className="font-display text-lg font-bold" lang="ja"><Furigana text={stimulus.title ?? ""} enabled={state.settings.furigana} /></h2><p className="mt-3 leading-8"><Furigana text={stimulus.text} enabled={state.settings.furigana} /></p></section> : null}
+        {stimulus ? <section className="rounded-[10px] border border-line bg-surface p-4"><h2 className="font-display text-lg font-bold" lang="ja"><Furigana text={stimulus.title ?? ""} enabled={state.settings.furigana} /></h2><div className="mt-3"><StimulusText text={stimulus.text} enabled={state.settings.furigana} /></div></section> : null}
         {question.audioSegments.length > 0 ? <PracticeAudio key={question.id} segments={question.audioSegments} /> : null}
         {promptContent}
         {tapActivity ? (
@@ -466,7 +467,7 @@ export function PracticeSession() {
             {!isCorrect ? <p className="text-sm text-ink/75">Jawabanmu <Furigana text={selectedAnswerText} enabled={state.settings.furigana} />{sentenceEnd(selectedAnswerText)}</p> : null}
             {kanjiPanelText ? <div><h3 className="font-medium">{question.type === "kanji_writing" ? "Jawaban kanji" : "Kata yang diuji"}</h3><Genkouyoushi text={kanjiPanelText} className="mt-2" /></div> : null}
             <div data-explanation><h3 className="font-medium">Alasan</h3><p className="mt-1 text-sm text-ink/75"><Furigana text={question.explanation} enabled={state.settings.furigana} /></p></div>
-            <div><h3 className="font-medium">Arti kalimat</h3><p className="mt-1 text-sm text-ink/75"><Furigana text={question.translation} enabled={state.settings.furigana} /></p></div>
+            <div><h3 className="font-medium">Arti kalimat</h3><p className="mt-1 whitespace-pre-line text-sm text-ink/75"><Furigana text={question.translation} enabled={state.settings.furigana} /></p></div>
             {materialCard ? <button ref={materialLinkRef} type="button" onClick={() => setReferenceCardId(materialCard.id)} className="min-h-11 self-start px-0 text-left font-medium text-action underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">Lihat lagi materinya</button> : null}
             <details className="border-t border-line pt-3"><summary className="min-h-11 cursor-pointer py-2 text-sm font-medium text-action">Kenapa pilihan lain salah</summary><ul className="flex flex-col gap-3 pt-2">{question.whyWrong.map((entry) => <li key={entry.choiceIndex} className="text-sm text-ink/75"><span className="font-medium text-ink">{entry.choiceIndex + 1}. <Furigana text={question.choices[entry.choiceIndex]?.text ?? ""} enabled={state.settings.furigana} /></span><p className="mt-1"><Furigana text={entry.reason} enabled={state.settings.furigana} /></p></li>)}</ul></details>
             {question.audioSegments.some((segment) => segment.audioSrc) ? <details className="border-t border-line pt-3"><summary className="min-h-11 cursor-pointer py-2 text-sm font-medium text-action">Transkrip dan bacaan audio</summary><div className="flex flex-col gap-3 pt-2">{question.audioSegments.map((segment, index) => <div key={index}><p className="text-sm font-medium">{PEMERAN[segment.speaker].name}</p><p lang="ja" className="mt-1 text-sm text-ink/75">{segment.reading}</p><p className="mt-1 text-sm"><Furigana text={segment.script} enabled={state.settings.furigana} /></p></div>)}</div></details> : null}
