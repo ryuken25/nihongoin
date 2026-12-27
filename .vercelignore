@@ -1,0 +1,16 @@
+# Dipakai Vercel sebagai ganti .gitignore, supaya soal dan suara simulasi privat ikut terpasang.
+.git
+.next
+node_modules
+test-results
+playwright-report
+coverage
+.blind
+.npm-cache
+.env*
+*.log
+SPEC.md
+tugas
+private/review-log.json
+content/audio-naskah.json
+content/.tmp
