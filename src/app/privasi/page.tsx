@@ -1,9 +1,11 @@
+import { HomeButton } from "@/components/HomeButton";
 import { brand, contactEmailAvailable } from "@/config/brand";
 
 export const metadata = { title: "Privasi" };
 
 export default function PrivacyPage() {
   return <article className="mx-auto flex w-full max-w-2xl flex-col gap-5 px-4 py-10">
+    <HomeButton showLabel className="self-start" />
     <h1 className="font-display text-3xl font-bold">Privasi</h1>
     <section>
       <h2 className="font-display text-xl font-bold">Yang disimpan di perangkatmu</h2>

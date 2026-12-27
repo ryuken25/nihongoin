@@ -17,6 +17,7 @@ import { Furigana } from "@/components/Furigana";
 import { Genkouyoushi } from "@/components/Genkouyoushi";
 import { LessonCardBody } from "@/components/LessonCard";
 import { ChatReplyBoard, ListenOrderBoard, OrderingBoard, TapSentenceInput, WordPairBoard } from "@/components/LightActivities";
+import { HomeButton } from "@/components/HomeButton";
 import { Lulu } from "@/components/Lulu";
 import { PracticeAudio } from "@/components/PracticeAudio";
 import { PracticeResultView, type ResultAnswerRow } from "@/components/PracticeResultView";
@@ -422,7 +423,10 @@ export function PracticeSession() {
     return (
       <div className="session-shell mx-auto flex min-h-dvh w-full max-w-[40rem] min-w-0 flex-col px-4 pt-4 sm:justify-center lg:max-w-[52rem]">
         <header className="flex items-center justify-between gap-2">
-          <Button variant="ghost" className="session-flush shrink-0" onClick={() => router.push(session.firstPractice || session.mode ? "/belajar" : "/latihan")}>Simpan dan keluar</Button>
+          <div className="flex min-w-0 items-center gap-3">
+            <HomeButton />
+            <Button variant="ghost" className="session-flush shrink-0" onClick={() => router.push(session.firstPractice || session.mode ? "/belajar" : "/latihan")}>Simpan dan keluar</Button>
+          </div>
           <SoundToggle
             enabled={state.settings.sound}
             onToggle={() => {
@@ -467,7 +471,10 @@ export function PracticeSession() {
     return (
       <div className="session-shell mx-auto flex min-h-dvh w-full max-w-[40rem] min-w-0 flex-col px-4 pt-4 sm:justify-center lg:max-w-[52rem]">
         <header className="flex items-center justify-between gap-2">
-          <Button variant="ghost" className="session-flush shrink-0" onClick={() => router.push("/belajar")}>Simpan dan keluar</Button>
+          <div className="flex min-w-0 items-center gap-3">
+            <HomeButton />
+            <Button variant="ghost" className="session-flush shrink-0" onClick={() => router.push("/belajar")}>Simpan dan keluar</Button>
+          </div>
           <SoundToggle
             enabled={state.settings.sound}
             onToggle={() => {
@@ -700,7 +707,10 @@ export function PracticeSession() {
   return (
     <div data-question-id={question.id} data-session-mode={session.mode ?? "classic"} data-retry={isRetry ? "true" : "false"} className={`session-shell mx-auto flex min-h-dvh w-full max-w-[40rem] min-w-0 flex-col px-4 pt-4 lg:max-w-[76rem] lg:justify-start lg:px-10 lg:pt-6 ${checked ? "" : "sm:justify-center"}`}>
       <header className="flex items-center justify-between gap-2">
-        <Button variant="ghost" className="session-flush shrink-0" onClick={() => router.push(session.firstPractice || session.mode ? "/belajar" : "/latihan")}>Simpan dan keluar</Button>
+        <div className="flex min-w-0 items-center gap-3">
+          <HomeButton />
+          <Button variant="ghost" className="session-flush shrink-0" onClick={() => router.push(session.firstPractice || session.mode ? "/belajar" : "/latihan")}>Simpan dan keluar</Button>
+        </div>
         <SoundToggle
           enabled={state.settings.sound}
           onToggle={() => {

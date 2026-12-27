@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { Button } from "@/components/Button";
+import { HomeButton } from "@/components/HomeButton";
 import { useAccount } from "@/components/AccountProvider";
 import type { PublicUserRecord } from "@/server/auth/accounts";
 
@@ -58,6 +59,7 @@ export function LoginPage({ next, oauthError }: { next: string; oauthError: bool
   }
 
   return <div className="mx-auto flex min-h-dvh w-full max-w-xl flex-col gap-6 px-4 py-10">
+    <HomeButton className="self-start" />
     <Link href="/" className="min-h-11 self-start text-action underline underline-offset-2">Kembali belajar sebagai tamu</Link>
     <header><h1 className="font-display text-3xl font-bold">Masuk dan simpan progres</h1><p className="mt-2 text-ink/70">Tanpa password. Kamu tetap bisa memakai semua latihan sebagai tamu.</p></header>
     {loading ? <p>Memeriksa cara masuk…</p> : null}

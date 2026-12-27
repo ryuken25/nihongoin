@@ -279,3 +279,34 @@ test("simulasi N4 terbuka ketika fixturenya lengkap", async ({ page }) => {
   await page.goto("/ujian");
   await expect(page.getByRole("button", { name: "Mulai simulasi mini" })).toBeVisible();
 });
+
+test("tombol beranda bertanya dulu saat simulasi jalan dan jawaban tetap ada", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openMock(page, "n5");
+  const choices = page.getByRole("group", { name: "Pilihan jawaban simulasi" }).getByRole("button");
+  await choices.nth(1).click();
+  await expect(choices.nth(1)).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText("Jawaban tersimpan", { exact: true })).toBeVisible();
+
+  const home = page.getByRole("link", { name: "Kembali ke beranda" });
+  const dialog = page.getByRole("alertdialog", { name: "Keluar dari simulasi?" });
+  await home.click();
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(page).toHaveURL(/\/ujian\/simulasi$/);
+
+  await page.getByRole("link", { name: "Latihan", exact: true }).click();
+  await dialog.getByRole("button", { name: "Lanjut mengerjakan" }).click();
+  await expect(page).toHaveURL(/\/ujian\/simulasi$/);
+
+  await home.click();
+  await dialog.getByRole("button", { name: "Ya, keluar" }).click();
+  await expect(page.getByRole("heading", { name: "Mau belajar apa hari ini?" })).toBeVisible();
+  await expect(home).toHaveCount(0);
+
+  await page.getByRole("link", { name: "Ujian", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Simulasi dan format ujian" })).toBeVisible();
+  await page.getByRole("button", { name: "Mulai simulasi mini" }).click();
+  await expect(choices.nth(1)).toHaveAttribute("aria-pressed", "true");
+});

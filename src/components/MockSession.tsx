@@ -17,6 +17,7 @@ import { useGuest } from "@/components/GuestProvider";
 import { QUESTION_TYPE_META, type ExamId } from "@/config/exams";
 import { getQuestionInstruction } from "@/config/question-instructions";
 import { stripFurigana } from "@/lib/furigana";
+import { setLeaveGuard } from "@/lib/leave-guard";
 import { mockHistoryId, type MockAction, type PublicMockSession } from "@/lib/mock/types";
 
 function formatClock(milliseconds: number): string {
@@ -36,7 +37,14 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
   const [clockOffset, setClockOffset] = useState(0);
   const expiryRequest = useRef<string | null>(null);
   const now = clientNow + clockOffset;
+  const [leaveHref, setLeaveHref] = useState<string | null>(null);
+  const running = view !== null && !view.result;
   useSessionKeys();
+
+  useEffect(() => {
+    if (!running) return;
+    return setLeaveGuard(setLeaveHref);
+  }, [running]);
 
   const applyView = useCallback((next: PublicMockSession) => {
     setView(next);
@@ -249,6 +257,7 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
       {lastSection ? <Button variant="ghost" className="self-end" disabled={busy} onClick={() => setConfirmSubmit(true)}>Kumpulkan sekarang</Button> : null}
       </div>
       </div>
+      {leaveHref ? <div className="fixed inset-0 z-50 flex items-end justify-center bg-overlay p-4 sm:items-center"><section role="alertdialog" aria-modal="true" onKeyDown={(event) => { if (event.key === "Escape") setLeaveHref(null); }} aria-labelledby="konfirmasi-keluar" className="w-full max-w-md rounded-lg border-2 border-line bg-surface p-5"><h2 id="konfirmasi-keluar" className="font-display text-xl font-bold">Keluar dari simulasi?</h2><p className="mt-3 text-ink/75">Jawabanmu sudah tersimpan, tapi waktu tetap berjalan. Untuk lanjut lagi, buka tab Ujian lalu pilih Mulai simulasi mini.</p><div className="mt-5 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end"><Button variant="secondary" onClick={() => router.push(leaveHref)}>Ya, keluar</Button><Button autoFocus onClick={() => setLeaveHref(null)}>Lanjut mengerjakan</Button></div></section></div> : null}
       {confirmSubmit ? <div className="fixed inset-0 z-50 flex items-end justify-center bg-overlay p-4 sm:items-center"><section role="alertdialog" aria-modal="true" aria-labelledby="konfirmasi-kumpul" className="w-full max-w-md rounded-lg border-2 border-line bg-surface p-5"><h2 id="konfirmasi-kumpul" className="font-display text-xl font-bold">Kumpulkan simulasi?</h2><p className="mt-3 text-ink/75">Masih ada <strong>{emptyCount} soal kosong</strong>. Jawaban tidak bisa diubah setelah dikumpulkan.</p><div className="mt-5 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end"><Button variant="secondary" disabled={busy} onClick={() => setConfirmSubmit(false)}>Batal</Button><Button disabled={busy} onClick={() => void act({ type: "submit", confirm: true }).then((success) => { if (success) setConfirmSubmit(false); })}>Ya, kumpulkan</Button></div></section></div> : null}
     </div>
   );

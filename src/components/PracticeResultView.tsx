@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { Button } from "@/components/Button";
 import { DateStamp } from "@/components/DateStamp";
 import { Furigana } from "@/components/Furigana";
+import { HomeButton } from "@/components/HomeButton";
 import { Lulu } from "@/components/Lulu";
 import { SaveStatus } from "@/components/SaveStatus";
 import { StampBook } from "@/components/StampBook";
@@ -133,6 +134,7 @@ export function PracticeResultView({
   return (
     <div data-session-result className={`mx-auto flex min-h-dvh w-full max-w-[40rem] flex-col items-start gap-6 px-4 py-8 lg:py-12 ${wrongItems.length > 0 ? "lg:grid lg:max-w-[72rem] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:px-10" : "lg:justify-center"}`}>
       <div className={wrongItems.length > 0 ? "contents lg:flex lg:flex-col lg:items-start lg:gap-6" : "contents"}>
+      <HomeButton />
       <header className="w-full">
         <div className="flex items-center gap-4 sm:gap-6">
           <div className="relative shrink-0">
