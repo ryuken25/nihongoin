@@ -1,0 +1,992 @@
+[
+  {
+    "id": "n1-kr-001",
+    "exam": "n1",
+    "type": "kanji_reading",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 1,
+    "prompt": "同じ企画を任された二人は、お互いの意見をよく聞き、納得できる[[妥協]]点を見つけた。",
+    "choices": [
+      {
+        "text": "たきょう"
+      },
+      {
+        "text": "だっきょう"
+      },
+      {
+        "text": "だきょう"
+      },
+      {
+        "text": "だきょ"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Dua orang yang diberi tanggung jawab atas proyek yang sama mendengarkan pendapat masing-masing dengan saksama dan menemukan titik kompromi yang dapat mereka terima.",
+    "explanation": "妥協 dibaca だきょう, tanpa っ dan dengan う panjang pada きょう. Artinya berkompromi dengan saling mengurangi tuntutan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "たきょう memakai た tanpa dakuten, padahal 妥協 dibaca だきょう dengan だ."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "だっきょう memasukkan っ setelah だ, sedangkan 妥協 dibaca だきょう tanpa bunyi っ."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "だきょ memendekkan きょう menjadi きょ, padahal bacaan 妥協 adalah だきょう dengan う."
+      }
+    ],
+    "evidence": "妥協はだきょうと読み、妥協点はお互いに譲って決める地点を意味する。",
+    "tags": [
+      "kanji",
+      "kompromi",
+      "kerja"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:44:16.071Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-kr-002",
+    "exam": "n1",
+    "type": "kanji_reading",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 2,
+    "prompt": "市は、事故が続く交差点に信号を早く作るよう、工事の担当者に[[促した]]。",
+    "choices": [
+      {
+        "text": "うながした"
+      },
+      {
+        "text": "うなかした"
+      },
+      {
+        "text": "うながった"
+      },
+      {
+        "text": "そくした"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Pemerintah kota mendesak penanggung jawab proyek untuk segera memasang lampu lalu lintas di persimpangan yang terus mengalami kecelakaan.",
+    "explanation": "促す adalah kata kerja うながす, jadi bentuk lampaunya 促した dibaca うながした. Bacaan そく muncul dalam kata majemuk seperti 促進.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "うなかした memakai か tanpa dakuten, padahal 促した dibaca うながした dengan が dan berarti mendesak atau mendorong."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "うながった punya bunyi っ dan berakhir がった, sedangkan bentuk lampau 促す adalah うながした."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "そくした memakai bacaan on 促 seperti pada 促進, tetapi kata kerja 促した dibaca うながした."
+      }
+    ],
+    "evidence": "促したはうながしたと読み、他の人にある行動をするように求めたという意味である。",
+    "tags": [
+      "kanji",
+      "kata-kerja",
+      "layanan-umum"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:44:16.071Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-kr-003",
+    "exam": "n1",
+    "type": "kanji_reading",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 3,
+    "prompt": "卒業後の生活について[[漠然]]とした不安を感じていたが、相談するうちに少しずつ落ち着いた。",
+    "choices": [
+      {
+        "text": "はくぜん"
+      },
+      {
+        "text": "ばくせん"
+      },
+      {
+        "text": "ばっくぜん"
+      },
+      {
+        "text": "ばくぜん"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Saya merasakan kecemasan yang samar tentang kehidupan setelah lulus, tetapi menjadi sedikit lebih tenang saat berkonsultasi.",
+    "explanation": "漠然 dibaca ばくぜん dan berarti samar-samar atau tidak jelas. 漠然とした不安 adalah kecemasan yang belum jelas bentuk atau penyebabnya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "はくぜん memakai は tanpa dakuten, padahal 漠 dalam 漠然 dibaca ばく."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "ばくせん memakai せ tanpa dakuten, sedangkan 然 dalam 漠然 dibaca ぜん sehingga seluruhnya ばくぜん."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ばっくぜん memasukkan っ di tengah, padahal 漠然 yang berarti samar-samar dibaca ばくぜん tanpa っ."
+      }
+    ],
+    "evidence": "漠然はばくぜんと読み、漠然とした不安は内容や原因がはっきりしない不安を表す。",
+    "tags": [
+      "kanji",
+      "perasaan",
+      "kampus"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:44:16.071Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-kr-004",
+    "exam": "n1",
+    "type": "kanji_reading",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 4,
+    "prompt": "この村では、昼と夜の気温の差が[[顕著]]で、夏でも朝は上着が必要だ。",
+    "choices": [
+      {
+        "text": "けんちょう"
+      },
+      {
+        "text": "けんちょ"
+      },
+      {
+        "text": "げんちょ"
+      },
+      {
+        "text": "けんじょ"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Di desa ini, perbedaan suhu antara siang dan malam sangat mencolok, sehingga bahkan pada musim panas kita memerlukan jaket di pagi hari.",
+    "explanation": "顕著 dibaca けんちょ, dengan ちょ pendek di akhir. Kata ini berarti sangat jelas atau menonjol, pas untuk perbedaan suhu yang nyata.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "けんちょう memakai ちょう panjang, padahal 顕著 dibaca けんちょ dengan ちょ pendek."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "げんちょ memakai げ dengan dakuten, sedangkan 顕 dalam 顕著 dibaca けん dengan け polos."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "けんじょ memakai じょ untuk 著, padahal dalam 顕著 yang berarti menonjol bacaannya ちょ."
+      }
+    ],
+    "evidence": "顕著はけんちょと読み、差や変化がはっきり目立つさまを表す。",
+    "tags": [
+      "kanji",
+      "cuaca",
+      "lingkungan"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:44:16.071Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-vc-001",
+    "exam": "n1",
+    "type": "vocabulary_context",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 5,
+    "prompt": "野菜だけでは足りない栄養を、魚や卵で＿＿＿ようにしている。",
+    "choices": [
+      {
+        "text": "補う"
+      },
+      {
+        "text": "測る"
+      },
+      {
+        "text": "避ける"
+      },
+      {
+        "text": "削る"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Saya berusaha melengkapi nutrisi yang tidak dapat diperoleh hanya dari sayur dengan ikan dan telur.",
+    "explanation": "Yang kurang adalah nutrisi, jadi kamu perlu 補う yang berarti melengkapi kekurangan. 魚や卵で補う berarti melengkapinya dengan ikan dan telur.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "測る berarti mengukur, sedangkan ikan dan telur dipakai untuk melengkapi nutrisi, bukan mengukurnya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "避ける berarti menghindari, berlawanan dengan maksud melengkapi nutrisi yang masih kurang."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "削る berarti memangkas atau mengurangi, padahal nutrisi yang kurang justru perlu ditambah."
+      }
+    ],
+    "evidence": "栄養を補うは、足りない栄養を別の食べ物で補給するという意味である。",
+    "tags": [
+      "kosakata",
+      "kesehatan",
+      "nutrisi"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:44:16.071Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-vc-002",
+    "exam": "n1",
+    "type": "vocabulary_context",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 6,
+    "prompt": "利用者がほとんどおらず、費用もかかるため、町は夜間バスのすべての便を来月で＿＿＿する。",
+    "choices": [
+      {
+        "text": "再開"
+      },
+      {
+        "text": "延長"
+      },
+      {
+        "text": "廃止"
+      },
+      {
+        "text": "縮小"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Karena hampir tidak ada pengguna dan biayanya juga besar, kota akan menghentikan seluruh perjalanan bus malam mulai bulan depan.",
+    "explanation": "Semua bus malam akan dihentikan karena sepi dan mahal, jadi pilih 廃止. Kata ini berarti menghentikan layanan atau aturan untuk seterusnya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "再開 berarti memulai kembali, padahal layanan yang hampir tak berpenumpang justru akan dihentikan seluruhnya."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "延長 berarti memperpanjang, berlawanan dengan keputusan menghentikan semua bus malam."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "縮小 berarti memperkecil atau mengurangi, sedangkan yang dihentikan adalah semua perjalanan, bukan hanya sebagian."
+      }
+    ],
+    "evidence": "便を廃止するは、その運行を完全にやめるという意味である。",
+    "tags": [
+      "kosakata",
+      "transportasi",
+      "layanan-umum"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:44:16.071Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-vc-003",
+    "exam": "n1",
+    "type": "vocabulary_context",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 7,
+    "prompt": "安全を＿＿＿、利益ばかりを追う経営では、いずれ大きな事故が起きるだろう。",
+    "choices": [
+      {
+        "text": "重んじる"
+      },
+      {
+        "text": "軽んじる"
+      },
+      {
+        "text": "求める"
+      },
+      {
+        "text": "敬う"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Pengelolaan perusahaan yang meremehkan keselamatan dan hanya mengejar keuntungan pada akhirnya akan menimbulkan kecelakaan besar.",
+    "explanation": "Kalimatnya mengkritik perusahaan yang mengejar laba sambil mengabaikan keselamatan, jadi 軽んじる yang berarti meremehkan adalah jawabannya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "重んじる berarti mengutamakan atau menghargai, berlawanan dengan sikap mengabaikan keselamatan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "求める berarti mencari atau menuntut, sehingga tidak menggambarkan keselamatan yang diabaikan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "敬う berarti menghormati, tidak cocok untuk sikap buruk yang bisa menyebabkan kecelakaan."
+      }
+    ],
+    "evidence": "安全を軽んじるは、安全を重要なものとして扱わないという意味である。",
+    "tags": [
+      "kosakata",
+      "keselamatan",
+      "kerja"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:44:16.071Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-vc-004",
+    "exam": "n1",
+    "type": "vocabulary_context",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 8,
+    "prompt": "魚が死んだのは、工場から流れ出た油で川の水が＿＿＿したためだった。",
+    "choices": [
+      {
+        "text": "浄化"
+      },
+      {
+        "text": "濾過"
+      },
+      {
+        "text": "消毒"
+      },
+      {
+        "text": "汚染"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Ikan mati karena air sungai tercemar oleh minyak yang mengalir dari pabrik.",
+    "explanation": "Minyak dari pabrik membuat air sungai kotor sampai ikan mati, jadi 汚染 yang berarti tercemar adalah pilihan yang tepat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "浄化 berarti pemurnian, proses yang justru membersihkan air dan tidak menjelaskan kematian ikan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "濾過 berarti penyaringan, bukan pencemaran air oleh minyak."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "消毒 berarti disinfeksi, sedangkan kalimatnya membahas air yang tercemar minyak dari pabrik."
+      }
+    ],
+    "evidence": "川の水が汚染したとは、川の水が汚れたという意味である。",
+    "tags": [
+      "kosakata",
+      "lingkungan",
+      "sungai"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:44:16.071Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-vc-005",
+    "exam": "n1",
+    "type": "vocabulary_context",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 9,
+    "prompt": "利用規約の表現が＿＿＿ため、同じ案内を受けても客によって解釈が分かれていた。",
+    "choices": [
+      {
+        "text": "明確で"
+      },
+      {
+        "text": "簡潔で"
+      },
+      {
+        "text": "曖昧で"
+      },
+      {
+        "text": "公平で"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Karena ungkapan dalam syarat penggunaannya samar, pelanggan memberikan tafsir yang berbeda-beda meskipun menerima penjelasan yang sama.",
+    "explanation": "Jika setiap pelanggan menafsirkan aturan secara berbeda, bahasanya 曖昧で atau tidak jelas. Kata ini pas untuk aturan yang membuka lebih dari satu tafsir.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "明確で berarti jelas, justru akan mengurangi perbedaan tafsir."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "簡潔で berarti ringkas, tetapi ringkas tidak selalu menimbulkan tafsir yang berbeda."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "公平で berarti adil, dan keadilan aturan tidak menjelaskan mengapa tafsir pelanggan berbeda-beda."
+      }
+    ],
+    "evidence": "表現が曖昧だとは、意味がはっきりせず、受け取り方が一つに決まらないことを意味する。",
+    "tags": [
+      "kosakata",
+      "layanan",
+      "aturan"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:44:16.071Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-vp-001",
+    "exam": "n1",
+    "type": "vocabulary_paraphrase",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 10,
+    "prompt": "担当者は苦情を[[おざなり]]に処理し、同じ問題が何度も起きた。",
+    "choices": [
+      {
+        "text": "丁寧に"
+      },
+      {
+        "text": "いい加減に"
+      },
+      {
+        "text": "速やかに"
+      },
+      {
+        "text": "個別に"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Petugas menangani keluhan secara asal-asalan, sehingga masalah yang sama terjadi berulang kali.",
+    "explanation": "おざなりに berarti mengerjakan seperlunya tanpa kesungguhan, jadi paling dekat dengan いい加減に. Masalah yang terus berulang juga menunjukkan penanganannya asal-asalan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "丁寧に berarti dengan teliti atau sopan, berlawanan dengan menangani keluhan seperlunya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "速やかに berarti dengan segera, membahas kecepatan dan tidak berarti asal-asalan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "個別に berarti satu per satu, membahas cara pengelompokan dan bukan kurangnya kesungguhan."
+      }
+    ],
+    "evidence": "おざなりに処理するは、真面目に向き合わず、形だけ済ませるという意味である。",
+    "tags": [
+      "parafrase",
+      "keluhan",
+      "kerja"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:44:16.071Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-vp-002",
+    "exam": "n1",
+    "type": "vocabulary_paraphrase",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 11,
+    "prompt": "彼は画家になるという夢を[[ひたすら]]追い続けた。",
+    "choices": [
+      {
+        "text": "時折"
+      },
+      {
+        "text": "のんびりと"
+      },
+      {
+        "text": "半ば"
+      },
+      {
+        "text": "一心に"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Ia terus mengejar impian menjadi pelukis dengan sepenuh hati.",
+    "explanation": "ひたすら menggambarkan perhatian yang terpusat pada satu hal, di sini mengejar satu impian. 一心に punya makna paling dekat, yaitu dengan sepenuh hati.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "時折 berarti kadang-kadang, sedangkan ひたすら berarti terus dengan penuh perhatian."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "のんびりと berarti dengan santai, tidak menggambarkan kesungguhan mengejar impian."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "半ば berarti setengah atau separuh, bertentangan dengan perhatian penuh pada satu tujuan."
+      }
+    ],
+    "evidence": "ひたすら夢を追うは、ほかのことに気を取られず、その夢だけを追い続けるという意味である。",
+    "tags": [
+      "parafrase",
+      "hobi",
+      "impian"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:44:16.071Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-vp-003",
+    "exam": "n1",
+    "type": "vocabulary_paraphrase",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 12,
+    "prompt": "締め切りに追われ、彼はここ数日[[ろくに]]食事も取っていない。",
+    "choices": [
+      {
+        "text": "十分に"
+      },
+      {
+        "text": "進んで"
+      },
+      {
+        "text": "かえって"
+      },
+      {
+        "text": "たびたび"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Dikejar tenggat, ia sudah beberapa hari ini tidak makan dengan layak.",
+    "explanation": "ろくに～ない berarti tidak melakukan sesuatu dengan layak atau cukup. Dalam kalimat ini, 十分に paling dekat karena ia tidak makan dengan cukup.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "進んで berarti dengan sukarela, bukan cukup atau layak, sehingga bukan arti ろくに."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "かえって berarti justru atau malah, kata arah perbandingan yang tidak menjelaskan kurangnya makan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "たびたび berarti sering kali, berbeda dari ろくに yang menilai kecukupan tindakan."
+      }
+    ],
+    "evidence": "ろくに食事も取っていないは、十分に食事を取れていないという意味である。",
+    "tags": [
+      "parafrase",
+      "makan",
+      "kesibukan"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:44:16.071Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-vp-004",
+    "exam": "n1",
+    "type": "vocabulary_paraphrase",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 13,
+    "prompt": "同じ言い訳を何度も聞かされ、私は[[うんざり]]していた。",
+    "choices": [
+      {
+        "text": "楽しみにしていた"
+      },
+      {
+        "text": "誇りに思っていた"
+      },
+      {
+        "text": "嫌になっていた"
+      },
+      {
+        "text": "心配で仕方がなかった"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Saya muak karena terus-menerus mendengar alasan yang sama.",
+    "explanation": "うんざりする berarti muak karena sesuatu terjadi berulang atau berkepanjangan. 嫌になっていた adalah arti yang paling dekat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "楽しみにしていた berarti menantikan dengan senang, berlawanan dengan muak mendengar alasan yang sama."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "誇りに思っていた berarti merasa bangga, bukan perasaan jengkel atau muak."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "心配で仕方がなかった berarti sangat khawatir, bukan muak setelah mendengar alasan yang sama berulang kali."
+      }
+    ],
+    "evidence": "うんざりするは、同じことが続き、嫌な気持ちになることである。",
+    "tags": [
+      "parafrase",
+      "perasaan",
+      "komunikasi"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:44:16.071Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-vu-001",
+    "exam": "n1",
+    "type": "vocabulary_usage",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 14,
+    "prompt": "[[あがなう]]",
+    "choices": [
+      {
+        "text": "店で買った服の代金を、現金であがなった。"
+      },
+      {
+        "text": "病気を早くあがなうため、毎日薬を飲んでいる。"
+      },
+      {
+        "text": "友達の誕生日を、家族と一緒にあがなった。"
+      },
+      {
+        "text": "彼は会社に迷惑をかけた責任を感じ、残業をして失敗をあがなった。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Menebus kesalahan atau kerugian.",
+    "explanation": "あがなう berarti menebus kesalahan atau kerugian dengan tindakan lain. 残業をして失敗をあがなう menggambarkan usaha memperbaiki kesalahan lewat lembur.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "服の代金 biasanya dipasangkan dengan 支払う, sedangkan あがなう berarti menebus kerugian atau kesalahan, bukan membayar belanjaan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "病気 disembuhkan dengan 治す, sedangkan あがなう berarti menebus dan tidak berarti menyembuhkan penyakit."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "誕生日 dirayakan dengan 祝う, sedangkan あがなう berarti menebus kesalahan atau kerugian sehingga tidak cocok untuk perayaan."
+      }
+    ],
+    "evidence": "失敗をあがなうは、失敗による損害や過ちを別の行動で償うという意味である。",
+    "tags": [
+      "penggunaan",
+      "kata-kerja",
+      "tanggung-jawab"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:44:16.071Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-vu-002",
+    "exam": "n1",
+    "type": "vocabulary_usage",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 15,
+    "prompt": "[[手厚い]]",
+    "choices": [
+      {
+        "text": "この毛布は手厚いので、寒い夜も暖かく眠れる。"
+      },
+      {
+        "text": "入院中は看護師の手厚い世話に助けられた。"
+      },
+      {
+        "text": "この辞書は手厚いので、持ち歩くには重すぎる。"
+      },
+      {
+        "text": "手厚い料理を食べたら、おなかがいっぱいになった。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Penuh perhatian dalam merawat atau membantu.",
+    "explanation": "手厚い dipakai untuk perawatan, bantuan, atau sambutan yang penuh perhatian. 手厚い世話 berarti perawatan yang sangat baik.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "手厚い berarti penuh perhatian, sedangkan untuk 毛布 yang tebal dan hangat dipakai 厚手 atau 厚い."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "手厚い tidak menggambarkan ketebalan benda, jadi tidak bisa dipakai untuk 辞書 yang berat karena halamannya banyak."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "手厚い menilai cara merawat atau melayani, bukan banyaknya makanan, jadi 手厚い料理 tidak menjelaskan makan sampai kenyang."
+      }
+    ],
+    "evidence": "手厚い世話は、細かいところまで十分に気を配った世話を意味する。",
+    "tags": [
+      "penggunaan",
+      "kata-sifat",
+      "kesehatan"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:44:16.071Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-vu-003",
+    "exam": "n1",
+    "type": "vocabulary_usage",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 16,
+    "prompt": "[[賄う]]",
+    "choices": [
+      {
+        "text": "少ない収入で、家族五人の生活を賄っている。"
+      },
+      {
+        "text": "この薬を飲めば、たいていの病気は賄える。"
+      },
+      {
+        "text": "弟はおなかがすいたと言って、昼にご飯を三杯も賄った。"
+      },
+      {
+        "text": "友達に引っ越しを賄ってもらい、思ったより早く片づいた。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Membiayai atau menyediakan kebutuhan.",
+    "explanation": "賄う berarti membiayai atau menyediakan kebutuhan hidup. 生活を賄う adalah menutup kebutuhan hidup dengan penghasilan yang ada.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "病気 biasanya dipasangkan dengan 治る atau 治せる, sedangkan 賄う berarti membiayai atau menyediakan kebutuhan, bukan menyembuhkan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ご飯を食べる berarti makan nasi, sedangkan 賄う berarti menyediakan atau menutup kebutuhan sehingga tidak berarti makan sampai tiga mangkuk."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "引っ越しを手伝う berarti membantu pindahan, sedangkan 賄う tidak berarti membantu pekerjaan seperti itu."
+      }
+    ],
+    "evidence": "生活を賄うは、生活に必要な費用や物を用意し、暮らしていくという意味である。",
+    "tags": [
+      "penggunaan",
+      "kata-kerja",
+      "rumah-tangga"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:44:16.071Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-vu-004",
+    "exam": "n1",
+    "type": "vocabulary_usage",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 17,
+    "prompt": "[[ずうずうしい]]",
+    "choices": [
+      {
+        "text": "彼は困っている人を見るとすぐ助ける、ずうずうしい人だ。"
+      },
+      {
+        "text": "彼女は約束の時間を必ず守る、ずうずうしい人だ。"
+      },
+      {
+        "text": "自分で失敗したのに、他人のせいにするなんてずうずうしい。"
+      },
+      {
+        "text": "この店の主人は毎朝店の前を掃く、ずうずうしい人だ。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Tidak tahu malu atau kurang ajar.",
+    "explanation": "ずうずうしい berarti tidak tahu malu atau kurang ajar. Menyalahkan orang lain atas kesalahan sendiri adalah contoh sikap seperti itu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Menolong orang yang kesulitan menunjukkan kepedulian, sedangkan ずうずうしい berarti tidak tahu malu atau kurang ajar."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Selalu menepati waktu menunjukkan kedisiplinan, berlawanan dengan ずうずうしい yang berarti kurang ajar."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Rajin bekerja dan membersihkan depan toko adalah sifat baik, bukan ずうずうしい yang berarti tidak tahu malu."
+      }
+    ],
+    "evidence": "自分の失敗を他人のせいにする態度をずうずうしいと表現できる。",
+    "tags": [
+      "penggunaan",
+      "kata-sifat",
+      "sikap"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:44:16.071Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-vu-005",
+    "exam": "n1",
+    "type": "vocabulary_usage",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 18,
+    "prompt": "[[わきまえる]]",
+    "choices": [
+      {
+        "text": "彼女は英語をわきまえているので、通訳なしで話せる。"
+      },
+      {
+        "text": "年齢に関係なく、自分の立場をわきまえることは大切だ。"
+      },
+      {
+        "text": "地図をわきまえていれば、道に迷うことはない。"
+      },
+      {
+        "text": "彼は計算をわきまえているので、難しい問題もすぐ解ける。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Memahami batas, etika, atau kedudukan yang patut.",
+    "explanation": "わきまえる berarti memahami etika, batas, atau kedudukan yang patut. 立場をわきまえる adalah memahami posisi diri dan cara bersikap yang pantas.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "わきまえる berarti memahami batas atau etika, sedangkan kemampuan berbahasa Inggris membutuhkan kata seperti できる atau 理解している."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "わきまえる tidak berarti mampu membaca peta, jadi tidak menjamin seseorang tidak tersesat."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "わきまえる tidak berarti menguasai perhitungan, jadi tidak bisa menjadi alasan ia cepat menyelesaikan soal sulit."
+      }
+    ],
+    "evidence": "立場をわきまえるは、自分が置かれている立場と、それに合う行動を理解していることを意味する。",
+    "tags": [
+      "penggunaan",
+      "kata-kerja",
+      "etika"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:44:16.071Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  }
+]

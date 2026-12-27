@@ -1,0 +1,632 @@
+[
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-rm-kantor",
+    "exam": "n1",
+    "text": "半年前、私の勤める設計会社では、社員それぞれに決まった机を置くのをやめ、出勤した人が空いている席を選ぶ方式を試した。導入の狙いは、部署の違いを越えて情報を渡しやすくすることだった。入社したばかりの社員も、仕事の進め方を知る人のそばに座れば、些細な疑問をその場で確かめられると考えたのである。\nところが、三か月後に調べると、多くの社員が結局いつも同じ席を選んでいた。荷物を置く場所が決まっているほうが楽だし、締め切り前ともなると、ほかの部署に気を配る余裕もない。会話の数は以前とほとんど変わらず、若手が質問しやすくなったという実感もなかった。[[このこと]]は、机を動かせば職場が変わると考えていた私たちへの警鐘だった。\nそこで、自由に席を選べる仕組みは残し、二つの部署で一つの小さな課題に取り組む日を月に一度設けた。その日はいつもと違う席に座り、若手が仕事の進め方を尋ねるだけでなく、経験の長い社員も新しい道具の使い方を教わることにした。半年後には、別の部署に相談相手ができたと答える社員が増えた。互いの仕事を知ってこそ、空いた席が相談の場になり、部署を越えた協力が生まれる。制度を導入したことをもって目的が達成されたと考えず、何のために人が集まるのかまで設計する必要がある。",
+    "translation": "Setengah tahun lalu, perusahaan desain tempat saya bekerja berhenti menyediakan meja tetap bagi setiap karyawan dan mencoba sistem yang memungkinkan karyawan memilih kursi kosong saat masuk kantor. Tujuan penerapannya ialah memudahkan penyampaian informasi lintas bagian. Kami berpikir bahwa karyawan baru pun dapat langsung memastikan hal sepele yang mereka ragukan jika duduk di dekat orang yang mengetahui cara menjalankan pekerjaan.\nNamun, ketika diperiksa tiga bulan kemudian, ternyata banyak karyawan akhirnya tetap memilih kursi yang sama. Mereka merasa lebih mudah jika tempat menyimpan barang sudah tetap. Menjelang tenggat, mereka pun tidak punya waktu untuk memedulikan bagian lain. Jumlah percakapan hampir tidak berubah, dan karyawan muda juga tidak merasa lebih mudah bertanya. Hal ini menjadi peringatan bagi kami yang mengira bahwa suasana kerja akan berubah hanya dengan memindahkan meja.\nKarena itu, sistem pemilihan kursi bebas tetap dipertahankan, tetapi kami menyediakan satu hari setiap bulan bagi dua bagian untuk mengerjakan satu persoalan kecil bersama. Pada hari itu, mereka duduk berjauhan dari tempat biasanya. Karyawan muda bertanya tentang cara menjalankan pekerjaan, sedangkan karyawan berpengalaman belajar memakai alat baru. Setelah setengah tahun, makin banyak karyawan menjawab bahwa mereka memiliki tempat berkonsultasi di bagian lain. Hanya dengan memahami pekerjaan satu sama lain, kursi kosong dapat menjadi tempat konsultasi dan kerja sama lintas bagian pun tercipta. Kita perlu merancang sistem hingga mempertimbangkan alasan orang berkumpul, alih-alih menganggap tujuan tercapai begitu suatu sistem diterapkan.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T03:10:36.603Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-rm-001",
+    "exam": "n1",
+    "type": "reading_medium",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n1-stim-rm-kantor",
+    "order": 1,
+    "prompt": "会社が席の方式を試した理由は何か。",
+    "choices": [
+      {
+        "text": "社員の荷物を減らし、締め切り前の移動を楽にするためだ。"
+      },
+      {
+        "text": "部署を越えて情報をやり取りし、若手も気軽に質問できるようにするためだ。"
+      },
+      {
+        "text": "経験の長い社員に新しい道具の使い方を教わる機会を作るためだ。"
+      },
+      {
+        "text": "社員が毎日同じ席に座りたがるかどうかを確かめるためだ。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Apa alasan perusahaan mencoba sistem tempat duduk tersebut?",
+    "explanation": "Lihat bagian 導入の狙い. Tujuannya ialah memperlancar informasi lintas bagian dan membuat karyawan baru berani bertanya, sedangkan kursi bebas hanya caranya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "荷物を減らし berarti mengurangi barang, padahal barang yang tetap di satu tempat justru alasan karyawan memilih kursi yang sama."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "新しい道具の使い方を教わる berarti belajar memakai alat baru, tetapi itu kegiatan pada hari kerja bersama setelah percobaan awal."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "同じ席に座りたがるかを確かめる berarti memeriksa kecenderungan memilih kursi yang sama, padahal itu temuan sesudah tiga bulan, bukan tujuan awal."
+      }
+    ],
+    "evidence": "導入の狙いは、部署の違いを越えて情報を渡しやすくすることだった dilanjutkan dengan manfaat bagi karyawan baru yang duduk dekat orang berpengalaman.",
+    "tags": [
+      "membaca",
+      "tempat-kerja",
+      "alasan"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T03:10:36.603Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-rm-002",
+    "exam": "n1",
+    "type": "reading_medium",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n1-stim-rm-kantor",
+    "order": 2,
+    "prompt": "[[このこと]]が指す内容は何か。",
+    "choices": [
+      {
+        "text": "社員それぞれに決まった机を置くのをやめたこと。"
+      },
+      {
+        "text": "若手が仕事を知る人のそばに座れるようにしたこと。"
+      },
+      {
+        "text": "二つの部署で一つの課題に取り組む日を設けたこと。"
+      },
+      {
+        "text": "席を自由に選べるようにしても、座る場所も会話の量もほとんど変わらなかったこと。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Apa isi yang dirujuk oleh [[このこと]]?",
+    "explanation": "Tepat sebelum このこと ada hasil pengamatan tiga bulan, bukan rencana perubahan kursi. Yang mengejutkan penulis ialah kursi tetap dipilih dan percakapan tidak bertambah meski sistemnya sudah berubah.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "決まった机を置くのをやめたこと berarti menghentikan meja tetap, tetapi このこと merujuk hasil setelah perubahan itu dijalankan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "そばに座れるようにしたこと berarti memungkinkan duduk di dekat orang berpengalaman, padahal itu harapan awal dan bukan hasil yang mengecewakan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "課題に取り組む日を設けたこと berarti menyediakan hari kerja bersama, tetapi tindakan ini baru muncul sesudah このこと."
+      }
+    ],
+    "evidence": "三か月後の調査では、同じ席を選ぶ社員が多く、会話の数も以前とほとんど変わらなかった. Rangkaian hasil itulah yang disebut このこと.",
+    "tags": [
+      "membaca",
+      "rujukan",
+      "percobaan-kantor"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T03:10:36.603Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-rm-kampus",
+    "exam": "n1",
+    "text": "大学二年の春、私は学生が運営する学習相談室の手伝いを始めた。相談室は、授業の予習やレポートの進め方について、教員に聞くには基本的すぎると感じる学生のために開かれた。最初は成績のよい学生を相談員に選び、効率のよい学習法を紹介していた。しかし、一度来た学生が次の相談に戻ってこないことが多かった。\n私自身、最初は立派な計画表を見せることが役に立つと思っていた。ところが、利用者からは、相談員の成功例を聞くと、自分の生活を見直さなければならないと責められているようだという感想が出た。相談員は答えを持っている人、利用者は教えてもらう人という関係が、かえって話しにくさを生んでいたのである。\nそこで私は、自分のやり方を示す前に、相談に来た学生と一週間の過ごし方を書き出すことにした。勉強への意欲が足りないのではなく、アルバイトと移動の合間に長時間の学習を無理に入れようとしている場合もあった。解決策も一つではない。短い時間で終わる課題を増やす人もいれば、通学中に読む資料を変える人もいた。相談員側の失敗も隠さず、計画どおりにいかなかったときの直し方を話した。\n大学も成績だけでなく、聞く力で相談員を選んだ。相手の生活を知り、本人に合う一手を考えることが、よりよい相談には欠かせない。",
+    "translation": "Pada musim semi tahun kedua kuliah, saya mulai membantu ruang konsultasi belajar yang dikelola mahasiswa. Ruang itu dibuka bagi mahasiswa yang merasa sulit bertanya kepada dosen tentang persiapan pelajaran atau cara mengerjakan laporan karena menganggap pertanyaannya terlalu mendasar. Mula-mula, mahasiswa berprestasi dipilih sebagai konsultan dan mereka memperkenalkan cara belajar yang efisien. Namun, banyak mahasiswa tidak kembali untuk berkonsultasi setelah kunjungan pertama.\nSaya sendiri awalnya mengira bahwa memperlihatkan jadwal yang bagus akan bermanfaat. Akan tetapi, para pengguna mengungkapkan bahwa ketika mendengar kisah sukses konsultan, mereka merasa disalahkan seolah-olah harus mengubah seluruh kehidupan mereka. Hubungan konsultan sebagai orang yang memiliki jawaban dan pengguna sebagai orang yang diajari justru menimbulkan kesulitan untuk berbicara.\nKarena itu, sebelum menunjukkan cara saya, saya mulai menuliskan kegiatan selama seminggu bersama mahasiswa yang datang. Ada pula kasus ketika masalahnya bukan kurangnya kemauan belajar, melainkan kebiasaan memaksakan sesi belajar panjang di sela kerja paruh waktu dan perjalanan. Solusinya beragam. Ada yang menambah tugas singkat, ada pula yang mengganti bahan bacaan selama perjalanan ke kampus. Konsultan juga tidak menyembunyikan kegagalannya dan menceritakan cara memperbaiki keadaan ketika rencana tidak berjalan.\nPihak universitas lalu memilih konsultan berdasarkan kemampuan mendengarkan, bukan nilai saja. Konsultasi yang baik memerlukan pemahaman tentang kehidupan lawan bicara dan pemikiran tentang langkah yang cocok bagi orang tersebut.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T03:10:36.603Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-rm-003",
+    "exam": "n1",
+    "type": "reading_medium",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n1-stim-rm-kampus",
+    "order": 3,
+    "prompt": "相談室を一度利用した学生が、次の相談に戻ってこなかった理由は何か。",
+    "choices": [
+      {
+        "text": "相談員の成功例ばかりが示され、自分の生活を否定されているように感じたからだ。"
+      },
+      {
+        "text": "教員が授業の予習方法を相談室で教えることを禁じたからだ。"
+      },
+      {
+        "text": "相談員の数が足りず、計画表を作ってもらうまで長く待たされたからだ。"
+      },
+      {
+        "text": "勉強への意欲がなく、アルバイトの時間を減らす気もなかったからだ。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Mengapa mahasiswa yang pernah memakai ruang konsultasi tidak kembali untuk konsultasi berikutnya?",
+    "explanation": "Masalahnya ada pada hubungan yang membuat pengguna merasa disalahkan. Kisah sukses dan jadwal bagus justru terasa jauh dari kehidupan mereka, sehingga mereka enggan kembali.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "教えることを禁じた berarti melarang mengajar, tetapi larangan dosen tidak pernah disebut dan ruang itu justru membantu hal yang sulit ditanyakan kepada dosen."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "長く待たされた berarti dibuat menunggu lama, padahal teks tidak membahas kekurangan konsultan maupun antrean."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "勉強への意欲がなく berarti tidak punya kemauan belajar, sedangkan penulis menemukan bahwa kemauan ada tetapi jadwal belajarnya dipaksakan."
+      }
+    ],
+    "evidence": "成功例を聞くと責められているようだという感想と、答えを持つ人と教えてもらう人という関係が生んだ話しにくさが理由になっている.",
+    "tags": [
+      "membaca",
+      "kampus",
+      "penyebab"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T03:10:36.603Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-rm-004",
+    "exam": "n1",
+    "type": "reading_medium",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n1-stim-rm-kampus",
+    "order": 4,
+    "prompt": "筆者は、よい相談に必要なのは何だと考えているか。",
+    "choices": [
+      {
+        "text": "相談員が確かな知識を示し、最も効率のよい方法を一つに絞ること。"
+      },
+      {
+        "text": "利用者が相談員の成功例を写し、学習時間を計画どおり確保すること。"
+      },
+      {
+        "text": "相手の生活や悩みを聞き、本人に合う解決策を一緒に探すこと。"
+      },
+      {
+        "text": "大学が相談員の成績を上げ、より難しい質問に答えられるようにすること。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Menurut penulis, apa yang diperlukan dalam konsultasi yang baik?",
+    "explanation": "Kuncinya ada pada perubahan dari memberi contoh menjadi mengenal kehidupan pengguna. Konsultan perlu mendengar dengan baik lalu mencari langkah yang bisa dijalankan orang itu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "方法を一つに絞る berarti mempersempit menjadi satu cara, padahal teks memberi contoh beberapa solusi berbeda sesuai kehidupan pengguna."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "成功例を写し berarti meniru kisah sukses, sedangkan cara awal inilah yang membuat pengguna merasa disalahkan dan sulit bicara."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "成績を上げ berarti menaikkan nilai, tetapi perubahan yang dilakukan universitas ialah tidak menilai konsultan dari nilai saja."
+      }
+    ],
+    "evidence": "一週間の過ごし方を一緒に書き出し、学生ごとに違う解決策を見つけた経験につながる. 最後も本人に合う次の一手を一緒に考えることの大切さを強調している.",
+    "tags": [
+      "membaca",
+      "konsultasi-belajar",
+      "isi-teks"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T03:10:36.603Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-rl-layanan",
+    "exam": "n1",
+    "text": "三年前、私は住んでいる市の委員会に参加し、住民向けの手続きを見直す話し合いに加わった。市は申請書を電子データで受け付ければ、印刷費を減らし、窓口で待つ時間も短くできると考えた。最終的に、よくある手続きは原則として自宅のパソコンや携帯電話で行う案が示された。移動が難しい人にとっても便利になるはずだという説明だった。\n私は便利さに反対ではなかった。仕事で帰りが遅くなれば、市役所の開いている時間に出向くのは難しい。書類を何度も書き直す手間がなくなるのなら、その利点は大きい。問題は、すべての利用者が自分に必要な制度を知り、用意された選択肢に自分の事情を当てはめられるという前提だった。\n説明会では、高齢者の利用を心配する声が出た。しかし、年齢だけで機械が苦手だと決めつけるのは早計だろう。実際、七十代の参加者が職員より慣れた手つきで画面を操作する場面もあった。むしろ私が気になったのは、病気で収入が減った若い会社員の相談だった。その人は使える制度の名前を知らず、何を調べればよいかも分からないと言った。入力画面は利用したい制度を選ぶところから始まるため、この人のように制度を知らない人には入り口にたどり着けない。\n窓口では、書類の不備を直すためのやり取りの中で、職員が生活の困りごとを知ることもある。申請者と話して、別の支援が必要だと気づく場合もある。オンライン申請にはこうした気づきを生みにくい面がある。処理の速さだけを求め、相談の中身まで記録する余裕がなくなれば、市が住民の状況を知る機会を失うことになる。便利な仕組みを用意しても、誰もが必要な支援を受けられるようになったと言うことはできない。\nとはいえ、職員の負担を考えずに窓口を今のまま残せばよいというものでもない。相談への対応が特定の職員だけに任され、その経験がほかの職員に引き継がれなければ、窓口を残しても質は保てない。そこで私は、簡単な手続きはオンラインで進め、職員は複雑な相談に時間を使う案を支持した。同時に、相談の記録を個人情報に配慮しながら整理し、新人の研修にも生かす仕組みを求めた。\n市は一つの地区でこの方法を試した。数か月後にはオンラインの利用が増えたが、窓口で生活相談につながる件数も増えた。利用者の戸惑いをよそに処理件数だけを追うのではなく、人に相談したい理由まで掘り下げれば、効率と支援の両立は可能だ。大切なのは、窓口と画面のどちらを残すかという二つの選択に議論を狭めず、一人たりとも必要な制度から遠ざけないためには何が必要かを常に問い続けることである。",
+    "translation": "Tiga tahun lalu, saya ikut serta dalam komite kota tempat saya tinggal dan terlibat dalam pembahasan pembaruan prosedur bagi warga. Pemerintah kota berpendapat bahwa penerimaan formulir dalam bentuk data elektronik dapat mengurangi biaya cetak dan mempersingkat waktu tunggu di loket. Pada akhirnya, diusulkan agar prosedur yang umum pada dasarnya dilakukan dari komputer atau telepon genggam di rumah. Dijelaskan bahwa cara ini seharusnya juga memudahkan orang yang kesulitan bepergian.\nSaya tidak menentang kemudahan itu. Jika pulang terlambat karena pekerjaan, sulit untuk datang pada jam buka kantor kota. Apabila tidak perlu lagi menulis ulang dokumen berkali-kali, manfaatnya besar. Masalahnya ialah anggapan bahwa semua pengguna mengetahui program yang mereka butuhkan dan dapat mencocokkan keadaan mereka dengan pilihan yang tersedia.\nDalam pertemuan penjelasan, muncul kekhawatiran tentang penggunaan oleh lansia. Namun, terlalu gegabah jika menilai kemampuan memakai mesin hanya dari usia. Bahkan ada peserta berusia tujuh puluhan yang mengoperasikan layar lebih terampil daripada petugas. Yang lebih saya permasalahkan justru konsultasi seorang karyawan muda yang penghasilannya berkurang karena sakit. Ia mengatakan tidak mengetahui nama program yang dapat digunakan maupun hal yang harus dicari. Karena layar isian dimulai dengan memilih program yang diinginkan, orang yang tidak mengetahui programnya seperti dirinya tidak dapat mencapai pintu masuk layanan.\nDi loket, petugas kadang mengetahui kesulitan hidup warga melalui interaksi untuk memperbaiki kekurangan pada dokumen. Saat berbicara dengan pemohon, petugas juga dapat menyadari bahwa bantuan lain diperlukan. Pengajuan daring memiliki sisi yang sulit menghasilkan kesadaran semacam itu. Jika hanya mengejar kecepatan pemrosesan sampai tidak ada waktu untuk mencatat isi konsultasi, pemerintah kota kehilangan kesempatan untuk mengetahui keadaan warga. Kita tidak dapat menganggap bahwa semua orang telah memperoleh bantuan yang diperlukan hanya karena sistem yang praktis sudah disediakan.\nMeski demikian, mempertahankan loket seperti sekarang tanpa memikirkan beban petugas juga bukan jalan keluar. Jika penanganan konsultasi diserahkan hanya kepada petugas tertentu dan pengalamannya tidak diteruskan kepada petugas lain, kualitas tidak dapat dijaga meskipun loket tetap ada. Oleh karena itu, saya mendukung usulan agar prosedur sederhana dilakukan secara daring dan petugas menggunakan waktunya untuk konsultasi yang rumit. Pada saat yang sama, saya meminta sistem untuk menata catatan konsultasi dengan menjaga informasi pribadi serta memanfaatkannya dalam pelatihan petugas baru.\nPemerintah kota mencoba cara ini di satu wilayah. Beberapa bulan kemudian, penggunaan layanan daring meningkat, tetapi jumlah konsultasi kehidupan yang berawal dari loket juga bertambah. Jika alasan orang ingin berbicara dengan petugas digali, alih-alih mengabaikan kebingungan pengguna dan hanya mengejar jumlah proses, efisiensi dan bantuan dapat berjalan bersama. Yang penting ialah tidak membatasi perdebatan pada pilihan mempertahankan loket atau layar, melainkan terus menanyakan apa yang diperlukan agar tidak seorang pun dijauhkan dari program yang dibutuhkannya.",
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T03:10:36.603Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-rl-001",
+    "exam": "n1",
+    "type": "reading_long",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n1-stim-rl-layanan",
+    "order": 5,
+    "prompt": "筆者が、よくある手続きを原則オンラインにする案に慎重だったのはなぜか。",
+    "choices": [
+      {
+        "text": "利用者の多くが機械を使いこなせず、説明会でも操作に戸惑う人が多かったからだ。"
+      },
+      {
+        "text": "相談の記録を残すと個人情報が外部に漏れ、新人の研修にも使えなくなるからだ。"
+      },
+      {
+        "text": "制度を知らない人には入力画面が使いにくく、会話から得られる気づきも失われる恐れがあるからだ。"
+      },
+      {
+        "text": "職員が複雑な相談に時間を使うと、処理件数が減って制度を維持できなくなるからだ。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Mengapa penulis bersikap hati-hati terhadap usulan untuk pada dasarnya melakukan prosedur umum secara daring?",
+    "explanation": "Penulis melihat dua lubang sekaligus. Orang bisa tidak tahu program yang harus dipilih, sementara hilangnya percakapan di loket membuat kebutuhan bantuan lain sulit diketahui.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "多くが機械を使いこなせず berarti kebanyakan tidak mampu memakai mesin, padahal penulis menolak anggapan berdasarkan usia dan memberi contoh peserta lansia yang terampil."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "個人情報が外部に漏れ berarti informasi pribadi bocor, sedangkan teks mengusulkan pencatatan yang menjaga informasi pribadi agar berguna untuk pelatihan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "制度を維持できなくなる berarti program tidak dapat dipertahankan, padahal hasil percobaan memperlihatkan efisiensi dan konsultasi dapat berjalan bersama."
+      }
+    ],
+    "evidence": "制度の名前を知らない会社員が入力の入り口にたどり着けない例と、窓口の会話から別の支援への気づきが生まれるという説明が根拠になる.",
+    "tags": [
+      "bacaan-panjang",
+      "layanan-publik",
+      "alasan"
+    ],
+    "difficulty": 5,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T03:10:36.603Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-rl-002",
+    "exam": "n1",
+    "type": "reading_long",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n1-stim-rl-layanan",
+    "order": 6,
+    "prompt": "筆者が考える、今後の住民向けサービスのあり方に合うものはどれか。",
+    "choices": [
+      {
+        "text": "簡単な手続きは電子化し、相談に応じる職員の体制を整え、経験の共有を図る。"
+      },
+      {
+        "text": "手続きを紙に戻し、相談内容は担当した職員がそれぞれ記憶しておく。"
+      },
+      {
+        "text": "オンライン化を進め、職員は相談より処理件数を増やすことを優先する。"
+      },
+      {
+        "text": "複雑な相談は熟練職員に任せ、新人は入力画面の操作方法だけを学ぶ。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Manakah yang sesuai dengan gagasan penulis tentang layanan bagi warga pada masa mendatang?",
+    "explanation": "Yang didukung penulis adalah kombinasi, bukan loket atau layar saja. Prosedur sederhana dipindah ke daring, sedangkan petugas menangani konsultasi rumit dengan dukungan sistem untuk berbagi pengalaman.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "紙に戻し berarti mengembalikan ke kertas, padahal penulis mengakui manfaat layanan daring dan justru meminta pengalaman dibagikan, bukan disimpan sendiri."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "処理件数を増やすことを優先する berarti mengutamakan jumlah proses, sedangkan penulis meminta alasan pengguna mencari bantuan juga digali."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "操作方法だけを学ぶ berarti hanya mempelajari cara mengoperasikan, tetapi penulis meminta catatan konsultasi dimanfaatkan dalam pelatihan petugas baru."
+      }
+    ],
+    "evidence": "簡単な手続きはオンラインで進め、職員は複雑な相談に時間を使う案を支持したことと、相談の記録を新人の研修に生かす要求が柱になっている.",
+    "tags": [
+      "bacaan-panjang",
+      "digitalisasi",
+      "gagasan-penulis"
+    ],
+    "difficulty": 5,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T03:10:36.603Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-rc-pepohonan",
+    "exam": "n1",
+    "text": "【Ａ】\n駅前商店街の並木について、私は商店会の代表として、計画的な植え替えを求めたい。店の前の木が大きくなりすぎ、枝が看板を隠すだけでなく、根によって歩道の一部が持ち上がっている。雨の日には、段差に気づかずつまずく人もいた。葉が排水口にたまる問題もある。古い木には愛着もある。それでも、店を訪れる人が転べば、景色のよさを守る意味も薄れてしまう。その不安を消したい。もちろん、夏の日陰や木のある景色を残したい気持ちは同じだ。しかし、枝を少し切るだけの対応を続けていては、同じ問題が繰り返される。危険な枝の処理を急ぐ一方で、根の張り方や大きさを調べ、通り全体に合う木へ順に植え替えるべきだ。費用はかかるが、店の利用者にも近所の人にも、歩きやすい道のほうが長く役立つ。\n【Ｂ】\nこの通りに三十年住む者として、私は植え替えありきの案に賛成できない。夏の朝、店が開く前から、木の下では多くの人が暑さを避けて休んでいる。大きな木がなくなれば、小さな苗木が同じ日陰を作るまで何年もかかる。鳥の声が減ることも残念だ。通学する子どもが木の名前を覚える姿も見てきた。並木は商店街の飾りではなく、日々の生活に根づいた存在なのだ。すべての木を今のまま残せと言っているのではない。病気の木や折れそうな枝には早い処置が必要だし、夜道が暗い場所には照明を増やせばよい。まず専門家に一本ずつ調べてもらい、切る理由を住民に示してほしい。管理費や店の見え方も大切だが、長い時間をかけて育った日陰と生き物の場所には、すぐには戻せない価値がある。",
+    "translation": "【A】\nMengenai pepohonan di kawasan pertokoan depan stasiun, saya selaku perwakilan asosiasi toko ingin meminta penanaman pengganti yang terencana. Pepohonan di depan toko tumbuh terlalu besar. Selain cabangnya menutupi papan nama, akarnya membuat sebagian trotoar terangkat. Pada hari hujan, ada orang yang tersandung karena tidak menyadari perbedaan ketinggiannya. Ada pula masalah daun yang menumpuk di saluran pembuangan. Saya juga memiliki keterikatan pada pohon tua. Meski begitu, jika pengunjung toko terjatuh, arti menjaga keindahan pemandangan pun memudar. Saya ingin menghilangkan kekhawatiran tersebut. Tentu saja, saya juga ingin mempertahankan keteduhan pada musim panas dan pemandangan yang memiliki pepohonan. Namun, jika kita terus menangani masalah hanya dengan memotong sedikit cabang, persoalan yang sama akan berulang. Sambil segera menangani cabang yang berbahaya, kita perlu memeriksa penyebaran akar dan ukuran pohon, lalu menggantinya secara bertahap dengan pohon yang cocok untuk seluruh jalan. Biayanya memang besar, tetapi jalan yang mudah dilalui akan lebih lama bermanfaat bagi pelanggan toko maupun warga sekitar.\n【B】\nSebagai orang yang telah tinggal di jalan ini selama tiga puluh tahun, saya tidak dapat menyetujui rencana yang sejak awal berangkat dari penggantian pohon. Pada pagi musim panas, bahkan sebelum toko buka, banyak orang beristirahat di bawah pohon untuk menghindari panas. Jika pohon besar hilang, bibit kecil memerlukan bertahun-tahun untuk menghasilkan keteduhan yang sama. Berkurangnya suara burung juga disayangkan. Saya juga pernah melihat anak-anak dalam perjalanan ke sekolah menghafal nama pohon. Pepohonan berakar dalam kehidupan sehari-hari dan bukan hiasan kawasan pertokoan. Saya tidak mengatakan bahwa semua pohon harus dipertahankan apa adanya. Pohon yang sakit dan cabang yang hampir patah perlu segera ditangani, sedangkan tempat yang gelap pada malam hari dapat ditambahi lampu. Saya ingin ahli memeriksa pohon satu per satu terlebih dahulu dan alasan penebangannya dijelaskan kepada warga. Biaya perawatan serta tampilan toko memang penting, tetapi keteduhan dan tempat hidup makhluk yang tumbuh dalam waktu lama memiliki nilai yang tidak dapat segera dipulihkan.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T03:10:36.603Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-rc-001",
+    "exam": "n1",
+    "type": "reading_compare",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n1-stim-rc-pepohonan",
+    "order": 7,
+    "prompt": "ＡとＢの両方が認めていることは何か。",
+    "choices": [
+      {
+        "text": "現在の木をすべて切り、同じ種類の小さな木に植え替えること。"
+      },
+      {
+        "text": "夏の日陰よりも、店の看板を見えやすくすることを優先すべきだということ。"
+      },
+      {
+        "text": "費用を抑えるため、枝の処理も照明の追加も行わないこと。"
+      },
+      {
+        "text": "危険な枝には早く対処するなど、歩く人の安全を守る必要があること。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Apa hal yang diakui oleh penulis A maupun B?",
+    "explanation": "Dua penulis berbeda soal penggantian pohon, tetapi keduanya tidak membiarkan bahaya. A meminta penanganan cepat untuk cabang berbahaya, sedangkan B juga meminta tindakan pada pohon sakit dan cabang yang hampir patah.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "すべて切り berarti menebang semuanya, sedangkan A meminta penggantian bertahap dan B menolak rencana yang berangkat dari penggantian pohon."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "看板を見えやすくすることを優先する berarti mengutamakan papan nama, tetapi B menempatkan keteduhan dan tempat hidup makhluk sebagai nilai yang sulit dipulihkan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "枝の処理も照明の追加も行わない berarti tidak menangani cabang maupun menambah lampu, padahal kedua penulis meminta penanganan bahaya dan B mengusulkan lampu."
+      }
+    ],
+    "evidence": "Ａには危険な枝の処理を急ぐ、Ｂには病気の木や折れそうな枝には早い処置が必要だという共通点がある.",
+    "tags": [
+      "bacaan-banding",
+      "lingkungan",
+      "titik-temu"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T03:10:36.603Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-rc-002",
+    "exam": "n1",
+    "type": "reading_compare",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n1-stim-rc-pepohonan",
+    "order": 8,
+    "prompt": "Ｂの筆者が最も問題にしていることは何か。",
+    "choices": [
+      {
+        "text": "枝が看板を隠し、根のせいで歩道に段差ができていること。"
+      },
+      {
+        "text": "植え替えを前提にすると、日陰や生き物の場所が失われ、その価値が戻らなくなること。"
+      },
+      {
+        "text": "商店会が専門家の調査より先に夜道の照明を増やそうとしていること。"
+      },
+      {
+        "text": "住民が木の管理費を負担したがらず、病気の木を放置していること。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Apa yang paling dipermasalahkan oleh penulis B?",
+    "explanation": "B keberatan jika penggantian sudah menjadi keputusan sejak awal. Baginya, keteduhan dan tempat hidup makhluk yang tumbuh bertahun-tahun tidak bisa langsung diganti oleh pohon kecil.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "看板を隠し berarti menutupi papan nama, dan keluhan tentang cabang serta akar ini merupakan alasan utama A, bukan kekhawatiran terbesar B."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "照明を増やそうとしている berarti hendak menambah lampu, padahal usul lampu datang dari B sendiri dan tidak ada urutan tindakan A semacam itu."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "管理費を負担したがらず berarti enggan menanggung biaya perawatan, tetapi sikap warga dan pembiaran pohon sakit tidak dibahas."
+      }
+    ],
+    "evidence": "Ｂは植え替えありきの案に賛成できないと冒頭で述べ、最後に長い時間をかけて育った日陰と生き物の場所の戻せない価値を挙げている.",
+    "tags": [
+      "bacaan-banding",
+      "pepohonan-kota",
+      "sudut-pandang"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T03:10:36.603Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-rmi-memasak",
+    "exam": "n1",
+    "text": "私は料理が得意ではない。それでも、週に一度、台所に立って味噌汁を作る時間を大切にしている。調理済み食品や宅配を使えば、食事の用意にかける時間を大幅に減らせる。忙しい日には私も利用するし、食事を作る負担を軽くする商品やサービスが増えたことは喜ばしい。問題は、手間を省くこと自体をいつでも正しい選択とみなし、台所に立つ時間を無駄と決めつける考え方だ。\n以前の私は、料理の評価基準は味と見た目だと思っていた。失敗するくらいなら、上手な人に任せたほうがよいとも考えていた。その考えが変わったのは、親戚の子どもと一緒に夕食を作ったときだった。子どもが切った野菜は大きさが不ぞろいで、私が横から直せば、早く同じ形にそろえられた。しかし、子どもは自分が切った野菜を確かめ、煮えたかどうかを私に尋ねながら台所を離れなかった。\n完成した汁物は、特別においしいわけではなかった。むしろ、普段なら気にしない塩加減に迷い、予定より時間がかかった。それでも食事の席では、その子が家族に作り方を説明し、次は別の野菜も入れたいと話した。意外だったのは、子どもだけでなく、聞いていた大人たちまで、いつもと違う野菜の味に気づいたことだった。完成品だけを早く手に入れていたなら生まれなかった会話である。\nもちろん、これは家族で料理をするべきだという話ではない。病気や仕事で台所に立てない人もいるし、料理より大切にしたい活動がある人もいる。同じ経験を全員に求めるなら、便利さを利用している人を責めることになりかねない。手作りならではのよさを認めることと、手作りを人に強いることは別だ。私は自分の下手なりに続ける楽しさを知ったが、他人にも同じ楽しみを求めるつもりはない。\n私たちは、時間を節約した先に何を得たいのかを忘れがちではないだろうか。短くなった三十分を別の仕事に使うのか、眠る時間にするのか、誰かと過ごすのか。答えは生活によって変わる。便利さはその選択を広げてくれるが、何を選ぶかまで決めてくれるわけではない。省いた手間の分だけ別の価値が自動的に生まれるなら、考える必要はないが、現実はそうではない。\n技術が進むほど、人間のやることは減るべきだと言う人もいる。しかし、活動には、結果を得るための作業と、過程そのものを楽しむ営みが混ざっている。料理だけでなく、歩いて目的地へ向かうことや、手紙を書くことにも同じことが言える。便利な方法を選ぶ自由と同じくらい、あえて時間をかける自由も大事にしたい。効率を求めるべき場面と、手間を味わう場面を自分で選べることこそ、私にとって豊かな生活である。",
+    "translation": "Saya tidak pandai memasak. Meski begitu, saya menghargai waktu untuk berada di dapur dan membuat sup miso seminggu sekali. Jika memakai makanan matang atau layanan pesan-antar, waktu menyiapkan makanan dapat dikurangi secara besar-besaran. Saya pun memakainya pada hari yang sibuk, dan bertambahnya produk serta layanan yang meringankan beban memasak merupakan kabar baik. Masalahnya ialah cara berpikir yang selalu menganggap pengurangan kerja sebagai pilihan yang benar dan menganggap waktu di dapur sia-sia.\nDulu saya mengira bahwa masakan dinilai dari rasa dan tampilannya. Saya juga berpikir bahwa jika akan gagal, lebih baik pekerjaan itu diserahkan kepada orang yang pandai. Pandangan tersebut berubah ketika saya memasak makan malam bersama seorang anak kerabat. Sayuran yang dipotong anak itu tidak seragam ukurannya. Jika saya memperbaikinya dari samping, semuanya dapat dibuat sama dengan lebih cepat. Namun, anak itu memeriksa sayuran yang dipotongnya dan tidak meninggalkan dapur sambil bertanya kepada saya apakah sayurannya sudah matang.\nSup yang selesai dibuat tidak terasa istimewa. Kami justru membutuhkan waktu lebih lama dari rencana karena mempertimbangkan takaran garam yang biasanya tidak saya pikirkan. Meski begitu, saat makan, anak itu menjelaskan cara memasaknya kepada keluarga dan mengatakan ingin memasukkan sayuran lain pada kesempatan berikutnya. Yang mengejutkan saya, bukan hanya anak itu, tetapi orang dewasa yang mendengarkan pun menyadari rasa sayuran yang berbeda dari biasanya. Percakapan itu tidak akan muncul jika kami hanya memperoleh hasil jadinya dengan cepat.\nTentu saja, tulisan ini tidak bermaksud mengatakan bahwa keluarga harus memasak bersama. Ada orang yang tidak dapat berada di dapur karena sakit atau pekerjaan, dan ada pula orang yang memiliki kegiatan lain yang lebih ingin dihargai. Jika pengalaman yang sama dituntut dari semua orang, kita bisa berakhir menyalahkan orang yang memanfaatkan cara praktis. Mengakui kelebihan masakan rumahan berbeda dari memaksakan orang memasak sendiri. Saya mengetahui kesenangan untuk terus memasak dengan kemampuan saya yang terbatas, tetapi saya tidak bermaksud menuntut kesenangan yang sama dari orang lain.\nBukankah kita cenderung melupakan apa yang ingin diperoleh setelah menghemat waktu? Apakah tiga puluh menit yang tersisa digunakan untuk pekerjaan lain, tidur, atau menghabiskan waktu bersama seseorang? Jawabannya berbeda menurut kehidupan masing-masing. Kemudahan memperluas pilihan, tetapi tidak menentukan apa yang harus dipilih. Kita tidak perlu berpikir jika nilai lain otomatis muncul sebanding dengan pekerjaan yang dikurangi, tetapi kenyataannya tidak demikian.\nAda orang yang mengatakan bahwa makin maju teknologi, makin sedikit pekerjaan yang seharusnya dilakukan manusia. Namun, suatu kegiatan mengandung pekerjaan untuk memperoleh hasil sekaligus pengalaman menikmati prosesnya. Hal yang sama berlaku bukan hanya pada memasak, tetapi juga berjalan menuju suatu tempat atau menulis surat. Saya ingin menghargai kebebasan untuk sengaja meluangkan waktu sama seperti kebebasan memilih cara yang praktis. Bagi saya, kehidupan yang kaya ialah kemampuan memilih sendiri kapan mengejar efisiensi dan kapan menikmati proses yang membutuhkan usaha.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T03:10:36.603Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-rmi-001",
+    "exam": "n1",
+    "type": "reading_main_idea",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n1-stim-rmi-memasak",
+    "order": 9,
+    "prompt": "筆者がこの文章で最も伝えたいことは何か。",
+    "choices": [
+      {
+        "text": "便利さを使うか手間をかけるかは、結果だけでなく過程の価値も考えて選ぶべきだ。"
+      },
+      {
+        "text": "食事の用意は調理済み食品に任せ、浮いた時間は必ず仕事や睡眠に回すべきだ。"
+      },
+      {
+        "text": "家族との会話を増やすには、上手でなくても全員が毎日料理をするべきだ。"
+      },
+      {
+        "text": "料理や手紙は、技術が進んでも結果より過程を優先する人にしか価値がない。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Apa yang paling ingin disampaikan penulis dalam esai ini?",
+    "explanation": "Intinya bukan memihak masakan rumahan atau makanan praktis. Kamu perlu memilih berdasarkan nilai yang dicari, termasuk pengalaman selama proses dan penggunaan waktu yang dihemat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "必ず仕事や睡眠に回すべきだ berarti harus digunakan untuk kerja atau tidur, padahal penulis juga menawarkan waktu bersama orang lain dan menyerahkan pilihannya pada kehidupan masing-masing."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "全員が毎日料理をするべきだ berarti semua orang harus memasak setiap hari, sedangkan penulis secara tegas menolak memaksakan pengalaman yang sama."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "過程を優先する人にしか価値がない berarti hanya bernilai bagi orang yang mengutamakan proses, tetapi penulis mengakui manfaat hasil yang praktis dan kebebasan memilih keduanya."
+      }
+    ],
+    "evidence": "便利な方法を選ぶ自由と同じくらい、あえて時間をかける自由も大事にしたいという結論に、過程そのものを楽しむ営みという考えがつながっている.",
+    "tags": [
+      "gagasan-utama",
+      "kehidupan-sehari-hari",
+      "pilihan"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T03:10:36.603Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-rmi-002",
+    "exam": "n1",
+    "type": "reading_main_idea",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n1-stim-rmi-memasak",
+    "order": 10,
+    "prompt": "筆者が子どもと料理をした経験を書いた狙いは何か。",
+    "choices": [
+      {
+        "text": "子どもには大人より早く正確な調理技術を教えるべきだと伝えるためだ。"
+      },
+      {
+        "text": "市販の食品より家庭の汁物のほうが味も見た目も優れると証明するためだ。"
+      },
+      {
+        "text": "仕上がりの良しあしだけでは測れない、一緒に作って話す時間の価値を示すためだ。"
+      },
+      {
+        "text": "家事を分担すれば、食事の準備時間を必ず短縮できると説明するためだ。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Apa maksud penulis menceritakan pengalaman memasak bersama seorang anak?",
+    "explanation": "Hasil masakannya biasa saja dan justru lebih lama, tetapi pengalaman itu membuat anak serta orang dewasa terlibat dalam percakapan baru. Contoh ini memperlihatkan nilai proses yang tidak terlihat dari hasil akhir.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "早く正確な調理技術を教える berarti mengajarkan keterampilan cepat dan tepat, padahal penulis membiarkan potongan tidak seragam dan tidak menjadikan kecepatan sebagai tujuan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "味も見た目も優れる berarti unggul dalam rasa maupun tampilan, sedangkan supnya disebut tidak istimewa dan sayurannya tidak seragam."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "準備時間を必ず短縮できる berarti selalu dapat mempersingkat waktu persiapan, tetapi pengalaman itu justru memakan waktu lebih lama dari rencana."
+      }
+    ],
+    "evidence": "汁物は特別においしくなく、時間もかかった一方、子どもと大人の新しい気づきと会話が生まれた対比が、過程の価値を示す例になっている.",
+    "tags": [
+      "maksud-penulis",
+      "contoh-pengalaman",
+      "proses"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T03:10:36.603Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  }
+]

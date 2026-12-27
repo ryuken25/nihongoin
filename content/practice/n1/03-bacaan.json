@@ -1,0 +1,450 @@
+[
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-001",
+    "exam": "n1",
+    "text": "駅前の小さなパン屋は、開店して十年になる。店主の佐藤さんは、もとは会社員だったが、自分で作ったパンを客に届けたいという考えが強くなり、三十五歳で仕事を辞めた。家族の反対( 1 ) ＿＿＿、佐藤さんは二年間パン作りを学び、店を開いた。開店当初は客が少なく、売れ残ったパンを持ち帰る日もあった。それでも味を変えるのではなく、近所の人の声を聞きながら、小さな子供でも食べやすいパンを増やした。\n\n今では、店の横の畑で取れた野菜を使った、この店( 2 ) ＿＿＿の商品を求めて、遠くから来る人もいる。中でも、とうもろこしのパンは、午前中に売り切れることも多い。先月、テレビで紹介された( 3 ) ＿＿＿、開店前から長い列ができ、佐藤さんは一人で対応しきれなかった。それでも、従業員をすぐに増やすつもりはないという。客一人ひとりと話す時間を大切にしたいからだ。",
+    "translation": "Toko roti kecil di depan stasiun telah buka selama sepuluh tahun. Pemiliknya, Sato, awalnya bekerja sebagai karyawan perusahaan, tetapi keinginan untuk menyerahkan roti buatannya sendiri kepada pelanggan semakin kuat sehingga ia berhenti bekerja pada usia tiga puluh lima tahun. Penentangan keluarga (1), Sato belajar membuat roti selama dua tahun lalu membuka toko. Pada awal pembukaan, pelanggan sedikit dan ada hari ketika ia membawa pulang roti yang tidak terjual. Meski begitu, alih-alih mengubah rasa, ia menambah roti yang mudah dimakan anak kecil sambil mendengarkan masukan warga sekitar.\n\nSekarang, ada pula orang yang datang dari jauh untuk membeli produk (2) toko ini, yang dibuat dengan sayuran yang dipanen dari kebun di samping toko. Terutama roti jagung yang sering habis sebelum tengah hari. Bulan lalu, (3) ditayangkan di televisi, antrean panjang sudah terbentuk sebelum toko buka dan Sato tidak mampu melayani semuanya sendirian. Meski demikian, ia tidak berniat segera menambah karyawan karena ingin menjaga waktu berbicara dengan setiap pelanggan.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T03:09:56.908Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-git-001",
+    "exam": "n1",
+    "type": "grammar_in_text",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "stimulusId": "n1-stim-001",
+    "order": 1,
+    "prompt": "家族の反対( 1 ) ＿＿＿、佐藤さんは二年間パン作りを学び、店を開いた。",
+    "choices": [
+      {
+        "text": "をもって"
+      },
+      {
+        "text": "のおかげで"
+      },
+      {
+        "text": "をよそに"
+      },
+      {
+        "text": "をきっかけに"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Penentangan keluarga (1), Sato belajar membuat roti selama dua tahun lalu membuka toko.",
+    "explanation": "Keluarga menentang, tetapi Sato tetap belajar dan membuka toko. をよそに berarti mengabaikan atau tidak memedulikan halangan itu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "をもって berarti dengan atau menggunakan sesuatu, sedangkan penentangan keluarga bukan alat yang dipakai Sato untuk belajar membuat roti."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "のおかげで berarti berkat sesuatu, padahal cerita tidak mengaitkan keberhasilan membuka toko dengan manfaat dari penentangan keluarga."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "をきっかけに berarti menjadikan sesuatu sebagai pemicu, tetapi penentangan itu diabaikan dan tidak disebut sebagai awal tindakan Sato."
+      }
+    ],
+    "evidence": "家族の反対 adalah halangan, lalu kalimat dilanjutkan dengan tindakan Sato yang tetap belajar dan membuka toko. Hubungan itu membutuhkan をよそに.",
+    "tags": [
+      "tata-bahasa",
+      "をよそに",
+      "pertentangan"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T03:09:56.908Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-git-002",
+    "exam": "n1",
+    "type": "grammar_in_text",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "stimulusId": "n1-stim-001",
+    "order": 2,
+    "prompt": "今では、店の横の畑で取れた野菜を使った、この店( 2 ) ＿＿＿の商品を求めて、遠くから来る人もいる。",
+    "choices": [
+      {
+        "text": "ならでは"
+      },
+      {
+        "text": "ともなると"
+      },
+      {
+        "text": "にひきかえ"
+      },
+      {
+        "text": "ものを"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Sekarang, ada pula orang yang datang dari jauh untuk membeli produk (2) toko ini yang dibuat dengan sayuran dari kebun di samping toko.",
+    "explanation": "Daya tariknya ada pada produk khas toko itu, apalagi memakai sayur dari kebun sendiri. ならではの berarti khas tempat tersebut.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "ともなると berarti kalau sudah mencapai keadaan tertentu, sedangkan bagian ini perlu menerangkan kekhasan produk toko."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "にひきかえ berarti berbanding terbalik dengan sesuatu, padahal tidak ada toko atau produk lain yang dipertentangkan di sini."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "ものを berarti padahal atau seandainya, sehingga maknanya bertabrakan dengan pujian terhadap produk khas yang dicari pelanggan."
+      }
+    ],
+    "evidence": "店の横の畑で取れた野菜を使った memberi ciri khas pada produk. 遠くから来る人もいる menguatkan bahwa produk itu khas toko tersebut, sehingga ならではの tepat.",
+    "tags": [
+      "tata-bahasa",
+      "ならでは",
+      "ciri-khas"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T03:09:56.908Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-git-003",
+    "exam": "n1",
+    "type": "grammar_in_text",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "stimulusId": "n1-stim-001",
+    "order": 3,
+    "prompt": "先月、テレビで紹介された( 3 ) ＿＿＿、開店前から長い列ができ、佐藤さんは一人で対応しきれなかった。",
+    "choices": [
+      {
+        "text": "からといって"
+      },
+      {
+        "text": "わりには"
+      },
+      {
+        "text": "ものの"
+      },
+      {
+        "text": "とあって"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Bulan lalu, (3) ditayangkan di televisi, antrean panjang sudah terbentuk sebelum toko buka dan Sato tidak mampu menanganinya sendirian.",
+    "explanation": "Pemberitaan di televisi menjadi sebab suasana ramai yang khusus itu. とあって dipakai untuk alasan berupa keadaan luar biasa.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "からといって berarti bukan berarti hanya karena, padahal pemberitaan televisi justru menjadi penyebab langsung antrean panjang."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "わりには berarti lebih atau kurang dari yang diperkirakan, sedangkan keramaian sesudah masuk televisi adalah akibat yang wajar, bukan kesenjangan perkiraan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ものの berarti meskipun, tetapi hubungan dalam cerita adalah pemberitaan yang menyebabkan antrean, bukan dua hal yang saling berlawanan."
+      }
+    ],
+    "evidence": "テレビで紹介された adalah keadaan khusus yang menimbulkan 開店前から長い列ができた. Hubungan sebab dan akibat itu sesuai dengan とあって.",
+    "tags": [
+      "tata-bahasa",
+      "とあって",
+      "sebab-akibat"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T03:09:56.908Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-002",
+    "exam": "n1",
+    "text": "森田さんへ\n来週の企画会議について連絡します。会議室の工事が延びるため、水曜日の場所を二階の第一会議室から四階の研修室に変えます。開始時刻は十時です。入室は九時半から可能です。参加する課の担当者は、机を並べるため、九時四十分までに来てください。資料は前日の正午までに共有フォルダに入れてください。印刷はこちらでします。研修室では飲食できませんが、ふた付きの飲み物は持ち込めます。入口が狭いので、時間に余裕を持って来てください。高橋",
+    "translation": "Untuk Morita.\nSaya menghubungi Anda tentang rapat perencanaan minggu depan. Karena pengerjaan ruang rapat mundur, tempat rapat hari Rabu dipindahkan dari Ruang Rapat Pertama di lantai dua ke Ruang Pelatihan di lantai empat. Rapat mulai pukul sepuluh. Peserta dapat masuk mulai pukul setengah sepuluh. Penanggung jawab dari setiap bagian yang berpartisipasi diminta datang paling lambat pukul 09.40 untuk menata meja. Masukkan bahan rapat ke folder bersama paling lambat tengah hari sehari sebelumnya. Pencetakan akan dilakukan oleh kami. Makan dan minum tidak diperbolehkan di ruang pelatihan, tetapi minuman bertutup boleh dibawa masuk. Karena pintu masuknya sempit, tolong datang dengan menyediakan waktu longgar. Takahashi",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T03:09:56.908Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-rs-001",
+    "exam": "n1",
+    "type": "reading_short",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n1-stim-002",
+    "order": 4,
+    "prompt": "参加する課で資料を担当する森田さんは、何をする必要があるか。",
+    "choices": [
+      {
+        "text": "会議が三十分早まるので、資料を当日の九時半までに印刷する。"
+      },
+      {
+        "text": "資料を前日の正午までに出し、当日は変更後の会場に早めに行く。"
+      },
+      {
+        "text": "資料を四階の研修室に持ち込み、会議の後で机を元に戻す。"
+      },
+      {
+        "text": "資料を共有フォルダに入れず、印刷したものを参加する課に配る。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Apa yang perlu dilakukan Morita, penanggung jawab bahan rapat dari bagian yang berpartisipasi?",
+    "explanation": "Karena rapatnya hari Rabu, bahan harus masuk folder bersama paling lambat Selasa tengah hari. Morita juga datang pukul 09.40 ke ruang lantai empat, sedangkan pencetakan dilakukan pengirim.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "会議が三十分早まる berarti rapat dimajukan tiga puluh menit, padahal rapat tetap pukul sepuluh dan pencetakan dilakukan pengirim, bukan Morita."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "会議の後で机を元に戻す berarti mengembalikan meja setelah rapat, tugas yang tidak diminta karena Morita justru harus menata meja sebelum rapat."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "資料を共有フォルダに入れず berarti tidak memasukkan bahan ke folder bersama, langsung bertentangan dengan batas pengunggahan pada hari sebelumnya."
+      }
+    ],
+    "evidence": "資料は前日の正午までに共有フォルダに入れてください dan 九時四十分までに来てください adalah dua tugas Morita. 場所を四階の研修室に変えます menunjukkan tujuan barunya, sedangkan 印刷はこちらでします berarti ia tidak mencetak.",
+    "tags": [
+      "membaca",
+      "email-kerja",
+      "petunjuk-tugas"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T03:09:56.908Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-003",
+    "exam": "n1",
+    "text": "写真を撮る技術が進み、旅の記録を残すのが簡単になった。私も以前は、見たものを何枚も撮り、後で見返せば思い出せると考えていた。しかし、画像が増えるほど、どれが大切な一枚だったのか分からなくなった。そこで、撮影する前に、なぜその場面を残したいのかを自分に尋ねる。説明できない時、カメラをしまうようにしている。枚数は減ったが、一枚ごとに、その時の音や会話まで思い出せる。便利な機械に任せる前に、何を心に留めたいのかを考えることも必要だと思う。",
+    "translation": "Kemajuan teknologi fotografi membuat kita mudah menyimpan catatan perjalanan. Dulu saya juga mengambil banyak foto dari apa pun yang saya lihat, dengan anggapan bahwa saya dapat mengingatnya kembali saat melihat foto-foto itu nanti. Namun, semakin banyak gambar yang saya miliki, semakin sulit mengetahui foto mana yang paling berharga. Karena itu, sekarang sebelum memotret saya bertanya kepada diri sendiri mengapa ingin menyimpan pemandangan tersebut. Jika tidak bisa menjelaskannya, saya menyimpan kamera. Jumlah foto saya berkurang, tetapi setiap foto kini dapat mengingatkan saya bahkan pada suara dan percakapan saat itu. Menurut saya, sebelum menyerahkan semuanya kepada mesin yang praktis, kita juga perlu memikirkan apa yang ingin kita simpan dalam hati.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T03:09:56.908Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-rs-002",
+    "exam": "n1",
+    "type": "reading_short",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n1-stim-003",
+    "order": 5,
+    "prompt": "筆者が写真を撮る前に自分に尋ねるようになった理由は何か。",
+    "choices": [
+      {
+        "text": "撮影の技術を上げ、大切な一枚をあとで選びやすくするため。"
+      },
+      {
+        "text": "旅の音や会話を、写真ではなく文章で詳しく残すため。"
+      },
+      {
+        "text": "写真が増えすぎて、重要な場面が分からなくなったから。"
+      },
+      {
+        "text": "便利な機械を使わず、撮影にかかる時間を短くするため。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Mengapa penulis mulai bertanya kepada dirinya sendiri sebelum mengambil foto?",
+    "explanation": "Perhatikan frasa 画像が増えるほど. Terlalu banyak foto justru membuat foto penting sulit dikenali, jadi penulis bertanya pada diri sendiri sebelum memotret.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "撮影の技術を上げ berarti meningkatkan keterampilan memotret, sedangkan masalah penulis adalah terlalu banyak gambar, bukan kemampuan teknisnya."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "文章で詳しく残す berarti mencatat secara terperinci dalam tulisan, padahal suara dan percakapan justru teringat kembali melalui foto, bukan artikel."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "機械を使わず berarti tidak memakai mesin, tetapi penulis masih memakai kamera dan tidak membahas keinginan mempersingkat waktu pemotretan."
+      }
+    ],
+    "evidence": "画像が増えるほど、どれが大切な一枚だったのか分からなくなった adalah alasan langsung. Kalimat そこで、撮影する前に menghubungkan masalah itu dengan kebiasaan baru.",
+    "tags": [
+      "membaca",
+      "esai-singkat",
+      "alasan-penulis"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T03:09:56.908Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-004",
+    "exam": "n1",
+    "text": "みどり丘公民館　秋の体験講座\n参加費には材料費が含まれます。申込みは、十月一日から十日まで、窓口か電話で受け付けます。定員を超えた場合は抽選で、結果は十三日に電話で知らせます。参加費は当日、現金で払ってください。会員以外も申し込めますが、講座ごとの条件を確かめてください。申込みは一家族につき各講座一件までです。受付時間外の支払いは不可です。\n一　非常食の試食と保存\n十一月五日日曜日、午後二時から四時。高校生以上で、一人でも参加できます。無料、定員二十人。保存の方法を聞き、三種類の非常食を試します。アレルギーがある人は申込み時に相談してください。持ち物は不要で、資料はこちらで用意します。\n二　親子で作る味噌\n十一月十一日土曜日、午前九時半から十一時半。小学生と保護者の二人一組が対象です。参加費は一組千円、定員八組。作った味噌を持ち帰れます。エプロンと頭に巻く布を用意してください。保護者だけ、子供だけでは参加できません。\n三　自転車の簡単な点検\n十一月十一日土曜日、午前九時から正午。中学生以上が対象で、無料、定員十二人。使っている自転車を持ち込める人に限ります。空気の入れ方とブレーキの確認を学びます。部品が必要な場合は別の料金がかかります。自転車がない人の見学はできません。\n四　草木で染める布\n十一月十一日土曜日、午前十時から正午。中学生以上の子供と保護者の二人一組が対象です。参加費は一組千円、定員十組。染めた布二枚を持ち帰れます。汚れてもよい服で来てください。道具と手袋は用意します。高校生以上なら一人でも参加できます。\n受付は各講座の三十分前からです。駐車場に限りがあるため、公共交通機関を利用してください。都合が悪くなった場合は前日までに連絡してください。複数の講座に申し込めますが、日時が重なる場合は一方を選んでください。",
+    "translation": "Pusat Kegiatan Warga Midorioka, Kursus Pengalaman Musim Gugur\nBiaya kursus sudah termasuk biaya bahan. Pendaftaran diterima di loket atau melalui telepon dari 1 sampai 10 Oktober. Jika pendaftar melebihi kuota, peserta dipilih melalui undian dan hasilnya diberitahukan lewat telepon pada tanggal 13. Biaya dibayar tunai pada hari kursus. Nonanggota juga dapat mendaftar, tetapi harap periksa syarat masing-masing kursus. Pendaftaran dibatasi satu untuk setiap kursus per keluarga. Pembayaran di luar jam loket tidak dapat dilakukan.\n1. Mencicipi dan menyimpan makanan darurat\nMinggu, 5 November pukul 14.00 sampai 16.00. Untuk pelajar SMA ke atas dan boleh mendaftar sendiri. Gratis, kuota 20 orang. Peserta mendengarkan cara penyimpanan dan mencicipi tiga jenis makanan darurat. Yang punya alergi makanan diminta berkonsultasi saat mendaftar. Tidak ada barang yang perlu dibawa karena bahan cetakan disediakan.\n2. Membuat miso bersama orang tua dan anak\nSabtu, 11 November pukul 09.30 sampai 11.30. Untuk pasangan satu anak SD dan satu orang tua atau wali. Biaya 1.000 yen per pasangan, kuota delapan pasangan. Miso buatan sendiri bisa dibawa pulang. Siapkan celemek dan kain penutup kepala masing-masing. Orang tua saja atau anak saja tidak dapat mengikuti kursus ini.\n3. Pemeriksaan sederhana sepeda\nSabtu, 11 November pukul 09.00 sampai 12.00. Untuk pelajar SMP ke atas, gratis, kuota 12 orang. Hanya untuk orang yang dapat membawa sepeda yang biasa dipakai. Peserta belajar memompa ban dan memeriksa rem. Jika perlu suku cadang, dikenakan biaya tambahan. Orang tanpa sepeda tidak boleh hanya menonton.\n4. Mewarnai kain dengan tumbuhan\nSabtu, 11 November pukul 10.00 sampai 12.00. Untuk pasangan anak SMP ke atas dan orang tua atau wali. Biaya 1.000 yen per pasangan, kuota sepuluh pasangan. Dua kain yang diwarnai dapat dibawa pulang. Kenakan pakaian yang boleh kotor. Peralatan dan sarung tangan disediakan. Pelajar SMA ke atas boleh ikut sendiri.\nLoket dibuka tiga puluh menit sebelum setiap kursus. Karena tempat parkir terbatas, gunakan transportasi umum. Jika berhalangan setelah mendaftar, beri kabar paling lambat sehari sebelumnya. Anda dapat mendaftar beberapa kursus, tetapi jika jadwalnya bertabrakan, pilih salah satunya.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T03:09:56.908Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-ri-001",
+    "exam": "n1",
+    "type": "reading_information",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n1-stim-004",
+    "order": 6,
+    "prompt": "自転車を持っていない中学生の娘と母親が、土曜日の午前に二人で同じ講座に参加したい。費用は合計千円以内に抑えたい場合、どの講座を選ぶべきか。",
+    "choices": [
+      {
+        "text": "非常食の試食と保存"
+      },
+      {
+        "text": "親子で作る味噌"
+      },
+      {
+        "text": "自転車の簡単な点検"
+      },
+      {
+        "text": "草木で染める布"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Seorang ibu dan anak perempuannya yang duduk di SMP dan tidak memiliki sepeda ingin mengikuti kursus yang sama berdua pada Sabtu pagi. Kursus mana yang sebaiknya dipilih jika biayanya harus maksimal 1.000 yen?",
+    "explanation": "Cocokkan umur, hari, dan biaya satu per satu. 草木で染める布 menerima anak SMP dengan orang tua pada Sabtu pagi, dan biayanya 千円 untuk berdua.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "非常食の試食と保存 berarti kursus makanan darurat yang gratis, tetapi diadakan Minggu sore sehingga syarat Sabtu pagi tidak terpenuhi."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "親子で作る味噌 berarti membuat miso bersama orang tua dan anak dengan biaya seribu yen, tetapi anaknya harus SD, bukan SMP."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "自転車の簡単な点検 berarti pemeriksaan sederhana sepeda dan peserta wajib membawa sepeda, sedangkan anak itu tidak memilikinya."
+      }
+    ],
+    "evidence": "草木で染める布 diadakan 土曜日、午前十時から正午 dan menerima 中学生以上の子供と保護者. 参加費は一組千円 memenuhi batas biaya untuk ibu dan anak.",
+    "tags": [
+      "pencarian-informasi",
+      "syarat-peserta",
+      "biaya-kursus"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T03:09:56.908Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-ri-002",
+    "exam": "n1",
+    "type": "reading_information",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n1-stim-004",
+    "order": 7,
+    "prompt": "会員ではない高校生が、日曜日の午後に一人で参加したい。持ち物が不要で、参加費も無料の講座はどれか。",
+    "choices": [
+      {
+        "text": "非常食の試食と保存"
+      },
+      {
+        "text": "親子で作る味噌"
+      },
+      {
+        "text": "自転車の簡単な点検"
+      },
+      {
+        "text": "草木で染める布"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Seorang pelajar SMA yang bukan anggota ingin ikut sendiri pada Minggu sore. Kursus mana yang tidak memerlukan barang bawaan dan juga gratis?",
+    "explanation": "Syarat Minggu sore langsung menyisakan 非常食の試食と保存. Kursus itu juga menerima anak SMA sendirian, tanpa bawaan dan gratis.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "親子で作る味噌 berarti kursus miso untuk anak SD bersama orang tua pada Sabtu pagi, jadi syarat hari, umur, biaya, dan bawaan semuanya meleset."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "自転車の簡単な点検 berarti kursus memeriksa sepeda pada Sabtu pagi dan peserta harus membawa sepeda, bukan kursus Minggu sore tanpa bawaan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "草木で染める布 berarti kursus mewarnai kain pada Sabtu pagi dengan biaya seribu yen, sedangkan peserta mencari kursus Minggu sore yang gratis."
+      }
+    ],
+    "evidence": "非常食の試食と保存 adalah satu-satunya pilihan pada 日曜日の午後. 高校生以上で、一人でも参加できます、持ち物は不要、無料 memenuhi semua syarat lainnya.",
+    "tags": [
+      "pencarian-informasi",
+      "jadwal-kursus",
+      "barang-bawaan"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T03:09:56.908Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  }
+]

@@ -1,0 +1,508 @@
+[
+  {
+    "id": "n1-lqr-001",
+    "exam": "n1",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 1,
+    "prompt": "{返事|へんじ}はどれですか。",
+    "choices": [
+      {
+        "text": "はい、{早|はや}く{終|お}わったので、もう{帰|かえ}ってもいいですか。"
+      },
+      {
+        "text": "すみません、{提出|ていしゅつ}する{前|まえ}に{必|かなら}ず{見直|みなお}します。"
+      },
+      {
+        "text": "はい、{困|こま}ったときはいつでも{相談|そうだん}してください。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Manakah balasannya?",
+    "explanation": "Perhatikan 確認をおろそかにされちゃ困る, artinya lawan bicara keberatan kalau pemeriksaan diabaikan. Kamu perlu mengakui kesalahan dan menjanjikan perbaikan sebelum hasil kerja diserahkan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "はい、早く終わったので、もう帰ってもいいですか berarti meminta izin pulang karena pekerjaan cepat selesai, padahal tegurannya menuntut pemeriksaan yang lebih teliti."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "困ったときはいつでも相談してください berarti menawarkan bantuan saat lawan bicara kesulitan, padahal kamu perlu menanggapi kritik atas caramu memeriksa pekerjaan."
+      }
+    ],
+    "evidence": "すみません、提出する前に必ず見直します menjawab teguran dengan permintaan maaf dan tindakan memperbaiki kebiasaan yang dikritik.",
+    "tags": [
+      "mendengar",
+      "respons",
+      "kantor"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "text",
+    "audioSegments": [
+      {
+        "speaker": "ren",
+        "reading": "しごとがはやいのはけっこうだけど、かくにんをおろそかにされちゃこまるよ。",
+        "script": "{仕事|しごと}が{早|はや}いのは{結構|けっこう}だけど、{確認|かくにん}をおろそかにされちゃ{困|こま}るよ。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T03:07:16.884Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-lqr-002",
+    "exam": "n1",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 2,
+    "prompt": "{返事|へんじ}はどれですか。",
+    "choices": [
+      {
+        "text": "はい、{痛|いた}みが{続|つづ}いたら、{明日|あした}また{来|き}ます。"
+      },
+      {
+        "text": "はい、{薬|くすり}は{明日|あした}まで{飲|の}まないでおきます。"
+      },
+      {
+        "text": "はい、{様子|ようす}がよくなったら、{明日|あした}また{来|き}ます。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Manakah balasannya?",
+    "explanation": "Syaratnya adalah 痛みが引かなければ, jadi pasien diminta kembali jika nyerinya belum hilang setelah memakai obat. Balasan pertama memakai maksud yang sama dengan 痛みが続いたら.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "薬は明日まで飲まないでおきます berarti tidak akan minum obat sampai besok, padahal obat itu justru diberikan untuk dipakai sambil mengamati keadaannya hari ini."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "様子がよくなったら、明日また来ます berarti akan datang lagi jika keadaannya membaik, sedangkan petunjuknya meminta pasien kembali jika nyeri belum hilang."
+      }
+    ],
+    "evidence": "痛みが引かなければ明日もう一度受診してください menetapkan kondisi untuk kembali, dan 痛みが続いたら、明日また来ます menyetujui kondisi tersebut.",
+    "tags": [
+      "mendengar",
+      "respons",
+      "klinik"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "text",
+    "audioSegments": [
+      {
+        "speaker": "sato",
+        "reading": "このくすりでようすをみていただき、いたみがひかなければあしたもういちどじゅしんしてください。",
+        "script": "この{薬|くすり}で{様子|ようす}を{見|み}ていただき、{痛|いた}みが{引|ひ}かなければ{明日|あした}もう{一度|いちど}{受診|じゅしん}してください。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T03:07:16.884Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-lqr-003",
+    "exam": "n1",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 3,
+    "prompt": "{返事|へんじ}はどれですか。",
+    "choices": [
+      {
+        "text": "はい、{来週|らいしゅう}までに{返|かえ}してもらえますか。"
+      },
+      {
+        "text": "いいえ、{延長|えんちょう}より{予約|よやく}のほうが{便利|べんり}ですよ。"
+      },
+      {
+        "text": "はい、{予約|よやく}が{入|はい}っていなければ{延|の}ばせますよ。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Manakah balasannya?",
+    "explanation": "Peminjam ingin memperpanjang batas pengembalian buku, jadi petugas perlu menjawab boleh atau tidaknya. Syarat 予約が入っていなければ memberi jawaban yang tepat tanpa mengulang batas awal.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "来週までに返してもらえますか berarti meminta buku dikembalikan paling lambat minggu depan, padahal peminjam justru meminta waktu lebih lama."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "延長より予約のほうが便利ですよ berarti membandingkan kemudahan reservasi dengan perpanjangan, padahal yang ditanyakan adalah kemungkinan memperpanjang pinjaman ini."
+      }
+    ],
+    "evidence": "もう少し延長できないかな dijawab oleh 予約が入っていなければ延ばせますよ, yaitu perpanjangan diperbolehkan selama tidak ada reservasi.",
+    "tags": [
+      "mendengar",
+      "respons",
+      "perpustakaan"
+    ],
+    "difficulty": 5,
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "text",
+    "audioSegments": [
+      {
+        "speaker": "misaki",
+        "reading": "このほん、らいしゅうまでにかえさなきゃいけないんだけど、もうすこしえんちょうできないかな。",
+        "script": "この{本|ほん}、{来週|らいしゅう}までに{返|かえ}さなきゃいけないんだけど、もう{少|すこ}し{延長|えんちょう}できないかな。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T03:07:16.884Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-lqr-004",
+    "exam": "n1",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 4,
+    "prompt": "{返事|へんじ}はどれですか。",
+    "choices": [
+      {
+        "text": "はい、{更新|こうしん}はもう{終|お}わっていますよ。"
+      },
+      {
+        "text": "じゃあ、{元|もと}に{戻|もど}す{方法|ほうほう}を{調|しら}べてみましょうか。"
+      },
+      {
+        "text": "いいえ、アプリは{前|まえ}と{同|おな}じですよ。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Manakah balasannya?",
+    "explanation": "Tawaran 元に戻す方法を調べてみましょうか langsung menanggapi keinginan mengembalikan aplikasi seperti semula. Dua pilihan lain hanya mengulang informasi yang sudah disampaikan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "更新はもう終わっていますよ berarti pembaruan sudah selesai, padahal itu sudah diketahui dan tidak menjawab apakah aplikasi bisa dikembalikan seperti semula."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "アプリは前と同じですよ berarti aplikasinya sama seperti dulu, padahal penutur justru mengeluh geraknya memburuk setelah pembaruan."
+      }
+    ],
+    "evidence": "前の状態に戻せないかな menunjukkan kebutuhan mencari cara mengembalikan aplikasi, dan pilihan kedua menawarkan bantuan untuk mencarinya.",
+    "tags": [
+      "mendengar",
+      "respons",
+      "teknologi"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "text",
+    "audioSegments": [
+      {
+        "speaker": "aoi",
+        "reading": "このアプリ、こうしんしてからうごきがわるいんだよね。まえのじょうたいにもどせないかな。",
+        "script": "このアプリ、{更新|こうしん}してから{動|うご}きが{悪|わる}いんだよね。{前|まえ}の{状態|じょうたい}に{戻|もど}せないかな。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T03:07:16.884Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-li-001",
+    "exam": "n1",
+    "type": "listening_integrated",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 5,
+    "prompt": "ふたりは{祭|まつ}りのごみを{減|へ}らすために、どの{方法|ほうほう}を{選|えら}びますか。",
+    "choices": [
+      {
+        "text": "ごみ{箱|ばこ}の{数|かず}を{増|ふ}やし、{分|わ}けて{捨|す}ててもらう。"
+      },
+      {
+        "text": "{店|みせ}に{包|つつ}み{紙|がみ}を{使|つか}わないよう{頼|たの}む。"
+      },
+      {
+        "text": "{終了|しゅうりょう}{後|ご}に{地域|ちいき}の{人|ひと}で{会場|かいじょう}を{掃除|そうじ}する。"
+      },
+      {
+        "text": "{食器|しょっき}を{洗|あら}って{繰|く}り{返|かえ}し{使|つか}い、{百円|ひゃくえん}を{預|あず}かる。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Cara mana yang dipilih kedua orang untuk mengurangi sampah festival?",
+    "explanation": "Relawan dan tempat mencuci sudah tersedia, jadi rencana memakai ulang alat makan bisa dijalankan. Uang seratus yen menjadi jaminan yang kembali ke pengunjung setelah alat makan diserahkan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ごみ箱を増やす berarti menambah tempat sampah agar orang memilah buangan, tetapi cara ini dinilai tidak mengurangi jumlah sampahnya."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "包み紙を使わないよう頼む berarti meminta toko berhenti memakai kertas pembungkus, tetapi usulan ini ditunda karena menyulitkan penjual oleh-oleh."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "終了後に会場を掃除する berarti membersihkan lokasi setelah acara selesai, sedangkan masalah yang dibahas adalah mengurangi sampah, bukan membersihkannya kemudian."
+      }
+    ],
+    "evidence": "Kebutuhan tenaga dan tempat mencuci sudah terpenuhi, lalu laki-laki menegaskan 食器の案で進めるよ setelah usulan kertas pembungkus ditunda.",
+    "tags": [
+      "mendengar",
+      "lingkungan",
+      "festival"
+    ],
+    "difficulty": 5,
+    "version": 2,
+    "status": "draft",
+    "choiceMode": "text",
+    "audioSegments": [
+      {
+        "speaker": "ren",
+        "reading": "ことしのまつり、ごみをへらすほうほうをきめたいんだ。あんをいくつかだしてみたんだけど。",
+        "script": "{今年|ことし}の{祭|まつ}り、ごみを{減|へ}らす{方法|ほうほう}を{決|き}めたいんだ。{案|あん}をいくつか{出|だ}してみたんだけど。"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "ごみばこをふやすのはかんたんだけど、ごみそのものはへらないわね。かいじょうをそうじするあんも、おなじね。",
+        "script": "ごみ{箱|ばこ}を{増|ふ}やすのは{簡単|かんたん}だけど、ごみそのものは{減|へ}らないわね。{会場|かいじょう}を{掃除|そうじ}する{案|あん}も、{同|おな}じね。"
+      },
+      {
+        "speaker": "ren",
+        "reading": "そうだね。しょっきをあらってくりかえしつかうのはどう？はじめにひゃくえんをあずかって、かえしてもらったらへんきんするんだ。",
+        "script": "そうだね。{食器|しょっき}を{洗|あら}って{繰|く}り{返|かえ}し{使|つか}うのはどう？{初|はじ}めに{百円|ひゃくえん}を{預|あず}かって、{返|かえ}してもらったら{返金|へんきん}するんだ。"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "いいけど、あらうひとがたりる？きょねんはてつだってくれるひとがすくなかったし。",
+        "script": "いいけど、{洗|あら}う{人|ひと}が{足|た}りる？{去年|きょねん}は{手伝|てつだ}ってくれる{人|ひと}が{少|すく}なかったし。"
+      },
+      {
+        "speaker": "ren",
+        "reading": "ことしはこうこうのせいとがじゅうにんてつだってくれるって。あらうばしょもこうみんかんのうらによういできるよ。",
+        "script": "{今年|ことし}は{高校|こうこう}の{生徒|せいと}が{十人|じゅうにん}{手伝|てつだ}ってくれるって。{洗|あら}う{場所|ばしょ}も{公民館|こうみんかん}の{裏|うら}に{用意|ようい}できるよ。"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "それならだいじょうぶそう。つつみがみをやめてもらうあんは、みやげをうるみせにはむずかしいでしょう？",
+        "script": "それなら{大丈夫|だいじょうぶ}そう。{包|つつ}み{紙|がみ}をやめてもらう{案|あん}は、{土産|みやげ}を{売|う}る{店|みせ}には{難|むずか}しいでしょう？"
+      },
+      {
+        "speaker": "ren",
+        "reading": "うん、こんかいはやめておこう。しょっきのあんですすめるよ。",
+        "script": "うん、{今回|こんかい}はやめておこう。{食器|しょっき}の{案|あん}で{進|すす}めるよ。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T03:07:16.884Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-li-002",
+    "exam": "n1",
+    "type": "listening_integrated",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 6,
+    "prompt": "{男|おとこ}の{人|ひと}はどの{教室|きょうしつ}に{申|もう}し{込|こ}みますか。",
+    "choices": [
+      {
+        "text": "{水中|すいちゅう}での{運動|うんどう}{教室|きょうしつ}"
+      },
+      {
+        "text": "{公園|こうえん}を{歩|ある}く{早朝|そうちょう}{教室|きょうしつ}"
+      },
+      {
+        "text": "{夜|よる}の{自転車|じてんしゃ}{教室|きょうしつ}"
+      },
+      {
+        "text": "{自宅|じたく}で{動画|どうが}を{見|み}て{体|からだ}を{動|うご}かす{講座|こうざ}"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Kelas mana yang akan didaftar oleh laki-laki itu?",
+    "explanation": "「泳ぐ必要はありません」membuat keraguan utamanya hilang, dan kelas selesai sebelum dia bekerja. Sepeda berisiko bagi lututnya, sedangkan jalan pagi bertabrakan dengan waktu menyiapkan bekal anak.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "公園を歩く早朝教室 artinya kelas jalan pagi di taman, padahal pukul enam bertabrakan dengan waktu menyiapkan bekal anak dan lututnya juga lebih terbebani."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "夜の自転車教室 artinya kelas sepeda malam, padahal gerakan menekuk lutut kuat-kuat sedang dianjurkan untuk dihindari."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "自宅で動画を見て体を動かす講座 artinya belajar gerak lewat video di rumah, padahal laki-laki itu khawatir tidak bisa menilai gerakannya sendiri dan memilih pengawasan guru."
+      }
+    ],
+    "evidence": "Setelah mengetahui bahwa berenang tidak diperlukan dan kelas selesai pukul delapan, laki-laki itu berkata 水中の教室に申し込みます.",
+    "tags": [
+      "mendengar",
+      "kesehatan",
+      "kelas-olahraga"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "text",
+    "audioSegments": [
+      {
+        "speaker": "sato",
+        "reading": "ひざがいたいときは、すいちゅうでからだをうごかすきょうしつがおすすめですよ。ごぜんしちじからはじまります。",
+        "script": "{膝|ひざ}が{痛|いた}いときは、{水中|すいちゅう}で{体|からだ}を{動|うご}かす{教室|きょうしつ}がおすすめですよ。{午前|ごぜん}{七時|しちじ}から{始|はじ}まります。"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "およげないんですけど、それでもはいれますか。そうちょうのさんぽはろくじからですよね。こどものべんとうをつくっているので、ちょっとむりです。",
+        "script": "{泳|およ}げないんですけど、それでも{入|はい}れますか。{早朝|そうちょう}の{散歩|さんぽ}は{六時|ろくじ}からですよね。{子供|こども}の{弁当|べんとう}を{作|つく}っているので、ちょっと{無理|むり}です。"
+      },
+      {
+        "speaker": "sato",
+        "reading": "みずはむねのあたりまでなので、およぐひつようはありません。そうちょうのさんぽより、ひざにもやさしいですよ。",
+        "script": "{水|みず}は{胸|むね}のあたりまでなので、{泳|およ}ぐ{必要|ひつよう}はありません。{早朝|そうちょう}の{散歩|さんぽ}より、{膝|ひざ}にもやさしいですよ。"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "そうですか。よるのじてんしゃきょうしつはどうですか。はちじならしごとのあとでいけます。",
+        "script": "そうですか。{夜|よる}の{自転車|じてんしゃ}{教室|きょうしつ}はどうですか。{八時|はちじ}なら{仕事|しごと}のあとで{行|い}けます。"
+      },
+      {
+        "speaker": "sato",
+        "reading": "あれはひざをつよくまげますから、いまはやめたほうがいいでしょう。じたくでどうがをみてうんどうするこうざもありますよ。",
+        "script": "あれは{膝|ひざ}を{強|つよ}く{曲|ま}げますから、{今|いま}はやめたほうがいいでしょう。{自宅|じたく}で{動画|どうが}を{見|み}て{運動|うんどう}する{講座|こうざ}もありますよ。"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "いえならじかんをきにしなくていいけど、うごきがあっているかじぶんではわからないなあ。",
+        "script": "{家|いえ}なら{時間|じかん}を{気|き}にしなくていいけど、{動|うご}きが{合|あ}っているか{自分|じぶん}ではわからないなあ。"
+      },
+      {
+        "speaker": "sato",
+        "reading": "はじめはせんせいにみてもらったほうがあんしんです。すいちゅうのきょうしつははちじにおわりますから、くじのしごとにまにあいますよ。",
+        "script": "{初|はじ}めは{先生|せんせい}に{見|み}てもらったほうが{安心|あんしん}です。{水中|すいちゅう}の{教室|きょうしつ}は{八時|はちじ}に{終|お}わりますから、{九時|くじ}の{仕事|しごと}に{間|ま}に{合|あ}いますよ。"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "それならだいじょうぶですね。およがなくていいなら、すいちゅうのきょうしつにもうしこみます。",
+        "script": "それなら{大丈夫|だいじょうぶ}ですね。{泳|およ}がなくていいなら、{水中|すいちゅう}の{教室|きょうしつ}に{申|もう}し{込|こ}みます。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T03:07:16.884Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n1-li-003",
+    "exam": "n1",
+    "type": "listening_integrated",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 7,
+    "prompt": "{学生|がくせい}は{調査|ちょうさ}の{方法|ほうほう}をどのように{決|き}めましたか。",
+    "choices": [
+      {
+        "text": "ネットの{質問紙|しつもんし}だけで{百人|ひゃくにん}の{答|こた}えを{集|あつ}める。"
+      },
+      {
+        "text": "{駅前|えきまえ}での{聞|き}き{取|と}りだけに{絞|しぼ}る。"
+      },
+      {
+        "text": "{市|し}が{公開|こうかい}している{数字|すうじ}とネットの{質問紙|しつもんし}を{使|つか}う。"
+      },
+      {
+        "text": "{三|みっ}つの{方法|ほうほう}をすべて{同|おな}じ{日|ひ}に{行|おこな}う。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Bagaimana mahasiswi itu akhirnya menentukan cara penelitiannya?",
+    "explanation": "Tenggat akhir bulan membuat wawancara di depan stasiun tidak mungkin menunggu izin. Mahasiswi itu akhirnya menggabungkan angka pengguna dari pemerintah kota dengan kuesioner daring.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ネットの質問紙だけ berarti hanya memakai kuesioner daring untuk seratus orang, padahal rencana awal itu diubah dan data pemerintah kota ikut dipakai."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "駅前での聞き取りだけに絞る berarti membatasi penelitian pada wawancara di depan stasiun, tetapi cara ini dibatalkan karena izin baru tersedia bulan depan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "三つの方法をすべて同じ日に行う berarti menjalankan tiga cara pada hari yang sama, padahal wawancara di depan stasiun ditiadakan dan hanya dua cara yang dipakai."
+      }
+    ],
+    "evidence": "その二つで進めます merujuk pada angka pengguna menurut umur dari pemerintah kota dan kuesioner daring, bukan wawancara yang membutuhkan izin.",
+    "tags": [
+      "mendengar",
+      "kampus",
+      "penelitian"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "text",
+    "audioSegments": [
+      {
+        "speaker": "yamada",
+        "reading": "えきのりようしゃについてのちょうさ、ほうほうはきまった？",
+        "script": "{駅|えき}の{利用者|りようしゃ}についての{調査|ちょうさ}、{方法|ほうほう}は{決|き}まった？"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "ネットでしつもんしをくばろうとおもいます。ひゃくにんのこたえならいっしゅうかんであつまりそうです。",
+        "script": "ネットで{質問紙|しつもんし}を{配|くば}ろうと{思|おも}います。{百人|ひゃくにん}の{答|こた}えなら{一週間|いっしゅうかん}で{集|あつ}まりそうです。"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "かずはあつまっても、わかいひとだけにきくことにならない？ねんれいのさもみたいんだよね。",
+        "script": "{数|かず}は{集|あつ}まっても、{若|わか}い{人|ひと}だけに{聞|き}くことにならない？{年齢|ねんれい}の{差|さ}も{見|み}たいんだよね。"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "じゃあ、えきまえではなしをきくほうほうにかえましょうか。すきなじかんにいけますし。",
+        "script": "じゃあ、{駅前|えきまえ}で{話|はなし}を{聞|き}く{方法|ほうほう}に{変|か}えましょうか。{好|す}きな{時間|じかん}に{行|い}けますし。"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "えきのきょかがいるから、らいげつまでまつことになるよ。はっぴょうはこんげつまつだよね。",
+        "script": "{駅|えき}の{許可|きょか}が{要|い}るから、{来月|らいげつ}まで{待|ま}つことになるよ。{発表|はっぴょう}は{今月末|こんげつまつ}だよね。"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "そうでした。しがねんれいごとのりようしゃすうをだしていました。それをつかってもいいですか。",
+        "script": "そうでした。{市|し}が{年齢|ねんれい}ごとの{利用者数|りようしゃすう}を{出|だ}していました。それを{使|つか}ってもいいですか。"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "いいね。そのすうじでぜんたいをみて、ネットのしつもんしでりゆうをきけば、たりないぶぶんをおぎなえるよ。",
+        "script": "いいね。その{数字|すうじ}で{全体|ぜんたい}を{見|み}て、ネットの{質問紙|しつもんし}で{理由|りゆう}を{聞|き}けば、{足|た}りない{部分|ぶぶん}を{補|おぎな}えるよ。"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "わかりました。えきまえでのちょうさはやめて、そのふたつですすめます。",
+        "script": "わかりました。{駅前|えきまえ}での{調査|ちょうさ}はやめて、その{二|ふた}つで{進|すす}めます。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T03:07:16.884Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  }
+]
