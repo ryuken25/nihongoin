@@ -1,0 +1,775 @@
+[
+  {
+    "id": "n2-lt-001",
+    "exam": "n2",
+    "type": "listening_task",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 1,
+    "prompt": "{男|おとこ}の{人|ひと}はこのあと、まず{何|なに}をしますか。",
+    "choices": [
+      {
+        "text": "古い新聞をひもで結びます。"
+      },
+      {
+        "text": "紙の箱を畳んで外へ運びます。"
+      },
+      {
+        "text": "空き瓶を洗います。"
+      },
+      {
+        "text": "電池を別の袋に入れます。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Apa yang pertama-tama akan dilakukan pria setelah ini?",
+    "explanation": "Kata じゃ、この箱から片づけます menunjukkan pekerjaan berikutnya. Koran sudah diikat, botol sudah dicuci, dan baterai diambil alih perempuan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "古い新聞をひもで結びます artinya mengikat koran bekas, padahal さっき結びました menandakan pekerjaan itu sudah selesai."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "空き瓶を洗います artinya mencuci botol kosong, padahal 私が洗いました berarti botolnya sudah dicuci perempuan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "電池を別の袋に入れます artinya memasukkan baterai ke kantong terpisah, tapi 私が確認して出します membuat bagian itu tanggung jawab perempuan."
+      }
+    ],
+    "evidence": "れんさんは紙の箱を畳んで、外の集め場へ運んでください memberi tugas langsung kepada pria.",
+    "tags": [
+      "mendengar",
+      "tindakan",
+      "lingkungan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "misaki",
+        "reading": "れんさん、しげんごみのひですね。ふるいしんぶんはもうひもでむすびましたか。",
+        "script": "れんさん、{資源|しげん}ごみの{日|ひ}ですね。{古|ふる}い{新聞|しんぶん}はもうひもで{結|むす}びましたか。"
+      },
+      {
+        "speaker": "ren",
+        "reading": "はい、さっきむすびました。このかみのはこもたたみましょうか。",
+        "script": "はい、さっき{結|むす}びました。この{紙|かみ}の{箱|はこ}も{畳|たた}みましょうか。"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "おねがいします。あ、そのあきびんもあらっておいてください。",
+        "script": "お{願|ねが}いします。あ、その{空|あ}き{瓶|びん}も{洗|あら}っておいてください。"
+      },
+      {
+        "speaker": "ren",
+        "reading": "このびんですか。わかりました。",
+        "script": "この{瓶|びん}ですか。わかりました。"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "あ、すみません、びんはわたしがあらいました。おくだけでいいです。でんちはべつのふくろにいれてください。",
+        "script": "あ、すみません、{瓶|びん}は{私|わたし}が{洗|あら}いました。{置|お}くだけでいいです。{電池|でんち}は{別|べつ}の{袋|ふくろ}に{入|い}れてください。"
+      },
+      {
+        "speaker": "ren",
+        "reading": "でんちはこのはこにはいっていますね。わけておきます。",
+        "script": "{電池|でんち}はこの{箱|はこ}に{入|はい}っていますね。{分|わ}けておきます。"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "あぶないので、わたしがかくにんしてだします。れんさんはかみのはこをたたんで、そとのあつめばへはこんでください。",
+        "script": "{危|あぶ}ないので、{私|わたし}が{確認|かくにん}して{出|だ}します。れんさんは{紙|かみ}の{箱|はこ}を{畳|たた}んで、{外|そと}の{集|あつ}め{場|ば}へ{運|はこ}んでください。"
+      },
+      {
+        "speaker": "ren",
+        "reading": "わかりました。じゃ、このはこからかたづけます。",
+        "script": "わかりました。じゃ、この{箱|はこ}から{片|かた}づけます。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T01:37:15.756Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-lt-002",
+    "exam": "n2",
+    "type": "listening_task",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 2,
+    "prompt": "{男|おとこ}の{人|ひと}はこのあと、まず{何|なに}をしますか。",
+    "choices": [
+      {
+        "text": "熱を測ります。"
+      },
+      {
+        "text": "診察の前に会計をします。"
+      },
+      {
+        "text": "薬をもらいます。"
+      },
+      {
+        "text": "用紙に名前と住所を書きます。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Apa yang pertama-tama akan dilakukan pria setelah ini?",
+    "explanation": "Perawat dua kali meminta pria mengisi formulir, jadi itulah langkah berikutnya. Mengukur suhu sudah lewat, sedangkan pembayaran dan obat baru dibicarakan untuk nanti.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "熱を測ります artinya mengukur suhu, padahal 入口で測りました berarti suhu sudah diukur di pintu masuk."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "診察の前に会計をします artinya membayar sebelum pemeriksaan, tetapi 会計は診察の後です dengan jelas menempatkannya setelah pemeriksaan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "薬をもらいます artinya menerima obat, sedangkan 医者が決めます berarti pemberian obat belum diputuskan dan bukan tindakan sekarang."
+      }
+    ],
+    "evidence": "今は用紙を書いて、保険証を出してください mengulang kebutuhan yang harus diselesaikan pria saat ini.",
+    "tags": [
+      "mendengar",
+      "tindakan",
+      "klinik"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "tanaka",
+        "reading": "すみません、あたまがいたくて。うけつけはここでいいですか。",
+        "script": "すみません、{頭|あたま}が{痛|いた}くて。{受付|うけつけ}はここでいいですか。"
+      },
+      {
+        "speaker": "sato",
+        "reading": "はい。はじめてですね。まずこのようしになまえとじゅうしょをかいてください。",
+        "script": "はい。{初|はじ}めてですね。まずこの{用紙|ようし}に{名前|なまえ}と{住所|じゅうしょ}を{書|か}いてください。"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "ねつもはかりますか。",
+        "script": "{熱|ねつ}も{測|はか}りますか。"
+      },
+      {
+        "speaker": "sato",
+        "reading": "ねつはさっきいりぐちではかりましたね。けっかはここにでています。",
+        "script": "{熱|ねつ}はさっき{入口|いりぐち}で{測|はか}りましたね。{結果|けっか}はここに{出|で}ています。"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "あ、そうでした。しんさつのまえにおかいけいもすませますか。",
+        "script": "あ、そうでした。{診察|しんさつ}の{前|まえ}にお{会計|かいけい}も{済|す}ませますか。"
+      },
+      {
+        "speaker": "sato",
+        "reading": "いいえ、おかいけいはしんさつのあとです。ほけんしょうもおねがいします。",
+        "script": "いいえ、お{会計|かいけい}は{診察|しんさつ}の{後|あと}です。{保険証|ほけんしょう}もお{願|ねが}いします。"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "はい。くすりはしんさつのあとにもらえますか。",
+        "script": "はい。{薬|くすり}は{診察|しんさつ}の{後|あと}にもらえますか。"
+      },
+      {
+        "speaker": "sato",
+        "reading": "くすりがでるかどうかはいしゃがきめます。いまはようしをかいて、ほけんしょうをだしてください。",
+        "script": "{薬|くすり}が{出|で}るかどうかは{医者|いしゃ}が{決|き}めます。{今|いま}は{用紙|ようし}を{書|か}いて、{保険証|ほけんしょう}を{出|だ}してください。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T01:37:15.756Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-lt-003",
+    "exam": "n2",
+    "type": "listening_task",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 3,
+    "prompt": "{女|おんな}の{人|ひと}はこのあと、まず{何|なに}をしますか。",
+    "choices": [
+      {
+        "text": "プリンターに紙を入れます。"
+      },
+      {
+        "text": "宿題の写真を選びます。"
+      },
+      {
+        "text": "新しいインクを買いに行きます。"
+      },
+      {
+        "text": "プリンターの電源を切ります。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Apa yang pertama-tama akan dilakukan perempuan setelah ini?",
+    "explanation": "Masalahnya kertas habis dan perempuan mengambil bagian mengisinya. Kalimat penutup 今紙を入れて mengunci tindakan yang segera dilakukan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "宿題の写真を選びます artinya memilih foto untuk tugas, padahal 写真はもう選んだよ berarti anak laki-laki sudah memilihnya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "新しいインクを買いに行きます artinya pergi membeli tinta baru, tapi 前に買ったのが残っている berarti tinta lama masih ada."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "プリンターの電源を切ります artinya mematikan printer, sedangkan 切らなくていいよ menolak usul itu karena mesin akan langsung dipakai."
+      }
+    ],
+    "evidence": "補充は私がする dan 今紙を入れて、試しに一枚印刷する sama-sama menunjuk pengisian kertas oleh perempuan.",
+    "tags": [
+      "mendengar",
+      "tindakan",
+      "teknologi"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "sota",
+        "reading": "ねえ、しゅくだいのしゃしんをいんさつしたいんだけど、プリンターがうごかないよ。",
+        "script": "ねえ、{宿題|しゅくだい}の{写真|しゃしん}を{印刷|いんさつ}したいんだけど、プリンターが{動|うご}かないよ。"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "でんげんははいっている？",
+        "script": "{電源|でんげん}は{入|はい}っている？"
+      },
+      {
+        "speaker": "sota",
+        "reading": "うん。スマホからおくったのに、かみがでてこないんだ。",
+        "script": "うん。スマホから{送|おく}ったのに、{紙|かみ}が{出|で}てこないんだ。"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "あ、かみがきれているみたい。ほじゅうはわたしがするから、しゅくだいのしゃしんをえらんでおいて。",
+        "script": "あ、{紙|かみ}が{切|き}れているみたい。{補充|ほじゅう}は{私|わたし}がするから、{宿題|しゅくだい}の{写真|しゃしん}を{選|えら}んでおいて。"
+      },
+      {
+        "speaker": "sota",
+        "reading": "しゃしんはもうえらんだよ。あたらしいインクもかってくる？",
+        "script": "{写真|しゃしん}はもう{選|えら}んだよ。{新|あたら}しいインクも{買|か}って{来|く}る？"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "インクはまえにかったのがのこっているから、だいじょうぶ。そのふるいかみ、すてないで。うらをメモにつかうから。",
+        "script": "インクは{前|まえ}に{買|か}ったのが{残|のこ}っているから、{大丈夫|だいじょうぶ}。その{古|ふる}い{紙|かみ}、{捨|す}てないで。{裏|うら}をメモに{使|つか}うから。"
+      },
+      {
+        "speaker": "sota",
+        "reading": "わかった。じゃ、でんげんをきっておこうか。",
+        "script": "わかった。じゃ、{電源|でんげん}を{切|き}っておこうか。"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "きらなくていいよ。いまかみをいれて、ためしにいちまいいんさつするから。",
+        "script": "{切|き}らなくていいよ。{今|いま}{紙|かみ}を{入|い}れて、{試|ため}しに{一枚|いちまい}{印刷|いんさつ}するから。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T01:37:15.756Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-lsp-001",
+    "exam": "n2",
+    "type": "listening_specific",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 4,
+    "prompt": "{会社員|かいしゃいん}は{昨日|きのう}のクラスをどうして{休|やす}みましたか。",
+    "choices": [
+      {
+        "text": "熱が出たから"
+      },
+      {
+        "text": "電車が遅れたから"
+      },
+      {
+        "text": "急な仕事があったから"
+      },
+      {
+        "text": "同僚の車を待ったから"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Mengapa karyawan itu tidak hadir di kelas kemarin?",
+    "explanation": "Badannya sehat, jadi dugaan guru tentang sakit langsung gugur. Dia akhirnya bekerja sampai pukul sepuluh malam karena ada pekerjaan mendadak.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "熱が出たから artinya karena demam, padahal 私は元気でした menegaskan bahwa badannya sehat."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "電車が遅れたから artinya karena kereta terlambat, sedangkan keterlambatan kereta tidak disebut dan pulangnya justru diantar rekan kerja."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "同僚の車を待ったから artinya karena menunggu mobil rekan kerja, tapi mobil itu dipakai untuk pulang setelah pekerjaan selesai."
+      }
+    ],
+    "evidence": "会社で急な仕事が入って adalah alasan langsung yang diberikan setelah guru bertanya tentang keadaannya.",
+    "tags": [
+      "mendengar",
+      "alasan",
+      "kampus"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "raka",
+        "reading": "せんせい、きのうはれんらくしないで、すみませんでした。",
+        "script": "{先生|せんせい}、{昨日|きのう}は{連絡|れんらく}しないで、すみませんでした。"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "いいえ、だいじょうぶですよ。ぐあいでもわるかったんですか。",
+        "script": "いいえ、{大丈夫|だいじょうぶ}ですよ。{具合|ぐあい}でも{悪|わる}かったんですか。"
+      },
+      {
+        "speaker": "raka",
+        "reading": "わたしはげんきでした。かいしゃできゅうなしごとがはいって、おわったのはよるのじゅうじでした。",
+        "script": "{私|わたし}は{元気|げんき}でした。{会社|かいしゃ}で{急|きゅう}な{仕事|しごと}が{入|はい}って、{終|お}わったのは{夜|よる}の{十時|じゅうじ}でした。"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "そうでしたか。ざんぎょうはたいへんでしたね。かえりはおくってもらえばよかったのに。",
+        "script": "そうでしたか。{残業|ざんぎょう}は{大変|たいへん}でしたね。{帰|かえ}りは{送|おく}ってもらえばよかったのに。"
+      },
+      {
+        "speaker": "raka",
+        "reading": "どうりょうのくるまでかえりました。らいしゅうはおくれずにこられます。",
+        "script": "{同僚|どうりょう}の{車|くるま}で{帰|かえ}りました。{来週|らいしゅう}は{遅|おく}れずに{来|こ}られます。"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "わかりました。きのうのしりょうをわたしますね。",
+        "script": "わかりました。{昨日|きのう}の{資料|しりょう}を{渡|わた}しますね。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T01:37:15.756Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-lsp-002",
+    "exam": "n2",
+    "type": "listening_specific",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 5,
+    "prompt": "{二人|ふたり}は{何時|なんじ}に{家|いえ}を{出|で}ますか。",
+    "choices": [
+      {
+        "text": "八時です。"
+      },
+      {
+        "text": "八時半です。"
+      },
+      {
+        "text": "九時です。"
+      },
+      {
+        "text": "九時半です。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Pukul berapa mereka berdua akan keluar rumah?",
+    "explanation": "Keputusan akhirnya ada pada 八時に家を出て. Pukul delapan lewat tiga puluh adalah jam buka toko bunga, sedangkan dua waktu lainnya berkaitan dengan kereta dan kedatangan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "八時半 artinya pukul 08.30, tetapi itu jam buka toko bunga dan usul awal sebelum rencana dimajukan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "九時 artinya pukul 09.00, sedangkan itu waktu kereta yang akan mereka naiki, bukan waktu keluar rumah."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "九時半 artinya pukul 09.30, padahal itu perkiraan waktu tiba di tempat pameran."
+      }
+    ],
+    "evidence": "じゃ、八時に家を出て、ゆっくり選ぼう mengubah usul semula dan disetujui pada giliran terakhir.",
+    "tags": [
+      "mendengar",
+      "waktu",
+      "hobi"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "nenek",
+        "reading": "らいしゅうのしゃしんてん、なんじのでんしゃにしようか。",
+        "script": "{来週|らいしゅう}の{写真展|しゃしんてん}、{何時|なんじ}の{電車|でんしゃ}にしようか。"
+      },
+      {
+        "speaker": "kakek",
+        "reading": "かいじょうはじゅうじからだね。くじのでんしゃならじゅうぶんだよ。",
+        "script": "{会場|かいじょう}は{十時|じゅうじ}からだね。{九時|くじ}の{電車|でんしゃ}なら{十分|じゅうぶん}だよ。"
+      },
+      {
+        "speaker": "nenek",
+        "reading": "でも、えきまであるいてにじゅっぷんかかるわ。はちじはんにでないと。",
+        "script": "でも、{駅|えき}まで{歩|ある}いて{二十分|にじゅっぷん}かかるわ。{八時半|はちじはん}に{出|で}ないと。"
+      },
+      {
+        "speaker": "kakek",
+        "reading": "くじのでんしゃだとかいじょうにつくのはくじはんか。すこしはやいな。",
+        "script": "{九時|くじ}の{電車|でんしゃ}だと{会場|かいじょう}に{着|つ}くのは{九時半|くじはん}か。{少|すこ}し{早|はや}いな。"
+      },
+      {
+        "speaker": "nenek",
+        "reading": "とちゅうのはなやによりたいの。ゆうじんのしゃしんがでているから、はなをもっていきたいわ。",
+        "script": "{途中|とちゅう}の{花屋|はなや}に{寄|よ}りたいの。{友人|ゆうじん}の{写真|しゃしん}が{出|で}ているから、{花|はな}を{持|も}って{行|い}きたいわ。"
+      },
+      {
+        "speaker": "kakek",
+        "reading": "そうか。はなやははちじはんからあくね。じゃ、はちじにいえをでて、ゆっくりえらぼう。",
+        "script": "そうか。{花屋|はなや}は{八時半|はちじはん}から{開|あ}くね。じゃ、{八時|はちじ}に{家|いえ}を{出|で}て、ゆっくり{選|えら}ぼう。"
+      },
+      {
+        "speaker": "nenek",
+        "reading": "ええ、そのじかんならあんしんね。",
+        "script": "ええ、その{時間|じかん}なら{安心|あんしん}ね。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T01:37:15.756Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-lsp-003",
+    "exam": "n2",
+    "type": "listening_specific",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 6,
+    "prompt": "{利用者|りようしゃ}はどうやって{本|ほん}を{返|かえ}しますか。",
+    "choices": [
+      {
+        "text": "隣の図書館へ持って行きます。"
+      },
+      {
+        "text": "明日、窓口で返します。"
+      },
+      {
+        "text": "郵送で返します。"
+      },
+      {
+        "text": "入口の返却ボックスに入れます。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Bagaimana pengguna itu akan mengembalikan bukunya?",
+    "explanation": "Buku dari perpustakaan lain dalam kota boleh dikembalikan di sini dan kotak pengembalian masih bisa dipakai. Syarat ke loket besok hanya berlaku untuk CD, sedangkan dia hanya membawa buku.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "隣の図書館へ持って行きます artinya membawanya ke perpustakaan sebelah, padahal どこでも返せます membolehkan pengembalian di perpustakaan mana pun dalam kota."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "明日、窓口で返します artinya mengembalikannya di loket besok, tetapi aturan itu untuk CD dan この本だけです memastikan dia hanya membawa buku."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "郵送で返します artinya mengembalikan lewat pos, sedangkan cara itu tidak pernah dibahas dan kotak pengembalian justru dinyatakan dapat digunakan."
+      }
+    ],
+    "evidence": "では、ボックスで大丈夫ですよ adalah persetujuan akhir setelah diketahui bahwa barangnya hanya buku.",
+    "tags": [
+      "mendengar",
+      "cara",
+      "perpustakaan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "raka",
+        "reading": "このほん、きょうがへんきゃくびなんですが、としょかんはもうしまっていますね。",
+        "script": "この{本|ほん}、{今日|きょう}が{返却|へんきゃく}{日|び}なんですが、{図書館|としょかん}はもう{閉|し}まっていますね。"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "いりぐちのよこにあるへんきゃくボックスはつかえますよ。",
+        "script": "{入口|いりぐち}の{横|よこ}にある{返却|へんきゃく}ボックスは{使|つか}えますよ。"
+      },
+      {
+        "speaker": "raka",
+        "reading": "でも、このほんはとなりのとしょかんからかりたんです。ここにかえしてもいいでしょうか。",
+        "script": "でも、この{本|ほん}は{隣|となり}の{図書館|としょかん}から{借|か}りたんです。ここに{返|かえ}してもいいでしょうか。"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "はい、おなじしのとしょかんなら、どこでもかえせます。ただ、CDはボックスにいれるとこわれるので、あしたまどぐちへもっていってください。",
+        "script": "はい、{同|おな}じ{市|し}の{図書館|としょかん}なら、どこでも{返|かえ}せます。ただ、CDはボックスに{入|い}れると{壊|こわ}れるので、{明日|あした}{窓口|まどぐち}へ{持|も}って{行|い}ってください。"
+      },
+      {
+        "speaker": "raka",
+        "reading": "CDはかりていません。このほんだけです。",
+        "script": "CDは{借|か}りていません。この{本|ほん}だけです。"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "では、ボックスでだいじょうぶですよ。",
+        "script": "では、ボックスで{大丈夫|だいじょうぶ}ですよ。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T01:37:15.756Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-lg-001",
+    "exam": "n2",
+    "type": "listening_gist",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 7,
+    "prompt": "{話|はなし}の{目的|もくてき}は{何|なん}ですか。",
+    "choices": [
+      {
+        "text": "通勤時間を減らす方法を社員に教えるため"
+      },
+      {
+        "text": "社員に週一日の休みを知らせるため"
+      },
+      {
+        "text": "家で働く制度を説明し、意見を聞くため"
+      },
+      {
+        "text": "会議の日に会社へ来るよう命じるため"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Apa tujuan pembicaraan ini?",
+    "explanation": "Alurnya mengenalkan sistem kerja dari rumah, lalu meminta pendapat sebelum aturan rinci dibuat. Kalimat 意見を聞いてから、詳しい決まりを作ります memperkuat tujuan itu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "通勤時間を減らす方法を社員に教えるため artinya mengajari karyawan cara mengurangi waktu perjalanan, padahal itu manfaat sistemnya dan bukan tujuan pembicaraan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "社員に週一日の休みを知らせるため artinya memberi tahu karyawan tentang libur satu hari seminggu, sedangkan satu hari itu dipakai untuk bekerja dari rumah."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "会議の日に会社へ来るよう命じるため artinya memerintahkan karyawan datang saat ada rapat, tetapi itu hanya satu syarat di tengah penjelasan."
+      }
+    ],
+    "evidence": "不安な点や希望があれば、今週までに担当の者へ伝えてください menegaskan bahwa masukan karyawan ikut diminta.",
+    "tags": [
+      "mendengar",
+      "tujuan",
+      "kerja"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "ren",
+        "reading": "らいげつからさんかげつかん、しゅうにいちにちだけいえでしごとができるせいどをためします。つうきんのじかんをへらし、しごとをつづけやすくするのがねらいです。ただし、きゃくとのかいぎがあるひはかいしゃにきてください。せいどをはじめるまえに、ふあんなてんやきぼうがあれば、こんしゅうまでにたんとうのものへつたえてください。みんなのいけんをきいてから、くわしいきまりをつくります。",
+        "script": "{来月|らいげつ}から{三ヶ月|さんかげつ}{間|かん}、{週|しゅう}に{一日|いちにち}だけ{家|いえ}で{仕事|しごと}ができる{制度|せいど}を{試|ため}します。{通勤|つうきん}の{時間|じかん}を{減|へ}らし、{仕事|しごと}を{続|つづ}けやすくするのが{狙|ねら}いです。ただし、{客|きゃく}との{会議|かいぎ}がある{日|ひ}は{会社|かいしゃ}に{来|き}てください。{制度|せいど}を{始|はじ}める{前|まえ}に、{不安|ふあん}な{点|てん}や{希望|きぼう}があれば、{今週|こんしゅう}までに{担当|たんとう}の{者|もの}へ{伝|つた}えてください。みんなの{意見|いけん}を{聞|き}いてから、{詳|くわ}しい{決|き}まりを{作|つく}ります。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T01:37:15.756Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-lg-002",
+    "exam": "n2",
+    "type": "listening_gist",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 8,
+    "prompt": "この{話|はなし}で{一番|いちばん}{伝|つた}えたいことは{何|なん}ですか。",
+    "choices": [
+      {
+        "text": "駅前で自転車を使うことを禁止するという知らせ"
+      },
+      {
+        "text": "安全のため、利用者に決まった手続きを求める知らせ"
+      },
+      {
+        "text": "新しい自転車置き場の場所を利用者に選んでもらう知らせ"
+      },
+      {
+        "text": "歩道を広げて、歩行者も自転車も通りやすくする知らせ"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Apa inti yang paling ingin disampaikan dalam pembicaraan ini?",
+    "explanation": "Kota menambah tempat parkir, tetapi jumlahnya terbatas sehingga pengguna harus mendaftar dan mengambil tanda penggunaan. Jadi pusatnya adalah prosedur demi keamanan, bukan pelarangan sepeda.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "禁止するという知らせ artinya pengumuman pelarangan, padahal 置き場を一つ増やします berarti kota justru menambah tempat parkir."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "場所を利用者に選んでもらう知らせ artinya pengumuman yang meminta pengguna memilih lokasi, sedangkan pendengar diminta mengajukan pendaftaran, bukan memilih lokasi."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "歩道を広げる知らせ artinya pengumuman pelebaran trotoar, tetapi yang bertambah adalah tempat parkir dan trotoar hanya disebut sebagai lokasi sepeda yang mengganggu."
+      }
+    ],
+    "evidence": "毎日使う人は市の窓口で申し込み、利用票を受け取ってください adalah tindakan utama yang diminta kepada pendengar.",
+    "tags": [
+      "mendengar",
+      "inti",
+      "sepeda"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "narator",
+        "reading": "えきまえのじてんしゃおきばについておしらせします。りようしゃがふえ、ほどうにまでじてんしゃがおかれるようになりました。あるくひとのあんぜんをまもるため、らいげつからおきばをひとつふやしますが、かずにかぎりがあります。まいにちつかうひとはしのまどぐちでもうしこみ、りようひょうをうけとってください。らいげつからはりようひょうのないじてんしゃをべつのばしょへうつします。みなさんにただしくもうしこんでいただき、あんぜんにえきをりようできるようにしたいとかんがえています。",
+        "script": "{駅前|えきまえ}の{自転車|じてんしゃ}{置|お}き{場|ば}についてお{知|し}らせします。{利用者|りようしゃ}が{増|ふ}え、{歩道|ほどう}にまで{自転車|じてんしゃ}が{置|お}かれるようになりました。{歩|ある}く{人|ひと}の{安全|あんぜん}を{守|まも}るため、{来月|らいげつ}から{置|お}き{場|ば}を{一|ひと}つ{増|ふ}やしますが、{数|かず}に{限|かぎ}りがあります。{毎日|まいにち}{使|つか}う{人|ひと}は{市|し}の{窓口|まどぐち}で{申|もう}し{込|こ}み、{利用票|りようひょう}を{受|う}け{取|と}ってください。{来月|らいげつ}からは{利用票|りようひょう}のない{自転車|じてんしゃ}を{別|べつ}の{場所|ばしょ}へ{移|うつ}します。{皆|みな}さんに{正|ただ}しく{申|もう}し{込|こ}んでいただき、{安全|あんぜん}に{駅|えき}を{利用|りよう}できるようにしたいと{考|かんが}えています。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T01:37:15.756Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-lg-003",
+    "exam": "n2",
+    "type": "listening_gist",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 9,
+    "prompt": "{男|おとこ}の{生徒|せいと}が{一番|いちばん}{言|い}いたいことは{何|なん}ですか。",
+    "choices": [
+      {
+        "text": "発表に必要な分担を決め、自由に調べる時間も残したい"
+      },
+      {
+        "text": "発表の分担をなくし、各自で好きなテーマを調べたい"
+      },
+      {
+        "text": "先生に相談して、資料集めの方法を変えてもらいたい"
+      },
+      {
+        "text": "発表の日を延ばして、全員でもう一度資料を集めたい"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Apa hal yang paling ingin disampaikan murid laki-laki itu?",
+    "explanation": "Dia mengakui asyiknya meneliti secara bebas, tetapi tetap ingin peran yang dibutuhkan diputuskan lebih dulu. Gagasan utamanya adalah menjaga kebebasan sekaligus membuat presentasi tetap menyatu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "分担をなくし artinya menghapus pembagian tugas, sedangkan 役割は先に決め直したい justru meminta pembagian itu diperbaiki."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "資料集めの方法を変えてもらいたい artinya ingin guru mengubah cara mengumpulkan bahan, padahal bahan sudah terkumpul dan yang dibahas adalah pembagian peran."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "発表の日を延ばして artinya menunda hari presentasi, tetapi penundaan tidak dibahas dan dia berencana berbicara dengan kelompoknya besok."
+      }
+    ],
+    "evidence": "自由に調べる時間も残しつつ、発表に必要な役割は先に決め直したい memuat dua hal yang ingin diseimbangkan.",
+    "tags": [
+      "mendengar",
+      "inti",
+      "sekolah"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "draft",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "yamada",
+        "reading": "らいしゅうのけんきゅうはっぴょうのじゅんびはすすんでいますか。",
+        "script": "{来週|らいしゅう}の{研究発表|けんきゅうはっぴょう}の{準備|じゅんび}は{進|すす}んでいますか。"
+      },
+      {
+        "speaker": "sota",
+        "reading": "はい、しりょうはあつまりました。ただ、みんながおなじぶぶんばかりしらべていて。",
+        "script": "はい、{資料|しりょう}は{集|あつ}まりました。ただ、みんなが{同|おな}じ{部分|ぶぶん}ばかり{調|しら}べていて。"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "ぶんたんはきめていないんですか。",
+        "script": "{分担|ぶんたん}は{決|き}めていないんですか。"
+      },
+      {
+        "speaker": "sota",
+        "reading": "さいしょにきめたんですが、きょうみのあるテーマをしらべたいというひとがおおくて。それぞれがすきなようにやるほうがたのしいのはわかります。",
+        "script": "{最初|さいしょ}に{決|き}めたんですが、{興味|きょうみ}のあるテーマを{調|しら}べたいと{言|い}う{人|ひと}が{多|おお}くて。それぞれが{好|す}きなようにやるほうが{楽|たの}しいのは{分|わ}かります。"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "でも、はっぴょうぜんたいがまとまらないとこまりますね。",
+        "script": "でも、{発表|はっぴょう}{全体|ぜんたい}がまとまらないと{困|こま}りますね。"
+      },
+      {
+        "speaker": "sota",
+        "reading": "ええ。だから、じゆうにしらべるじかんものこしつつ、はっぴょうにひつようなやくわりはさきにきめなおしたいんです。あした、みんなとはなしあいます。",
+        "script": "ええ。だから、{自由|じゆう}に{調|しら}べる{時間|じかん}も{残|のこ}しつつ、{発表|はっぴょう}に{必要|ひつよう}な{役割|やくわり}は{先|さき}に{決|き}め{直|なお}したいんです。{明日|あした}、みんなと{話|はな}し{合|あ}います。"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "いいですね。たのしさとぜんたいのながれをかんがえることがたいせつです。",
+        "script": "いいですね。{楽|たの}しさと{全体|ぜんたい}の{流|なが}れを{考|かんが}えることが{大切|たいせつ}です。"
+      }
+    ],
+    "review": {
+      "checkedAt": "2026-12-27T01:37:15.756Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  }
+]

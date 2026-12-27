@@ -1,0 +1,525 @@
+[
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-kafe-akhir-pekan",
+    "exam": "n2",
+    "title": "週末の手伝い",
+    "text": "大学の近くにある喫茶店を、友人と週末に手伝っている。店主の佐藤さんは、腰を痛めてから、昼時だけでも若い人に手伝ってほしいと相談してきた。私は店に入って三日目に、コーヒーを入れる機械の使い方を一度説明してもらった( 1 )＿＿＿、ボタンが多くてすぐには覚えられず、閉店後にもう一度教えてもらった。来週の土曜日に何時から手伝えるかは、ゼミの発表が何時に終わるか( 2 )＿＿＿、店に入る時間を変えたいと思っている。初めは、素人が店に入ることで佐藤さんに余計な気を使わせるのではないかと心配した。しかし、佐藤さんは私たちを負担に感じる( 3 )＿＿＿、「若い人と話すのが楽しい」と言って、毎回帰りにお茶を出してくれる。おかげで、手伝う日が楽しみになった。",
+    "translation": "Saya dan seorang teman membantu sebuah kafe di dekat kampus pada akhir pekan. Setelah pinggangnya sakit, pemilik kafe, Sato, meminta bantuan orang muda meski hanya pada jam makan siang. Pada hari ketiga saya di kafe, saya menerima satu kali penjelasan tentang cara menggunakan mesin kopi ( 1 )＿＿＿. Ada banyak tombol sehingga saya tidak langsung dapat mengingatnya dan meminta diajari sekali lagi setelah kafe tutup. Pukul berapa saya dapat mulai membantu Sabtu depan akan berubah ( 2 )＿＿＿ pukul berapa presentasi seminar selesai, jadi saya ingin mengubah waktu masuk kafe. Awalnya saya khawatir kehadiran orang awam di kafe akan membuat Sato harus terlalu berhati-hati kepada kami. Namun, mengenai kemungkinan Sato merasa kami beban ( 3 )＿＿＿, ia justru berkata, 'Senang bisa berbicara dengan orang muda,' dan setiap kali menyajikan teh kepada kami sebelum pulang. Berkat itu, saya menantikan hari saya membantu.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T02:31:26.593Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-gt-001",
+    "exam": "n2",
+    "type": "grammar_in_text",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "stimulusId": "n2-stim-kafe-akhir-pekan",
+    "order": 1,
+    "prompt": "私は店に入って三日目に、コーヒーを入れる機械の使い方を一度説明してもらった( 1 )＿＿＿、ボタンが多くてすぐには覚えられず、閉店後にもう一度教えてもらった。",
+    "choices": [
+      {
+        "text": "以上は"
+      },
+      {
+        "text": "あげく"
+      },
+      {
+        "text": "ものの"
+      },
+      {
+        "text": "ばかりに"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Pada hari ketiga saya di kafe, saya menerima satu kali penjelasan tentang cara menggunakan mesin kopi ( 1 )＿＿＿. Ada banyak tombol sehingga saya tidak langsung dapat mengingatnya dan meminta diajari sekali lagi setelah kafe tutup.",
+    "explanation": "Perhatikan 一度 dan kegagalan mengingat setelah penjelasan itu. ものの berarti meskipun, jadi penjelasan yang sudah diterima ternyata belum membuat penulis langsung bisa.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "以上は berarti karena sudah melakukan sesuatu dan biasanya diikuti keharusan atau tekad, sedangkan kalimat ini berisi kegagalan mengingat setelah satu penjelasan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "あげく berarti setelah melalui proses panjang dengan hasil buruk, sedangkan di sini baru ada satu kali penjelasan sebelum penulis meminta diajari lagi."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "ばかりに berarti hanya karena suatu sebab yang disesali, padahal menerima penjelasan bukan penyebab banyaknya tombol sulit diingat."
+      }
+    ],
+    "evidence": "一度説明してもらった bertentangan dengan すぐには覚えられず dan もう一度教えてもらった, sehingga hubungan yang tepat adalah ものの.",
+    "tags": [
+      "tata-bahasa",
+      "ものの",
+      "pertentangan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:31:26.593Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-gt-002",
+    "exam": "n2",
+    "type": "grammar_in_text",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "stimulusId": "n2-stim-kafe-akhir-pekan",
+    "order": 2,
+    "prompt": "来週の土曜日に何時から手伝えるかは、ゼミの発表が何時に終わるか( 2 )＿＿＿、店に入る時間を変えたいと思っている。",
+    "choices": [
+      {
+        "text": "次第で"
+      },
+      {
+        "text": "に伴って"
+      },
+      {
+        "text": "ものの"
+      },
+      {
+        "text": "どころか"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Pukul berapa saya dapat mulai membantu Sabtu depan akan berubah ( 2 )＿＿＿ pukul berapa presentasi seminar selesai, jadi saya ingin mengubah waktu masuk kafe.",
+    "explanation": "Waktu datang ke kafe mengikuti selesainya presentasi. 次第で berarti tergantung pada, jadi jam masuk baru dapat ditentukan setelah waktu selesainya presentasi diketahui.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "に伴って berarti seiring dengan perubahan atau kejadian, sedangkan kalimat ini membicarakan waktu mulai yang ditentukan oleh selesainya presentasi."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ものの berarti meskipun, tetapi tidak ada pertentangan antara selesainya presentasi dan keinginan mengubah jam masuk kafe."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "どころか berarti jauh dari atau bukan saatnya, padahal selesainya presentasi justru menjadi dasar untuk menentukan jam masuk kafe."
+      }
+    ],
+    "evidence": "何時から手伝えるか bergantung pada ゼミの発表が何時に終わるか. Bentuk 次第で menghubungkan selesainya presentasi dengan perubahan waktu masuk kafe.",
+    "tags": [
+      "tata-bahasa",
+      "次第",
+      "ketergantungan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:31:26.593Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-gt-003",
+    "exam": "n2",
+    "type": "grammar_in_text",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "stimulusId": "n2-stim-kafe-akhir-pekan",
+    "order": 3,
+    "prompt": "しかし、佐藤さんは私たちを負担に感じる( 3 )＿＿＿、「若い人と話すのが楽しい」と言って、毎回帰りにお茶を出してくれる。",
+    "choices": [
+      {
+        "text": "ばかりに"
+      },
+      {
+        "text": "あげく"
+      },
+      {
+        "text": "に伴って"
+      },
+      {
+        "text": "どころか"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Namun, mengenai kemungkinan Sato merasa kami beban ( 3 )＿＿＿, ia justru berkata, 'Senang bisa berbicara dengan orang muda,' dan setiap kali menyajikan teh kepada kami sebelum pulang.",
+    "explanation": "Ucapan Sato justru menunjukkan bahwa ia senang, berlawanan dengan dugaan bahwa ia merasa terbebani. どころか dipakai untuk menolak dugaan itu dengan tegas.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ばかりに berarti hanya karena dan menunjukkan sebab yang disesali, padahal ucapan Sato menunjukkan kesenangan, bukan akibat buruk karena merasa terbebani."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "あげく berarti setelah proses panjang dengan hasil buruk, sedangkan kalimat ini menyangkal anggapan bahwa Sato merasa terbebani."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "に伴って berarti seiring dengan, padahal diperlukan penyangkalan terhadap dugaan sebelumnya, bukan dua perubahan yang berjalan bersama."
+      }
+    ],
+    "evidence": "負担に感じる dibantah oleh 若い人と話すのが楽しい dan kebiasaan memberi teh. どころか menunjukkan bahwa Sato sama sekali tidak merasa terbebani.",
+    "tags": [
+      "tata-bahasa",
+      "どころか",
+      "penyangkalan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:31:26.593Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-email-shiryou",
+    "exam": "n2",
+    "title": "資料の確認",
+    "text": "件名：印刷した資料の置き場所\n青木さんへ\n明日の研修で使う資料をコピーしたのですが、枚数を数える時間が取れず、そのまま会議室の机に置いてあります。私は午前中は外出するため、青木さんに不足の確認をお願いしたいのです。足りない分は、私が午後にコピーします。確認が終わったら、結果をメールで送ってください。会議室の鍵は受付で借りられます。資料は机の上の青い箱に入れてあります。箱の上に名前も大きく書いてあります。よろしくお願いします。\n石田",
+    "translation": "Perihal: tempat menyimpan bahan yang telah dicetak. Untuk Aoki. Saya sudah menyalin bahan untuk pelatihan besok, tetapi tidak sempat menghitung jumlahnya, jadi bahan itu masih diletakkan di meja ruang rapat. Karena saya akan keluar pada pagi hari, saya ingin meminta Aoki memeriksa apakah ada kekurangan. Saya akan menyalin bagian yang kurang pada siang hari. Setelah selesai memeriksa, tolong kirim hasilnya melalui email. Kunci ruang rapat dapat dipinjam di meja layanan. Bahan ada di dalam kotak biru di atas meja. Nama juga ditulis dengan tulisan besar di atas kotak. Terima kasih. Ishida",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T02:31:26.593Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-rs-001",
+    "exam": "n2",
+    "type": "reading_short",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n2-stim-email-shiryou",
+    "order": 4,
+    "prompt": "石田さんが青木さんに頼みたいことは何ですか。",
+    "choices": [
+      {
+        "text": "資料の枚数を数えてから、会議室の鍵を返してほしい。"
+      },
+      {
+        "text": "資料が足りるか確かめて、その結果を知らせてほしい。"
+      },
+      {
+        "text": "足りない資料を午後にコピーしてほしい。"
+      },
+      {
+        "text": "外出する前に、資料を青い箱から出してほしい。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Apa yang ingin diminta Ishida kepada Aoki?",
+    "explanation": "Yang diminta bukan menyalin, melainkan memeriksa jumlah lalu mengabari hasilnya. Bagian 足りない分は、私が menegaskan bahwa Ishida sendiri yang akan menyalin kekurangannya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "資料の枚数を数える memang berkaitan dengan pemeriksaan, tetapi 鍵を返す berarti mengembalikan kunci dan tidak pernah diminta, sedangkan hasilnya harus dikirim lewat email."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "午後にコピーしてほしい berarti meminta Aoki menyalin pada siang hari, padahal 私が午後にコピーします menunjukkan bahwa Ishida yang akan melakukannya."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "青い箱から出す berarti mengeluarkan bahan dari kotak biru, sedangkan kotak itu hanya keterangan tempat dan Ishida tidak meminta bahan dikeluarkan sebelum ia pergi."
+      }
+    ],
+    "evidence": "不足の確認をお願いしたい dan 結果をメールで送ってください adalah dua bagian permintaan. 足りない分は、私が午後にコピーします membagi tugas penyalinan kepada Ishida.",
+    "tags": [
+      "membaca",
+      "email-kantor",
+      "permintaan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:31:26.593Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-memo-tetangga",
+    "exam": "n2",
+    "title": "工事のおわび",
+    "text": "中村さんへ\n昨夜は、うちの工事の音でご迷惑をおかけしました。壁の修理は今日で終わる予定でしたが、材料が届かず、あと二日ほどかかるそうです。作業は午後五時までに終わらせるよう、修理の人にお願いしました。毎日、音がする時間を必ずお知らせします。中村さんが夜に働く日は、昼間の音が気になるでしょうから、よければ工事の間、うちの二階の部屋を使ってください。静かですし、休むこともできます。使う日の前に声をかけてもらえれば、鍵をお渡しします。\n高橋",
+    "translation": "Untuk Nakamura. Maaf atas gangguan suara pekerjaan di rumah kami semalam. Perbaikan dinding seharusnya selesai hari ini, tetapi bahannya belum tiba dan pekerjaan katanya masih memerlukan sekitar dua hari. Saya sudah meminta tukang menyelesaikan pekerjaan paling lambat pukul lima sore. Setiap hari saya akan memberi tahu Anda waktu munculnya suara. Pada hari Nakamura bekerja malam, suara pada siang hari mungkin mengganggu. Jika berkenan, selama pekerjaan berlangsung, silakan gunakan kamar lantai dua di rumah kami. Kamarnya tenang dan bisa dipakai beristirahat. Beri tahu saya sehari sebelum memakainya agar saya dapat menyerahkan kuncinya. Takahashi",
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T02:31:26.593Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-rs-002",
+    "exam": "n2",
+    "type": "reading_short",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n2-stim-memo-tetangga",
+    "order": 5,
+    "prompt": "高橋さんは中村さんに何を申し出ていますか。",
+    "choices": [
+      {
+        "text": "工事の材料を自分の家に届けてほしいと頼んでいる。"
+      },
+      {
+        "text": "夜に働く日には、工事を五時まで休んでほしいと頼んでいる。"
+      },
+      {
+        "text": "壁の修理が終わるまで、二階の部屋を貸してほしいと頼んでいる。"
+      },
+      {
+        "text": "工事の間、自分の家の静かな部屋で休めるようにしている。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Apa yang ditawarkan Takahashi kepada Nakamura?",
+    "explanation": "Kabar harian soal waktu suara bukan tawaran utamanya. Setelah よければ, Takahashi mempersilakan Nakamura memakai kamar lantai dua di rumahnya agar bisa beristirahat dengan tenang selama ada pekerjaan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "自分の家に届けてほしい berarti meminta bahan diantar ke rumahnya, sedangkan memo hanya mengabarkan keterlambatan bahan tanpa meminta bantuan pengiriman."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "工事を五時まで休む berarti menghentikan pekerjaan sampai pukul lima, padahal yang dijanjikan adalah pekerjaan selesai paling lambat pukul lima."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "部屋を貸してほしい berarti meminta Nakamura meminjamkan kamar, padahal うちの二階の部屋 menunjukkan bahwa Takahashi yang menawarkan kamarnya."
+      }
+    ],
+    "evidence": "うちの二階の部屋を使ってください menunjukkan kamar milik Takahashi yang ditawarkan. 静かですし、休むこともできます menjelaskan manfaat kamar itu selama pekerjaan berlangsung.",
+    "tags": [
+      "membaca",
+      "memo-tetangga",
+      "tawaran"
+    ],
+    "difficulty": 4,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:31:26.593Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-esai-masakan",
+    "exam": "n2",
+    "title": "写真とメモ",
+    "text": "私は料理をするとき、必ず携帯電話で写真を撮る友人がいる。見た目を残すことも楽しいが、私は味や匂いまで記録したいので、食後に短いメモを書くようにしている。初めて作った料理では、塩を入れすぎたことや、火を止める時間まで書いておく。後で読み返せば、次に何を直すべきかが分かるからだ。写真は完成した形をよく伝えてくれるが、失敗の原因までは教えてくれない。上手になるためには、見えるものだけでなく、自分で考えたことを残すことが大切だと思う。",
+    "translation": "Saya punya teman yang selalu memotret dengan ponselnya saat memasak. Menyimpan tampilan masakan memang menyenangkan, tetapi saya ingin mencatat rasa dan aromanya juga, jadi saya menulis catatan pendek setelah makan. Untuk masakan yang baru pertama kali dibuat, saya menulis hal seperti kelebihan garam dan waktu mematikan api. Dengan membacanya kembali nanti, saya tahu apa yang harus diperbaiki pada kesempatan berikutnya. Foto menyampaikan bentuk masakan jadi dengan baik, tetapi tidak memberi tahu penyebab kegagalan. Untuk menjadi lebih mahir, menurut saya penting menyimpan hasil pemikiran sendiri, bukan hanya hal yang terlihat.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T02:31:26.593Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-rs-003",
+    "exam": "n2",
+    "type": "reading_short",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n2-stim-esai-masakan",
+    "order": 6,
+    "prompt": "筆者が料理のメモを書くのはなぜですか。",
+    "choices": [
+      {
+        "text": "次に作るときに失敗を直すための記録を残したいからです。"
+      },
+      {
+        "text": "写真では料理の見た目が分からないと考えているからです。"
+      },
+      {
+        "text": "味や匂いを友人にすぐ伝えたいと思っているからです。"
+      },
+      {
+        "text": "塩の量や火を止める時間を友人に聞くためです。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Mengapa penulis menulis catatan tentang masakan?",
+    "explanation": "Baca alasan setelah 後で読み返せば. Catatan itu membantu penulis mengetahui bagian yang perlu diperbaiki saat membuat masakan yang sama berikutnya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "見た目が分からない berarti tampilan tidak dapat diketahui, berlawanan dengan 写真は完成した形をよく伝えてくれる yang mengakui foto menyampaikan bentuk hasil masakan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "友人に伝えたい berarti ingin memberi tahu teman, sedangkan penulis membaca catatannya sendiri untuk perbaikan pada kesempatan berikutnya."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "友人に聞く berarti bertanya kepada teman, padahal takaran garam dan waktu mematikan api ditulis sendiri, bukan ditanyakan."
+      }
+    ],
+    "evidence": "後で読み返せば、次に何を直すべきかが分かる memberi alasan langsung. 失敗の原因までは教えてくれない menunjukkan kekurangan foto yang dilengkapi oleh catatan.",
+    "tags": [
+      "membaca",
+      "esai-hobi",
+      "alasan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:31:26.593Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-panduan-kelas",
+    "exam": "n2",
+    "title": "秋の一日教室",
+    "text": "みどり市民センター　秋の一日教室\n各教室とも、開始十五分前までに一階の受付を済ませてください。申し込みが不要な教室も、定員になり次第、締め切ります。料金は当日払いで、材料費も含みます。持ち物は各自で用意してください。\n①　親子で作る木の時計\n日曜日　十時から十二時。料金は一組二千五百円、定員は八組です。三日前までに申し込んでください。小学生と保護者の一組で参加してください。材料は用意していますが、エプロンは持参してください。\n②　はじめての写真散歩\n土曜日　九時から十二時。料金は一人千五百円、定員は十五人です。申し込みは不要で、当日も受け付けます。カメラかスマートフォンを持参してください。初心者も参加できます。歩きやすい服を着てください。\n③　夜のやさしい体操\n水曜日　十八時三十分から十九時三十分。料金は一人千円、定員は二十人です。申し込みは不要で、当日も受け付けます。運動の経験は問いません。動きやすい服と飲み物を持参してください。床に敷くマットは無料で貸し出します。\n④　そば打ちに挑戦\n日曜日　十四時から十六時。料金は一人二千円、定員は十人です。三日前までに申し込んでください。高校生以上が参加できます。\n⑤　防災ごはんを作ろう\n土曜日　十三時三十分から十五時三十分。料金は一人千二百円、定員は十二人です。申し込みは不要で、当日も受け付けます。包丁や火を使いますので、中学生は保護者と参加してください。高校生以上は一人で参加できます。材料と容器は用意しています。\n⑥　家の修理相談会\n日曜日　十時から十二時。料金は無料で、申し込みも不要です。相談は一人二十分までです。実際の修理は行いません。\n中止の場合は、当日朝七時に電話でお知らせします。参加を取りやめるときは、分かったら早めに受付へ連絡してください。問い合わせは、午前九時から午後五時まで受け付けています。",
+    "translation": "Pusat Warga Midori, kelas sehari musim gugur. Untuk semua kelas, selesaikan pendaftaran di meja layanan lantai satu paling lambat lima belas menit sebelum kegiatan dimulai. Kelas tanpa pendaftaran juga ditutup begitu kuota penuh. Biaya dibayar pada hari kegiatan dan sudah termasuk biaya bahan. Barang bawaan disiapkan sendiri.\n1. Membuat jam kayu bersama anak dan wali. Minggu pukul 10.00 sampai 12.00. Biaya 2.500 yen per pasangan dan kuota delapan pasangan. Daftarkan diri paling lambat tiga hari sebelumnya. Satu pasangan terdiri atas anak SD dan wali. Bahan disediakan, tetapi celemek harus dibawa.\n2. Jalan-jalan memotret untuk pemula. Sabtu pukul 9.00 sampai 12.00. Biaya 1.500 yen per orang dan kuota lima belas orang. Pendaftaran tidak diperlukan dan pendaftaran pada hari kegiatan juga dilayani. Bawa kamera atau ponsel pintar. Pemula dapat ikut. Kenakan pakaian yang nyaman untuk berjalan.\n3. Senam ringan malam hari. Rabu pukul 18.30 sampai 19.30. Biaya 1.000 yen per orang dan kuota dua puluh orang. Pendaftaran tidak diperlukan dan pendaftaran pada hari kegiatan juga dilayani. Pengalaman olahraga tidak dipersoalkan. Bawa pakaian yang nyaman untuk bergerak dan minuman. Matras untuk lantai dapat dipinjam gratis.\n4. Mencoba membuat soba. Minggu pukul 14.00 sampai 16.00. Biaya 2.000 yen per orang dan kuota sepuluh orang. Daftarkan diri paling lambat tiga hari sebelumnya. Pelajar SMA ke atas dapat ikut.\n5. Memasak untuk keadaan darurat. Sabtu pukul 13.30 sampai 15.30. Biaya 1.200 yen per orang dan kuota dua belas orang. Pendaftaran tidak diperlukan dan pendaftaran pada hari kegiatan juga dilayani. Karena menggunakan pisau dan api, pelajar SMP harus ikut bersama wali, sedangkan pelajar SMA ke atas boleh ikut sendiri. Bahan dan wadah disediakan.\n6. Konsultasi perbaikan rumah. Minggu pukul 10.00 sampai 12.00. Gratis dan tanpa pendaftaran. Konsultasi berlangsung paling lama dua puluh menit per orang. Tidak ada pekerjaan perbaikan yang dilakukan.\nJika kegiatan dibatalkan, pemberitahuan akan disampaikan melalui telepon pukul tujuh pagi pada hari kegiatan. Jika jadi membatalkan keikutsertaan, segera hubungi meja layanan. Pertanyaan dilayani pada pukul 9.00 sampai 17.00.",
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T02:31:26.593Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-ri-001",
+    "exam": "n2",
+    "type": "reading_information",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n2-stim-panduan-kelas",
+    "order": 7,
+    "prompt": "土曜日の午前しか時間がなく、写真を撮るのは初めてです。自分のスマートフォンを持っていて、歩くことには問題ありません。料金は二千円までで、前もって申し込まずに参加したいのですが、どの教室が合っていますか。",
+    "choices": [
+      {
+        "text": "親子で作る木の時計"
+      },
+      {
+        "text": "そば打ちに挑戦"
+      },
+      {
+        "text": "はじめての写真散歩"
+      },
+      {
+        "text": "防災ごはんを作ろう"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Saya hanya punya waktu pada Sabtu pagi dan belum pernah memotret. Saya punya ponsel pintar dan tidak kesulitan berjalan. Biayanya paling banyak 2.000 yen dan saya ingin ikut tanpa mendaftar sebelumnya. Kelas mana yang cocok?",
+    "explanation": "Cocokkan waktu dan cara daftar dulu. はじめての写真散歩 berlangsung Sabtu pagi, menerima pemula, biayanya 1.500 yen, dan bisa diikuti tanpa mendaftar asal membawa kamera atau ponsel pintar.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "親子で作る木の時計 berarti membuat jam kayu bersama anak dan wali; kegiatannya hari Minggu, harus mendaftar, dan biayanya 2.500 yen per pasangan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "そば打ちに挑戦 adalah kelas membuat soba pada Minggu siang dan harus mendaftar tiga hari sebelumnya, jadi waktu serta cara masuknya tidak cocok."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "防災ごはんを作ろう memang tidak perlu mendaftar dan biayanya 1.200 yen, tetapi diadakan Sabtu siang sehingga waktu luang pada pagi hari tidak terpenuhi."
+      }
+    ],
+    "evidence": "② memenuhi 土曜日の九時から十二時, 一人千五百円, 申し込みは不要, 当日も受け付けます, 初心者も参加できます, dan カメラかスマートフォンを持参してください.",
+    "tags": [
+      "pencarian-informasi",
+      "jadwal-kelas",
+      "syarat-waktu"
+    ],
+    "difficulty": 4,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:31:26.593Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-ri-002",
+    "exam": "n2",
+    "type": "reading_information",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n2-stim-panduan-kelas",
+    "order": 8,
+    "prompt": "水曜日の仕事が終わった後で体を動かしたいと思っています。運動の経験はなく、料金は千円までしか出せません。予約なしで参加できて、マットを借りられる教室はどれですか。",
+    "choices": [
+      {
+        "text": "防災ごはんを作ろう"
+      },
+      {
+        "text": "夜のやさしい体操"
+      },
+      {
+        "text": "家の修理相談会"
+      },
+      {
+        "text": "親子で作る木の時計"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Saya ingin berolahraga setelah selesai bekerja pada hari Rabu. Saya belum punya pengalaman olahraga dan hanya dapat membayar paling banyak 1.000 yen. Kelas mana yang bisa diikuti tanpa reservasi dan menyediakan matras pinjaman?",
+    "explanation": "Syarat hari dan harga langsung mempersempit pilihan. 夜のやさしい体操 diadakan Rabu pukul 18.30, terbuka bagi pemula, biayanya 1.000 yen, tanpa pendaftaran, dan matras dapat dipinjam gratis.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "防災ごはんを作ろう berarti kelas memasak untuk keadaan darurat; biayanya 1.200 yen, diadakan Sabtu siang, dan tidak menyediakan matras olahraga."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "家の修理相談会 adalah konsultasi perbaikan rumah pada Minggu pagi, jadi meskipun gratis dan tanpa pendaftaran, tidak ada kegiatan olahraga atau peminjaman matras."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "親子で作る木の時計 berarti membuat jam kayu bersama anak dan wali, dengan biaya 2.500 yen serta pendaftaran sebelumnya pada hari Minggu."
+      }
+    ],
+    "evidence": "③ memenuhi 水曜日の十八時三十分, 一人千円, 申し込みは不要, 運動の経験は問いません, dan マットは無料で貸し出します.",
+    "tags": [
+      "pencarian-informasi",
+      "kelas-olahraga",
+      "syarat-biaya"
+    ],
+    "difficulty": 4,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:31:26.593Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  }
+]

@@ -1,0 +1,590 @@
+[
+  {
+    "id": "n2-gf-001",
+    "exam": "n2",
+    "type": "grammar_form",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 1,
+    "prompt": "医者に外出を控えるよう言われた＿＿＿、彼は夜遅くまで友達と飲んでいた。",
+    "choices": [
+      {
+        "text": "をめぐって"
+      },
+      {
+        "text": "に伴って"
+      },
+      {
+        "text": "にもかかわらず"
+      },
+      {
+        "text": "ばかりに"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Meskipun dokter telah menyarankan agar tidak keluar rumah, dia minum bersama teman-temannya sampai larut malam.",
+    "explanation": "Nasihat dokternya justru dilanggar. Hubungan pertentangan ini tepat dihubungkan dengan にもかかわらず.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "をめぐって berarti mengenai suatu persoalan, tetapi tidak bisa disambung langsung setelah 言われた dan tidak memberi makna pertentangan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "に伴って berarti seiring dengan, sedangkan nasihat dokter dan tindakan minum sampai larut di sini saling bertentangan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "ばかりに berarti hanya karena, sehingga nasihat dokter seolah menjadi penyebab dia minum sampai larut."
+      }
+    ],
+    "evidence": "医者は外出を控えるよう言ったが、彼は夜遅くまで友達と飲んでいた。この反対の関係を表すのはにもかかわらずである。",
+    "tags": [
+      "tata-bahasa",
+      "pertentangan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:05:12.515Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-gf-002",
+    "exam": "n2",
+    "type": "grammar_form",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 2,
+    "prompt": "ゼミの代表を引き受けた＿＿＿、忙しくても最後まで責任を持ってやり遂げたい。",
+    "choices": [
+      {
+        "text": "以上は"
+      },
+      {
+        "text": "ものの"
+      },
+      {
+        "text": "あげく"
+      },
+      {
+        "text": "抜きに"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Karena telah bersedia menjadi perwakilan seminar, saya ingin menuntaskan tugas itu dengan penuh tanggung jawab sampai akhir meskipun sibuk.",
+    "explanation": "Menerima peran berarti siap memikul tanggung jawabnya. 以上は menunjukkan tekad yang mengikuti keputusan tersebut.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "ものの berarti meskipun, tetapi menerima peran dan ingin menuntaskannya tidak saling bertentangan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "あげく berarti setelah melalui proses panjang lalu berakhir, padahal bagian berikutnya berisi tekad setelah menerima tugas."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "抜きに berarti tanpa dan tidak dapat disambung setelah 引き受けた untuk membentuk dasar tekad ini."
+      }
+    ],
+    "evidence": "代表を引き受けたという事実を前提に、最後まで責任を持つという強い意志が続く。以上はがつなぐ。",
+    "tags": [
+      "tata-bahasa",
+      "kewajiban"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:05:12.515Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-gf-003",
+    "exam": "n2",
+    "type": "grammar_form",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 3,
+    "prompt": "突然パソコンが壊れ、修理に一週間かかると言われた。明日までに仕事を終えなければならないので、店で代わりの機種を＿＿＿。",
+    "choices": [
+      {
+        "text": "買いかねた"
+      },
+      {
+        "text": "買うものの"
+      },
+      {
+        "text": "買ったあげく"
+      },
+      {
+        "text": "買わざるを得なかった"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Mendadak komputer saya rusak dan saya diberi tahu bahwa perbaikannya memerlukan waktu seminggu. Karena pekerjaan harus selesai besok, saya terpaksa membeli model pengganti di toko.",
+    "explanation": "Menunggu servis seminggu tidak mungkin karena pekerjaan harus selesai besok. 買わざるを得なかった berarti terpaksa membeli.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "買いかねた berarti tidak dapat membeli, berlawanan dengan pembelian pengganti yang harus dilakukan agar pekerjaan selesai besok."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "買うものの berarti meskipun akan membeli, tetapi kalimatnya berakhir menggantung dan tidak menunjukkan pembelian yang terpaksa dilakukan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "買ったあげく berarti setelah akhirnya membeli dan memerlukan hasil akhir setelahnya, sedangkan pembelian di sini adalah keputusan terakhir."
+      }
+    ],
+    "evidence": "修理には一週間かかるが、仕事は明日までに終えなければならない。待てないので、代わりの機種を買わざるを得なかった。",
+    "tags": [
+      "tata-bahasa",
+      "keterpaksaan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:05:12.515Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-gf-004",
+    "exam": "n2",
+    "type": "grammar_form",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 4,
+    "prompt": "公園にごみ箱を置く計画＿＿＿、住民同士で意見が分かれた。",
+    "choices": [
+      {
+        "text": "を抜きに"
+      },
+      {
+        "text": "をめぐって"
+      },
+      {
+        "text": "どころか"
+      },
+      {
+        "text": "ものの"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Warga berbeda pendapat mengenai rencana memasang tempat sampah di taman.",
+    "explanation": "Warga terbelah karena membicarakan rencana yang sama. をめぐって menunjukkan persoalan yang menjadi bahan perdebatan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "を抜きに berarti tanpa atau dengan mengesampingkan, padahal rencana itulah yang menjadi pokok perbedaan pendapat."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "どころか berarti jangankan, tetapi kalimat ini tidak membandingkan dua keadaan yang bertingkat."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "ものの berarti meskipun, dan 計画ものの tidak membentuk sambungan yang gramatikal."
+      }
+    ],
+    "evidence": "ごみ箱を置く計画が話し合いの中心であり、その計画をめぐって住民の意見が分かれた。",
+    "tags": [
+      "tata-bahasa",
+      "perdebatan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:05:12.515Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-gf-005",
+    "exam": "n2",
+    "type": "grammar_form",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 5,
+    "prompt": "駅の近くに新しい図書館が開館する＿＿＿、周辺のバスの本数が増えることになった。",
+    "choices": [
+      {
+        "text": "に伴って"
+      },
+      {
+        "text": "にもかかわらず"
+      },
+      {
+        "text": "あげく"
+      },
+      {
+        "text": "どころか"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Seiring dibukanya perpustakaan baru di dekat stasiun, frekuensi bus di sekitarnya akan ditambah.",
+    "explanation": "Dua perubahan ini berjalan seiring. Dibukanya perpustakaan disertai bertambahnya frekuensi bus, jadi gunakan に伴って.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "にもかかわらず berarti meskipun, padahal dibukanya perpustakaan dan bertambahnya bus bukan dua hal yang bertentangan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "あげく berarti berakhir setelah proses panjang dan biasanya membawa hasil buruk, bukan perubahan yang menyertai pembukaan perpustakaan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "どころか berarti jangankan, sehingga 開館するどころか akan menyangkal pembukaan perpustakaan yang justru menjadi dasar perubahan."
+      }
+    ],
+    "evidence": "図書館の開館という変化とバスの増便という変化が一緒に起こるので、に伴ってを使う。",
+    "tags": [
+      "tata-bahasa",
+      "perubahan-bersamaan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:05:12.515Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-gf-006",
+    "exam": "n2",
+    "type": "grammar_form",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 6,
+    "prompt": "近所の人へのお礼に、高い菓子を何度も押しつけた＿＿＿、かえって相手に気を使わせてしまった。",
+    "choices": [
+      {
+        "text": "かねて"
+      },
+      {
+        "text": "次第で"
+      },
+      {
+        "text": "ばかりに"
+      },
+      {
+        "text": "つつある"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Hanya karena berkali-kali memaksakan kue mahal sebagai tanda terima kasih kepada tetangga, saya justru membuatnya merasa tidak enak.",
+    "explanation": "Ada hasil buruk yang disesali setelah tindakan memaksakan pemberian. ばかりに menunjukkan satu tindakan yang menjadi penyebabnya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "かねて berarti tidak dapat melakukan, tetapi bentuk 押しつけたかねて tidak gramatikal dan tindakan memaksakan pemberian justru sudah terjadi."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "次第で berarti tergantung pada atau segera setelah, bukan sebab yang disesali, dan 押しつけた次第で tidak membentuk maksud itu."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "つつある berarti sedang berlangsung dan harus mengikuti bentuk ます seperti 押しつけつつある, sehingga tidak bisa dipakai setelah 押しつけた."
+      }
+    ],
+    "evidence": "高い菓子を何度も押しつけたことが、相手に気を使わせた原因である。後悔している結果なのでばかりにが合う。",
+    "tags": [
+      "tata-bahasa",
+      "penyesalan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:05:12.515Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-so-007",
+    "exam": "n2",
+    "type": "sentence_ordering",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 7,
+    "prompt": "アルバイトを始めるときは、＿＿ ＿＿ ＿＿ ★名前を書いてください。",
+    "choices": [
+      {
+        "text": "相談した"
+      },
+      {
+        "text": "申込書に"
+      },
+      {
+        "text": "担当者に"
+      },
+      {
+        "text": "上で"
+      }
+    ],
+    "answerIndex": 1,
+    "starPosition": 4,
+    "correctOrder": [
+      2,
+      0,
+      3,
+      1
+    ],
+    "translation": "Saat mulai bekerja paruh waktu, setelah berkonsultasi dengan penanggung jawab, tulislah nama Anda di formulir pendaftaran.",
+    "explanation": "相談した langsung menyambung ke 上で untuk urutan setelah berkonsultasi. Bagian ★ harus 申込書に karena diikuti 名前を書いてください.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "相談した berarti telah berkonsultasi, tetapi 相談した名前を書いてください membuat verba itu menerangkan 名前 secara tidak wajar."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "担当者に berarti kepada penanggung jawab, sedangkan 担当者に名前を書いてください akan berarti menulis nama kepada orang itu, bukan pada formulir."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "上で berarti setelah melakukan sesuatu, tetapi 上で名前を書いてください tidak mempunyai tindakan yang mendahuluinya pada susunan ini."
+      }
+    ],
+    "evidence": "担当者に相談した上で申込書に名前を書いてください。★は四番目なので、申込書にを選ぶ。",
+    "tags": [
+      "susun-kalimat",
+      "urutan-tindakan",
+      "上で"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:05:12.515Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis.",
+      "starOrderChecks": [
+        "0,1,2,3:ditolak",
+        "0,1,3,2:ditolak",
+        "0,2,1,3:ditolak",
+        "0,2,3,1:ditolak",
+        "0,3,1,2:ditolak",
+        "0,3,2,1:ditolak",
+        "1,0,2,3:ditolak",
+        "1,0,3,2:ditolak",
+        "1,2,0,3:ditolak",
+        "1,2,3,0:ditolak",
+        "1,3,0,2:ditolak",
+        "1,3,2,0:ditolak",
+        "2,0,1,3:ditolak",
+        "2,0,3,1:diterima",
+        "2,1,0,3:ditolak",
+        "2,1,3,0:ditolak",
+        "2,3,0,1:ditolak",
+        "2,3,1,0:ditolak",
+        "3,0,1,2:ditolak",
+        "3,0,2,1:ditolak",
+        "3,1,0,2:ditolak",
+        "3,1,2,0:ditolak",
+        "3,2,0,1:ditolak",
+        "3,2,1,0:ditolak"
+      ]
+    }
+  },
+  {
+    "id": "n2-so-008",
+    "exam": "n2",
+    "type": "sentence_ordering",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 8,
+    "prompt": "この窓口では、＿＿ ＿＿ ★ ＿＿。",
+    "choices": [
+      {
+        "text": "ご相談には"
+      },
+      {
+        "text": "個別の"
+      },
+      {
+        "text": "しかねます"
+      },
+      {
+        "text": "お答え"
+      }
+    ],
+    "answerIndex": 3,
+    "starPosition": 3,
+    "correctOrder": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "translation": "Di loket ini, kami tidak dapat menjawab pertanyaan untuk setiap kasus secara individual.",
+    "explanation": "お答え＋しかねます adalah ungkapan sopan untuk mengatakan tidak dapat menjawab. Karena ★ berada tepat sebelum しかねます, pilihan yang masuk adalah お答え.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ご相談には berarti mengenai konsultasi, tetapi ご相談にはしかねます tidak memiliki bentuk verba yang dapat diikuti しかねます."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "個別の berarti individual dan harus menerangkan kata benda, sehingga tidak bisa langsung disambung dengan しかねます."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "しかねます berarti tidak dapat melakukan, tetapi meletakkannya di ★ membuat お答え muncul setelahnya dan susunannya tidak gramatikal."
+      }
+    ],
+    "evidence": "個別のご相談にはお答えしかねます。★は三番目なので、お答えを選ぶ。",
+    "tags": [
+      "susun-kalimat",
+      "kesopanan",
+      "かねる"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:05:12.515Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis.",
+      "starOrderChecks": [
+        "0,1,2,3:ditolak",
+        "0,1,3,2:ditolak",
+        "0,2,1,3:ditolak",
+        "0,2,3,1:ditolak",
+        "0,3,1,2:ditolak",
+        "0,3,2,1:ditolak",
+        "1,0,2,3:ditolak",
+        "1,0,3,2:diterima",
+        "1,2,0,3:ditolak",
+        "1,2,3,0:ditolak",
+        "1,3,0,2:ditolak",
+        "1,3,2,0:ditolak",
+        "2,0,1,3:ditolak",
+        "2,0,3,1:ditolak",
+        "2,1,0,3:ditolak",
+        "2,1,3,0:ditolak",
+        "2,3,0,1:ditolak",
+        "2,3,1,0:ditolak",
+        "3,0,1,2:ditolak",
+        "3,0,2,1:ditolak",
+        "3,1,0,2:ditolak",
+        "3,1,2,0:ditolak",
+        "3,2,0,1:ditolak",
+        "3,2,1,0:ditolak"
+      ]
+    }
+  },
+  {
+    "id": "n2-so-009",
+    "exam": "n2",
+    "type": "sentence_ordering",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 9,
+    "prompt": "商品の修理が＿＿ ★ ＿＿ ＿＿。",
+    "choices": [
+      {
+        "text": "発送"
+      },
+      {
+        "text": "いたします"
+      },
+      {
+        "text": "次第"
+      },
+      {
+        "text": "終わり"
+      }
+    ],
+    "answerIndex": 2,
+    "starPosition": 2,
+    "correctOrder": [
+      3,
+      2,
+      0,
+      1
+    ],
+    "translation": "Kami akan mengirimkan barang segera setelah perbaikannya selesai.",
+    "explanation": "終わり＋次第 berarti segera setelah perbaikan selesai. ★ harus 次第, lalu diteruskan 発送いたします.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "発送 berarti pengiriman dan tidak dapat menggantikan 次第 untuk membentuk ungkapan 終わり次第 setelah 修理が."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "いたします berarti akan melakukan dan memerlukan tindakan seperti 発送 sebelumnya, sehingga 修理がいたします tidak membentuk maksud yang benar."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "終わり berarti selesai dan harus berada tepat setelah 修理が serta sebelum 次第, bukan menggantikan 次第."
+      }
+    ],
+    "evidence": "商品の修理が終わり次第、発送いたします。★は二番目なので、次第を選ぶ。",
+    "tags": [
+      "susun-kalimat",
+      "waktu",
+      "次第"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:05:12.515Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis.",
+      "starOrderChecks": [
+        "0,1,2,3:ditolak",
+        "0,1,3,2:ditolak",
+        "0,2,1,3:ditolak",
+        "0,2,3,1:ditolak",
+        "0,3,1,2:ditolak",
+        "0,3,2,1:ditolak",
+        "1,0,2,3:ditolak",
+        "1,0,3,2:ditolak",
+        "1,2,0,3:ditolak",
+        "1,2,3,0:ditolak",
+        "1,3,0,2:ditolak",
+        "1,3,2,0:ditolak",
+        "2,0,1,3:ditolak",
+        "2,0,3,1:ditolak",
+        "2,1,0,3:ditolak",
+        "2,1,3,0:ditolak",
+        "2,3,0,1:ditolak",
+        "2,3,1,0:ditolak",
+        "3,0,1,2:ditolak",
+        "3,0,2,1:ditolak",
+        "3,1,0,2:ditolak",
+        "3,1,2,0:ditolak",
+        "3,2,0,1:diterima",
+        "3,2,1,0:ditolak"
+      ]
+    }
+  }
+]

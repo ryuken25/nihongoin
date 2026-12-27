@@ -1,0 +1,562 @@
+[
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-rm-001",
+    "exam": "n2",
+    "text": "私の勤める小さな設計会社では、三か月前から、毎週水曜日の午前中を集中時間と決めた。この時間には社内の会議を入れず、急ぎでない連絡も午後に送る。導入のきっかけは、社員の残業が増えたことだった。当初は人を増やすことも検討した。しかし、一日の仕事を記録してもらうと、会議や連絡への返信で、まとまった時間が十分に取れていないことが分かった。図面を見直すような注意の要る仕事は、短い空き時間では進みにくい。昼休みに図面を直す社員もいたのである。\n集中時間を始めてすぐ、全員が静かに働けるようになったわけではなかった。取引先からの急な問い合わせに誰が対応するか、決めていなかったからだ。そこで、週ごとに担当者を一人決め、その人だけが電話や短い連絡を確認することにした。ほかの社員は連絡を気にせず作業を続けられる。担当者の負担が大きくならないよう、その日の午後は会議を減らす。\nこの仕組みに変えてから、集中時間の途中で抜ける社員が減った。残業時間はまだ以前とあまり変わらないが、昼休みに仕事を続ける人はほとんどいない。会社は、集中時間を週二回に増やすかどうか、社員の意見を聞いて決める予定だ。大切なのは、時間の数を増やすことより、誰もが安心して一つの仕事に向かえる状態を保つことだと思う。",
+    "translation": "Di perusahaan desain kecil tempat saya bekerja, sejak tiga bulan lalu, setiap Rabu pagi ditetapkan sebagai waktu konsentrasi. Tidak ada rapat internal pada waktu ini, dan komunikasi yang tidak mendesak juga dikirim pada siang hari. Penerapannya berawal dari bertambahnya lembur karyawan. Awalnya kami juga mempertimbangkan menambah pegawai. Namun, setelah karyawan diminta mencatat pekerjaan sehari, ternyata rapat dan balasan pesan membuat kami tidak memperoleh waktu panjang yang cukup. Pekerjaan yang menuntut ketelitian seperti memeriksa kembali gambar desain sulit maju dalam waktu kosong singkat. Ada juga karyawan yang memperbaiki gambar pada jam makan siang.\nSetelah waktu konsentrasi dimulai, tidak semua orang langsung dapat bekerja dengan tenang. Kami belum menentukan siapa yang menanggapi pertanyaan mendadak dari klien. Maka, satu orang ditunjuk setiap minggu, dan hanya orang itu yang memeriksa telepon dan pesan singkat. Karyawan lain dapat melanjutkan pekerjaan tanpa mengkhawatirkan pesan. Agar beban penanggung jawab tidak terlalu besar, rapat pada siang hari itu dikurangi.\nSetelah diubah ke sistem ini, berkurang karyawan yang menghentikan waktu konsentrasi di tengah jalan. Jam lembur masih belum banyak berubah dibandingkan sebelumnya, tetapi hampir tidak ada orang yang melanjutkan pekerjaan pada jam makan siang. Perusahaan berencana memutuskan apakah akan menambah waktu konsentrasi menjadi dua kali seminggu setelah mendengar pendapat karyawan. Menurut saya, yang penting bukan menambah jumlah waktunya, melainkan menjaga keadaan agar setiap orang dapat menangani satu pekerjaan dengan tenang.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T02:30:09.963Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-rm-001",
+    "exam": "n2",
+    "type": "reading_medium",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n2-stim-rm-001",
+    "order": 1,
+    "prompt": "会社が集中時間を設ける必要があると考えたのはなぜか。",
+    "choices": [
+      {
+        "text": "仕事の量が増え続けたため、社員を増やしても残業を減らせないと判断したからだ。"
+      },
+      {
+        "text": "会議や返信に時間を取られ、注意して進める仕事のためのまとまった時間が足りなかったからだ。"
+      },
+      {
+        "text": "取引先からの急な問い合わせが増え、電話に出る社員の負担が大きくなったからだ。"
+      },
+      {
+        "text": "昼休みに図面を直す社員をなくし、会社が払う残業代を減らしたいと考えたからだ。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Mengapa perusahaan merasa perlu menyediakan waktu konsentrasi?",
+    "explanation": "Kunci ada pada hasil pencatatan kegiatan harian. Rapat dan balasan pesan membuat karyawan kekurangan waktu utuh untuk pekerjaan yang menuntut ketelitian.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "残業を減らせない berarti tidak bisa mengurangi lembur, padahal menambah pegawai baru dipertimbangkan dan kesimpulan seperti itu tidak disebutkan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "負担が大きくなった berarti bebannya membesar, tetapi pengaturan penjawab telepon dibahas sebagai masalah setelah waktu konsentrasi dimulai."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "残業代 berarti upah lembur, yang tidak dibahas karena tujuan utamanya menyediakan waktu utuh untuk pekerjaan teliti."
+      }
+    ],
+    "evidence": "会議や連絡への返信で、まとまった時間が十分に取れていない menjelaskan penyebab kebutuhan akan waktu konsentrasi.",
+    "tags": [
+      "bacaan-sedang",
+      "alasan-perubahan",
+      "tempat-kerja"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:30:09.963Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-rm-002",
+    "exam": "n2",
+    "type": "reading_medium",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n2-stim-rm-001",
+    "order": 2,
+    "prompt": "[[この仕組み]]は何を指しているか。",
+    "choices": [
+      {
+        "text": "週ごとの担当者が急な連絡に対応し、ほかの社員は作業を続ける仕組み。"
+      },
+      {
+        "text": "社内会議を午後に移し、水曜日の午前中には連絡を一切送らない仕組み。"
+      },
+      {
+        "text": "社員一人ひとりに一日の仕事を記録させ、空いた時間を調べる仕組み。"
+      },
+      {
+        "text": "集中時間を週二回に増やすかどうか、社員の意見を聞いて決める仕組み。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Apa yang dirujuk oleh sistem ini?",
+    "explanation": "Lihat pengaturan yang baru dijelaskan sebelum frasa itu. Satu petugas menangani telepon dan pesan, sementara karyawan lain tetap bekerja tanpa terganggu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "連絡を一切送らない berarti tidak mengirim komunikasi apa pun, sedangkan hanya pesan tidak mendesak yang ditunda dan telepon mendadak tetap ditangani."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "仕事を記録させる berarti meminta karyawan mencatat pekerjaan, tetapi itu dilakukan sebelum sistem baru dibuat."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "意見を聞いて決める berarti memutuskan setelah mendengar pendapat, padahal itu rencana untuk menambah hari, bukan rujukan frasa tersebut."
+      }
+    ],
+    "evidence": "この仕組み merujuk pada 週ごとに担当者を一人決め、その人だけが電話や短い連絡を確認する pengaturan.",
+    "tags": [
+      "rujukan-kata",
+      "sistem-kerja",
+      "pemahaman-teks"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:30:09.963Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-rm-003",
+    "exam": "n2",
+    "type": "reading_medium",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n2-stim-rm-001",
+    "order": 3,
+    "prompt": "この文章の内容と合っているものはどれか。",
+    "choices": [
+      {
+        "text": "会社は、仕事の量を減らすため、新しい社員を採用することを決めた。"
+      },
+      {
+        "text": "集中時間を始めた結果、残業時間は以前に比べて半分程度になった。"
+      },
+      {
+        "text": "今後は、担当者の負担を減らすため、水曜日は取引先からの連絡を受け付けない。"
+      },
+      {
+        "text": "週二回に増やす案について、社員の意見を聞いてから判断する予定だ。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Pernyataan mana yang sesuai dengan isi bacaan?",
+    "explanation": "Bagian akhir menyebut rencana dua kali seminggu sebagai hal yang masih akan diputuskan setelah mendengar pendapat karyawan. Hasil yang sudah tercapai perlu dibedakan dari rencana itu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "採用することを決めた berarti telah memutuskan perekrutan, padahal menambah pegawai baru sebatas dipertimbangkan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "半分程度 berarti sekitar setengahnya, bertentangan dengan 残業時間はまだ以前とあまり変わらない yang berarti jam lembur belum banyak berubah."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "連絡を受け付けない berarti tidak menerima komunikasi, sedangkan petugas tetap menangani pertanyaan mendadak dari klien."
+      }
+    ],
+    "evidence": "集中時間を週二回に増やすかどうか、社員の意見を聞いて決める予定だ menyebut rencana yang belum diputuskan.",
+    "tags": [
+      "isi-bacaan",
+      "rencana-perusahaan",
+      "fakta-dan-rencana"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:30:09.963Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-rm-002",
+    "exam": "n2",
+    "text": "私が住む団地では、去年、建物の間の空地に小さな畑を作った。住民から使い道を考えてほしいという声が上がり、管理組合が計画を立てたのである。最初は、希望者全員で同じ畑を世話する予定だった。ところが、説明会に来た人から、自分の都合のよい日に行けなければ続けにくいという意見が出た。そこで、畑を六つの区画に分け、世話をする日を決めて利用することにした。\n利用を始めると、同じ区画を使いたい人が重なり、使えない週が出た。また、誰が水やりをするのか分からず、夏に野菜が枯れてしまったこともある。そこで、各区画に住民を三人ずつ登録し、水やりの日を入口の掲示板に書くことにした。さらに、世話ができない週は、ほかの区画の人に頼めるよう、連絡用の名簿も作った。\n名簿には、別の効果もあった。顔を知っていても名前を知らない住民が多かったが、代わりに水やりを頼んだり、野菜を分けたりするうちに、話す相手が増えたのだ。畑を利用していない住民も、掲示板に書かれた収穫の予定を楽しみにしている。管理組合は、秋に畑を広げる案を出しているが、私は、今の仕組みを続けてほしい。区画が増えれば便利になる一方、世話をする人の負担も大きくなるからだ。住民同士で無理なく協力できる規模を保つことが、畑を長く残すことにつながると思う。",
+    "translation": "Di kompleks tempat saya tinggal, tahun lalu kami membuat kebun kecil di tanah kosong antargedung. Karena ada permintaan warga untuk memikirkan pemanfaatannya, pengurus membuat rencana. Awalnya semua peminat dijadwalkan merawat kebun yang sama. Namun peserta pertemuan menyampaikan bahwa kegiatan itu sulit diteruskan jika tidak bisa datang pada hari yang cocok. Maka kebun dibagi menjadi enam petak, dan hari perawatan ditentukan untuk penggunaannya.\nSetelah mulai digunakan, orang yang ingin menggunakan petak sama bertumpang tindih sehingga ada minggu ketika mereka tidak bisa memakainya. Selain itu tidak jelas siapa yang menyiram, dan sayuran pernah mati pada musim panas. Maka tiga warga didaftarkan pada tiap petak dan hari menyiram ditulis di papan pengumuman dekat pintu masuk. Selain itu dibuat daftar kontak agar pada minggu ketika tidak bisa merawat, mereka dapat meminta bantuan penghuni petak lain.\nDaftar itu punya dampak lain. Banyak warga yang saling mengenal wajah tetapi tidak tahu nama. Setelah meminta gantian menyiram dan berbagi sayuran, orang untuk diajak bicara pun bertambah. Warga yang tidak memakai kebun juga menantikan jadwal panen di papan pengumuman. Pengurus mengajukan rencana memperluas kebun pada musim gugur, tetapi saya ingin sistem sekarang diteruskan. Jika petak bertambah memang makin praktis, tetapi beban perawat juga bertambah. Menurut saya, mempertahankan skala yang memungkinkan warga bekerja sama tanpa memaksakan diri akan membuat kebun bertahan lama.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T02:30:09.963Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-rm-004",
+    "exam": "n2",
+    "type": "reading_medium",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n2-stim-rm-002",
+    "order": 4,
+    "prompt": "畑を六つの区画に分けて利用することにした理由は何か。",
+    "choices": [
+      {
+        "text": "同じ区画を希望する人が重なり、使えない週が出る問題を解決するためだった。"
+      },
+      {
+        "text": "夏に水やりをする人が分からず、野菜が枯れてしまったためだった。"
+      },
+      {
+        "text": "全員で同じ畑を世話する形では、都合のよい日に来られない人は続けにくいと考えられたからだ。"
+      },
+      {
+        "text": "畑を利用しない住民にも、収穫の予定を知ってもらうためだった。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Mengapa warga memutuskan membagi kebun menjadi enam petak untuk digunakan?",
+    "explanation": "Urutan peristiwanya penting. Pembagian enam petak muncul setelah keberatan bahwa warga sulit datang pada hari yang sama, sedangkan dua masalah lain terjadi belakangan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "問題を解決するため berarti untuk mengatasi masalah, tetapi tumpang tindih peminat baru muncul setelah pembagian petak."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "野菜が枯れてしまった berarti sayuran mati, padahal kejadian itu juga terjadi setelah penggunaan petak dimulai."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "収穫の予定 berarti jadwal panen, yang diumumkan lewat papan setelah sistem berjalan dan bukan alasan awal pembagian."
+      }
+    ],
+    "evidence": "自分の都合のよい日に行けなければ続けにくいという意見が出た mendahului keputusan 畑を六つの区画に分け.",
+    "tags": [
+      "bacaan-sedang",
+      "alasan-pembagian",
+      "kebun-warga"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:30:09.963Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-rm-005",
+    "exam": "n2",
+    "type": "reading_medium",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n2-stim-rm-002",
+    "order": 5,
+    "prompt": "連絡用の名簿を作った後、住民にどのような変化があったか。",
+    "choices": [
+      {
+        "text": "畑を使わない人たちも、自分の区画で野菜を育てることを希望するようになった。"
+      },
+      {
+        "text": "世話を代わったり野菜を分けたりする中で、それまで名前を知らなかった住民同士が話すようになった。"
+      },
+      {
+        "text": "区画ごとの水やりの日が決まったので、掲示板を見ずに世話ができるようになった。"
+      },
+      {
+        "text": "管理組合が畑を広げたため、一人当たりの世話の負担が以前より軽くなった。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Perubahan apa yang terjadi pada warga setelah daftar kontak dibuat?",
+    "explanation": "Perubahan sosialnya dijelaskan setelah 名簿には、別の効果もあった. Warga jadi saling mengobrol karena bergantian menyiram dan berbagi sayuran.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "自分の区画 berarti petak sendiri, tetapi warga yang tidak memakai kebun hanya disebut menantikan jadwal panen, bukan ingin menanam."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "掲示板を見ずに berarti tanpa melihat papan pengumuman, padahal hari menyiram justru ditulis di papan itu."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "負担が軽くなった berarti beban menjadi lebih ringan, sedangkan perluasan masih berupa rencana dan penulis khawatir beban bertambah."
+      }
+    ],
+    "evidence": "代わりに水やりを頼んだり、野菜を分けたりするうちに、話す相手が増えた menjelaskan perubahan hubungan warga.",
+    "tags": [
+      "perubahan-sosial",
+      "hubungan-tetangga",
+      "dampak-kebijakan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:30:09.963Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-rc-001",
+    "exam": "n2",
+    "text": "【Ａ】高校で英語を教える立場から考えると、授業でのスマートフォン利用には、使う場面を決めることが欠かせない。調べ物に使えば、生徒は辞書では見つけにくい例文や音声にもすぐに触れられる。また、自分の考えを写真付きで共有すれば、発表が苦手な生徒も意見を出しやすくなる。一方、授業中ずっと手元に置けば、関係のない通信が気になる生徒もいるだろう。したがって、私は教師が使う時間と目的を示したうえで利用させるのがよいと思う。その時間以外は机の中にしまうことにすれば、便利さを生かしながら、授業への集中も保てるはずだ。機械を使わせるか使わせないかの二つに分けて議論するより、学習の流れの中で必要な場面を選ぶほうが大切である。\n【Ｂ】私は高校生の保護者として、授業でのスマートフォン利用に賛成も反対もしていない。調べ物や意見の共有に役立つことは分かるが、家庭によって持たせられる機種や通信の量は違う。生徒本人の電話を使うことが前提になると、新しい機種を持っていない子や、通信費を気にする子は、同じ活動に参加しにくくなるのではないか。授業のたびに通信量を気にする生徒がいては、同じ活動をしていても、学びの内容にまで差が出てしまう。学校が同じ条件の機器を用意するなら、その心配は減る。しかし、維持する費用や故障したときの責任まで考えなければならない。便利だからすぐに個人の持ち物を使わせるのではなく、誰でも同じように学べる環境を先に整えてほしい。教師が時間と目的を決めるだけでは、この問題は解決しないと思う。",
+    "translation": "【Ａ】Sebagai pengajar bahasa Inggris di SMA, menurut saya penggunaan ponsel pintar dalam pelajaran memerlukan penetapan situasi penggunaannya. Jika dipakai untuk mencari informasi, siswa dapat segera menjumpai contoh kalimat dan audio yang sulit ditemukan dengan kamus. Selain itu, jika mereka berbagi gagasan dengan foto, siswa yang tidak pandai berpidato pun lebih mudah menyampaikan pendapat. Namun, jika ponsel diletakkan di dekat mereka sepanjang pelajaran, sebagian siswa mungkin terganggu oleh komunikasi yang tidak berkaitan. Karena itu, menurut saya sebaiknya guru menunjukkan waktu dan tujuan penggunaannya sebelum mengizinkan. Jika ponsel disimpan di dalam meja di luar waktu tersebut, manfaatnya dapat digunakan sambil menjaga konsentrasi belajar. Daripada berdebat dengan hanya membagi pilihan menjadi memperbolehkan atau melarang alat, lebih penting memilih saat yang diperlukan dalam alur pembelajaran.\n【Ｂ】Sebagai orang tua siswa SMA, saya tidak mendukung maupun menentang penggunaan ponsel pintar dalam pelajaran. Saya paham bermanfaat untuk mencari informasi dan berbagi pendapat, tetapi jenis perangkat dan jumlah komunikasi data yang dapat diberikan berbeda menurut keluarga. Jika penggunaan telepon milik siswa dianggap sebagai syarat, anak yang tidak memiliki model baru atau yang memikirkan biaya komunikasi mungkin sulit mengikuti kegiatan yang sama. Jika ada siswa yang harus memikirkan kuota setiap pelajaran, meski mengikuti kegiatan yang sama, isi pembelajarannya bisa berbeda. Kekhawatiran itu berkurang jika sekolah menyediakan perangkat dengan kondisi yang sama. Namun biaya pemeliharaan dan tanggung jawab saat rusak harus dipikirkan. Alih-alih langsung memakai barang pribadi karena praktis, saya ingin lingkungan yang memungkinkan semua orang belajar dengan cara sama disiapkan lebih dahulu. Menurut saya, menentukan waktu dan tujuan oleh guru saja tidak menyelesaikan masalah ini.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T02:30:09.963Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-rc-001",
+    "exam": "n2",
+    "type": "reading_compare",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n2-stim-rc-001",
+    "order": 6,
+    "prompt": "ＡとＢがともに認めていることは何か。",
+    "choices": [
+      {
+        "text": "調べ物や意見の共有など、使い方によっては学習に役立つという点だ。"
+      },
+      {
+        "text": "教師が利用の時間と目的を決めれば、生徒は安心して学習に参加できる点だ。"
+      },
+      {
+        "text": "生徒が自分の機種を使う場合は、通信費を学校が負担すべきだという点だ。"
+      },
+      {
+        "text": "授業以外の通信を制限するため、学校が同じ機種を用意する点だ。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Apa yang diakui oleh A dan B?",
+    "explanation": "A menyebut contoh kalimat, audio, dan berbagi gagasan, sedangkan B mengakui manfaat mencari informasi serta berbagi pendapat. Keduanya melihat manfaatnya meski syarat penggunaannya berbeda.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "安心して学習に参加できる berarti dapat belajar dengan tenang, tetapi B menilai aturan waktu dan tujuan belum mengatasi kesenjangan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "学校が負担すべきだ berarti sekolah seharusnya menanggung, gagasan yang tidak disampaikan oleh kedua penulis."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "同じ機種を用意する berarti menyediakan perangkat yang sama, yaitu usulan bersyarat dari B, bukan pengakuan A dan B."
+      }
+    ],
+    "evidence": "A menyebut 調べ物に使えば dan 共有すれば, sementara B mengakui 調べ物や意見の共有に役立つ.",
+    "tags": [
+      "bacaan-banding",
+      "kesamaan-pandangan",
+      "teknologi-pendidikan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:30:09.963Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-rc-002",
+    "exam": "n2",
+    "type": "reading_compare",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n2-stim-rc-001",
+    "order": 7,
+    "prompt": "スマートフォンを授業で利用する際、ＢがＡより強く問題にしていることは何か。",
+    "choices": [
+      {
+        "text": "調べ物に時間を使いすぎると、教師が説明する時間が足りなくなること。"
+      },
+      {
+        "text": "生徒が意見を共有すると、発表の練習をする機会が減ってしまうこと。"
+      },
+      {
+        "text": "生徒の家庭によって機種や通信費に差があり、同じ活動に参加しにくくなるおそれがあること。"
+      },
+      {
+        "text": "関係のない通信が気になり、授業に集中できない生徒が出ること。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Saat menggunakan ponsel pintar dalam pelajaran, masalah apa yang lebih kuat disoroti B daripada A?",
+    "explanation": "B berulang kali mengaitkan penggunaan ponsel dengan perbedaan kondisi keluarga. Itulah kekhawatiran tambahan yang menurutnya belum selesai hanya dengan aturan dari guru.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "説明する時間が足りなくなる berarti waktu menjelaskan menjadi kurang, kekhawatiran yang tidak dibahas A maupun B."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "機会が減ってしまう berarti kesempatannya berkurang, padahal A justru menyebut berbagi gagasan membantu siswa yang sulit berpresentasi."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "集中できない berarti tidak dapat berkonsentrasi, masalah yang justru disorot A saat ponsel terus berada di dekat siswa."
+      }
+    ],
+    "evidence": "B menyoroti 家庭によって持たせられる機種や通信の量は違う lalu menambahkan 教師が時間と目的を決めるだけでは、この問題は解決しない.",
+    "tags": [
+      "bacaan-banding",
+      "perbedaan-sudut",
+      "kesetaraan-belajar"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:30:09.963Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-rmi-001",
+    "exam": "n2",
+    "text": "私は四十歳を過ぎてから{陶芸|とうげい}を始めた。きっかけは、休日に何もしないまま一日を終えることが多く、それをもったいなく感じたことだった。最初の半年は、週末の教室に通い、家族が使う{茶碗|ちゃわん}を作ることを目標にしていた。しかし、思った形にならず、同じくらいに始めた人が次々と作品を完成させるのを見て、自分には向いていないのではないかと考えた。趣味なのだから楽しければよいはずなのに、いつの間にか、うまくなることだけを気にしていたのである。\nある日、私が失敗作と呼んでいた{茶碗|ちゃわん}を、教室の仲間が気に入った。少し曲がっているので、手に持つとちょうど指に合うというのである。その言葉を聞いて、私は驚いた。作る前に描いた形から離れたものは失敗だと決めつけていたが、使う人にとっては、予想しなかった特徴こそが価値になる場合があったのだ。もちろん、技術を学ぶことは今も大事だ。中心の取り方を覚え、作業の順序を守るようになって、できることは増えた。しかし、上達だけを続ける理由にしていたら、私はあの{茶碗|ちゃわん}を捨て、教室をやめていたかもしれない。\nこの経験から、趣味には、生活の中で評価の基準を一つにしない働きがあると思うようになった。職場では、決められた期日までに間違いなく仕上げることが求められる。家の用事にも、片づけなければならない順序がある。一方、趣味の時間には、誰かに提出するためではなく、自分の感じ方を確かめるために手を動かしてもよい。そこでは、計画どおりに進まないことも、必ず無駄とは限らない。\nもっとも、好きなことなら何をしてもよいと言いたいわけではない。教室ではほかの人と道具を使うし、材料にも費用がかかる。周囲に気を配り、時間やお金を考えて続けることは必要だ。ただ、その範囲では、結果を急がず、思いがけない発見を受け入れる余裕があってもよいのではないか。\n最近、私はでき上がった作品の写真だけでなく、うまくいかなかった作業の記録も残している。後で見返すと、その日の考え方まで思い出せるからだ。記録を見直すと、失敗した日にも新たな発見があり、次に試したい作業や自分なりの工夫がよりはっきり見えてくる。新しい趣味を始めたい人には、まず上手な人と自分を比べないでほしい。完璧な作品を一つ作るより、作る時間を通して自分の見方が少し広がることのほうが、長く続ける喜びになると思う。",
+    "translation": "Saya mulai belajar membuat keramik setelah melewati usia empat puluh tahun. Awalnya, saya sering menghabiskan hari libur tanpa melakukan apa pun dan merasa hari itu terbuang percuma. Selama setengah tahun pertama, saya mengikuti kelas pada akhir pekan dengan tujuan membuat mangkuk teh untuk dipakai keluarga. Namun, bentuknya tidak sesuai keinginan. Melihat orang yang mulai pada waktu hampir bersamaan menyelesaikan karya satu demi satu, saya berpikir mungkin kegiatan ini tidak cocok untuk saya. Padahal hobi seharusnya menyenangkan, tetapi tanpa sadar saya hanya memikirkan kemampuan untuk menjadi lebih mahir.\nSuatu hari, teman di kelas menyukai mangkuk teh yang saya sebut karya gagal. Katanya, karena agak bengkok, mangkuk itu pas dengan jari ketika dipegang. Saya terkejut mendengarnya. Saya selama ini memutuskan bahwa benda yang menyimpang dari bentuk yang digambar sebelumnya adalah kegagalan. Namun bagi pengguna, ciri yang tidak diperkirakan justru kadang menjadi nilainya. Tentu saja belajar teknik tetap penting sampai sekarang. Setelah mempelajari cara mencari titik tengah dan mematuhi urutan pengerjaan, kemampuan saya bertambah. Namun jika kemajuan saja yang menjadi alasan untuk meneruskan, saya mungkin sudah membuang mangkuk itu dan berhenti mengikuti kelas.\nDari pengalaman ini, saya mulai berpikir bahwa hobi membuat kita tidak memakai satu ukuran penilaian dalam hidup. Di tempat kerja, kita dituntut menyelesaikan tugas tanpa kesalahan sebelum tenggat. Urusan rumah pun memiliki urutan pengerjaan yang harus dibereskan. Sebaliknya, dalam waktu hobi, kita boleh menggerakkan tangan untuk memastikan perasaan sendiri, bukan untuk menyerahkan hasil kepada seseorang. Dalam kegiatan itu, hal yang tidak berjalan sesuai rencana belum tentu sia-sia.\nNamun saya tidak bermaksud mengatakan bahwa kita bebas melakukan apa pun karena itu kegiatan yang disukai. Di kelas kita memakai peralatan bersama dan bahan memerlukan biaya. Kita tetap perlu memperhatikan orang sekitar serta mempertimbangkan waktu dan uang agar kegiatan dapat berlanjut. Meski begitu, dalam batas tersebut, bukankah kita boleh memiliki kelonggaran untuk tidak tergesa mengejar hasil dan menerima penemuan tak terduga?\nBelakangan saya tidak hanya menyimpan foto karya yang sudah jadi, tetapi juga catatan proses yang tidak berjalan baik. Ketika melihatnya kembali, saya dapat mengingat cara berpikir pada hari itu. Dengan membaca ulang catatan, saya menemukan hal baru bahkan pada hari yang gagal, sedangkan pekerjaan berikutnya yang ingin dicoba dan cara khas saya menjadi lebih jelas. Bagi orang yang ingin memulai hobi baru, saya berharap mereka tidak membandingkan diri dengan orang mahir terlebih dahulu. Menurut saya, daripada menghasilkan satu karya sempurna, cara pandang yang sedikit meluas melalui waktu berkarya memberi kegembiraan untuk meneruskannya lebih lama.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T02:30:09.963Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-rmi-001",
+    "exam": "n2",
+    "type": "reading_main_idea",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n2-stim-rmi-001",
+    "order": 8,
+    "prompt": "筆者は、趣味を続けるうえで最も大切だと考えていることは何か。",
+    "choices": [
+      {
+        "text": "決められた期日までに目標の作品を完成させ、自分の技術が上がったことを確かめること。"
+      },
+      {
+        "text": "ほかの人と同じ形の作品を作り、基本の作業の順序を間違えないようにすること。"
+      },
+      {
+        "text": "周囲の人に失敗作を見てもらい、その意見に従って作るものを選ぶこと。"
+      },
+      {
+        "text": "結果を急ぎすぎず、制作を通じて思いがけない発見や見方の広がりを得ること。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Apa yang dianggap paling penting oleh penulis untuk meneruskan hobi?",
+    "explanation": "Penulis tetap menghargai latihan teknik, tetapi menolak menjadikan kemajuan sebagai satu-satunya alasan bertahan. Bagian akhir menekankan penemuan dan cara pandang yang berkembang selama membuat sesuatu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "期日までに完成させる berarti menyelesaikan sebelum tenggat, sedangkan penulis membedakan tuntutan pekerjaan dari waktu hobi yang tidak perlu tergesa."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "同じ形の作品 berarti karya berbentuk sama, padahal justru bentuk mangkuk yang menyimpang memberi nilai tak terduga."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "意見に従って berarti mengikuti pendapat, tetapi penulis tidak menjadikan penilaian orang lain sebagai penentu pilihan karyanya."
+      }
+    ],
+    "evidence": "結果を急がず、思いがけない発見を受け入れる余裕 dan 自分の見方が少し広がること merangkum sikap penulis.",
+    "tags": [
+      "gagasan-utama",
+      "makna-hobi",
+      "cara-pandang"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:30:09.963Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-rmi-002",
+    "exam": "n2",
+    "type": "reading_main_idea",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n2-stim-rmi-001",
+    "order": 9,
+    "prompt": "筆者が自分の失敗作と教室の仲間の言葉を紹介したのはなぜか。",
+    "choices": [
+      {
+        "text": "上手に作れるかどうかだけでは決められない、趣味の価値を実感した出来事だから。"
+      },
+      {
+        "text": "技術を学ぶよりも、ほかの人から作品をほめてもらうことのほうが重要だから。"
+      },
+      {
+        "text": "作る前に形を細かく計画すると、かえって失敗しやすくなることを示すため。"
+      },
+      {
+        "text": "自分が作ったものを他人に使ってもらえれば、教室に通う必要はなくなるから。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Mengapa penulis menceritakan karya gagalnya dan ucapan teman di kelas?",
+    "explanation": "Mangkuk yang dianggap gagal ternyata nyaman di tangan orang lain. Pengalaman itu mengubah ukuran nilai penulis, jadi dipakai untuk menjelaskan gagasan utamanya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "ほめてもらう berarti dipuji, padahal penulis tetap menganggap teknik penting dan tidak menempatkan pujian di atas latihan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "失敗しやすくなる berarti menjadi mudah gagal, sedangkan teks tidak mengatakan bahwa perencanaan bentuk meningkatkan kegagalan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "通う必要はなくなる berarti tidak perlu lagi hadir, kesimpulan yang bertentangan dengan keberadaan penulis yang masih belajar di kelas."
+      }
+    ],
+    "evidence": "予想しなかった特徴こそが価値になる場合があった menunjukkan makna pengalaman yang ingin dipakai penulis.",
+    "tags": [
+      "maksud-penulis",
+      "contoh-pengalaman",
+      "nilai-kegagalan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:30:09.963Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  }
+]

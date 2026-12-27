@@ -1,0 +1,981 @@
+[
+  {
+    "id": "n2-kr-001",
+    "exam": "n2",
+    "type": "kanji_reading",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 1,
+    "prompt": "母の[[介護]]を手伝うため、兄は仕事を減らした。",
+    "choices": [
+      {
+        "text": "かいこ"
+      },
+      {
+        "text": "かいご"
+      },
+      {
+        "text": "がいご"
+      },
+      {
+        "text": "かいごう"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Kakak laki-laki saya mengurangi pekerjaannya untuk membantu merawat ibu.",
+    "explanation": "Gabungan かい untuk 介 dan ご untuk 護 menghasilkan かいご. Artinya merawat orang yang membutuhkan bantuan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "かいこ memakai こ tanpa dakuten untuk 護, padahal 介護 yang berarti perawatan dibaca かいご."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "がいご memakai がい pada awalnya, padahal 介 dalam 介護 dibaca かい tanpa dakuten."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "かいごう adalah bacaan 会合 yang berarti pertemuan, tetapi 介護 berakhir dengan ご pendek sehingga dibaca かいご."
+      }
+    ],
+    "evidence": "介護はかいごと読み、病気や高齢などで助けが必要な人の世話をすることを指す。",
+    "tags": [
+      "kanji",
+      "bacaan",
+      "keluarga"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:35:43.642Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-kr-002",
+    "exam": "n2",
+    "type": "kanji_reading",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 2,
+    "prompt": "冬は空気が[[乾燥]]するので、洗濯物を部屋の中に干している。",
+    "choices": [
+      {
+        "text": "かんぞう"
+      },
+      {
+        "text": "かんそ"
+      },
+      {
+        "text": "がんそう"
+      },
+      {
+        "text": "かんそう"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Karena udara kering pada musim dingin, saya menjemur cucian di dalam kamar.",
+    "explanation": "Yang perlu dijaga adalah bunyi panjang pada そう. 乾燥 dibaca かんそう dan berarti kering.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "かんぞう adalah bacaan 肝臓 yang berarti hati, sedangkan 乾燥 dibaca かんそう dengan そ tanpa dakuten."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "かんそ memendekkan bunyi akhir, padahal 乾燥 dibaca かんそう dengan そう panjang."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "がんそう memakai がん bersuara di awal, padahal 乾燥 yang berarti kering dibaca かんそう."
+      }
+    ],
+    "evidence": "空気が乾燥するは、空気が乾くことである。乾燥はかんそうと読む。",
+    "tags": [
+      "kanji",
+      "bacaan",
+      "rumah"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:35:43.642Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-kr-003",
+    "exam": "n2",
+    "type": "kanji_reading",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 3,
+    "prompt": "部長は[[柔軟]]な考え方で、若い社員の提案にも耳を傾ける。",
+    "choices": [
+      {
+        "text": "じゅうなん"
+      },
+      {
+        "text": "にゅうなん"
+      },
+      {
+        "text": "じゅなん"
+      },
+      {
+        "text": "じゅうだん"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Kepala bagian berpikiran fleksibel dan juga mau mendengarkan usulan pegawai muda.",
+    "explanation": "Kalau 柔 muncul dalam 柔軟, bacanya じゅう, bukan にゅう. Kata じゅうなん berarti fleksibel.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "にゅうなん memakai にゅう pada 柔, padahal dalam 柔軟 kanji itu dibaca じゅう sehingga seluruhnya menjadi じゅうなん."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "じゅなん tidak memiliki bunyi panjang pada じゅう, sedangkan bacaan 柔軟 yang benar adalah じゅうなん."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "じゅうだん memakai だん bersuara pada 軟, padahal 柔軟 dibaca じゅうなん dengan なん."
+      }
+    ],
+    "evidence": "柔軟な考え方は、決まりにとらわれずに物事を考えることである。柔軟はじゅうなんと読む。",
+    "tags": [
+      "kanji",
+      "bacaan",
+      "kerja"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:35:43.642Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-kw-001",
+    "exam": "n2",
+    "type": "kanji_writing",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 4,
+    "prompt": "この機械を動かすには、画面に出る指示に従って[[そうさ]]する。",
+    "choices": [
+      {
+        "text": "捜査"
+      },
+      {
+        "text": "創作"
+      },
+      {
+        "text": "操作"
+      },
+      {
+        "text": "捜索"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Untuk menjalankan mesin ini, ikuti petunjuk di layar dan operasikan mesinnya.",
+    "explanation": "Mesin dioperasikan dengan 操作する. 操作 dibaca そうさ, tanpa bunyi く di akhir.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "捜査 juga dibaca そうさ tetapi berarti penyelidikan, bukan mengoperasikan mesin."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "創作 dibaca そうさく dan berarti menciptakan karya, sehingga bunyinya pun berbeda dari そうさ."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "捜索 dibaca そうさく dan berarti mencari orang atau barang, bukan そうさ yang berarti pengoperasian."
+      }
+    ],
+    "evidence": "機械を操作するは、機械を目的に合うように動かすことである。操作はそうさと読む。",
+    "tags": [
+      "kanji",
+      "tulisan",
+      "teknologi"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:35:43.642Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-kw-002",
+    "exam": "n2",
+    "type": "kanji_writing",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 5,
+    "prompt": "犬が急に飛びかかり、通行人を[[おそう]]ところだった。",
+    "choices": [
+      {
+        "text": "襲う"
+      },
+      {
+        "text": "追う"
+      },
+      {
+        "text": "装う"
+      },
+      {
+        "text": "沿う"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Anjing itu tiba-tiba menerjang dan hampir menyerang orang yang lewat.",
+    "explanation": "Serangan tiba-tiba disebut 襲う, dibaca おそう. Anjing yang menerjang orang cocok dengan kata ini.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "追う dibaca おう dan berarti mengejar, jadi kehilangan bunyi そ dari おそう."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "装う dibaca よそおう dan berarti berdandan atau berpura-pura, bukan おそう yang berarti menyerang."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "沿う dibaca そう dan berarti mengikuti sesuatu, sedangkan 襲う dibaca おそう dengan お di awal."
+      }
+    ],
+    "evidence": "通行人を襲うは、道を通っている人を急に攻撃することである。襲うはおそうと読む。",
+    "tags": [
+      "kanji",
+      "tulisan",
+      "keamanan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:35:43.642Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-kw-003",
+    "exam": "n2",
+    "type": "kanji_writing",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 6,
+    "prompt": "この施設を長く使うためには、定期的な[[いじ]]が欠かせない。",
+    "choices": [
+      {
+        "text": "意地"
+      },
+      {
+        "text": "移住"
+      },
+      {
+        "text": "以上"
+      },
+      {
+        "text": "維持"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Untuk menggunakan fasilitas ini dalam waktu lama, pemeliharaan berkala sangat diperlukan.",
+    "explanation": "Agar fasilitas tetap dalam kondisi baik, yang diperlukan adalah 維持. 定期的な維持 berarti pemeliharaan berkala.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "意地 juga dibaca いじ tetapi berarti keras kepala atau keteguhan hati, bukan pemeliharaan fasilitas."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "移住 dibaca いじゅう dan berarti pindah tempat tinggal, sehingga bunyinya lebih panjang dan artinya bukan pemeliharaan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "以上 dibaca いじょう dan berarti lebih dari atau selesai, bukan いじ yang berarti mempertahankan kondisi."
+      }
+    ],
+    "evidence": "施設を維持するは、施設をよい状態のまま保つことである。維持はいじと読む。",
+    "tags": [
+      "kanji",
+      "tulisan",
+      "fasilitas"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:35:43.642Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-wf-001",
+    "exam": "n2",
+    "type": "word_formation",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 7,
+    "prompt": "駅まで歩くのをやめたら、最近少し太り＿＿＿だ。",
+    "choices": [
+      {
+        "text": "中"
+      },
+      {
+        "text": "気味"
+      },
+      {
+        "text": "放題"
+      },
+      {
+        "text": "通し"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Sejak berhenti berjalan kaki ke stasiun, akhir-akhir ini saya agak bertambah gemuk.",
+    "explanation": "Kamu bisa memakai 気味 saat suatu kecenderungan mulai terasa sedikit. 太り気味だ berarti agak gemuk.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "中 berarti sedang berada dalam suatu keadaan atau kegiatan, tetapi 太り中 tidak lazim untuk keadaan agak gemuk."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "放題 berarti sepuasnya, sehingga bertentangan dengan 少し dan tidak membentuk ungkapan alami 太り放題だ di sini."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "通し berarti terus-menerus sampai selesai, sedangkan 太り通し bukan ungkapan lazim untuk kecenderungan berat badan."
+      }
+    ],
+    "evidence": "太り気味だは、少し太っている状態やその傾向があることを表す自然な言い方である。",
+    "tags": [
+      "bentuk kata",
+      "kesehatan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:35:43.642Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-wf-002",
+    "exam": "n2",
+    "type": "word_formation",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 8,
+    "prompt": "雨が強くなってきたので、公園での練習は早めに切り＿＿＿た。",
+    "choices": [
+      {
+        "text": "下げ"
+      },
+      {
+        "text": "出し"
+      },
+      {
+        "text": "込み"
+      },
+      {
+        "text": "上げ"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Karena hujan makin deras, latihan di taman diakhiri lebih awal.",
+    "explanation": "Untuk mengakhiri latihan sebelum waktunya, gunakan 切り上げる. Karena hujan, 早めに切り上げた terasa alami.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "切り下げる berarti menurunkan nilai atau harga, bukan mengakhiri latihan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "切り出す berarti mulai membicarakan sesuatu atau memotong bagian keluar, tidak cocok dengan latihan yang dihentikan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "切り込む berarti memotong masuk atau masuk ke suatu kelompok, bukan menyelesaikan kegiatan lebih awal."
+      }
+    ],
+    "evidence": "練習を切り上げるは、続けていた練習をそこで終わらせることである。",
+    "tags": [
+      "bentuk kata",
+      "olahraga"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:35:43.642Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-wf-003",
+    "exam": "n2",
+    "type": "word_formation",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 9,
+    "prompt": "案内メールを全員に＿＿＿する前に、宛先をもう一度確かめた。",
+    "choices": [
+      {
+        "text": "一斉送信"
+      },
+      {
+        "text": "一時送信"
+      },
+      {
+        "text": "一同送信"
+      },
+      {
+        "text": "一部送信"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Sebelum mengirim email pemberitahuan kepada semua orang sekaligus, saya memeriksa alamat tujuan sekali lagi.",
+    "explanation": "Untuk mengirim satu email ke banyak orang sekaligus, pakai 一斉送信. Kata 全員に menguatkan pilihan ini.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "一時 berarti sementara, tetapi 一時送信 bukan istilah lazim untuk mengirim email serentak kepada semua orang."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "一同 berarti semua orang dalam suatu kelompok dan biasanya merujuk orangnya, bukan membentuk istilah 一同送信."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "一部 berarti sebagian, sehingga bertentangan dengan 全員に dan tidak lazim dipakai sebagai 一部送信 dalam kalimat ini."
+      }
+    ],
+    "evidence": "全員に一斉送信するは、同じメールを大勢の相手に一度に送ることである。",
+    "tags": [
+      "bentuk kata",
+      "komunikasi"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:35:43.642Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-vc-001",
+    "exam": "n2",
+    "type": "vocabulary_context",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 10,
+    "prompt": "引き継ぎの際に責任の範囲を＿＿＿にして、後で争いが起こらないようにした。",
+    "choices": [
+      {
+        "text": "大まか"
+      },
+      {
+        "text": "率直"
+      },
+      {
+        "text": "明確"
+      },
+      {
+        "text": "精密"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Saat serah terima, batas tanggung jawab diperjelas agar tidak timbul perselisihan nanti.",
+    "explanation": "Agar tidak ada perselisihan, batas tanggung jawab harus jelas, jadi 明確にする yang tepat. Kata itu berarti membuat sesuatu menjadi jelas.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "大まか berarti garis besar atau kasar, sehingga kurang tegas untuk batas tanggung jawab yang harus mencegah perselisihan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "率直 berarti terus terang dan menggambarkan cara berbicara, bukan kejelasan batas tanggung jawab."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "精密 berarti sangat akurat atau terperinci untuk alat dan perhitungan, bukan pasangan alami dengan 責任の範囲."
+      }
+    ],
+    "evidence": "責任の範囲を明確にするは、誰がどこまで責任を持つのかをはっきりさせることである。",
+    "tags": [
+      "kosakata",
+      "kerja"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:35:43.642Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-vc-002",
+    "exam": "n2",
+    "type": "vocabulary_context",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 11,
+    "prompt": "電車の中で財布を＿＿＿してしまい、すぐ駅の事務所に届け出た。",
+    "choices": [
+      {
+        "text": "紛失"
+      },
+      {
+        "text": "損失"
+      },
+      {
+        "text": "喪失"
+      },
+      {
+        "text": "消失"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Saya kehilangan dompet di dalam kereta dan segera melaporkannya ke kantor stasiun.",
+    "explanation": "Kehilangan dompet disebut 紛失する. Kata ini dipakai untuk barang dan kejadiannya dapat dilaporkan ke kantor stasiun.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "損失 berarti kerugian atau hilangnya keuntungan, bukan pasangan lazim untuk kehilangan dompet."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "喪失 berarti kehilangan sesuatu yang penting seperti ingatan atau kepercayaan, bukan kehilangan barang sehari-hari."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "消失 berarti lenyap atau hilang dari pandangan, sedangkan kehilangan dompet dinyatakan dengan 紛失する."
+      }
+    ],
+    "evidence": "財布を紛失するは、持っていた財布をどこかで失くすことである。",
+    "tags": [
+      "kosakata",
+      "transportasi",
+      "kehilangan"
+    ],
+    "difficulty": 4,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:35:43.642Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-vc-003",
+    "exam": "n2",
+    "type": "vocabulary_context",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 12,
+    "prompt": "年齢とともに体力が＿＿＿してきたので、毎朝三十分歩くことにした。",
+    "choices": [
+      {
+        "text": "下落"
+      },
+      {
+        "text": "減退"
+      },
+      {
+        "text": "降下"
+      },
+      {
+        "text": "縮小"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Karena stamina melemah seiring bertambahnya usia, saya memutuskan berjalan kaki tiga puluh menit setiap pagi.",
+    "explanation": "Stamina yang melemah karena usia disebut 減退する. Kata ini juga lazim untuk ingatan atau nafsu makan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "下落 berarti turunnya harga atau nilai, bukan melemahnya stamina karena usia."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "降下 berarti turun dari udara atau dari tempat tinggi, bukan melemahnya stamina."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "縮小 berarti memperkecil ukuran atau skala, sedangkan stamina yang melemah disebut 減退する."
+      }
+    ],
+    "evidence": "体力が減退するは、体を動かす力が以前より弱くなることである。",
+    "tags": [
+      "kosakata",
+      "kesehatan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:35:43.642Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-vc-004",
+    "exam": "n2",
+    "type": "vocabulary_context",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 13,
+    "prompt": "市はごみの量を＿＿＿するため、生ごみを肥料に変える事業を始めた。",
+    "choices": [
+      {
+        "text": "短縮"
+      },
+      {
+        "text": "省略"
+      },
+      {
+        "text": "縮小"
+      },
+      {
+        "text": "削減"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Untuk mengurangi jumlah sampah, pemerintah kota memulai proyek mengubah sampah dapur menjadi pupuk.",
+    "explanation": "Tujuan proyek itu adalah mengurangi jumlah sampah, jadi 削減する yang tepat. Kata ini juga sering berpasangan dengan biaya atau emisi.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "短縮 berarti mempersingkat waktu atau jarak, sehingga tidak berpasangan dengan ごみの量."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "省略 berarti menghilangkan bagian yang dianggap tidak perlu, bukan mengurangi jumlah sampah melalui pengolahan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "縮小 berarti memperkecil ukuran atau skala, sedangkan jumlah sampah yang dikurangi lazim disebut 削減する."
+      }
+    ],
+    "evidence": "ごみの量を削減するは、出るごみの量を少なくすることである。",
+    "tags": [
+      "kosakata",
+      "lingkungan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:35:43.642Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-vp-001",
+    "exam": "n2",
+    "type": "vocabulary_paraphrase",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 14,
+    "prompt": "必要な物だけ買うつもりだったが、店員に勧められて[[余計なものまで]]買ってしまった。",
+    "choices": [
+      {
+        "text": "予定していた物だけ"
+      },
+      {
+        "text": "値段の高い物ばかり"
+      },
+      {
+        "text": "必要でない物まで"
+      },
+      {
+        "text": "同じ物をもう一つ"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Saya bermaksud membeli hanya barang yang diperlukan, tetapi karena bujukan pegawai toko, saya akhirnya membeli juga barang yang tidak perlu.",
+    "explanation": "Belanja tambahan yang tidak diperlukan disebut 余計なもの. Jadi artinya paling dekat dengan 必要でない物まで.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "予定していた物だけ berarti hanya barang yang sudah direncanakan, justru tidak mencakup pembelian tambahan dalam kalimat."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "値段の高い物ばかり menyoal harga yang mahal, sedangkan 余計なもの menyoal barang yang tidak perlu."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "同じ物をもう一つ berarti membeli satu barang yang sama lagi, padahal kalimat tidak membicarakan barang ganda."
+      }
+    ],
+    "evidence": "余計なものは必要ではないものや必要以上のものを指すので、必要でない物までに言い換えられる。",
+    "tags": [
+      "parafrase",
+      "belanja"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:35:43.642Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-vp-002",
+    "exam": "n2",
+    "type": "vocabulary_paraphrase",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 15,
+    "prompt": "昨夜は静かだったが、明け方、[[にわかに]]風が強くなった。",
+    "choices": [
+      {
+        "text": "急に"
+      },
+      {
+        "text": "次第に"
+      },
+      {
+        "text": "時折"
+      },
+      {
+        "text": "わずかに"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Semalam cuaca tenang, tetapi menjelang fajar angin tiba-tiba menguat.",
+    "explanation": "Perubahan anginnya terjadi mendadak, bukan berangsur-angsur. Karena itu にわかに sama artinya dengan 急に.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "次第に berarti berangsur-angsur, berlawanan dengan perubahan mendadak yang ditunjukkan にわかに."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "時折 berarti kadang-kadang dan menunjukkan frekuensi, bukan perubahan tiba-tiba."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "わずかに berarti sedikit saja dan menunjukkan derajat, bukan waktu perubahan yang mendadak."
+      }
+    ],
+    "evidence": "にわかに風が強くなったは、急に風が強くなったと同じ意味である。",
+    "tags": [
+      "parafrase",
+      "cuaca"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:35:43.642Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-vp-003",
+    "exam": "n2",
+    "type": "vocabulary_paraphrase",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 16,
+    "prompt": "説明書には専門用語が多かったが、図のおかげで内容は[[おおむね]]理解できた。",
+    "choices": [
+      {
+        "text": "完全に"
+      },
+      {
+        "text": "一部分だけ"
+      },
+      {
+        "text": "細かい所まで"
+      },
+      {
+        "text": "ほぼ"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Panduan itu berisi banyak istilah khusus, tetapi berkat gambar-gambarnya saya dapat memahami hampir seluruh isinya.",
+    "explanation": "Gambar membantu pembaca memahami hampir seluruh isi, bukan menjamin semua detail dipahami. Jadi おおむね paling dekat dengan ほぼ.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "完全に berarti sepenuhnya tanpa kekurangan, lebih mutlak daripada おおむね yang berarti hampir seluruhnya."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "一部分だけ berarti hanya sebagian, cakupannya jauh lebih kecil daripada おおむね."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "細かい所まで berarti sampai bagian terperinci, sedangkan おおむね menekankan hampir seluruhnya dan belum tentu semua detail."
+      }
+    ],
+    "evidence": "おおむね理解できたは、細部までは分からなくても全体のほとんどが理解できたという意味である。",
+    "tags": [
+      "parafrase",
+      "pemahaman"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:35:43.642Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-vu-001",
+    "exam": "n2",
+    "type": "vocabulary_usage",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 17,
+    "prompt": "[[打ち明ける]]",
+    "choices": [
+      {
+        "text": "雨がやんだので、窓を打ち明けて空気を入れ替えた。"
+      },
+      {
+        "text": "不安を一人で抱え込まず、家族に悩みを打ち明けた。"
+      },
+      {
+        "text": "届いた封筒を打ち明けて、中の手紙を読んだ。"
+      },
+      {
+        "text": "駅前に新しい店を打ち明けた。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Mengungkapkan perasaan atau rahasia.",
+    "explanation": "打ち明ける dipakai saat kamu menceritakan rahasia atau perasaan yang disimpan. Di sini yang diungkapkan adalah 悩み kepada keluarga.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "打ち明ける berarti mengungkapkan perasaan atau rahasia, bukan membuka jendela, jadi di sini digunakan 開けて."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "封筒を開ける berarti membuka amplop, sedangkan 打ち明ける dipakai untuk mengungkapkan isi hati atau rahasia."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "店を開く berarti membuka usaha, sementara 打ち明ける tidak berarti membuka tempat usaha."
+      }
+    ],
+    "evidence": "悩みを打ち明けるは、一人で隠していた悩みを包み隠さず話すことである。",
+    "tags": [
+      "penggunaan",
+      "komunikasi"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:35:43.642Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n2-vu-002",
+    "exam": "n2",
+    "type": "vocabulary_usage",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 18,
+    "prompt": "[[見込み]]",
+    "choices": [
+      {
+        "text": "窓から海の見込みがよい部屋を選んだ。"
+      },
+      {
+        "text": "山の上からの見込みが素晴らしく、しばらくそこに立っていた。"
+      },
+      {
+        "text": "この調子で進めば、工事は来月終わる見込みだ。"
+      },
+      {
+        "text": "写真よりも実物の見込みがよくて、思わず買ってしまった。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Perkiraan atau kemungkinan.",
+    "explanation": "Cari kalimat yang membicarakan perkiraan masa depan. 見込み pada 来月終わる見込みだ berarti diperkirakan selesai bulan depan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "見込み berarti prospek atau perkiraan, sedangkan pemandangan laut dari jendela disebut 海の眺め."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "見込み bukan pemandangan dari atas gunung, jadi bagian itu seharusnya memakai 眺めが素晴らしく."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "見込み bukan tampilan suatu barang, sehingga kalimat ini memerlukan 実物の見た目がよくて."
+      }
+    ],
+    "evidence": "工事は来月終わる見込みだは、今の様子では来月終わると予想されるという意味である。",
+    "tags": [
+      "penggunaan",
+      "konstruksi"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T02:35:43.642Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  }
+]
