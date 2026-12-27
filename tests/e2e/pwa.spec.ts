@@ -91,7 +91,7 @@ test("manifest, ikon, dan service worker production siap dipasang", async ({ pag
     start_url: "/",
     scope: "/",
     display: "standalone",
-    theme_color: "#2b4c9b",
+    theme_color: "#1f4fb0",
     background_color: "#f7f8fa",
   });
   expect(manifest.icons).toEqual(expect.arrayContaining([
@@ -114,7 +114,7 @@ test("manifest, ikon, dan service worker production siap dipasang", async ({ pag
   expect(workerResponse.headers()["cache-control"]).toContain("no-cache");
   await page.goto("/offline");
   await waitForServiceWorker(page);
-  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#2b4c9b");
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#1f4fb0");
   await expect(page.locator('meta[name="mobile-web-app-capable"]')).toHaveAttribute("content", "yes");
   await expect(page.locator('meta[name="apple-mobile-web-app-title"]')).toHaveAttribute("content", "Nihongoin");
 });
