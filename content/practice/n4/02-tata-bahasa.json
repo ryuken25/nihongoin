@@ -1,0 +1,739 @@
+[
+  {
+    "id": "n4-gf-001",
+    "exam": "n4",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 1,
+    "prompt": "妹が新しいキーボードを買いました。日本語のメールを書く練習をしています。\nＡ「そのキーボードで、日本語のメールを書けますか。」 Ｂ「はい、ひらがなも漢字も＿＿＿。」",
+    "choices": [
+      {
+        "text": "書いてあります"
+      },
+      {
+        "text": "書けます"
+      },
+      {
+        "text": "書かれます"
+      },
+      {
+        "text": "書かせます"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Adik perempuan saya membeli keyboard baru. Ia sedang berlatih menulis email berbahasa Jepang. A: Bisakah kamu menulis email berbahasa Jepang dengan keyboard itu? B: Bisa, saya dapat menulis hiragana maupun kanji.",
+    "explanation": "Pertanyaannya memakai 書けますか untuk menanyakan kemampuan, jadi jawabannya juga 書けます. ひらがなも漢字も adalah hal yang bisa ditulis.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "書いてあります berarti sudah tertulis, padahal yang ditanya adalah kemampuan orang menulis, bukan keadaan tulisan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "書かれます berarti ditulis, padahal di sini orangnya yang mampu menulis hiragana dan kanji."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "書かせます berarti menyuruh orang lain menulis, padahal tidak ada orang yang disuruh dalam jawaban ini."
+      }
+    ],
+    "evidence": "書けますか menanyakan kemampuan. Jawaban はい perlu dilanjutkan dengan bentuk potensial 書けます.",
+    "tags": [
+      "tata-bahasa",
+      "potensial",
+      "teknologi"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T01:18:23.104Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-gf-002",
+    "exam": "n4",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 2,
+    "prompt": "私は犬を{飼|か}っています。仕事で、家に帰るのが夜十時になる日があります。\nそんな日は、隣の{佐藤|さとう}さんにうちの犬を散歩に連れて行って＿＿＿。",
+    "choices": [
+      {
+        "text": "あげます"
+      },
+      {
+        "text": "くれます"
+      },
+      {
+        "text": "おきます"
+      },
+      {
+        "text": "もらいます"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Saya memelihara anjing. Ada hari ketika saya baru pulang ke rumah pukul sepuluh malam karena pekerjaan. Pada hari seperti itu, saya meminta Sato, tetangga saya, mengajak anjing saya jalan-jalan.",
+    "explanation": "私は orang yang menerima bantuan, sedangkan 佐藤さんに adalah orang yang melakukannya. Susunan ini memakai てもらいます.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "あげます berarti memberi bantuan kepada orang lain, padahal justru saya yang menerima bantuan dari Sato."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "くれます berarti orang lain melakukan sesuatu untuk saya, tetapi pelakunya ditandai が, bukan に seperti pada 佐藤さんに."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "おきます berarti melakukan sesuatu lebih dulu untuk persiapan, padahal bantuan ini diterima ketika saya pulang larut."
+      }
+    ],
+    "evidence": "Pembicara menerima bantuan dari orang yang ditandai に. Karena itu digunakan 佐藤さんに連れて行ってもらいます.",
+    "tags": [
+      "tata-bahasa",
+      "te-morau",
+      "tetangga"
+    ],
+    "difficulty": 2,
+    "version": 3,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T01:18:23.104Z",
+      "checkedVersion": 3,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-gf-003",
+    "exam": "n4",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 3,
+    "prompt": "Ａ「駅前の新しいパン屋に行きたいんですが、いつがいいですか。」 Ｂ「その店に行く＿＿＿、午前中がいいですよ。午後はパンがすぐになくなります。」",
+    "choices": [
+      {
+        "text": "なら"
+      },
+      {
+        "text": "と"
+      },
+      {
+        "text": "のに"
+      },
+      {
+        "text": "から"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "A: Saya ingin pergi ke toko roti baru di depan stasiun, kapan sebaiknya pergi? B: Kalau kamu akan pergi ke toko itu, sebaiknya pada pagi hari. Pada siang hari, rotinya cepat habis.",
+    "explanation": "Rencana A sudah disebut, lalu B memberi saran untuk rencana itu. Dalam susunan seperti ini, 行くなら berarti kalau kamu akan pergi.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "と menandai hasil yang otomatis atau umum, padahal bagian sesudahnya adalah saran tentang waktu pergi."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "のに berarti meskipun, tetapi rencana pergi dan saran pergi pada pagi hari tidak saling bertentangan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "から berarti karena, padahal 午前中がいいです adalah saran, bukan akibat dari pergi ke toko."
+      }
+    ],
+    "evidence": "A bertanya kapan sebaiknya pergi. B mengambil rencana その店に行く sebagai bahasan dan memberi saran dengan なら.",
+    "tags": [
+      "tata-bahasa",
+      "nara",
+      "belanja"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T01:18:23.104Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-gf-004",
+    "exam": "n4",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 4,
+    "prompt": "{台所|だいどころ}からいいにおいがしてきます。母が作っているカレーは、とてもおいし＿＿＿。",
+    "choices": [
+      {
+        "text": "ようです"
+      },
+      {
+        "text": "らしいです"
+      },
+      {
+        "text": "そうです"
+      },
+      {
+        "text": "みたいです"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Ada aroma sedap keluar dari dapur. Kari yang sedang dimasak Ibu tampaknya sangat enak.",
+    "explanation": "おいしそうです berarti kelihatannya enak berdasarkan kesan dari aromanya. Setelah おいし, hanya そうです yang bisa langsung mengikuti.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ようです berarti tampak seperti, tetapi bentuk yang benar adalah おいしいようです, bukan おいしようです."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "らしいです berarti tampaknya atau khas, tetapi sesudah adjectiva ini harus tetap ada い sehingga menjadi おいしいらしいです."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "みたいです berarti seperti, tetapi bentuk yang benar adalah おいしいみたいです, bukan おいしみたいです."
+      }
+    ],
+    "evidence": "Aroma dari dapur menjadi dasar penilaian. Bentuk おいし＋そうです tepat untuk kesan bahwa karinya enak.",
+    "tags": [
+      "tata-bahasa",
+      "sou-desu",
+      "makanan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T01:18:23.104Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-gf-005",
+    "exam": "n4",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 5,
+    "prompt": "朝は熱が下がっていたのに、長い時間働いたので、夕方また熱が出て＿＿＿。",
+    "choices": [
+      {
+        "text": "おきました"
+      },
+      {
+        "text": "しまいました"
+      },
+      {
+        "text": "みました"
+      },
+      {
+        "text": "ありました"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Padahal demam saya sudah turun pada pagi hari, tetapi saya bekerja berjam-jam sehingga sore harinya demam lagi.",
+    "explanation": "長い時間働いた menjadi penyebab saya akhirnya demam lagi, jadi てしまう menunjukkan hasil yang disesalkan. 熱が出てしまいました berarti akhirnya demam lagi.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "おきました berarti melakukan lebih dulu untuk persiapan, padahal demam lagi adalah akibat yang tidak diinginkan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "みました berarti mencoba melakukan, padahal demam lagi bukan percobaan yang disengaja."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "ありました dipakai untuk keadaan hasil suatu tindakan, tetapi 熱が出てありました tidak membentuk arti yang wajar di sini."
+      }
+    ],
+    "evidence": "Ada pertentangan dengan 熱が下がっていたのに dan akibat yang disesalkan setelah 長い時間働いた. Karena itu dipakai 熱が出てしまいました.",
+    "tags": [
+      "tata-bahasa",
+      "te-shimau",
+      "kesehatan"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T01:18:23.104Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-gf-006",
+    "exam": "n4",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 6,
+    "prompt": "学校の図書館で借りた本を返す日を忘れて、先生に注意＿＿＿。",
+    "choices": [
+      {
+        "text": "しました"
+      },
+      {
+        "text": "させました"
+      },
+      {
+        "text": "してくれました"
+      },
+      {
+        "text": "されました"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Saya lupa tanggal pengembalian buku yang dipinjam dari perpustakaan sekolah dan ditegur oleh guru.",
+    "explanation": "Karena terlambat mengembalikan buku, sayalah yang ditegur guru. 注意されました adalah bentuk pasif, dan orang yang menegur ditandai に.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "しました berarti menegur, tetapi bentuk ini membuat saya menegur guru, berbalik dari keadaan terlambat mengembalikan buku."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "させました berarti membuat orang menegur, padahal saya tidak menyuruh guru menegur seseorang."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "してくれました berarti menegur untuk kebaikan saya, tetapi dengan 先生に bentuk ini justru menjadikan guru pihak yang ditegur."
+      }
+    ],
+    "evidence": "Orang yang lupa mengembalikan buku adalah pembicara. Teguran dari guru diterima pembicara, sehingga bentuknya 注意されました.",
+    "tags": [
+      "tata-bahasa",
+      "pasif",
+      "sekolah"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T01:18:23.104Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-gf-007",
+    "exam": "n4",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 7,
+    "prompt": "会社から「来月から大阪の{支店|してん}で働いてください」と言われました。つまり、来月から大阪で働く＿＿＿。",
+    "choices": [
+      {
+        "text": "ことになりました"
+      },
+      {
+        "text": "ことにしました"
+      },
+      {
+        "text": "ことがあります"
+      },
+      {
+        "text": "ことにしています"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Perusahaan meminta saya bekerja di cabang Osaka mulai bulan depan. Jadi, telah diputuskan bahwa saya akan bekerja di Osaka mulai bulan depan.",
+    "explanation": "Arahan perusahaan membuat perpindahan itu menjadi keputusan di luar diri saya, jadi ことになりました. ことにしました akan berarti saya sendiri yang memutuskan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "ことにしました berarti saya memutuskan sendiri, padahal perpindahan ini merupakan arahan dari perusahaan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ことがあります berarti pernah melakukan, padahal 来月から menunjukkan pekerjaan baru pada waktu mendatang, bukan pengalaman."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "ことにしています berarti menjadikan sesuatu sebagai kebiasaan, padahal kalimat ini membicarakan satu keputusan pindah ke cabang Osaka."
+      }
+    ],
+    "evidence": "会社から働いてくださいと言われました menunjukkan keputusan dari pihak lain. Karena itu digunakan 働くことになりました.",
+    "tags": [
+      "tata-bahasa",
+      "koto-ni-naru",
+      "kerja"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T01:18:23.104Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-so-001",
+    "exam": "n4",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 8,
+    "prompt": "＿＿ ＿＿ ★ ＿＿。",
+    "choices": [
+      {
+        "text": "シャワーの時間を短くしました"
+      },
+      {
+        "text": "水を"
+      },
+      {
+        "text": "ために"
+      },
+      {
+        "text": "大切にする"
+      }
+    ],
+    "answerIndex": 2,
+    "starPosition": 3,
+    "correctOrder": [
+      1,
+      3,
+      2,
+      0
+    ],
+    "translation": "Saya mempersingkat waktu mandi demi menghemat air.",
+    "explanation": "水を大切にする adalah tujuan, lalu ために menghubungkannya dengan tindakan mempersingkat waktu mandi. Kalimat utuhnya menjadi 水を大切にするために、シャワーの時間を短くしました.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "シャワーの時間を短くしました berarti mempersingkat waktu mandi, tetapi tindakan ini harus diletakkan setelah tujuan 水を大切にするために."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "水を berarti air sebagai sasaran, tetapi bagian ini harus mendahului 大切にする, bukan mengisi ★ setelahnya."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "大切にする berarti menggunakan dengan hemat, tetapi bagian ini harus berada antara 水を dan ために agar membentuk 水を大切にするために."
+      }
+    ],
+    "evidence": "Bentuk yang benar adalah 水を大切にするために、シャワーの時間を短くしました. Tujuannya adalah menghemat air dan tindakannya adalah mempersingkat waktu mandi.",
+    "tags": [
+      "susun-kalimat",
+      "tame-ni",
+      "lingkungan"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T01:18:23.104Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis.",
+      "starOrderChecks": [
+        "0,1,2,3:ditolak",
+        "0,1,3,2:ditolak",
+        "0,2,1,3:ditolak",
+        "0,2,3,1:ditolak",
+        "0,3,1,2:ditolak",
+        "0,3,2,1:ditolak",
+        "1,0,2,3:ditolak",
+        "1,0,3,2:ditolak",
+        "1,2,0,3:ditolak",
+        "1,2,3,0:ditolak",
+        "1,3,0,2:ditolak",
+        "1,3,2,0:diterima",
+        "2,0,1,3:ditolak",
+        "2,0,3,1:ditolak",
+        "2,1,0,3:ditolak",
+        "2,1,3,0:ditolak",
+        "2,3,0,1:ditolak",
+        "2,3,1,0:ditolak",
+        "3,0,1,2:ditolak",
+        "3,0,2,1:ditolak",
+        "3,1,0,2:ditolak",
+        "3,1,2,0:ditolak",
+        "3,2,0,1:ditolak",
+        "3,2,1,0:ditolak"
+      ]
+    }
+  },
+  {
+    "id": "n4-so-002",
+    "exam": "n4",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 9,
+    "prompt": "＿＿ ＿＿ ★ ＿＿。",
+    "choices": [
+      {
+        "text": "なるように"
+      },
+      {
+        "text": "日本語が"
+      },
+      {
+        "text": "毎日ラジオを聞いています"
+      },
+      {
+        "text": "上手に"
+      }
+    ],
+    "answerIndex": 0,
+    "starPosition": 3,
+    "correctOrder": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "translation": "Saya mendengarkan radio setiap hari agar bahasa Jepang saya menjadi lebih fasih.",
+    "explanation": "日本語が上手になる adalah perubahan kemampuan yang diinginkan. ように menghubungkan tujuan itu dengan usaha 毎日ラジオを聞いています.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "日本語が berarti bahasa Jepang sebagai pihak yang berubah, tetapi bagian ini harus berada di awal sebelum 上手になる."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "毎日ラジオを聞いています berarti mendengarkan radio setiap hari, tetapi usaha ini harus diletakkan setelah tujuan なるように."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "上手に berarti dengan fasih, tetapi bagian ini harus mendahului なる untuk membentuk 上手になる."
+      }
+    ],
+    "evidence": "Bentuk yang benar adalah 日本語が上手になるように、毎日ラジオを聞いています. 上手になる adalah tujuan dan mendengarkan radio adalah usahanya.",
+    "tags": [
+      "susun-kalimat",
+      "you-ni",
+      "belajar"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T01:18:23.104Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis.",
+      "starOrderChecks": [
+        "0,1,2,3:ditolak",
+        "0,1,3,2:ditolak",
+        "0,2,1,3:ditolak",
+        "0,2,3,1:ditolak",
+        "0,3,1,2:ditolak",
+        "0,3,2,1:ditolak",
+        "1,0,2,3:ditolak",
+        "1,0,3,2:ditolak",
+        "1,2,0,3:ditolak",
+        "1,2,3,0:ditolak",
+        "1,3,0,2:diterima",
+        "1,3,2,0:ditolak",
+        "2,0,1,3:ditolak",
+        "2,0,3,1:ditolak",
+        "2,1,0,3:ditolak",
+        "2,1,3,0:ditolak",
+        "2,3,0,1:ditolak",
+        "2,3,1,0:ditolak",
+        "3,0,1,2:ditolak",
+        "3,0,2,1:ditolak",
+        "3,1,0,2:ditolak",
+        "3,1,2,0:ditolak",
+        "3,2,0,1:ditolak",
+        "3,2,1,0:ditolak"
+      ]
+    }
+  },
+  {
+    "id": "n4-so-003",
+    "exam": "n4",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 10,
+    "prompt": "＿＿ ＿＿ ★ ＿＿。",
+    "choices": [
+      {
+        "text": "映画が"
+      },
+      {
+        "text": "飲み物を買ってきます"
+      },
+      {
+        "text": "始まる"
+      },
+      {
+        "text": "までに"
+      }
+    ],
+    "answerIndex": 3,
+    "starPosition": 3,
+    "correctOrder": [
+      0,
+      2,
+      3,
+      1
+    ],
+    "translation": "Saya akan pergi membeli minuman sebelum film dimulai.",
+    "explanation": "映画が始まる adalah batas waktunya, lalu までに menunjukkan bahwa minuman dibeli sebelum itu. Urutannya menjadi 映画が始まるまでに、飲み物を買ってきます.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "映画が berarti film sebagai pihak yang dimulai, tetapi bagian ini harus mendahului 始まる."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "飲み物を買ってきます berarti pergi membeli minuman, tetapi kegiatan utama ini harus diletakkan setelah batas waktu 映画が始まるまでに."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "始まる berarti dimulai, tetapi bagian ini harus berada antara 映画が dan までに untuk membentuk 映画が始まるまでに."
+      }
+    ],
+    "evidence": "Bentuk yang benar adalah 映画が始まるまでに、飲み物を買ってきます. Pembelian minuman dilakukan sebelum film dimulai.",
+    "tags": [
+      "susun-kalimat",
+      "made-ni",
+      "hiburan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T01:18:23.104Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis.",
+      "starOrderChecks": [
+        "0,1,2,3:ditolak",
+        "0,1,3,2:ditolak",
+        "0,2,1,3:ditolak",
+        "0,2,3,1:diterima",
+        "0,3,1,2:ditolak",
+        "0,3,2,1:ditolak",
+        "1,0,2,3:ditolak",
+        "1,0,3,2:ditolak",
+        "1,2,0,3:ditolak",
+        "1,2,3,0:ditolak",
+        "1,3,0,2:ditolak",
+        "1,3,2,0:ditolak",
+        "2,0,1,3:ditolak",
+        "2,0,3,1:ditolak",
+        "2,1,0,3:ditolak",
+        "2,1,3,0:ditolak",
+        "2,3,0,1:ditolak",
+        "2,3,1,0:ditolak",
+        "3,0,1,2:ditolak",
+        "3,0,2,1:ditolak",
+        "3,1,0,2:ditolak",
+        "3,1,2,0:ditolak",
+        "3,2,0,1:ditolak",
+        "3,2,1,0:ditolak"
+      ]
+    }
+  },
+  {
+    "id": "n4-so-004",
+    "exam": "n4",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 11,
+    "prompt": "＿＿ ＿＿ ★ ＿＿。",
+    "choices": [
+      {
+        "text": "駅に着いた"
+      },
+      {
+        "text": "ばかり"
+      },
+      {
+        "text": "です"
+      },
+      {
+        "text": "電車が"
+      }
+    ],
+    "answerIndex": 1,
+    "starPosition": 3,
+    "correctOrder": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "translation": "Kereta baru saja tiba di stasiun.",
+    "explanation": "着いたばかりです berarti baru saja tiba. Karena ばかり harus mengikuti bentuk lampau 着いた, susunannya menjadi 電車が駅に着いたばかりです.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "駅に着いた berarti telah tiba di stasiun, tetapi bagian ini harus berada setelah 電車が dan sebelum ばかり."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "です berarti adalah, tetapi bagian ini harus berada di akhir setelah ばかり untuk membentuk ばかりです."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "電車が berarti kereta sebagai pihak yang tiba, tetapi bagian ini harus mengawali kalimat sebelum 駅に着いた."
+      }
+    ],
+    "evidence": "Bentuk yang benar adalah 電車が駅に着いたばかりです. 着いたばかりです menandai bahwa kereta baru saja tiba.",
+    "tags": [
+      "susun-kalimat",
+      "bakari",
+      "transportasi"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T01:18:23.104Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis.",
+      "starOrderChecks": [
+        "0,1,2,3:ditolak",
+        "0,1,3,2:ditolak",
+        "0,2,1,3:ditolak",
+        "0,2,3,1:ditolak",
+        "0,3,1,2:ditolak",
+        "0,3,2,1:ditolak",
+        "1,0,2,3:ditolak",
+        "1,0,3,2:ditolak",
+        "1,2,0,3:ditolak",
+        "1,2,3,0:ditolak",
+        "1,3,0,2:ditolak",
+        "1,3,2,0:ditolak",
+        "2,0,1,3:ditolak",
+        "2,0,3,1:ditolak",
+        "2,1,0,3:ditolak",
+        "2,1,3,0:ditolak",
+        "2,3,0,1:ditolak",
+        "2,3,1,0:ditolak",
+        "3,0,1,2:diterima",
+        "3,0,2,1:ditolak",
+        "3,1,0,2:ditolak",
+        "3,1,2,0:ditolak",
+        "3,2,0,1:ditolak",
+        "3,2,1,0:ditolak"
+      ]
+    }
+  }
+]

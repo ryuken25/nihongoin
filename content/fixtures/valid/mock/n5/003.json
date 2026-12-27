@@ -17,7 +17,7 @@
   "timedSection": "listening",
   "scoringSection": "listening",
   "order": 3,
-  "prompt": "音声を聞いて、正しいものを選んでください。",
+  "prompt": "{音声|おんせい}を{聞|き}いて、{正|ただ}しいものを{選|えら}んでください。",
   "choices": [
     {
       "text": "本を買います。"

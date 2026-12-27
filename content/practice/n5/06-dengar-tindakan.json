@@ -6,7 +6,7 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 16,
-    "prompt": "女の人はこのあと、まず何をしますか。",
+    "prompt": "{女|おんな}の{人|ひと}はこのあと、まず{何|なに}をしますか。",
     "choices": [
       {
         "text": "お茶を作ります。"
@@ -100,7 +100,7 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 17,
-    "prompt": "男の人はこれから何をしますか。",
+    "prompt": "{男|おとこ}の{人|ひと}はこれから{何|なに}をしますか。",
     "choices": [
       {
         "text": "野菜を切ります。"
@@ -193,7 +193,7 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 50,
-    "prompt": "学生は今、何をしますか。",
+    "prompt": "{学生|がくせい}は{今|いま}、{何|なに}をしますか。",
     "choices": [
       {
         "text": "本を読みます。"
@@ -287,7 +287,7 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 51,
-    "prompt": "男の人はこのあと、まず何をしますか。",
+    "prompt": "{男|おとこ}の{人|ひと}はこのあと、まず{何|なに}をしますか。",
     "choices": [
       {
         "text": "花に水をやります。"
@@ -381,7 +381,7 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 52,
-    "prompt": "ふたりはこのあと、いっしょに何をしますか。",
+    "prompt": "ふたりはこのあと、いっしょに{何|なに}をしますか。",
     "choices": [
       {
         "text": "ジュースを買います。"
@@ -475,7 +475,7 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 19,
-    "prompt": "家から学校へ行きます。家を出るとき、家の人に何と言いますか。",
+    "prompt": "{家|いえ}から{学校|がっこう}へ{行|い}きます。{家|いえ}を{出|で}るとき、{家|いえ}の{人|ひと}に{何|なん}と{言|い}いますか。",
     "choices": [
       {
         "text": "いってきます。"
@@ -531,7 +531,7 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 53,
-    "prompt": "友達の家で、晩ご飯が出ました。食べる前に、何と言いますか。",
+    "prompt": "{友達|ともだち}の{家|いえ}で、{晩|ばん}ご{飯|はん}が{出|で}ました。{食|た}べる{前|まえ}に、{何|なん}と{言|い}いますか。",
     "choices": [
       {
         "text": "ごちそうさまでした。"
@@ -587,7 +587,7 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 54,
-    "prompt": "友達の誕生日です。あなたはプレゼントをあげました。友達は何と言いますか。",
+    "prompt": "{友達|ともだち}の{誕生日|たんじょうび}です。あなたはプレゼントをあげました。{友達|ともだち}は{何|なん}と{言|い}いますか。",
     "choices": [
       {
         "text": "おめでとうございます。"

@@ -1,0 +1,254 @@
+[
+  {
+    "kind": "stimulus",
+    "id": "n4-stim-repair-circle",
+    "exam": "n4",
+    "text": "私の町には、古い家具やラジオを直す会があります。毎月第二日曜日に、{公民館|こうみんかん}で開かれています。私がこの会を手伝い始めたのは、一年前です。それまでは、壊れたものをすぐに捨てていましたが、近所の小林さんに、まだ使えるかもしれないから、見せてほしいと言われました。小林さんは{椅子|いす}の足を十分ほどで直してくれました。その時、ものを大切にしながら、近所の人ともっと話せる会があればいいと思いました。\n今では、私は受付で、持って来た人に壊れた時の様子を聞き、直す人に伝えています。同じように壊れていても、直し方が違うことがあるからです。また、直すところを見ながら説明を聞けるように、席も用意しました。先月は、私の隣に座っていた高校生が、自分のラジオを初めて直しました。帰りに「捨てなくてよかったです。次は弟の時計も持ってきます」と笑っていました。\nこの会には、ものの直し方を教える人と、私のように受付やお茶の準備をする人がいます。参加した人は、ここで友達になって、町のイベントに誘ってもらうようになりました。最初は、捨てるものが少なくなればいいと思っていましたが、今は、私にはこのことが一番うれしいです。",
+    "translation": "Di kota saya, ada kegiatan memperbaiki perabot lama dan radio. Kegiatan ini diadakan di balai warga pada hari Minggu kedua setiap bulan. Saya mulai membantu kegiatan ini setahun yang lalu. Sebelumnya, saya langsung membuang barang yang rusak, tetapi tetangga saya, Kobayashi, meminta saya menunjukkan barang itu karena mungkin masih bisa dipakai. Kobayashi memperbaiki kaki kursi saya dalam waktu sekitar sepuluh menit. Saat itu, saya berpikir alangkah baiknya jika ada kegiatan yang memungkinkan saya merawat barang sambil lebih banyak berbicara dengan tetangga.\nSekarang saya bertugas di resepsionis, menanyakan keadaan saat barang rusak kepada orang yang membawanya, lalu menyampaikannya kepada orang yang memperbaiki. Sebab, barang yang rusak dengan cara yang sama kadang memerlukan cara perbaikan yang berbeda. Saya juga menyiapkan kursi agar orang dapat mendengarkan penjelasan sambil melihat proses perbaikan. Bulan lalu, seorang siswa SMA yang duduk di sebelah saya memperbaiki radionya sendiri untuk pertama kalinya. Saat pulang, ia tersenyum dan berkata, 'Syukurlah saya tidak membuangnya. Lain kali saya akan membawa jam milik adik saya juga.'\nDalam kegiatan ini, ada orang yang mengajarkan cara memperbaiki barang dan orang yang membantu di resepsionis atau menyiapkan teh seperti saya. Para peserta berteman di sini dan mulai diundang ke acara di kota. Awalnya saya berharap barang yang dibuang menjadi lebih sedikit, tetapi sekarang, bagi saya hal inilah yang paling membahagiakan.",
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T00:19:20.971Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-rm-001",
+    "exam": "n4",
+    "type": "reading_medium",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n4-stim-repair-circle",
+    "order": 1,
+    "prompt": "この文を書いた人はなぜ、この会を手伝い始めましたか。",
+    "choices": [
+      {
+        "text": "{公民館|こうみんかん}で受付の仕事を頼まれて、町の人とたくさん話したかったからです。"
+      },
+      {
+        "text": "壊れたものを捨てるにはお金がかかると知り、あまりお金を使いたくなかったからです。"
+      },
+      {
+        "text": "小林さんに{椅子|いす}を直してもらい、ものを直しながら人とも仲よくなりたいと思ったからです。"
+      },
+      {
+        "text": "自分で家具やラジオを直せるようになりたくて、小林さんに直し方を習いたかったからです。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Mengapa penulis mulai membantu kegiatan ini?",
+    "explanation": "Kuncinya ada pada pengalaman dengan kursi dan kalimat setelahnya. Penulis ingin merawat barang sekaligus menambah kesempatan berbicara dengan tetangga, jadi bantuan Kobayashi menjadi titik awalnya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "受付の仕事を頼まれて berarti diminta mengerjakan resepsionis, padahal penulis mulai atas keinginannya sendiri setelah kursinya diperbaiki."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "あまりお金を使いたくなかった berarti tidak ingin menghabiskan banyak uang, tetapi biaya membuang barang tidak pernah dibahas dan bukan alasan penulis."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "直し方を習いたかった berarti ingin belajar cara memperbaiki, sedangkan tugas penulis adalah menerima barang dan menyiapkan minuman, bukan menjadi tukang perbaikan."
+      }
+    ],
+    "evidence": "小林さんに椅子を直してもらった後、ものを大切にしながら、近所の人ともっと話せる会があればいいと思いました. Pengalaman itu menjadi alasan ia mulai membantu.",
+    "tags": [
+      "membaca",
+      "kegiatan-warga",
+      "alasan-berpartisipasi"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:19:20.971Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-rm-002",
+    "exam": "n4",
+    "type": "reading_medium",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n4-stim-repair-circle",
+    "order": 2,
+    "prompt": "このこと とありますが、何のことですか。",
+    "choices": [
+      {
+        "text": "ものを捨てないための会が、町の人が仲よくなる場所になったことです。"
+      },
+      {
+        "text": "受付をしていた人が、高校生にものの直し方を教えるようになったことです。"
+      },
+      {
+        "text": "年に一度の会が、毎月第二日曜日に{公民館|こうみんかん}で開かれるようになったことです。"
+      },
+      {
+        "text": "ものを直す人たちが、受付やお茶の準備だけをするようになったことです。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Apa yang dirujuk oleh このこと?",
+    "explanation": "Lihat bagian akhir secara berurutan. Yang membuat penulis paling senang adalah kegiatan ini berkembang dari harapan mengurangi barang yang dibuang menjadi tempat warga berteman.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "直し方を教えるようになった berarti petugas resepsionis menjadi pengajar cara memperbaiki, padahal penulis tetap di resepsionis dan siswa SMA itu memperbaiki radionya sendiri."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "年に一度の会 berarti kegiatan tahunan, sedangkan sejak awal teks menjelaskan kegiatan ini diadakan setiap bulan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "準備だけをするようになった berarti para tukang perbaikan beralih hanya menyiapkan minuman, tetapi teks membagi dua peran yang berjalan bersama."
+      }
+    ],
+    "evidence": "参加した人は、ここで友達になって、町のイベントに誘ってもらうようになりました menunjukkan hubungan antarwarga. 最初は捨てるものが少なくなればいい lalu diakhiri このこと, sehingga rujukannya adalah berkembangnya peran kegiatan tersebut.",
+    "tags": [
+      "membaca",
+      "rujukan-kata",
+      "perubahan-kegiatan"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:19:20.971Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n4-stim-health-app",
+    "exam": "n4",
+    "text": "会社で健康のために歩く会ができた時、私もスマートフォンのアプリを入れました。歩いた時間がわかるようにして、会の人たちと比べるためです。初めのうちは、会社の人と「今日は負けないぞ」などと言って、楽しかったです。しかし、二か月ぐらいたつと、毎日一位になりたくなって、疲れている日も長い時間歩いていました。雨の日には駅まで歩いて行ったので、かぜをひいたこともあります。その時は、本当に大変でした。\nある夜、寝る前にアプリをよく見ました。歩いた時間だけでなく、寝た時間も書けるところがありました。一週間も、寝た時間と次の朝の気分を書いてみました。すると、六時間より短い日は、昼過ぎに疲れて、仕事を間違えることもありました。私に必要なのは、誰かより長く歩くことではなく、自分の体のことを知ることでした。\n今は、ほかの人と比べるのを止めて、寝た時間と気分をアプリに書いています。週末には、好きな写真を撮りながら、ゆっくり歩きます。歩く時間は前より短くなりましたが、夜もよく眠れて、朝も早く起きられるようになりました。便利な道具でも、なぜ使うのかよく考えないと、体のためにならないことがあると思います。",
+    "translation": "Saat perusahaan membentuk kelompok jalan kaki untuk kesehatan, saya juga memasang aplikasi di ponsel pintar. Tujuannya agar saya mengetahui lama berjalan dan dapat membandingkannya dengan anggota kelompok. Pada awalnya, saya dan rekan kerja berkata, 'Hari ini aku tidak akan kalah,' dan kami menikmatinya. Namun, setelah sekitar dua bulan, saya menjadi ingin menduduki peringkat pertama setiap hari. Saya berjalan lama bahkan pada hari ketika saya lelah. Pada hari hujan, saya berjalan kaki sampai stasiun sehingga pernah masuk angin. Saat itu benar-benar berat.\nSuatu malam, saya memeriksa aplikasi dengan saksama sebelum tidur. Ternyata ada bagian untuk menulis waktu tidur selain melihat lama berjalan. Selama seminggu penuh, saya mencoba menulis waktu tidur dan perasaan keesokan paginya. Pada hari dengan tidur kurang dari enam jam, saya merasa lelah setelah tengah hari dan kadang membuat kesalahan dalam pekerjaan. Yang saya butuhkan adalah mengetahui keadaan tubuh sendiri, bukan berjalan lebih lama daripada orang lain.\nSekarang saya berhenti membandingkan diri dengan orang lain dan menggunakan aplikasi untuk menulis waktu tidur serta perasaan. Pada akhir pekan, saya berjalan perlahan sambil memotret hal-hal yang saya sukai. Waktu berjalan saya menjadi lebih singkat daripada sebelumnya, tetapi saya bisa tidur nyenyak pada malam hari dan bisa bangun lebih pagi. Saya merasa alat praktis pun dapat tidak bermanfaat bagi tubuh jika kita tidak memikirkan baik-baik mengapa menggunakannya.",
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T00:19:20.971Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-rm-003",
+    "exam": "n4",
+    "type": "reading_medium",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n4-stim-health-app",
+    "order": 3,
+    "prompt": "この文を書いた人はアプリの使い方を、初めのころと今でどのように変えましたか。",
+    "choices": [
+      {
+        "text": "初めは寝た時間を書くこと、今はほかの人と歩いた時間を比べることに使っています。"
+      },
+      {
+        "text": "初めも今も歩いた時間を比べることに使い、今は雨の日も同じように歩いています。"
+      },
+      {
+        "text": "初めは写真を撮ること、今は仕事の間違いを書くことに使っています。"
+      },
+      {
+        "text": "初めは歩いた時間を比べること、今は寝た時間と気分を書くことに使っています。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Bagaimana penulis mengubah cara menggunakan aplikasi antara masa awal dan sekarang?",
+    "explanation": "Bandingkan tujuan memasang aplikasi di awal dengan kalimat 今は di bagian terakhir. Arahnya berubah dari membandingkan lama berjalan menjadi menulis waktu tidur dan perasaan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Urutannya terbalik karena 歩いた時間を比べること adalah membandingkan lama berjalan pada awal, sedangkan 寝た時間を書くこと adalah menulis waktu tidur yang baru dilakukan sekarang."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "初めも今も berarti sejak awal sampai sekarang tetap, padahal ほかの人と比べるのを止めて menunjukkan kebiasaan membandingkan sudah dihentikan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "写真を撮ること berarti memotret dan 仕事の間違いを書くこと berarti menulis kesalahan kerja, tetapi aplikasi dipakai untuk lama berjalan, waktu tidur, dan perasaan."
+      }
+    ],
+    "evidence": "歩いた時間がわかるようにして、会の人たちと比べるためです menjelaskan penggunaan awal. 今はほかの人と比べるのを止めて、寝た時間と気分をアプリに書いています menjelaskan penggunaan sekarang.",
+    "tags": [
+      "membaca",
+      "aplikasi-kesehatan",
+      "perbandingan-penggunaan"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:19:20.971Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-rm-004",
+    "exam": "n4",
+    "type": "reading_medium",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n4-stim-health-app",
+    "order": 4,
+    "prompt": "この文を書いた人はなぜ、今のアプリの使い方を続けていると考えられますか。",
+    "choices": [
+      {
+        "text": "会社の人と歩いた時間を比べるほうが毎日がんばれるので、また会の皆の中で一位になりたいと思ったからです。"
+      },
+      {
+        "text": "寝た時間と気分を見るようになって、夜よく眠れて、朝も早く起きられるようになったからです。"
+      },
+      {
+        "text": "週末に写真を撮りながら歩く場所が多くなったので、もっと遠くの町まで出かけたいと思ったからです。"
+      },
+      {
+        "text": "アプリに書いたものを会社のほかの人にも見せて、寝た時間まで比べたいと思ったからです。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Mengapa penulis tampaknya terus memakai aplikasi dengan cara yang sekarang?",
+    "explanation": "Coba hubungkan cara memakai aplikasi sekarang dengan hasil setelahnya. Tidur lebih nyenyak dan bangun lebih pagi membuat penulis merasa cara ini bermanfaat untuk tubuhnya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "また会の皆の中で一位になりたい berarti ingin kembali menjadi yang pertama dalam kelompok, padahal keinginan seperti itu membuat penulis terus berjalan meski sedang lelah."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "もっと遠くの町まで出かけたい berarti ingin pergi ke kota yang lebih jauh, sementara alasan mempertahankan aplikasi adalah perbaikan tidur dan bangun pagi."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "寝た時間まで比べたい berarti ingin membandingkan waktu tidur juga, bertentangan dengan keputusan berhenti membandingkan diri dengan orang lain."
+      }
+    ],
+    "evidence": "歩く時間は前より短くなりましたが diikuti 夜もよく眠れて、朝も早く起きられるようになりました. Hasil itulah alasan cara sekarang dipertahankan.",
+    "tags": [
+      "membaca",
+      "kebiasaan-sehat",
+      "alasan-penulis"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:19:20.971Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  }
+]

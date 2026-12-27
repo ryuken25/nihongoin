@@ -51,6 +51,8 @@ const expectedRules: Record<string, IssueCode> = {
   "kuota-kurang": "KUOTA_KURANG",
   "mock-sama-dengan-latihan": "SIMULASI_SAMA_DENGAN_LATIHAN",
   "furigana-salah": "FURIGANA_TIDAK_VALID",
+  "reading-tidak-sama": "READING_TIDAK_SAMA",
+  "prompt-dengar-tanpa-furigana": "PROMPT_DENGAR_TANPA_FURIGANA",
   "penutur-tidak-dikenal": "PENUTUR_TIDAK_DIKENAL",
     "pemeran-tidak-diizinkan": "PEMERAN_TIDAK_DIIZINKAN",
     "susun-kalimat-tidak-valid": "SUSUN_KALIMAT_TIDAK_VALID",
@@ -91,6 +93,93 @@ describe("pemeriksa konten", () => {
     expect(countJapaneseLetters("{漢字|かんじ}、 スーパー〜 アイウ")).toBe(9);
     expect(countJapaneseLetters("{東京|とうきょう}。１２３")).toBe(2);
     expect(countJapaneseLetters("この[[{漢字|かんじ}]]です")).toBe(6);
+  });
+
+  it("mencocokkan reading dengan toleransi kana dan bagian tanpa furigana", () => {
+    const fixtureRoot = mkdtempSync(path.join(tmpdir(), "nihongoin-reading-"));
+    try {
+      cpSync(validRoot, fixtureRoot, { recursive: true });
+      const questionPath = path.join(fixtureRoot, "practice", "n5", "audio.json");
+      const question = JSON.parse(readFileSync(questionPath, "utf8")) as {
+        audioSegments: Array<{ reading: string; script: string }>;
+      };
+      const segment = question.audioSegments[0]!;
+      segment.script = "{明日|あした}、図書館で３時に{会|あ}います。";
+      segment.reading = "アシタ トショカンデ サンジニアイマス";
+      writeFileSync(questionPath, `${JSON.stringify(question, null, 2)}\n`);
+      expect(checkContentRoot(fixtureRoot, { publicDir, requireQuota: false }).issues).toEqual([]);
+
+      segment.reading = "アシタ トショカンデ サンジデアイマス";
+      writeFileSync(questionPath, `${JSON.stringify(question, null, 2)}\n`);
+      const result = checkContentRoot(fixtureRoot, { publicDir, requireQuota: false });
+      expect(result.issues).toEqual([
+        expect.objectContaining({ code: "READING_TIDAK_SAMA", file: "practice/n5/audio.json" }),
+      ]);
+    } finally {
+      rmSync(fixtureRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("memeriksa reading pada latihan, simulasi, dan kartu materi", () => {
+    const fixtureRoot = mkdtempSync(path.join(tmpdir(), "nihongoin-reading-cakupan-"));
+    try {
+      cpSync(validRoot, fixtureRoot, { recursive: true });
+      const files = [
+        ["practice", "n5", "audio.json"],
+        ["mock", "n5", "003.json"],
+        ["lessons", "n5", "baru-sampai", "belanja-konbini.json"],
+      ];
+      for (const parts of files) {
+        const filePath = path.join(fixtureRoot, ...parts);
+        const document = JSON.parse(readFileSync(filePath, "utf8")) as {
+          audioSegments?: Array<{ reading: string }>;
+          cards?: Array<{
+            audioSegments: Array<{ reading: string }>;
+            terms?: Array<{ audioSegments: Array<{ reading: string }> }>;
+          }>;
+        };
+        if (document.audioSegments) document.audioSegments[0]!.reading = "ちがいます。";
+        if (document.cards) {
+          const card = document.cards[0]!;
+          card.audioSegments[0]!.reading = "ちがいます。";
+          const terms = card.terms;
+          if (terms) terms[0]!.audioSegments[0]!.reading = "ちがいます。";
+        }
+        writeFileSync(filePath, `${JSON.stringify(document, null, 2)}\n`);
+      }
+
+      const result = checkContentRoot(fixtureRoot, { publicDir, requireQuota: false });
+      const mismatches = result.issues.filter((issue) => issue.code === "READING_TIDAK_SAMA");
+      expect(mismatches.map((issue) => issue.file)).toEqual([
+        "lessons/n5/baru-sampai/belanja-konbini.json",
+        "lessons/n5/baru-sampai/belanja-konbini.json",
+        "practice/n5/audio.json",
+        "mock/n5/003.json",
+      ]);
+    } finally {
+      rmSync(fixtureRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("menolak kanji tanpa furigana hanya pada prompt soal mendengar", () => {
+    const fixtureRoot = mkdtempSync(path.join(tmpdir(), "nihongoin-prompt-dengar-"));
+    try {
+      cpSync(validRoot, fixtureRoot, { recursive: true });
+      const questionPath = path.join(fixtureRoot, "practice", "n5", "audio.json");
+      const question = JSON.parse(readFileSync(questionPath, "utf8")) as { prompt: string };
+      question.prompt = "{音声|おんせい}を{聞|き}いて、正しい{返事|へんじ}を{選|えら}んでください。";
+      writeFileSync(questionPath, `${JSON.stringify(question, null, 2)}\n`);
+
+      const result = checkContentRoot(fixtureRoot, { publicDir, requireQuota: false });
+      expect(result.issues).toEqual([
+        expect.objectContaining({
+          code: "PROMPT_DENGAR_TANPA_FURIGANA",
+          file: "practice/n5/audio.json",
+        }),
+      ]);
+    } finally {
+      rmSync(fixtureRoot, { recursive: true, force: true });
+    }
   });
 
   it("menolak penanda kata yang tidak punya pasangan", () => {

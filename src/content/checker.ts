@@ -20,8 +20,9 @@ import {
 import { getQuestionInstruction } from "@/config/question-instructions";
 import { PEMERAN } from "@/config/pemeran";
 import { checkSentenceOrdering } from "@/lib/sentence-ordering";
-import { stripFurigana } from "@/lib/furigana";
+import { getFuriganaReading, stripFurigana } from "@/lib/furigana";
 import {
+  type AudioSegment,
   questionSchema,
   stimulusSchema,
   type Question,
@@ -55,6 +56,8 @@ export type IssueCode =
   | "SUSUN_KALIMAT_TIDAK_VALID"
   | "AUDIO_BELUM_ADA"
   | "NASKAH_AUDIO_BOCOR"
+  | "READING_TIDAK_SAMA"
+  | "PROMPT_DENGAR_TANPA_FURIGANA"
   | "MATERI_TIDAK_DIKENAL"
   | "MATERI_DI_LUAR_CAKUPAN"
   | "FIXTURE_SUITE_GAGAL";
@@ -164,6 +167,79 @@ const INDONESIAN_PROMPT_WORDS = new Set([
 export function isLikelyIndonesianJftPrompt(prompt: string): boolean {
   const words = stripFurigana(prompt).toLocaleLowerCase("id-ID").match(/[a-z]+/g) ?? [];
   return words.some((word) => INDONESIAN_PROMPT_WORDS.has(word));
+}
+
+function normalizeAudioText(input: string): string {
+  return getFuriganaReading(input)
+    .normalize("NFKC")
+    .replace(/[\p{White_Space}\p{P}\p{S}]/gu, "")
+    .replace(/[\u30a1-\u30f6]/g, (character) =>
+      String.fromCharCode(character.charCodeAt(0) - 0x60),
+    );
+}
+
+function escapeRegex(input: string): string {
+  return input.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function audioReadingMatchesScript(reading: string, script: string): boolean {
+  const normalizedScript = normalizeAudioText(script);
+  const unknownPattern = /[\p{Script=Han}\p{Number}]+/gu;
+  const kanaPattern = "[\\p{Script=Hiragana}ー]+";
+  let pattern = "^";
+  let lastIndex = 0;
+
+  for (const match of normalizedScript.matchAll(unknownPattern)) {
+    const index = match.index ?? 0;
+    pattern += escapeRegex(normalizedScript.slice(lastIndex, index));
+    pattern += kanaPattern;
+    lastIndex = index + match[0].length;
+  }
+  pattern += `${escapeRegex(normalizedScript.slice(lastIndex))}$`;
+
+  return new RegExp(pattern, "u").test(normalizeAudioText(reading));
+}
+
+function validateAudioReadings(
+  segments: readonly AudioSegment[],
+  owner: string,
+  file: string,
+  issues: ValidationIssue[],
+) {
+  segments.forEach((segment, index) => {
+    if (!audioReadingMatchesScript(segment.reading, segment.script)) {
+      issues.push({
+        code: "READING_TIDAK_SAMA",
+        file,
+        message: `Reading segmen ${index + 1} pada ${owner} tidak sesuai script`,
+      });
+    }
+  });
+}
+
+function validateLessonAudioReadings(
+  lesson: LessonLevel,
+  file: string,
+  issues: ValidationIssue[],
+) {
+  for (const card of lesson.cards) {
+    validateAudioReadings(
+      card.audioSegments,
+      `kartu ${card.id} materi ${lesson.id}`,
+      file,
+      issues,
+    );
+    if (card.type === "term") {
+      for (const term of card.terms) {
+        validateAudioReadings(
+          term.audioSegments,
+          `kata ${term.id} materi ${lesson.id}`,
+          file,
+          issues,
+        );
+      }
+    }
+  }
 }
 
 interface RawDocument {
@@ -366,6 +442,19 @@ function validateQuestionSemantics(
   issues: ValidationIssue[],
 ) {
   const { question, file, folderExam } = item;
+
+  validateAudioReadings(question.audioSegments, `soal ${question.id}`, file, issues);
+
+  if (
+    QUESTION_TYPE_META[question.type].listening &&
+    /\p{Script=Han}/u.test(getFuriganaReading(question.prompt))
+  ) {
+    issues.push({
+      code: "PROMPT_DENGAR_TANPA_FURIGANA",
+      file,
+      message: `Prompt soal mendengar ${question.id} memiliki kanji tanpa furigana`,
+    });
+  }
 
   if (question.exam !== folderExam) {
     issues.push({
@@ -713,6 +802,7 @@ export function checkContentRoot(
       continue;
     }
     const lesson = parsed.data;
+    validateLessonAudioReadings(lesson, doc.file, issues);
     const expectedId = `${doc.folderExam}/${doc.folderChapter}/${doc.folderLevel}`;
     if (lesson.id !== expectedId) {
       issues.push({

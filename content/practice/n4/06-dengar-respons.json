@@ -174,7 +174,7 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 4,
-    "prompt": "返事はどれですか。",
+    "prompt": "{返事|へんじ}はどれですか。",
     "choices": [
       {
         "text": "はい、{使|つか}ってください。"
@@ -230,7 +230,7 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 5,
-    "prompt": "返事はどれですか。",
+    "prompt": "{返事|へんじ}はどれですか。",
     "choices": [
       {
         "text": "はい、{食事|しょくじ}の{前|まえ}に{飲|の}みます。"
@@ -286,7 +286,7 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 6,
-    "prompt": "返事はどれですか。",
+    "prompt": "{返事|へんじ}はどれですか。",
     "choices": [
       {
         "text": "わかりました。ここに{置|お}いていきます。"
@@ -342,7 +342,7 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 7,
-    "prompt": "返事はどれですか。",
+    "prompt": "{返事|へんじ}はどれですか。",
     "choices": [
       {
         "text": "じゃ、その{次|つぎ}の{駅|えき}で{降|お}ります。"

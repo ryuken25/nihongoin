@@ -1,0 +1,596 @@
+[
+  {
+    "kind": "stimulus",
+    "id": "n4-stim-001",
+    "exam": "n4",
+    "title": "兄と撮る山の写真",
+    "text": "私は写真を撮ることが好きで、休みの日にはよく山へ行きます。先月、新しいカメラを買いましたが、使い方がよく分かりませんでした。( 1 )、写真を撮る仕事をしている兄に教えてもらいました。兄は「山で写真を撮るなら、朝がいいよ。午後は{雲|くも}が多いから、きれいに撮れないかもしれない」と言いました。前に山へ行ったときは、雨に( 2 )、服まで{濡|ぬ}れてしまいました。だから、今回は天気をよく{確|たし}かめておくことにしました。山に着くと、空が{暗|くら}くなって、雨が降り( 3 )。兄と急いで写真を撮って、早めに帰りました。",
+    "translation": "Saya suka memotret dan sering pergi ke gunung pada hari libur. Bulan lalu saya membeli kamera baru, tetapi tidak begitu paham cara memakainya. ( 1 ), saya meminta kakak laki-laki saya yang bekerja sebagai fotografer untuk mengajari saya. Kakak berkata, 'Kalau memotret di gunung, pagi hari lebih baik. Pada sore hari banyak awan, jadi mungkin tidak bisa memotret dengan bagus.' Ketika sebelumnya pergi ke gunung, saya ( 2 ) hujan sampai pakaian saya basah kuyup. Karena itu, kali ini saya memutuskan untuk memeriksa cuaca terlebih dahulu. Ketika tiba di gunung, langit menjadi gelap dan hujan ( 3 ) turun. Saya dan kakak buru-buru memotret, lalu pulang lebih awal.",
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T00:01:15.724Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-git-001",
+    "exam": "n4",
+    "type": "grammar_in_text",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n4-stim-001",
+    "order": 1,
+    "prompt": "新しいカメラを買いましたが、使い方がよく分かりませんでした。( 1 )、写真を撮る仕事をしている兄に教えてもらいました。",
+    "choices": [
+      {
+        "text": "そのかわり"
+      },
+      {
+        "text": "そこで"
+      },
+      {
+        "text": "それなのに"
+      },
+      {
+        "text": "例えば"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Saya membeli kamera baru, tetapi tidak begitu paham cara memakainya. ( 1 ), saya meminta kakak laki-laki saya yang bekerja sebagai fotografer untuk mengajari saya.",
+    "explanation": "Kesulitan memakai kamera membuat penulis mencari bantuan. そこで menghubungkan keadaan itu dengan tindakan untuk mengatasinya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "そのかわり berarti sebagai gantinya, tetapi meminta bantuan bukan pengganti atau imbalan dari tidak memahami cara memakai kamera."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "それなのに berarti meskipun begitu, sedangkan tindakan meminta bantuan justru mengikuti kesulitan itu secara wajar."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "例えば berarti misalnya, sedangkan meminta bantuan kakak bukan contoh dari cara memakai kamera."
+      }
+    ],
+    "evidence": "使い方がよく分かりませんでした menjadi alasan penulis meminta bantuan kakak. そこで tepat untuk memperkenalkan tindakan yang muncul dari keadaan tersebut.",
+    "tags": [
+      "tata-bahasa-dalam-teks",
+      "penghubung",
+      "sebab-dan-tindakan"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:01:15.724Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-git-002",
+    "exam": "n4",
+    "type": "grammar_in_text",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n4-stim-001",
+    "order": 2,
+    "prompt": "前に山へ行ったときは、雨に( 2 )、服まで{濡|ぬ}れてしまいました。",
+    "choices": [
+      {
+        "text": "降って"
+      },
+      {
+        "text": "降らせて"
+      },
+      {
+        "text": "降らなくて"
+      },
+      {
+        "text": "降られて"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Ketika sebelumnya pergi ke gunung, saya ( 2 ) hujan sampai pakaian saya basah kuyup.",
+    "explanation": "雨に降られる adalah bentuk pasif untuk pengalaman tidak menyenangkan, yaitu kehujanan. Petunjuknya adalah 服まで濡れてしまいました.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "降って berarti turun hujan dan cocok dengan 雨が降って, tetapi partikel yang tersedia adalah 雨に sehingga perlu bentuk pasif."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "降らせて berarti membuat hujan turun, padahal penulis adalah orang yang terkena hujan, bukan penyebabnya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "降らなくて berarti karena tidak turun hujan, bertentangan dengan pakaian penulis yang sampai basah kuyup."
+      }
+    ],
+    "evidence": "Orang yang mengalami hujan secara langsung memakai pola 雨に降られる. Akibatnya terlihat pada 服まで濡れてしまいました.",
+    "tags": [
+      "tata-bahasa-dalam-teks",
+      "bentuk-pasif",
+      "pengalaman"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:01:15.724Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-git-003",
+    "exam": "n4",
+    "type": "grammar_in_text",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n4-stim-001",
+    "order": 3,
+    "prompt": "山に着くと、空が{暗|くら}くなって、雨が降り( 3 )。",
+    "choices": [
+      {
+        "text": "そうです"
+      },
+      {
+        "text": "すぎます"
+      },
+      {
+        "text": "やすいです"
+      },
+      {
+        "text": "にくいです"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Ketika tiba di gunung, langit menjadi gelap dan hujan ( 3 ) turun.",
+    "explanation": "空が暗くなって adalah tanda visual bahwa hujan tampak akan turun. Setelah 降り, gunakan そうです sehingga menjadi 降りそうです.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "降りすぎます berarti terlalu banyak turun hujan, padahal hujan belum turun dan baru tampak akan turun."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "降りやすいです berarti cenderung mudah turun hujan untuk keadaan umum, bukan dugaan dari langit yang terlihat gelap saat itu."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "降りにくいです berarti sulit turun hujan, kebalik dari dugaan yang muncul saat langit menjadi gelap."
+      }
+    ],
+    "evidence": "空が暗くなって menjadi tanda visual bahwa hujan tampak akan turun. Bentuk 降りそうです menyampaikan dugaan dari keadaan yang sedang terlihat.",
+    "tags": [
+      "tata-bahasa-dalam-teks",
+      "sou-dugaan",
+      "tanda-visual"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:01:15.724Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n4-stim-002",
+    "exam": "n4",
+    "title": "月曜日のお願い",
+    "text": "{森|もり}さんへ\nおつかれさまです。{佐藤|さとう}です。\n来週の{会議|かいぎ}で使う{資料|しりょう}ができました。今日は休みなので、{森|もり}さんに先に見てもらいたいです。月曜日の午前中にチェックしてください。直す所があったら、小さい紙に書いてください。私が直します。{会議|かいぎ}が終わった後、{資料|しりょう}は{捨|す}てないでください。紙を大切にしたいので、{裏|うら}をメモに使います。",
+    "translation": "Untuk Mori. Terima kasih atas kerja kerasmu. Saya Sato. Dokumen untuk rapat minggu depan sudah selesai. Karena saya libur hari ini, saya ingin Mori memeriksanya lebih dulu. Tolong periksa pada Senin pagi. Kalau ada bagian yang perlu diperbaiki, tolong tulis di kertas kecil. Saya yang akan memperbaikinya. Setelah rapat selesai, jangan buang dokumennya. Saya ingin menghemat kertas, jadi bagian belakangnya akan saya pakai untuk catatan.",
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T00:01:15.724Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-rsh-004",
+    "exam": "n4",
+    "type": "reading_short",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n4-stim-002",
+    "order": 4,
+    "prompt": "{森|もり}さんが 月曜日の午前中に することは 何ですか。",
+    "choices": [
+      {
+        "text": "新しい{資料|しりょう}を作って、{会議|かいぎ}でみんなに配ります。"
+      },
+      {
+        "text": "{会議|かいぎ}の後で、使った{資料|しりょう}を全部{捨|す}てます。"
+      },
+      {
+        "text": "{資料|しりょう}を見て、直す所があれば小さい紙に書きます。"
+      },
+      {
+        "text": "{資料|しりょう}の{裏|うら}にメモを書いて、{佐藤|さとう}さんに渡します。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Apa yang harus dilakukan Mori pada Senin pagi?",
+    "explanation": "Yang ditanyakan adalah pekerjaan Senin pagi, bukan pekerjaan Sato atau aturan setelah rapat. Mori perlu memeriksa dokumen dan menulis bagian yang perlu diperbaiki pada kertas kecil.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "新しい資料を作って berarti membuat dokumen baru, padahal dokumen sudah dibuat Sato dan tidak ada permintaan membagikannya."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "資料を全部捨てます berarti membuang semua dokumen, sedangkan Sato meminta dokumen tidak dibuang setelah rapat."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "資料の裏にメモを書いて berarti menulis catatan di balik dokumen, tetapi bagian belakang itu akan dipakai sendiri oleh Sato."
+      }
+    ],
+    "evidence": "月曜日の午前中にチェックしてください menentukan waktu pemeriksaan. 直す所があったら、小さい紙に書いてください menjelaskan apa yang harus dilakukan jika ada bagian yang perlu diperbaiki.",
+    "tags": [
+      "membaca-pendek",
+      "email-kantor",
+      "permintaan-kerja"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:01:15.724Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n4-stim-003",
+    "exam": "n4",
+    "title": "健太から母へのメモ",
+    "text": "お母さんへ\n今日、病院でもらった薬は、朝と夜の二回飲みます。食事の前ではなく、後に飲むように言われました。熱が下がっても、三日間は飲み{続|つづ}けます。水曜日にもう一度病院へ行く予定です。車で行きたいので、よかったら送ってください。無理なら、一人でバスに乗ります。健太",
+    "translation": "Untuk Ibu. Obat yang saya dapat dari rumah sakit hari ini diminum dua kali, pagi dan malam. Saya disuruh meminumnya sesudah makan, bukan sebelum makan. Walaupun demam sudah turun, saya akan terus meminumnya selama tiga hari. Rabu saya akan pergi ke rumah sakit sekali lagi. Saya ingin pergi dengan mobil, jadi tolong antar kalau Ibu bisa. Kalau tidak bisa, saya akan naik bus sendiri. Kenta",
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T00:01:15.724Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-rsh-005",
+    "exam": "n4",
+    "type": "reading_short",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n4-stim-003",
+    "order": 5,
+    "prompt": "健太さんは 薬を どのように 飲みますか。",
+    "choices": [
+      {
+        "text": "熱が下がっても、三日間、朝と夜の食事の後に飲みます。"
+      },
+      {
+        "text": "熱が下がったら、薬を飲むのをやめます。"
+      },
+      {
+        "text": "朝と夜の食事の前に、水曜日まで飲みます。"
+      },
+      {
+        "text": "水曜日に病院へ行く日だけ、二回飲みます。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Bagaimana Kenta akan minum obatnya?",
+    "explanation": "Tiga petunjuknya dipakai bersama, yaitu sesudah makan, pagi dan malam, serta terus selama tiga hari walau demam turun. Rabu adalah jadwal kembali ke rumah sakit, bukan batas obatnya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "熱が下がったらやめます berarti berhenti setelah demam turun, padahal 熱が下がっても三日間は飲み続けます meminta obat diteruskan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "食事の前に berarti sebelum makan dan 水曜日まで berarti sampai Rabu, sedangkan obat diminum sesudah makan selama tiga hari."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "水曜日だけ berarti hanya pada hari Rabu, bertentangan dengan aturan minum setiap pagi dan malam selama tiga hari."
+      }
+    ],
+    "evidence": "朝と夜の二回, 食事の前ではなく、後, dan 熱が下がっても、三日間は飲み続けます memberi tiga syarat cara minum obat. 水曜日 adalah jadwal kembali ke rumah sakit.",
+    "tags": [
+      "membaca-pendek",
+      "memo-kesehatan",
+      "aturan-obat"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:01:15.724Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n4-stim-004",
+    "exam": "n4",
+    "title": "町の図書館からのお知らせ",
+    "text": "返す本は、入口の前の箱に入れてください。でも、CDは箱の中でこわれることがあるので、{必|かなら}ず受付へ持ってきてください。本とCDをいっしょに借りた人も、分けて返してください。返す日に図書館が休みの場合は、次に図書館が{開|ひら}く日の午前中に返せば、お金はかかりません。夜は受付に人がいませんから、CDを返せないので注意してください。",
+    "translation": "Buku yang dikembalikan harus dimasukkan ke kotak di depan pintu masuk. Namun, CD bisa rusak di dalam kotak, jadi harus dibawa langsung ke meja layanan. Orang yang meminjam buku dan CD sekaligus pun diminta mengembalikannya secara terpisah. Jika perpustakaan tutup pada tanggal pengembalian, tidak ada biaya asalkan barang dikembalikan pada pagi hari ketika perpustakaan buka berikutnya. Pada malam hari tidak ada petugas di meja layanan, jadi perhatikan bahwa CD tidak dapat dikembalikan.",
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T00:01:15.724Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-rsh-006",
+    "exam": "n4",
+    "type": "reading_short",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n4-stim-004",
+    "order": 6,
+    "prompt": "CDを 返すときは どうすれば いいですか。",
+    "choices": [
+      {
+        "text": "本と同じ箱に入れます。"
+      },
+      {
+        "text": "休みの日に、入口の前に置いて帰ります。"
+      },
+      {
+        "text": "夜、受付の前の机に置きます。"
+      },
+      {
+        "text": "図書館が開いている日の昼間に、受付へ持って行きます。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Apa yang harus dilakukan ketika mengembalikan CD?",
+    "explanation": "CD punya aturan khusus karena bisa rusak di dalam kotak. Bawa langsung ke meja layanan saat ada petugas, bukan pada malam hari.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "本と同じ箱 berarti kotak yang sama dengan buku, padahal CD dapat rusak di sana dan wajib dibawa ke meja layanan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "入口の前に置いて帰ります berarti meninggalkannya di depan pintu masuk, sedangkan pengumuman meminta CD diserahkan langsung kepada petugas."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "夜、受付の前の机に置きます berarti meletakkannya di meja pada malam hari, tetapi malam hari tidak ada petugas sehingga CD tidak dapat dikembalikan."
+      }
+    ],
+    "evidence": "CDは必ず受付へ持ってきてください memberi aturan khusus untuk CD. 夜は受付に人がいませんから、CDを返せません meniadakan pilihan pengembalian pada malam hari.",
+    "tags": [
+      "membaca-pendek",
+      "pengumuman-perpustakaan",
+      "aturan-pengembalian"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:01:15.724Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n4-stim-005",
+    "exam": "n4",
+    "title": "ケータイと紙のメモ",
+    "text": "私は{以前|いぜん}、新しい料理を作るとき、いつもケータイで作り方を見ていました。しかし、{文字|もじ}が小さく、手が{汚|よご}れていると{触|さわ}りにくいので、今では紙に書いてから台所へ持って行きます。書くときに、{材料|ざいりょう}や順番をもう一度考えるので、忘れ物も少なくなりました。便利な機械を使うことより、自分に合う使い方を見つけることが大切だと思います。",
+    "translation": "Dulu, setiap kali membuat masakan baru, saya selalu melihat cara membuatnya di ponsel. Namun, tulisannya kecil dan ponsel sulit disentuh ketika tangan kotor, jadi sekarang saya menulisnya di kertas sebelum membawanya ke dapur. Saat menulis, saya memikirkan kembali bahan dan urutannya sehingga kelupaan pun berkurang. Menurut saya, menemukan cara penggunaan yang cocok untuk diri sendiri lebih penting daripada memakai alat yang praktis.",
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T00:01:15.724Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-rsh-007",
+    "exam": "n4",
+    "type": "reading_short",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n4-stim-005",
+    "order": 7,
+    "prompt": "この文を書いた人が 一番 言いたいことは 何ですか。",
+    "choices": [
+      {
+        "text": "料理のときは、いつもケータイで作り方を見たほうがいいです。"
+      },
+      {
+        "text": "便利な機械でも、自分に合う使い方を考えることが大切です。"
+      },
+      {
+        "text": "紙に書くのは時間がかかるので、料理には{向|む}いていません。"
+      },
+      {
+        "text": "料理の忘れ物をなくすには、{材料|ざいりょう}を少なくするのがいいです。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Apa yang paling ingin disampaikan oleh penulis teks ini?",
+    "explanation": "Bagian penutup mengajak pembaca mempertimbangkan kecocokan cara pakai dengan diri sendiri. Contoh kertas tadi menunjukkan bahwa cara sederhana bisa lebih membantu daripada alat praktis.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "いつもケータイで見たほうがいいです berarti sebaiknya selalu melihat ponsel, padahal itu kebiasaan lama yang sudah ditinggalkan karena sulit dipakai."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "料理には向いていません berarti tidak cocok untuk memasak, sedangkan menulis di kertas justru mengurangi lupa bahan dan urutan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "材料を少なくする berarti mengurangi bahan, tetapi penulis mengatasi kelupaan dengan memikirkan kembali bahan dan urutan, bukan menguranginya."
+      }
+    ],
+    "evidence": "Kalimat terakhir membandingkan 便利な機械を使うこと dengan 自分に合う使い方を見つけること dan menempatkan yang kedua sebagai hal yang lebih penting.",
+    "tags": [
+      "membaca-pendek",
+      "esai-teknologi",
+      "gagasan-utama"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:01:15.724Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n4-stim-006",
+    "exam": "n4",
+    "title": "秋の教室",
+    "text": "みどり{市民|しみん}センター　秋の教室\n申し込みは九月十日までに受付かサイトでしてください。料金と{材料費|ざいりょうひ}は申し込みの日に{払|はら}います。五人{以下|いか}なら中止し、お金を全部返します。\nＡ　布に色を{付|つ}ける｜九月二十五日と十月二日の土曜日｜十時から十二時まで｜二回で千八百円｜{材料費|ざいりょうひ}五百円｜初めての人も参加でき、色を{付|つ}けた布を持って帰れます。\nＢ　{親子|おやこ}でパン作り｜九月二十六日の日曜日｜九時半から十一時半まで｜大人一人と子供一人で二千円｜{材料費|ざいりょうひ}八百円｜子供と参加して、パンはそこで食べます。\nＣ　木の{箸作|はしづく}り｜十月二日の土曜日｜十四時から十六時まで｜千五百円｜{材料費|ざいりょうひ}七百円｜初めての人も参加でき、作った{箸|はし}を持って帰れます。\nＤ　布バッグ作り｜九月二十九日の水曜日｜十九時から二十時半まで｜千二百円｜{材料費|ざいりょうひ}四百円｜布で物を作ったことがある人の教室です。\n教室の日の三日前までは、中止の連絡ができます。料金は返しますが、材料費は返せません。その{後|ご}はお金を返せません。申し込んだ人以外は参加できず、家族や友達に代わってもらうこともできません。",
+    "translation": "Kelas Musim Gugur Pusat Warga Midori. Pendaftaran dilakukan paling lambat 10 September melalui meja layanan atau situs. Biaya kelas dan biaya bahan dibayar pada hari pendaftaran. Kelas dengan lima peserta atau kurang dibatalkan dan seluruh uang dikembalikan. A, Mewarnai Kain, Sabtu 25 September dan 2 Oktober pukul 10.00 sampai 12.00, 1.800 yen untuk dua pertemuan, biaya bahan 500 yen. Pemula boleh ikut dan kain yang sudah diwarnai dapat dibawa pulang. B, Membuat Roti Bersama Anak, Minggu 26 September pukul 09.30 sampai 11.30, 2.000 yen untuk satu dewasa dan satu anak, biaya bahan 800 yen. Ikutlah bersama anak. Rotinya dimakan di tempat. C, Membuat Sumpit Kayu, Sabtu 2 Oktober pukul 14.00 sampai 16.00, biaya 1.500 yen dan bahan 700 yen. Pemula boleh ikut dan sumpit buatannya dapat dibawa pulang. D, Membuat Tas Kain, Rabu 29 September pukul 19.00 sampai 20.30, biaya 1.200 yen dan bahan 400 yen. Kelas ini untuk orang yang pernah membuat sesuatu dari kain. Pembatalan dapat disampaikan paling lambat tiga hari sebelum hari kelas. Biaya kelas dikembalikan, tetapi biaya bahan tidak. Setelah batas itu tidak ada pengembalian uang. Hanya orang yang mendaftar yang boleh ikut dan keikutsertaan tidak dapat digantikan oleh keluarga atau teman.",
+    "version": 2,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T00:01:15.724Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-rif-008",
+    "exam": "n4",
+    "type": "reading_information",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n4-stim-006",
+    "order": 8,
+    "prompt": "松本さんは 手作りの教室に 初めて参加します。土曜日の午前しか行けません。料金と{材料費|ざいりょうひ}を合わせて二千五百円以内で、作った物を家へ持って帰りたいです。どの教室を申し込めますか。",
+    "choices": [
+      {
+        "text": "Ｂ　親子でパン作り"
+      },
+      {
+        "text": "Ｃ　木の{箸作|はしづく}り"
+      },
+      {
+        "text": "Ａ　布に色を{付|つ}ける"
+      },
+      {
+        "text": "Ｄ　布バッグ作り"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Matsumoto baru pertama kali mengikuti kelas kerajinan. Ia hanya bisa datang pada Sabtu pagi, ingin biaya kelas dan bahan paling banyak 2.500 yen, serta ingin membawa pulang hasil buatannya. Kelas mana yang dapat ia pilih?",
+    "explanation": "Cocokkan empat syaratnya satu per satu. A berlangsung Sabtu pagi, biayanya 2.300 yen, terbuka untuk pemula, dan kain yang sudah diwarnai boleh dibawa pulang.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Ｂ adalah 親子でパン作り pada hari Minggu bersama anak, dan rotinya dimakan di tempat sehingga waktu serta hasil kegiatannya tidak cocok."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Ｃ adalah 木の箸作り yang memperbolehkan pemula membawa pulang sumpit, tetapi diadakan Sabtu pukul dua siang sehingga waktunya bentrok."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Ｄ adalah 布バッグ作り pada Rabu malam dan hanya untuk orang yang pernah membuat sesuatu dari kain."
+      }
+    ],
+    "evidence": "A memenuhi 土曜日の午前, 初めての人も参加でき, dan 色を付けた布を持って帰れます. Total 千八百円 dan 材料費五百円 adalah 二千三百円, masih di bawah batas 二千五百円.",
+    "tags": [
+      "pencarian-informasi",
+      "selebaran-kelas",
+      "syarat-peserta"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:01:15.724Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-rif-009",
+    "exam": "n4",
+    "type": "reading_information",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n4-stim-006",
+    "order": 9,
+    "prompt": "Ａの教室を申し込んだ中村さんは、都合が悪くなり、九月二十二日に行けないと連絡しました。支払ったお金は どうなりますか。",
+    "choices": [
+      {
+        "text": "料金は返してもらえますが、{材料費|ざいりょうひ}は返してもらえません。"
+      },
+      {
+        "text": "料金と{材料費|ざいりょうひ}の両方を返してもらえます。"
+      },
+      {
+        "text": "{材料費|ざいりょうひ}だけ返してもらえます。"
+      },
+      {
+        "text": "どちらも返してもらえませんが、家族に参加してもらえます。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Nakamura telah mendaftar kelas A, lalu memberi tahu pada 22 September bahwa ia tidak bisa datang. Bagaimana dengan uang yang sudah dibayarkan?",
+    "explanation": "Tanggal 22 September tepat tiga hari sebelum kelas A pada 25 September, jadi pembatalan masih masuk batas waktu. Aturannya hanya mengembalikan biaya kelas, sedangkan biaya bahan tidak kembali.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "料金と材料費の両方 berarti biaya kelas dan bahan keduanya kembali, padahal pengembalian saat peserta membatalkan hanya berlaku untuk biaya kelas."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "材料費だけ berarti hanya biaya bahan yang kembali, kebalik dari aturan 料金は返しますが、材料費は返せません."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "どちらも返してもらえません berarti tidak ada uang kembali dan 家族に参加 berarti diwakili keluarga, sedangkan biaya kelas tetap kembali dan penggantian peserta dilarang."
+      }
+    ],
+    "evidence": "Kelas A dimulai 九月二十五日 dan pembatalan dilakukan 九月二十二日, tepat pada batas 三日前まで. Aturan yang berlaku adalah 料金は返しますが、材料費は返せません.",
+    "tags": [
+      "pencarian-informasi",
+      "pembatalan-kelas",
+      "pengembalian-biaya"
+    ],
+    "difficulty": 2,
+    "version": 2,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:01:15.724Z",
+      "checkedVersion": 2,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  }
+]

@@ -1,0 +1,1102 @@
+[
+  {
+    "id": "n4-kr-001",
+    "exam": "n4",
+    "type": "kanji_reading",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 1,
+    "prompt": "駅の前の白い[[建物]]が、来月から使う新しい体育館です。",
+    "choices": [
+      {
+        "text": "だてもの"
+      },
+      {
+        "text": "たってもの"
+      },
+      {
+        "text": "たてもの"
+      },
+      {
+        "text": "けんもの"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Gedung putih di depan stasiun adalah gedung olahraga baru yang akan mulai kami gunakan bulan depan.",
+    "explanation": "建物 adalah bangunan, dan bacaannya たてもの. 建 memakai bacaan kun たて, sedangkan 物 dibaca もの.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "だてもの memakai だ bersuara, padahal 建物 yang berarti bangunan dibaca たてもの dengan た polos."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "たってもの memiliki っ setelah た, padahal 建物 dibaca たてもの tanpa bunyi ganda."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "けんもの memakai bacaan on 建, padahal 建物 yang berarti bangunan memakai bacaan kun たてもの."
+      }
+    ],
+    "evidence": "建物 dibaca たてもの dan berarti bangunan.",
+    "tags": [
+      "kanji",
+      "gedung",
+      "olahraga"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:04:40.667Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-kr-002",
+    "exam": "n4",
+    "type": "kanji_reading",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 2,
+    "prompt": "使わなくなった本を[[集めて]]、近所の子どもたちにあげました。",
+    "choices": [
+      {
+        "text": "あつめて"
+      },
+      {
+        "text": "あっつめて"
+      },
+      {
+        "text": "あづめて"
+      },
+      {
+        "text": "しゅうめて"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Saya mengumpulkan buku-buku yang sudah tidak digunakan dan memberikannya kepada anak-anak di sekitar rumah.",
+    "explanation": "Setelah を, bentuk yang tepat adalah 集めて, dibaca あつめて dan berarti mengumpulkan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "あっつめて memiliki っ setelah あ, padahal 集めて dibaca あつめて dengan あつ langsung."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "あづめて memakai づ bersuara, padahal 集めて yang berarti mengumpulkan dibaca あつめて dengan つ polos."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "しゅうめて memakai bacaan on 集, padahal kata kerja 集める dibaca あつめる dan bentuk て-nya あつめて."
+      }
+    ],
+    "evidence": "集める berarti mengumpulkan, dan bentuk て-nya adalah 集めて（あつめて）.",
+    "tags": [
+      "kanji",
+      "buku",
+      "berbagi"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:04:40.667Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-kr-003",
+    "exam": "n4",
+    "type": "kanji_reading",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 3,
+    "prompt": "来週の土曜日は[[都合]]が悪いので、日曜日に変えてもらえませんか。",
+    "choices": [
+      {
+        "text": "とごう"
+      },
+      {
+        "text": "つこう"
+      },
+      {
+        "text": "つごお"
+      },
+      {
+        "text": "つごう"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Karena berhalangan pada hari Sabtu depan, bisakah diubah ke hari Minggu?",
+    "explanation": "都合 berarti kesediaan waktu atau keadaan seseorang, dibaca つごう. Ungkapan 都合が悪い berarti berhalangan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "とごう memakai bacaan on 都, padahal 都合 yang berarti kesediaan waktu dibaca つごう."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "つこう memakai こ polos, padahal 都合 dibaca つごう dengan ご bersuara."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "つごお menulis vokal panjang dengan お, padahal bacaan 都合 adalah つごう dengan う di akhir."
+      }
+    ],
+    "evidence": "都合（つごう）が悪い berarti berhalangan.",
+    "tags": [
+      "kanji",
+      "janji",
+      "waktu"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:04:40.667Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-kr-004",
+    "exam": "n4",
+    "type": "kanji_reading",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 4,
+    "prompt": "父が働く[[工場]]では、使い終わった{油|あぶら}から石けんを作っています。",
+    "choices": [
+      {
+        "text": "こうじゅう"
+      },
+      {
+        "text": "こうじょう"
+      },
+      {
+        "text": "こうじょ"
+      },
+      {
+        "text": "ごうじょう"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Di pabrik tempat ayah bekerja, sabun dibuat dari minyak bekas pakai.",
+    "explanation": "工場 dibaca こうじょう dan berarti pabrik. Bunyi じょう memakai ょ kecil dengan vokal panjang.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "こうじゅう memakai じゅう, padahal 工場 yang berarti pabrik dibaca こうじょう dengan じょう."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "こうじょ berhenti dengan vokal pendek, padahal bacaan 工場 adalah こうじょう dengan う panjang di akhir."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "ごうじょう memakai ごう bersuara di awal, padahal 工場 dibaca こうじょう dengan こう polos."
+      }
+    ],
+    "evidence": "工場（こうじょう） berarti pabrik.",
+    "tags": [
+      "kanji",
+      "pabrik",
+      "daur-ulang"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:04:40.667Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-kr-005",
+    "exam": "n4",
+    "type": "kanji_reading",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 5,
+    "prompt": "妹は仕事が終わってから、週に二回、料理教室に[[通って]]います。",
+    "choices": [
+      {
+        "text": "かようって"
+      },
+      {
+        "text": "がよって"
+      },
+      {
+        "text": "かよって"
+      },
+      {
+        "text": "かよて"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Adik perempuan saya pergi ke kelas memasak dua kali seminggu setelah selesai bekerja.",
+    "explanation": "通って berasal dari 通う, dibaca かよって dan berarti pergi secara rutin. Bunyi よ pendek dan ada っ sebelum て.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "かようって mempertahankan う dari bentuk kamus, padahal bentuk て dari 通う adalah かよって."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "がよって memakai が bersuara, padahal 通って dibaca かよって dengan か polos."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "かよて kehilangan っ, padahal 通って dibaca かよって dengan hentian sebelum て."
+      }
+    ],
+    "evidence": "通う（かよう） berubah menjadi 通って（かよって）.",
+    "tags": [
+      "kanji",
+      "kelas",
+      "memasak"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:04:40.667Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-kw-001",
+    "exam": "n4",
+    "type": "kanji_writing",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 6,
+    "prompt": "引っ越したので、{郵便局|ゆうびんきょく}で[[じゅうしょ]]の{変更|へんこう}をしました。",
+    "choices": [
+      {
+        "text": "図書"
+      },
+      {
+        "text": "十分"
+      },
+      {
+        "text": "住所"
+      },
+      {
+        "text": "習字"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Karena pindah rumah, saya mengurus perubahan alamat di kantor pos.",
+    "explanation": "Alamat ditulis 住所 dan dibaca じゅうしょ, jadi pilihan ini cocok dengan perubahan alamat di kantor pos.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "図書 dibaca としょ dan berarti buku-buku, bukan じゅうしょ yang berarti alamat."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "十分 dibaca じゅうぶん dan berarti cukup, sedangkan じゅうしょ adalah 住所 yang berarti alamat."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "習字 dibaca しゅうじ dan berarti kaligrafi, bukan じゅうしょ yang berarti alamat."
+      }
+    ],
+    "evidence": "住所（じゅうしょ） berarti alamat.",
+    "tags": [
+      "kanji",
+      "alamat",
+      "pindah"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:04:40.667Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-kw-002",
+    "exam": "n4",
+    "type": "kanji_writing",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 7,
+    "prompt": "このアプリでは、自分の[[はつおん]]を先生の声と{比|くら}べられます。",
+    "choices": [
+      {
+        "text": "発車"
+      },
+      {
+        "text": "発行"
+      },
+      {
+        "text": "発電"
+      },
+      {
+        "text": "発音"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Di aplikasi ini, pengucapan sendiri dapat dibandingkan dengan suara guru.",
+    "explanation": "Pengucapan ditulis 発音, dibaca はつおん. 発 juga muncul pada 発車 dan 発行, tetapi artinya berbeda.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "発車 dibaca はっしゃ dan berarti keberangkatan kendaraan, bukan はつおん yang berarti pengucapan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "発行 dibaca はっこう dan berarti penerbitan, sedangkan はつおん ditulis 発音."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "発電 dibaca はつでん dan berarti pembangkitan listrik, bukan はつおん yang berarti pengucapan."
+      }
+    ],
+    "evidence": "発音（はつおん） berarti pengucapan.",
+    "tags": [
+      "kanji",
+      "bahasa",
+      "teknologi"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:04:40.667Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-kw-003",
+    "exam": "n4",
+    "type": "kanji_writing",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 8,
+    "prompt": "運転中は、前の車だけでなく、道を歩く人にも[[ちゅうい]]を{払|はら}いましょう。",
+    "choices": [
+      {
+        "text": "中止"
+      },
+      {
+        "text": "注意"
+      },
+      {
+        "text": "中心"
+      },
+      {
+        "text": "集中"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Saat mengemudi, selain mobil di depan, perhatikan juga orang yang berjalan di jalan.",
+    "explanation": "Perhatian ditulis 注意, dibaca ちゅうい. 注意を{払|はら}う berarti memperhatikan atau berhati-hati.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "中止 dibaca ちゅうし dan berarti pembatalan, bukan ちゅうい yang berarti perhatian."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "中心 dibaca ちゅうしん dan berarti pusat, sedangkan ちゅうい ditulis 注意."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "集中 dibaca しゅうちゅう dan berarti konsentrasi, tetapi bacaan dan susunan kanjinya berbeda dari 注意（ちゅうい）."
+      }
+    ],
+    "evidence": "注意（ちゅうい）を払う berarti memperhatikan.",
+    "tags": [
+      "kanji",
+      "berkendara",
+      "keselamatan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:04:40.667Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-kw-004",
+    "exam": "n4",
+    "type": "kanji_writing",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 9,
+    "prompt": "春休みに家族で[[りょこう]]をするので、今から{宿|やど}を{探|さが}しています。",
+    "choices": [
+      {
+        "text": "旅行"
+      },
+      {
+        "text": "旅館"
+      },
+      {
+        "text": "両親"
+      },
+      {
+        "text": "料金"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Karena akan berwisata bersama keluarga pada liburan musim semi, saya mencari penginapan mulai sekarang.",
+    "explanation": "Bepergian ditulis 旅行, dibaca りょこう. 旅館 memang berkaitan dengan wisata, tetapi berarti penginapan Jepang.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "旅館 dibaca りょかん dan berarti penginapan Jepang, bukan りょこう yang berarti bepergian."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "両親 dibaca りょうしん dan berarti orang tua, sedangkan りょこう ditulis 旅行."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "料金 dibaca りょうきん dan berarti biaya, bukan りょこう yang berarti perjalanan."
+      }
+    ],
+    "evidence": "旅行（りょこう） berarti bepergian.",
+    "tags": [
+      "kanji",
+      "wisata",
+      "keluarga"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:04:40.667Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-vc-001",
+    "exam": "n4",
+    "type": "vocabulary_context",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 10,
+    "prompt": "{隣|となり}の部屋の人に、夜は音楽の音を小さくしてくれるように＿＿＿ました。",
+    "choices": [
+      {
+        "text": "あやまり"
+      },
+      {
+        "text": "たのみ"
+      },
+      {
+        "text": "ほめ"
+      },
+      {
+        "text": "ことわり"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Saya meminta orang di kamar sebelah mengecilkan suara musik pada malam hari.",
+    "explanation": "Pola 〜てくれるように menunjukkan permintaan, jadi たのみました tepat untuk meminta tetangga mengecilkan suara.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "あやまりました berarti meminta maaf, sedangkan kalimat ini berisi permintaan agar tetangga mengecilkan suara."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ほめました berarti memuji, tetapi tidak ada hal yang dipuji dan tujuannya adalah meminta suara dikecilkan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "ことわりました berarti menolak, padahal pembicara justru mengajukan permintaan kepada tetangga."
+      }
+    ],
+    "evidence": "〜てくれるように頼みました berarti meminta orang lain melakukan sesuatu.",
+    "tags": [
+      "tetangga",
+      "permintaan",
+      "suara"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:04:40.667Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-vc-002",
+    "exam": "n4",
+    "type": "vocabulary_context",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 11,
+    "prompt": "言葉の意味が分からなかったので、{辞書|じしょ}で＿＿＿みました。",
+    "choices": [
+      {
+        "text": "しらべて"
+      },
+      {
+        "text": "くらべて"
+      },
+      {
+        "text": "なおして"
+      },
+      {
+        "text": "うつして"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Karena tidak tahu arti suatu kata, saya mencarinya di kamus.",
+    "explanation": "Kalau arti kata belum diketahui, tindakan yang wajar adalah mencarinya di kamus dengan しらべてみました.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "くらべてみました berarti mencoba membandingkan, sedangkan tujuan kalimat ini adalah mencari arti kata."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "なおしてみました berarti mencoba memperbaiki, padahal yang bermasalah adalah arti kata yang belum diketahui."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "うつしてみました berarti mencoba menyalin atau memindahkan, bukan mencari arti kata di kamus."
+      }
+    ],
+    "evidence": "辞書で調べてみました berarti mencoba mencari informasi di kamus.",
+    "tags": [
+      "kamus",
+      "arti",
+      "belajar"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:04:40.667Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-vc-003",
+    "exam": "n4",
+    "type": "vocabulary_context",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 12,
+    "prompt": "ごみを＿＿＿ために、買い物には自分の袋を持って行くことにしました。",
+    "choices": [
+      {
+        "text": "ふやす"
+      },
+      {
+        "text": "わける"
+      },
+      {
+        "text": "ひろう"
+      },
+      {
+        "text": "へらす"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Untuk mengurangi sampah, saya memutuskan membawa tas sendiri saat berbelanja.",
+    "explanation": "Membawa tas sendiri mengurangi kantong belanja yang terbuang, jadi ごみを減らす atau へらす.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ふやす berarti menambah, berlawanan dengan manfaat membawa tas sendiri yang mengurangi sampah."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "わける berarti memilah, sedangkan membawa tas sendiri berkaitan dengan jumlah sampah, bukan pemilahannya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ひろう berarti memungut, padahal kalimat ini membahas pencegahan sampah saat berbelanja."
+      }
+    ],
+    "evidence": "ごみを減らす berarti mengurangi sampah.",
+    "tags": [
+      "lingkungan",
+      "belanja",
+      "sampah"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:04:40.667Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-vc-004",
+    "exam": "n4",
+    "type": "vocabulary_context",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 13,
+    "prompt": "朝の光で目が痛かったので、カーテンを{閉|し}めて部屋を＿＿＿しました。",
+    "choices": [
+      {
+        "text": "あかるく"
+      },
+      {
+        "text": "あたたかく"
+      },
+      {
+        "text": "くらく"
+      },
+      {
+        "text": "すずしく"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Karena cahaya pagi membuat mata sakit, saya menutup gorden dan menggelapkan kamar.",
+    "explanation": "Mata yang sakit karena cahaya membutuhkan ruangan lebih gelap, jadi 部屋を暗くしました memakai くらく.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "あかるく berarti menjadi terang, berlawanan dengan kebutuhan mengurangi cahaya yang membuat mata sakit."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "あたたかく berarti menjadi hangat, sedangkan masalah dalam kalimat adalah cahaya, bukan suhu dingin."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "すずしく berarti menjadi sejuk, tetapi menutup gorden di sini bertujuan mengurangi cahaya yang menyakitkan mata."
+      }
+    ],
+    "evidence": "部屋を暗くしました berarti menggelapkan kamar.",
+    "tags": [
+      "kesehatan",
+      "cahaya",
+      "kamar"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:04:40.667Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-vc-005",
+    "exam": "n4",
+    "type": "vocabulary_context",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 14,
+    "prompt": "私はこの図書館のカードを使って、本を五冊まで二週間＿＿＿ことができます。",
+    "choices": [
+      {
+        "text": "かえす"
+      },
+      {
+        "text": "かす"
+      },
+      {
+        "text": "うる"
+      },
+      {
+        "text": "かりる"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Dengan kartu perpustakaan ini, saya dapat meminjam hingga lima buku selama dua minggu.",
+    "explanation": "Pembaca memakai kartu perpustakaan untuk meminjam buku, jadi かりる yang tepat. 二週間 menunjukkan lama peminjaman.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "かえす berarti mengembalikan, sedangkan 二週間 di sini menjelaskan lama buku boleh dipinjam."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "かす berarti meminjamkan, padahal pemakai kartu dalam kalimat ini adalah pembaca yang meminjam buku."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "うる berarti menjual, sedangkan kartu perpustakaan dipakai untuk layanan peminjaman, bukan penjualan."
+      }
+    ],
+    "evidence": "本を二週間借りることができます berarti dapat meminjam buku selama dua minggu.",
+    "tags": [
+      "perpustakaan",
+      "pinjam",
+      "layanan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:04:40.667Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-vp-001",
+    "exam": "n4",
+    "type": "vocabulary_paraphrase",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 15,
+    "prompt": "駅で[[たまたま]]高校時代の友達に会いました。",
+    "choices": [
+      {
+        "text": "とつぜん"
+      },
+      {
+        "text": "ひさしぶりに"
+      },
+      {
+        "text": "ぐうぜん"
+      },
+      {
+        "text": "なんども"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Saya kebetulan bertemu teman dari masa SMA di stasiun.",
+    "explanation": "たまたま berarti kebetulan, jadi ぐうぜん adalah arti terdekat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "とつぜん berarti tiba-tiba, sedangkan たまたま menekankan pertemuan yang kebetulan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "ひさしぶりに berarti setelah lama tidak bertemu, tetapi たまたま tidak membahas jarak waktu pertemuan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "なんども berarti berkali-kali, padahal たまたま berarti kebetulan dan tidak menunjukkan frekuensi."
+      }
+    ],
+    "evidence": "たまたま sama artinya dengan ぐうぜん.",
+    "tags": [
+      "parafrase",
+      "kebetulan",
+      "teman"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:04:40.667Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-vp-002",
+    "exam": "n4",
+    "type": "vocabulary_paraphrase",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 16,
+    "prompt": "健康のために、[[なるべく]]外で食事しないで、家で野菜料理を作ることにしました。",
+    "choices": [
+      {
+        "text": "できるだけ"
+      },
+      {
+        "text": "ぜったいに"
+      },
+      {
+        "text": "いつも"
+      },
+      {
+        "text": "ときどき"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Demi kesehatan, saya memutuskan sebisa mungkin tidak makan di luar dan memasak hidangan sayuran di rumah.",
+    "explanation": "なるべく dan できるだけ sama-sama berarti sebisa mungkin.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "ぜったいに berarti mutlak atau pasti, lebih kuat daripada なるべく yang berarti sebisa mungkin."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "いつも berarti selalu, sedangkan なるべく menunjukkan usaha mendekati kebiasaan itu tanpa arti selalu."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "ときどき berarti kadang-kadang, jadi frekuensinya lebih rendah dan tidak menangkap makna usaha pada なるべく."
+      }
+    ],
+    "evidence": "なるべく dapat diganti できるだけ dengan makna sebisa mungkin.",
+    "tags": [
+      "parafrase",
+      "kesehatan",
+      "makan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:04:40.667Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-vp-003",
+    "exam": "n4",
+    "type": "vocabulary_paraphrase",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 17,
+    "prompt": "休みの日なのに、田中さんは[[わざわざ]]私の家まで本を持って来てくれました。",
+    "choices": [
+      {
+        "text": "帰りついでに"
+      },
+      {
+        "text": "何度も電話でたのまれたので"
+      },
+      {
+        "text": "急に行きたくなって"
+      },
+      {
+        "text": "特別に時間を作って"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Pada hari libur, Tanaka meluangkan waktu khusus untuk datang sampai ke rumah saya membawakan buku.",
+    "explanation": "わざわざ berarti meluangkan waktu atau tenaga khusus. Karena itu 特別に時間を作って paling dekat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "帰りついでに berarti sekalian dalam perjalanan pulang, justru tidak menunjukkan usaha khusus seperti わざわざ."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "何度も電話でたのまれたので berarti karena diminta berkali-kali melalui telepon, alasan yang tidak terkandung dalam わざわざ."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "急に行きたくなって berarti tiba-tiba ingin pergi, sedangkan わざわざ menekankan usaha khusus, bukan perubahan keinginan."
+      }
+    ],
+    "evidence": "わざわざ menunjukkan usaha khusus, dalam kalimat ini meluangkan waktu pada hari libur.",
+    "tags": [
+      "parafrase",
+      "usaha",
+      "bantuan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:04:40.667Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-vu-001",
+    "exam": "n4",
+    "type": "vocabulary_usage",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 18,
+    "prompt": "[[にあう]]",
+    "choices": [
+      {
+        "text": "新しい店の場所が分からなかったので、近くの人に道をにあいました。"
+      },
+      {
+        "text": "この赤いバッグは、今日の白い服によくにあっていますね。"
+      },
+      {
+        "text": "会議の時間が変わったので、全員の予定をにあいました。"
+      },
+      {
+        "text": "寒くなってきたので、庭の花に水をにあいました。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Tas merah ini sangat cocok dengan pakaian putihmu hari ini, ya.",
+    "explanation": "にあう berarti cocok atau serasi. Tas merah yang cocok dengan pakaian putih memakai kata ini dengan tepat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "道をにあいました salah karena menanyakan jalan memakai 道を聞きました, sedangkan にあう berarti cocok."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "予定をにあいました salah karena menyelaraskan jadwal memakai 予定を合わせました, bukan にあう yang berarti cocok."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "水をにあいました salah karena menyiram bunga memakai 水をやりました, bukan にあう yang berarti serasi."
+      }
+    ],
+    "evidence": "服によくにあう berarti serasi dengan pakaian.",
+    "tags": [
+      "penggunaan",
+      "cocok",
+      "pakaian"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:04:40.667Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-vu-002",
+    "exam": "n4",
+    "type": "vocabulary_usage",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 19,
+    "prompt": "[[あきらめる]]",
+    "choices": [
+      {
+        "text": "手袋をなくしたので、駅員にもう一度あきらめてもらいました。"
+      },
+      {
+        "text": "何度失敗しても、家族が{応援|おうえん}してくれるので、自分の店を持つ{夢|ゆめ}はあきらめません。"
+      },
+      {
+        "text": "写真が暗かったので、カメラの明るさをあきらめました。"
+      },
+      {
+        "text": "質問が分からなかったので、先生に答えをあきらめてもらいました。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Tidak peduli berapa kali gagal, saya tidak akan menyerah pada impian memiliki toko sendiri karena keluarga mendukung saya.",
+    "explanation": "あきらめる berarti menyerah atau berhenti berharap. Di sini impian memiliki toko tetap diperjuangkan meski pernah gagal.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "駅員にあきらめてもらいました berarti meminta pegawai menyerah, sedangkan setelah kehilangan sarung tangan kamu perlu meminta dicarikan dengan さがしてもらいました."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "明るさをあきらめました berarti menyerah pada kecerahan, padahal maksudnya mengubah kecerahan kamera dengan 明るさを変えました."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "答えをあきらめてもらいました berarti meminta guru menyerah pada jawaban, sedangkan maksudnya meminta jawaban dengan 答えを教えてもらいました."
+      }
+    ],
+    "evidence": "夢をあきらめない berarti tidak menyerah pada impian.",
+    "tags": [
+      "penggunaan",
+      "menyerah",
+      "impian"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:04:40.667Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  },
+  {
+    "id": "n4-vu-003",
+    "exam": "n4",
+    "type": "vocabulary_usage",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 20,
+    "prompt": "[[さそう]]",
+    "choices": [
+      {
+        "text": "週末、{同僚|どうりょう}をさそって、川の近くで写真を撮りに行きました。"
+      },
+      {
+        "text": "人気の映画なので、早めに映画館の席をさそっておきました。"
+      },
+      {
+        "text": "授業中に分からない言葉があったので、先生に質問をさそいました。"
+      },
+      {
+        "text": "電車に乗り遅れたので、駅員に次の電車の時間をさそいました。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Pada akhir pekan, saya mengajak rekan kerja pergi memotret di dekat sungai.",
+    "explanation": "さそう berarti mengajak seseorang ikut melakukan sesuatu. Orang yang diajak pergi memotret di sini adalah rekan kerja, jadi pemakaiannya tepat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "席をさそっておきました berarti mengajak kursi, sedangkan maksudnya memesan tempat duduk dengan 席を予約しておきました."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "質問をさそいました salah karena bertanya memakai 質問をしました, sedangkan さそう membutuhkan orang yang diajak."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "時間をさそいました salah karena menanyakan jadwal memakai 時間を聞きました, bukan mengajak waktu."
+      }
+    ],
+    "evidence": "同僚をさそう berarti mengajak rekan kerja.",
+    "tags": [
+      "penggunaan",
+      "mengajak",
+      "hobi"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T00:04:40.667Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak secara kriptografis."
+    }
+  }
+]
