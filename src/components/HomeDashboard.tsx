@@ -115,7 +115,7 @@ export function HomeDashboard({ chapters }: { chapters: LessonChapterListing[] }
     <div className="flex min-w-0 flex-col gap-9">
       <header className="-mx-4 -mt-6 sm:mx-0 sm:mt-0">
         <StationScene lulu="sambutan" mountainShift={150} className="h-72 sm:rounded-lg">
-          <h1 className="max-w-[17rem] px-4 pt-5 font-display text-3xl font-extrabold leading-tight sm:max-w-sm sm:px-6 sm:text-4xl">Mau belajar apa hari ini?</h1>
+          <h1 className="max-w-[17rem] px-4 pt-5 font-display text-3xl font-extrabold leading-tight sm:max-w-none sm:px-6 sm:text-4xl">Mau belajar apa hari ini?</h1>
         </StationScene>
       </header>
 
