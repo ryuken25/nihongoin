@@ -37,13 +37,13 @@ const nextConfig: NextConfig = {
     "/belajar/[exam]/[chapter]/[level]/materi": ["./content/lessons/**/*"],
     "/konten/[exam]": ["./content/practice/**/*", "./content/lessons/**/*", "./content/stories/**/*"],
   },
-  // Rekaman suara soal ada di R2. Alamat r2.dev diblokir sebagian penyedia internet,
-  // jadi browser memintanya lewat alamat situs ini sendiri.
+  // Rekaman suara soal ada di R2. Browser memintanya lewat alamat situs ini
+  // supaya tidak kena blokir penyedia internet.
   async rewrites() {
     return [
       {
         source: "/suara-soal/v1/:file([0-9a-f]{14}\\.mp3)",
-        destination: "https://pub-5920f2b4244545b48682de606814731d.r2.dev/suara-soal/v1/:file",
+        destination: "https://files.wyna.dev/nihongoin/suara-soal/v1/:file",
       },
     ];
   },
