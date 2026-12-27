@@ -39,13 +39,14 @@
     ],
     "difficulty": 2,
     "version": 1,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
         "speaker": "tanaka",
         "reading": "やっときましたね。でんしゃがおくれたんですか。",
-        "script": "やっと{来|き}ましたね。{電車|でんしゃ}が{遅|おく}れたんですか。"
+        "script": "やっと{来|き}ましたね。{電車|でんしゃ}が{遅|おく}れたんですか。",
+        "audioSrc": "/media/n4/n4-ls-001.mp3"
       }
     ],
     "review": {
@@ -94,13 +95,14 @@
     ],
     "difficulty": 2,
     "version": 1,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
         "speaker": "aoi",
         "reading": "きのうのじゅぎょう、だいじなはなしがありましたよ。",
-        "script": "きのうの{授業|じゅぎょう}、{大事|だいじ}な{話|はなし}がありましたよ。"
+        "script": "きのうの{授業|じゅぎょう}、{大事|だいじ}な{話|はなし}がありましたよ。",
+        "audioSrc": "/media/n4/n4-ls-002.mp3"
       }
     ],
     "review": {
@@ -149,13 +151,14 @@
     ],
     "difficulty": 2,
     "version": 1,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
         "speaker": "ren",
         "reading": "このにもつ、ここにおきますね。",
-        "script": "この{荷物|にもつ}、ここに{置|お}きますね。"
+        "script": "この{荷物|にもつ}、ここに{置|お}きますね。",
+        "audioSrc": "/media/n4/n4-ls-003.mp3"
       }
     ],
     "review": {
@@ -204,13 +207,14 @@
     ],
     "difficulty": 2,
     "version": 1,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
         "speaker": "misaki",
         "reading": "すみません、このプリンターをつかってもいいですか。",
-        "script": "すみません、このプリンターを{使|つか}ってもいいですか。"
+        "script": "すみません、このプリンターを{使|つか}ってもいいですか。",
+        "audioSrc": "/media/n4/n4-lqr-001.mp3"
       }
     ],
     "review": {
@@ -259,13 +263,14 @@
     ],
     "difficulty": 2,
     "version": 1,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
         "speaker": "sato",
         "reading": "このくすりはしょくごにのんでください。",
-        "script": "この{薬|くすり}は{食後|しょくご}に{飲|の}んでください。"
+        "script": "この{薬|くすり}は{食後|しょくご}に{飲|の}んでください。",
+        "audioSrc": "/media/n4/n4-lqr-002.mp3"
       }
     ],
     "review": {
@@ -314,13 +319,14 @@
     ],
     "difficulty": 2,
     "version": 1,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
         "speaker": "sota",
         "reading": "このこうえんでは、ごみはもちかえることになっています。",
-        "script": "この{公園|こうえん}では、ごみは{持|も}ち{帰|かえ}ることになっています。"
+        "script": "この{公園|こうえん}では、ごみは{持|も}ち{帰|かえ}ることになっています。",
+        "audioSrc": "/media/n4/n4-lqr-003.mp3"
       }
     ],
     "review": {
@@ -369,13 +375,14 @@
     ],
     "difficulty": 2,
     "version": 1,
-    "status": "draft",
+    "status": "ai_checked",
     "choiceMode": "audioOnly",
     "audioSegments": [
       {
         "speaker": "stasiun",
         "reading": "このでんしゃはつぎのえきにとまりませんよ。",
-        "script": "この{電車|でんしゃ}は{次|つぎ}の{駅|えき}に{止|と}まりませんよ。"
+        "script": "この{電車|でんしゃ}は{次|つぎ}の{駅|えき}に{止|と}まりませんよ。",
+        "audioSrc": "/media/n4/n4-lqr-004.mp3"
       }
     ],
     "review": {
