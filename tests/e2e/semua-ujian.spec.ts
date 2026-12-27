@@ -65,9 +65,13 @@ async function useFixedSeed(page: Page) {
 
 async function completeInterludeIfShown(page: Page) {
   const interlude = page.getByRole("heading", {
-    name: /^(Pasangkan kata dengan artinya|Urutkan kartunya|Balas chat)$/,
+    name: /^(Pasangkan kata dengan artinya|Cocokkan kata|Dengar lalu susun|Urutkan kartunya|Balas chat)$/,
   });
   if (await interlude.count() === 0) return;
+  if (await page.getByRole("heading", { name: /^(Cocokkan kata|Dengar lalu susun)$/ }).count()) {
+    await page.getByRole("button", { name: "Lewati", exact: true }).click();
+    return;
+  }
   if (await page.getByRole("heading", { name: "Pasangkan kata dengan artinya" }).count()) {
     const wordGroup = page.getByRole("group", { name: "Kata", exact: true });
     const meaningGroup = page.getByRole("group", { name: "Arti", exact: true });
@@ -119,7 +123,7 @@ async function answerCorrectAndContinue(page: Page, question: Question) {
   await expect(page.getByRole("dialog", { name: "Pembahasan" })).toBeVisible();
   await page.getByRole("button", { name: /Soal berikutnya|Lihat hasil/ }).click();
   const interlude = page.getByRole("heading", {
-    name: /^(Pasangkan kata dengan artinya|Urutkan kartunya|Balas chat)$/,
+    name: /^(Pasangkan kata dengan artinya|Cocokkan kata|Dengar lalu susun|Urutkan kartunya|Balas chat)$/,
   });
   await page.locator("[data-question-id]")
     .or(interlude)
@@ -210,6 +214,7 @@ for (const exam of EXAM_IDS) {
 
     await expect(page.locator("[data-session-result]")).toBeVisible();
     await expect(page.getByRole("heading", { name: "10 dari 10 benar" })).toBeVisible();
+    await expect(page.locator(`[data-date-stamp][data-exam="${exam}"]`)).toBeVisible();
     expect(visited).toEqual(session.questionIds);
     const final = await readGuest(page);
     expect(final.activeSession).toBeNull();

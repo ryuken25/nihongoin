@@ -1,0 +1,41 @@
+{
+  "exam": "n5",
+  "words": [
+    {
+      "id": "n5-kata-01",
+      "word": "{準備|じゅんび}",
+      "meaning": "persiapan"
+    },
+    {
+      "id": "n5-kata-02",
+      "word": "{図書館|としょかん}",
+      "meaning": "perpustakaan"
+    },
+    {
+      "id": "n5-kata-03",
+      "word": "{明日|あした}",
+      "meaning": "besok"
+    },
+    {
+      "id": "n5-kata-04",
+      "word": "{水|みず}",
+      "meaning": "air"
+    },
+    {
+      "id": "n5-kata-05",
+      "word": "{学校|がっこう}",
+      "meaning": "sekolah"
+    }
+  ],
+  "listenOrder": [
+    {
+      "questionId": "n5-audio-001",
+      "chunks": [
+        "{明日|あした}、",
+        "{一緒|いっしょ}に",
+        "{図書館|としょかん}へ",
+        "行きませんか。"
+      ]
+    }
+  ]
+}

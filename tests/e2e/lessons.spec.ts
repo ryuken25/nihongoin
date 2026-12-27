@@ -17,7 +17,8 @@ const questionMap = new Map(questions.map((question) => [question.id, question])
 const allCards = listLessonChapters("n5").flatMap((chapter) =>
   chapter.levels.flatMap((level) => loadLessonLevel("n5", chapter.id, level.id)?.cards ?? []),
 );
-const interludeTitle = /^(Pasangkan kata dengan artinya|Urutkan kartunya|Balas chat)$/;
+const interludeTitle = /^(Pasangkan kata dengan artinya|Cocokkan kata|Dengar lalu susun|Urutkan kartunya|Balas chat)$/;
+const retryIntroTitle = /^\d+ soal mau dicoba lagi$/;
 const levelPath = "/belajar/n5/baru-sampai/belanja-konbini";
 
 async function openLevel(page: Page) {
@@ -148,6 +149,11 @@ async function completeChat(page: Page, keyboard: boolean) {
 }
 
 async function completeInterlude(page: Page, keyboard: boolean) {
+  if (await page.getByRole("heading", { name: /^(Cocokkan kata|Dengar lalu susun)$/ }).count()) {
+    await press(page, page.getByRole("button", { name: "Lewati", exact: true }), keyboard);
+    await expect(page.locator("[data-question-id]")).toBeVisible();
+    return;
+  }
   if (await page.getByRole("heading", { name: "Pasangkan kata dengan artinya" }).count()) await completeWordPairs(page, keyboard);
   else if (await page.getByRole("heading", { name: "Urutkan kartunya" }).count()) await completeOrdering(page, keyboard);
   else await completeChat(page, keyboard);
@@ -160,8 +166,16 @@ async function continueAfterAnswer(page: Page, keyboard: boolean) {
   const next = page.getByRole("button", { name: /Soal berikutnya|Lihat hasil/ });
   if (keyboard) await activateWithKeyboard(page, next);
   else await next.click();
-  const ready = page.locator("[data-question-id]").or(page.locator("[data-session-result]")).or(page.getByRole("heading", { name: interludeTitle }));
+  const ready = page.locator("[data-question-id]")
+    .or(page.locator("[data-session-result]"))
+    .or(page.getByRole("heading", { name: interludeTitle }))
+    .or(page.getByRole("heading", { name: retryIntroTitle }));
   await expect(ready.first()).toBeVisible();
+  if (await page.getByRole("heading", { name: retryIntroTitle }).count()) {
+    await press(page, page.getByRole("button", { name: "Lanjut", exact: true }), keyboard);
+    await expect(page.locator("[data-question-id]")).toBeVisible();
+    return;
+  }
   if (await page.getByRole("heading", { name: interludeTitle }).count()) {
     await completeInterlude(page, keyboard);
     await expect(page.locator("[data-question-id]")).toBeVisible();
@@ -315,7 +329,7 @@ test("soal utama dan ulangan memakai penomoran sendiri dengan progres yang tidak
   const retryLabels: string[] = [];
   for (let guard = 0; guard < 15; guard += 1) {
     if (await page.locator("[data-session-result]").count()) break;
-    if (await page.getByText("Ulangan di sesi ini", { exact: true }).count()) {
+    if (await page.locator('[data-retry="true"]').count()) {
       retryLabels.push(await page.getByText(/^Ulangan \d+ dari \d+$/).innerText());
     }
     await answerCurrent(page, true);
@@ -421,7 +435,7 @@ test("latihan acak dan aktivitas ringan dapat diselesaikan dengan keyboard", asy
 
 test("pilihan tanpa cerita menyembunyikan tokoh dan reaksi tanpa menghilangkan stempel", async ({ page }) => {
   test.setTimeout(120000);
-  await seedCompletedGuest(page, { settings: { furigana: true, theme: "light", story: false } });
+  await seedCompletedGuest(page, { settings: { furigana: true, theme: "light", story: false, sound: true } });
   await page.goto(levelPath);
   await expect(page.getByText(/Raka baru mulai kerja di Jepang/)).toHaveCount(0);
   await expect(page.locator('img[src="/pemeran/raka.webp"]')).toHaveCount(0);
@@ -441,7 +455,7 @@ for (const width of [360, 1280]) {
     test(`materi dan pembahasan tanpa geser samping ${width}px tema ${theme}`, async ({ page }) => {
       test.setTimeout(90000);
       await page.setViewportSize({ width, height: 900 });
-      await seedCompletedGuest(page, { settings: { furigana: true, theme, story: true } });
+      await seedCompletedGuest(page, { settings: { furigana: true, theme, story: true, sound: true } });
       await page.goto(levelPath);
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
       await expectNoHorizontalOverflow(page);

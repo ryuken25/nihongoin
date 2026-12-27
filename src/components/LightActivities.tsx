@@ -1,21 +1,348 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 
 import { AnswerChoice } from "@/components/AnswerChoice";
 import { Button } from "@/components/Button";
 import { Furigana } from "@/components/Furigana";
+import { PracticeAudio } from "@/components/PracticeAudio";
 import { SpeakerPortrait } from "@/components/SpeakerPortrait";
 import { PEMERAN } from "@/config/pemeran";
 import type { StoryLine } from "@/content/story-schema";
+import {
+  insertAt,
+  insertionIndexForPoint,
+  isPointInside,
+  moveItem,
+  orderAnnouncement,
+  type Point,
+  type RectLike,
+} from "@/lib/card-ordering";
 import type {
   ChatReplyActivity,
   OrderingActivity,
+  SentenceToken,
   TapSentenceActivity,
   WordPairActivity,
 } from "@/lib/light-activities";
-import { sentenceFromTokenOrder } from "@/lib/practice-display";
+import type { ListenOrderActivity } from "@/lib/random-activities";
 import { stripFurigana } from "@/lib/furigana";
+import { playSound } from "@/lib/sound";
+
+function toRectLike(rect: DOMRect): RectLike {
+  return {
+    left: rect.left,
+    top: rect.top,
+    right: rect.right,
+    bottom: rect.bottom,
+    width: rect.width,
+    height: rect.height,
+  };
+}
+
+interface DragState {
+  token: SentenceToken;
+  source: "pool" | "arranged";
+  fromIndex?: number;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export function SequenceBuilder({
+  tokens,
+  value,
+  disabled,
+  furigana,
+  onChange,
+  dropLabel = "Susunan kalimatmu",
+  emptyHint = "Ketuk atau geser potongan ke sini.",
+  tokenGroupLabel = "Potongan kata",
+}: {
+  tokens: readonly SentenceToken[];
+  value: number[];
+  disabled: boolean;
+  furigana: boolean;
+  onChange: (order: number[]) => void;
+  dropLabel?: string;
+  emptyHint?: string;
+  tokenGroupLabel?: string;
+}) {
+  const [selected, setSelected] = useState<number | null>(null);
+  const [announcement, setAnnouncement] = useState("");
+  const [drag, setDrag] = useState<DragState | null>(null);
+  const [dropIndex, setDropIndex] = useState<number | null>(null);
+  const dropRef = useRef<HTMLDivElement>(null);
+  const dropIndexRef = useRef<number | null>(null);
+  const suppressClickRef = useRef(false);
+  const focusTokenRef = useRef<number | null>(null);
+  const tokenByIndex = new Map(tokens.map((token) => [token.choiceIndex, token]));
+
+  useEffect(() => {
+    const target = focusTokenRef.current;
+    if (target === null) return;
+    focusTokenRef.current = null;
+    const element = dropRef.current?.querySelector<HTMLButtonElement>(
+      `[data-sequence-card="${target}"]`,
+    );
+    if (element) element.focus({ preventScroll: true });
+  }, [value]);
+
+  function setDropIndexBoth(index: number | null) {
+    dropIndexRef.current = index;
+    setDropIndex(index);
+  }
+
+  function setDragBoth(next: DragState | null) {
+    setDrag(next);
+  }
+
+  function beginPointer(
+    event: ReactPointerEvent<HTMLButtonElement>,
+    token: SentenceToken,
+    source: "pool" | "arranged",
+  ) {
+    if (disabled) return;
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const pointerId = event.pointerId;
+    const startX = event.clientX;
+    const startY = event.clientY;
+    let active = false;
+    const move = (moveEvent: PointerEvent) => {
+      if (moveEvent.pointerId !== pointerId) return;
+      if (!active) {
+        if (Math.hypot(moveEvent.clientX - startX, moveEvent.clientY - startY) < 6) return;
+        active = true;
+        suppressClickRef.current = true;
+      }
+      if (moveEvent.cancelable) moveEvent.preventDefault();
+      const point: Point = { x: moveEvent.clientX, y: moveEvent.clientY };
+      const dropRect = dropRef.current?.getBoundingClientRect();
+      const inside = Boolean(dropRect && isPointInside(point, toRectLike(dropRect)));
+      let nextDrop: number | null = null;
+      if (inside && dropRef.current) {
+        const cardRects = Array.from(
+          dropRef.current.querySelectorAll<HTMLElement>("[data-sequence-card]"),
+        ).map((element) => toRectLike(element.getBoundingClientRect()));
+        nextDrop = insertionIndexForPoint(point, cardRects);
+      }
+      setDropIndexBoth(nextDrop);
+      setDragBoth({
+        token,
+        source,
+        x: moveEvent.clientX,
+        y: moveEvent.clientY,
+        width: rect.width,
+        height: rect.height,
+      });
+    };
+    const cleanup = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", cancel);
+    };
+    const up = (upEvent: PointerEvent) => {
+      if (upEvent.pointerId !== pointerId) return;
+      cleanup();
+      if (!active) return;
+      const targetIndex = dropIndexRef.current;
+      if (targetIndex !== null) {
+        const base = source === "arranged"
+          ? value.filter((entry) => entry !== token.choiceIndex)
+          : value;
+        const next = insertAt(base, token.choiceIndex, targetIndex);
+        onChange(next);
+        setSelected(token.choiceIndex);
+        focusTokenRef.current = token.choiceIndex;
+        setAnnouncement(
+          orderAnnouncement(
+            stripFurigana(token.text),
+            Math.min(targetIndex, next.length - 1),
+            next.length,
+          ),
+        );
+        playSound("place");
+      }
+      setDragBoth(null);
+      setDropIndexBoth(null);
+      window.setTimeout(() => {
+        suppressClickRef.current = false;
+      }, 0);
+    };
+    const cancel = (cancelEvent: PointerEvent) => {
+      if (cancelEvent.pointerId !== pointerId) return;
+      cleanup();
+      if (active) {
+        setDragBoth(null);
+        setDropIndexBoth(null);
+        window.setTimeout(() => {
+          suppressClickRef.current = false;
+        }, 0);
+      }
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", cancel);
+  }
+
+  function moveSelected(token: SentenceToken, delta: number) {
+    if (disabled) return;
+    const index = value.indexOf(token.choiceIndex);
+    if (index < 0) return;
+    const moved = moveItem(value, index, delta);
+    if (!moved.changed) return;
+    onChange(moved.items);
+    setSelected(token.choiceIndex);
+    focusTokenRef.current = token.choiceIndex;
+    setAnnouncement(
+      orderAnnouncement(stripFurigana(token.text), moved.index, moved.items.length),
+    );
+    playSound("place");
+  }
+
+  function startArrangeDrag(event: ReactPointerEvent<HTMLButtonElement>) {
+    const choiceIndex = Number(event.currentTarget.dataset.sequenceCard);
+    const token = tokenByIndex.get(choiceIndex);
+    if (!token) return;
+    beginPointer(event, token, "arranged");
+  }
+
+  function startPoolDrag(event: ReactPointerEvent<HTMLButtonElement>) {
+    const choiceIndex = Number(event.currentTarget.dataset.poolIndex);
+    const token = tokenByIndex.get(choiceIndex);
+    if (!token || value.includes(choiceIndex)) return;
+    beginPointer(event, token, "pool");
+  }
+
+  function handleArrangeKeyDown(event: ReactKeyboardEvent<HTMLButtonElement>) {
+    const choiceIndex = Number(event.currentTarget.dataset.sequenceCard);
+    const token = tokenByIndex.get(choiceIndex);
+    if (!token) return;
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      moveSelected(token, -1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      moveSelected(token, 1);
+    }
+  }
+
+  const displayed = value.filter((choiceIndex) => {
+    if (drag?.source === "arranged" && drag.token.choiceIndex === choiceIndex) return false;
+    return tokenByIndex.has(choiceIndex);
+  });
+  const ghost = drag;
+  const showPlaceholder = ghost !== null && dropIndex !== null;
+  const renderedItems: Array<{ kind: "card"; choiceIndex: number } | { kind: "placeholder"; key: string }> = [];
+  displayed.forEach((choiceIndex, index) => {
+    if (showPlaceholder && dropIndex === index) {
+      renderedItems.push({ kind: "placeholder", key: `placeholder-${index}` });
+    }
+    renderedItems.push({ kind: "card", choiceIndex });
+  });
+  if (showPlaceholder && dropIndex === displayed.length) {
+    renderedItems.push({ kind: "placeholder", key: `placeholder-${displayed.length}` });
+  }
+
+  return (
+    <div className="flex min-w-0 flex-col gap-4">
+      <div className="flex min-w-0 flex-col gap-2">
+        <p className="text-xs font-medium text-ink/70">{dropLabel}</p>
+        <div
+          ref={dropRef}
+          aria-label={dropLabel}
+          data-dropzone="sequence"
+          className="flex min-h-14 min-w-0 flex-wrap items-center gap-2 rounded-[10px] border border-dashed border-line bg-surface p-2"
+        >
+          {renderedItems.length === 0 ? (
+            <p className="text-sm text-ink/70">{emptyHint}</p>
+          ) : (
+            renderedItems.map((item) => {
+              if (item.kind === "placeholder") {
+                return (
+                  <span
+                    key={item.key}
+                    aria-hidden
+                    className="drag-placeholder inline-block h-11 w-11 rounded-[10px] border"
+                  />
+                );
+              }
+              const token = tokenByIndex.get(item.choiceIndex)!;
+              return (
+                <button
+                  key={token.id}
+                  type="button"
+                  data-sequence-card={token.choiceIndex}
+                  aria-label={stripFurigana(token.text)}
+                  aria-pressed={selected === token.choiceIndex}
+                  disabled={disabled}
+                  onFocus={() => setSelected(token.choiceIndex)}
+                  onPointerDown={startArrangeDrag}
+                  onClick={(event) => {
+                    if (suppressClickRef.current) {
+                      event.preventDefault();
+                      return;
+                    }
+                    setSelected(token.choiceIndex);
+                  }}
+                  onKeyDown={handleArrangeKeyDown}
+                  className={`drag-source inline-flex min-h-11 min-w-11 max-w-full break-words rounded-[10px] border bg-surface px-3 py-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:cursor-not-allowed ${selected === token.choiceIndex ? "border-action" : "border-line"}`}
+                >
+                  <Furigana text={token.text} enabled={furigana} />
+                </button>
+              );
+            })
+          )}
+        </div>
+      </div>
+      <div className="flex flex-wrap gap-2" role="group" aria-label={tokenGroupLabel}>
+        {tokens.map((token) => {
+          const used = value.includes(token.choiceIndex);
+          return (
+            <button
+              key={token.id}
+              type="button"
+              aria-label={stripFurigana(token.text)}
+              aria-pressed={used}
+              data-pool-index={token.choiceIndex}
+              disabled={disabled || used}
+              onPointerDown={startPoolDrag}
+              onClick={(event) => {
+                if (suppressClickRef.current) {
+                  event.preventDefault();
+                  return;
+                }
+                if (used || disabled) return;
+                playSound("select");
+                onChange([...value, token.choiceIndex]);
+              }}
+              className="drag-source min-h-11 min-w-11 max-w-full break-words rounded-[10px] border border-line bg-surface px-3 py-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:cursor-not-allowed disabled:opacity-45"
+            >
+              <Furigana text={token.text} enabled={furigana} />
+            </button>
+          );
+        })}
+      </div>
+      <p className="sr-only" aria-live="polite" aria-atomic="true">{announcement}</p>
+      {ghost ? (
+        <span
+          aria-hidden
+          className="drag-ghost fixed z-50 inline-flex min-h-11 max-w-[70vw] items-center break-words rounded-[10px] border border-action bg-surface px-3 py-2 text-left"
+          style={{
+            left: ghost.x,
+            top: ghost.y,
+            width: Math.min(ghost.width, 260),
+            transform: "translate(-50%, -50%) rotate(-2deg)",
+          }}
+        >
+          <Furigana text={ghost.token.text} enabled={furigana} />
+        </span>
+      ) : null}
+    </div>
+  );
+}
 
 export function TapSentenceInput({
   activity,
@@ -30,30 +357,18 @@ export function TapSentenceInput({
   furigana: boolean;
   onChange: (order: number[]) => void;
 }) {
-  const sentence = sentenceFromTokenOrder(activity, value);
   return (
     <div className="flex min-w-0 flex-col gap-4">
-      <div className="min-h-14 border-y border-line py-3" aria-live="polite" aria-label="Susunan kalimatmu">
-        <p lang="ja" className="break-words text-lg"><Furigana text={sentence || "Pilih potongan kata di bawah."} enabled={furigana} /></p>
-      </div>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Potongan kata">
-        {activity.tokens.map((token) => {
-          const used = value.includes(token.choiceIndex);
-          return (
-            <button
-              key={token.id}
-              type="button"
-              aria-label={stripFurigana(token.text)}
-              aria-pressed={used}
-              disabled={disabled || used}
-              onClick={() => onChange([...value, token.choiceIndex])}
-              className="min-h-11 max-w-full break-words rounded-[10px] border border-line bg-surface px-3 py-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:cursor-not-allowed disabled:opacity-45"
-            >
-              <Furigana text={token.text} enabled={furigana} />
-            </button>
-          );
-        })}
-      </div>
+      <SequenceBuilder
+        tokens={activity.tokens}
+        value={value}
+        disabled={disabled}
+        furigana={furigana}
+        onChange={onChange}
+        dropLabel="Susunan kalimatmu"
+        emptyHint="Pilih potongan kata di bawah."
+        tokenGroupLabel="Potongan kata"
+      />
       <Button variant="ghost" className="self-start px-2" disabled={disabled || value.length === 0} onClick={() => onChange([])}>Hapus susunan</Button>
     </div>
   );
@@ -66,12 +381,14 @@ export function WordPairBoard({ activity, furigana, onComplete }: { activity: Wo
   const [message, setMessage] = useState("Pilih satu kata dan satu arti.");
 
   function chooseWord(pairId: string) {
+    playSound("select");
     setWord(pairId);
     if (!meaning) return;
     checkPair(pairId, meaning);
   }
 
   function chooseMeaning(pairId: string) {
+    playSound("select");
     setMeaning(pairId);
     if (!word) return;
     checkPair(word, pairId);
@@ -82,9 +399,11 @@ export function WordPairBoard({ activity, furigana, onComplete }: { activity: Wo
       const next = [...matched, wordId];
       setMatched(next);
       setMessage(next.length === activity.pairs.length ? "Semua pasangan benar." : "Pasangan benar. Lanjutkan.");
+      playSound("correct");
       if (next.length === activity.pairs.length) onComplete();
     } else {
       setMessage("Belum tepat. Coba arti yang lain.");
+      playSound("wrong");
     }
     setWord(null);
     setMeaning(null);
@@ -127,57 +446,294 @@ export function WordPairBoard({ activity, furigana, onComplete }: { activity: Wo
   );
 }
 
+interface OrderingDrag {
+  id: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
 export function OrderingBoard({ activity, furigana, onComplete }: { activity: OrderingActivity; furigana: boolean; onComplete: () => void }) {
   const [order, setOrder] = useState(() => activity.items.map((item) => item.id));
-  const [message, setMessage] = useState("Gunakan tombol naik atau turun, lalu cek urutanmu.");
+  const [message, setMessage] = useState("Geser kartu atau pakai tombol naik dan turun, lalu cek urutanmu.");
+  const [announcement, setAnnouncement] = useState("");
+  const [selected, setSelected] = useState<string | null>(null);
+  const [drag, setDrag] = useState<OrderingDrag | null>(null);
+  const [dropIndex, setDropIndex] = useState<number | null>(null);
+  const listRef = useRef<HTMLOListElement>(null);
+  const dropIndexRef = useRef<number | null>(null);
+  const focusIdRef = useRef<string | null>(null);
   const items = new Map(activity.items.map((item) => [item.id, item]));
+
+  useEffect(() => {
+    const target = focusIdRef.current;
+    if (!target) return;
+    focusIdRef.current = null;
+    const row = Array.from(
+      listRef.current?.querySelectorAll<HTMLElement>("[data-order-id]") ?? [],
+    ).find((element) => element.dataset.orderId === target);
+    row?.focus({ preventScroll: true });
+  }, [order]);
+
+  function setDropIndexBoth(index: number | null) {
+    dropIndexRef.current = index;
+    setDropIndex(index);
+  }
+
+  function setDragBoth(next: OrderingDrag | null) {
+    setDrag(next);
+  }
+
+  function announceMove(id: string, nextOrder: readonly string[], nextIndex: number) {
+    const item = items.get(id);
+    setAnnouncement(orderAnnouncement(stripFurigana(item?.text ?? ""), nextIndex, nextOrder.length));
+    setMessage("Kartu dipindahkan. Cek urutan kalau sudah siap.");
+  }
 
   function move(index: number, offset: -1 | 1) {
     const target = index + offset;
     if (target < 0 || target >= order.length) return;
+    const id = order[index]!;
     const next = [...order];
     [next[index], next[target]] = [next[target]!, next[index]!];
     setOrder(next);
-    setMessage("Kartu dipindahkan. Cek urutan kalau sudah siap.");
+    setSelected(id);
+    announceMove(id, next, target);
+    playSound("place");
+  }
+
+  function moveById(id: string, delta: number, restoreFocus: boolean) {
+    const index = order.indexOf(id);
+    if (index < 0) return;
+    const moved = moveItem(order, index, delta);
+    if (!moved.changed) return;
+    setOrder(moved.items);
+    setSelected(id);
+    if (restoreFocus) focusIdRef.current = id;
+    announceMove(id, moved.items, moved.index);
+    playSound("place");
+  }
+
+  function beginDrag(event: ReactPointerEvent<HTMLLIElement>, id: string) {
+    if ((event.target as HTMLElement).closest("button")) return;
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const pointerId = event.pointerId;
+    const startX = event.clientX;
+    const startY = event.clientY;
+    let active = false;
+    const move = (moveEvent: PointerEvent) => {
+      if (moveEvent.pointerId !== pointerId) return;
+      if (!active) {
+        if (Math.hypot(moveEvent.clientX - startX, moveEvent.clientY - startY) < 6) return;
+        active = true;
+      }
+      if (moveEvent.cancelable) moveEvent.preventDefault();
+      const point: Point = { x: moveEvent.clientX, y: moveEvent.clientY };
+      const listRect = listRef.current?.getBoundingClientRect();
+      const inside = Boolean(listRect && isPointInside(point, toRectLike(listRect)));
+      let nextDrop: number | null = null;
+      if (inside && listRef.current) {
+        const rects = Array.from(
+          listRef.current.querySelectorAll<HTMLElement>("[data-order-id]"),
+        ).map((element) => toRectLike(element.getBoundingClientRect()));
+        nextDrop = insertionIndexForPoint(point, rects);
+      }
+      setDropIndexBoth(nextDrop);
+      setDragBoth({
+        id,
+        x: moveEvent.clientX,
+        y: moveEvent.clientY,
+        width: rect.width,
+        height: rect.height,
+      });
+    };
+    const cleanup = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", cancel);
+    };
+    const up = (upEvent: PointerEvent) => {
+      if (upEvent.pointerId !== pointerId) return;
+      cleanup();
+      if (!active) return;
+      const targetIndex = dropIndexRef.current;
+      if (targetIndex !== null) {
+        const base = order.filter((entry) => entry !== id);
+        const next = insertAt(base, id, targetIndex);
+        setOrder(next);
+        setSelected(id);
+        announceMove(id, next, Math.min(targetIndex, next.length - 1));
+        playSound("place");
+      }
+      setDragBoth(null);
+      setDropIndexBoth(null);
+    };
+    const cancel = (cancelEvent: PointerEvent) => {
+      if (cancelEvent.pointerId !== pointerId) return;
+      cleanup();
+      if (active) {
+        setDragBoth(null);
+        setDropIndexBoth(null);
+      }
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", cancel);
+  }
+
+  function startRowDrag(event: ReactPointerEvent<HTMLLIElement>) {
+    const id = event.currentTarget.dataset.orderId;
+    if (id) beginDrag(event, id);
+  }
+
+  function handleRowKeyDown(event: ReactKeyboardEvent<HTMLLIElement>) {
+    const id = event.currentTarget.dataset.orderId;
+    if (!id) return;
+    if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      event.preventDefault();
+      moveById(id, -1, true);
+    } else if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      event.preventDefault();
+      moveById(id, 1, true);
+    }
   }
 
   function check() {
     const correct = order.every((id, index) => id === activity.correctOrder[index]);
     setMessage(correct ? "Urutannya sudah cocok." : "Belum cocok. Coba tukar posisi kartunya.");
+    playSound(correct ? "correct" : "wrong");
     if (correct) onComplete();
+  }
+
+  const displayedIds = drag ? order.filter((id) => id !== drag.id) : order;
+  const showPlaceholder = drag !== null && dropIndex !== null;
+  const rendered: Array<{ kind: "row"; id: string; position: number } | { kind: "placeholder"; key: string }> = [];
+  displayedIds.forEach((id, index) => {
+    if (showPlaceholder && dropIndex === index) {
+      rendered.push({ kind: "placeholder", key: `placeholder-${index}` });
+    }
+    rendered.push({ kind: "row", id, position: rendered.filter((entry) => entry.kind === "row").length });
+  });
+  if (showPlaceholder && dropIndex === displayedIds.length) {
+    rendered.push({ kind: "placeholder", key: `placeholder-${displayedIds.length}` });
   }
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
-      <ol aria-label="Urutan kartu" className="flex min-w-0 flex-col gap-2">
-        {order.map((id, index) => {
-          const item = items.get(id)!;
+      <ol
+        ref={listRef}
+        aria-label="Urutan kartu"
+        data-dropzone="ordering"
+        className="flex min-w-0 flex-col gap-2 rounded-[10px] border border-dashed border-line p-2"
+      >
+        {rendered.map((entry) => {
+          if (entry.kind === "placeholder") {
+            return (
+              <li
+                key={entry.key}
+                aria-hidden
+                className="drag-placeholder min-h-12 rounded-[10px] border"
+              />
+            );
+          }
+          const item = items.get(entry.id)!;
           return (
-            <li key={id} data-order-id={id} className="flex min-w-0 items-center gap-2 rounded-[10px] border border-line bg-surface p-2">
-              <span className="w-6 shrink-0 text-center text-sm text-ink/65" aria-hidden>{index + 1}</span>
+            <li
+              key={entry.id}
+              data-order-id={entry.id}
+              tabIndex={0}
+              aria-current={selected === entry.id ? "true" : undefined}
+              onFocus={() => setSelected(entry.id)}
+              onPointerDown={startRowDrag}
+              onKeyDown={handleRowKeyDown}
+              className={`drag-source flex min-w-0 items-center gap-2 rounded-[10px] border bg-surface p-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action ${selected === entry.id ? "border-action" : "border-line"}`}
+            >
+              <span className="w-6 shrink-0 text-center text-sm text-ink/65" aria-hidden>{entry.position + 1}</span>
               <span className="min-w-0 flex-1 break-words font-medium"><Furigana text={item.text} enabled={furigana} /></span>
               <div className="flex shrink-0 gap-1">
                 <button
                   type="button"
                   aria-label={`Pindahkan ${stripFurigana(item.text)} ke atas`}
-                  disabled={index === 0}
-                  onClick={() => move(index, -1)}
-                  className="min-h-11 rounded-[10px] border border-line px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:opacity-40"
+                  disabled={order.indexOf(entry.id) === 0}
+                  onClick={() => move(order.indexOf(entry.id), -1)}
+                  className="min-h-11 min-w-11 rounded-[10px] border border-line px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:opacity-40"
                 >Naik</button>
                 <button
                   type="button"
                   aria-label={`Pindahkan ${stripFurigana(item.text)} ke bawah`}
-                  disabled={index === order.length - 1}
-                  onClick={() => move(index, 1)}
-                  className="min-h-11 rounded-[10px] border border-line px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:opacity-40"
+                  disabled={order.indexOf(entry.id) === order.length - 1}
+                  onClick={() => move(order.indexOf(entry.id), 1)}
+                  className="min-h-11 min-w-11 rounded-[10px] border border-line px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:opacity-40"
                 >Turun</button>
               </div>
             </li>
           );
         })}
       </ol>
-      <p className="sr-only" aria-live="polite">Urutan sekarang: {order.map((id) => stripFurigana(items.get(id)?.text ?? "")).join(", ")}</p>
+      <p className="sr-only" aria-live="polite">{announcement || `Urutan sekarang: ${order.map((id) => stripFurigana(items.get(id)?.text ?? "")).join(", ")}`}</p>
       <Button className="self-start" onClick={check}>Cek urutan</Button>
+      <p role="status" className="text-sm text-ink/75">{message}</p>
+      {drag ? (
+        <span
+          aria-hidden
+          className="drag-ghost fixed z-50 inline-flex min-h-11 max-w-[70vw] items-center break-words rounded-[10px] border border-action bg-surface px-3 py-2 text-left"
+          style={{
+            left: drag.x,
+            top: drag.y,
+            width: Math.min(drag.width, 300),
+            transform: "translate(-50%, -50%) rotate(-2deg)",
+          }}
+        >
+          <Furigana text={items.get(drag.id)?.text ?? ""} enabled={furigana} />
+        </span>
+      ) : null}
+    </div>
+  );
+}
+
+export function ListenOrderBoard({
+  activity,
+  furigana,
+  onComplete,
+}: {
+  activity: ListenOrderActivity;
+  furigana: boolean;
+  onComplete: () => void;
+}) {
+  const [order, setOrder] = useState<number[]>([]);
+  const [done, setDone] = useState(false);
+  const [message, setMessage] = useState("Putar audio kalau perlu, lalu susun potongan kalimatnya.");
+
+  function check() {
+    const correct = order.length === activity.correctOrder.length
+      && order.every((value, index) => value === activity.correctOrder[index]);
+    if (correct) {
+      setDone(true);
+      setMessage("Susunan sudah cocok.");
+      playSound("correct");
+      onComplete();
+    } else {
+      setMessage("Belum cocok. Dengarkan lagi lalu coba susun.");
+      playSound("wrong");
+    }
+  }
+
+  return (
+    <div className="flex min-w-0 flex-col gap-4">
+      <PracticeAudio key={activity.sourceQuestionId} segments={activity.audioSegments} playLimit={null} />
+      <SequenceBuilder
+        tokens={activity.tokens}
+        value={order}
+        disabled={done}
+        furigana={furigana}
+        onChange={setOrder}
+        dropLabel="Susunan potongan kalimat"
+        emptyHint="Ketuk atau geser potongan kalimat ke sini."
+        tokenGroupLabel="Potongan kalimat"
+      />
+      <Button className="self-start" disabled={done || order.length === 0} onClick={check}>Cek susunan</Button>
       <p role="status" className="text-sm text-ink/75">{message}</p>
     </div>
   );
@@ -225,6 +781,7 @@ export function ChatReplyBoard({ activity, furigana, onComplete }: { activity: C
     if (!turn || finished) return;
     const choice = turn.choices.find((item) => item.id === choiceId);
     if (!choice) return;
+    playSound("select");
     const nextIndex = turnIndex + 1;
     const nextTurn = activity.turns[nextIndex];
     const additions: DialogueLine[] = [{

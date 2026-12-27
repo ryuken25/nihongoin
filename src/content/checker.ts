@@ -28,6 +28,7 @@ import {
   type Question,
   type Stimulus,
 } from "@/content/schema";
+import { activityFileSchema } from "@/content/activity-schema";
 import {
   lessonConceptIds,
   lessonLevelSchema,
@@ -62,6 +63,12 @@ export type IssueCode =
   | "MATERI_TIDAK_DIKENAL"
   | "MATERI_DI_LUAR_CAKUPAN"
   | "REAKSI_SOAL_TIDAK_DIKENAL"
+  | "AKTIVITAS_ID_GANDA"
+  | "AKTIVITAS_ARTI_GANDA"
+  | "AKTIVITAS_SOAL_TIDAK_ADA"
+  | "AKTIVITAS_SOAL_BUKAN_MENDENGAR"
+  | "AKTIVITAS_AUDIO_TIDAK_TUNGGAL"
+  | "AKTIVITAS_POTONGAN_TIDAK_SAMA"
   | "FIXTURE_SUITE_GAGAL";
 
 export interface ValidationIssue {
@@ -276,6 +283,12 @@ interface LoadedStory {
   story: LessonStory;
 }
 
+interface RawActivityDocument {
+  fileExam: string;
+  file: string;
+  data: unknown;
+}
+
 function toPosix(value: string): string {
   return value.split(path.sep).join("/");
 }
@@ -452,6 +465,47 @@ function readStoryDocuments(
   return documents;
 }
 
+function readActivityDocuments(
+  rootDir: string,
+  issues: ValidationIssue[],
+  exams?: readonly ExamId[],
+): RawActivityDocument[] {
+  const activitiesDir = path.join(rootDir, "aktivitas");
+  if (!existsSync(activitiesDir)) return [];
+  const documents: RawActivityDocument[] = [];
+  const files = readdirSync(activitiesDir, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".json"))
+    .sort((left, right) => left.name.localeCompare(right.name));
+  for (const file of files) {
+    const fileExam = file.name.slice(0, -".json".length);
+    const filePath = path.join(activitiesDir, file.name);
+    const displayFile = relativeFile(rootDir, filePath);
+    if (!EXAM_IDS.includes(fileExam as ExamId)) {
+      issues.push({
+        code: "FOLDER_TIDAK_DIKENAL",
+        file: displayFile,
+        message: `Nama file aktivitas ${file.name} tidak memakai ujian yang dikenal`,
+      });
+      continue;
+    }
+    if (exams && !exams.includes(fileExam as ExamId)) continue;
+    try {
+      documents.push({
+        fileExam,
+        file: displayFile,
+        data: JSON.parse(readFileSync(filePath, "utf8")),
+      });
+    } catch (error) {
+      issues.push({
+        code: "SKEMA_SALAH",
+        file: displayFile,
+        message: `JSON aktivitas tidak bisa dibaca: ${error instanceof Error ? error.message : String(error)}`,
+      });
+    }
+  }
+  return documents;
+}
+
 function mapSchemaIssues(
   error: ZodError,
   file: string,
@@ -479,6 +533,10 @@ function mapSchemaIssues(
       issue.path[2] === "speaker"
     ) {
       code = "PENUTUR_TIDAK_DIKENAL";
+    } else if (issue.message.includes("Id kata")) {
+      code = "AKTIVITAS_ID_GANDA";
+    } else if (issue.message.includes("Arti kata")) {
+      code = "AKTIVITAS_ARTI_GANDA";
     }
 
     return { code, file, message };
@@ -988,6 +1046,75 @@ export function checkContentRoot(
       file: doc.file,
       question: parsed.data,
     });
+  }
+
+  const practiceById = new Map(
+    questions
+      .filter((item) => item.collection === "practice")
+      .map((item) => [item.question.id, item] as const),
+  );
+  const activityWordIds = new Map<string, string>();
+  for (const doc of readActivityDocuments(rootDir, issues, options.exams)) {
+    const parsed = activityFileSchema.safeParse(doc.data);
+    if (!parsed.success) {
+      issues.push(...mapSchemaIssues(parsed.error, doc.file));
+      continue;
+    }
+    const activityFile = parsed.data;
+    if (activityFile.exam !== doc.fileExam) {
+      issues.push({
+        code: "EXAM_TIDAK_SESUAI",
+        file: doc.file,
+        message: `exam ${activityFile.exam} tidak sama dengan nama file ${doc.fileExam}`,
+      });
+    }
+    for (const word of activityFile.words) {
+      const previous = activityWordIds.get(word.id);
+      if (previous) {
+        issues.push({
+          code: "AKTIVITAS_ID_GANDA",
+          file: doc.file,
+          message: `Id kata ${word.id} sudah dipakai di ${previous}`,
+        });
+      } else {
+        activityWordIds.set(word.id, doc.file);
+      }
+    }
+    for (const entry of activityFile.listenOrder) {
+      const practice = practiceById.get(entry.questionId);
+      if (!practice || practice.question.exam !== activityFile.exam) {
+        issues.push({
+          code: "AKTIVITAS_SOAL_TIDAK_ADA",
+          file: doc.file,
+          message: `Soal ${entry.questionId} tidak ada di latihan ${activityFile.exam}`,
+        });
+        continue;
+      }
+      if (!QUESTION_TYPE_META[practice.question.type].listening) {
+        issues.push({
+          code: "AKTIVITAS_SOAL_BUKAN_MENDENGAR",
+          file: doc.file,
+          message: `Soal ${entry.questionId} bukan soal mendengar`,
+        });
+        continue;
+      }
+      if (practice.question.audioSegments.length !== 1) {
+        issues.push({
+          code: "AKTIVITAS_AUDIO_TIDAK_TUNGGAL",
+          file: doc.file,
+          message: `Soal ${entry.questionId} harus punya tepat satu audioSegment`,
+        });
+        continue;
+      }
+      const script = practice.question.audioSegments[0]!.script;
+      if (entry.chunks.join("") !== script) {
+        issues.push({
+          code: "AKTIVITAS_POTONGAN_TIDAK_SAMA",
+          file: doc.file,
+          message: `Gabungan potongan soal ${entry.questionId} tidak sama persis dengan script audio`,
+        });
+      }
+    }
   }
 
   const idSeen = new Map<string, string>();

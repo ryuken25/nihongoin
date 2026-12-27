@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { EXAM_IDS, type ExamId } from "@/config/exams";
+import { loadActivityFile } from "@/content/activity-reader";
 import { loadPracticeContent } from "@/content/practice-reader";
 import { readMockContent } from "@/content/mock-reader";
 import { dynamicParams, generateStaticParams, GET } from "@/app/konten/[exam]/route";
@@ -46,6 +47,7 @@ describe("paket konten publik per ujian", () => {
     expect(content.stimuli.every((stimulus) => !mockStimulusIds.has(stimulus.id))).toBe(true);
     expect(content.lessons.every((lesson) => lesson.exam === exam)).toBe(true);
     expect(content.stories.every((story) => story.lessonId.startsWith(`${exam}/`))).toBe(true);
+    expect(content.activities).toEqual(loadActivityFile(exam));
   });
 
   it("tidak mengirim konten draft pada production", async () => {

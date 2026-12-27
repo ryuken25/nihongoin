@@ -15,6 +15,7 @@ interface AnswerChoiceProps {
   disabled?: boolean;
   onSelect?: () => void;
   className?: string;
+  markDelay?: number;
 }
 
 export function AnswerChoice({
@@ -25,16 +26,9 @@ export function AnswerChoice({
   disabled = false,
   onSelect,
   className,
+  markDelay = 0,
 }: AnswerChoiceProps) {
   const filled = selected || status === "correct" || status === "wrong";
-  const bubbleColor =
-    status === "correct"
-      ? "border-correct bg-correct text-surface"
-      : status === "wrong"
-        ? "border-wrong bg-wrong text-surface"
-        : selected
-          ? "border-ink bg-surface text-ink"
-          : "border-ink bg-surface text-ink";
 
   const statusLabel =
     status === "correct" ? (
@@ -55,8 +49,10 @@ export function AnswerChoice({
       aria-pressed={selected}
       disabled={disabled}
       onClick={onSelect}
+      data-answer-status={status ?? (selected ? "selected" : "idle")}
       className={cn(
-        "flex min-h-11 w-full items-center gap-3 rounded-[10px] border border-line bg-surface px-3 py-2 text-left text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:cursor-not-allowed disabled:opacity-60",
+        "flex min-h-11 w-full items-center gap-3 rounded-[10px] border border-line bg-surface px-3 py-2 text-left text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:cursor-not-allowed",
+        !status && disabled && "opacity-60",
         status === "correct" && "border-correct",
         status === "wrong" && "border-wrong",
         className,
@@ -66,31 +62,55 @@ export function AnswerChoice({
         aria-hidden
         className={cn(
           "relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold",
-          bubbleColor,
+          filled
+            ? "border-ink bg-ink text-surface"
+            : "border-ink bg-surface text-ink",
         )}
       >
+        {filled ? (
+          <span className="absolute inset-[3px] rounded-full bg-ink answer-bubble-fill" />
+        ) : null}
+        <span className={cn("relative z-10", filled ? "text-surface" : "text-ink")}>
+          {marker}
+        </span>
         {status === "correct" ? (
-          <Check size={16} strokeWidth={3} />
-        ) : status === "wrong" ? (
-          <X size={16} strokeWidth={3} />
-        ) : (
-          <>
-            <span
-              className={cn(
-                "absolute inset-[3px] rounded-full bg-ink",
-                filled ? "answer-bubble-fill" : "hidden",
-              )}
+          <svg
+            viewBox="0 0 36 36"
+            className="pointer-events-none absolute -inset-1.5 h-10 w-10 overflow-visible text-hanamaru"
+            fill="none"
+            aria-hidden
+            data-pen-mark="circle"
+          >
+            <path
+              d="M18 5 C 9 5 4 11 4 18 C 4 26 10 31 18 31 C 27 31 32 25 32 17 C 32 10 27 4 18 4"
+              pathLength={100}
+              stroke="currentColor"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="pen-stroke pen-circle"
+              style={{ animationDelay: `${markDelay}ms` }}
             />
-            <span
-              className={cn(
-                "relative z-10",
-                selected ? "text-surface" : "text-ink",
-              )}
-            >
-              {marker}
-            </span>
-          </>
-        )}
+          </svg>
+        ) : status === "wrong" ? (
+          <svg
+            viewBox="0 0 36 36"
+            className="pointer-events-none absolute -inset-1.5 h-10 w-10 overflow-visible text-hanamaru"
+            fill="none"
+            aria-hidden
+            data-pen-mark="slash"
+          >
+            <path
+              d="M6 30 L30 6"
+              pathLength={100}
+              stroke="currentColor"
+              strokeWidth="2.8"
+              strokeLinecap="round"
+              className="pen-stroke pen-slash"
+              style={{ animationDelay: `${markDelay}ms` }}
+            />
+          </svg>
+        ) : null}
       </span>
       <span className="min-w-0 flex-1 break-words">{children}</span>
       {statusLabel}

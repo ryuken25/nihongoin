@@ -13,13 +13,14 @@ import { useExamContent } from "@/components/ExamContentProvider";
 import { Furigana } from "@/components/Furigana";
 import { Genkouyoushi } from "@/components/Genkouyoushi";
 import { LessonCardBody } from "@/components/LessonCard";
-import { ChatReplyBoard, OrderingBoard, TapSentenceInput, WordPairBoard } from "@/components/LightActivities";
+import { ChatReplyBoard, ListenOrderBoard, OrderingBoard, TapSentenceInput, WordPairBoard } from "@/components/LightActivities";
 import { Lulu } from "@/components/Lulu";
 import { PracticeAudio } from "@/components/PracticeAudio";
-import { PracticeResultView } from "@/components/PracticeResultView";
+import { PracticeResultView, type ResultAnswerRow } from "@/components/PracticeResultView";
 import { ProgressBar } from "@/components/ProgressBar";
 import { QuestionPrompt } from "@/components/QuestionPrompt";
 import { SaveStatus } from "@/components/SaveStatus";
+import { SoundToggle } from "@/components/SoundToggle";
 import { StoryLineView } from "@/components/StoryLineView";
 import { StimulusText } from "@/components/StimulusText";
 import { useGuest } from "@/components/GuestProvider";
@@ -34,12 +35,14 @@ import { createId } from "@/lib/id";
 import { completeLessonLevel } from "@/lib/lesson-progress";
 import { lessonConceptNames } from "@/lib/lesson-concepts";
 import { recordStorySessionAnswer } from "@/lib/lesson-session";
-import { buildLightweightActivities } from "@/lib/light-activities";
+import { buildLightweightActivities, buildTapSentenceActivities, type LightInterludeActivity } from "@/lib/light-activities";
 import { makePlannedSession } from "@/lib/planned-session";
 import { isSentenceOrderingScaffold, practiceProgress, sentenceEnd, sentenceFromTokenOrder } from "@/lib/practice-display";
 import { changeSavedQuestion } from "@/lib/progress";
+import { buildRandomInterludes, type ListenOrderActivity } from "@/lib/random-activities";
 import { scheduleReview, toLocalDateKey } from "@/lib/review";
 import { stimulusForQuestion } from "@/lib/practice";
+import { playSound, setSoundEnabled } from "@/lib/sound";
 import { drawStoryReaction } from "@/lib/story-reactions";
 
 interface Interaction {
@@ -54,7 +57,10 @@ interface ResultDetails {
   mode?: "random" | "level";
   lessonId?: string;
   questionIds: string[];
+  answers?: ResultAnswerRow[];
 }
+
+type SessionInterlude = LightInterludeActivity | ListenOrderActivity;
 
 const noFuriganaBeforeAnswer = new Set(["kanji_reading", "kanji_writing", "vocabulary_paraphrase"]);
 const emptyQuestions: Question[] = [];
@@ -80,6 +86,15 @@ function relatedLessonCard(lesson: LessonLevel, question: Question): LessonCard 
   return null;
 }
 
+function interludeTitle(activity: SessionInterlude): string {
+  if (activity.kind === "match_words") {
+    return activity.id.startsWith("aktivitas/") ? "Cocokkan kata" : "Pasangkan kata dengan artinya";
+  }
+  if (activity.kind === "urutkan") return "Urutkan kartunya";
+  if (activity.kind === "balas-chat") return "Balas chat";
+  return "Dengar lalu susun";
+}
+
 export function PracticeSession() {
   const router = useRouter();
   const { state, loading, updateGuest } = useGuest();
@@ -90,9 +105,9 @@ export function PracticeSession() {
   const [resultWrongTypes, setResultWrongTypes] = useState<string[]>([]);
   const [panelHeight, setPanelHeight] = useState(0);
   const [referenceCardId, setReferenceCardId] = useState<string | null>(null);
-  const [interlude, setInterlude] = useState(false);
+  const [interlude, setInterlude] = useState<SessionInterlude | null>(null);
   const [interludeComplete, setInterludeComplete] = useState(false);
-  const [interludeUsed, setInterludeUsed] = useState(false);
+  const [seenInterludeIds, setSeenInterludeIds] = useState<string[]>([]);
   const contentState = useExamContent(session?.exam ?? result?.exam ?? state.onboarding.exam);
   const questions = contentState.content?.questions ?? emptyQuestions;
   const stimuli = contentState.content?.stimuli ?? [];
@@ -132,6 +147,7 @@ export function PracticeSession() {
   const questionId = question?.id;
   const originalCount = (session?.questionIds.length ?? 0) - (session?.retryQueuedIds?.length ?? 0);
   const isRetry = currentIndex >= originalCount;
+  const originalQuestionIds = session ? session.questionIds.slice(0, originalCount) : [];
 
   const lesson = lessons.find((item) => item.id === session?.lessonId) ?? null;
   const story = lesson ? stories.find((item) => item.lessonId === lesson.id) ?? null : null;
@@ -139,14 +155,31 @@ export function PracticeSession() {
   const referenceCard = questionLesson && referenceCardId
     ? questionLesson.cards.find((card) => card.id === referenceCardId) ?? null
     : null;
-  const activityLesson = lesson ?? lessons.find((item) => sessionQuestions.some((itemQuestion) => itemQuestion.lessonIds?.includes(item.id))) ?? null;
-  const activities = activityLesson && session?.mode
-    ? buildLightweightActivities(activityLesson, sessionQuestions, session.seed)
-    : null;
-  const interludeActivity = activities?.interludes[0] ?? null;
+  const tapSentenceActivities = session?.mode
+    ? buildTapSentenceActivities(sessionQuestions, session.seed)
+    : [];
   const tapActivity = question && session?.mode
-    ? activities?.sentenceTaps.find((activity) => activity.sourceQuestionId === question.id) ?? null
+    ? tapSentenceActivities.find((activity) => activity.sourceQuestionId === question.id) ?? null
     : null;
+  const activityLesson = session?.mode === "level"
+    ? lesson ?? lessons.find((item) => sessionQuestions.some((itemQuestion) => itemQuestion.lessonIds?.includes(item.id))) ?? null
+    : null;
+  const levelInterlude = activityLesson && session?.mode === "level"
+    ? buildLightweightActivities(activityLesson, sessionQuestions, session.seed).interludes[0] ?? null
+    : null;
+  const randomInterludes = session?.mode === "random" && contentState.content
+    ? buildRandomInterludes({
+      exam: session.exam,
+      bank: contentState.content.activities,
+      questions,
+      sessionQuestionIds: originalQuestionIds,
+      seed: session.seed,
+    })
+    : [];
+
+  useEffect(() => {
+    setSoundEnabled(state.settings.sound);
+  }, [state.settings.sound]);
 
   useEffect(() => {
     if (!loading && !session && !result) {
@@ -177,6 +210,12 @@ export function PracticeSession() {
     return () => cancelAnimationFrame(frame);
   }, [interlude]);
 
+  useEffect(() => {
+    if (!session?.retryIntroPending) return;
+    const frame = requestAnimationFrame(() => headingRef.current?.focus());
+    return () => cancelAnimationFrame(frame);
+  }, [session?.retryIntroPending]);
+
   if (loading) {
     return <p className="mx-auto max-w-xl px-4 py-10">Memuat sesi…</p>;
   }
@@ -198,43 +237,198 @@ export function PracticeSession() {
     setResultDetails(null);
     setResultWrongTypes([]);
     setReferenceCardId(null);
-    setInterlude(false);
-    setInterludeUsed(false);
+    setInterlude(null);
+    setInterludeComplete(false);
+    setSeenInterludeIds([]);
+  }
+
+  function finishSession() {
+    if (!session) return;
+    const completedAt = new Date().toISOString();
+    const originalIds = session.questionIds.slice(0, originalCount);
+    const answerRows: ResultAnswerRow[] = originalIds.map((id) => {
+      const answer = session.answers[id];
+      return { questionId: id, choiceIndex: answer?.choiceIndex ?? null, correct: Boolean(answer?.correct) };
+    });
+    const retryIds = session.retryQueuedIds ?? [];
+    const retryAnswers = session.retryAnswers ?? {};
+    const retryEntries = retryIds.map((id, offset) => ({
+      id,
+      answer: retryAnswers[originalCount + offset],
+    }));
+    const attempted = retryEntries.filter((entry) => Boolean(entry.answer)).length;
+    const retryCorrectIds = retryEntries
+      .filter((entry) => entry.answer?.correct)
+      .map((entry) => entry.id);
+    const completed: CompletedSession = {
+      id: session.id,
+      exam: session.exam,
+      total: originalCount,
+      correct: originalIds.filter((id) => session.answers[id]?.correct).length,
+      completedAt,
+      firstPractice: session.firstPractice,
+      ...(retryIds.length > 0 ? {
+        retry: {
+          total: retryIds.length,
+          attempted,
+          correct: retryCorrectIds.length,
+          questionIds: retryCorrectIds,
+        },
+      } : {}),
+    };
+    const wrongQuestions = originalIds.map((id) => questions.find((item) => item.id === id)).filter((item): item is Question => Boolean(item && !session.answers[item.id]?.correct));
+    if (session.mode) {
+      const counts = new Map<string, number>();
+      const addName = (name: string) => counts.set(name, (counts.get(name) ?? 0) + 1);
+      for (const wrong of wrongQuestions) {
+        const wrongLesson = lessons.find((item) => wrong.lessonIds?.includes(item.id));
+        const labels = wrongLesson ? lessonConceptNames(wrongLesson) : {};
+        for (const tag of wrong.tags.filter((item) => item.startsWith("concept:"))) {
+          const id = tag.slice(8);
+          addName(labels[id] ?? "Bagian dari materi ini");
+        }
+        if (wrong.tags.every((tag) => !tag.startsWith("concept:"))) addName(QUESTION_TYPE_META[wrong.type].label);
+      }
+      setResultWrongTypes(
+        [...counts.entries()]
+          .sort((left, right) => right[1] - left[1])
+          .map(([name]) => name),
+      );
+    } else {
+      const counts = new Map<string, number>();
+      for (const wrong of wrongQuestions) {
+        const label = QUESTION_TYPE_META[wrong.type].label;
+        counts.set(label, (counts.get(label) ?? 0) + 1);
+      }
+      setResultWrongTypes(
+        [...counts.entries()]
+          .sort((left, right) => right[1] - left[1])
+          .map(([label]) => label),
+      );
+    }
+    setResultDetails({ mode: session.mode, lessonId: session.lessonId, questionIds: originalIds, answers: answerRows });
+    setResult(completed);
+    updateGuest((current) => {
+      let next: typeof current = {
+        ...current,
+        onboarding: session.firstPractice ? { ...current.onboarding, step: "complete" } : current.onboarding,
+        activeSession: null,
+        completedSessions: [...current.completedSessions, completed],
+      };
+      if (session.mode === "level" && session.lessonId && story) {
+        next = completeLessonLevel(next, session.lessonId, story.stamp.id, completedAt);
+      }
+      return next;
+    });
   }
 
   if (result) {
     const earnedAt = resultDetails?.lessonId ? state.stamps[resultDetails.lessonId]?.earnedAt : undefined;
-    return <PracticeResultView result={result} resultDetails={resultDetails} resultWrongTypes={resultWrongTypes} stories={stories} furigana={state.settings.furigana} storyEnabled={state.settings.story} earnedAt={earnedAt} onPracticeAgain={practiceAgain} onBack={() => router.push("/belajar")} />;
+    return (
+      <PracticeResultView
+        result={result}
+        resultDetails={resultDetails}
+        resultWrongTypes={resultWrongTypes}
+        stories={stories}
+        furigana={state.settings.furigana}
+        storyEnabled={state.settings.story}
+        earnedAt={earnedAt}
+        onPracticeAgain={practiceAgain}
+        onBack={() => router.push("/belajar")}
+        questions={questions}
+        answerRows={resultDetails?.answers ?? []}
+        soundEnabled={state.settings.sound}
+      />
+    );
   }
 
-  if (!session || !question) {
+  if (!session) {
     return <p className="mx-auto max-w-xl px-4 py-10">Latihan tidak ditemukan. Kembali ke pengaturan latihan…</p>;
   }
 
-  if (interlude && interludeActivity) {
-    const interludeTitle = interludeActivity.kind === "match_words"
-      ? "Pasangkan kata dengan artinya"
-      : interludeActivity.kind === "urutkan"
-        ? "Urutkan kartunya"
-        : "Balas chat";
+  if (session.retryIntroPending) {
+    const retryCount = session.retryQueuedIds?.length ?? 0;
     return (
       <div className="mx-auto flex min-h-dvh w-full max-w-2xl min-w-0 flex-col px-4 pt-4">
-        <Button variant="ghost" className="self-start px-2" onClick={() => router.push("/belajar")}>Simpan dan keluar</Button>
+        <div className="flex items-center justify-between gap-2">
+          <Button variant="ghost" className="px-2" onClick={() => router.push(session.firstPractice || session.mode ? "/belajar" : "/latihan")}>Simpan dan keluar</Button>
+          <SoundToggle
+            enabled={state.settings.sound}
+            onToggle={() => {
+              const next = !state.settings.sound;
+              setSoundEnabled(next);
+              updateGuest((current) => ({ ...current, settings: { ...current.settings, sound: next } }));
+            }}
+          />
+        </div>
+        <div className="flex flex-1 flex-col justify-center gap-4 py-10">
+          <p className="text-sm font-medium text-action">Coba lagi</p>
+          <h1 ref={headingRef} tabIndex={-1} className="font-display text-3xl font-bold focus:outline-none">{retryCount} soal mau dicoba lagi</h1>
+          <p className="text-ink/75">Soal yang tadi belum tepat ditanyakan sekali lagi. Nilai utama tidak berubah.</p>
+          <div className="mt-2 flex flex-wrap gap-3">
+            <Button
+              size="lg"
+              onClick={() => {
+                updateGuest((current) => current.activeSession ? {
+                  ...current,
+                  activeSession: {
+                    ...current.activeSession,
+                    retryIntroPending: false,
+                    currentIndex: originalCount,
+                  },
+                } : current);
+                requestAnimationFrame(() => headingRef.current?.focus());
+              }}
+            >Lanjut</Button>
+            <Button size="lg" variant="secondary" onClick={() => finishSession()}>Lewati</Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!question) {
+    return <p className="mx-auto max-w-xl px-4 py-10">Latihan tidak ditemukan. Kembali ke pengaturan latihan…</p>;
+  }
+
+  if (interlude) {
+    return (
+      <div className="mx-auto flex min-h-dvh w-full max-w-2xl min-w-0 flex-col px-4 pt-4">
+        <div className="flex items-center justify-between gap-2">
+          <Button variant="ghost" className="px-2" onClick={() => router.push("/belajar")}>Simpan dan keluar</Button>
+          <SoundToggle
+            enabled={state.settings.sound}
+            onToggle={() => {
+              const next = !state.settings.sound;
+              setSoundEnabled(next);
+              updateGuest((current) => ({ ...current, settings: { ...current.settings, sound: next } }));
+            }}
+          />
+        </div>
         <div className="flex flex-1 flex-col gap-5 py-6">
           <p className="text-sm text-ink/70">Aktivitas ringan di antara soal</p>
-          <h1 ref={headingRef} tabIndex={-1} className="font-display text-2xl font-bold focus:outline-none">{interludeTitle}</h1>
-          <p className="text-ink/75"><Furigana text={interludeActivity.prompt} enabled={state.settings.furigana} /></p>
-          {interludeActivity.kind === "match_words" ? <WordPairBoard activity={interludeActivity} furigana={state.settings.furigana} onComplete={() => setInterludeComplete(true)} /> : null}
-          {interludeActivity.kind === "urutkan" ? <OrderingBoard activity={interludeActivity} furigana={state.settings.furigana} onComplete={() => setInterludeComplete(true)} /> : null}
-          {interludeActivity.kind === "balas-chat" ? <ChatReplyBoard activity={interludeActivity} furigana={state.settings.furigana} onComplete={() => setInterludeComplete(true)} /> : null}
-          <Button size="lg" disabled={!interludeComplete} onClick={() => {
-            const nextIndex = currentIndex + 1;
-            updateGuest((current) => current.activeSession ? { ...current, activeSession: { ...current.activeSession, currentIndex: nextIndex } } : current);
-            setInterlude(false);
-            setInterludeUsed(true);
-            setInterludeComplete(false);
-            requestAnimationFrame(() => headingRef.current?.focus());
-          }}>Lanjut ke soal</Button>
+          <h1 ref={headingRef} tabIndex={-1} className="font-display text-2xl font-bold focus:outline-none">{interludeTitle(interlude)}</h1>
+          <p className="text-ink/75"><Furigana text={interlude.prompt} enabled={state.settings.furigana} /></p>
+          {interlude.kind === "match_words" ? <WordPairBoard activity={interlude} furigana={state.settings.furigana} onComplete={() => setInterludeComplete(true)} /> : null}
+          {interlude.kind === "urutkan" ? <OrderingBoard activity={interlude} furigana={state.settings.furigana} onComplete={() => setInterludeComplete(true)} /> : null}
+          {interlude.kind === "balas-chat" ? <ChatReplyBoard activity={interlude} furigana={state.settings.furigana} onComplete={() => setInterludeComplete(true)} /> : null}
+          {interlude.kind === "listen_order" ? <ListenOrderBoard activity={interlude} furigana={state.settings.furigana} onComplete={() => setInterludeComplete(true)} /> : null}
+          <div className="flex flex-wrap gap-3">
+            <Button size="lg" disabled={!interludeComplete} onClick={() => {
+              const nextIndex = currentIndex + 1;
+              updateGuest((current) => current.activeSession ? { ...current, activeSession: { ...current.activeSession, currentIndex: nextIndex } } : current);
+              setInterlude(null);
+              setInterludeComplete(false);
+              requestAnimationFrame(() => headingRef.current?.focus());
+            }}>Lanjut ke soal</Button>
+            <Button size="lg" variant="secondary" onClick={() => {
+              const nextIndex = currentIndex + 1;
+              updateGuest((current) => current.activeSession ? { ...current, activeSession: { ...current.activeSession, currentIndex: nextIndex } } : current);
+              setInterlude(null);
+              setInterludeComplete(false);
+              requestAnimationFrame(() => headingRef.current?.focus());
+            }}>Lewati</Button>
+          </div>
         </div>
       </div>
     );
@@ -280,6 +474,28 @@ export function PracticeSession() {
     />
     {question.type === "sentence_ordering" && !tapActivity ? <p className="mt-2 text-sm text-ink/70">Bintang ★ ada di posisi {question.starPosition}.</p> : null}
   </>;
+
+  function interludeAfter(index: number): SessionInterlude | null {
+    if (!session) return null;
+    if (session.mode === "level") {
+      if (index === 1 && index < originalCount - 1 && levelInterlude && !seenInterludeIds.includes(levelInterlude.id)) {
+        return levelInterlude;
+      }
+      return null;
+    }
+    if (session.mode === "random") {
+      const found = randomInterludes.find((item) => item.afterIndex === index && !seenInterludeIds.includes(item.activity.id));
+      return found?.activity ?? null;
+    }
+    return null;
+  }
+
+  function launchInterlude(activity: SessionInterlude) {
+    setSeenInterludeIds((current) => current.includes(activity.id) ? current : [...current, activity.id]);
+    setReferenceCardId(null);
+    setInterludeComplete(false);
+    setInterlude(activity);
+  }
 
   function checkAnswer() {
     if (!canCheck || checked || !question || !session) return;
@@ -352,6 +568,7 @@ export function PracticeSession() {
       };
     });
     setInteraction({ questionId: question.id, questionIndex: currentIndex, choiceIndex, checked: true, ...(tapActivity ? { responseOrder: [...responseOrder] } : {}) });
+    playSound(correct ? "correct" : "wrong");
   }
 
   function reportQuestion() {
@@ -367,10 +584,19 @@ export function PracticeSession() {
 
   function nextQuestion() {
     if (!session || !question) return;
-    if (session.mode && !interludeUsed && currentIndex === 1 && interludeActivity) {
-      setReferenceCardId(null);
-      setInterludeComplete(false);
-      setInterlude(true);
+    const pendingInterlude = interludeAfter(currentIndex);
+    if (pendingInterlude) {
+      launchInterlude(pendingInterlude);
+      return;
+    }
+    if (
+      currentIndex === originalCount - 1
+      && (session.retryQueuedIds?.length ?? 0) > 0
+    ) {
+      updateGuest((current) => current.activeSession ? {
+        ...current,
+        activeSession: { ...current.activeSession, retryIntroPending: true },
+      } : current);
       return;
     }
     if (currentIndex < sessionQuestions.length - 1) {
@@ -379,46 +605,7 @@ export function PracticeSession() {
       requestAnimationFrame(() => headingRef.current?.focus());
       return;
     }
-    const completedAt = new Date().toISOString();
-    const originalIds = session.questionIds.slice(0, originalCount);
-    const completed: CompletedSession = {
-      id: session.id,
-      exam: session.exam,
-      total: originalCount,
-      correct: originalIds.filter((id) => session.answers[id]?.correct).length,
-      completedAt,
-      firstPractice: session.firstPractice,
-    };
-    const wrongQuestions = originalIds.map((id) => questions.find((item) => item.id === id)).filter((item): item is Question => Boolean(item && !session.answers[item.id]?.correct));
-    if (session.mode) {
-      const names = new Set<string>();
-      for (const wrong of wrongQuestions) {
-        const wrongLesson = lessons.find((item) => wrong.lessonIds?.includes(item.id));
-        const labels = wrongLesson ? lessonConceptNames(wrongLesson) : {};
-        for (const tag of wrong.tags.filter((item) => item.startsWith("concept:"))) {
-          const id = tag.slice(8);
-          names.add(labels[id] ?? "Bagian dari materi ini");
-        }
-        if (wrong.tags.every((tag) => !tag.startsWith("concept:"))) names.add(QUESTION_TYPE_META[wrong.type].label);
-      }
-      setResultWrongTypes([...names]);
-    } else {
-      setResultWrongTypes([...new Set(wrongQuestions.map((item) => QUESTION_TYPE_META[item.type].label))]);
-    }
-    setResultDetails({ mode: session.mode, lessonId: session.lessonId, questionIds: originalIds });
-    setResult(completed);
-    updateGuest((current) => {
-      let next: typeof current = {
-        ...current,
-        onboarding: session.firstPractice ? { ...current.onboarding, step: "complete" } : current.onboarding,
-        activeSession: null,
-        completedSessions: [...current.completedSessions, completed],
-      };
-      if (session.mode === "level" && session.lessonId && story) {
-        next = completeLessonLevel(next, session.lessonId, story.stamp.id, completedAt);
-      }
-      return next;
-    });
+    finishSession();
   }
 
   function closeReference() {
@@ -427,8 +614,21 @@ export function PracticeSession() {
   }
 
   return (
-    <div data-question-id={question.id} data-session-mode={session.mode ?? "classic"} className="mx-auto flex min-h-dvh w-full max-w-2xl min-w-0 flex-col px-4 pt-4">
-      <div className="flex items-center justify-between gap-3"><Button variant="ghost" className="px-2" onClick={() => router.push(session.firstPractice || session.mode ? "/belajar" : "/latihan")}>Simpan dan keluar</Button><span className="text-sm text-ink/70">{isRetry ? "Ulangan di sesi ini" : QUESTION_TYPE_META[question.type].label}</span></div>
+    <div data-question-id={question.id} data-session-mode={session.mode ?? "classic"} data-retry={isRetry ? "true" : "false"} className="mx-auto flex min-h-dvh w-full max-w-2xl min-w-0 flex-col px-4 pt-4">
+      <div className="flex items-center justify-between gap-2">
+        <Button variant="ghost" className="shrink-0 px-2" onClick={() => router.push(session.firstPractice || session.mode ? "/belajar" : "/latihan")}>Simpan dan keluar</Button>
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="min-w-0 truncate text-sm text-ink/70">{isRetry ? "Coba lagi" : QUESTION_TYPE_META[question.type].label}</span>
+          <SoundToggle
+            enabled={state.settings.sound}
+            onToggle={() => {
+              const next = !state.settings.sound;
+              setSoundEnabled(next);
+              updateGuest((current) => ({ ...current, settings: { ...current.settings, sound: next } }));
+            }}
+          />
+        </div>
+      </div>
       <div className="mt-3"><ProgressBar value={progress.value} max={progress.max} label={progress.label} ariaLabel="Progres sesi latihan" /></div>
       <SaveStatus />
       <div className="flex flex-1 flex-col gap-5 py-6" style={{ paddingBottom: checked ? panelHeight : undefined }}>
@@ -441,7 +641,11 @@ export function PracticeSession() {
           <div ref={choicesRef} className="flex flex-col gap-3" role="group" aria-label="Pilihan jawaban">
             {question.choices.map((choice, index) => {
               const status = checked && index === question.answerIndex ? "correct" : checked && index === selected ? "wrong" : undefined;
-              return <AnswerChoice key={index} marker={String(index + 1)} selected={selected === index} status={status} disabled={checked} onSelect={() => setInteraction({ questionId: question.id, questionIndex: currentIndex, choiceIndex: index, checked: false })}>{choice.imageSrc ? <Image src={choice.imageSrc} alt={stripFurigana(choice.imageAlt ?? "")} width={140} height={105} unoptimized className="max-w-full rounded-[10px]" /> : <Furigana text={choice.text ?? ""} enabled={state.settings.furigana} />}</AnswerChoice>;
+              const markDelay = checked && selected !== null && selected !== question.answerIndex && index === question.answerIndex ? 120 : 0;
+              return <AnswerChoice key={index} marker={String(index + 1)} selected={selected === index} status={status} disabled={checked} markDelay={markDelay} onSelect={() => {
+                playSound("select");
+                setInteraction({ questionId: question.id, questionIndex: currentIndex, choiceIndex: index, checked: false });
+              }}>{choice.imageSrc ? <Image src={choice.imageSrc} alt={stripFurigana(choice.imageAlt ?? "")} width={140} height={105} unoptimized className="max-w-full rounded-[10px]" /> : <Furigana text={choice.text ?? ""} enabled={state.settings.furigana} />}</AnswerChoice>;
             })}
           </div>
         )}

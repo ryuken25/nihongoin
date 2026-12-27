@@ -58,6 +58,7 @@ export interface ActiveSession {
   lessonId?: string;
   retryQueuedIds?: string[];
   retryAnswers?: Record<string, SessionAnswer>;
+  retryIntroPending?: boolean;
   usedReactionIds?: string[];
   storyReactions?: Record<string, string>;
 }
@@ -69,6 +70,12 @@ export interface CompletedSession {
   correct: number;
   completedAt: string;
   firstPractice: boolean;
+  retry?: {
+    total: number;
+    attempted: number;
+    correct: number;
+    questionIds: string[];
+  };
 }
 
 export interface MockHistoryEntry {
@@ -121,6 +128,7 @@ export interface GuestState {
     furigana: boolean;
     theme: Theme;
     story: boolean;
+    sound: boolean;
   };
   reviews: Record<string, ReviewRecord>;
   lastAnsweredAt: Record<string, string>;
@@ -152,7 +160,7 @@ export function createDefaultGuestState(): GuestState {
       levelCheckAnswers: [],
       suggestedExam: null,
     },
-    settings: { furigana: true, theme: "light", story: true },
+    settings: { furigana: true, theme: "light", story: true, sound: true },
     reviews: {},
     lastAnsweredAt: {},
     activity: {},

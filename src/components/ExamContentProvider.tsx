@@ -38,11 +38,20 @@ const ExamContentContext = createContext<ExamContentContextValue | null>(null);
 function isExamContentPackage(value: unknown, exam: ExamId): value is ExamContentPackage {
   if (typeof value !== "object" || value === null) return false;
   const candidate = value as Partial<ExamContentPackage>;
+  const activities = candidate.activities;
+  const activitiesValid = activities === null || (
+    typeof activities === "object"
+    && activities !== null
+    && activities.exam === exam
+    && Array.isArray(activities.words)
+    && Array.isArray(activities.listenOrder)
+  );
   return candidate.exam === exam
     && Array.isArray(candidate.questions)
     && Array.isArray(candidate.stimuli)
     && Array.isArray(candidate.lessons)
     && Array.isArray(candidate.stories)
+    && activitiesValid
     && candidate.questions.every((question) => question.exam === exam)
     && candidate.stimuli.every((stimulus) => stimulus.exam === exam)
     && candidate.lessons.every((lesson) => lesson.exam === exam)
