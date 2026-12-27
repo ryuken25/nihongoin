@@ -69,3 +69,6 @@ screenshot*.png
 
 # file yang dibuat otomatis oleh next dev
 /AGENTS.md
+
+# Audio simulasi
+private/media/mock/*.mp3
