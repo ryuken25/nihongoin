@@ -14,6 +14,7 @@ import {
 } from "@/server/mock/runtime";
 import { loadOwnedSession, MockRuleError } from "@/server/mock/service";
 import { timedSections } from "@/config/exams";
+import { audioContentType, parseByteRange } from "@/lib/audio-response";
 import { readRequestUser } from "@/server/auth/session";
 
 export const dynamic = "force-dynamic";
@@ -26,7 +27,7 @@ function error(message: string, status: number) {
 }
 
 export async function GET(
-  _request: Request,
+  request: Request,
   context: { params: Promise<{ questionId: string }> },
 ) {
   try {
@@ -59,12 +60,26 @@ export async function GET(
     const filename = path.resolve(root, audioSrc.slice(1));
     if (!filename.startsWith(`${root}${path.sep}`)) return error("Audio tidak ditemukan", 404);
     const bytes = await readFile(filename);
-    return new NextResponse(new Uint8Array(bytes), {
+    const headers = {
+      ...noStoreHeaders(),
+      "Accept-Ranges": "bytes",
+      "Content-Type": audioContentType(filename),
+      "X-Content-Type-Options": "nosniff",
+    };
+    const range = parseByteRange(request.headers.get("range"), bytes.byteLength);
+    if (range === "invalid") {
+      return new NextResponse(null, {
+        status: 416,
+        headers: { ...headers, "Content-Range": `bytes */${bytes.byteLength}` },
+      });
+    }
+    const body = range ? bytes.subarray(range.start, range.end + 1) : bytes;
+    return new NextResponse(new Uint8Array(body), {
+      status: range ? 206 : 200,
       headers: {
-        ...noStoreHeaders(),
-        "Content-Type": "audio/wav",
-        "Content-Length": String(bytes.byteLength),
-        "X-Content-Type-Options": "nosniff",
+        ...headers,
+        "Content-Length": String(body.byteLength),
+        ...(range ? { "Content-Range": `bytes ${range.start}-${range.end}/${bytes.byteLength}` } : {}),
       },
     });
   } catch (cause) {
