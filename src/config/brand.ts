@@ -1,7 +1,11 @@
 export const brand = {
   name: "Nihongoin",
+  shortName: "Nihongoin",
   url: "https://nihongoin.example",
   contactEmail: "halo@nihongoin.example",
+  // Sama dengan --c-action dan --c-paper pada tema terang di globals.css.
+  themeColor: "#2b4c9b",
+  backgroundColor: "#f7f8fa",
 } as const;
 
 export function hasUsableContactEmail(value: string): boolean {

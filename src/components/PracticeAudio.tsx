@@ -32,7 +32,7 @@ export function PracticeAudio({ segments, framed = true, playLimit = 2 }: { segm
           return <div key={speaker} className="flex items-center gap-2"><SpeakerPortrait id={speaker} /><p className="text-sm font-medium">{person.name}</p></div>;
         })}
       </div>
-      <audio ref={audioRef} src={audioSrc} preload="auto" className="hidden" aria-hidden="true" />
+      <audio ref={audioRef} src={audioSrc} preload="none" className="hidden" aria-hidden="true" />
       <Button variant="secondary" className="mt-3" disabled={limitReached} onClick={() => void play()}><Volume2 aria-hidden size={19} />{limitReached ? "Batas putar tercapai" : "Putar audio"}{playLimit !== null ? <span className="text-xs">({plays}/{playLimit})</span> : null}</Button>
     </div>
   );

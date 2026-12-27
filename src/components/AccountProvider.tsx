@@ -168,11 +168,13 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   }, [guestLoading, pending, savedRevision, state.completedSessions.length, state.practiceAttempts.length, sync, userId]);
 
   useEffect(() => {
-    if (!userId) return;
-    const online = () => void sync();
+    const online = () => {
+      if (userRef.current) void sync();
+      else void refresh();
+    };
     window.addEventListener("online", online);
     return () => window.removeEventListener("online", online);
-  }, [sync, userId]);
+  }, [refresh, sync]);
 
   const clearLocalAccount = useCallback(() => {
     epochRef.current += 1;

@@ -1,0 +1,172 @@
+/* global module */
+(function exposeServiceWorkerCore(root, factory) {
+  const api = factory();
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.NihongoinSwCore = api;
+})(typeof self !== "undefined" ? self : globalThis, function createServiceWorkerCore() {
+  "use strict";
+
+  const CACHE_VERSION = "v1";
+  const CACHE_PREFIX = "nihongoin-";
+  const CACHE_NAMES = Object.freeze({
+    precache: `${CACHE_PREFIX}precache-${CACHE_VERSION}`,
+    pages: `${CACHE_PREFIX}pages-${CACHE_VERSION}`,
+    static: `${CACHE_PREFIX}static-${CACHE_VERSION}`,
+    assets: `${CACHE_PREFIX}assets-${CACHE_VERSION}`,
+    audio: `${CACHE_PREFIX}audio-${CACHE_VERSION}`,
+  });
+  const AUDIO_CACHE_LIMIT = 60;
+  const ASSET_CACHE_LIMIT = 80;
+  const STATIC_CACHE_LIMIT = 200;
+  const NAVIGATION_CACHE_DELAY_MS = 4000;
+
+  const exactPagePaths = new Set([
+    "/",
+    "/latihan",
+    "/latihan/sesi",
+    "/ujian",
+    "/aku",
+    "/tentang",
+    "/privasi",
+  ]);
+
+  function normalizedPathname(pathname) {
+    if (pathname.length > 1 && pathname.endsWith("/")) return pathname.slice(0, -1);
+    return pathname;
+  }
+
+  function isApiPath(pathname) {
+    const path = normalizedPathname(pathname);
+    return path === "/api" || path.startsWith("/api/");
+  }
+
+  function isBlockedPagePath(pathname) {
+    const path = normalizedPathname(pathname);
+    return path === "/ujian/simulasi"
+      || path.startsWith("/ujian/simulasi/")
+      || path === "/masuk"
+      || path.startsWith("/masuk/")
+      || path === "/dev"
+      || path.startsWith("/dev/");
+  }
+
+  function isAllowedPagePath(pathname) {
+    const path = normalizedPathname(pathname);
+    if (isApiPath(path) || isBlockedPagePath(path)) return false;
+    return exactPagePaths.has(path) || path === "/belajar" || path.startsWith("/belajar/");
+  }
+
+  function isMockMediaPath(pathname) {
+    const path = normalizedPathname(pathname);
+    return path === "/media/mock" || path.startsWith("/media/mock/");
+  }
+
+  function isAudioPath(pathname) {
+    return normalizedPathname(pathname).startsWith("/media/") && !isMockMediaPath(pathname);
+  }
+
+  function isStaticPath(pathname) {
+    return normalizedPathname(pathname).startsWith("/_next/static/");
+  }
+
+  function isPublicAssetRequest(pathname, destination) {
+    const path = normalizedPathname(pathname);
+    if (isApiPath(path) || isBlockedPagePath(path) || path.startsWith("/media/")) return false;
+    if (destination === "image" || destination === "font") return true;
+    return /\.(?:png|jpe?g|gif|webp|svg|ico|woff2?|ttf|otf)$/iu.test(path);
+  }
+
+  function pageCacheKey(urlString) {
+    const url = new URL(urlString);
+    url.searchParams.delete("_rsc");
+    url.hash = "";
+    return url.href;
+  }
+
+  function responseDetails(response) {
+    return {
+      status: response.status,
+      redirected: response.redirected,
+      cacheControl: response.cacheControl || "",
+      contentType: response.contentType || "",
+      hasSetCookie: Boolean(response.hasSetCookie),
+    };
+  }
+
+  function canCachePage(pathname, response, isRsc) {
+    const details = responseDetails(response);
+    if (isRsc || !isAllowedPagePath(pathname) || isBlockedPagePath(pathname)) return false;
+    if (details.status !== 200 || details.redirected || details.hasSetCookie) return false;
+    if (!details.contentType.toLocaleLowerCase("en-US").includes("text/html")) return false;
+    // Rute di atas sudah diaudit sebagai HTML publik. Next bisa tetap memberi
+    // no-store pada rute dinamis, jadi header itu sengaja tidak melarang cache.
+    return true;
+  }
+
+  function canCacheResource(response) {
+    const details = responseDetails(response);
+    if (details.status !== 200 || details.redirected || details.hasSetCookie) return false;
+    return !/(?:private|no-store)/iu.test(details.cacheControl);
+  }
+
+  function parseByteRange(header, size) {
+    if (!Number.isSafeInteger(size) || size < 0) throw new TypeError("Ukuran resource tidak valid");
+    if (header === null || header.trim() === "") return { kind: "none" };
+    const match = /^bytes=(\d*)-(\d*)$/u.exec(header.trim());
+    if (!match || (!match[1] && !match[2])) return { kind: "invalid" };
+    if (size === 0) return { kind: "unsatisfiable" };
+
+    const first = match[1];
+    const last = match[2];
+    if (!first) {
+      const suffixLength = Number(last);
+      if (Number.isNaN(suffixLength) || suffixLength <= 0) return { kind: "unsatisfiable" };
+      if (!Number.isSafeInteger(suffixLength)) return { kind: "range", start: 0, end: size - 1 };
+      return {
+        kind: "range",
+        start: Math.max(size - suffixLength, 0),
+        end: size - 1,
+      };
+    }
+
+    const start = Number(first);
+    if (!Number.isSafeInteger(start) || start < 0) return { kind: "unsatisfiable" };
+    if (start >= size) return { kind: "unsatisfiable" };
+    if (!last) return { kind: "range", start, end: size - 1 };
+
+    const requestedEnd = Number(last);
+    if (Number.isNaN(requestedEnd) || requestedEnd < start) return { kind: "invalid" };
+    const end = Math.min(requestedEnd, size - 1);
+    return { kind: "range", start, end };
+  }
+
+  function overflowKeys(keys, limit) {
+    if (!Number.isInteger(limit) || limit < 0) throw new TypeError("Batas cache tidak valid");
+    return keys.slice(0, Math.max(keys.length - limit, 0));
+  }
+
+  return Object.freeze({
+    CACHE_VERSION,
+    CACHE_PREFIX,
+    CACHE_NAMES,
+    AUDIO_CACHE_LIMIT,
+    ASSET_CACHE_LIMIT,
+    STATIC_CACHE_LIMIT,
+    NAVIGATION_CACHE_DELAY_MS,
+    isApiPath,
+    isBlockedPagePath,
+    isAllowedPagePath,
+    isMockMediaPath,
+    isAudioPath,
+    isStaticPath,
+    isPublicAssetRequest,
+    isRscRequest(hasRscHeader, search) {
+      return hasRscHeader || new URLSearchParams(search).has("_rsc");
+    },
+    pageCacheKey,
+    canCachePage,
+    canCacheResource,
+    parseByteRange,
+    overflowKeys,
+  });
+});

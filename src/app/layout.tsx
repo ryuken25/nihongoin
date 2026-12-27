@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { M_PLUS_Rounded_1c, Noto_Sans_JP } from "next/font/google";
 import type { ReactNode } from "react";
 
 import { brand } from "@/config/brand";
 import { GuestProvider } from "@/components/GuestProvider";
 import { AccountProvider } from "@/components/AccountProvider";
+import { ServiceWorkerRegistration } from "@/components/ServiceWorkerRegistration";
 import { SiteFooter } from "@/components/SiteFooter";
 import "./globals.css";
 
@@ -29,6 +30,15 @@ export const metadata: Metadata = {
   },
   description:
     "Latihan soal JLPT N5 sampai N1 dan JFT-Basic untuk orang Indonesia.",
+  appleWebApp: {
+    capable: true,
+    title: brand.shortName,
+    statusBarStyle: "default",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: brand.themeColor,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -38,6 +48,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${displayFont.variable} ${bodyFont.variable}`}
     >
       <body className="flex min-h-dvh flex-col">
+        <ServiceWorkerRegistration />
         <GuestProvider>
           <AccountProvider>
           <div className="flex min-h-dvh min-w-0 flex-1 flex-col">

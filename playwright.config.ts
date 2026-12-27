@@ -7,7 +7,7 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error("E2E_PO
 
 export default defineConfig({
   testDir: "./tests/e2e",
-  testIgnore: "**/mock-availability.spec.ts",
+  testIgnore: ["**/mock-availability.spec.ts", "**/pwa.spec.ts"],
   fullyParallel: false,
   workers: 1,
   retries: 0,
