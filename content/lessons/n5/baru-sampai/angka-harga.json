@@ -70,32 +70,38 @@
         {
           "speaker": "tanaka",
           "text": "こんにちは。{今日|きょう}は{野菜|やさい}と{果物|くだもの}が{安|やす}いですよ。",
-          "translation": "Halo. Hari ini sayur dan buah sedang murah."
+          "translation": "Halo. Hari ini sayur dan buah sedang murah.",
+          "audioSrc": "/media/n5/materi/angka-harga-1-1.mp3"
         },
         {
           "speaker": "raka",
           "text": "お{金|かね}は{千円|せんえん}だけです。りんごはいくらですか。",
-          "translation": "Uang saya hanya 1.000 yen. Berapa harga apel?"
+          "translation": "Uang saya hanya 1.000 yen. Berapa harga apel?",
+          "audioSrc": "/media/n5/materi/angka-harga-1-2.mp3"
         },
         {
           "speaker": "tanaka",
           "text": "{今日|きょう}は{三|みっ}つ{三百円|さんびゃくえん}です。",
-          "translation": "Hari ini tiga apel harganya 300 yen."
+          "translation": "Hari ini tiga apel harganya 300 yen.",
+          "audioSrc": "/media/n5/materi/angka-harga-1-3.mp3"
         },
         {
           "speaker": "raka",
           "text": "え、{三十円|さんじゅうえん}ですか。{安|やす}いですね。",
-          "translation": "Eh, 30 yen? Murah sekali."
+          "translation": "Eh, 30 yen? Murah sekali.",
+          "audioSrc": "/media/n5/materi/angka-harga-1-4.mp3"
         },
         {
           "speaker": "tanaka",
           "text": "いえ、{三百円|さんびゃくえん}です。{三十円|さんじゅうえん}ではありません。",
-          "translation": "Bukan, 300 yen. Bukan 30 yen."
+          "translation": "Bukan, 300 yen. Bukan 30 yen.",
+          "audioSrc": "/media/n5/materi/angka-harga-1-5.mp3"
         },
         {
           "speaker": "raka",
           "text": "あ、{三百円|さんびゃくえん}ですね。りんごを{三|みっ}つください。",
-          "translation": "Ah, 300 yen. Tolong tiga apel."
+          "translation": "Ah, 300 yen. Tolong tiga apel.",
+          "audioSrc": "/media/n5/materi/angka-harga-1-6.mp3"
         }
       ]
     },

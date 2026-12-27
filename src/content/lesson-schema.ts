@@ -142,10 +142,13 @@ export const orderingCardSchema = z
     }
   });
 
+const lineAudioSchema = z.string().regex(/^\/media\//, "Suara baris harus ada di folder media").optional();
+
 const chatChoiceSchema = z.strictObject({
   id: conceptIdSchema,
   text: textSchema,
   translation: textSchema.optional(),
+  audioSrc: lineAudioSchema,
 });
 
 export const chatReplyCardSchema = z
@@ -159,6 +162,7 @@ export const chatReplyCardSchema = z
           speaker: z.enum(PEMERAN_IDS),
           text: textSchema,
           translation: textSchema.optional(),
+          audioSrc: lineAudioSchema,
           choices: z.array(chatChoiceSchema).min(2).max(3),
         }),
       )
@@ -186,6 +190,7 @@ export const dialogCardSchema = z
           speaker: z.enum(PEMERAN_IDS),
           text: textSchema,
           translation: textSchema.optional(),
+          audioSrc: lineAudioSchema,
         }),
       )
       .min(2)

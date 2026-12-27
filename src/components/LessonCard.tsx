@@ -5,7 +5,7 @@ import { useState } from "react";
 
 import { AnswerChoice } from "@/components/AnswerChoice";
 import { Furigana } from "@/components/Furigana";
-import { ChatReplyBoard, DialogBubbles, OrderingBoard } from "@/components/LightActivities";
+import { ChatReplyBoard, DialogPlayer, OrderingBoard } from "@/components/LightActivities";
 import { PracticeAudio, WordAudio } from "@/components/PracticeAudio";
 import { StoryLineView } from "@/components/StoryLineView";
 import type { LessonCard as LessonCardData } from "@/content/lesson-schema";
@@ -70,12 +70,26 @@ function CheckCard({ card, furigana }: { card: Extract<LessonCardData, { type: "
   );
 }
 
+/** Kartu ini punya pemutar sendiri, atau suaranya membocorkan jawaban kalau tampil dari awal. */
+const ownAudio = new Set<LessonCardData["type"]>(["check", "urutkan", "balas-chat", "dialog"]);
+
+function OrderingCardBody({ card, furigana }: { card: Extract<LessonCardData, { type: "urutkan" }>; furigana: boolean }) {
+  const [done, setDone] = useState(false);
+  return (
+    <>
+      <OrderingBoard activity={orderingActivityFromCard(card, card.id)} furigana={furigana} onComplete={() => setDone(true)} />
+      {/* Audio dibaca sesuai urutan yang benar, jadi baru tampil setelah selesai. */}
+      {done ? <PracticeAudio segments={card.audioSegments} framed={false} playLimit={null} /> : null}
+    </>
+  );
+}
+
 export function LessonCardBody({ card, furigana }: { card: LessonCardData; furigana: boolean }) {
   const audioReady = card.audioSegments.some((segment) => Boolean(segment.audioSrc));
 
   return (
     <div className="flex min-w-0 flex-col gap-5">
-      {audioReady && card.type !== "check" ? <PracticeAudio segments={card.audioSegments} framed={false} playLimit={null} /> : null}
+      {audioReady && !ownAudio.has(card.type) ? <PracticeAudio segments={card.audioSegments} framed={false} playLimit={null} /> : null}
 
       {card.type === "hook" ? <div className="text-lg leading-8"><StoryLineView line={{ speaker: card.speaker, text: card.situation }} furigana={furigana} /></div> : null}
 
@@ -139,14 +153,14 @@ export function LessonCardBody({ card, furigana }: { card: LessonCardData; furig
       ) : null}
 
       {card.type === "urutkan" ? (
-        <OrderingBoard activity={orderingActivityFromCard(card, card.id)} furigana={furigana} onComplete={() => undefined} />
+        <OrderingCardBody key={card.id} card={card} furigana={furigana} />
       ) : null}
 
       {card.type === "balas-chat" ? (
-        <ChatReplyBoard activity={chatReplyActivityFromCard(card)} furigana={furigana} onComplete={() => undefined} />
+        <ChatReplyBoard key={card.id} activity={chatReplyActivityFromCard(card)} furigana={furigana} onComplete={() => undefined} />
       ) : null}
 
-      {card.type === "dialog" ? <DialogBubbles lines={card.lines} furigana={furigana} /> : null}
+      {card.type === "dialog" ? <DialogPlayer key={card.id} lines={card.lines} furigana={furigana} /> : null}
     </div>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, ArrowUp } from "lucide-react";
+import { ArrowDown, ArrowUp, Square, Volume2 } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 
 import { AnswerChoice } from "@/components/AnswerChoice";
@@ -8,6 +8,8 @@ import { Button } from "@/components/Button";
 import { Furigana } from "@/components/Furigana";
 import { PracticeAudio } from "@/components/PracticeAudio";
 import { SpeakerPortrait } from "@/components/SpeakerPortrait";
+import { canAutoplay, useVoice } from "@/components/useVoice";
+import { VoiceBars } from "@/components/VoiceBars";
 import { PEMERAN } from "@/config/pemeran";
 import type { StoryLine } from "@/content/story-schema";
 import {
@@ -28,7 +30,8 @@ import type {
 } from "@/lib/light-activities";
 import type { ListenOrderActivity } from "@/lib/random-activities";
 import { stripFurigana } from "@/lib/furigana";
-import { playSound } from "@/lib/sound";
+import { cn } from "@/lib/cn";
+import { isSoundEnabled, playSound } from "@/lib/sound";
 
 function toRectLike(rect: DOMRect): RectLike {
   return {
@@ -781,22 +784,51 @@ export function ListenOrderBoard({
 
 interface DialogueLine extends StoryLine {
   id?: string;
+  audioSrc?: string;
 }
 
-export function DialogBubbles({ lines, furigana }: { lines: readonly DialogueLine[]; furigana: boolean }) {
+interface BubbleVoice {
+  playing: string | null;
+  onToggle: (src: string) => void;
+}
+
+function Bubble({ line, right, furigana, voice }: { line: DialogueLine; right: boolean; furigana: boolean; voice?: BubbleVoice }) {
+  const src = line.audioSrc;
+  const speaking = Boolean(src && voice?.playing === src);
+  const name = PEMERAN[line.speaker].name;
+  return (
+    <div data-speaking={speaking || undefined} className={cn("speech-bubble min-w-0 max-w-[85%] rounded-lg border-2 p-3", right ? "border-action bg-action text-action-contrast [&_rt]:text-action-contrast/85" : "border-line bg-surface")}>
+      <div className="flex items-start gap-1">
+        <div className="min-w-0 flex-1">
+          <p className="text-xs font-medium">{name}</p>
+          <p className="mt-1 break-words"><Furigana text={line.text} enabled={furigana} /></p>
+        </div>
+        {src && voice ? (
+          <button
+            type="button"
+            aria-label={speaking ? `Hentikan suara ${name}` : `Dengarkan ${name}, ${stripFurigana(line.text)}`}
+            onClick={() => voice.onToggle(src)}
+            className={cn("-mr-2 -mt-2 inline-flex size-11 shrink-0 items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-current", !right && "text-action")}
+          >
+            {speaking ? <VoiceBars /> : <Volume2 aria-hidden size={20} />}
+          </button>
+        ) : null}
+      </div>
+      {line.translation ? <p className={cn("mt-1 break-words text-sm", right ? "text-action-contrast" : "text-ink/75")}><Furigana text={line.translation} enabled={furigana} /></p> : null}
+    </div>
+  );
+}
+
+export function DialogBubbles({ lines, furigana, voice, rightSpeaker }: { lines: readonly DialogueLine[]; furigana: boolean; voice?: BubbleVoice; rightSpeaker?: DialogueLine["speaker"] }) {
   return (
     <ol aria-label="Percakapan" className="flex min-w-0 flex-col gap-3">
       {lines.map((line, index) => {
-        const right = index % 2 === 1;
+        const right = rightSpeaker ? line.speaker === rightSpeaker : index % 2 === 1;
         const portrait = <SpeakerPortrait id={line.speaker} />;
         return (
           <li key={line.id ?? `${line.speaker}-${index}`} className={`flex min-w-0 items-start gap-2 ${right ? "justify-end" : "justify-start"}`}>
             {right ? null : portrait}
-            <div className={`min-w-0 max-w-[85%] rounded-lg border-2 p-3 ${right ? "border-action bg-action text-action-contrast" : "border-line bg-surface"}`}>
-              <p className="text-xs font-medium">{PEMERAN[line.speaker].name}</p>
-              <p className="mt-1 break-words"><Furigana text={line.text} enabled={furigana} /></p>
-              {line.translation ? <p className={`mt-1 break-words text-sm ${right ? "text-action-contrast" : "text-ink/75"}`}><Furigana text={line.translation} enabled={furigana} /></p> : null}
-            </div>
+            <Bubble line={line} right={right} furigana={furigana} voice={voice} />
             {right ? portrait : null}
           </li>
         );
@@ -805,51 +837,162 @@ export function DialogBubbles({ lines, furigana }: { lines: readonly DialogueLin
   );
 }
 
+const DIALOG_GAP_MS = 350;
+
+/** Percakapan jadi. Diputar baris demi baris, gelembung yang bicara ikut menyala. */
+export function DialogPlayer({ lines, furigana }: { lines: readonly DialogueLine[]; furigana: boolean }) {
+  const { play, stop, playing, element } = useVoice();
+  const [running, setRunning] = useState(false);
+  const timerRef = useRef<number | undefined>(undefined);
+  const sources = lines.map((line) => line.audioSrc);
+  const voiced = sources.every(Boolean);
+
+  useEffect(() => () => window.clearTimeout(timerRef.current), []);
+
+  function playFrom(index: number) {
+    const src = sources[index];
+    if (!src) {
+      setRunning(false);
+      return;
+    }
+    setRunning(true);
+    play(src, () => {
+      timerRef.current = window.setTimeout(() => playFrom(index + 1), DIALOG_GAP_MS);
+    });
+  }
+
+  function stopAll() {
+    window.clearTimeout(timerRef.current);
+    stop();
+    setRunning(false);
+  }
+
+  return (
+    <div className="flex min-w-0 flex-col gap-4">
+      {element}
+      {voiced ? (
+        <Button variant="secondary" className="self-start" onClick={() => running ? stopAll() : playFrom(0)}>
+          {running ? <Square aria-hidden size={18} /> : <Volume2 aria-hidden size={19} />}
+          {running ? "Berhenti" : "Putar percakapan"}
+        </Button>
+      ) : null}
+      <DialogBubbles
+        lines={lines}
+        furigana={furigana}
+        voice={{
+          playing,
+          onToggle: (src) => {
+            const speaking = playing === src;
+            stopAll();
+            if (!speaking) play(src);
+          },
+        }}
+      />
+    </div>
+  );
+}
+
+const TYPING_MS = 800;
+const SILENT_REPLY_MS = 500;
+
+/**
+ * Chat bergiliran. Lawan bicara mengirim pesan, kamu memilih balasan, balasanmu terdengar,
+ * baru setelah itu lawan bicara mengetik pesan berikutnya.
+ */
 export function ChatReplyBoard({ activity, furigana, onComplete }: { activity: ChatReplyActivity; furigana: boolean; onComplete: () => void }) {
   const first = activity.turns[0]!;
+  const { play, stop, playing, element } = useVoice();
   const [turnIndex, setTurnIndex] = useState(0);
+  const [stage, setStage] = useState<"reply" | "sending" | "typing">("reply");
   const [messages, setMessages] = useState<DialogueLine[]>([{
     id: "pesan-0",
     speaker: first.speaker,
     text: first.text,
     translation: first.translation,
+    audioSrc: first.audioSrc,
   }]);
+  const timerRef = useRef<number | undefined>(undefined);
+  const choicesRef = useRef<HTMLDivElement>(null);
+  const keepFocusRef = useRef(false);
   const finished = turnIndex >= activity.turns.length;
   const turn = activity.turns[turnIndex];
+  const typist = stage === "typing" ? turn : undefined;
+  const firstSrc = first.audioSrc;
 
-  function reply(choiceId: string) {
-    if (!turn || finished) return;
-    const choice = turn.choices.find((item) => item.id === choiceId);
-    if (!choice) return;
-    playSound("select");
-    const nextIndex = turnIndex + 1;
+  useEffect(() => {
+    if (firstSrc && isSoundEnabled() && canAutoplay()) play(firstSrc);
+    return () => window.clearTimeout(timerRef.current);
+  }, [firstSrc, play]);
+
+  useEffect(() => {
+    if (stage !== "reply" || turnIndex === 0) return;
+    const group = choicesRef.current;
+    group?.scrollIntoView({ block: "nearest" });
+    if (keepFocusRef.current) group?.querySelector("button")?.focus({ preventScroll: true });
+  }, [stage, turnIndex]);
+
+  function receive(nextIndex: number) {
     const nextTurn = activity.turns[nextIndex];
-    const additions: DialogueLine[] = [{
-      id: `balasan-${turnIndex}`,
-      speaker: "raka",
-      text: choice.text,
-      translation: choice.translation,
-    }];
-    if (nextTurn) {
-      additions.push({
+    if (!nextTurn) return;
+    setStage("typing");
+    timerRef.current = window.setTimeout(() => {
+      setMessages((current) => [...current, {
         id: `pesan-${nextIndex}`,
         speaker: nextTurn.speaker,
         text: nextTurn.text,
         translation: nextTurn.translation,
-      });
-    }
-    setMessages((current) => [...current, ...additions]);
+        audioSrc: nextTurn.audioSrc,
+      }]);
+      setStage("reply");
+      if (nextTurn.audioSrc && isSoundEnabled()) play(nextTurn.audioSrc);
+    }, TYPING_MS);
+  }
+
+  function reply(choiceId: string) {
+    if (!turn || finished || stage !== "reply") return;
+    const choice = turn.choices.find((item) => item.id === choiceId);
+    if (!choice) return;
+    keepFocusRef.current = choicesRef.current?.contains(document.activeElement) ?? false;
+    const nextIndex = turnIndex + 1;
+    const isLast = nextIndex >= activity.turns.length;
+    stop();
+    setMessages((current) => [...current, {
+      id: `balasan-${turnIndex}`,
+      speaker: "raka",
+      text: choice.text,
+      translation: choice.translation,
+      audioSrc: choice.audioSrc,
+    }]);
     setTurnIndex(nextIndex);
-    if (!nextTurn) onComplete();
+    setStage("sending");
+    if (isLast) onComplete();
+    if (choice.audioSrc && isSoundEnabled()) {
+      play(choice.audioSrc, () => receive(nextIndex));
+    } else {
+      playSound("select");
+      timerRef.current = window.setTimeout(() => receive(nextIndex), SILENT_REPLY_MS);
+    }
   }
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
+      {element}
       <div role="log" aria-live="polite" aria-relevant="additions" aria-label="Chat dengan tokoh">
-        <DialogBubbles lines={messages} furigana={furigana} />
+        <DialogBubbles
+          lines={messages}
+          furigana={furigana}
+          rightSpeaker="raka"
+          voice={{ playing, onToggle: (src) => playing === src ? stop() : play(src) }}
+        />
       </div>
-      {turn ? (
-        <div className="flex flex-col gap-2" role="group" aria-label={`Pilihan balasan untuk giliran ${turnIndex + 1}`}>
+      {typist ? (
+        <div className="flex items-start gap-2">
+          <SpeakerPortrait id={typist.speaker} />
+          <span aria-hidden className="typing-dots flex h-12 items-center gap-1.5 rounded-lg border-2 border-line bg-surface px-4"><span /><span /><span /></span>
+        </div>
+      ) : null}
+      {turn && stage === "reply" ? (
+        <div ref={choicesRef} className="flex scroll-mb-28 flex-col gap-2" role="group" aria-label={`Pilihan balasan untuk giliran ${turnIndex + 1}`}>
           {turn.choices.map((choice, index) => (
             <AnswerChoice key={choice.id} marker={String(index + 1)} onSelect={() => reply(choice.id)}>
               <Furigana text={choice.text} enabled={furigana} className="block" />
@@ -859,7 +1002,13 @@ export function ChatReplyBoard({ activity, furigana, onComplete }: { activity: C
         </div>
       ) : null}
       <p role="status" className="text-sm text-ink/75">
-        {finished ? "Chat selesai. Tiga balasan sudah terkirim." : `Giliran ${turnIndex + 1} dari ${activity.turns.length}.`}
+        {finished
+          ? "Chat selesai. Tiga balasan sudah terkirim."
+          : typist
+            ? `${PEMERAN[typist.speaker].name} sedang mengetik…`
+            : stage === "sending"
+              ? "Balasanmu terkirim."
+              : `Giliran ${turnIndex + 1} dari ${activity.turns.length}. Pilih balasanmu.`}
       </p>
     </div>
   );

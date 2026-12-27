@@ -61,27 +61,32 @@
         {
           "speaker": "raka",
           "text": "おやすみなさい。…あ、ちがいます。はじめまして。",
-          "translation": "Selamat tidur. ...Ah, salah. Perkenalkan."
+          "translation": "Selamat tidur. ...Ah, salah. Perkenalkan.",
+          "audioSrc": "/media/n5/materi/kenalan-1-1.mp3"
         },
         {
           "speaker": "misaki",
           "text": "はじめまして。お{名前|なまえ}は{何|なん}ですか。",
-          "translation": "Perkenalkan. Siapa namamu?"
+          "translation": "Perkenalkan. Siapa namamu?",
+          "audioSrc": "/media/n5/materi/kenalan-1-2.mp3"
         },
         {
           "speaker": "raka",
           "text": "ラカです。インドネシアから{来|き}ました。さくらオフィスの{会社員|かいしゃいん}です。",
-          "translation": "Saya Raka. Saya berasal dari Indonesia dan bekerja di Sakura Office."
+          "translation": "Saya Raka. Saya berasal dari Indonesia dan bekerja di Sakura Office.",
+          "audioSrc": "/media/n5/materi/kenalan-1-3.mp3"
         },
         {
           "speaker": "misaki",
           "text": "となりの{花屋|はなや}のミサキです。どうぞよろしく。",
-          "translation": "Saya Misaki dari toko bunga di sebelah. Senang berkenalan denganmu."
+          "translation": "Saya Misaki dari toko bunga di sebelah. Senang berkenalan denganmu.",
+          "audioSrc": "/media/n5/materi/kenalan-1-4.mp3"
         },
         {
           "speaker": "raka",
           "text": "こちらこそ、どうぞよろしく。",
-          "translation": "Sama-sama, senang berkenalan denganmu."
+          "translation": "Sama-sama, senang berkenalan denganmu.",
+          "audioSrc": "/media/n5/materi/kenalan-1-5.mp3"
         }
       ]
     },
@@ -316,14 +321,17 @@
             {
               "id": "salam-dan-nama",
               "text": "はじめまして。ラカです。",
-              "translation": "Perkenalkan, saya Raka."
+              "translation": "Perkenalkan, saya Raka.",
+              "audioSrc": "/media/n5/materi/kenalan-6-1-1.mp3"
             },
             {
               "id": "salam-dan-diri",
               "text": "はじめまして。わたしはラカです。",
-              "translation": "Perkenalkan, saya Raka."
+              "translation": "Perkenalkan, saya Raka.",
+              "audioSrc": "/media/n5/materi/kenalan-6-1-2.mp3"
             }
-          ]
+          ],
+          "audioSrc": "/media/n5/materi/kenalan-6-1.mp3"
         },
         {
           "speaker": "misaki",
@@ -333,14 +341,17 @@
             {
               "id": "asal-singkat",
               "text": "インドネシアから{来|き}ました。",
-              "translation": "Saya berasal dari Indonesia."
+              "translation": "Saya berasal dari Indonesia.",
+              "audioSrc": "/media/n5/materi/kenalan-6-2-1.mp3"
             },
             {
               "id": "asal-lengkap",
               "text": "わたしはインドネシアから{来|き}ました。",
-              "translation": "Saya berasal dari Indonesia."
+              "translation": "Saya berasal dari Indonesia.",
+              "audioSrc": "/media/n5/materi/kenalan-6-2-2.mp3"
             }
-          ]
+          ],
+          "audioSrc": "/media/n5/materi/kenalan-6-2.mp3"
         },
         {
           "speaker": "ren",
@@ -350,14 +361,17 @@
             {
               "id": "balas-salam",
               "text": "こちらこそ、どうぞよろしく。",
-              "translation": "Sama-sama, senang berkenalan denganmu."
+              "translation": "Sama-sama, senang berkenalan denganmu.",
+              "audioSrc": "/media/n5/materi/kenalan-6-3-1.mp3"
             },
             {
               "id": "nama-dan-salam",
               "text": "ラカです。どうぞよろしく。",
-              "translation": "Saya Raka. Senang berkenalan denganmu."
+              "translation": "Saya Raka. Senang berkenalan denganmu.",
+              "audioSrc": "/media/n5/materi/kenalan-6-3-2.mp3"
             }
-          ]
+          ],
+          "audioSrc": "/media/n5/materi/kenalan-6-3.mp3"
         }
       ]
     }

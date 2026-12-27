@@ -54,22 +54,26 @@
         {
           "speaker": "stasiun",
           "text": "まもなく、{三番線|さんばんせん}に{電車|でんしゃ}が{来|き}ます。{次|つぎ}は{西川|にしかわ}です。",
-          "translation": "Sebentar lagi kereta tiba di peron tiga. Berikutnya Nishikawa."
+          "translation": "Sebentar lagi kereta tiba di peron tiga. Berikutnya Nishikawa.",
+          "audioSrc": "/media/n5/materi/naik-kereta-1-1.mp3"
         },
         {
           "speaker": "raka",
           "text": "すみません、{東川駅|ひがしかわえき}へ{行|い}きます。{何番線|なんばんせん}ですか。",
-          "translation": "Permisi, saya mau ke Stasiun Higashikawa. Di peron berapa?"
+          "translation": "Permisi, saya mau ke Stasiun Higashikawa. Di peron berapa?",
+          "audioSrc": "/media/n5/materi/naik-kereta-1-2.mp3"
         },
         {
           "speaker": "stasiun",
           "text": "{東川駅|ひがしかわえき}は{二番線|にばんせん}です。{三番線|さんばんせん}は{反対|はんたい}ですよ。",
-          "translation": "Untuk Stasiun Higashikawa di peron dua. Peron tiga arah sebaliknya."
+          "translation": "Untuk Stasiun Higashikawa di peron dua. Peron tiga arah sebaliknya.",
+          "audioSrc": "/media/n5/materi/naik-kereta-1-3.mp3"
         },
         {
           "speaker": "raka",
           "text": "あ、{反対|はんたい}ですね。ありがとうございます。{気|き}をつけます。",
-          "translation": "Ah, arah sebaliknya, ya. Terima kasih. Saya akan lebih hati-hati."
+          "translation": "Ah, arah sebaliknya, ya. Terima kasih. Saya akan lebih hati-hati.",
+          "audioSrc": "/media/n5/materi/naik-kereta-1-4.mp3"
         }
       ]
     },

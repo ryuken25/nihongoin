@@ -53,22 +53,26 @@
         {
           "speaker": "aoi",
           "text": "{日曜日|にちようび}に{映画|えいが}を{見|み}ませんか。",
-          "translation": "Mau menonton film hari Minggu?"
+          "translation": "Mau menonton film hari Minggu?",
+          "audioSrc": "/media/n5/materi/janjian-1-1.mp3"
         },
         {
           "speaker": "raka",
           "text": "いいですね。{十時|じゅうじ}ごろに{会|あ}いましょう。",
-          "translation": "Bagus. Mari bertemu sekitar pukul sepuluh."
+          "translation": "Bagus. Mari bertemu sekitar pukul sepuluh.",
+          "audioSrc": "/media/n5/materi/janjian-1-2.mp3"
         },
         {
           "speaker": "ren",
           "text": "{駅前|えきまえ}の{映画館|えいがかん}はどうですか。",
-          "translation": "Bagaimana kalau di bioskop depan stasiun?"
+          "translation": "Bagaimana kalau di bioskop depan stasiun?",
+          "audioSrc": "/media/n5/materi/janjian-1-3.mp3"
         },
         {
           "speaker": "aoi",
           "text": "いいですね。ラカさん、{日曜日|にちようび}ですよ。{土曜日|どようび}ではありませんよ。",
-          "translation": "Bagus. Raka, hari Minggu, ya. Bukan hari Sabtu."
+          "translation": "Bagus. Raka, hari Minggu, ya. Bukan hari Sabtu.",
+          "audioSrc": "/media/n5/materi/janjian-1-4.mp3"
         }
       ]
     },
@@ -366,14 +370,17 @@
             {
               "id": "terima-dan-tanya-jam",
               "text": "いいですね。{何時|なんじ}に{会|あ}いますか。",
-              "translation": "Bagus. Pukul berapa kita bertemu?"
+              "translation": "Bagus. Pukul berapa kita bertemu?",
+              "audioSrc": "/media/n5/materi/janjian-6-1-1.mp3"
             },
             {
               "id": "terima-dan-usul-jam",
               "text": "{見|み}ましょう。{十時|じゅうじ}ごろに{会|あ}いましょう。",
-              "translation": "Mari menonton. Mari bertemu sekitar pukul sepuluh."
+              "translation": "Mari menonton. Mari bertemu sekitar pukul sepuluh.",
+              "audioSrc": "/media/n5/materi/janjian-6-1-2.mp3"
             }
-          ]
+          ],
+          "audioSrc": "/media/n5/materi/janjian-6-1.mp3"
         },
         {
           "speaker": "ren",
@@ -383,14 +390,17 @@
             {
               "id": "tolak-dan-tanya-minggu",
               "text": "{土曜日|どようび}はちょっと…。{日曜日|にちようび}の{十時|じゅうじ}ごろはどうですか。",
-              "translation": "Hari Sabtu agak sulit. Bagaimana kalau hari Minggu sekitar pukul sepuluh?"
+              "translation": "Hari Sabtu agak sulit. Bagaimana kalau hari Minggu sekitar pukul sepuluh?",
+              "audioSrc": "/media/n5/materi/janjian-6-2-1.mp3"
             },
             {
               "id": "tolak-dan-usul-minggu",
               "text": "{土曜日|どようび}はちょっと…。{日曜日|にちようび}の{十時|じゅうじ}ごろに{会|あ}いましょう。",
-              "translation": "Hari Sabtu agak sulit. Mari bertemu hari Minggu sekitar pukul sepuluh."
+              "translation": "Hari Sabtu agak sulit. Mari bertemu hari Minggu sekitar pukul sepuluh.",
+              "audioSrc": "/media/n5/materi/janjian-6-2-2.mp3"
             }
-          ]
+          ],
+          "audioSrc": "/media/n5/materi/janjian-6-2.mp3"
         },
         {
           "speaker": "aoi",
@@ -400,14 +410,17 @@
             {
               "id": "tetapkan-bioskop",
               "text": "{駅前|えきまえ}の{映画館|えいがかん}で{会|あ}いましょう。",
-              "translation": "Mari bertemu di bioskop depan stasiun."
+              "translation": "Mari bertemu di bioskop depan stasiun.",
+              "audioSrc": "/media/n5/materi/janjian-6-3-1.mp3"
             },
             {
               "id": "tawarkan-bioskop",
               "text": "{駅前|えきまえ}の{映画館|えいがかん}はどうですか。",
-              "translation": "Bagaimana kalau di bioskop depan stasiun?"
+              "translation": "Bagaimana kalau di bioskop depan stasiun?",
+              "audioSrc": "/media/n5/materi/janjian-6-3-2.mp3"
             }
-          ]
+          ],
+          "audioSrc": "/media/n5/materi/janjian-6-3.mp3"
         }
       ]
     }
