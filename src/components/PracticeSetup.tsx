@@ -40,7 +40,7 @@ function PracticeSetupForm({ questions, exam }: { questions: Question[]; exam: E
     lastAnsweredAt: state.lastAnsweredAt,
   }), [count, exam, questions, section, type, seed, todayKey, state.reviews, state.lastAnsweredAt]);
   const available = questions.filter((question) => question.exam === exam
-    && (section === "all" || question.section === section)
+    && (section === "all" || question.timedSection === section)
     && (type === "all" || question.type === type)).length;
   const types = Object.entries(practiceQuotas[exam]).filter(([, quota]) => (quota ?? 0) > 0);
 

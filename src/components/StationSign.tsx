@@ -6,8 +6,8 @@ import { cn } from "@/lib/cn";
 export function StationNumber({ line, number, size = "md", className }: { line: string; number?: string; size?: "md" | "lg"; className?: string }) {
   return (
     <span aria-hidden className={cn("inline-flex shrink-0 flex-col items-center justify-center rounded-full border-action bg-white font-display font-extrabold leading-none text-[#16202c]", size === "lg" ? "h-16 w-16 border-[7px] text-lg" : "h-12 w-12 border-[5px] text-sm", className)}>
-      <span>{line}</span>
-      {number ? <span className={size === "lg" ? "text-xl" : "text-base"}>{number}</span> : null}
+      <span className={number ? (size === "lg" ? "text-sm" : "text-[0.625rem]") : line.length > 2 ? "text-xs" : undefined}>{line}</span>
+      {number ? <span className={size === "lg" ? "text-xl" : "text-[0.9375rem]"}>{number}</span> : null}
     </span>
   );
 }

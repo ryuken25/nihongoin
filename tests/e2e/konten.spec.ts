@@ -20,7 +20,7 @@ test("paket yang gagal dimuat bisa dicoba lagi tanpa memuat ujian lain", async (
   await page.unroute("/konten/n3");
   await page.getByRole("button", { name: "Coba lagi", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Atur latihan" })).toBeVisible();
-  await expect(page.getByText(/soal tersedia untuk pilihan ini/)).toContainText("5 soal tersedia");
+  await expect(page.getByText(/soal tersedia untuk pilihan ini/)).toContainText("Kamu akan mengerjakan 5 soal");
   expect(requests).toEqual(["/konten/n3", "/konten/n3"]);
   await page.getByRole("link", { name: "Belajar", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Mau belajar apa hari ini?" })).toBeVisible();

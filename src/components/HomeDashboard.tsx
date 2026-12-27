@@ -202,7 +202,7 @@ export function HomeDashboard({ chapters }: { chapters: LessonChapterListing[] }
             <li key={item.type} className="relative break-inside-avoid">
               {index < types.length - 1 ? <span aria-hidden className={cn("absolute bottom-[-2.500rem] left-[1.125rem] top-10 w-3 bg-action", index === Math.ceil(types.length / 2) - 1 && "sm:hidden")} /> : null}
               <button type="button" onClick={() => startType(item.type)} className="flex min-h-20 w-full items-center gap-4 rounded-lg py-2 pr-3 text-left hover:bg-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">
-                <StationNumber line={line} number={String(index + 1).padStart(2, "0")} className={cn("relative z-10", line === "JFT" && "text-[0.6875rem]")} />
+                <StationNumber line={line} number={String(index + 1).padStart(2, "0")} className="relative z-10" />
                 <span className="min-w-0 flex-1">
                   <span className="block font-display text-lg font-bold leading-snug">{QUESTION_TYPE_META[item.type].label}</span>
                   <span className="mt-0.5 flex flex-wrap gap-x-3 text-sm text-ink/70"><span lang="ja">{STATION_NAMES[item.type]}</span><span>{item.done} dari {item.total} soal</span></span>
