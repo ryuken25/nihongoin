@@ -1,0 +1,250 @@
+[
+  {
+    "id": "n1-seor-201",
+    "exam": "n1",
+    "type": "sentence_ordering",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 346,
+    "prompt": "＿＿ ★ ＿＿ ＿＿。",
+    "choices": [
+      {
+        "text": "まだ届けられていなかった"
+      },
+      {
+        "text": "駅員に尋ねたところ、"
+      },
+      {
+        "text": "財布を落としたことに"
+      },
+      {
+        "text": "気づいたのは改札を出てからで、"
+      }
+    ],
+    "answerIndex": 3,
+    "starPosition": 2,
+    "correctOrder": [
+      2,
+      3,
+      1,
+      0
+    ],
+    "translation": "Saya baru sadar dompet hilang setelah keluar dari gerbang tiket, dan saat menanyakannya kepada petugas stasiun, dompet itu belum diserahkan.",
+    "explanation": "Kunci urutannya ada pada pola ～ことに気づく dan ～たところ yang menuntut hasil setelahnya. Potongan 気づいたのは改札を出てからで、 pas di ★ karena melengkapi 財布を落としたことに sebelum 尋ねたところ、 memunculkan hasilnya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "まだ届けられていなかった ada di posisi keempat, sedangkan ★ ada di posisi kedua yang diisi 気づいたのは改札を出てからで、."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "駅員に尋ねたところ、 ada di posisi ketiga, sedangkan ★ ada di posisi kedua yang diisi 気づいたのは改札を出てからで、."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "財布を落としたことに ada di posisi pertama, sedangkan ★ ada di posisi kedua yang diisi 気づいたのは改札を出てからで、."
+      }
+    ],
+    "evidence": "財布を落としたことに気づいたのは改札を出てからで、駅員に尋ねたところ、まだ届けられていなかった。",
+    "tags": [
+      "susun-kalimat",
+      "barang-hilang",
+      "stasiun"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n1-seor-202",
+    "exam": "n1",
+    "type": "sentence_ordering",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 347,
+    "prompt": "＿＿ ★ ＿＿ ＿＿。",
+    "choices": [
+      {
+        "text": "両替を済ませることにした"
+      },
+      {
+        "text": "立ち寄ったついでに、"
+      },
+      {
+        "text": "銀行で"
+      },
+      {
+        "text": "郵便局に"
+      }
+    ],
+    "answerIndex": 1,
+    "starPosition": 2,
+    "correctOrder": [
+      3,
+      1,
+      2,
+      0
+    ],
+    "translation": "Sekalian mampir ke kantor pos, saya memutuskan untuk menyelesaikan penukaran uang di bank.",
+    "explanation": "Kunci urutannya adalah pola ～ついでに yang menempel pada 立ち寄った dan menyatakan kegiatan sampingan. Potongan 立ち寄ったついでに、 pas di ★ karena 郵便局に harus diikuti 立ち寄った, dan ～ついでに menyambungkannya ke kegiatan utama di bank.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "両替を済ませることにした ada di posisi keempat, sedangkan ★ ada di posisi kedua yang diisi 立ち寄ったついでに、."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "銀行で ada di posisi ketiga, sedangkan ★ ada di posisi kedua yang diisi 立ち寄ったついでに、."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "郵便局に ada di posisi pertama, sedangkan ★ ada di posisi kedua yang diisi 立ち寄ったついでに、."
+      }
+    ],
+    "evidence": "郵便局に立ち寄ったついでに、銀行で両替を済ませることにした。",
+    "tags": [
+      "susun-kalimat",
+      "bank-pos",
+      "tujuan"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n1-seor-203",
+    "exam": "n1",
+    "type": "sentence_ordering",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 348,
+    "prompt": "★ ＿＿ ＿＿ ＿＿。",
+    "choices": [
+      {
+        "text": "発表した調査結果によると、"
+      },
+      {
+        "text": "海岸に流れ着く"
+      },
+      {
+        "text": "環境省が"
+      },
+      {
+        "text": "プラスチックごみの量は年々増えている"
+      }
+    ],
+    "answerIndex": 2,
+    "starPosition": 1,
+    "correctOrder": [
+      2,
+      0,
+      1,
+      3
+    ],
+    "translation": "Menurut hasil survei yang diumumkan Kementerian Lingkungan Hidup, jumlah sampah plastik yang terdampar di pantai terus meningkat setiap tahun.",
+    "explanation": "Kunci urutannya adalah 環境省が harus jadi subjek dari 発表した, lalu 調査結果によると menandai sumber informasi. Potongan 環境省が pas di ★ karena tanpa itu 発表した調査結果によると、 belum punya pelaku.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "発表した調査結果によると、 ada di posisi kedua, sedangkan ★ ada di posisi pertama yang diisi 環境省が."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "海岸に流れ着く ada di posisi ketiga, sedangkan ★ ada di posisi pertama yang diisi 環境省が."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "プラスチックごみの量は年々増えている ada di posisi keempat, sedangkan ★ ada di posisi pertama yang diisi 環境省が."
+      }
+    ],
+    "evidence": "環境省が発表した調査結果によると、海岸に流れ着くプラスチックごみの量は年々増えている。",
+    "tags": [
+      "susun-kalimat",
+      "lingkungan",
+      "survei"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n1-seor-204",
+    "exam": "n1",
+    "type": "sentence_ordering",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 349,
+    "prompt": "＿＿ ＿＿ ＿＿ ★。",
+    "choices": [
+      {
+        "text": "急に土砂降りに"
+      },
+      {
+        "text": "駅前の"
+      },
+      {
+        "text": "なってきた"
+      },
+      {
+        "text": "バス停で待っていたところ、"
+      }
+    ],
+    "answerIndex": 2,
+    "starPosition": 4,
+    "correctOrder": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "translation": "Saat sedang menunggu di halte bus depan stasiun, tiba-tiba hujan turun sangat deras.",
+    "explanation": "Kunci urutannya ada pada pola ～に なってきた yang melengkapi perubahan keadaan setelah 急に土砂降りに. Potongan なってきた pas di ★ karena 急に土砂降りに butuh predikat itu, dan klausa 待っていたところ、 sudah harus muncul lebih dulu sebagai latar.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "急に土砂降りに ada di posisi ketiga, sedangkan ★ ada di posisi keempat yang diisi なってきた."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "駅前の ada di posisi pertama, sedangkan ★ ada di posisi keempat yang diisi なってきた."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "バス停で待っていたところ、 ada di posisi kedua, sedangkan ★ ada di posisi keempat yang diisi なってきた."
+      }
+    ],
+    "evidence": "駅前のバス停で待っていたところ、急に土砂降りになってきた。",
+    "tags": [
+      "susun-kalimat",
+      "stasiun-bus",
+      "cuaca"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  }
+]

@@ -1,0 +1,1280 @@
+[
+  {
+    "kind": "stimulus",
+    "id": "n5-stim-rein-201",
+    "exam": "n5",
+    "title": "さくら小学校家族の日",
+    "text": "さくら{小学校|しょうがっこう}{家族|かぞく}の{日|ひ}\n{日|ひ}：{五月十二日|ごがつじゅうににち}（{日曜日|にちようび}）\n{時間|じかん}：{午前十時|ごぜんじゅうじ}から{午後三時|ごごさんじ}まで\n{場所|ばしょ}：さくら{小学校|しょうがっこう}の{体育館|たいいくかん}\n{入|はい}るお{金|かね}：{大人|おとな}{一人|ひとり}{三百円|さんびゃくえん}、{子供|こども}{一人|ひとり}{百円|ひゃくえん}\n{受付|うけつけ}で{家族|かぞく}の{名前|なまえ}を{書|か}いてください。{家族|かぞく}みんなで{来|き}てください。{子供|こども}だけでは{来|こ}られません。\n●{写真|しゃしん}を{撮|と}る{午前十時|ごぜんじゅうじ}から{十二時|じゅうにじ}まで{家族|かぞく}で{一枚|いちまい}{五百円|ごひゃくえん}\n●お{弁当|べんとう}を{作|つく}る{午後一時|ごごいちじ}から{二時|にじ}まで{親|おや}と{子|こ}の{二人|ふたり}で{八百円|はっぴゃくえん}\n●ゲーム{午後二時|ごごにじ}から{三時|さんじ}まで{無料|むりょう}\nお{父|とう}さんもお{母|かあ}さんもおじいさんもおばあさんも{参加|さんか}できます。{飲|の}み{物|もの}を{持|も}って{来|き}てください。\nお{弁当|べんとう}を{作|つく}る{人|ひと}は、{午後十二時半|ごごじゅうにじはん}までに{受付|うけつけ}でお{金|かね}を{払|はら}ってください。",
+    "translation": "SD Sakura, Hari Keluarga\nHari, 12 Mei (Minggu)\nWaktu, pukul sepuluh pagi sampai tiga siang\nTempat, aula SD Sakura\nUang masuk, dewasa satu orang 300 yen, anak satu orang 100 yen\nTulis nama keluarga di meja penerimaan. Datanglah bersama seluruh keluarga. Anak-anak tidak bisa datang sendiri.\n● Mengambil foto, pukul sepuluh pagi sampai dua belas siang, satu foto keluarga 500 yen\n● Membuat bento, pukul satu sampai dua siang, orang tua dan anak dua orang 800 yen\n● Permainan, pukul dua sampai tiga siang, gratis\nAyah, ibu, kakek, dan nenek juga bisa ikut. Bawalah minuman.\nOrang yang membuat bento harus membayar di meja penerimaan sebelum pukul setengah satu siang.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-rein-201",
+    "exam": "n5",
+    "type": "reading_information",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 333,
+    "prompt": "五月十二日の午後一時に、お父さんと六歳の子供が二人で来て、お弁当を作ります。入るお金とお弁当のお金は全部でいくら払いますか。",
+    "choices": [
+      {
+        "text": "千円です。"
+      },
+      {
+        "text": "千二百円です。"
+      },
+      {
+        "text": "千五百円です。"
+      },
+      {
+        "text": "八百円です。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Pada 12 Mei pukul satu siang, ayah dan anak berumur enam tahun datang berdua dan membuat bento. Berapa total uang masuk dan uang bento yang harus dibayar?",
+    "explanation": "Ambil dua biaya sekaligus. Uang masuk ayah 300 yen dan anak 100 yen, jadi 400 yen. Membuat bento untuk ayah dan anak 800 yen. Totalnya 1200 yen, dan waktunya juga pas karena bento dibuat pukul satu sampai dua siang.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "千円 masih kurang dari total sebenarnya. Kemungkinan uang masuk anak atau sebagian biaya terlewat, padahal 400 yen ditambah 800 yen adalah 1200 yen."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "千五百円 terlalu besar. Tidak ada biaya tambahan 300 yen dalam acara ini, jadi angka itu bukan total yang diminta."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "八百円 adalah harga membuat bento untuk orang tua dan anak, tetapi uang masuk ayah dan anak belum dihitung, jadi kurang 400 yen."
+      }
+    ],
+    "evidence": "Bagian 入るお金 memuat 大人一人三百円 dan 子供一人百円, sedangkan bagian お弁当を作る memuat 親と子の二人で八百円. Totalnya 300 + 100 + 800 = 1200 yen.",
+    "tags": [
+      "membaca",
+      "acara-keluarga",
+      "biaya"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n5-stim-rein-201"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n5-stim-rein-202",
+    "exam": "n5",
+    "title": "みどり{日本語教室|にほんごきょうしつ}{春|はる}のクラス",
+    "text": "みどり{日本語教室|にほんごきょうしつ}{春|はる}のクラス\nクラスは{四月|しがつ}{十日|とおか}から{七月|しちがつ}{二十日|はつか}までです。\n{休|やす}みは{日曜日|にちようび}です。\nクラスの{前日|ぜんじつ}に、{電話|でんわ}で{名前|なまえ}を{言|い}ってください。\nお{金|かね}はクラスの{前日|ぜんじつ}に{払|はら}います。\n\n●{会話|かいわ}クラス\n{火曜日|かようび}{午後|ごご}{四時|よじ}から{五時半|ごじはん}まで\n{初級|しょきゅう}の{人|ひと}{二千円|にせんえん}\n{日本語|にほんご}だけで{話|はな}します。\n\n●{漢字|かんじ}クラス\n{水曜日|すいようび}{午後|ごご}{六時|ろくじ}から{七時半|しちじはん}まで\n{初級|しょきゅう}の{人|ひと}{二千五百円|にせんごひゃくえん}\n{毎週|まいしゅう}、{漢字|かんじ}を{二十個|にじゅっこ}{勉強|べんきょう}します。\n\n●{漢字|かんじ}クラス\n{金曜日|きんようび}{午後|ごご}{四時|よじ}から{五時半|ごじはん}まで\n{初級|しょきゅう}の{人|ひと}{三千円|さんぜんえん}\nテストはありません。\n\n●{日本文化|にほんぶんか}クラス\n{土曜日|どようび}{午前|ごぜん}{十時|じゅうじ}から{十一時|じゅういちじ}まで\n{三千円|さんぜんえん}\n{日本語|にほんご}で{日本|にほん}の{歌|うた}と{料理|りょうり}を{勉強|べんきょう}します。",
+    "translation": "Kelas Musim Semi Sekolah Bahasa Jepang Midori\nKelas berlangsung dari tanggal sepuluh April sampai dua puluh Juli.\nHari libur adalah hari Minggu.\nSehari sebelum kelas, sebutkan nama lewat telepon.\nUang dibayar sehari sebelum kelas.\n\nKelas percakapan\nSelasa, pukul empat sampai setengah lima sore\nUntuk pemula, dua ribu yen\nKami berbicara hanya dengan bahasa Jepang.\n\nKelas kanji\nRabu, pukul enam sampai setengah delapan malam\nUntuk pemula, dua ribu lima ratus yen\nSetiap minggu belajar dua puluh kanji.\n\nKelas kanji\nJumat, pukul empat sampai setengah lima sore\nUntuk pemula, tiga ribu yen\nTidak ada tes.\n\nKelas budaya Jepang\nSabtu, pukul sepuluh sampai sebelas pagi\nTiga ribu yen\nBelajar lagu dan masakan Jepang dalam bahasa Jepang.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-rein-202",
+    "exam": "n5",
+    "type": "reading_information",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 334,
+    "prompt": "アニさんは月曜日から金曜日まで、午後六時から八時まで仕事があります。漢字を勉強したいです。お金は三千円あります。どのクラスに入りますか。",
+    "choices": [
+      {
+        "text": "{土曜日|どようび}の{日本文化|にほんぶんか}クラスです。"
+      },
+      {
+        "text": "{水曜日|すいようび}の{漢字|かんじ}クラスです。"
+      },
+      {
+        "text": "{火曜日|かようび}の{会話|かいわ}クラスです。"
+      },
+      {
+        "text": "{金曜日|きんようび}の{漢字|かんじ}クラスです。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Ani bekerja dari Senin sampai Jumat pukul enam sampai delapan malam. Ia ingin belajar kanji. Ia punya uang tiga ribu yen. Kelas mana yang ia ikuti?",
+    "explanation": "Ani harus memilih kelas kanji yang tidak bentrok dengan jam kerja dan biayanya tidak lebih dari tiga ribu yen. Kelas kanji hari Jumat berlangsung pukul empat sampai setengah lima sore, selesai sebelum ia bekerja, dan biayanya tepat tiga ribu yen.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Kelas budaya Jepang hari Sabtu mengajarkan lagu dan masakan Jepang, bukan kanji, jadi tidak sesuai."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Kelas kanji hari Rabu berlangsung pukul enam sampai setengah delapan malam, jadi bentrok dengan jam kerja Ani."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Kelas percakapan hari Selasa bukan kelas kanji, jadi tidak memenuhi keinginan Ani untuk belajar kanji."
+      }
+    ],
+    "evidence": "Bagian 漢字クラス hari 金曜日 memuat 午後四時から五時半まで dan 三千円. Waktu itu selesai sebelum Ani bekerja pukul enam, dan biayanya pas dengan uangnya.",
+    "tags": [
+      "membaca",
+      "kursus-bahasa",
+      "jadwal-dan-biaya"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n5-stim-rein-202"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n5-stim-rein-203",
+    "exam": "n5",
+    "title": "みなと公民館のスマホ教室",
+    "text": "みなと{公民館|こうみんかん}スマホ{教室|きょうしつ}\n{時間|じかん}：{午前十時|ごぜんじゅうじ}から{午後四時|ごごよじ}まで{日曜日|にちようび}は{休|やす}み\n{自分|じぶん}のスマホを{持|も}って{来|き}てください。お{金|かね}は{受付|うけつけ}で{払|はら}います。\n\n●{初|はじ}めてのスマホ\n{月曜日|げつようび}{午前十時|ごぜんじゅうじ}から{十一時半|じゅういちじはん}まで\n{六十歳|ろくじゅっさい}{以上|いじょう}{一|いち}かい{三百円|さんびゃくえん}\n{電話|でんわ}の{使|つか}い{方|かた}を{練習|れんしゅう}します。\n\n●{写真|しゃしん}とメール\n{水曜日|すいようび}{午後一時|ごごいちじ}から{二時半|にじはん}まで\n{十八歳|じゅうはっさい}{以上|いじょう}{一|いち}かい{五百円|ごひゃくえん}\n{自分|じぶん}のスマホに{写真|しゃしん}を{入|い}れます。\n\n●インターネットで{買|か}い{物|もの}\n{木曜日|もくようび}{午後三時|ごごさんじ}から{四時|よじ}まで\n{二十歳|はたち}{以上|いじょう}{一|いち}かい{六百円|ろっぴゃくえん}\nネットで{物|もの}を{買|か}います。\n\n●{子|こ}どものプログラミング\n{土曜日|どようび}{午前九時|ごぜんくじ}から{十時半|じゅうじはん}まで\n{八歳|はっさい}から{十二歳|じゅうにさい}まで{一|いち}かい{四百円|よんひゃくえん}\n{子|こ}どもだけ{教室|きょうしつ}に{入|はい}ります。",
+    "translation": "Balai Warga Minato, kelas smartphone\nJam: pukul sepuluh pagi sampai empat sore, hari Minggu libur\nBawa smartphone sendiri. Uang dibayarkan di resepsionis.\n\nSmartphone untuk pemula\nSenin, pukul sepuluh pagi sampai setengah dua belas\nEnam puluh tahun ke atas, tiga ratus yen per sesi\nBerlatih cara memakai telepon.\n\nFoto dan email\nRabu, pukul satu sampai setengah tiga siang\nDelapan belas tahun ke atas, lima ratus yen per sesi\nMemasukkan foto ke smartphone sendiri.\n\nBelanja di internet\nKamis, pukul tiga sampai empat sore\nDua puluh tahun ke atas, enam ratus yen per sesi\nMembeli barang lewat internet.\n\nPemrograman anak\nSabtu, pukul sembilan sampai setengah sebelas pagi\nUmur delapan sampai dua belas tahun, empat ratus yen per sesi\nHanya anak yang masuk ke kelas.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-rein-203",
+    "exam": "n5",
+    "type": "reading_information",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 335,
+    "prompt": "水曜日に、三十五歳の人が自分のスマホに写真を入れたいです。五百円あります。どの教室に行きますか。",
+    "choices": [
+      {
+        "text": "{子|こ}どものプログラミングです。"
+      },
+      {
+        "text": "{初|はじ}めてのスマホです。"
+      },
+      {
+        "text": "インターネットで{買|か}い{物|もの}です。"
+      },
+      {
+        "text": "{写真|しゃしん}とメールです。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Pada hari Rabu, seseorang berumur tiga puluh lima tahun ingin memasukkan foto ke smartphone miliknya sendiri. Ia punya uang lima ratus yen. Kelas mana yang ia ikuti?",
+    "explanation": "Cocokkan hari, umur, harga, dan isi kelasnya sekaligus. Hanya kelas foto dan email yang diadakan hari Rabu, menerima umur delapan belas tahun ke atas, berharga lima ratus yen, dan isinya memang memasukkan foto ke smartphone sendiri.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "子どものプログラミング hanya untuk anak umur delapan sampai dua belas tahun dan hanya anak yang boleh masuk kelas, sehingga orang dewasa tidak bisa ikut."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Kelas 初めてのスマホ diadakan hari Senin untuk umur enam puluh tahun ke atas dan isinya latihan memakai telepon, jadi hari, umur, dan isinya sama-sama tidak cocok."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "インターネットで買い物 berlangsung hari Kamis dengan biaya enam ratus yen, jadi harinya bukan Rabu dan uang lima ratus yen belum cukup."
+      }
+    ],
+    "evidence": "Bagian 写真とメール memuat 水曜日, 十八歳以上, 一かい五百円, dan 自分のスマホに写真を入れます. Keempat syarat itu terpenuhi semua.",
+    "tags": [
+      "membaca",
+      "kelas-smartphone",
+      "jadwal-dan-biaya"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n5-stim-rein-203"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n5-stim-rein-204",
+    "exam": "n5",
+    "title": "みどり商店の冬のセール",
+    "text": "みどり{商店|しょうてん}{冬|ふゆ}のセール\n{期間|きかん}：{十二月|じゅうにがつ}{一日|ついたち}から{十日|とおか}まで\n{時間|じかん}：{午前十時|ごぜんじゅうじ}から{午後七時|ごごしちじ}まで\n{水曜日|すいようび}は{休|やす}みです。\nセールの{日|ひ}は、{毎日|まいにち}{先着|せんちゃく}{五十人|ごじゅうにん}に{青|あお}い{袋|ふくろ}をあげます。\n\n●{服|ふく}{二割引|にわりびき}\n{千円|せんえん}より{高|たか}い{服|ふく}だけです。\n●{靴|くつ}{三割引|さんわりびき}\n{全部|ぜんぶ}の{靴|くつ}です。\n●かばん{一割引|いちわりびき}\n{黒|くろ}いかばんは{安|やす}くなりません。\n●{食品|しょくひん}\n{毎日|まいにち}{午後五時|ごごごじ}から、{五百円|ごひゃくえん}で{二|ふた}つ{買|か}えます。\n\n{十二月|じゅうにがつ}{十一日|じゅういちにち}からは、{普通|ふつう}の{値段|ねだん}に{戻|もど}ります。セールの{品物|しなもの}は{返|かえ}せません。{袋|ふくろ}が{要|い}る{人|ひと}は、{入口|いりぐち}で{店員|てんいん}に{言|い}ってください。お{金|かね}はレジで{払|はら}います。",
+    "translation": "Toko Midori, obral musim dingin\nPeriode: tanggal satu sampai sepuluh Desember\nJam buka: pukul sepuluh pagi sampai tujuh malam\nHari Rabu tutup.\nPada hari obral, setiap hari lima puluh orang pertama mendapat tas biru.\n\nPakaian, diskon dua puluh persen\nHanya pakaian yang harganya lebih dari seribu yen.\nSepatu, diskon tiga puluh persen\nSemua sepatu.\nTas, diskon sepuluh persen\nTas warna hitam tidak menjadi murah.\nMakanan\nSetiap hari mulai pukul lima sore, lima ratus yen dapat dua barang.\n\nMulai tanggal sebelas Desember harga kembali normal. Barang obral tidak bisa dikembalikan. Yang ingin tas, sebutkan saja kepada penjaga toko di pintu masuk. Pembayaran dilakukan di kasir.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-rein-204",
+    "exam": "n5",
+    "type": "reading_information",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 336,
+    "prompt": "十二月六日の午後六時に、店で三百円のパンと四百円の牛乳を買います。いくら払いますか。",
+    "choices": [
+      {
+        "text": "五百円です。"
+      },
+      {
+        "text": "七百円です。"
+      },
+      {
+        "text": "四百円です。"
+      },
+      {
+        "text": "三百円です。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Pada tanggal enam Desember pukul enam sore, seseorang membeli roti tiga ratus yen dan susu empat ratus yen di toko. Berapa yang harus dibayar?",
+    "explanation": "Perhatikan dulu jenis barangnya, yaitu roti dan susu, yang keduanya termasuk 食品. Bagian 食品 menyebut mulai pukul lima sore dua barang cukup dibayar lima ratus yen. Karena pembelian dilakukan pukul enam sore, harga dua barang itu menjadi lima ratus yen, bukan jumlah harga masing-masing.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "七百円 adalah jumlah harga biasa tiga ratus ditambah empat ratus tanpa memakai aturan 五百円で二つ, padahal pembelian terjadi setelah pukul lima sore."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "四百円 adalah harga susu saja, sehingga roti yang ikut dibeli tidak masuk hitungan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "三百円 adalah harga roti saja, jadi hanya satu barang yang dihitung padahal pembeli membawa dua barang."
+      }
+    ],
+    "evidence": "Bagian ●食品 berbunyi 毎日午後五時から、五百円で二つ買えます。Pertanyaan menyebut 午後六時, jadi aturan dua barang lima ratus yen berlaku untuk roti dan susu.",
+    "tags": [
+      "membaca",
+      "brosur-toko",
+      "harga-diskon"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n5-stim-rein-204"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n5-stim-rein-205",
+    "exam": "n5",
+    "title": "あおぞら公園のスポーツの日",
+    "text": "あおぞら{公園|こうえん}スポーツの{日|ひ}\n{十月十二日|じゅうがつじゅうににち}（{日曜日|にちようび}）\n{午前九時|ごぜんくじ}から{午後三時|ごごさんじ}まで\n{雨|あめ}の{日|ひ}は{中止|ちゅうし}です。\n{申|もう}し{込|こ}みはいりません。{当日|とうじつ}、{直接|ちょくせつ}{公園|こうえん}に{来|き}てください。\n{受付|うけつけ}で{名前|なまえ}と{年齢|ねんれい}を{書|か}いて、お{金|かね}を{払|はら}ってください。\n{運動靴|うんどうぐつ}を{持|も}って{来|き}てください。{水|みず}は{公園|こうえん}にあります。\n\n●サッカー{午前九時半|ごぜんくじはん}から{十一時|じゅういちじ}まで\n{小学生|しょうがくせい}{一人|ひとり}{百円|ひゃくえん}\n\n●リレー{午後一時|ごごいちじ}から{二時|にじ}まで\n{十歳|じゅっさい}から{十五歳|じゅうごさい}まで{一人|ひとり}{百円|ひゃくえん}\n{四人|よにん}で{一|ひと}チームです。\n\n●バスケットボール{午後一時半|ごごいちじはん}から{三時|さんじ}まで\n{中学生|ちゅうがくせい}と{大人|おとな}{一人|ひとり}{三百円|さんびゃくえん}\n\n●テニス{午前十時|ごぜんじゅうじ}から{十一時半|じゅういちじはん}まで\n{大人|おとな}だけ{一人|ひとり}{三百円|さんびゃくえん}\n{道具|どうぐ}は{公園|こうえん}にあります。",
+    "translation": "Hari Olahraga Taman Aozora\nTanggal dua belas Oktober (hari Minggu)\nPukul sembilan pagi sampai tiga sore\nDibatalkan kalau hari hujan.\nTidak perlu mendaftar. Datang langsung ke taman pada hari itu.\nDi meja penerimaan, tulis nama dan umur, lalu bayar.\nBawa sepatu olahraga. Air tersedia di taman.\n\nSepak bola, pukul setengah sepuluh sampai sebelas pagi\nAnak SD, seratus yen per orang\n\nEstafet, pukul satu sampai dua siang\nUmur sepuluh sampai lima belas tahun, seratus yen per orang\nSatu tim empat orang.\n\nBola basket, pukul setengah dua sampai tiga sore\nSiswa SMP dan orang dewasa, tiga ratus yen per orang\n\nTenis, pukul sepuluh sampai setengah dua belas pagi\nHanya orang dewasa, tiga ratus yen per orang\nPeralatan tersedia di taman.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-rein-205",
+    "exam": "n5",
+    "type": "reading_information",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 337,
+    "prompt": "十一歳の子が、午後のスポーツに百円で入りたいです。どれに入りますか。",
+    "choices": [
+      {
+        "text": "テニスです。"
+      },
+      {
+        "text": "バスケットボールです。"
+      },
+      {
+        "text": "リレーです。"
+      },
+      {
+        "text": "サッカーです。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Seorang anak berumur sebelas tahun ingin ikut olahraga sore dengan uang seratus yen. Olahraga mana yang bisa dia ikuti?",
+    "explanation": "Yang dicari harus memenuhi tiga hal sekaligus, yaitu diadakan sore, bisa untuk anak sebelas tahun, dan biayanya seratus yen. リレー dimulai pukul satu siang, terbuka untuk umur sepuluh sampai lima belas tahun, dan seratus yen per orang.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "テニス hanya untuk orang dewasa, biayanya tiga ratus yen, dan waktunya pagi, jadi tidak satu pun syaratnya terpenuhi."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "バスケットボール diadakan sore, tetapi hanya untuk siswa SMP dan orang dewasa dengan biaya tiga ratus yen, jadi umur dan uangnya tidak cocok."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "サッカー memang untuk anak SD dan seratus yen, tetapi diadakan pukul setengah sepuluh pagi, jadi bukan acara sore."
+      }
+    ],
+    "evidence": "Bagian リレー memuat 午後一時から二時まで, 十歳から十五歳まで, dan 一人百円. Ketiganya cocok dengan waktu sore, umur sebelas tahun, dan uang seratus yen.",
+    "tags": [
+      "membaca",
+      "acara-olahraga",
+      "waktu-dan-biaya"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n5-stim-rein-205"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n5-stim-reme-201",
+    "exam": "n5",
+    "title": "料理とタブレット",
+    "text": "{先月|せんげつ}、{私|わたし}は{料理|りょうり}のアプリをスマホに{入|い}れました。{母|はは}の{誕生日|たんじょうび}に、{日本|にほん}の{料理|りょうり}を{作|つく}りたかったからです。{台所|だいどころ}でスマホを{見|み}ながら{料理|りょうり}しましたが、{手|て}が{水|みず}でぬれて、スマホを{使|つか}うのが{大変|たいへん}でした。それで、{先週|せんしゅう}、{大|おお}きいタブレットを{買|か}いました。タブレットは{画面|がめん}が{大|おお}きくて、{字|じ}も{見|み}やすいです。{今|いま}は、{台所|だいどころ}にタブレットを{置|お}いて、{料理|りょうり}をしています。タブレットで{料理|りょうり}の{写真|しゃしん}も{見|み}ます。{写真|しゃしん}を{見|み}ながら{料理|りょうり}を{作|つく}ります。とても{便利|べんり}です。でも、{料理|りょうり}の{後|あと}で、タブレットの{電池|でんち}が{少|すく}ないと{思|おも}いました。{夜|よる}は{毎晩|まいばん}、{充電|じゅうでん}します。",
+    "translation": "Bulan lalu saya memasang aplikasi masakan di ponsel. Alasannya, saya ingin membuat masakan Jepang untuk ulang tahun ibu. Saya memasak sambil melihat ponsel di dapur, tetapi tangan saya basah sehingga memakai ponsel terasa merepotkan. Karena itu, minggu lalu saya membeli tablet besar. Layar tablet besar dan hurufnya juga mudah dilihat. Sekarang saya meletakkan tablet di dapur dan memasak. Saya juga melihat foto masakan di tablet. Saya memasak sambil melihat foto. Itu sangat praktis. Namun, setelah memasak, saya merasa baterai tablet tinggal sedikit. Setiap malam saya mengisi baterainya.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-reme-201",
+    "exam": "n5",
+    "type": "reading_medium",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 338,
+    "prompt": "この人は、どうしてタブレットを買いましたか。",
+    "choices": [
+      {
+        "text": "母の誕生日に、日本の料理を作りたかったからです。"
+      },
+      {
+        "text": "タブレットの画面が大きくて、字も見やすいからです。"
+      },
+      {
+        "text": "台所でスマホを使うのが大変だったからです。"
+      },
+      {
+        "text": "料理の写真をタブレットで見たかったからです。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Mengapa orang ini membeli tablet?",
+    "explanation": "Perhatikan kalimat tepat sebelum それで、先週、大きいタブレットを買いました. Sebelumnya penulis menjelaskan bahwa tangannya basah sehingga memakai ponsel di dapur terasa merepotkan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "母の誕生日に、日本の料理を作りたかった berarti ingin membuat masakan Jepang untuk ulang tahun ibu. Itu alasan memasang aplikasi masakan di ponsel, bukan alasan membeli tablet."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "タブレットの画面が大きくて、字も見やすい berarti layar tablet besar dan hurufnya mudah dilihat. Itu kelebihan tablet setelah dibeli, bukan alasan pembeliannya."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "料理の写真をタブレットで見たかった berarti ingin melihat foto masakan di tablet. Teks memang menyebut sekarang ia melihat foto masakan di tablet, tetapi itu bukan alasan ia membeli tablet."
+      }
+    ],
+    "evidence": "Bagian 手が水でぬれて、スマホを使うのが大変でした diikuti それで、先週、大きいタブレットを買いました. Kata それで menghubungkan kesulitan memakai ponsel dengan keputusan membeli tablet.",
+    "tags": [
+      "membaca",
+      "teknologi",
+      "alasan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n5-stim-reme-201"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n5-stim-reme-202",
+    "exam": "n5",
+    "title": "初めてのカレー",
+    "text": "{日曜日|にちようび}、{母|はは}と{一緒|いっしょ}に{晩|ばん}ご{飯|はん}を{作|つく}りました。{私|わたし}は{初|はじ}めてカレーを{作|つく}りました。{午前|ごぜん}、{二人|ふたり}でスーパーへ{行|い}って、{肉|にく}と{野菜|やさい}を{買|か}いました。{家|いえ}に{帰|かえ}ってから、{私|わたし}は{玉|たま}ねぎを{切|き}りました。{母|はは}は{肉|にく}を{切|き}りました。それから、{私|わたし}は{水|みず}を{入|い}れましたが、{多|おお}すぎました。{母|はは}は「{少|すこ}し{待|ま}ってください」と{言|い}って、{火|ひ}を{弱|よわ}くしました。{三十分|さんじゅっぷん}ぐらい{煮|に}ました。{味|あじ}を{見|み}たら、{少|すこ}し{辛|から}かったです。{母|はは}は{牛乳|ぎゅうにゅう}を{少|すこ}し{入|い}れました。カレーは{少|すこ}し{甘|あま}くなりました。{私|わたし}はうれしかったです。{夜|よる}、{家族|かぞく}みんなで{食|た}べました。{父|ちち}は「おいしい」と{言|い}いました。{私|わたし}は「{次|つぎ}は{一人|ひとり}で{作|つく}ります」と{言|い}いました。",
+    "translation": "Hari Minggu, saya memasak makan malam bersama ibu. Saya memasak kari untuk pertama kalinya. Pagi hari, kami berdua pergi ke supermarket dan membeli daging serta sayuran. Setelah pulang, saya memotong bawang bombai. Ibu memotong daging. Setelah itu, saya memasukkan air, tetapi terlalu banyak. Ibu berkata, 'Tunggu sebentar,' lalu mengecilkan api. Kami merebusnya sekitar tiga puluh menit. Ketika saya mencicipi rasanya, kari itu sedikit pedas. Ibu memasukkan sedikit susu. Kari menjadi sedikit manis. Saya senang. Malamnya, kami semua makan bersama keluarga. Ayah berkata, 'Enak.' Saya berkata, 'Lain kali saya akan memasaknya sendiri.'",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-reme-202",
+    "exam": "n5",
+    "type": "reading_medium",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 339,
+    "prompt": "母は、どうしてカレーに牛乳を入れましたか。",
+    "choices": [
+      {
+        "text": "カレーが少し辛かったからです。"
+      },
+      {
+        "text": "肉を切るためです。"
+      },
+      {
+        "text": "父が「おいしい」と言ったからです。"
+      },
+      {
+        "text": "カレーの水が多すぎたからです。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Mengapa ibu memasukkan susu ke dalam kari?",
+    "explanation": "Perhatikan urutan kejadian setelah kari dimasak. Penulis mencicipi kari dan merasa kari itu sedikit pedas, lalu ibu menambahkan susu sedikit. Jadi alasan ibu memasukkan susu adalah karena kari terasa atidak pedas.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "肉を切るため berarti untuk memotong daging. Memotong daging dilakukan ibu sebelum memasak, bukan sebagai alasan menambahkan susu ke kari."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "父が「おいしい」と言ったから berarti karena ayah berkata enak. Ayah baru mengatakan itu saat makan malam, setelah susu ditambahkan ke kari."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "カレーの水が多すぎた berarti air kari terlalu banyak. Air memang sempat terlalu banyak, tetapi ibu merespons dengan mengecilkan api, bukan dengan menambahkan susu."
+      }
+    ],
+    "evidence": "Bagian 味を見たら、少し辛かったです。母は牛乳を少し入れました menunjukkan bahwa ibu menambahkan susu setelah kari terasa sedikit pedas.",
+    "tags": [
+      "membaca",
+      "memasak",
+      "sebab-akibat"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n5-stim-reme-202"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n5-stim-reme-203",
+    "exam": "n5",
+    "title": "新しい家",
+    "text": "{先月|せんげつ}、{私|わたし}は{新|あたら}しいアパートに{引|ひ}っ{越|こ}しました。{前|まえ}の{家|いえ}は{駅|えき}から{遠|とお}かったですが、{新|あたら}しい{家|いえ}は{駅|えき}の{近|ちか}くです。{部屋|へや}は{前|まえ}より{小|ちい}さいですが、{明|あか}るいです。\n{引|ひ}っ{越|こ}しの{日|ひ}、{友達|ともだち}のミラーさんが{手伝|てつだ}いに{来|き}ました。{私|わたし}たちは{朝|あさ}から{夕方|ゆうがた}まで{荷物|にもつ}を{運|はこ}びました。{荷物|にもつ}が{重|おも}かったですから、とても{疲|つか}れました。{夜|よる}、ミラーさんと{近|ちか}くのレストランで{晩|ばん}ご{飯|はん}を{食|た}べました。ミラーさんは「{新|あたら}しい{家|いえ}はどうですか」と{聞|き}きました。{私|わたし}は「{静|しず}かでいいです」と{答|こた}えました。\n{次|つぎ}の{日|ひ}、{私|わたし}は{一人|ひとり}で{部屋|へや}の{中|なか}を{片付|かたづ}けました。まだ{箱|はこ}がたくさんありましたから、{午後|ごご}までかかりました。",
+    "translation": "Bulan lalu saya pindah ke apartemen baru. Rumah lama jauh dari stasiun, tetapi rumah baru dekat dari stasiun. Kamarnya lebih kecil dari sebelumnya, tetapi terang. Pada hari pindahan, teman saya Miller datang membantu. Kami mengangkut barang bawaan dari pagi sampai sore. Karena barangnya berat, saya sangat lelah. Malamnya saya makan malam bersama Miller di restoran dekat situ. Miller bertanya, 'Bagaimana rumah barunya?' Saya menjawab, 'Tenang dan enak.' Keesokan harinya saya merapikan isi kamar sendirian. Karena masih banyak kardus, pekerjaan itu sampai sore.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-reme-203",
+    "exam": "n5",
+    "type": "reading_medium",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 340,
+    "prompt": "この人は、新しい家はどんな家だと言っていますか。",
+    "choices": [
+      {
+        "text": "部屋が大きくて、箱がぜんぶ入りました。"
+      },
+      {
+        "text": "前の家より小さいですが、明るくて静かです。"
+      },
+      {
+        "text": "駅から遠いですが、静かです。"
+      },
+      {
+        "text": "前の家より大きくて、明るいです。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Menurut orang ini, rumah barunya seperti apa?",
+    "explanation": "Jawaban ini menggabungkan dua bagian teks. Di paragraf pertama penulis menyebut kamarnya lebih kecil dari rumah lama tetapi terang, lalu saat ditanya Miller ia menjawab rumah barunya tenang.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "部屋が大きくて、箱がぜんぶ入りました berarti kamarnya luas dan semua kardus sudah masuk. Teks menyebut kamarnya kecil dan まだ箱がたくさんありました, jadi kardusnya belum beres."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "駅から遠いですが、静かです berarti jauh dari stasiun tetapi tenang. Bagian tenang memang benar, tetapi teks menyebut 新しい家は駅の近くです, jadi jauh dari stasiun itu salah."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "前の家より大きくて、明るいです berarti lebih besar dari rumah lama dan terang. Teks justru menyebut 部屋は前より小さいです, jadi perbandingan ukurannya terbalik."
+      }
+    ],
+    "evidence": "Paragraf pertama memuat 部屋は前より小さいですが、明るいです, sedangkan jawaban penulis kepada Miller adalah 静かでいいです. Kedua bagian itu yang harus digabungkan.",
+    "tags": [
+      "membaca",
+      "pindah-rumah",
+      "isi-teks"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n5-stim-reme-203"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n5-stim-reme-204",
+    "exam": "n5",
+    "title": "夜の電話",
+    "text": "{昨日|きのう}の{夜|よる}、{友達|ともだち}のミラーさんから{電話|でんわ}がありました。でも、{私|わたし}はお{風呂|ふろ}に{入|はい}っていましたから、{出|で}ませんでした。{風呂|ふろ}のあとで、{電話|でんわ}の{画面|がめん}を{見|み}ました。ミラーさんから「{明日|あした}の{朝|あさ}、{駅|えき}の{前|まえ}で{八時|はちじ}に{会|あ}いましょう。{雨|あめ}が{降|ふ}ったら、{電話|でんわ}してください」というメッセージが{来|き}ていました。{私|わたし}は「わかりました。{八時|はちじ}に{行|い}きます」と{返事|へんじ}を{送|おく}りました。{今朝|けさ}、{空|そら}が{暗|くら}かったですから、ミラーさんに{電話|でんわ}をしました。「{雨|あめ}が{降|ふ}りそうですよ」と{言|い}いました。ミラーさんは「{家|いえ}に{傘|かさ}がありますから、{大丈夫|だいじょうぶ}です。{駅|えき}で{待|ま}っています」と{言|い}いました。{私|わたし}は{傘|かさ}を{持|も}って、{七時半|しちじはん}に{家|いえ}を{出|で}ました。",
+    "translation": "Tadi malam, ada telepon dari teman saya Mirā. Tetapi karena saya sedang mandi, saya tidak mengangkatnya. Setelah mandi, saya melihat layar telepon. Ada pesan dari Mirā, 'Besok pagi kita bertemu di depan stasiun pukul delapan. Kalau hujan turun, telepon saya.' Saya mengirim balasan, 'Baik, saya akan datang pukul delapan.' Pagi ini karena langit gelap, saya menelepon Mirā. Saya berkata, 'Sepertinya akan hujan.' Mirā berkata, 'Saya punya payung di rumah, jadi tidak apa-apa. Saya menunggu di stasiun.' Saya membawa payung dan keluar rumah pukul setengah delapan.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-reme-204",
+    "exam": "n5",
+    "type": "reading_medium",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 341,
+    "prompt": "この文を読んで、この人は今朝どうしてミラーさんに電話をしましたか。",
+    "choices": [
+      {
+        "text": "ミラーさんが家に傘を持っていないからです。"
+      },
+      {
+        "text": "お風呂に入っていて、電話に出られなかったからです。"
+      },
+      {
+        "text": "空が暗くて、雨が降りそうだったからです。"
+      },
+      {
+        "text": "明日の朝、駅で会う時間を忘れたからです。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Bacalah teks ini. Mengapa orang ini menelepon Mirā pagi ini?",
+    "explanation": "Yang ditanyakan adalah alasan penulis menelepon Mirā pagi ini. Di teks disebutkan bahwa pagi ini langit gelap, lalu penulis menelepon dan mengatakan sepertinya akan hujan. Jadi alasannya adalah langit gelap dan tampaknya akan hujan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini berarti Mirā tidak punya payung di rumah. Padahal Mirā justru mengatakan 家に傘がありますから、大丈夫です, jadi ia punya payung."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini berarti penulis tidak bisa mengangkat telepon karena sedang mandi. Itu terjadi tadi malam, bukan alasan penulis menelepon Mirā pagi ini."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini berarti penulis lupa jam bertemu di stasiun besok pagi. Di teks penulis justru membalas pesan dengan 八時に行きます, jadi ia ingat jamnya."
+      }
+    ],
+    "evidence": "Teks menyebut 今朝、空が暗かったですから、ミラーさんに電話をしました, lalu penulis berkata 雨が降りそうですよ. Urutan ini menunjukkan alasan telepon pagi itu.",
+    "tags": [
+      "membaca",
+      "telepon",
+      "pesan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n5-stim-reme-204"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n5-stim-reme-206",
+    "exam": "n5",
+    "title": "パン屋のアルバイト",
+    "text": "{私|わたし}は{先月|せんげつ}から、{駅|えき}の{前|まえ}のパン{屋|や}でアルバイトをしています。{週|しゅう}に{三回|さんかい}、{朝|あさ}の{七時|しちじ}から{十一時|じゅういちじ}まで{働|はたら}きます。{私|わたし}の{仕事|しごと}は、パンを{棚|たな}に{並|なら}べることと、{店|みせ}の{掃除|そうじ}です。{朝|あさ}はお{客|きゃく}さんが{多|おお}いですから、とても{忙|いそが}しいです。でも、{店|みせ}の{人|ひと}はみんな{親切|しんせつ}ですから、{楽|たの}しいです。{先週|せんしゅう}、{店長|てんちょう}が「{来月|らいげつ}から、{土曜日|どようび}も{働|はたら}きませんか」と{聞|き}きました。{私|わたし}は{土曜日|どようび}に{日本語|にほんご}の{学校|がっこう}へ{行|い}きますから、「すみません、{土曜日|どようび}は{無理|むり}です」と{答|こた}えました。{店長|てんちょう}は「わかりました。じゃ、{金曜日|きんようび}の{夕方|ゆうがた}はどうですか」と{言|い}いました。{金曜日|きんようび}は{予定|よてい}がありませんから、{私|わたし}は「はい、お{願|ねが}いします」と{言|い}いました。",
+    "translation": "Sejak bulan lalu saya bekerja paruh waktu di toko roti di depan stasiun. Tiga kali seminggu, dari pukul tujuh sampai sebelas pagi. Pekerjaan saya adalah menata roti di rak dan membersihkan toko. Pagi hari banyak pembeli, jadi sangat sibuk. Tetapi orang-orang di toko semuanya baik hati, jadi menyenangkan. Minggu lalu manajer toko bertanya, 'Mulai bulan depan, mau kerja hari Sabtu juga?' Karena hari Sabtu saya pergi ke sekolah bahasa Jepang, saya menjawab, 'Maaf, hari Sabtu tidak bisa.' Manajer berkata, 'Baiklah. Kalau begitu, bagaimana dengan Jumat sore?' Karena hari Jumat tidak ada rencana, saya berkata, 'Ya, tolong.'",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-reme-206",
+    "exam": "n5",
+    "type": "reading_medium",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 342,
+    "prompt": "この人は、どうして土曜日に働きませんか。",
+    "choices": [
+      {
+        "text": "店長が土曜日は店に来ないからです。"
+      },
+      {
+        "text": "土曜日は店が休みだからです。"
+      },
+      {
+        "text": "土曜日に日本語の学校へ行くからです。"
+      },
+      {
+        "text": "土曜日はお客さんが多くて忙しいからです。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Mengapa orang ini tidak bekerja pada hari Sabtu?",
+    "explanation": "Penulis menolak tawaran kerja hari Sabtu karena setiap Sabtu ia pergi ke sekolah bahasa Jepang. Alasannya ia sampaikan sendiri kepada manajer toko, jadi jawabannya perlu dicari di bagian percakapan itu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "店長が土曜日は店に来ない berarti manajer tidak datang ke toko hari Sabtu, dan hal itu tidak pernah disebutkan dalam teks."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "土曜日は店が休み berarti toko libur pada hari Sabtu, padahal teks tidak menyebut toko libur dan manajer justru memintanya bekerja pada hari Sabtu."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "お客さんが多くて忙しい berarti pelanggan banyak dan sibuk, tetapi itu alasan pekerjaan pagi terasa berat, bukan alasan ia menolak hari Sabtu."
+      }
+    ],
+    "evidence": "Bagian 私は土曜日に日本語の学校へ行きますから、「すみません、土曜日は無理です」と答えました menunjukkan alasan penolakan hari Sabtu.",
+    "tags": [
+      "membaca",
+      "kerja-paruh-waktu",
+      "alasan-menolak"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n5-stim-reme-206"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n5-stim-resh-201",
+    "exam": "n5",
+    "title": "日曜日の買い物",
+    "text": "{日曜日|にちようび}、{母|はは}と{店|みせ}へ{行|い}きました。{午前|ごぜん}は{人|ひと}が{多|おお}くて、ゆっくり{見|み}られませんでした。{昼|ひる}ご{飯|はん}の{後|あと}、{二階|にかい}で{黒|くろ}い{靴|くつ}を{買|か}いました。{三千円|さんぜんえん}でした。{母|はは}は{台所|だいどころ}のものを{買|か}いました。その{靴|くつ}は{歩|ある}きやすかったです。",
+    "translation": "Pada hari Minggu, saya pergi ke toko bersama ibu. Pada pagi hari orangnya banyak sehingga saya tidak bisa melihat dengan santai. Setelah makan siang, di lantai dua saya membeli sepatu hitam. Harganya tiga ribu yen. Ibu membeli barang-barang dapur. Sepatu itu nyaman dipakai untuk berjalan.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-resh-201",
+    "exam": "n5",
+    "type": "reading_short",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 343,
+    "prompt": "この人は日曜日に何を買いましたか。",
+    "choices": [
+      {
+        "text": "午前、台所のものを買いました。"
+      },
+      {
+        "text": "昼ご飯の後、黒い靴を買いました。"
+      },
+      {
+        "text": "昼ご飯の後、台所のものを買いました。"
+      },
+      {
+        "text": "午前、黒い靴を買いました。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Pada hari Minggu, apa yang dibeli orang ini?",
+    "explanation": "Kunci ada pada waktu dan pelaku. 午前 hanya menjelaskan suasana ramai, lalu 昼ご飯の後 di lantai dua ia membeli 黒い靴. Barang dapur dibeli oleh 母.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan 午前、台所のものを買いました berarti pagi hari membeli barang dapur. Waktunya salah dan barang dapur juga dibeli oleh ibu."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan 昼ご飯の後、台所のものを買いました berarti setelah makan siang membeli barang dapur. Yang membeli barang dapur adalah ibu, bukan orang ini."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan 午前、黒い靴を買いました berarti pagi hari membeli sepatu hitam. Padahal pagi hari orangnya banyak dan tidak bisa melihat dengan santai, sepatu hitam dibeli setelah makan siang."
+      }
+    ],
+    "evidence": "Teks menyebut 昼ご飯の後、二階で黒い靴を買いました, sedangkan 母は台所のものを買いました. Bagian 午前 hanya menjelaskan suasana ramai.",
+    "tags": [
+      "membaca",
+      "belanja",
+      "waktu"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n5-stim-resh-201"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n5-stim-resh-202",
+    "exam": "n5",
+    "title": "電車で忘れた傘",
+    "text": "きのう、{電車|でんしゃ}の{中|なか}で{傘|かさ}を{忘|わす}れました。とても{困|こま}りました。{黒|くろ}い{傘|かさ}です。{駅|えき}の{人|ひと}に{言|い}うと、{電話|でんわ}で{聞|き}いてくれました。{傘|かさ}は{隣|となり}の{駅|えき}にありました。{今日|きょう}の{午後|ごご}、{取|と}りに{行|い}きます。",
+    "translation": "Kemarin saya meninggalkan payung di dalam kereta. Saya sangat bingung. Payungnya hitam. Ketika saya bilang ke petugas stasiun, mereka menanyakan lewat telepon untuk saya. Payungnya ada di stasiun sebelah. Sore nanti saya akan pergi mengambilnya.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-resh-202",
+    "exam": "n5",
+    "type": "reading_short",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 344,
+    "prompt": "この人は今日の午後、何をしますか。",
+    "choices": [
+      {
+        "text": "電車に戻って、忘れた傘を探します。"
+      },
+      {
+        "text": "駅の人に電話して、傘のことを聞きます。"
+      },
+      {
+        "text": "隣の駅へ行って、黒い傘を取ります。"
+      },
+      {
+        "text": "隣の駅へ黒い傘を返しに行きます。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Apa yang dilakukan orang ini sore nanti?",
+    "explanation": "Baca bagian akhir teks. 傘は隣の駅にありました menunjukkan payungnya ada di stasiun sebelah, lalu 今日の午後、取りに行きます menunjukkan rencana pergi mengambilnya sore ini. Jadi orang ini pergi ke stasiun sebelah untuk mengambil payung hitamnya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "電車に戻って berarti kembali ke kereta untuk mencari payung. Padahal teks menyebut 傘は隣の駅にありました, payungnya sudah ada di stasiun sebelah, bukan tertinggal di kereta."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "駅の人に電話して berarti orang ini yang menelepon petugas stasiun. Di teks justru 駅の人に言うと、電話で聞いてくれました, jadi petugas stasiun yang menelpon dan mengecek untuknya, bukan orang ini."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "返しに行きます berarti pergi untuk mengembalikan payung. Teks memakai 取りに行きます, jadi orang ini pergi mengambil payungnya, bukan mengembalikannya."
+      }
+    ],
+    "evidence": "傘は隣の駅にありました menyebut lokasi payung, dan 今日の午後、取りに行きます menyebut rencana sore ini untuk mengambilnya.",
+    "tags": [
+      "membaca",
+      "barang-hilang",
+      "rencana"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n5-stim-resh-202"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n5-stim-resh-203",
+    "exam": "n5",
+    "title": "あいさつとおじぎ",
+    "text": "{日本語|にほんご}のクラスで{先生|せんせい}が{日本|にほん}のあいさつを{教|おし}えました。{日本|にほん}では、あいさつの{時|とき}、おじぎをします。わたしははじめ、おじぎの{意味|いみ}が{分|わ}かりませんでした。でも、{今|いま}は{分|わ}かります。",
+    "translation": "Di kelas bahasa Jepang, guru mengajarkan salam orang Jepang. Di Jepang, waktu memberi salam, orang membungkuk. Awalnya saya tidak mengerti arti membungkuk itu. Tetapi sekarang saya mengerti.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-resh-203",
+    "exam": "n5",
+    "type": "reading_short",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 345,
+    "prompt": "この人ははじめ、おじぎの意味が分かりましたか。今はどうですか。",
+    "choices": [
+      {
+        "text": "はじめは分かりませんでしたが、今は分かります。"
+      },
+      {
+        "text": "はじめも今も、分かりません。"
+      },
+      {
+        "text": "はじめは分かりましたが、今は分かりません。"
+      },
+      {
+        "text": "はじめも今も、分かります。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Apakah orang ini pada awalnya mengerti arti membungkuk? Kalau sekarang bagaimana?",
+    "explanation": "Perhatikan kata はじめ dan 今 di bagian akhir teks. Penulis menyebut わたしは はじめ、おじぎの 意味が 分かりませんでした, lalu でも、今は 分かります. Jadi awalnya belum mengerti, sekarang sudah mengerti. Kalimat 日本では、あいさつの 時、おじぎを します hanya menjelaskan kebiasaan orang Jepang, bukan keadaan penulis.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "はじめも 今も、分かりません artinya dari awal sampai sekarang tetap tidak mengerti. Teks menutup dengan でも、今は 分かります, jadi sekarang sudah mengerti."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "はじめは 分かりましたが、今は 分かりません artinya awalnya mengerti lalu sekarang tidak mengerti. Ini kebalikan dari teks, karena はじめ justru 分かりませんでした dan 今は 分かります."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "はじめも 今も、分かります artinya mengerti sejak awal. Padahal penulis jelas menulis はじめ、おじぎの 意味が 分かりませんでした, jadi awalnya tidak mengerti."
+      }
+    ],
+    "evidence": "「わたしは はじめ、おじぎの 意味が 分かりませんでした」 menunjukkan keadaan awal yang belum mengerti, dan 「でも、今は 分かります」 menunjukkan keadaan sekarang yang sudah mengerti.",
+    "tags": [
+      "membaca",
+      "budaya-jepang",
+      "perubahan-paham"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n5-stim-resh-203"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n5-stim-resh-204",
+    "exam": "n5",
+    "title": "公園のごみ拾い",
+    "text": "{日曜日|にちようび}の{午後|ごご}、{公園|こうえん}で{友達|ともだち}とごみを{拾|ひろ}いました。{午前|ごぜん}は{雨|あめ}でしたから、{午後|ごご}だけしました。ごみは{三|みっ}つの{袋|ふくろ}に{入|い}れました。ペットボトルは{別|べつ}の{箱|はこ}に{入|い}れました。{来週|らいしゅう}も{行|い}きたいです。",
+    "translation": "Pada hari Minggu sore, saya memungut sampah di taman bersama teman. Karena pagi hari hujan, saya hanya melakukannya pada sore hari. Sampahnya saya masukkan ke tiga kantong. Botol plastik saya masukkan ke kotak yang berbeda. Minggu depan saya juga ingin pergi.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-resh-204",
+    "exam": "n5",
+    "type": "reading_short",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 346,
+    "prompt": "日曜日の午後、この人は何をしましたか。",
+    "choices": [
+      {
+        "text": "午前の雨の中、公園でごみを拾いました。"
+      },
+      {
+        "text": "公園でごみを三つの袋に入れて、ペットボトルもその袋に入れました。"
+      },
+      {
+        "text": "公園で友達とごみを拾って、ペットボトルは別の箱に入れました。"
+      },
+      {
+        "text": "午後は雨だったので、公園へ行きませんでした。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Pada hari Minggu sore, apa yang dilakukan orang ini?",
+    "explanation": "Perhatikan waktu kegiatan dan tempat memasukkan botol plastik. Kalimat 午前は雨でしたから、午後だけしました menunjukkan kegiatan hanya dilakukan sore. Lalu ペットボトルは別の箱に入れました membedakan botol plastik dari kantong sampah.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini berarti memungut sampah di taman saat hujan pada pagi hari. Padahal pagi hari hujan dan kegiatan memungut sampah dilakukan sore hari."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini berarti botol plastik juga dimasukkan ke kantong yang sama. Di teks, botol plastik dimasukkan ke kotak yang berbeda, bukan ke kantong."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini berarti karena sore hujan, tidak pergi ke taman. Di teks hujan terjadi pagi hari, dan sore justru pergi memungut sampah."
+      }
+    ],
+    "evidence": "Teks menyebut 午後、公園で友達とごみを拾いました dan ペットボトルは別の箱に入れました. Kalimat 午前は雨でしたから、午後だけしました menegaskan kegiatan tidak dilakukan pagi.",
+    "tags": [
+      "membaca",
+      "lingkungan",
+      "waktu-dan-tempat"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n5-stim-resh-204"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n5-stim-resh-205",
+    "exam": "n5",
+    "title": "アパートのごみのルール",
+    "text": "わたしのアパートでは、もえるごみは{月曜日|げつようび}と{木曜日|もくようび}に{出|だ}します。かんとびんは{金曜日|きんようび}です。ごみは{朝|あさ}{八時|はちじ}までに{出|だ}さなければなりません。{日曜日|にちようび}はごみを{出|だ}してはいけません。",
+    "translation": "Di apartemen saya, sampah yang bisa terbakar dikeluarkan pada hari Senin dan Kamis. Kaleng dan botol pada hari Jumat. Sampah harus dikeluarkan paling lambat pukul delapan pagi. Pada hari Minggu tidak boleh mengeluarkan sampah.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-resh-205",
+    "exam": "n5",
+    "type": "reading_short",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 347,
+    "prompt": "このアパートでは、金曜日に何を出しますか。",
+    "choices": [
+      {
+        "text": "かんとびんを出します。"
+      },
+      {
+        "text": "かんとびんを八時より後に出します。"
+      },
+      {
+        "text": "もえるごみを出します。"
+      },
+      {
+        "text": "ごみを何も出してはいけません。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Di apartemen ini, apa yang dikeluarkan pada hari Jumat?",
+    "explanation": "Jadwalnya dipisah menurut jenis sampah. かんと びん disebut bersama 金曜日, sedangkan もえるごみ jatuh pada 月曜日 dan 木曜日. Aturan jamnya juga penting, sampah harus dikeluarkan paling lambat pukul delapan pagi.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "八時より 後に 出します berarti mengeluarkan setelah pukul delapan. Teks menyebut 八時までに, jadi harus paling lambat pukul delapan, bukan sesudahnya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "もえるごみを 出します berarti membuang sampah yang bisa terbakar. Itu jadwal hari Senin dan Kamis, bukan hari Jumat."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "ごみを 何も 出しては いけません berarti tidak boleh mengeluarkan sampah apa pun. Padahal hari Jumat kaleng dan botol justru dikeluarkan, larangan total hanya berlaku hari Minggu."
+      }
+    ],
+    "evidence": "かんと びんは 金曜日です menunjukkan jenis sampah untuk hari Jumat. Kalimat 朝八時までに 出さなければ なりません menunjukkan batas waktunya, bukan 八時より 後.",
+    "tags": [
+      "membaca",
+      "aturan-sampah",
+      "hari-dan-jam"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n5-stim-resh-205"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n5-stim-resh-206",
+    "exam": "n5",
+    "title": "引っ越しの話",
+    "text": "{来月|らいげつ}、{大阪|おおさか}の{新|あたら}しい{家|いえ}へ{引|ひ}っ{越|こ}します。{今|いま}の{家|いえ}は{駅|えき}から{遠|とお}いですが、{新|あたら}しい{家|いえ}は{駅|えき}の{近|ちか}くです。{日曜日|にちようび}に{父|ちち}と{母|はは}と{荷物|にもつ}を{運|はこ}びます。{友達|ともだち}は{手伝|てつだ}いに{来|き}ません。{引|ひ}っ{越|こ}しの{後|あと}で、{友達|ともだち}と{晩|ばん}ご{飯|はん}を{食|た}べます。",
+    "translation": "Bulan depan saya pindah ke rumah baru di Osaka. Rumah sekarang jauh dari stasiun, tetapi rumah baru dekat stasiun. Pada hari Minggu saya memindahkan barang bersama ayah dan ibu. Teman tidak datang membantu. Setelah pindah, saya makan malam bersama teman.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-resh-206",
+    "exam": "n5",
+    "type": "reading_short",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 348,
+    "prompt": "この人は日曜日に何をしますか。",
+    "choices": [
+      {
+        "text": "父と母と晩ご飯を食べます。"
+      },
+      {
+        "text": "父と母と荷物を運びます。"
+      },
+      {
+        "text": "友達と荷物を運びます。"
+      },
+      {
+        "text": "一人で荷物を運びます。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Apa yang dilakukan orang ini pada hari Minggu?",
+    "explanation": "Cari kegiatan yang disebut untuk 日曜日. Di teks tertulis 日曜日に父と母と荷物を運びます, jadi pada hari Minggu ia memindahkan barang bersama ayah dan ibunya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "父と母と晩ご飯を食べます berarti makan malam bersama ayah dan ibu. Makan malam di teks dilakukan bersama 友達 setelah pindah, bukan dengan orang tua."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "友達と荷物を運びます berarti memindahkan barang bersama teman. Padahal teks menyebut 友達は手伝いに来ません, teman tidak datang membantu."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "一人で荷物を運びます berarti memindahkan barang sendirian. Teks justru menyebut ia melakukannya bersama 父 dan 母."
+      }
+    ],
+    "evidence": "日曜日に父と母と荷物を運びます menunjukkan kegiatan hari Minggu. 友達は手伝いに来ません menegaskan teman tidak ikut, sedangkan 友達と晩ご飯を食べます terjadi setelah pindah.",
+    "tags": [
+      "membaca",
+      "pindah-rumah",
+      "kegiatan-harian"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n5-stim-resh-206"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n5-stim-resh-207",
+    "exam": "n5",
+    "title": "夏休みの予定",
+    "text": "{来週|らいしゅう}の{金曜日|きんようび}から、{家族|かぞく}と{海|うみ}へ{行|い}きます。{朝|あさ}{六時|ろくじ}に{車|くるま}で{出|で}かけます。{海|うみ}で{泳|およ}いで、{昼|ひる}は{魚|さかな}を{食|た}べます。{土曜日|どようび}は{山|やま}へ{行|い}って、{写真|しゃしん}を{撮|と}ります。{日曜日|にちようび}の{午後|ごご}、{家|いえ}へ{帰|かえ}ります。",
+    "translation": "Minggu depan mulai hari Jumat, saya pergi ke laut bersama keluarga. Saya berangkat dengan mobil pukul enam pagi. Di laut saya berenang, dan pada siang hari saya makan ikan. Pada hari Sabtu, saya pergi ke gunung dan mengambil foto. Pada hari Minggu sore, saya pulang ke rumah.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-resh-207",
+    "exam": "n5",
+    "type": "reading_short",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 349,
+    "prompt": "この人は土曜日に何をしますか。",
+    "choices": [
+      {
+        "text": "朝六時に車で出かけます。"
+      },
+      {
+        "text": "家族と海へ行って、魚を食べます。"
+      },
+      {
+        "text": "山へ行って、写真を撮ります。"
+      },
+      {
+        "text": "日曜日の午後、家へ帰ります。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Apa yang dilakukan orang ini pada hari Sabtu?",
+    "explanation": "Perhatikan pembagian harinya. Hari Jumat dipakai untuk berangkat ke laut, hari Sabtu untuk pergi ke gunung dan berfoto, lalu Minggu sore pulang ke rumah. Jadi kegiatan hari Sabtu ada di pilihan ketiga.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini berarti berangkat dengan mobil pukul enam pagi. Itu juga kegiatan hari Jumat, saat berangkat ke laut."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini berarti pergi ke laut bersama keluarga dan makan ikan. Itu kegiatan hari Jumat, bukan hari Sabtu."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini berarti pulang ke rumah pada Minggu sore. Itu kegiatan hari Minggu, bukan hari Sabtu."
+      }
+    ],
+    "evidence": "Teks menyebut 金曜日から海へ行きます, lalu 土曜日は山へ行って写真を撮ります, dan 日曜日の午後は家へ帰ります. Jadi hari Sabtu jelas untuk pergi ke gunung dan berfoto.",
+    "tags": [
+      "membaca",
+      "rencana-liburan",
+      "hari"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n5-stim-resh-207"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n5-stim-resh-208",
+    "exam": "n5",
+    "title": "日本語の学校",
+    "text": "{私|わたし}は{毎週|まいしゅう}{土曜日|どようび}に{日本語|にほんご}の{学校|がっこう}へ{行|い}きます。{学校|がっこう}は{駅|えき}のとなりにあります。{午前|ごぜん}{九時|くじ}から{十一時|じゅういちじ}まで{勉強|べんきょう}します。{今日|きょう}、{漢字|かんじ}のテストがありました。{私|わたし}は{八十点|はちじゅってん}でした。",
+    "translation": "Saya pergi ke sekolah bahasa Jepang setiap hari Sabtu. Sekolahnya ada di sebelah stasiun. Saya belajar dari pukul sembilan pagi sampai pukul sebelas. Hari ini ada tes kanji. Saya mendapat nilai delapan puluh.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-resh-208",
+    "exam": "n5",
+    "type": "reading_short",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 350,
+    "prompt": "今日、この人はテストで何点でしたか。",
+    "choices": [
+      {
+        "text": "漢字のテストで八十点でした。"
+      },
+      {
+        "text": "漢字のテストはありませんでした。"
+      },
+      {
+        "text": "日本語のテストで八十点でした。"
+      },
+      {
+        "text": "漢字のテストで百点でした。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Hari ini, berapa nilai orang ini dalam tes?",
+    "explanation": "Teks menyebut 今日、漢字のテストがありました. Setelah itu 私は八十点でした memberi tahu nilai yang didapat. Jadi orang ini mendapat nilai delapan puluh pada tes kanji.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "漢字のテストはありませんでした artinya tidak ada tes kanji, padahal teks menyebut 今日、漢字のテストがありました."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "日本語のテストで八十点でした artinya nilai delapan puluh pada tes bahasa Jepang, padahal tes hari itu adalah 漢字のテスト."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "百点でした artinya nilainya seratus, padahal teks menyebut 八十点でした, jadi bukan seratus."
+      }
+    ],
+    "evidence": "今日、漢字のテストがありました menunjukkan jenis tesnya, lalu 私は八十点でした menunjukkan nilainya. Jadi jawabannya 漢字のテストで八十点でした.",
+    "tags": [
+      "membaca",
+      "sekolah",
+      "nilai"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n5-stim-resh-208"
+  }
+]

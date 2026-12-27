@@ -1,0 +1,2207 @@
+[
+  {
+    "id": "n5-liqure-201",
+    "exam": "n5",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 301,
+    "prompt": "{男|おとこ}の{人|ひと}に、なんと{答|こた}えますか。",
+    "choices": [
+      {
+        "text": "スマホは{棚|たな}の{上|うえ}にありますよ。"
+      },
+      {
+        "text": "いいえ、{昨日|きのう}は{雨|あめ}でしたよ。"
+      },
+      {
+        "text": "はい、いっしょに{見|み}ましょう。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Permisi, saya tidak paham cara pakai aplikasi ini. Soalnya saya baru beli ponselnya kemarin.",
+    "explanation": "Ren bilang tidak paham cara memakai aplikasi, jadi dia minta tolong. Jawaban yang pas adalah はい、いっしょに見ましょう, yaitu ajakan untuk melihat dan mempelajarinya bersama. Pilihan lain malah membahas cuaca kemarin dan letak ponsel.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini artinya ponselnya ada di atas rak. Ren sudah memegang ponselnya, yang dia butuhkan adalah cara pakai aplikasinya."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini artinya kemarin hujan. Ren tidak menanyakan cuaca, dia minta tolong soal cara pakai aplikasi."
+      }
+    ],
+    "evidence": "Ren memakai 使い方がわからないんです untuk minta bantuan, jadi balasan yang cocok adalah tawaran bantuan seperti いっしょに見ましょう.",
+    "tags": [
+      "mendengar",
+      "teknologi",
+      "permintaan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "ren",
+        "reading": "すみません、このアプリのつかいかたがわからないんです。きのう、スマホをかったばかりです。",
+        "script": "すみません、このアプリの{使|つか}い{方|かた}がわからないんです。{昨日|きのう}、スマホを{買|か}ったばかりです。",
+        "audioSrc": "/media/n5/n5-liqure-201.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-liqure-202",
+    "exam": "n5",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 302,
+    "prompt": "{女|おんな}の{人|ひと}に、なんと{答|こた}えますか。",
+    "choices": [
+      {
+        "text": "{明日|あした}は{雨|あめ}が{降|ふ}りますよ。"
+      },
+      {
+        "text": "{病院|びょういん}は{駅|えき}の{近|ちか}くですよ。"
+      },
+      {
+        "text": "{十時|じゅうじ}からですよ。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Permisi, besok kerja paruh waktunya mulai jam berapa? Soalnya besok pagi saya mau ke rumah sakit.",
+    "explanation": "Aoi menanyakan jam mulai kerja besok dengan 何時からですか. Jawaban yang tepat harus menyebut jam, yaitu 十時からですよ. Dua pilihan lain membahas lokasi rumah sakit dan cuaca, jadi tidak menjawab pertanyaannya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini artinya besok akan turun hujan. Aoi bertanya jam mulai kerja, jadi jawaban soal cuaca tidak cocok."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini artinya rumah sakitnya dekat stasiun. Aoi tidak menanyakan lokasi rumah sakit, dia menanyakan jam mulai kerja."
+      }
+    ],
+    "evidence": "Pertanyaan 何時からですか meminta jawaban berupa jam, jadi 十時からですよ yang tepat.",
+    "tags": [
+      "mendengar",
+      "kerja",
+      "waktu"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "aoi",
+        "reading": "すみません、あしたのアルバイト、なんじからですか。あさ、びょういんへいきますから。",
+        "script": "すみません、{明日|あした}のアルバイト、{何時|なんじ}からですか。{朝|あさ}、{病院|びょういん}へ{行|い}きますから。",
+        "audioSrc": "/media/n5/n5-liqure-202.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-liqure-203",
+    "exam": "n5",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 303,
+    "prompt": "{男|おとこ}の{人|ひと}に、なんと{答|こた}えますか。",
+    "choices": [
+      {
+        "text": "{郵便局|ゆうびんきょく}は{五時|ごじ}までですよ。"
+      },
+      {
+        "text": "{三時|さんじ}までですよ。"
+      },
+      {
+        "text": "{銀行|ぎんこう}は{日曜日|にちようび}が{休|やす}みですよ。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Permisi, bank ini buka sampai jam berapa? Ini bank yang di sebelah kantor pos, kan.",
+    "explanation": "Kakek menanyakan jam tutup bank dengan 何時までですか. Jawaban yang pas adalah 三時までですよ. Pilihan tentang kantor pos dan hari libur bank tidak menjawab jam tutupnya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini artinya kantor pos buka sampai jam lima. Kakek menanyakan jam tutup bank, bukan kantor pos."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini artinya banknya libur hari Minggu. Kakek menanyakan jam tutup, bukan hari libur bank."
+      }
+    ],
+    "evidence": "何時までですか menanyakan jam tutup, jadi 三時までですよ yang cocok.",
+    "tags": [
+      "mendengar",
+      "bank",
+      "jam"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "kakek",
+        "reading": "すみません、このぎんこう、なんじまでですか。ゆうびんきょくのとなりですよね。",
+        "script": "すみません、この{銀行|ぎんこう}、{何時|なんじ}までですか。{郵便局|ゆうびんきょく}の{隣|となり}ですよね。",
+        "audioSrc": "/media/n5/n5-liqure-203.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-liqure-204",
+    "exam": "n5",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 304,
+    "prompt": "{女|おんな}の{人|ひと}に、なんと{答|こた}えますか。",
+    "choices": [
+      {
+        "text": "{傘|かさ}は{二階|にかい}にありますよ。"
+      },
+      {
+        "text": "{千円|せんえん}です。"
+      },
+      {
+        "text": "そうですね、{雨|あめ}ですね。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Permisi, payung ini berapa harganya? Karena hujan, saya mau beli sekarang.",
+    "explanation": "Misaki menanyakan harga dengan いくらですか. Jawaban yang tepat adalah 千円です. Pilihan lain hanya menanggapi soal hujan dan memberi tahu letak payung, jadi bukan harga yang ditanyakan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini artinya payungnya ada di lantai dua. Misaki menanyakan harga, bukan tempat payungnya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini artinya memang sedang hujan. Misaki sudah tahu hujan, yang dia tanyakan adalah harganya."
+      }
+    ],
+    "evidence": "いくらですか menanyakan harga, jadi 千円です yang cocok.",
+    "tags": [
+      "mendengar",
+      "belanja",
+      "harga"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "misaki",
+        "reading": "すみません、このかさ、いくらですか。あめなので、いまかいたいです。",
+        "script": "すみません、この{傘|かさ}、いくらですか。{雨|あめ}なので、{今|いま}{買|か}いたいです。",
+        "audioSrc": "/media/n5/n5-liqure-204.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-liqure-205",
+    "exam": "n5",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 305,
+    "prompt": "{女|おんな}の{人|ひと}の{言葉|ことば}への{返事|へんじ}はどれですか。",
+    "choices": [
+      {
+        "text": "はい、{傘|かさ}を{持|も}って{行|い}きます。"
+      },
+      {
+        "text": "はい、{窓|まど}を{開|あ}けます。"
+      },
+      {
+        "text": "いいえ、{雨|あめ}は{降|ふ}りません。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Hari ini hujan dan anginnya kencang, jadi tolong bawa payung.",
+    "explanation": "Ucapan ini meminta lawan bicara membawa payung karena hujan dan angin kuat. Balasan yang tepat adalah はい、傘を持って行きます.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini berarti ya, saya buka jendela. Padahal angin kencang, jadi membuka jendela bukan tindakan yang tepat."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti tidak, hujan tidak turun. Ini bertentangan dengan ucapan bahwa hujan deras."
+      }
+    ],
+    "evidence": "Permintaan 傘を持って行ってください dijawab dengan はい、傘を持って行きます.",
+    "tags": [
+      "mendengar",
+      "cuaca",
+      "respons"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "sato",
+        "reading": "きょうはあめとかぜがつよいですから、かさをもっていってください。",
+        "script": "{今日|きょう}は{雨|あめ}と{風|かぜ}が{強|つよ}いですから、{傘|かさ}を{持|も}って{行|い}ってください。",
+        "audioSrc": "/media/n5/n5-liqure-205.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-liqure-206",
+    "exam": "n5",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 306,
+    "prompt": "{男|おとこ}の{人|ひと}の{言葉|ことば}への{返事|へんじ}はどれですか。",
+    "choices": [
+      {
+        "text": "{九時|くじ}までです。"
+      },
+      {
+        "text": "コーヒーを{二|ふた}つください。"
+      },
+      {
+        "text": "いいえ、{店員|てんいん}ではありません。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Permisi, toko ini buka sampai jam berapa?",
+    "explanation": "Pertanyaan 何時まで開いていますか menanyakan jam tutup. Jawaban yang tepat adalah 九時までです.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini berarti tolong dua kopi. Ini pesanan, bukan jawaban tentang jam tutup."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti bukan, saya bukan pegawai toko. Pertanyaannya tentang jam tutup, bukan pekerjaan."
+      }
+    ],
+    "evidence": "何時まで開いていますか menanyakan jam tutup, jadi dijawab 九時までです.",
+    "tags": [
+      "mendengar",
+      "restoran",
+      "waktu"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "tanaka",
+        "reading": "すみません、このみせはなんじまであいていますか。",
+        "script": "すみません、この{店|みせ}は{何時|なんじ}まで{開|あ}いていますか。",
+        "audioSrc": "/media/n5/n5-liqure-206.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-liqure-207",
+    "exam": "n5",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 307,
+    "prompt": "{女|おんな}の{人|ひと}の{言葉|ことば}への{返事|へんじ}はどれですか。",
+    "choices": [
+      {
+        "text": "いいえ、{駅|えき}へ{行|い}きます。"
+      },
+      {
+        "text": "はい、{五番|ごばん}の{駅|えき}です。"
+      },
+      {
+        "text": "では、{次|つぎ}のバスに{乗|の}ります。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Bus ini tidak pergi ke stasiun, tetapi bus berikutnya nomor lima.",
+    "explanation": "Ucapan ini memberi tahu bahwa bus ini tidak ke stasiun dan bus berikutnya nomor lima. Balasan yang tepat adalah では、次のバスに乗ります.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini berarti tidak, pergi ke stasiun. Ini bertentangan dengan informasi bahwa bus ini tidak ke stasiun."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini berarti ya, stasiun nomor lima. Padahal 五番 merujuk pada bus berikutnya, bukan nama stasiun."
+      }
+    ],
+    "evidence": "Informasi 次のバスは五番です dijawab dengan では、次のバスに乗ります.",
+    "tags": [
+      "mendengar",
+      "stasiun",
+      "bus"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "sato",
+        "reading": "このバスはえきへいきませんが、つぎのバスはごばんです。",
+        "script": "このバスは{駅|えき}へ{行|い}きませんが、{次|つぎ}のバスは{五番|ごばん}です。",
+        "audioSrc": "/media/n5/n5-liqure-207.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-liqure-208",
+    "exam": "n5",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 308,
+    "prompt": "{男|おとこ}の{人|ひと}の{言葉|ことば}への{返事|へんじ}はどれですか。",
+    "choices": [
+      {
+        "text": "はい、{家|いえ}から{袋|ふくろ}を{持|も}って{来|き}ます。"
+      },
+      {
+        "text": "はい、{袋|ふくろ}を{捨|す}てます。"
+      },
+      {
+        "text": "いいえ、{店|みせ}で{袋|ふくろ}を{買|か}います。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Di toko ini kami tidak menjual kantong, jadi orang yang butuh kantong, tolong bawa sendiri.",
+    "explanation": "Ucapan ini meminta orang yang butuh kantong untuk membawanya. Balasan yang tepat adalah はい、家から袋を持って来ます.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini berarti ya, saya buang kantongnya. Ucapan tadi meminta membawa kantong, bukan membuangnya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti tidak, saya beli kantong di toko. Padahal toko tidak menjual kantong."
+      }
+    ],
+    "evidence": "Permintaan 袋がほしい人は持ってきてください dijawab dengan はい、家から袋を持って来ます.",
+    "tags": [
+      "mendengar",
+      "lingkungan",
+      "respons"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "ren",
+        "reading": "このみせではふくろをうっていませんから、ふくろがほしいひとはもってきてください。",
+        "script": "この{店|みせ}では{袋|ふくろ}を{売|う}っていませんから、{袋|ふくろ}がほしい{人|ひと}は{持|も}ってきてください。",
+        "audioSrc": "/media/n5/n5-liqure-208.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-liqure-209",
+    "exam": "n5",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 309,
+    "prompt": "{男|おとこ}の{人|ひと}に{返事|へんじ}をするなら、どれですか。",
+    "choices": [
+      {
+        "text": "はい、{新|あたら}しい{家|いえ}を{買|か}います。"
+      },
+      {
+        "text": "いいえ、{荷物|にもつ}は{多|おお}くないです。"
+      },
+      {
+        "text": "はい、{喜|よろこ}んで。{何曜日|なんようび}ですか。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Minggu depan saya pindah ke rumah baru. Karena barangnya banyak, mau bantu?",
+    "explanation": "Permintaan 手伝ってくれませんか dijawab dengan menerima. 喜んで berarti dengan senang hati, lalu menanyakan hari.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Kalimat ini mengatakan akan membeli rumah baru, bukan menjawab tawaran bantuan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Kalimat ini membantah bahwa barangnya banyak, bukan menjawab permintaan bantuan."
+      }
+    ],
+    "evidence": "手伝ってくれませんか meminta bantuan, jadi jawaban yang cocok adalah menerima dan menanyakan hari.",
+    "tags": [
+      "mendengar",
+      "respons",
+      "pindah"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "ren",
+        "reading": "らいしゅう、あたらしいいえにひっこします。にもつがおおいので、てつだってくれませんか。",
+        "script": "{来週|らいしゅう}、{新|あたら}しい{家|いえ}に{引|ひ}っ{越|こ}します。{荷物|にもつ}が{多|おお}いので、{手伝|てつだ}ってくれませんか。",
+        "audioSrc": "/media/n5/n5-liqure-209.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-liqure-210",
+    "exam": "n5",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 310,
+    "prompt": "{女|おんな}の{人|ひと}に{返事|へんじ}をするなら、どれですか。",
+    "choices": [
+      {
+        "text": "{私|わたし}は{友達|ともだち}と{山|やま}へ{行|い}く{予定|よてい}です。"
+      },
+      {
+        "text": "いいえ、{海|うみ}は{夏休|なつやす}みです。"
+      },
+      {
+        "text": "{家族|かぞく}は{海|うみ}が{好|す}きです。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Liburan musim panas saya berencana pergi ke laut bersama keluarga. Apakah kamu pergi ke suatu tempat?",
+    "explanation": "Pertanyaan どこか行きますか menanyakan rencana pergi. Jawaban 山へ行く予定です memberi tahu rencana ke gunung.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Kalimat ini mengatakan laut adalah liburan musim panas, jadi tidak menjawab tempat tujuan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Kalimat ini hanya mengatakan keluarga suka laut, bukan rencana pergi si penjawab."
+      }
+    ],
+    "evidence": "どこか行きますか menanyakan tempat tujuan. 山へ行く予定です menjawab rencana itu.",
+    "tags": [
+      "mendengar",
+      "respons",
+      "liburan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "sato",
+        "reading": "なつやすみにかぞくとうみへいくよていです。あなたはどこかいきますか。",
+        "script": "{夏休|なつやす}みに{家族|かぞく}と{海|うみ}へ{行|い}く{予定|よてい}です。あなたはどこか{行|い}きますか。",
+        "audioSrc": "/media/n5/n5-liqure-210.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-liqure-211",
+    "exam": "n5",
+    "type": "listening_quick_response",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 311,
+    "prompt": "{男|おとこ}の{人|ひと}に{返事|へんじ}をするなら、どれですか。",
+    "choices": [
+      {
+        "text": "わたしは{夜|よる}、{部屋|へや}で{寝|ね}ます。"
+      },
+      {
+        "text": "いいえ、{隣|となり}の{部屋|へや}は{夜|よる}です。"
+      },
+      {
+        "text": "{大家|おおや}さんに{話|はな}してください。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Tetangga kamar sebelah sangat berisik di malam hari. Sebaiknya saya bagaimana?",
+    "explanation": "Pertanyaan どうしたらいいですか meminta saran. 大家さんに話してください memberi saran untuk bicara dengan pemilik kos.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Kalimat ini hanya memberi tahu kebiasaan tidur di kamar, bukan saran untuk masalah berisik."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Kalimat ini mengatakan kamar sebelah adalah malam, jadi tidak memberi saran."
+      }
+    ],
+    "evidence": "どうしたらいいですか meminta saran. 大家さんに話してください adalah saran yang cocok.",
+    "tags": [
+      "mendengar",
+      "respons",
+      "tetangga"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "tanaka",
+        "reading": "おとなりのへやのひとがよるとてもうるさいです。どうしたらいいですか。",
+        "script": "お{隣|となり}の{部屋|へや}の{人|ひと}が{夜|よる}とてもうるさいです。どうしたらいいですか。",
+        "audioSrc": "/media/n5/n5-liqure-211.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-lisi-201",
+    "exam": "n5",
+    "type": "listening_situation",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 312,
+    "prompt": "あなたは{店|みせ}でスマホを{見|み}ています。{男|おとこ}の{人|ひと}がスマホについて{話|はな}しています。{値段|ねだん}を{知|し}りたいとき、{何|なん}と{言|い}いますか。",
+    "choices": [
+      {
+        "text": "いくらですか。"
+      },
+      {
+        "text": "どこですか。"
+      },
+      {
+        "text": "だれですか。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Anda sedang melihat smartphone di toko. Seorang laki-laki sedang berbicara tentang smartphone. Saat ingin tahu harganya, apa yang Anda katakan?",
+    "explanation": "Tujuanmu adalah mengetahui harga, jadi kata tanya yang tepat adalah いくら. Orang itu sudah menyebut tempat dan pemilik, tetapi belum menyebut harga.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "どこですか berarti di mana, jadi menanyakan tempat. Padahal tempatnya sudah disebut, dan kamu sedang ingin tahu harga."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "だれですか berarti siapa, jadi menanyakan orang. Pemiliknya sudah disebut, dan pertanyaanmu tentang harga."
+      }
+    ],
+    "evidence": "Naskah menyebut 棚の上 dan 山田さん, tetapi tidak menyebut harga. Karena itu yang perlu ditanyakan adalah いくら.",
+    "tags": [
+      "mendengar",
+      "teknologi",
+      "toko"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "tanaka",
+        "reading": "このスマホはあたらしいです。あのたなのうえにあります。やまださんのです。でも、ちょっとたかいです。",
+        "script": "このスマホは{新|あたら}しいです。あの{棚|たな}の{上|うえ}にあります。{山田|やまだ}さんのです。でも、ちょっと{高|たか}いです。",
+        "audioSrc": "/media/n5/n5-lisi-201.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-lisi-202",
+    "exam": "n5",
+    "type": "listening_situation",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 313,
+    "prompt": "{町|まち}の{祭|まつ}りに{来|き}ました。{女|おんな}の{人|ひと}が{祭|まつ}りについて{話|はな}しています。{花火|はなび}の{時間|じかん}を{知|し}りたいとき、{何|なん}と{言|い}いますか。",
+    "choices": [
+      {
+        "text": "{花火|はなび}は{何時|なんじ}からですか。"
+      },
+      {
+        "text": "{花火|はなび}はどこですか。"
+      },
+      {
+        "text": "{花火|はなび}はいくらですか。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Anda datang ke festival kota. Seorang perempuan sedang berbicara tentang festival. Saat ingin tahu waktu kembang api, apa yang Anda katakan?",
+    "explanation": "Kamu ingin tahu waktu, jadi pakai 何時から. Naskah sudah menyebut tempatnya, yaitu 公園, tetapi belum menyebut jam.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "どこですか berarti di mana, jadi menanyakan tempat. Tempat festival sudah disebut, dan yang kamu cari adalah waktu."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "いくらですか berarti berapa harganya, jadi menanyakan harga. Ini bukan tentang harga, melainkan waktu kembang api."
+      }
+    ],
+    "evidence": "Naskah menyebut 公園であります sebagai informasi tempat, tetapi tidak menyebut jam. Karena itu pertanyaan yang tepat adalah 何時からですか.",
+    "tags": [
+      "mendengar",
+      "acara",
+      "festival"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "aoi",
+        "reading": "このまつりはこうえんであります。はなびもみられますよ。",
+        "script": "この{祭|まつ}りは{公園|こうえん}であります。{花火|はなび}も{見|み}られますよ。",
+        "audioSrc": "/media/n5/n5-lisi-202.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-lisi-203",
+    "exam": "n5",
+    "type": "listening_situation",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 314,
+    "prompt": "{日本語|にほんご}の{学校|がっこう}に{来|き}ました。{男|おとこ}の{人|ひと}が{宿題|しゅくだい}について{話|はな}しています。{宿題|しゅくだい}の{締|し}め{切|き}りを{知|し}りたいとき、{何|なん}と{言|い}いますか。",
+    "choices": [
+      {
+        "text": "いつまでですか。"
+      },
+      {
+        "text": "だれですか。"
+      },
+      {
+        "text": "どこですか。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Anda datang ke sekolah bahasa Jepang. Seorang laki-laki sedang berbicara tentang PR. Saat ingin tahu batas waktu PR, apa yang Anda katakan?",
+    "explanation": "Kamu menanyakan batas waktu, jadi いつまで adalah kata tanya yang tepat. Naskah sudah menyebut tempat dan orang yang menerima PR, tetapi belum menyebut kapan batasnya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "だれですか berarti siapa, jadi menanyakan orang. Orangnya sudah disebut, dan pertanyaanmu tentang batas waktu."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "どこですか berarti di mana, jadi menanyakan tempat. Tempatnya sudah disebut, dan kamu perlu tahu batas waktu."
+      }
+    ],
+    "evidence": "Naskah menyebut 教室 dan 田中さん, tetapi tidak menyebut waktu pengumpulan. Karena itu yang tepat adalah いつまでですか.",
+    "tags": [
+      "mendengar",
+      "sekolah",
+      "kursus"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "yamada",
+        "reading": "きょうのしゅくだいはさくぶんです。きょうしつでたなかさんにだしてください。",
+        "script": "{今日|きょう}の{宿題|しゅくだい}は{作文|さくぶん}です。{教室|きょうしつ}で{田中|たなか}さんに{出|だ}してください。",
+        "audioSrc": "/media/n5/n5-lisi-203.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-lisi-204",
+    "exam": "n5",
+    "type": "listening_situation",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 315,
+    "prompt": "{駅|えき}でかばんをなくしました。{女|おんな}の{人|ひと}がかばんについて{話|はな}しています。かばんの{場所|ばしょ}を{知|し}りたいとき、{何|なん}と{言|い}いますか。",
+    "choices": [
+      {
+        "text": "かばんはいくらですか。"
+      },
+      {
+        "text": "かばんはだれですか。"
+      },
+      {
+        "text": "かばんはどこですか。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Anda kehilangan tas di stasiun. Seorang perempuan sedang berbicara tentang tas. Saat ingin tahu tempat tas, apa yang Anda katakan?",
+    "explanation": "Kamu ingin tahu lokasi tas, jadi どこですか yang tepat. Naskah menyebut orang yang melihat dan harga tas, tetapi belum menyebut tempatnya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "いくらですか berarti berapa harganya, jadi menanyakan harga. Kamu ingin tahu lokasi, bukan harga tas."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "だれですか berarti siapa, jadi menanyakan orang. Tas bukan orang, dan kamu sedang mencari tempatnya."
+      }
+    ],
+    "evidence": "Naskah menyebut 田中さん dan 高い, tetapi tidak menyebut tempat. Karena itu pertanyaan yang tepat adalah どこですか.",
+    "tags": [
+      "mendengar",
+      "barang",
+      "hilang"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "sato",
+        "reading": "あなたのくろいかばんですね。たなかさんがみました。たかいかばんですね。",
+        "script": "あなたの{黒|くろ}いかばんですね。{田中|たなか}さんが{見|み}ました。{高|たか}いかばんですね。",
+        "audioSrc": "/media/n5/n5-lisi-204.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-lisi-205",
+    "exam": "n5",
+    "type": "listening_situation",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 316,
+    "prompt": "あなたは{家|いえ}で{電話|でんわ}を{取|と}ります。{女|おんな}の{人|ひと}が{話|はな}しています。{山田|やまだ}さんは{家|いえ}にいます。あなたは{何|なん}と{言|い}いますか。",
+    "choices": [
+      {
+        "text": "はい、{山田|やまだ}ですね。{少々|しょうしょう}お{待|ま}ちください。"
+      },
+      {
+        "text": "いいえ、{山田|やまだ}は{出|で}かけました。"
+      },
+      {
+        "text": "はい、{私|わたし}が{佐藤|さとう}です。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Anda mengangkat telepon di rumah. Seorang perempuan sedang berbicara. Yamada ada di rumah. Apa yang Anda katakan?",
+    "explanation": "Penelepon menyebut nama Sato dan mencari Yamada. Karena Yamada ada di rumah, kamu minta penelepon menunggu sebentar.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "いいえ、山田は出かけました artinya tidak, Yamada sudah keluar. Ini salah karena di situasi Yamada ada di rumah."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "はい、私が佐藤です artinya ya, saya Sato. Ini salah karena Sato adalah orang yang menelepon, bukan kamu."
+      }
+    ],
+    "evidence": "Penelepon menyebut 佐藤です lalu meminta 山田さん. Karena 山田さん ada di rumah, balasan yang pas adalah meminta menunggu.",
+    "tags": [
+      "telepon",
+      "menunggu"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "sato",
+        "reading": "もしもし、さとうです。やまださんをおねがいします。",
+        "script": "もしもし、{佐藤|さとう}です。{山田|やまだ}さんをお{願|ねが}いします。",
+        "audioSrc": "/media/n5/n5-lisi-205.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-lisi-206",
+    "exam": "n5",
+    "type": "listening_situation",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 317,
+    "prompt": "あなたは{先生|せんせい}の{家|いえ}に{行|い}きます。{男|おとこ}の{人|ひと}が{案内|あんない}します。あなたは{部屋|へや}に{入|はい}るとき、{何|なん}と{言|い}いますか。",
+    "choices": [
+      {
+        "text": "しつれいしました。"
+      },
+      {
+        "text": "いただきます。"
+      },
+      {
+        "text": "おじゃまします。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Anda pergi ke rumah guru. Seorang laki-laki mempersilakan. Apa yang Anda ucapkan saat masuk ke ruangan?",
+    "explanation": "Saat masuk ke ruangan atau rumah orang Jepang, ucapan yang pas adalah おじゃまします. Guru juga menyebut akan membawa teh, jadi いただきます terasa menggoda, tapi itu untuk sebelum makan atau minum.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "しつれいしました artinya permisi atau saya pamit. Ini dipakai saat keluar atau meninggalkan ruangan, bukan saat baru masuk."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "いただきます artinya saya akan makan atau minum. Ini dipakai sebelum makan atau minum, bukan saat masuk ruangan, meskipun tuan rumah menyebut teh."
+      }
+    ],
+    "evidence": "Tuan rumah mengucapkan どうぞ入ってください dan menyebut akan membawa teh. Ucapan saat masuk ruangan adalah おじゃまします.",
+    "tags": [
+      "budaya",
+      "ungkapan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "yamada",
+        "reading": "どうぞ、はいってください。いま、おちゃをもってきます。",
+        "script": "どうぞ、{入|はい}ってください。{今|いま}、お{茶|ちゃ}を{持|も}ってきます。",
+        "audioSrc": "/media/n5/n5-lisi-206.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-lisi-207",
+    "exam": "n5",
+    "type": "listening_situation",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 318,
+    "prompt": "あなたはレストランにいます。{男|おとこ}の{人|ひと}が{来|き}て、{注文|ちゅうもん}を{聞|き}きます。あなたはおすすめの{料理|りょうり}を{食|た}べたいです。{何|なん}と{言|い}いますか。",
+    "choices": [
+      {
+        "text": "すみません、{魚|さかな}の{料理|りょうり}をお{願|ねが}いします。"
+      },
+      {
+        "text": "すみません、お{会計|かいけい}をお{願|ねが}いします。"
+      },
+      {
+        "text": "すみません、{魚|さかな}は{食|た}べません。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Anda berada di restoran. Seorang laki-laki datang dan menanyakan pesanan. Anda ingin makan hidangan yang direkomendasikan. Apa yang Anda katakan?",
+    "explanation": "Pelayan menyebut hidangan ikan sebagai rekomendasi hari ini, jadi kamu memesan itu dengan お願いします.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "お会計をお願いします artinya minta bon atau minta bayar. Itu dipakai saat selesai makan, bukan saat mau memesan makanan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "魚は食べません artinya saya tidak makan ikan. Ini bertentangan karena kamu mau makan hidangan yang direkomendasikan, yaitu ikan."
+      }
+    ],
+    "evidence": "Pelayan menyebut 魚の料理 sebagai rekomendasi hari ini, jadi pesanan yang cocok adalah hidangan ikan.",
+    "tags": [
+      "restoran",
+      "memesan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "tanaka",
+        "reading": "すみません、ごちゅうもんはおきまりですか。きょうはさかなのりょうりがおすすめです。",
+        "script": "すみません、ご{注文|ちゅうもん}はお{決|き}まりですか。{今日|きょう}は{魚|さかな}の{料理|りょうり}がおすすめです。",
+        "audioSrc": "/media/n5/n5-lisi-207.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-lisi-208",
+    "exam": "n5",
+    "type": "listening_situation",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 319,
+    "prompt": "あなたはクリニックにいます。{女|おんな}の{人|ひと}が{聞|き}きます。あなたは{熱|ねつ}がありますが、{薬|くすり}はまだ{飲|の}んでいません。{何|なん}と{言|い}いますか。",
+    "choices": [
+      {
+        "text": "はい、{熱|ねつ}があります。{薬|くすり}はまだ{飲|の}んでいません。"
+      },
+      {
+        "text": "いいえ、{熱|ねつ}はありません。{薬|くすり}は{飲|の}みました。"
+      },
+      {
+        "text": "はい、{熱|ねつ}があります。{薬|くすり}も{飲|の}みました。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Anda berada di klinik. Seorang perempuan bertanya. Anda demam, tetapi belum minum obat. Apa yang Anda katakan?",
+    "explanation": "Perawat menanyakan apakah ada demam dan apakah sudah minum obat. Jawaban yang cocok adalah mengiyakan demam dan mengatakan obat belum diminum.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "いいえ、熱はありません。薬は飲みました artinya tidak demam dan sudah minum obat. Dua-duanya bertentangan dengan situasi."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "はい、熱があります。薬も飲みました artinya demam dan juga sudah minum obat. Bagian obatnya salah karena kamu belum minum obat."
+      }
+    ],
+    "evidence": "Perawat menanyakan 熱 dan 薬. Kamu demam dan belum minum obat, jadi jawabannya mengiyakan demam dan menyangkal sudah minum obat.",
+    "tags": [
+      "klinik",
+      "kesehatan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "sato",
+        "reading": "こんにちは。きょうはねつがありますか。くすりをのみましたか。",
+        "script": "こんにちは。{今日|きょう}は{熱|ねつ}がありますか。{薬|くすり}を{飲|の}みましたか。",
+        "audioSrc": "/media/n5/n5-lisi-208.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-lisp-201",
+    "exam": "n5",
+    "type": "listening_specific",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 320,
+    "prompt": "{女|おんな}の{人|ひと}はあした{何時|なんじ}に{学校|がっこう}へ{行|い}きますか。",
+    "choices": [
+      {
+        "text": "{七時半|しちじはん}"
+      },
+      {
+        "text": "{九時|くじ}"
+      },
+      {
+        "text": "{八時|はちじ}"
+      },
+      {
+        "text": "{七時|しちじ}"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Perempuan itu besok jam berapa pergi ke sekolah?",
+    "explanation": "Si perempuan bilang 八時に行きます, lalu menjelaskan bahwa ia belajar di perpustakaan sebelum kelas. Jadi waktu ia pergi ke sekolah adalah jam delapan. Jam sembilan hanya waktu kelas mulai, sedangkan jam tujuh dan tujuh setengah adalah waktu bangun dan keluar rumah.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Jam tujuh setengah adalah waktu ia keluar dari rumah, bukan waktu pergi ke sekolah. Kalimatnya 家を出るのは七時半です."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Jam sembilan adalah waktu kelas dimulai, bukan waktu ia berangkat ke sekolah. Kelasnya mulai 九時から."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Jam tujuh adalah waktu ia bangun tidur, bukan waktu pergi ke sekolah. Ia menyebut 七時に起きます."
+      }
+    ],
+    "evidence": "Kalimat 八時に行きます dan 図書館で勉強します terdengar jelas dalam percakapan.",
+    "tags": [
+      "sekolah",
+      "waktu",
+      "mendengar"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "ren",
+        "reading": "みさきさん、あしたのにほんごのクラスはなんじからですか。",
+        "script": "みさきさん、あしたの{日本語|にほんご}のクラスは{何時|なんじ}からですか。",
+        "audioSrc": "/media/n5/n5-lisp-201.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "くじからです。",
+        "script": "{九時|くじ}からです。",
+        "audioSrc": "/media/n5/n5-lisp-201.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "なんじにがっこうへいきますか。",
+        "script": "{何時|なんじ}に{学校|がっこう}へ{行|い}きますか。",
+        "audioSrc": "/media/n5/n5-lisp-201.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "はちじにいきます。としょかんでべんきょうします。",
+        "script": "{八時|はちじ}に{行|い}きます。{図書館|としょかん}で{勉強|べんきょう}します。",
+        "audioSrc": "/media/n5/n5-lisp-201.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "しちじにいえをでますか。",
+        "script": "{七時|しちじ}に{家|いえ}を{出|で}ますか。",
+        "audioSrc": "/media/n5/n5-lisp-201.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "いいえ、しちじにおきます。いえをでるのはしちじはんです。",
+        "script": "いいえ、{七時|しちじ}に{起|お}きます。{家|いえ}を{出|で}るのは{七時半|しちじはん}です。",
+        "audioSrc": "/media/n5/n5-lisp-201.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-lisp-202",
+    "exam": "n5",
+    "type": "listening_specific",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 321,
+    "prompt": "{男|おとこ}の{人|ひと}は{何|なに}を{飲|の}みますか。",
+    "choices": [
+      {
+        "text": "お{茶|ちゃ}"
+      },
+      {
+        "text": "コーヒー"
+      },
+      {
+        "text": "オレンジジュース"
+      },
+      {
+        "text": "ビール"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Apa yang diminum oleh laki-laki itu?",
+    "explanation": "Pegawai restoran menyebut daftar minuman lalu menawarkan コーヒーがおすすめですよ. Namun si laki-laki menjawab お茶にします, jadi minuman yang benar-benar dipilih adalah teh. Rekomendasi pegawai hanya pengecoh, bukan pilihan si laki-laki.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "コーヒー artinya kopi. Ini hanya rekomendasi pegawai, si laki-laki tidak mengambilnya karena ia bilang お茶にします."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "オレンジジュース artinya jus jeruk. Namanya cuma disebut sebagai salah satu pilihan minuman, tidak dipilih oleh si laki-laki."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "ビール artinya bir. Kata ini sama sekali tidak muncul dalam percakapan, jadi jelas bukan minumannya."
+      }
+    ],
+    "evidence": "お茶にします terdengar jelas setelah pegawai menyebut daftar minuman.",
+    "tags": [
+      "restoran",
+      "n5",
+      "minuman"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "ren",
+        "reading": "すみません、このていしょくはいくらですか。",
+        "script": "すみません、この{定食|ていしょく}はいくらですか。",
+        "audioSrc": "/media/n5/n5-lisp-202.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "はっぴゃくえんです。ドリンクがつきます。",
+        "script": "{八百円|はっぴゃくえん}です。ドリンクがつきます。",
+        "audioSrc": "/media/n5/n5-lisp-202.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "ドリンクはなにですか。",
+        "script": "ドリンクは{何|なに}ですか。",
+        "audioSrc": "/media/n5/n5-lisp-202.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "コーヒーとおちゃとオレンジジュースです。コーヒーがおすすめですよ。",
+        "script": "コーヒーとお{茶|ちゃ}とオレンジジュースです。コーヒーがおすすめですよ。",
+        "audioSrc": "/media/n5/n5-lisp-202.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "そうですか。でも、おちゃにします。あ、さかなははいっていますか。",
+        "script": "そうですか。でも、お{茶|ちゃ}にします。あ、{魚|さかな}は{入|はい}っていますか。",
+        "audioSrc": "/media/n5/n5-lisp-202.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "いいえ、さかなはありません。にくですよ。",
+        "script": "いいえ、{魚|さかな}はありません。{肉|にく}ですよ。",
+        "audioSrc": "/media/n5/n5-lisp-202.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "わかりました。じゃ、ていしょくをください。",
+        "script": "わかりました。じゃ、{定食|ていしょく}をください。",
+        "audioSrc": "/media/n5/n5-lisp-202.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-lisp-203",
+    "exam": "n5",
+    "type": "listening_specific",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 322,
+    "prompt": "{男|おとこ}の{人|ひと}は{日曜日|にちようび}にだれと{泳|およ}ぎますか。",
+    "choices": [
+      {
+        "text": "{友達|ともだち}"
+      },
+      {
+        "text": "{一人|ひとり}で"
+      },
+      {
+        "text": "{父|ちち}"
+      },
+      {
+        "text": "{兄|あに}"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Dengan siapa laki-laki itu berenang pada hari Minggu?",
+    "explanation": "Misaki bertanya apakah Ren berenang sendirian, dan Ren menjawab いいえ、父と泳ぎます. Jadi orang yang berenang bersama Ren adalah ayahnya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "友達 artinya teman. Ren hanya bertanya apakah Misaki main sepak bola dengan teman, sedangkan untuk berenang ia menyebut 父."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "一人で artinya sendirian. Justru Misaki yang menanyakan itu kepada Ren, dan Ren menjawab いいえ."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "兄 artinya kakak laki-laki. Itu kakaknya Misaki yang menemaninya main sepak bola, bukan teman berenang Ren."
+      }
+    ],
+    "evidence": "いいえ、父と泳ぎます terdengar jelas sebagai jawaban Ren.",
+    "tags": [
+      "olahraga",
+      "n5",
+      "informasi"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "misaki",
+        "reading": "れんさん、しゅうまつはなにをしますか。",
+        "script": "れんさん、{週末|しゅうまつ}は{何|なに}をしますか。",
+        "audioSrc": "/media/n5/n5-lisp-203.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "どようびはテニスをします。にちようびはプールでおよぎます。",
+        "script": "{土曜日|どようび}はテニスをします。{日曜日|にちようび}はプールで{泳|およ}ぎます。",
+        "audioSrc": "/media/n5/n5-lisp-203.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "いいですね。わたしはにちようびにサッカーをします。",
+        "script": "いいですね。{私|わたし}は{日曜日|にちようび}にサッカーをします。",
+        "audioSrc": "/media/n5/n5-lisp-203.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "サッカーですか。ともだちとしますか。",
+        "script": "サッカーですか。{友達|ともだち}としますか。",
+        "audioSrc": "/media/n5/n5-lisp-203.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "いいえ、あにとします。れんさんはにちようび、ひとりでおよぎますか。",
+        "script": "いいえ、{兄|あに}とします。れんさんは{日曜日|にちようび}、{一人|ひとり}で{泳|およ}ぎますか。",
+        "audioSrc": "/media/n5/n5-lisp-203.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "いいえ、ちちとおよぎます。ごぜんはやきゅうのしあいをみます。",
+        "script": "いいえ、{父|ちち}と{泳|およ}ぎます。{午前|ごぜん}は{野球|やきゅう}の{試合|しあい}を{見|み}ます。",
+        "audioSrc": "/media/n5/n5-lisp-203.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-lisp-204",
+    "exam": "n5",
+    "type": "listening_specific",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 323,
+    "prompt": "{女|おんな}の{人|ひと}のかばんは{何色|なにいろ}ですか。",
+    "choices": [
+      {
+        "text": "{黒|くろ}いかばん"
+      },
+      {
+        "text": "{白|しろ}いかばん"
+      },
+      {
+        "text": "{赤|あか}いかばん"
+      },
+      {
+        "text": "{青|あお}いかばん"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Tas perempuan itu warnanya apa?",
+    "explanation": "Petugas menyebut ada tiga tas di loket, yaitu tas merah, tas putih, dan tas biru. Perempuan itu lalu menjawab いいえ、わたしのかばんは黒いです, jadi tasnya sendiri berwarna hitam. Tiga warna yang disebut petugas itu hanya tas orang lain yang kebetulan ada di loket.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Tas putih juga cuma tas lain yang ada di loket. Perempuan itu tidak mengakuinya dan bilang tasnya hitam."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Tas merah adalah salah satu tas yang disebut petugas di loket, bukan milik perempuan itu. Ia sendiri menegaskan tasnya hitam."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Tas biru pun disebut petugas sebagai tas yang ada di loket, bukan tas si perempuan. Jawaban yang benar tetap hitam."
+      }
+    ],
+    "evidence": "Kalimat いいえ、わたしのかばんは黒いです diucapkan jelas oleh perempuan itu di akhir percakapan.",
+    "tags": [
+      "barang-hilang",
+      "warna",
+      "n5"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "misaki",
+        "reading": "すみません、かばんを なくしました。",
+        "script": "すみません、かばんを なくしました。",
+        "audioSrc": "/media/n5/n5-lisp-204.mp3"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "どこで なくしましたか。",
+        "script": "どこで なくしましたか。",
+        "audioSrc": "/media/n5/n5-lisp-204.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "でんしゃの なかで なくしました。",
+        "script": "{電車|でんしゃ}の {中|なか}で なくしました。",
+        "audioSrc": "/media/n5/n5-lisp-204.mp3"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "かばんの なかに なにが ありますか。",
+        "script": "かばんの {中|なか}に {何|なに}が ありますか。",
+        "audioSrc": "/media/n5/n5-lisp-204.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "さいふと かぎが あります。",
+        "script": "{財布|さいふ}と {鍵|かぎ}が あります。",
+        "audioSrc": "/media/n5/n5-lisp-204.mp3"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "わかりました。いま、あかいかばんと しろいかばんと あおいかばんが ありますが。",
+        "script": "わかりました。{今|いま}、{赤|あか}いかばんと {白|しろ}いかばんと {青|あお}いかばんが ありますが。",
+        "audioSrc": "/media/n5/n5-lisp-204.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "いいえ、わたしのかばんは くろいです。",
+        "script": "いいえ、わたしのかばんは {黒|くろ}いです。",
+        "audioSrc": "/media/n5/n5-lisp-204.mp3"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "そうですか。ちょっと まってください。",
+        "script": "そうですか。ちょっと {待|ま}ってください。",
+        "audioSrc": "/media/n5/n5-lisp-204.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-lisp-205",
+    "exam": "n5",
+    "type": "listening_specific",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 324,
+    "prompt": "{女|おんな}の{人|ひと}は{何|なに}を{買|か}いますか。",
+    "choices": [
+      {
+        "text": "{青|あお}いかばん"
+      },
+      {
+        "text": "{黒|くろ}いぼうし"
+      },
+      {
+        "text": "{青|あお}いシャツ"
+      },
+      {
+        "text": "{白|しろ}いシャツ"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Barang apa yang dibeli perempuan itu?",
+    "explanation": "Aoi akhirnya bilang 青いシャツを買います. Sebelum itu dia menolak kemeja putih, topi hitam, dan tas biru, jadi jawabannya kemeja biru.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini berarti tas biru. Aoi sempat bilang tas itu bagus, tetapi ayahnya sudah punya banyak tas, jadi tas itu tidak dibeli."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini berarti topi hitam. Aoi sempat bertanya tentang topi itu, tetapi Ren mengingatkan ayahnya tidak memakai topi, jadi topi itu tidak dibeli."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini berarti kemeja putih. Ren memang menyebutnya lebih murah, tetapi Aoi bilang ayahnya tidak begitu suka kemeja putih, jadi bukan ini yang dibeli."
+      }
+    ],
+    "evidence": "この青いシャツを買います terdengar jelas di akhir percakapan.",
+    "tags": [
+      "belanja",
+      "mendengar",
+      "n5"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "aoi",
+        "reading": "れんさん、このみせはやすいですね。",
+        "script": "れんさん、この{店|みせ}はやすいですね。",
+        "audioSrc": "/media/n5/n5-lisp-205.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "そうですね。あおいさんはなにをかいますか。",
+        "script": "そうですね。あおいさんは{何|なに}を{買|か}いますか。",
+        "audioSrc": "/media/n5/n5-lisp-205.mp3"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "ちちのたんじょうびになにかかいます。このあおいシャツはどうですか。",
+        "script": "{父|ちち}の{誕生日|たんじょうび}に{何|なに}か{買|か}います。この{青|あお}いシャツはどうですか。",
+        "audioSrc": "/media/n5/n5-lisp-205.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "いいですね。でも、すこしたかいですよ。あのしろいシャツはやすいです。",
+        "script": "いいですね。でも、{少|すこ}し{高|たか}いですよ。あの{白|しろ}いシャツはやすいです。",
+        "audioSrc": "/media/n5/n5-lisp-205.mp3"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "そうですね。でも、ちちはしろいシャツがあまりすきじゃないです。あのくろいぼうしはいいですか。",
+        "script": "そうですね。でも、{父|ちち}は{白|しろ}いシャツがあまりすきじゃないです。あの{黒|くろ}いぼうしはいいですか。",
+        "audioSrc": "/media/n5/n5-lisp-205.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "ぼうしもいいですが、おとうさんはぼうしをつかいますか。",
+        "script": "ぼうしもいいですが、お{父|とう}さんはぼうしを{使|つか}いますか。",
+        "audioSrc": "/media/n5/n5-lisp-205.mp3"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "いいえ、つかいません。あ、このあおいかばんもいいですね。でも、ちちはかばんをたくさんもっています。じゃ、このあおいシャツをかいます。さんぜんえんですね。",
+        "script": "いいえ、{使|つか}いません。あ、この{青|あお}いかばんもいいですね。でも、{父|ちち}はかばんをたくさん{持|も}っています。じゃ、この{青|あお}いシャツを{買|か}います。{三千円|さんぜんえん}ですね。",
+        "audioSrc": "/media/n5/n5-lisp-205.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "いいプレゼントですね。",
+        "script": "いいプレゼントですね。",
+        "audioSrc": "/media/n5/n5-lisp-205.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-lisp-206",
+    "exam": "n5",
+    "type": "listening_specific",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 325,
+    "prompt": "{男|おとこ}の{人|ひと}は{日曜日|にちようび}に{何|なに}をしますか。",
+    "choices": [
+      {
+        "text": "{学校|がっこう}で{花|はな}を{植|う}えます"
+      },
+      {
+        "text": "{公園|こうえん}でごみを{拾|ひろ}います"
+      },
+      {
+        "text": "{川|かわ}でごみを{拾|ひろ}います"
+      },
+      {
+        "text": "{海|うみ}でごみを{拾|ひろ}います"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Apa yang dilakukan laki-laki itu pada hari Minggu?",
+    "explanation": "Laki-laki itu bilang akan memungut sampah di taman pada hari Minggu. Sungai ditunda ke minggu depan, sedangkan menanam bunga dilakukan bulan depan. Jadi jawabannya taman dan memungut sampah.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini berarti menanam bunga di sekolah. Salah karena ia bilang menanam bunga dilakukan bulan depan, bukan hari Minggu."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti memungut sampah di sungai. Salah karena ia bilang sungai dikerjakan minggu depan, bukan hari Minggu."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini berarti memungut sampah di laut. Salah karena laut tidak disebut dalam percakapan dan ia jelas menyebut taman."
+      }
+    ],
+    "evidence": "「公園でごみを拾います」と「日曜日は公園だけです」が聞こえます。",
+    "tags": [
+      "lingkungan",
+      "mendengar",
+      "informasi"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "misaki",
+        "reading": "れんさん、にちようびになにをしますか。",
+        "script": "れんさん、{日曜日|にちようび}に{何|なに}をしますか。",
+        "audioSrc": "/media/n5/n5-lisp-206.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "かんきょうのために、こうえんでごみをひろいます。",
+        "script": "{環境|かんきょう}のために、{公園|こうえん}でごみを{拾|ひろ}います。",
+        "audioSrc": "/media/n5/n5-lisp-206.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "かわでもごみをひろいますか。",
+        "script": "{川|かわ}でもごみを{拾|ひろ}いますか。",
+        "audioSrc": "/media/n5/n5-lisp-206.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "いいえ、かわはらいしゅうです。にちようびはこうえんだけです。",
+        "script": "いいえ、{川|かわ}は{来週|らいしゅう}です。{日曜日|にちようび}は{公園|こうえん}だけです。",
+        "audioSrc": "/media/n5/n5-lisp-206.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "がっこうではなをうえるのではありませんか。",
+        "script": "{学校|がっこう}で{花|はな}を{植|う}えるのではありませんか。",
+        "audioSrc": "/media/n5/n5-lisp-206.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "いいえ、はなはらいげつです。にちようびはあさくじからこうえんでごみをひろいます。",
+        "script": "いいえ、{花|はな}は{来月|らいげつ}です。{日曜日|にちようび}は{朝|あさ}{九時|くじ}から{公園|こうえん}でごみを{拾|ひろ}います。",
+        "audioSrc": "/media/n5/n5-lisp-206.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "そうですか。いっしょにいきましょうか。",
+        "script": "そうですか。いっしょに{行|い}きましょうか。",
+        "audioSrc": "/media/n5/n5-lisp-206.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "はい、いっしょにいきましょう。",
+        "script": "はい、いっしょに{行|い}きましょう。",
+        "audioSrc": "/media/n5/n5-lisp-206.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-lisp-207",
+    "exam": "n5",
+    "type": "listening_specific",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 326,
+    "prompt": "{女|おんな}の{人|ひと}は{今週|こんしゅう}、{何曜日|なんようび}に{何|なん}のごみを{出|だ}しますか。",
+    "choices": [
+      {
+        "text": "{金曜日|きんようび} / {燃|も}えないごみ"
+      },
+      {
+        "text": "{水曜日|すいようび} / {燃|も}えないごみ"
+      },
+      {
+        "text": "{土曜日|どようび} / プラスチック"
+      },
+      {
+        "text": "{月曜日|げつようび} / {燃|も}えるごみ"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Perempuan itu minggu ini membuang sampah apa pada hari apa?",
+    "explanation": "Di akhir percakapan Misaki mengatakan 今週の水曜日に燃えないごみを出します. Jadi jawabannya hari Rabu untuk sampah yang tidak bisa dibakar. Jadwal hari Jumat hanya berlaku untuk minggu depan, sedangkan hari Sabtu adalah jadwal plastik.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "金曜日 / 燃えないごみ artinya hari Jumat sampah yang tidak bisa dibakar. Hari Jumat itu jadwal untuk minggu depan, bukan minggu ini."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "土曜日 / プラスチック artinya hari Sabtu sampah plastik. Itu jadwal rutin, tetapi Misaki tidak menyebut akan membuang plastik."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "月曜日 / 燃えるごみ artinya hari Senin sampah yang bisa dibakar. Itu memang jadwal umum yang disebut Tanaka, tetapi Misaki tidak mengatakan akan membuangnya minggu ini."
+      }
+    ],
+    "evidence": "今週の水曜日に燃えないごみを出します terdengar jelas di akhir percakapan.",
+    "tags": [
+      "sampah",
+      "aturan",
+      "n5"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "misaki",
+        "reading": "すみません、このアパートのごみのきそくをおしえてください。",
+        "script": "すみません、このアパートのごみの{規則|きそく}を{教|おし}えてください。",
+        "audioSrc": "/media/n5/n5-lisp-207.mp3"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "はい。もえるごみはげつようびともくようびです。",
+        "script": "はい。{燃|も}えるごみは{月曜日|げつようび}と{木曜日|もくようび}です。",
+        "audioSrc": "/media/n5/n5-lisp-207.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "もえないごみはなんようびですか。",
+        "script": "{燃|も}えないごみは{何曜日|なんようび}ですか。",
+        "audioSrc": "/media/n5/n5-lisp-207.mp3"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "もえないごみはすいようびです。でも、らいしゅうはきんようびです。",
+        "script": "{燃|も}えないごみは{水曜日|すいようび}です。でも、{来週|らいしゅう}は{金曜日|きんようび}です。",
+        "audioSrc": "/media/n5/n5-lisp-207.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "あ、らいしゅうはきんようびですね。プラスチックはなんようびですか。",
+        "script": "あ、{来週|らいしゅう}は{金曜日|きんようび}ですね。プラスチックは{何曜日|なんようび}ですか。",
+        "audioSrc": "/media/n5/n5-lisp-207.mp3"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "プラスチックはまいしゅうどようびです。あさはちじまでにだしてください。",
+        "script": "プラスチックは{毎週|まいしゅう}{土曜日|どようび}です。{朝|あさ}{八時|はちじ}までに{出|だ}してください。",
+        "audioSrc": "/media/n5/n5-lisp-207.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "わかりました。こんしゅうのすいようびにもえないごみをだします。",
+        "script": "わかりました。{今週|こんしゅう}の{水曜日|すいようび}に{燃|も}えないごみを{出|だ}します。",
+        "audioSrc": "/media/n5/n5-lisp-207.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-lita-201",
+    "exam": "n5",
+    "type": "listening_task",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 327,
+    "prompt": "{男|おとこ}の{人|ひと}はこのあと、まず{何|なに}をしますか。",
+    "choices": [
+      {
+        "text": "{手袋|てぶくろ}を{用意|ようい}します。"
+      },
+      {
+        "text": "ポスターを{作|つく}ります。"
+      },
+      {
+        "text": "{紙|かみ}を{買|か}いに{行|い}きます。"
+      },
+      {
+        "text": "ゴミの{袋|ふくろ}を{買|か}います。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Apa yang pertama-tama akan dilakukan laki-laki setelah ini?",
+    "explanation": "Kata まだです menunjukkan poster belum dibuat, lalu perempuan meminta ポスターを作ってください, jadi laki-laki akan membuat poster. Kantong sampah sudah dibeli kemarin dan sarung tangan akan diurus perempuan sendiri.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "手袋を用意します artinya menyiapkan sarung tangan, tapi itu yang akan dilakukan perempuan, bukan laki-laki."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "紙を買いに行きます artinya pergi membeli kertas, padahal kertasnya sudah ada di atas meja, jadi tidak perlu pergi membeli."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "ゴミの袋を買います artinya membeli kantong sampah, padahal di percakapan disebutkan きのう買いました, jadi kantongnya sudah dibeli kemarin."
+      }
+    ],
+    "evidence": "いいえ、まだです memastikan poster belum dibuat, dan ポスターを作ってください meminta laki-laki mengerjakannya.",
+    "tags": [
+      "mendengar",
+      "tindakan",
+      "lingkungan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "aoi",
+        "reading": "あしたのゴミひろいの じゅんびを しましょう。",
+        "script": "{明日|あした}のゴミ{拾|ひろ}いの じゅんびを しましょう。",
+        "audioSrc": "/media/n5/n5-lita-201.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "はい。ゴミのふくろは もうかいましたか。",
+        "script": "はい。ゴミの{袋|ふくろ}は もう{買|か}いましたか。",
+        "audioSrc": "/media/n5/n5-lita-201.mp3"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "はい、きのうかいました。ポスターは もうつくりましたか。",
+        "script": "はい、きのう{買|か}いました。ポスターは もう{作|つく}りましたか。",
+        "audioSrc": "/media/n5/n5-lita-201.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "いいえ、まだです。",
+        "script": "いいえ、まだです。",
+        "audioSrc": "/media/n5/n5-lita-201.mp3"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "じゃ、ポスターをつくってください。わたしはてぶくろをよういします。",
+        "script": "じゃ、ポスターを{作|つく}ってください。{私|わたし}は{手袋|てぶくろ}を{用意|ようい}します。",
+        "audioSrc": "/media/n5/n5-lita-201.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "わかりました。ポスターのかみは どこに ありますか。",
+        "script": "わかりました。ポスターの{紙|かみ}は どこに ありますか。",
+        "audioSrc": "/media/n5/n5-lita-201.mp3"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "あのつくえのうえに あります。",
+        "script": "あの{机|つくえ}の{上|うえ}に あります。",
+        "audioSrc": "/media/n5/n5-lita-201.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-lita-202",
+    "exam": "n5",
+    "type": "listening_task",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 328,
+    "prompt": "{男|おとこ}の{人|ひと}はこのあと、まず{何|なに}をしますか。",
+    "choices": [
+      {
+        "text": "すぐ{薬|くすり}を{飲|の}みます。"
+      },
+      {
+        "text": "おふろに{入|はい}ります。"
+      },
+      {
+        "text": "{薬局|やっきょく}へ{行|い}きます。"
+      },
+      {
+        "text": "{家|いえ}でご{飯|はん}を{食|た}べます。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Apa yang pertama-tama akan dilakukan laki-laki itu setelah ini?",
+    "explanation": "Kuncinya ada pada kata 先に dan jam tutup 五時まで. Perawat menyuruh laki-laki itu ke apotek lebih dulu karena apotek tutup jam lima, dan laki-laki itu menjawab すぐ行きます. Jadi makan di rumah dan minum obat baru dilakukan setelah dari apotek.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "すぐ薬を飲みます artinya langsung minum obat. Obatnya belum ada karena harus diambil di apotek, dan obat juga diminum setelah makan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "おふろに入ります artinya mandi atau masuk bak mandi. Percakapan ini sama sekali tidak menyinggung soal mandi."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "家でご飯を食べます artinya makan nasi di rumah. Laki-laki itu memang menyebut rencana ini, tapi perawat mengingatkan apotek tutup jam lima dan menyuruh pergi dulu, jadi makan bukan tindakan pertama."
+      }
+    ],
+    "evidence": "Perawat berkata 先に行ってください dan laki-laki menjawab すぐ行きます, jadi tindakan pertama adalah pergi ke apotek. Rencana makan di rumah ditunda karena apotek tutup jam lima.",
+    "tags": [
+      "mendengar",
+      "tindakan",
+      "klinik"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "sato",
+        "reading": "たなかさん、このかみをやっきょくにだしてください。",
+        "script": "{田中|たなか}さん、この{紙|かみ}を{薬局|やっきょく}に{出|だ}してください。",
+        "audioSrc": "/media/n5/n5-lita-202.mp3"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "はい。やっきょくはどこですか。",
+        "script": "はい。{薬局|やっきょく}はどこですか。",
+        "audioSrc": "/media/n5/n5-lita-202.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "びょういんのとなりです。くすりはごはんをたべてからのんでください。",
+        "script": "{病院|びょういん}のとなりです。{薬|くすり}はご{飯|はん}を{食|た}べてから{飲|の}んでください。",
+        "audioSrc": "/media/n5/n5-lita-202.mp3"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "わかりました。いま、くすりをのみますか。",
+        "script": "わかりました。{今|いま}、{薬|くすり}を{飲|の}みますか。",
+        "audioSrc": "/media/n5/n5-lita-202.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "いいえ、くすりはまだありません。まずやっきょくへいってください。",
+        "script": "いいえ、{薬|くすり}はまだありません。まず{薬局|やっきょく}へ{行|い}ってください。",
+        "audioSrc": "/media/n5/n5-lita-202.mp3"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "はい。いえでごはんをたべてからいきます。",
+        "script": "はい。{家|いえ}でご{飯|はん}を{食|た}べてから{行|い}きます。",
+        "audioSrc": "/media/n5/n5-lita-202.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "でも、やっきょくはごじまでです。さきにいってください。",
+        "script": "でも、{薬局|やっきょく}は{五時|ごじ}までです。{先|さき}に{行|い}ってください。",
+        "audioSrc": "/media/n5/n5-lita-202.mp3"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "わかりました。すぐいきます。",
+        "script": "わかりました。すぐ{行|い}きます。",
+        "audioSrc": "/media/n5/n5-lita-202.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-lita-203",
+    "exam": "n5",
+    "type": "listening_task",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 329,
+    "prompt": "{女|おんな}の{人|ひと}はこのあと、まず{何|なに}をしますか。",
+    "choices": [
+      {
+        "text": "{会議|かいぎ}の{写真|しゃしん}を{撮|と}ります。"
+      },
+      {
+        "text": "{写真|しゃしん}を{選|えら}びます。"
+      },
+      {
+        "text": "{紙|かみ}を{買|か}いに{行|い}きます。"
+      },
+      {
+        "text": "プリンターを{直|なお}します。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Apa yang pertama-tama dilakukan perempuan setelah ini?",
+    "explanation": "Dari ucapan じゃあ、私は写真を選びます, perempuan akan memilih foto lebih dulu. Kertas sudah ada, printer tidak rusak, dan foto rapat kemarin sudah ada, jadi pilihan lain tidak cocok.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "会議の写真を撮ります artinya memotret foto rapat, padahal foto rapat kemarin sudah ada dan tinggal dicetak."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "紙を買いに行きます artinya pergi membeli kertas, padahal laki-laki bilang kertas ada di situ."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "プリンターを直します artinya memperbaiki printer, padahal printer tidak rusak, hanya sedang memasang software."
+      }
+    ],
+    "evidence": "Ucapan じゃあ、私は写真を選びます memastikan perempuan akan memilih foto lebih dulu, sementara laki-laki baru akan memanggilnya setelah software selesai.",
+    "tags": [
+      "mendengar",
+      "tindakan",
+      "teknologi"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "sato",
+        "reading": "レンさん、このパソコンはつかえますか。",
+        "script": "レンさん、このパソコンは{使|つか}えますか。",
+        "audioSrc": "/media/n5/n5-lita-203.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "はい、つかえます。なにをしますか。",
+        "script": "はい、{使|つか}えます。{何|なに}をしますか。",
+        "audioSrc": "/media/n5/n5-lita-203.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "きのうのかいぎのしゃしんをプリントしたいです。でも、プリンターのかみがありません。",
+        "script": "{昨日|きのう}の{会議|かいぎ}の{写真|しゃしん}をプリントしたいです。でも、プリンターの{紙|かみ}がありません。",
+        "audioSrc": "/media/n5/n5-lita-203.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "かみはここにありますよ。でも、プリンターはいまつかえません。",
+        "script": "{紙|かみ}はここにありますよ。でも、プリンターは{今|いま}{使|つか}えません。",
+        "audioSrc": "/media/n5/n5-lita-203.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "えっ、こわれましたか。",
+        "script": "えっ、{壊|こわ}れましたか。",
+        "audioSrc": "/media/n5/n5-lita-203.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "いいえ。いまソフトをいれています。あとごふんでおわります。",
+        "script": "いいえ。{今|いま}ソフトを{入|い}れています。あと{五分|ごふん}で{終|お}わります。",
+        "audioSrc": "/media/n5/n5-lita-203.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "じゃあ、わたしはしゃしんをえらびます。",
+        "script": "じゃあ、{私|わたし}は{写真|しゃしん}を{選|えら}びます。",
+        "audioSrc": "/media/n5/n5-lita-203.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "はい。おわったら、よびます。",
+        "script": "はい。{終|お}わったら、{呼|よ}びます。",
+        "audioSrc": "/media/n5/n5-lita-203.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-lita-204",
+    "exam": "n5",
+    "type": "listening_task",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 330,
+    "prompt": "{男|おとこ}の{人|ひと}はこのあと、まず{何|なに}をしますか。",
+    "choices": [
+      {
+        "text": "トイレへ{行|い}きます。"
+      },
+      {
+        "text": "{水|みず}を{買|か}います。"
+      },
+      {
+        "text": "お{金|かね}を{払|はら}います。"
+      },
+      {
+        "text": "{店|みせ}の{人|ひと}にコップをもらいます。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Apa yang pertama-tama akan dilakukan laki-laki setelah ini?",
+    "explanation": "Kata まず dan それから di akhir percakapan menunjukkan urutan. Laki-laki bilang akan minta gelas ke pegawai dulu, baru minum air. Toilet dilakukan perempuan, dan urusan bayar baru nanti.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "トイレへ行きます artinya pergi ke toilet, tapi yang bilang mau ke toilet adalah perempuan, bukan laki-laki."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "水を買います artinya membeli air, padahal airnya sudah ada di sana dan laki-laki cuma butuh gelas."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "お金を払います artinya membayar, tapi perempuan bilang bayar nanti, dan laki-laki lebih dulu minta gelas."
+      }
+    ],
+    "evidence": "私は店の人にコップをもらいます。それから、水を飲みます memastikan gelas adalah tindakan pertama laki-laki. Toilet dan urusan bayar muncul sebagai pembicaraan sampingan.",
+    "tags": [
+      "mendengar",
+      "tindakan",
+      "restoran"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "misaki",
+        "reading": "このみせのカレーはおいしいですね。",
+        "script": "この{店|みせ}のカレーはおいしいですね。",
+        "audioSrc": "/media/n5/n5-lita-204.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "はい、とてもおいしいです。でも、みずがのみたいですね。",
+        "script": "はい、とてもおいしいです。でも、{水|みず}が{飲|の}みたいですね。",
+        "audioSrc": "/media/n5/n5-lita-204.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "みずはあそこにありますよ。でも、コップがありませんね。",
+        "script": "{水|みず}はあそこにありますよ。でも、コップがありませんね。",
+        "audioSrc": "/media/n5/n5-lita-204.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "じゃあ、みせのひとにコップをもらいましょうか。",
+        "script": "じゃあ、{店|みせ}の{人|ひと}にコップをもらいましょうか。",
+        "audioSrc": "/media/n5/n5-lita-204.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "おねがいします。わたしはトイレへいきます。おかねはあとではらいましょう。",
+        "script": "おねがいします。{私|わたし}はトイレへ{行|い}きます。お{金|かね}はあとで{払|はら}いましょう。",
+        "audioSrc": "/media/n5/n5-lita-204.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "わかりました。じゃあ、わたしがみせのひとにコップをもらいます。それから、みずをのみます。",
+        "script": "わかりました。じゃあ、{私|わたし}が{店|みせ}の{人|ひと}にコップをもらいます。それから、{水|みず}を{飲|の}みます。",
+        "audioSrc": "/media/n5/n5-lita-204.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-lita-205",
+    "exam": "n5",
+    "type": "listening_task",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 331,
+    "prompt": "{女|おんな}の{人|ひと}はこのあと、まず{何|なに}をしますか。",
+    "choices": [
+      {
+        "text": "お{茶|ちゃ}を{作|つく}ります。"
+      },
+      {
+        "text": "ジュースを{買|か}います。"
+      },
+      {
+        "text": "{看板|かんばん}を{書|か}きます。"
+      },
+      {
+        "text": "ポスターを{出|だ}します。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Apa yang pertama-tama akan dilakukan perempuan setelah ini?",
+    "explanation": "Kunci ada di kalimat terakhir perempuan, 私はお茶を作ります. Semua pekerjaan lain sudah jelas siapa yang mengerjakan, jadi yang tersisa untuk perempuan tinggal membuat teh.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "ジュースを買います artinya membeli jus, tapi itu tugas laki-laki karena dia sendiri bilang 私が買いに行きます."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "看板を書きます artinya menulis papan nama, padahal 山田さんが書いています bilang Pak Yamada yang sedang menulisnya."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "ポスターを出します artinya memasang poster, padahal 昨日全部出しました bilang posternya sudah dipasang semua kemarin."
+      }
+    ],
+    "evidence": "Kalimat 私はお茶を作ります di akhir percakapan menegaskan tugas perempuan, sementara jus diurus laki-laki dan papan nama diurus Yamada.",
+    "tags": [
+      "mendengar",
+      "tindakan",
+      "acara"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "misaki",
+        "reading": "あしたはまちのまつりですね。ポスターはもうだしましたか。",
+        "script": "{明日|あした}は{町|まち}の{祭|まつ}りですね。ポスターはもう{出|だ}しましたか。",
+        "audioSrc": "/media/n5/n5-lita-205.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "はい、きのうぜんぶだしました。いすはどうですか。",
+        "script": "はい、{昨日|きのう}{全部|ぜんぶ}{出|だ}しました。いすはどうですか。",
+        "audioSrc": "/media/n5/n5-lita-205.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "いすはいま、ちちがならべています。ジュースはまだかっていませんね。",
+        "script": "いすは{今|いま}、{父|ちち}が{並|なら}べています。ジュースはまだ{買|か}っていませんね。",
+        "audioSrc": "/media/n5/n5-lita-205.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "じゃ、わたしがかいにいきます。なんぼんですか。",
+        "script": "じゃ、{私|わたし}が{買|か}いに{行|い}きます。{何本|なんぼん}ですか。",
+        "audioSrc": "/media/n5/n5-lita-205.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "にじゅっぽんおねがいします。あ、かんばんはまだですか。",
+        "script": "{二十本|にじゅっぽん}おねがいします。あ、{看板|かんばん}はまだですか。",
+        "audioSrc": "/media/n5/n5-lita-205.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "かんばんはやまださんがかいています。わたしがあとでいりぐちにおきます。",
+        "script": "{看板|かんばん}は{山田|やまだ}さんが{書|か}いています。{私|わたし}が{後|あと}で{入口|いりぐち}に{置|お}きます。",
+        "audioSrc": "/media/n5/n5-lita-205.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "わかりました。じゃ、わたしはおちゃをつくります。",
+        "script": "わかりました。じゃ、{私|わたし}はお{茶|ちゃ}を{作|つく}ります。",
+        "audioSrc": "/media/n5/n5-lita-205.mp3"
+      }
+    ]
+  },
+  {
+    "id": "n5-lita-206",
+    "exam": "n5",
+    "type": "listening_task",
+    "timedSection": "listening",
+    "scoringSection": "listening",
+    "order": 332,
+    "prompt": "{男|おとこ}の{人|ひと}はこのあと、まず{何|なに}をしますか。",
+    "choices": [
+      {
+        "text": "{電話|でんわ}に{出|で}ます。"
+      },
+      {
+        "text": "{荷物|にもつ}を{運|はこ}びます。"
+      },
+      {
+        "text": "{店|みせ}の{前|まえ}をそうじします。"
+      },
+      {
+        "text": "おかしをならべます。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Apa yang pertama-tama akan dilakukan laki-laki setelah ini?",
+    "explanation": "Laki-laki diminta memindahkan 荷物 ke 倉庫 dan dia langsung menyanggupinya di akhir percakapan. Menyapu sudah dikerjakan perempuan, telepon juga akan diangkat perempuan, sedangkan menyusun kue baru dilakukan nanti berdua. Jadi tugas pertamanya jelas mengangkut barang.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "電話に出ます artinya mengangkat telepon, padahal あ、私が出ます berarti perempuan yang akan mengangkatnya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "店の前をそうじします artinya menyapu depan toko, padahal そうじは私がしました bilang perempuan sudah melakukannya, jadi bukan tugas laki-laki."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "おかしをならべます artinya menyusun kue, tapi itu diucapkan あとでいっしょに, jadi dikerjakan nanti berdua, bukan yang pertama."
+      }
+    ],
+    "evidence": "Kalimat この荷物を倉庫に運んでください dan jawaban はい。では、この荷物を運びます memastikan barang adalah tugas laki-laki. Sapu, telepon, dan kue semuanya sudah ada keterangan pengecoh.",
+    "tags": [
+      "mendengar",
+      "tindakan",
+      "pekerjaan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "sato",
+        "reading": "レンさん、アルバイトはきょうがはじめてですね。",
+        "script": "レンさん、アルバイトは{今日|きょう}が{初|はじ}めてですね。",
+        "audioSrc": "/media/n5/n5-lita-206.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "はい。よろしくおねがいします。",
+        "script": "はい。よろしくお{願|ねが}いします。",
+        "audioSrc": "/media/n5/n5-lita-206.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "みせのまえのそうじはもうしましたか。",
+        "script": "{店|みせ}の{前|まえ}のそうじはもうしましたか。",
+        "audioSrc": "/media/n5/n5-lita-206.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "いいえ、まだです。",
+        "script": "いいえ、まだです。",
+        "audioSrc": "/media/n5/n5-lita-206.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "そうじはわたしがしました。レンさんは、このにもつをそうこにはこんでください。",
+        "script": "そうじは{私|わたし}がしました。レンさんは、この{荷物|にもつ}を{倉庫|そうこ}に{運|はこ}んでください。",
+        "audioSrc": "/media/n5/n5-lita-206.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "わかりました。あ、でんわがなっていますね。",
+        "script": "わかりました。あ、{電話|でんわ}がなっていますね。",
+        "audioSrc": "/media/n5/n5-lita-206.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "あ、わたしがでます。おかしは、あとでいっしょにならべましょう。",
+        "script": "あ、{私|わたし}が{出|で}ます。おかしは、あとでいっしょにならべましょう。",
+        "audioSrc": "/media/n5/n5-lita-206.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "はい。では、このにもつをはこびます。",
+        "script": "はい。では、この{荷物|にもつ}を{運|はこ}びます。",
+        "audioSrc": "/media/n5/n5-lita-206.mp3"
+      }
+    ]
+  }
+]

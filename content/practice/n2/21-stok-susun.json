@@ -1,0 +1,126 @@
+[
+  {
+    "id": "n2-seor-201",
+    "exam": "n2",
+    "type": "sentence_ordering",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 345,
+    "prompt": "＿＿ ＿＿ ★ ＿＿。",
+    "choices": [
+      {
+        "text": "いけない"
+      },
+      {
+        "text": "確認してからでないと"
+      },
+      {
+        "text": "市が決めた曜日と場所を"
+      },
+      {
+        "text": "ゴミを出しては"
+      }
+    ],
+    "answerIndex": 3,
+    "starPosition": 3,
+    "correctOrder": [
+      2,
+      1,
+      3,
+      0
+    ],
+    "translation": "Kalau belum memastikan hari dan tempat yang ditentukan kota, sampah tidak boleh dikeluarkan.",
+    "explanation": "Kunci urutannya, 確認してからでないと adalah syarat yang harus mendahului klausa utama, dan larangan てはいけない menuntut bentuk ては tepat sebelum いけない. Karena bintang ada di posisi ketiga, ゴミを出しては berada di situ tepat sebelum いけない.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "いけない ada di posisi keempat, sedangkan ★ ada di posisi ketiga yang diisi ゴミを出しては."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "確認してからでないと ada di posisi kedua, sedangkan ★ ada di posisi ketiga yang diisi ゴミを出しては."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "市が決めた曜日と場所を ada di posisi pertama, sedangkan ★ ada di posisi ketiga yang diisi ゴミを出しては."
+      }
+    ],
+    "evidence": "市が決めた曜日と場所を確認してからでないと、ゴミを出してはいけない。★は三番目なので、ゴミを出してはを選ぶ。",
+    "tags": [
+      "susun-kalimat",
+      "sampah",
+      "larangan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n2-seor-202",
+    "exam": "n2",
+    "type": "sentence_ordering",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 346,
+    "prompt": "★ ＿＿ ＿＿ ＿＿。",
+    "choices": [
+      {
+        "text": "スマホの画面が消えて"
+      },
+      {
+        "text": "メッセージが届いたとたん"
+      },
+      {
+        "text": "内容が"
+      },
+      {
+        "text": "読めなくなった"
+      }
+    ],
+    "answerIndex": 1,
+    "starPosition": 1,
+    "correctOrder": [
+      1,
+      0,
+      2,
+      3
+    ],
+    "translation": "Begitu pesan masuk, layar ponsel langsung mati dan isinya tidak bisa dibaca lagi.",
+    "explanation": "Kunci urutannya, とたん menempel pada kata kerja bentuk lampau dan membuka klausa kejadian yang langsung menyusul. Karena bintang ada di posisi pertama, メッセージが届いたとたん yang memuat とたん itu berada di situ.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "スマホの画面が消えて ada di posisi kedua, sedangkan ★ ada di posisi pertama yang diisi メッセージが届いたとたん."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "内容が ada di posisi ketiga, sedangkan ★ ada di posisi pertama yang diisi メッセージが届いたとたん."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "読めなくなった ada di posisi keempat, sedangkan ★ ada di posisi pertama yang diisi メッセージが届いたとたん."
+      }
+    ],
+    "evidence": "メッセージが届いたとたん、スマホの画面が消えて、内容が読めなくなった。★は一番目なので、メッセージが届いたとたんを選ぶ。",
+    "tags": [
+      "susun-kalimat",
+      "pesan",
+      "とたん"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  }
+]

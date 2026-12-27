@@ -1,0 +1,2665 @@
+[
+  {
+    "id": "jft-lian-201",
+    "exam": "jft",
+    "type": "jft_listening_announcement",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-announcement",
+    "order": 385,
+    "prompt": "Menurut laki-laki itu, jam berapa pertandingan futsal dimulai?",
+    "choices": [
+      {
+        "text": "{午後一時|ごごいちじ}です。"
+      },
+      {
+        "text": "{午後四時|ごごよじ}です。"
+      },
+      {
+        "text": "{午後二時|ごごにじ}です。"
+      },
+      {
+        "text": "{午後三時|ごごさんじ}です。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Jam berapa pertandingan futsal dimulai menurut penjelasan laki-laki itu?",
+    "explanation": "Pertandingan futsal dimulai pukul 14.00. Pukul 13.00 adalah waktu pembukaan pendaftaran, pukul 15.00 jadwal latihan basket di gedung lain, dan pukul 16.00 justru waktu pertandingan futsal selesai.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "午後一時です berarti pukul 13.00, tetapi itu waktu mulai pendaftaran, bukan waktu pertandingan dimulai."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "午後四時です berarti pukul 16.00, tetapi itu waktu pertandingan futsal selesai, bukan waktu mulai."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "午後三時です berarti pukul 15.00, tetapi itu jadwal latihan basket di gedung lain."
+      }
+    ],
+    "evidence": "フットサルの大会は午後二時から始まり、午後四時に終わります secara jelas menyebut pertandingan futsal mulai pukul 14.00.",
+    "tags": [
+      "mendengar",
+      "pengumuman",
+      "olahraga"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "yamada",
+        "reading": "しみんたいいくかんをごりようのみなさまにおしらせします。きょうのごご、たいいくかんではフットサルのたいかいがあります。",
+        "script": "{市民|しみん}{体育館|たいいくかん}をご{利用|りよう}の{皆様|みなさま}にお{知|し}らせします。{今日|きょう}の{午後|ごご}、{体育館|たいいくかん}ではフットサルの{大会|たいかい}があります。",
+        "audioSrc": "/media/jft/jft-lian-201.mp3"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "フットサルのたいかいはごごにじからはじまり、ごごよじにおわります。うけつけはごごいちじからです。ごごさんじからはべつのたいいくかんでバスケットボールのれんしゅうがあります。",
+        "script": "フットサルの{大会|たいかい}は{午後|ごご}{二時|にじ}から{始|はじ}まり、{午後|ごご}{四時|よじ}に{終|お}わります。{受付|うけつけ}は{午後|ごご}{一時|いちじ}からです。{午後|ごご}{三時|さんじ}からは{別|べつ}の{体育館|たいいくかん}でバスケットボールの{練習|れんしゅう}があります。",
+        "audioSrc": "/media/jft/jft-lian-201.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lian-202",
+    "exam": "jft",
+    "type": "jft_listening_announcement",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-announcement",
+    "order": 386,
+    "prompt": "Menurut perempuan itu, di mana tas hitam yang hilang bisa diambil?",
+    "choices": [
+      {
+        "text": "{三階|さんかい}の{案内所|あんないじょ}です。"
+      },
+      {
+        "text": "{一階|いっかい}の{案内所|あんないじょ}です。"
+      },
+      {
+        "text": "{一階|いっかい}の{交番|こうばん}です。"
+      },
+      {
+        "text": "{二階|にかい}の{売|う}り{場|ば}です。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Di mana tas hitam yang ditemukan bisa diambil menurut penjelasan perempuan itu?",
+    "explanation": "Tas hitam disimpan di loket informasi lantai tiga. Lantai dua adalah tempat tas itu ditemukan, sedangkan pos polisi lantai satu dipakai untuk dompet putih.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "一階の案内所です berarti loket informasi lantai satu, tetapi loket informasi yang menyimpan tas ada di lantai tiga."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "一階の交番です berarti pos polisi lantai satu, tetapi yang dibawa ke sana dompet putih, bukan tas hitam."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "二階の売り場です berarti lantai dua area penjualan, tetapi itu tempat tas ditemukan, bukan tempat tas disimpan."
+      }
+    ],
+    "evidence": "このかばんは三階の案内所にあります memastikan tas hitam ada di loket informasi lantai tiga.",
+    "tags": [
+      "mendengar",
+      "pengumuman",
+      "barang-hilang"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "sato",
+        "reading": "おきゃくさまにおしらせします。さきほど、にかいのうりばでくろいかばんをみつけました。かばんのなかにはかぎとほんがはいっています。",
+        "script": "お{客様|きゃくさま}にお{知|し}らせします。{先|さき}ほど、{二階|にかい}の{売|う}り{場|ば}で{黒|くろ}いかばんを{見|み}つけました。かばんの{中|なか}には{鍵|かぎ}と{本|ほん}が{入|はい}っています。",
+        "audioSrc": "/media/jft/jft-lian-202.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "このかばんはさんかいのあんないじょにあります。ごごろくじまでにおこしください。しろいさいふはいっかいのこうばんにとどけました。",
+        "script": "このかばんは{三階|さんかい}の{案内所|あんないじょ}にあります。{午後六時|ごごろくじ}までにお{越|こ}しください。{白|しろ}い{財布|さいふ}は{一階|いっかい}の{交番|こうばん}に{届|とど}けました。",
+        "audioSrc": "/media/jft/jft-lian-202.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lian-203",
+    "exam": "jft",
+    "type": "jft_listening_announcement",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-announcement",
+    "order": 387,
+    "prompt": "Menurut perempuan itu, apa yang harus dibawa peserta kelas memasak?",
+    "choices": [
+      {
+        "text": "{材料|ざいりょう}です。"
+      },
+      {
+        "text": "{包丁|ほうちょう}です。"
+      },
+      {
+        "text": "タオルです。"
+      },
+      {
+        "text": "エプロンです。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Barang apa yang diminta perempuan itu untuk dibawa oleh peserta kelas memasak?",
+    "explanation": "Peserta cukup membawa satu handuk yang boleh kotor. Celemek tidak perlu, semua bahan dan alat sudah disiapkan di tempat, dan pisau tidak dipakai karena berbahaya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "材料です berarti bahan masakan, tetapi semua bahan sudah tersedia di tempat, jadi tidak usah dibawa."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "包丁です berarti pisau dapur, tetapi pengumuman bilang pisau tidak dipakai karena berbahaya."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "エプロンです berarti celemek, tetapi pengumuman justru bilang celemek tidak perlu dibawa."
+      }
+    ],
+    "evidence": "汚れてもいいタオルを一つだけお持ちください hanya meminta peserta membawa satu handuk.",
+    "tags": [
+      "mendengar",
+      "pengumuman",
+      "memasak"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "sato",
+        "reading": "おりょうりきょうしつにごさんかのみなさまにおしらせします。きょうはごごにじから、しみんセンターでカレーをつくります。",
+        "script": "お{料理|りょうり}{教室|きょうしつ}にご{参加|さんか}の{皆様|みなさま}にお{知|し}らせします。{今日|きょう}は{午後|ごご}{二時|にじ}から、{市民|しみん}センターでカレーを{作|つく}ります。",
+        "audioSrc": "/media/jft/jft-lian-203.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "ざいりょうとどうぐはぜんぶこちらにあります。エプロンはいりません。よごれてもいいタオルをひとつだけおもちください。ほうちょうはあぶないので、つかいません。",
+        "script": "{材料|ざいりょう}と{道具|どうぐ}は{全部|ぜんぶ}こちらにあります。エプロンは{要|い}りません。{汚|よご}れてもいいタオルを{一|ひと}つだけお{持|も}ちください。{包丁|ほうちょう}は{危|あぶ}ないので、{使|つか}いません。",
+        "audioSrc": "/media/jft/jft-lian-203.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lian-204",
+    "exam": "jft",
+    "type": "jft_listening_announcement",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-announcement",
+    "order": 388,
+    "prompt": "Menurut laki-laki itu, jam berapa acara memberi makan gajah dimulai?",
+    "choices": [
+      {
+        "text": "{午後三時|ごごさんじ}です。"
+      },
+      {
+        "text": "{午後二時|ごごにじ}です。"
+      },
+      {
+        "text": "{午後四時|ごごよじ}です。"
+      },
+      {
+        "text": "{午前九時|ごぜんくじ}です。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Jam berapa acara pemberian makan gajah dimulai menurut penjelasan laki-laki itu?",
+    "explanation": "Acara memberi makan gajah atau ゾウ berlangsung pukul 14.00. Pukul 09.00 adalah jam kebun binatang dibuka, pukul 15.00 jadwal panda yang hari ini dibatalkan karena hujan, dan pukul 16.00 jadwal jerapah.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "午後三時です berarti pukul 15.00, tetapi itu jadwal panda, dan hari ini dibatalkan karena hujan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "午後四時です berarti pukul 16.00, tetapi itu jadwal memberi makan jerapah, bukan gajah."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "午前九時です berarti pukul 09.00, tetapi itu jam kebun binatang mulai buka, bukan acara memberi makan gajah."
+      }
+    ],
+    "evidence": "ゾウのエサやりの時間は午後二時です menyebut waktu acara memberi makan gajah secara langsung.",
+    "tags": [
+      "mendengar",
+      "pengumuman",
+      "hewan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "yamada",
+        "reading": "どうぶつえんをごりようのみなさまにおしらせします。どうぶつえんはごぜんくじからあいています。きょうはごごから、どうぶつにエサをあげるイベントがあります。",
+        "script": "{動物園|どうぶつえん}をご{利用|りよう}の{皆様|みなさま}にお{知|し}らせします。{動物園|どうぶつえん}は{午前|ごぜん}{九時|くじ}から{開|あ}いています。{今日|きょう}は{午後|ごご}から、{動物|どうぶつ}にエサをあげるイベントがあります。",
+        "audioSrc": "/media/jft/jft-lian-204.mp3"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "ゾウのエサやりのじかんはごごにじです。パンダはごごさんじ、キリンはごごよじです。きょうはあめですので、パンダのイベントはちゅうしです。",
+        "script": "ゾウのエサやりの{時間|じかん}は{午後|ごご}{二時|にじ}です。パンダは{午後|ごご}{三時|さんじ}、キリンは{午後|ごご}{四時|よじ}です。{今日|きょう}は{雨|あめ}ですので、パンダのイベントは{中止|ちゅうし}です。",
+        "audioSrc": "/media/jft/jft-lian-204.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lian-205",
+    "exam": "jft",
+    "type": "jft_listening_announcement",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-announcement",
+    "order": 389,
+    "prompt": "Menurut perempuan itu, jam berapa kelas memasak dimulai?",
+    "choices": [
+      {
+        "text": "{午後五時|ごごごじ}です。"
+      },
+      {
+        "text": "{午後三時|ごごさんじ}です。"
+      },
+      {
+        "text": "{午後四時|ごごよじ}です。"
+      },
+      {
+        "text": "{午後二時|ごごにじ}です。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Jam berapa kelas memasak dimulai menurut perempuan itu?",
+    "explanation": "Kelas memasak dimulai pukul 14.00. Pukul 15.00 dipakai untuk kelas foto, pukul 16.00 untuk kelas keramik, dan pukul 17.00 tidak disebutkan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "午後五時です berarti pukul 17.00, tetapi tidak ada kelas memasak pada jam itu."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "午後三時です berarti pukul 15.00, tetapi itu jadwal kelas foto, bukan kelas memasak."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "午後四時です berarti pukul 16.00, tetapi itu jadwal kelas keramik."
+      }
+    ],
+    "evidence": "今日の料理教室は午後二時からです secara khusus menyebut kelas memasak mulai pukul 14.00.",
+    "tags": [
+      "mendengar",
+      "pengumuman",
+      "hobi"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "sato",
+        "reading": "しみんセンターをごりようのみなさまにおしらせします。きょうのりょうりきょうしつはごごにじからです。ばしょはにかいのわしつです。",
+        "script": "{市民|しみん}センターをご{利用|りよう}の{皆|みな}さまにお{知|し}らせします。{今日|きょう}の{料理|りょうり}{教室|きょうしつ}は{午後|ごご}{二時|にじ}からです。{場所|ばしょ}は{二階|にかい}の{和室|わしつ}です。",
+        "audioSrc": "/media/jft/jft-lian-205.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "しゃしんきょうしつはごごさんじからさんかいです。とうげいきょうしつはごごよじからいっかいです。うけつけはいっかいにあります。",
+        "script": "{写真|しゃしん}{教室|きょうしつ}は{午後|ごご}{三時|さんじ}から{三階|さんかい}です。{陶芸|とうげい}{教室|きょうしつ}は{午後|ごご}{四時|よじ}から{一階|いっかい}です。{受付|うけつけ}は{一階|いっかい}にあります。",
+        "audioSrc": "/media/jft/jft-lian-205.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lian-206",
+    "exam": "jft",
+    "type": "jft_listening_announcement",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-announcement",
+    "order": 390,
+    "prompt": "Menurut laki-laki itu, bus ke mana yang terlambat dua puluh menit?",
+    "choices": [
+      {
+        "text": "{空港|くうこう}{行|ゆ}きのバスです。"
+      },
+      {
+        "text": "{学校|がっこう}{行|ゆ}きのバスです。"
+      },
+      {
+        "text": "{駅|えき}{行|ゆ}きのバスです。"
+      },
+      {
+        "text": "{病院|びょういん}{行|ゆ}きのバスです。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Bus ke mana yang terlambat dua puluh menit menurut laki-laki itu?",
+    "explanation": "Bus ke rumah sakit terlambat 20 menit. Bus ke stasiun terlambat 10 menit, bus ke sekolah terlambat 5 menit, dan bus ke bandara tidak disebutkan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "空港行きのバスです berarti bus ke bandara, tetapi bus itu tidak disebutkan dalam pengumuman."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "学校行きのバスです berarti bus ke sekolah, tetapi bus itu terlambat 5 menit."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "駅行きのバスです berarti bus ke stasiun, tetapi bus itu terlambat 10 menit, bukan 20 menit."
+      }
+    ],
+    "evidence": "病院行きのバスは二十分遅れています secara khusus menyebut bus ke rumah sakit terlambat 20 menit.",
+    "tags": [
+      "mendengar",
+      "pengumuman",
+      "bus"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "yamada",
+        "reading": "ひがしバスをごりようのおきゃくさまにおしらせします。あめのため、えきゆきのバスはじゅっぷんおくれています。",
+        "script": "{東|ひがし}バスをご{利用|りよう}のお{客様|きゃくさま}にお{知|し}らせします。{雨|あめ}のため、{駅|えき}{行|ゆ}きのバスは{十分|じゅっぷん}{遅|おく}れています。",
+        "audioSrc": "/media/jft/jft-lian-206.mp3"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "びょういんゆきのバスはにじゅっぷんおくれています。がっこうゆきのバスはごふんおくれています。つぎのえきゆきはじゅうじじゅうごふんにきます。",
+        "script": "{病院|びょういん}{行|ゆ}きのバスは{二十分|にじゅっぷん}{遅|おく}れています。{学校|がっこう}{行|ゆ}きのバスは{五分|ごふん}{遅|おく}れています。{次|つぎ}の{駅|えき}{行|ゆ}きは{十時|じゅうじ}{十五分|じゅうごふん}に{来|き}ます。",
+        "audioSrc": "/media/jft/jft-lian-206.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lian-207",
+    "exam": "jft",
+    "type": "jft_listening_announcement",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-announcement",
+    "order": 391,
+    "prompt": "Menurut laki-laki itu, jam berapa rapat dimulai?",
+    "choices": [
+      {
+        "text": "{午後二時|ごごにじ}です。"
+      },
+      {
+        "text": "{午後五時|ごごごじ}です。"
+      },
+      {
+        "text": "{午後三時|ごごさんじ}です。"
+      },
+      {
+        "text": "{午後四時|ごごよじ}です。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Jam berapa rapat dimulai menurut laki-laki itu?",
+    "explanation": "Rapat dimulai pukul 16.00. Pukul 15.00 adalah batas persiapan materi, angka dua merujuk ke lantai dua, dan pukul 17.00 tidak disebutkan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "午後二時です berarti pukul 14.00, tetapi angka dua di pengumuman adalah lantai dua, bukan jam."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "午後五時です berarti pukul 17.00, tetapi tidak disebutkan dalam pengumuman."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "午後三時です berarti pukul 15.00, tetapi itu batas persiapan materi rapat."
+      }
+    ],
+    "evidence": "今日の会議は午後四時からです secara khusus menyebut rapat mulai pukul 16.00.",
+    "tags": [
+      "mendengar",
+      "pengumuman",
+      "pesan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "yamada",
+        "reading": "しゃいんのみなさんにおしらせします。たなかさんからでんわがありました。きょうのかいぎはごごよじからです。",
+        "script": "{社員|しゃいん}の{皆|みな}さんにお{知|し}らせします。{田中|たなか}さんから{電話|でんわ}がありました。{今日|きょう}の{会議|かいぎ}は{午後|ごご}{四時|よじ}からです。",
+        "audioSrc": "/media/jft/jft-lian-207.mp3"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "かいぎのばしょはにかいのかいぎしつです。しりょうはさんじまでにじゅんびしてください。",
+        "script": "{会議|かいぎ}の{場所|ばしょ}は{二階|にかい}の{会議室|かいぎしつ}です。{資料|しりょう}は{三時|さんじ}までに{準備|じゅんび}してください。",
+        "audioSrc": "/media/jft/jft-lian-207.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lian-208",
+    "exam": "jft",
+    "type": "jft_listening_announcement",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-announcement",
+    "order": 392,
+    "prompt": "Kapan perpustakaan tutup sepanjang hari menurut pengumuman laki-laki itu?",
+    "choices": [
+      {
+        "text": "{水曜日|すいようび}です。"
+      },
+      {
+        "text": "{火曜日|かようび}です。"
+      },
+      {
+        "text": "{金曜日|きんようび}です。"
+      },
+      {
+        "text": "{木曜日|もくようび}です。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Kapan perpustakaan tutup sepanjang hari menurut pengumuman pria?",
+    "explanation": "Perpustakaan tutup sepanjang hari pada Rabu karena pembaruan sistem. Selasa adalah batas pengembalian buku, sedangkan Kamis buka seperti biasa.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini berarti Selasa, tetapi Selasa adalah batas mengembalikan buku, bukan hari tutup."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti Jumat, tetapi Jumat tidak disebut dalam pengumuman."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini berarti Kamis, tetapi Kamis perpustakaan buka seperti biasa."
+      }
+    ],
+    "evidence": "来週の水曜日は、システム更新のため、終日休館いたします",
+    "tags": [
+      "mendengar",
+      "pengumuman",
+      "perpustakaan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "yamada",
+        "reading": "しりつとしょかんをごりようのみなさまにおしらせします。らいしゅうのすいようびは、システムこうしんのため、しゅうじつきゅうかんいたします。",
+        "script": "{市|し}{立|りつ}{図書館|としょかん}をご{利用|りよう}の{皆様|みなさま}にお{知|し}らせします。{来週|らいしゅう}の{水曜日|すいようび}は、システム{更新|こうしん}のため、{終日|しゅうじつ}{休館|きゅうかん}いたします。",
+        "audioSrc": "/media/jft/jft-lian-208.mp3"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "かようびまでにかりたほんをかえしてください。かえせないばあいは、げんかんのへんきゃくポストにいれてください。もくようびはつうじょうどおりごぜんくじからあいています。",
+        "script": "{火曜日|かようび}までに{借|か}りた{本|ほん}を{返|かえ}してください。{返|かえ}せない{場合|ばあい}は、{玄関|げんかん}の{返却|へんきゃく}ポストに{入|い}れてください。{木曜日|もくようび}は{通常|つうじょう}どおり{午前|ごぜん}{九時|くじ}から{開|あ}いています。",
+        "audioSrc": "/media/jft/jft-lian-208.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lian-209",
+    "exam": "jft",
+    "type": "jft_listening_announcement",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-announcement",
+    "order": 393,
+    "prompt": "Apa yang harus dilakukan dengan botol plastik menurut pengumuman perempuan itu?",
+    "choices": [
+      {
+        "text": "{洗|あら}わないで{毎週|まいしゅう}{金曜日|きんようび}に{出|だ}します。"
+      },
+      {
+        "text": "{洗|あら}ってキャップを{取|と}り、{透明|とうめい}の{袋|ふくろ}に{入|い}れます。"
+      },
+      {
+        "text": "キャップを{付|つ}けたまま{黒|くろ}い{袋|ふくろ}に{入|い}れます。"
+      },
+      {
+        "text": "{燃|も}えるごみと{一緒|いっしょ}に{水曜日|すいようび}に{出|だ}します。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Apa yang harus dilakukan dengan botol plastik menurut pengumuman wanita?",
+    "explanation": "Botol plastik harus dicuci, tutupnya dilepas, lalu dimasukkan ke kantong transparan. Sampah mudah terbakar tetap dijadwalkan Rabu dan Sabtu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini berarti tidak dicuci dan dibuang setiap Jumat, padahal botol plastik dicuci dan dijadwalkan setiap Senin."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti dimasukkan ke kantong hitam dengan tutup masih terpasang, padahal tutup harus dilepas dan kantongnya transparan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini berarti dibuang bersama sampah mudah terbakar pada hari Rabu, tetapi itu jadwal sampah mudah terbakar, bukan aturan botol plastik."
+      }
+    ],
+    "evidence": "ペットボトルは中を洗って、キャップを取ってから出してください。透明の袋に入れてください",
+    "tags": [
+      "mendengar",
+      "pengumuman",
+      "lingkungan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "sato",
+        "reading": "ちょうないのみなさまに、ごみのだしかたについておしらせします。らいげつから、ペットボトルはまいしゅうげつようびにだしてください。",
+        "script": "{町内|ちょうない}の{皆様|みなさま}に、ごみの{出|だ}し{方|かた}についてお{知|し}らせします。{来月|らいげつ}から、ペットボトルは{毎週|まいしゅう}{月曜日|げつようび}に{出|だ}してください。",
+        "audioSrc": "/media/jft/jft-lian-209.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "もえるごみはいままでどおりすいようびとどようびです。ペットボトルはなかをあらって、キャップをとってからだしてください。とうめいのふくろにいれてください。よごれているものはだせません。",
+        "script": "{燃|も}えるごみは{今|いま}までどおり{水曜日|すいようび}と{土曜日|どようび}です。ペットボトルは{中|なか}を{洗|あら}って、キャップを{取|と}ってから{出|だ}してください。{透明|とうめい}の{袋|ふくろ}に{入|い}れてください。{汚|よご}れているものは{出|だ}せません。",
+        "audioSrc": "/media/jft/jft-lian-209.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lian-210",
+    "exam": "jft",
+    "type": "jft_listening_announcement",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-announcement",
+    "order": 394,
+    "prompt": "Jam berapa kelas dimulai pada Jumat ini menurut pengumuman laki-laki itu?",
+    "choices": [
+      {
+        "text": "{午後|ごご}{一時半|いちじはん}です。"
+      },
+      {
+        "text": "{午後|ごご}{二時|にじ}です。"
+      },
+      {
+        "text": "{午前|ごぜん}{十一時半|じゅういちじはん}です。"
+      },
+      {
+        "text": "{午前|ごぜん}{十時|じゅうじ}です。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Jam berapa kelas dimulai pada Jumat ini menurut pengumuman pria?",
+    "explanation": "Kelas Jumat ini mulai pukul 13.30 karena guru ada rapat. Pukul 10.00 adalah jadwal pagi yang dibatalkan, bukan waktu mulai.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini berarti pukul 14.00, tetapi waktu itu tidak disebut."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti pukul 11.30, tetapi waktu itu tidak disebut."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini berarti pukul 10.00, tetapi kelas pagi itu justru tidak ada."
+      }
+    ],
+    "evidence": "授業は午後一時半から始まります",
+    "tags": [
+      "mendengar",
+      "pengumuman",
+      "kursus"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "yamada",
+        "reading": "にほんごきょうしつのがくせいのみなさんにおしらせします。こんしゅうのきんようびは、せんせいのかいぎがあるため、じゅぎょうはごごいちじはんからはじまります。",
+        "script": "{日本語|にほんご}{教室|きょうしつ}の{学生|がくせい}の{皆|みな}さんにお{知|し}らせします。{今週|こんしゅう}の{金曜日|きんようび}は、{先生|せんせい}の{会議|かいぎ}があるため、{授業|じゅぎょう}は{午後|ごご}{一時半|いちじはん}から{始|はじ}まります。",
+        "audioSrc": "/media/jft/jft-lian-210.mp3"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "ごぜんじゅうじのクラスはありません。きょうかしょとしゅくだいをわすれないでください。きょうしつはにかいのおおきいへやにかわります。",
+        "script": "{午前|ごぜん}{十時|じゅうじ}のクラスはありません。{教科書|きょうかしょ}と{宿題|しゅくだい}を{忘|わす}れないでください。{教室|きょうしつ}は{二階|にかい}の{大|おお}きい{部屋|へや}に{変|か}わります。",
+        "audioSrc": "/media/jft/jft-lian-210.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lida-201",
+    "exam": "jft",
+    "type": "jft_listening_daily",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-daily",
+    "order": 395,
+    "prompt": "Apa yang akan dilakukan laki-laki itu pada hari Rabu?",
+    "choices": [
+      {
+        "text": "{何|なに}もしません。"
+      },
+      {
+        "text": "プールで{泳|およ}ぎます。"
+      },
+      {
+        "text": "サッカーをします。"
+      },
+      {
+        "text": "{公園|こうえん}を{走|はし}ります。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Olahraga apa yang akan dilakukan laki-laki itu pada hari Rabu?",
+    "explanation": "Laki-laki itu akan lari di taman pada Rabu pagi. Kolam renang tutup minggu ini, sepak bola baru Sabtu sore, dan dia tetap berolahraga.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "何もしません berarti tidak melakukan apa-apa, tetapi ia berkata 水曜日の朝、公園を走ります."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "プールで泳ぎます berarti berenang di kolam, tetapi ia berkata プールが休みです, jadi kolamnya tutup minggu ini."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "サッカーをします berarti bermain sepak bola, tetapi itu dilakukan Sabtu sore, bukan Rabu."
+      }
+    ],
+    "evidence": "水曜日の朝、公園を走ります adalah jawaban langsung Ren saat Misaki bertanya 今週は何をしますか.",
+    "tags": [
+      "mendengar",
+      "harian",
+      "olahraga"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "misaki",
+        "reading": "レンさん、まいしゅう、なにのうんどうをしていますか。",
+        "script": "レンさん、{毎週|まいしゅう}、{何|なに}の{運動|うんどう}をしていますか。",
+        "audioSrc": "/media/jft/jft-lida-201.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "しゅうまつはプールでおよぎます。でも、こんしゅうはプールがやすみです。",
+        "script": "{週末|しゅうまつ}はプールで{泳|およ}ぎます。でも、{今週|こんしゅう}はプールが{休|やす}みです。",
+        "audioSrc": "/media/jft/jft-lida-201.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "じゃあ、こんしゅうはなにをしますか。",
+        "script": "じゃあ、{今週|こんしゅう}は{何|なに}をしますか。",
+        "audioSrc": "/media/jft/jft-lida-201.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "すいようびのあさ、こうえんをはしります。よるはしごとでじかんがありません。",
+        "script": "{水曜日|すいようび}の{朝|あさ}、{公園|こうえん}を{走|はし}ります。{夜|よる}は{仕事|しごと}で{時間|じかん}がありません。",
+        "audioSrc": "/media/jft/jft-lida-201.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "サッカーはしませんか。",
+        "script": "サッカーはしませんか。",
+        "audioSrc": "/media/jft/jft-lida-201.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "サッカーはどようびのごごにします。すいようびははしります。",
+        "script": "サッカーは{土曜日|どようび}の{午後|ごご}にします。{水曜日|すいようび}は{走|はし}ります。",
+        "audioSrc": "/media/jft/jft-lida-201.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lida-202",
+    "exam": "jft",
+    "type": "jft_listening_daily",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-daily",
+    "order": 396,
+    "prompt": "Jam berapa reservasi restoran itu dimulai?",
+    "choices": [
+      {
+        "text": "{七時|しちじ}からです。"
+      },
+      {
+        "text": "{九時|くじ}からです。"
+      },
+      {
+        "text": "{八時|はちじ}からです。"
+      },
+      {
+        "text": "{六時|ろくじ}からです。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Jam berapa restoran untuk acara penyambutan itu dipesan?",
+    "explanation": "Reservasi dimulai jam tujuh. Tanaka menyebut jam delapan lalu mengoreksinya, dan jam enam hanya pengecoh.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "九時からです berarti mulai jam sembilan, tetapi jam itu tidak disebut sama sekali."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "八時からです berarti mulai jam delapan, tetapi Tanaka berkata 八時ではありません."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "六時からです berarti mulai jam enam, tetapi Tanaka berkata 七時からです."
+      }
+    ],
+    "evidence": "七時からです adalah jawaban Tanaka saat Sato bertanya 何時からですか.",
+    "tags": [
+      "mendengar",
+      "harian",
+      "restoran"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "sato",
+        "reading": "タナカさん、きんようびのよる、かんげいかいのみせをよやくしましたか。",
+        "script": "タナカさん、{金曜日|きんようび}の{夜|よる}、{歓迎会|かんげいかい}の{店|みせ}を{予約|よやく}しましたか。",
+        "audioSrc": "/media/jft/jft-lida-202.mp3"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "はい、えきのちかくのわしょくのみせにしました。",
+        "script": "はい、{駅|えき}の{近|ちか}くの{和食|わしょく}の{店|みせ}にしました。",
+        "audioSrc": "/media/jft/jft-lida-202.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "なんじからですか。",
+        "script": "{何時|なんじ}からですか。",
+        "audioSrc": "/media/jft/jft-lida-202.mp3"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "しちじからです。はちじではありません。ろくにんでよやくしました。",
+        "script": "{七時|しちじ}からです。{八時|はちじ}ではありません。{六人|ろくにん}で{予約|よやく}しました。",
+        "audioSrc": "/media/jft/jft-lida-202.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "りょうりはどうしますか。",
+        "script": "{料理|りょうり}はどうしますか。",
+        "audioSrc": "/media/jft/jft-lida-202.mp3"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "のみほうだいのコースにしました。さかながやすいです。",
+        "script": "{飲|の}み{放題|ほうだい}のコースにしました。{魚|さかな}が{安|やす}いです。",
+        "audioSrc": "/media/jft/jft-lida-202.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "いいですね。わたしはにくがにがてですが、さかなのコースはだいじょうぶです。",
+        "script": "いいですね。{私|わたし}は{肉|にく}が{苦手|にがて}ですが、{魚|さかな}のコースは{大丈夫|だいじょうぶ}です。",
+        "audioSrc": "/media/jft/jft-lida-202.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lida-203",
+    "exam": "jft",
+    "type": "jft_listening_daily",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-daily",
+    "order": 397,
+    "prompt": "Apa yang diminta tetangga kepada perempuan itu?",
+    "choices": [
+      {
+        "text": "{朝|あさ}{九時|くじ}から{掃除機|そうじき}を{使|つか}ってください。"
+      },
+      {
+        "text": "{夜|よる}{十時|じゅうじ}に{洗濯|せんたく}をしないでください。"
+      },
+      {
+        "text": "{朝|あさ}{七時|しちじ}に{掃除機|そうじき}を{使|つか}わないでください。"
+      },
+      {
+        "text": "{赤|あか}ちゃんを{寝|ね}かせてください。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Apa permintaan tetangga kepada perempuan itu?",
+    "explanation": "Tetangga meminta Misaki tidak memakai penyedot debu pada pagi hari pukul tujuh karena bayinya sedang tidur. Misaki lalu mengusulkan agar penyedot debu dipakai mulai pukul sembilan. Ren sempat bertanya soal mencuci pukul sepuluh malam, tetapi Misaki bilang itu tidak masalah.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "朝九時から掃除機を使ってください berarti pakailah penyedot debu mulai pukul sembilan. Itu usulan Misaki, bukan permintaan tetangga."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "夜十時に洗濯をしないでください berarti jangan mencuci pada pukul sepuluh malam. Itu hanya kekhawatiran Ren, bukan permintaan tetangga."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "赤ちゃんを寝かせてください berarti tolong tidurkan bayinya. Tetangga tidak meminta itu, hanya menjelaskan bayinya sedang tidur."
+      }
+    ],
+    "evidence": "Tetangga berkata 朝の七時に掃除機を使わないでください dan 赤ちゃんが寝ていますから, lalu Misaki mengusulkan 朝は九時からにしましょう.",
+    "tags": [
+      "mendengar",
+      "kos",
+      "tetangga"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "misaki",
+        "reading": "レンさん、となりのへやのひとにはなしをききましたか。",
+        "script": "レンさん、{隣|となり}の{部屋|へや}の{人|ひと}に{話|はなし}を{聞|き}きましたか。",
+        "audioSrc": "/media/jft/jft-lida-203.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "いいえ。なにかいいましたか。",
+        "script": "いいえ。{何|なに}か{言|い}いましたか。",
+        "audioSrc": "/media/jft/jft-lida-203.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "あさのしちじにそうじきをつかわないでくださいといいました。あかちゃんがねていますから。",
+        "script": "{朝|あさ}の{七時|しちじ}に{掃除機|そうじき}を{使|つか}わないでくださいと{言|い}いました。{赤|あか}ちゃんが{寝|ね}ていますから。",
+        "audioSrc": "/media/jft/jft-lida-203.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "そうですか。わたしはよるのじゅうじにせんたくをしますが、だいじょうぶですか。",
+        "script": "そうですか。{私|わたし}は{夜|よる}の{十時|じゅうじ}に{洗濯|せんたく}をしますが、だいじょうぶですか。",
+        "audioSrc": "/media/jft/jft-lida-203.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "よるはだいじょうぶです。でも、あさはくじからにしましょう。",
+        "script": "{夜|よる}はだいじょうぶです。でも、{朝|あさ}は{九時|くじ}からにしましょう。",
+        "audioSrc": "/media/jft/jft-lida-203.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "わかりました。きょうはくじからそうじします。",
+        "script": "わかりました。{今日|きょう}は{九時|くじ}から{掃除|そうじ}します。",
+        "audioSrc": "/media/jft/jft-lida-203.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lida-204",
+    "exam": "jft",
+    "type": "jft_listening_daily",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-daily",
+    "order": 398,
+    "prompt": "Apa yang hanya diberikan perempuan itu kepada kucing pada hari Jumat?",
+    "choices": [
+      {
+        "text": "{水|みず}を{多|おお}くあげます。"
+      },
+      {
+        "text": "{餌|えさ}を{二回|にかい}あげます。"
+      },
+      {
+        "text": "{薬|くすり}をあげます。"
+      },
+      {
+        "text": "{犬|いぬ}の{世話|せわ}をします。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Apa yang hanya diberikan perempuan itu kepada kucing pada hari Jumat?",
+    "explanation": "Obat hanya diberikan pada hari Jumat. Makanan kucing diberikan sekali sehari, air diberikan banyak setiap hari, dan anjing dibawa ke rumah anak perempuannya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "水を多くあげます berarti memberi banyak air. Itu dilakukan setiap hari, bukan hanya hari Jumat."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "餌を二回あげます berarti memberi makan dua kali. Padahal kakek bilang 一回です, jadi sehari sekali."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "犬の世話をします berarti merawat anjing. Anjingnya pergi ke rumah anak perempuan kakek, jadi bukan Sato yang merawat."
+      }
+    ],
+    "evidence": "Kakek berkata 薬は金曜日だけです, jadi obat hanya diberikan pada hari Jumat.",
+    "tags": [
+      "mendengar",
+      "hewan",
+      "peliharaan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "sato",
+        "reading": "らいしゅうのげつようびからりょこうですか。",
+        "script": "{来週|らいしゅう}の{月曜日|げつようび}から{旅行|りょこう}ですか。",
+        "audioSrc": "/media/jft/jft-lida-204.mp3"
+      },
+      {
+        "speaker": "kakek",
+        "reading": "はい、にちようびまでいきます。ねこのミミをみてください。",
+        "script": "はい、{日曜日|にちようび}まで{行|い}きます。{猫|ねこ}のミミを{見|み}てください。",
+        "audioSrc": "/media/jft/jft-lida-204.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "はい。えさはいちにちににかいですか。",
+        "script": "はい。{餌|えさ}は{一日|いちにち}に{二回|にかい}ですか。",
+        "audioSrc": "/media/jft/jft-lida-204.mp3"
+      },
+      {
+        "speaker": "kakek",
+        "reading": "いいえ、いっかいです。みずはおおくください。くすりはきんようびだけです。",
+        "script": "いいえ、{一回|いっかい}です。{水|みず}は{多|おお}くください。{薬|くすり}は{金曜日|きんようび}だけです。",
+        "audioSrc": "/media/jft/jft-lida-204.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "わかりました。いぬはどうしますか。",
+        "script": "わかりました。{犬|いぬ}はどうしますか。",
+        "audioSrc": "/media/jft/jft-lida-204.mp3"
+      },
+      {
+        "speaker": "kakek",
+        "reading": "いぬはむすめのいえにいきます。",
+        "script": "{犬|いぬ}は{娘|むすめ}の{家|いえ}に{行|い}きます。",
+        "audioSrc": "/media/jft/jft-lida-204.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "では、げつようびからねこのせわをします。",
+        "script": "では、{月曜日|げつようび}から{猫|ねこ}の{世話|せわ}をします。",
+        "audioSrc": "/media/jft/jft-lida-204.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lida-205",
+    "exam": "jft",
+    "type": "jft_listening_daily",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-daily",
+    "order": 399,
+    "prompt": "Apa yang harus diserahkan perempuan itu paling lambat hari Jumat?",
+    "choices": [
+      {
+        "text": "{宿題|しゅくだい}を{出|だ}します。"
+      },
+      {
+        "text": "{先生|せんせい}に{質問|しつもん}をします。"
+      },
+      {
+        "text": "{漢字|かんじ}のテストを{受|う}けます。"
+      },
+      {
+        "text": "{教科書|きょうかしょ}を{買|か}います。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Apa yang harus diserahkan perempuan itu paling lambat hari Jumat?",
+    "explanation": "Pekerjaan rumah harus dikumpulkan paling lambat hari Jumat. Tes kanji baru minggu depan hari Rabu, buku teks tidak perlu dibeli, dan bertanya kepada guru boleh dilakukan hari Jumat tetapi itu bukan yang diserahkan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "先生に質問をします berarti bertanya kepada guru. Boleh datang hari Jumat untuk bertanya, tetapi itu bukan yang harus diserahkan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "漢字のテストを受けます berarti mengikuti tes kanji. Tesnya hari Rabu minggu depan, bukan hari Jumat."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "教科書を買います berarti membeli buku teks. Tidak ada yang menyuruh membeli buku teks."
+      }
+    ],
+    "evidence": "Guru berkata 宿題は教科書の二十ページです。金曜日までに出してください.",
+    "tags": [
+      "mendengar",
+      "sekolah",
+      "kursus"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "misaki",
+        "reading": "せんせい、きのうのじゅぎょうをやすみました。すみません。",
+        "script": "{先生|せんせい}、{昨日|きのう}の{授業|じゅぎょう}を{休|やす}みました。すみません。",
+        "audioSrc": "/media/jft/jft-lida-205.mp3"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "そうですか。しゅくだいはきょうかしょのにじゅうページです。きんようびまでにだしてください。",
+        "script": "そうですか。{宿題|しゅくだい}は{教科書|きょうかしょ}の{二十|にじゅう}ページです。{金曜日|きんようび}までに{出|だ}してください。",
+        "audioSrc": "/media/jft/jft-lida-205.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "はい。しけんはいつですか。",
+        "script": "はい。{試験|しけん}はいつですか。",
+        "audioSrc": "/media/jft/jft-lida-205.mp3"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "らいしゅうのすいようびです。かんじのテストです。",
+        "script": "{来週|らいしゅう}の{水曜日|すいようび}です。{漢字|かんじ}のテストです。",
+        "audioSrc": "/media/jft/jft-lida-205.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "かんじですか。きょうかしょのにじゅうページからさんじゅうページですか。",
+        "script": "{漢字|かんじ}ですか。{教科書|きょうかしょ}の{二十|にじゅう}ページから{三十|さんじゅう}ページですか。",
+        "audioSrc": "/media/jft/jft-lida-205.mp3"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "いいえ、にじゅうページからにじゅうごページです。きんようびにしつもんにきてもいいです。",
+        "script": "いいえ、{二十|にじゅう}ページから{二十五|にじゅうご}ページです。{金曜日|きんようび}に{質問|しつもん}に{来|き}てもいいです。",
+        "audioSrc": "/media/jft/jft-lida-205.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "わかりました。きんようびにきます。",
+        "script": "わかりました。{金曜日|きんようび}に{来|き}ます。",
+        "audioSrc": "/media/jft/jft-lida-205.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lida-206",
+    "exam": "jft",
+    "type": "jft_listening_daily",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-daily",
+    "order": 400,
+    "prompt": "Apa yang akan dilakukan perempuan itu besok?",
+    "choices": [
+      {
+        "text": "{透明|とうめい}の{袋|ふくろ}を{買|か}います。"
+      },
+      {
+        "text": "プラスチックのごみを{出|だ}します。"
+      },
+      {
+        "text": "{燃|も}えるごみを{出|だ}します。"
+      },
+      {
+        "text": "{金属|きんぞく}のごみを{出|だ}します。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Apa yang akan dilakukan perempuan itu besok?",
+    "explanation": "Besok hari Rabu, jadi Aoi akan membuang sampah plastik. Sampah yang bisa dibakar hari Senin dan Kamis, sampah logam hari Sabtu pertama, dan kantong transparan sudah dibeli kemarin.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "透明の袋を買います berarti membeli kantong transparan. Aoi sudah membelinya kemarin."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "燃えるごみを出します berarti membuang sampah yang bisa dibakar. Itu hari Senin dan Kamis, bukan hari Rabu."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "金属のごみを出します berarti membuang sampah logam. Itu hari Sabtu pertama setiap bulan."
+      }
+    ],
+    "evidence": "Tanaka berkata プラスチックは水曜日です, dan Aoi berkata 今日は火曜日ですね。明日プラスチックを出します.",
+    "tags": [
+      "mendengar",
+      "sampah",
+      "aturan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "aoi",
+        "reading": "タナカさん、このたてもののごみのきそくをおしえてください。",
+        "script": "タナカさん、この{建物|たてもの}のごみの{規則|きそく}を{教|おし}えてください。",
+        "audioSrc": "/media/jft/jft-lida-206.mp3"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "はい。もえるごみはげつようびともくようびです。",
+        "script": "はい。{燃|も}えるごみは{月曜日|げつようび}と{木曜日|もくようび}です。",
+        "audioSrc": "/media/jft/jft-lida-206.mp3"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "プラスチックは？",
+        "script": "プラスチックは？",
+        "audioSrc": "/media/jft/jft-lida-206.mp3"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "すいようびです。でも、ふくろはとうめいのふくろだけです。",
+        "script": "{水曜日|すいようび}です。でも、{袋|ふくろ}は{透明|とうめい}の{袋|ふくろ}だけです。",
+        "audioSrc": "/media/jft/jft-lida-206.mp3"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "きのう、とうめいのふくろをかいました。きんぞくはいつですか。",
+        "script": "{昨日|きのう}、{透明|とうめい}の{袋|ふくろ}を{買|か}いました。{金属|きんぞく}はいつですか。",
+        "audioSrc": "/media/jft/jft-lida-206.mp3"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "きんぞくはつきにいちど、だいいちどようびです。あさのはちじまでにだしてください。",
+        "script": "{金属|きんぞく}は{月|つき}に{一度|いちど}、{第一|だいいち}{土曜日|どようび}です。{朝|あさ}の{八時|はちじ}までに{出|だ}してください。",
+        "audioSrc": "/media/jft/jft-lida-206.mp3"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "わかりました。きょうはかようびですね。あしたプラスチックをだします。",
+        "script": "わかりました。{今日|きょう}は{火曜日|かようび}ですね。{明日|あした}プラスチックを{出|だ}します。",
+        "audioSrc": "/media/jft/jft-lida-206.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lida-207",
+    "exam": "jft",
+    "type": "jft_listening_daily",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-daily",
+    "order": 401,
+    "prompt": "Apa yang akan dilakukan perempuan itu lebih dahulu?",
+    "choices": [
+      {
+        "text": "{紙|かみ}を{取|と}ってきます。"
+      },
+      {
+        "text": "{会議|かいぎ}の{資料|しりょう}を{十部|じゅうぶ}{作|つく}ります。"
+      },
+      {
+        "text": "{会議室|かいぎしつ}を{予約|よやく}します。"
+      },
+      {
+        "text": "{資料|しりょう}を{印刷|いんさつ}します。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Apa yang akan dilakukan perempuan itu lebih dahulu?",
+    "explanation": "Perempuan itu diminta mengambil kertas lebih dahulu. Ia sempat berniat mencetak dokumen, tetapi Tanaka mengubah urutan karena kertas di mesin fotokopi sedikit. Jadi ia langsung pergi mengambil kertas.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "会議の資料を十部作ります berarti membuat sepuluh salinan dokumen rapat, tetapi Misaki hanya mencetak, bukan membuat, dan itu juga dilakukan nanti."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "会議室を予約します berarti memesan ruang rapat, tetapi Tanaka berkata 私がします, jadi itu tugas Tanaka."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "資料を印刷します berarti mencetak dokumen, tetapi Tanaka berkata 資料は後でいいです, jadi mencetak dilakukan nanti."
+      }
+    ],
+    "evidence": "Tanaka berkata 紙を取ってきてください dan Misaki menjawab はい、すぐ行きます, jadi ia mengambil kertas lebih dahulu.",
+    "tags": [
+      "mendengar",
+      "kantor",
+      "prioritas"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "tanaka",
+        "reading": "ミサキさん、あしたのかいぎのしりょう、もういんさつしましたか。",
+        "script": "ミサキさん、{明日|あした}の{会議|かいぎ}の{資料|しりょう}、もう{印刷|いんさつ}しましたか。",
+        "audioSrc": "/media/jft/jft-lida-207.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "いいえ、まだです。いまからいんさつします。なんぶですか。",
+        "script": "いいえ、まだです。{今|いま}から{印刷|いんさつ}します。{何部|なんぶ}ですか。",
+        "audioSrc": "/media/jft/jft-lida-207.mp3"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "じゅうぶおねがいします。それから、かいぎしつのよやくはわたしがします。",
+        "script": "{十部|じゅうぶ}お{願|ねが}いします。それから、{会議室|かいぎしつ}の{予約|よやく}は{私|わたし}がします。",
+        "audioSrc": "/media/jft/jft-lida-207.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "わかりました。しりょうはじゅうぶですね。コピーきのかみがすくないですが。",
+        "script": "わかりました。{資料|しりょう}は{十部|じゅうぶ}ですね。コピー{機|き}の{紙|かみ}が{少|すく}ないですが。",
+        "audioSrc": "/media/jft/jft-lida-207.mp3"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "じゃ、かみをとってきてください。しりょうはあとでいいです。",
+        "script": "じゃ、{紙|かみ}を{取|と}ってきてください。{資料|しりょう}は{後|あと}でいいです。",
+        "audioSrc": "/media/jft/jft-lida-207.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "はい、すぐいきます。",
+        "script": "はい、すぐ{行|い}きます。",
+        "audioSrc": "/media/jft/jft-lida-207.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lida-208",
+    "exam": "jft",
+    "type": "jft_listening_daily",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-daily",
+    "order": 402,
+    "prompt": "Apa yang akan dilakukan laki-laki itu?",
+    "choices": [
+      {
+        "text": "{卵|たまご}を{入|い}れます。"
+      },
+      {
+        "text": "{野菜|やさい}を{切|き}ります。"
+      },
+      {
+        "text": "{肉|にく}を{買|か}いに行きます。"
+      },
+      {
+        "text": "{米|こめ}を{洗|あら}います。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Apa yang akan dilakukan laki-laki itu?",
+    "explanation": "Laki-laki itu diminta mencuci beras. Mereka sudah sepakat memasak kari dengan telur, sayur dipotong oleh perempuan itu, dan daging tidak perlu dibeli. Jadi tugas pertamanya mencuci beras.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "卵を入れます berarti memasukkan telur, tetapi itu hanya rencana isi kari, bukan tugas yang diberikan kepada laki-laki itu."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "野菜を切ります berarti memotong sayur, tetapi Aoi berkata 私は野菜を切ります, jadi itu tugas Aoi."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "肉を買いに行きます berarti pergi membeli daging, tetapi mereka sepakat tidak perlu membeli daging."
+      }
+    ],
+    "evidence": "Aoi berkata 米を洗ってください dan laki-laki itu menjawab はい, jadi ia mencuci beras.",
+    "tags": [
+      "mendengar",
+      "memasak",
+      "tugas"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "ren",
+        "reading": "アオイさん、カレーをつくりましょうか。",
+        "script": "アオイさん、カレーを{作|つく}りましょうか。",
+        "audioSrc": "/media/jft/jft-lida-208.mp3"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "いいですね。でも、にくがありません。",
+        "script": "いいですね。でも、{肉|にく}がありません。",
+        "audioSrc": "/media/jft/jft-lida-208.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "れいぞうこにたまごとやさいがありますよ。",
+        "script": "{冷蔵庫|れいぞうこ}に{卵|たまご}と{野菜|やさい}がありますよ。",
+        "audioSrc": "/media/jft/jft-lida-208.mp3"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "じゃ、たまごをいれたカレーにしましょう。わたしはやさいをきります。",
+        "script": "じゃ、{卵|たまご}を{入|い}れたカレーにしましょう。{私|わたし}は{野菜|やさい}を{切|き}ります。",
+        "audioSrc": "/media/jft/jft-lida-208.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "わかりました。こめはたいてありますか。",
+        "script": "わかりました。{米|こめ}は{炊|た}いてありますか。",
+        "audioSrc": "/media/jft/jft-lida-208.mp3"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "いいえ、まだです。こめをあらってください。",
+        "script": "いいえ、まだです。{米|こめ}を{洗|あら}ってください。",
+        "audioSrc": "/media/jft/jft-lida-208.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "はい。にくはかわなくてもいいですか。",
+        "script": "はい。{肉|にく}は{買|か}わなくてもいいですか。",
+        "audioSrc": "/media/jft/jft-lida-208.mp3"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "ええ、だいじょうぶです。",
+        "script": "ええ、{大丈夫|だいじょうぶ}です。",
+        "audioSrc": "/media/jft/jft-lida-208.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lida-209",
+    "exam": "jft",
+    "type": "jft_listening_daily",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-daily",
+    "order": 403,
+    "prompt": "Apa yang akan dilakukan laki-laki itu?",
+    "choices": [
+      {
+        "text": "{手紙|てがみ}を{一週間|いっしゅうかん}で{書|か}きます。"
+      },
+      {
+        "text": "{切手|きって}を{二枚|にまい}{買|か}います。"
+      },
+      {
+        "text": "{書留|かきとめ}で{手紙|てがみ}を{送|おく}ります。"
+      },
+      {
+        "text": "{銀行|ぎんこう}でお{金|かね}を{借|か}ります。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Apa yang akan dilakukan laki-laki itu?",
+    "explanation": "Laki-laki tua itu memutuskan membeli dua lembar prangko. Ia memilih surat biasa, bukan surat tercatat, dan hanya bertanya lokasi bank tanpa berniat meminjam uang. Jadi yang ia lakukan adalah membeli prangko.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "手紙を一週間で書きます berarti menulis surat dalam satu minggu, tetapi 一週間 adalah perkiraan waktu pengiriman, bukan waktu menulis."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "書留で手紙を送ります berarti mengirim surat tercatat, tetapi ia memilih 普通でいいです, jadi bukan surat tercatat."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "銀行でお金を借ります berarti meminjam uang di bank, tetapi ia hanya bertanya 銀行はどこですか, tidak ada rencana meminjam."
+      }
+    ],
+    "evidence": "Kakek berkata 切手を二枚ください, jadi ia akan membeli dua lembar prangko.",
+    "tags": [
+      "mendengar",
+      "pos",
+      "belanja"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "kakek",
+        "reading": "すみません、かいがいにてがみをおくりたいです。",
+        "script": "すみません、{海外|かいがい}に{手紙|てがみ}を{送|おく}りたいです。",
+        "audioSrc": "/media/jft/jft-lida-209.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "はい。ふつうのてがみですか、かきとめですか。",
+        "script": "はい。{普通|ふつう}の{手紙|てがみ}ですか、{書留|かきとめ}ですか。",
+        "audioSrc": "/media/jft/jft-lida-209.mp3"
+      },
+      {
+        "speaker": "kakek",
+        "reading": "ふつうでいいです。なんにちかかりますか。",
+        "script": "{普通|ふつう}でいいです。{何日|なんにち}かかりますか。",
+        "audioSrc": "/media/jft/jft-lida-209.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "いっしゅうかんぐらいです。きってはひゃくごじゅうえんです。",
+        "script": "{一週間|いっしゅうかん}ぐらいです。{切手|きって}は{百五十円|ひゃくごじゅうえん}です。",
+        "audioSrc": "/media/jft/jft-lida-209.mp3"
+      },
+      {
+        "speaker": "kakek",
+        "reading": "じゃ、きってをにまいください。あと、ぎんこうはどこですか。",
+        "script": "じゃ、{切手|きって}を{二枚|にまい}ください。あと、{銀行|ぎんこう}はどこですか。",
+        "audioSrc": "/media/jft/jft-lida-209.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "ぎんこうはこのたてもののとなりです。",
+        "script": "{銀行|ぎんこう}はこの{建物|たてもの}の{隣|となり}です。",
+        "audioSrc": "/media/jft/jft-lida-209.mp3"
+      },
+      {
+        "speaker": "kakek",
+        "reading": "ありがとうございます。",
+        "script": "ありがとうございます。",
+        "audioSrc": "/media/jft/jft-lida-209.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lida-210",
+    "exam": "jft",
+    "type": "jft_listening_daily",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-daily",
+    "order": 404,
+    "prompt": "Apa yang harus dilakukan laki-laki itu setelah makan?",
+    "choices": [
+      {
+        "text": "{薬局|やっきょく}で{薬|くすり}を{買|か}います。"
+      },
+      {
+        "text": "{仕事|しごと}に{行|い}きます。"
+      },
+      {
+        "text": "{薬|くすり}を{飲|の}みます。"
+      },
+      {
+        "text": "すぐ{病院|びょういん}に{来|き}ます。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Apa yang harus dilakukan laki-laki itu setelah makan?",
+    "explanation": "Perawat mengatakan obat diminum setelah makan. Laki-laki itu juga diminta istirahat di rumah, dan baru kembali ke klinik jika besok masih demam. Obat diambil di apotek dengan resep, bukan setelah makan. Jadi setelah makan ia minum obat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "薬局で薬を買います berarti membeli obat di apotek, tetapi obat diambil dengan 処方箋 dan itu bukan kegiatan setelah makan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "仕事に行きます berarti pergi bekerja, tetapi perawat berkata 今日は家で休んでください, jadi ia harus istirahat."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "すぐ病院に来ます berarti langsung datang ke rumah sakit, tetapi ia hanya diminta kembali besok jika masih demam."
+      }
+    ],
+    "evidence": "Sato berkata 食後に飲んでください, jadi laki-laki itu harus minum obat setelah makan.",
+    "tags": [
+      "mendengar",
+      "klinik",
+      "obat"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "sato",
+        "reading": "レンさん、どうしましたか。",
+        "script": "レンさん、どうしましたか。",
+        "audioSrc": "/media/jft/jft-lida-210.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "きのうからあたまがいたいです。ねつもあります。",
+        "script": "{昨日|きのう}から{頭|あたま}が{痛|いた}いです。{熱|ねつ}もあります。",
+        "audioSrc": "/media/jft/jft-lida-210.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "ねつはさんじゅうはちどですね。くすりをだしますから、しょくごにのんでください。",
+        "script": "{熱|ねつ}は{三十八度|さんじゅうはちど}ですね。{薬|くすり}を{出|だ}しますから、{食後|しょくご}に{飲|の}んでください。",
+        "audioSrc": "/media/jft/jft-lida-210.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "はい。しごとはやすんだほうがいいですか。",
+        "script": "はい。{仕事|しごと}は{休|やす}んだほうがいいですか。",
+        "audioSrc": "/media/jft/jft-lida-210.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "きょうはいえでやすんでください。あしたもねつがあれば、またきてください。",
+        "script": "{今日|きょう}は{家|いえ}で{休|やす}んでください。{明日|あした}も{熱|ねつ}があれば、また{来|き}てください。",
+        "audioSrc": "/media/jft/jft-lida-210.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "わかりました。くすりはやっきょくでもらいますか。",
+        "script": "わかりました。{薬|くすり}は{薬局|やっきょく}でもらいますか。",
+        "audioSrc": "/media/jft/jft-lida-210.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "いいえ、このびょういんのとなりのやっきょくです。しょほうせんをもっていってください。",
+        "script": "いいえ、この{病院|びょういん}の{隣|となり}の{薬局|やっきょく}です。{処方箋|しょほうせん}を{持|も}って{行|い}ってください。",
+        "audioSrc": "/media/jft/jft-lida-210.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "はい、ありがとうございます。",
+        "script": "はい、ありがとうございます。",
+        "audioSrc": "/media/jft/jft-lida-210.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lipu-201",
+    "exam": "jft",
+    "type": "jft_listening_public",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-public",
+    "order": 405,
+    "prompt": "Apa yang akan dilakukan perempuan itu pada liburan minggu depan?",
+    "choices": [
+      {
+        "text": "{家族|かぞく}と{車|くるま}で{海|うみ}に{行|い}きます。"
+      },
+      {
+        "text": "{電車|でんしゃ}で{大阪|おおさか}の{両親|りょうしん}の{家|いえ}に{行|い}きます。"
+      },
+      {
+        "text": "{飛行機|ひこうき}で{北海道|ほっかいどう}に{行|い}きます。"
+      },
+      {
+        "text": "{会社|かいしゃ}で{働|はたら}きます。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Apa rencana wanita itu untuk liburan minggu depan?",
+    "explanation": "Wanita itu akhirnya memilih pergi ke rumah orang tuanya di Osaka naik kereta. Rencana ke Hokkaido batal karena tiket pesawat mahal, sedangkan pergi ke laut bersama keluarga adalah rencana Tanaka.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "家族と車で海に行きます berarti pergi ke laut naik mobil bersama keluarga, tetapi itu rencana Tanaka, bukan wanita itu."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "飛行機で北海道に行きます berarti pergi ke Hokkaido naik pesawat, tetapi wanita itu bilang tiket pesawat mahal jadi tidak pergi."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "会社で働きます berarti bekerja di kantor, tetapi tidak ada informasi tentang kerja saat libur."
+      }
+    ],
+    "evidence": "だから、大阪の両親の家に行きます。電車で行きます。 menyebut rencana akhir. 飛行機が高いです menjelaskan kenapa 北海道 tidak jadi.",
+    "tags": [
+      "mendengar",
+      "rencana-liburan",
+      "transportasi"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "aoi",
+        "reading": "たなかさん、らいしゅうのやすみはなにをしますか。",
+        "script": "{田中|たなか}さん、{来週|らいしゅう}の{休|やす}みは{何|なに}をしますか。",
+        "audioSrc": "/media/jft/jft-lipu-201.mp3"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "わたしはかぞくとくるまでうみにいきます。あおいさんはどうですか。",
+        "script": "{私|わたし}は{家族|かぞく}と{車|くるま}で{海|うみ}に{行|い}きます。{青井|あおい}さんはどうですか。",
+        "audioSrc": "/media/jft/jft-lipu-201.mp3"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "わたしはほっかいどうにいきたいですが、ひこうきがたかいです。",
+        "script": "{私|わたし}は{北海道|ほっかいどう}に{行|い}きたいですが、{飛行機|ひこうき}が{高|たか}いです。",
+        "audioSrc": "/media/jft/jft-lipu-201.mp3"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "しんかんせんはどうですか。",
+        "script": "{新幹線|しんかんせん}はどうですか。",
+        "audioSrc": "/media/jft/jft-lipu-201.mp3"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "しんかんせんもたかいです。だから、おおさかのりょうしんのいえにいきます。でんしゃでいきます。",
+        "script": "{新幹線|しんかんせん}も{高|たか}いです。だから、{大阪|おおさか}の{両親|りょうしん}の{家|いえ}に{行|い}きます。{電車|でんしゃ}で{行|い}きます。",
+        "audioSrc": "/media/jft/jft-lipu-201.mp3"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "いいですね。おみやげをかってきますか。",
+        "script": "いいですね。お{土産|みやげ}を{買|か}ってきますか。",
+        "audioSrc": "/media/jft/jft-lipu-201.mp3"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "はい、おおさかのたべものをかいます。",
+        "script": "はい、{大阪|おおさか}の{食|た}べ{物|もの}を{買|か}います。",
+        "audioSrc": "/media/jft/jft-lipu-201.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lipu-202",
+    "exam": "jft",
+    "type": "jft_listening_public",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-public",
+    "order": 406,
+    "prompt": "Apa pesan yang harus disampaikan perempuan itu kepada Tanaka?",
+    "choices": [
+      {
+        "text": "{明日|あした}は{銀行|ぎんこう}に{行|い}って、{資料|しりょう}を{買|か}います。"
+      },
+      {
+        "text": "{明日|あした}の{会議|かいぎ}は{金曜日|きんようび}で、{銀行|ぎんこう}に{行|い}きます。"
+      },
+      {
+        "text": "{明日|あした}の{会議|かいぎ}は{三時|さんじ}からで、{田中|たなか}さんに{電話|でんわ}をください。"
+      },
+      {
+        "text": "{明日|あした}の{会議|かいぎ}は{三時|さんじ}からで、{資料|しりょう}が{必要|ひつよう}です。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Pesan apa yang harus disampaikan wanita itu kepada Tanaka?",
+    "explanation": "Pesan yang benar adalah rapat besok jam tiga dan minta Tanaka menelepon Ren. Bahan rapat tidak diperlukan, dan urusan bank baru hari Jumat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "明日は銀行に行って、資料を買います berarti besok pergi ke bank lalu membeli bahan, tetapi Ren pergi ke bank hari Jumat dan tidak membeli bahan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "明日の会議は金曜日で、銀行に行きます berarti rapat besok hari Jumat dan pergi ke bank, tetapi rapatnya besok dan bank hari Jumat."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "明日の会議は三時からで、資料が必要です berarti rapat besok jam tiga dan bahan rapat diperlukan, tetapi Ren bilang 資料はいりません."
+      }
+    ],
+    "evidence": "田中さんに電話をくださいと伝えてください dan 明日の会議は三時からだと伝えてください menjadi isi pesan. 資料はいりません menolak pilihan bahan.",
+    "tags": [
+      "mendengar",
+      "telepon",
+      "pesan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "ren",
+        "reading": "もしもし、みさきさんですか。れんです。",
+        "script": "もしもし、{美咲|みさき}さんですか。{蓮|れん}です。",
+        "audioSrc": "/media/jft/jft-lipu-202.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "はい、みさきです。どうしましたか。",
+        "script": "はい、{美咲|みさき}です。どうしましたか。",
+        "audioSrc": "/media/jft/jft-lipu-202.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "たなかさんにあしたのかいぎはさんじからだとつたえてください。",
+        "script": "{田中|たなか}さんに{明日|あした}の{会議|かいぎ}は{三時|さんじ}からだと{伝|つた}えてください。",
+        "audioSrc": "/media/jft/jft-lipu-202.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "さんじですね。しりょうはひつようですか。",
+        "script": "{三時|さんじ}ですね。{資料|しりょう}は{必要|ひつよう}ですか。",
+        "audioSrc": "/media/jft/jft-lipu-202.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "いいえ、しりょうはいりません。でも、たなかさんにでんわをくださいとつたえてください。",
+        "script": "いいえ、{資料|しりょう}はいりません。でも、{田中|たなか}さんに{電話|でんわ}をくださいと{伝|つた}えてください。",
+        "audioSrc": "/media/jft/jft-lipu-202.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "わかりました。あ、あしたはぎんこうにいきますか。",
+        "script": "わかりました。あ、{明日|あした}は{銀行|ぎんこう}に{行|い}きますか。",
+        "audioSrc": "/media/jft/jft-lipu-202.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "いいえ、ぎんこうはきんようびにいきます。あしたはかいぎだけです。",
+        "script": "いいえ、{銀行|ぎんこう}は{金曜日|きんようび}に{行|い}きます。{明日|あした}は{会議|かいぎ}だけです。",
+        "audioSrc": "/media/jft/jft-lipu-202.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "わかりました。つたえます。",
+        "script": "わかりました。{伝|つた}えます。",
+        "audioSrc": "/media/jft/jft-lipu-202.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lipu-203",
+    "exam": "jft",
+    "type": "jft_listening_public",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-public",
+    "order": 407,
+    "prompt": "Apa yang akan dilakukan laki-laki itu di loket?",
+    "choices": [
+      {
+        "text": "{銀行|ぎんこう}でお{金|かね}を{借|か}ります。"
+      },
+      {
+        "text": "{機械|きかい}で{送金|そうきん}して、{手紙|てがみ}を{買|か}います。"
+      },
+      {
+        "text": "{息子|むすこ}に{五百円|ごひゃくえん}を{送金|そうきん}して、{手紙|てがみ}を{速達|そくたつ}で{送|おく}ります。"
+      },
+      {
+        "text": "{息子|むすこ}に{一万円|いちまんえん}を{送金|そうきん}して、{手紙|てがみ}を{普通|ふつう}で{送|おく}ります。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Apa yang akan dilakukan pria itu di loket?",
+    "explanation": "Kakek meminta kirim uang 10.000 yen dan surat biasa. 500 yen adalah biaya kirim uang, bukan jumlah yang dikirim. Ia juga diminta ke loket, bukan mesin.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "銀行でお金を借ります berarti meminjam uang di bank, tetapi percakapan tentang mengirim uang, bukan meminjam."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "機械で送金して、手紙を買います berarti kirim uang lewat mesin dan membeli surat, tetapi petugas meminta ke 窓口 dan suratnya dikirim, bukan dibeli."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "息子に五百円を送金して、手紙を速達で送ります berarti mengirim 500 yen dan surat ekspres, tetapi 500 yen adalah biaya, dan ia memilih 普通."
+      }
+    ],
+    "evidence": "送金は一万円でお願いします dan 手紙は普通でお願いします menyebut permintaan akhir. 手数料は五百円です menjelaskan bahwa 500 yen adalah biaya.",
+    "tags": [
+      "mendengar",
+      "bank",
+      "pos"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "sato",
+        "reading": "いらっしゃいませ。きょうはなにをしますか。",
+        "script": "いらっしゃいませ。{今日|きょう}は{何|なに}をしますか。",
+        "audioSrc": "/media/jft/jft-lipu-203.mp3"
+      },
+      {
+        "speaker": "kakek",
+        "reading": "むすこにそうきんしたいです。それから、このてがみもおくりたいです。",
+        "script": "{息子|むすこ}に{送金|そうきん}したいです。それから、この{手紙|てがみ}も{送|おく}りたいです。",
+        "audioSrc": "/media/jft/jft-lipu-203.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "そうきんはこのかみにかいてください。てがみはそくたつですか。ふつうですか。",
+        "script": "{送金|そうきん}はこの{紙|かみ}に{書|か}いてください。{手紙|てがみ}は{速達|そくたつ}ですか。{普通|ふつう}ですか。",
+        "audioSrc": "/media/jft/jft-lipu-203.mp3"
+      },
+      {
+        "speaker": "kakek",
+        "reading": "ふつうでいいです。そうきんはいくらですか。",
+        "script": "{普通|ふつう}でいいです。{送金|そうきん}はいくらですか。",
+        "audioSrc": "/media/jft/jft-lipu-203.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "そうきんのてすうりょうはごひゃくえんです。てがみははちじゅうえんです。",
+        "script": "{送金|そうきん}の{手数料|てすうりょう}は{五百円|ごひゃくえん}です。{手紙|てがみ}は{八十円|はちじゅうえん}です。",
+        "audioSrc": "/media/jft/jft-lipu-203.mp3"
+      },
+      {
+        "speaker": "kakek",
+        "reading": "じゃあ、そうきんはいちまんえんでおねがいします。てがみはふつうでおねがいします。",
+        "script": "じゃあ、{送金|そうきん}は{一万円|いちまんえん}でお{願|ねが}いします。{手紙|てがみ}は{普通|ふつう}でお{願|ねが}いします。",
+        "audioSrc": "/media/jft/jft-lipu-203.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "わかりました。きかいではなく、このまどぐちでおねがいします。",
+        "script": "わかりました。{機械|きかい}ではなく、この{窓口|まどぐち}でお{願|ねが}いします。",
+        "audioSrc": "/media/jft/jft-lipu-203.mp3"
+      },
+      {
+        "speaker": "kakek",
+        "reading": "はい。",
+        "script": "はい。",
+        "audioSrc": "/media/jft/jft-lipu-203.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lipu-204",
+    "exam": "jft",
+    "type": "jft_listening_public",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-public",
+    "order": 408,
+    "prompt": "Kapan perempuan itu harus membuang botol?",
+    "choices": [
+      {
+        "text": "{水曜日|すいようび}です。"
+      },
+      {
+        "text": "{月曜日|げつようび}です。"
+      },
+      {
+        "text": "{毎日|まいにち}です。"
+      },
+      {
+        "text": "{金曜日|きんようび}です。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Kapan wanita itu harus membuang botol?",
+    "explanation": "Botol dan kaleng dibuang hari Rabu. Hari Senin untuk sampah mudah terbakar, hari Jumat untuk plastik, dan hari Selasa tidak boleh membuang sampah.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "月曜日です berarti hari Senin, tetapi hari Senin untuk 燃えるごみ, bukan botol."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "毎日です berarti setiap hari, tetapi 火曜日はごみを出してはいけません, jadi tidak setiap hari."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "金曜日です berarti hari Jumat, tetapi hari Jumat untuk プラスチック."
+      }
+    ],
+    "evidence": "ペットボトルは水曜日です menyebut hari buang botol. 缶も水曜日です menambahkan kaleng di hari yang sama.",
+    "tags": [
+      "mendengar",
+      "sampah",
+      "aturan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "aoi",
+        "reading": "やまださん、かいしゃのごみのだしかたをおしえてください。",
+        "script": "{山田|やまだ}さん、{会社|かいしゃ}のごみの{出|だ}し{方|かた}を{教|おし}えてください。",
+        "audioSrc": "/media/jft/jft-lipu-204.mp3"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "もえるごみはげつようびともくようびです。",
+        "script": "{燃|も}えるごみは{月曜日|げつようび}と{木曜日|もくようび}です。",
+        "audioSrc": "/media/jft/jft-lipu-204.mp3"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "ペットボトルはもえるごみですか。",
+        "script": "ペットボトルは{燃|も}えるごみですか。",
+        "audioSrc": "/media/jft/jft-lipu-204.mp3"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "いいえ、ペットボトルはすいようびです。かんもすいようびです。",
+        "script": "いいえ、ペットボトルは{水曜日|すいようび}です。{缶|かん}も{水曜日|すいようび}です。",
+        "audioSrc": "/media/jft/jft-lipu-204.mp3"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "プラスチックはいつですか。",
+        "script": "プラスチックはいつですか。",
+        "audioSrc": "/media/jft/jft-lipu-204.mp3"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "きんようびです。でも、プラスチックはきれいにあらってください。",
+        "script": "{金曜日|きんようび}です。でも、プラスチックはきれいに{洗|あら}ってください。",
+        "audioSrc": "/media/jft/jft-lipu-204.mp3"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "わかりました。あしたはかようびですが、なにもだせませんか。",
+        "script": "わかりました。{明日|あした}は{火曜日|かようび}ですが、{何|なに}も{出|だ}せませんか。",
+        "audioSrc": "/media/jft/jft-lipu-204.mp3"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "はい、かようびはごみをだしてはいけません。",
+        "script": "はい、{火曜日|かようび}はごみを{出|だ}してはいけません。",
+        "audioSrc": "/media/jft/jft-lipu-204.mp3"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "わかりました。すいようびにペットボトルをだします。",
+        "script": "わかりました。{水曜日|すいようび}にペットボトルを{出|だ}します。",
+        "audioSrc": "/media/jft/jft-lipu-204.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lipu-205",
+    "exam": "jft",
+    "type": "jft_listening_public",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-public",
+    "order": 409,
+    "prompt": "Apa yang harus dikatakan Ren saat pulang lebih dulu?",
+    "choices": [
+      {
+        "text": "おはようございます。"
+      },
+      {
+        "text": "いただきます。"
+      },
+      {
+        "text": "お{疲|つか}れさまです。"
+      },
+      {
+        "text": "お{先|さき}に{失礼|しつれい}します。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Kalimat apa yang perlu diucapkan Ren ketika pulang sebelum rekan lain?",
+    "explanation": "Yamada mengoreksi ucapan Ren. Saat pulang lebih dulu, ucapan yang benar adalah お先に失礼します. Ucapan お疲れさまです ditujukan untuk orang yang masih tinggal di kantor.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "おはようございます berarti selamat pagi, tetapi itu sapaan pagi, bukan ucapan saat pulang lebih dulu."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "いただきます berarti ucapan sebelum makan, tidak berhubungan dengan pulang kantor."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "お疲れさまです berarti ungkapan untuk orang yang masih bekerja, tetapi Yamada bilang itu untuk orang yang tinggal, bukan yang pulang lebih dulu."
+      }
+    ],
+    "evidence": "お先に失礼しますと言います dan お疲れさまです adalah untuk orang yang masih tinggal.",
+    "tags": [
+      "mendengar",
+      "budaya-kerja",
+      "kantor"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "ren",
+        "reading": "やまだせんせい、きょうはさきにかえってもいいですか。",
+        "script": "{山田|やまだ}{先生|せんせい}、{今日|きょう}は{先|さき}に{帰|かえ}ってもいいですか。",
+        "audioSrc": "/media/jft/jft-lipu-205.mp3"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "はい、いいですよ。かえるとき、みなになんといいますか。",
+        "script": "はい、いいですよ。{帰|かえ}る{時|とき}、{皆|みな}に{何|なん}と{言|い}いますか。",
+        "audioSrc": "/media/jft/jft-lipu-205.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "おつかれさまですといいますか。",
+        "script": "お{疲|つか}れさまですと{言|い}いますか。",
+        "audioSrc": "/media/jft/jft-lipu-205.mp3"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "それはのこるひとにいうことばです。さきにかえるときはおさきにしつれいしますといいます。",
+        "script": "それは{残|のこ}る{人|ひと}に{言|い}う{言葉|ことば}です。{先|さき}に{帰|かえ}る{時|とき}はお{先|さき}に{失礼|しつれい}しますと{言|い}います。",
+        "audioSrc": "/media/jft/jft-lipu-205.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "わかりました。あしたのあさはおはようございますでいいですか。",
+        "script": "わかりました。{明日|あした}の{朝|あさ}はおはようございますでいいですか。",
+        "audioSrc": "/media/jft/jft-lipu-205.mp3"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "はい。あさはおはようございます、かえるときはおさきにしつれいしますといいます。",
+        "script": "はい。{朝|あさ}はおはようございます、{帰|かえ}る{時|とき}はお{先|さき}に{失礼|しつれい}しますと{言|い}います。",
+        "audioSrc": "/media/jft/jft-lipu-205.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lipu-206",
+    "exam": "jft",
+    "type": "jft_listening_public",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-public",
+    "order": 410,
+    "prompt": "Untuk siapa Aoi membeli dompet?",
+    "choices": [
+      {
+        "text": "{妹|いもうと}のためです。"
+      },
+      {
+        "text": "{父|ちち}のためです。"
+      },
+      {
+        "text": "{祖母|そぼ}のためです。"
+      },
+      {
+        "text": "{母|はは}のためです。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Siapa yang akan mendapatkan dompet yang dibeli Aoi?",
+    "explanation": "Aoi bilang ingin membeli hadiah ulang tahun ayahnya, lalu memilih dompet hitam. Ibu disebut karena ulang tahunnya bulan depan, tetapi Aoi berencana membeli bunga untuknya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "妹のためです berarti untuk adik perempuan, tetapi adik perempuan juga tidak disebut dalam percakapan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "祖母のためです berarti untuk nenek, tetapi nenek tidak disebut sama sekali dalam percakapan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "母のためです berarti untuk ibu, tetapi ibu hanya disebut karena ulang tahunnya bulan depan dan Aoi akan membeli bunga."
+      }
+    ],
+    "evidence": "父の誕生日のプレゼントを買いたいです menyebut ayah. Ibu disebut untuk bunga bulan depan.",
+    "tags": [
+      "mendengar",
+      "keluarga",
+      "toko"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "tanaka",
+        "reading": "いらっしゃいませ。なにをおさがしですか。",
+        "script": "いらっしゃいませ。{何|なに}をお{探|さが}しですか。",
+        "audioSrc": "/media/jft/jft-lipu-206.mp3"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "ちちのたんじょうびのプレゼントをかいたいです。このちゃいろのさいふはいくらですか。",
+        "script": "{父|ちち}の{誕生日|たんじょうび}のプレゼントを{買|か}いたいです。この{茶色|ちゃいろ}の{財布|さいふ}はいくらですか。",
+        "audioSrc": "/media/jft/jft-lipu-206.mp3"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "それはさんぜんえんです。くろいさいふもありますよ。",
+        "script": "それは{三千|さんぜん}{円|えん}です。{黒|くろ}い{財布|さいふ}もありますよ。",
+        "audioSrc": "/media/jft/jft-lipu-206.mp3"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "ちちはくろがすきです。でも、ははのたんじょうびはらいげつです。ははにははなをかいます。",
+        "script": "{父|ちち}は{黒|くろ}が{好|す}きです。でも、{母|はは}の{誕生日|たんじょうび}は{来月|らいげつ}です。{母|はは}には{花|はな}を{買|か}います。",
+        "audioSrc": "/media/jft/jft-lipu-206.mp3"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "おとうさんのさいふですね。くろいのはよんせんえんです。",
+        "script": "お{父|とう}さんの{財布|さいふ}ですね。{黒|くろ}いのは{四千|よんせん}{円|えん}です。",
+        "audioSrc": "/media/jft/jft-lipu-206.mp3"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "じゃ、くろいさいふをください。ははのはなはまたこんどにします。",
+        "script": "じゃ、{黒|くろ}い{財布|さいふ}をください。{母|はは}の{花|はな}はまた{今度|こんど}にします。",
+        "audioSrc": "/media/jft/jft-lipu-206.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lipu-207",
+    "exam": "jft",
+    "type": "jft_listening_public",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-public",
+    "order": 411,
+    "prompt": "Apa yang terjadi pada kucing Ren?",
+    "choices": [
+      {
+        "text": "ご{飯|はん}を{食|た}べません。"
+      },
+      {
+        "text": "{熱|ねつ}があります。"
+      },
+      {
+        "text": "{水|みず}を{飲|の}みません。"
+      },
+      {
+        "text": "{犬|いぬ}が{病気|びょうき}です。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Apa keluhan kucing milik Ren?",
+    "explanation": "Kucing Ren tidak mau makan sejak kemarin, tetapi masih minum air dan tidak demam. Anjingnya sehat, jadi obat yang dibahas hari itu hanya untuk kucing.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "熱があります berarti demam, tetapi Ren bilang 熱はないと思います."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "水を飲みません berarti tidak minum air, tetapi Ren bilang 水は飲みます."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "犬が病気です berarti anjing sakit, tetapi Sato bilang 犬は元気です."
+      }
+    ],
+    "evidence": "ご飯を食べません dan 水は飲みます menyebut kucing tidak makan tetapi minum. 熱はない dan 犬は元気です.",
+    "tags": [
+      "mendengar",
+      "hewan",
+      "klinik"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "sato",
+        "reading": "きょうはどうしましたか。",
+        "script": "{今日|きょう}はどうしましたか。",
+        "audioSrc": "/media/jft/jft-lipu-207.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "いえのねこがきのうからごはんをたべません。みずはのみます。",
+        "script": "{家|いえ}の{猫|ねこ}が{昨日|きのう}からご{飯|はん}を{食|た}べません。{水|みず}は{飲|の}みます。",
+        "audioSrc": "/media/jft/jft-lipu-207.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "ねつはありますか。",
+        "script": "{熱|ねつ}はありますか。",
+        "audioSrc": "/media/jft/jft-lipu-207.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "いいえ、ねつはないとおもいます。でも、すこしげんきがありません。",
+        "script": "いいえ、{熱|ねつ}はないと{思|おも}います。でも、{少|すこ}し{元気|げんき}がありません。",
+        "audioSrc": "/media/jft/jft-lipu-207.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "ねむいだけかもしれません。くすりをのませて、あしたまたきてください。",
+        "script": "{眠|ねむ}いだけかもしれません。{薬|くすり}を{飲|の}ませて、{明日|あした}また{来|き}てください。",
+        "audioSrc": "/media/jft/jft-lipu-207.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "わかりました。いぬのくすりはのませなくてもいいですか。",
+        "script": "わかりました。{犬|いぬ}の{薬|くすり}は{飲|の}ませなくてもいいですか。",
+        "audioSrc": "/media/jft/jft-lipu-207.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "はい、いぬはげんきですから、きょうはねこのくすりだけです。",
+        "script": "はい、{犬|いぬ}は{元気|げんき}ですから、{今日|きょう}は{猫|ねこ}の{薬|くすり}だけです。",
+        "audioSrc": "/media/jft/jft-lipu-207.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lipu-208",
+    "exam": "jft",
+    "type": "jft_listening_public",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-public",
+    "order": 412,
+    "prompt": "Kapan laki-laki itu harus membuang botol plastik?",
+    "choices": [
+      {
+        "text": "{水曜日|すいようび}です。"
+      },
+      {
+        "text": "{毎日|まいにち}です。"
+      },
+      {
+        "text": "{金曜日|きんようび}です。"
+      },
+      {
+        "text": "{月曜日|げつようび}と{木曜日|もくようび}です。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Kapan laki-laki itu harus membuang botol plastik?",
+    "explanation": "Botol plastik dibuang terpisah dari sampah plastik biasa. Petugas meminta botol dicuci dulu lalu dibuang hari Jumat. Hari Senin dan Kamis untuk sampah mudah terbakar, sedangkan hari Rabu untuk plastik.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "水曜日です berarti hari Rabu, tetapi itu jadwal sampah plastik biasa, sedangkan botol plastik dibuang terpisah."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "毎日です berarti setiap hari, tetapi petugas menyebut hari tertentu, bukan setiap hari."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "月曜日と木曜日です berarti hari Senin dan Kamis, tetapi itu jadwal sampah mudah terbakar, bukan botol plastik."
+      }
+    ],
+    "evidence": "ペットボトルは別です。洗って、金曜日に出してください menyebut botol plastik dibuang hari Jumat setelah dicuci.",
+    "tags": [
+      "mendengar",
+      "lingkungan",
+      "sampah"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "sato",
+        "reading": "ひっこしですね。ゴミのだしかたをせつめいします。",
+        "script": "{引|ひ}っ{越|こ}しですね。ゴミの{出|だ}し{方|かた}を{説明|せつめい}します。",
+        "audioSrc": "/media/jft/jft-lipu-208.mp3"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "はい、おねがいします。",
+        "script": "はい、お{願|ねが}いします。",
+        "audioSrc": "/media/jft/jft-lipu-208.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "もえるゴミはげつようびともくようびです。プラスチックはすいようびです。",
+        "script": "{燃|も}えるゴミは{月曜日|げつようび}と{木曜日|もくようび}です。プラスチックは{水曜日|すいようび}です。",
+        "audioSrc": "/media/jft/jft-lipu-208.mp3"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "ペットボトルはプラスチックですか。",
+        "script": "ペットボトルはプラスチックですか。",
+        "audioSrc": "/media/jft/jft-lipu-208.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "いいえ、ペットボトルはべつです。あらって、きんようびにだしてください。",
+        "script": "いいえ、ペットボトルは{別|べつ}です。{洗|あら}って、{金曜日|きんようび}に{出|だ}してください。",
+        "audioSrc": "/media/jft/jft-lipu-208.mp3"
+      },
+      {
+        "speaker": "tanaka",
+        "reading": "あらわなくてもいいですか。",
+        "script": "{洗|あら}わなくてもいいですか。",
+        "audioSrc": "/media/jft/jft-lipu-208.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "いいえ、かならずあらってください。キャップはプラスチックです。",
+        "script": "いいえ、{必|かなら}ず{洗|あら}ってください。キャップはプラスチックです。",
+        "audioSrc": "/media/jft/jft-lipu-208.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lipu-209",
+    "exam": "jft",
+    "type": "jft_listening_public",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-public",
+    "order": 413,
+    "prompt": "Apa yang harus dibawa perempuan itu ke kelas besok?",
+    "choices": [
+      {
+        "text": "{教科書|きょうかしょ}とノートです。"
+      },
+      {
+        "text": "テストです。"
+      },
+      {
+        "text": "{辞書|じしょ}です。"
+      },
+      {
+        "text": "{宿題|しゅくだい}です。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Apa yang harus dibawa perempuan itu ke kelas besok?",
+    "explanation": "Guru meminta siswa membawa buku pelajaran dan buku catatan. Kamus tidak perlu dibawa. PR dikumpulkan hari Jumat, dan tes baru minggu depan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "テストです berarti tes, tetapi tesnya minggu depan, bukan besok."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "辞書です berarti kamus, tetapi guru bilang 辞書は要りません, jadi kamus tidak perlu dibawa."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "宿題です berarti PR, tetapi PR dikumpulkan hari Jumat, bukan dibawa besok."
+      }
+    ],
+    "evidence": "教科書とノートを持ってきてください menyebut barang yang harus dibawa. Setelah itu guru bilang 辞書は要りません.",
+    "tags": [
+      "mendengar",
+      "sekolah",
+      "kelas"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "yamada",
+        "reading": "あしたのじゅぎょうはじゅうじからです。くじではありません。",
+        "script": "{明日|あした}の{授業|じゅぎょう}は{十時|じゅうじ}からです。{九時|くじ}ではありません。",
+        "audioSrc": "/media/jft/jft-lipu-209.mp3"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "きょうかしょをもっていきますか。",
+        "script": "{教科書|きょうかしょ}を{持|も}って{行|い}きますか。",
+        "audioSrc": "/media/jft/jft-lipu-209.mp3"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "はい、きょうかしょとノートをもってきてください。じしょはいりません。",
+        "script": "はい、{教科書|きょうかしょ}とノートを{持|も}ってきてください。{辞書|じしょ}は{要|い}りません。",
+        "audioSrc": "/media/jft/jft-lipu-209.mp3"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "しゅくだいはいつだしますか。",
+        "script": "{宿題|しゅくだい}はいつ{出|だ}しますか。",
+        "audioSrc": "/media/jft/jft-lipu-209.mp3"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "きんようびにだしてください。あしたはださなくてもいいです。",
+        "script": "{金曜日|きんようび}に{出|だ}してください。{明日|あした}は{出|だ}さなくてもいいです。",
+        "audioSrc": "/media/jft/jft-lipu-209.mp3"
+      },
+      {
+        "speaker": "aoi",
+        "reading": "あしたテストがありますか。",
+        "script": "{明日|あした}テストがありますか。",
+        "audioSrc": "/media/jft/jft-lipu-209.mp3"
+      },
+      {
+        "speaker": "yamada",
+        "reading": "いいえ、テストはらいしゅうのげつようびです。",
+        "script": "いいえ、テストは{来週|らいしゅう}の{月曜日|げつようび}です。",
+        "audioSrc": "/media/jft/jft-lipu-209.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lipu-210",
+    "exam": "jft",
+    "type": "jft_listening_public",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-public",
+    "order": 414,
+    "prompt": "Berapa banyak salinan dokumen yang harus disiapkan perempuan itu?",
+    "choices": [
+      {
+        "text": "{五部|ごぶ}です。"
+      },
+      {
+        "text": "{二部|にぶ}です。"
+      },
+      {
+        "text": "{一部|いちぶ}です。"
+      },
+      {
+        "text": "{十部|じゅうぶ}です。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Berapa banyak salinan dokumen yang harus disiapkan perempuan itu?",
+    "explanation": "Rekan kerja meminta 10 salinan. Angka 5 disebut hanya sebagai koreksi. Rapat dimulai jam 2 siang di lantai 3 ruang kedua.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "五部です berarti lima salinan, tetapi angka itu ditolak, bukan yang diminta."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "二部です berarti dua salinan, tetapi angka dua tidak disebut sebagai jumlah salinan, hanya jam rapat."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "一部です berarti satu salinan, tetapi tidak ada dalam percakapan tentang jumlah salinan."
+      }
+    ],
+    "evidence": "十部お願いします。五部ではありません menyebut jumlah salinan yang benar, yaitu sepuluh.",
+    "tags": [
+      "mendengar",
+      "kantor",
+      "dokumen"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "misaki",
+        "reading": "あしたのかいぎはなんじからですか。",
+        "script": "{明日|あした}の{会議|かいぎ}は{何時|なんじ}からですか。",
+        "audioSrc": "/media/jft/jft-lipu-210.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "ごごにじからです。いちじではありません。",
+        "script": "{午後|ごご}{二時|にじ}からです。{一時|いちじ}ではありません。",
+        "audioSrc": "/media/jft/jft-lipu-210.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "しりょうはなんぶひつようですか。",
+        "script": "{資料|しりょう}は{何部|なんぶ}{必要|ひつよう}ですか。",
+        "audioSrc": "/media/jft/jft-lipu-210.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "じゅうぶおねがいします。ごぶではありません。",
+        "script": "{十部|じゅうぶ}お{願|ねが}いします。{五部|ごぶ}ではありません。",
+        "audioSrc": "/media/jft/jft-lipu-210.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "かいぎしつはどこですか。",
+        "script": "{会議室|かいぎしつ}はどこですか。",
+        "audioSrc": "/media/jft/jft-lipu-210.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "さんがいのだいにかいぎしつです。だいいちではありません。",
+        "script": "{三階|さんがい}の{第二|だいに}{会議室|かいぎしつ}です。{第一|だいいち}ではありません。",
+        "audioSrc": "/media/jft/jft-lipu-210.mp3"
+      },
+      {
+        "speaker": "misaki",
+        "reading": "コピーはいつまでですか。",
+        "script": "コピーはいつまでですか。",
+        "audioSrc": "/media/jft/jft-lipu-210.mp3"
+      },
+      {
+        "speaker": "ren",
+        "reading": "あしたのあさじゅうじまでにおねがいします。",
+        "script": "{明日|あした}の{朝|あさ}{十時|じゅうじ}までにお{願|ねが}いします。",
+        "audioSrc": "/media/jft/jft-lipu-210.mp3"
+      }
+    ]
+  },
+  {
+    "id": "jft-lipu-211",
+    "exam": "jft",
+    "type": "jft_listening_public",
+    "timedSection": "listening",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-listening-public",
+    "order": 415,
+    "prompt": "Kapan laki-laki itu harus membayar sewa?",
+    "choices": [
+      {
+        "text": "{毎月|まいつき}{二十五日|にじゅうごにち}までです。"
+      },
+      {
+        "text": "{毎月|まいつき}{二十七日|にじゅうしちにち}までです。"
+      },
+      {
+        "text": "{土曜日|どようび}です。"
+      },
+      {
+        "text": "{日曜日|にちようび}です。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Kapan laki-laki itu harus membayar uang sewa?",
+    "explanation": "Petugas menyebut batas pembayaran sewa setiap tanggal 25. Tanggal 27 hanya disebut sebagai koreksi. Hari Sabtu untuk penyerahan kunci, dan hari Minggu kantor tutup.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "毎月二十七日までです berarti sampai tanggal 27 setiap bulan, tetapi petugas menegaskan bukan tanggal 27."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "土曜日です berarti hari Sabtu, tetapi itu jadwal penyerahan kunci, bukan batas bayar sewa."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "日曜日です berarti hari Minggu, tetapi hari itu kantor tutup dan bukan batas pembayaran."
+      }
+    ],
+    "evidence": "毎月二十五日までです。二十七日ではありません menyebut batas pembayaran sewa yang benar, yaitu tanggal 25.",
+    "tags": [
+      "mendengar",
+      "rumah",
+      "sewa"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "audioOnly",
+    "audioSegments": [
+      {
+        "speaker": "kakek",
+        "reading": "ひっこしのひはどようびですね。",
+        "script": "{引|ひ}っ{越|こ}しの{日|ひ}は{土曜日|どようび}ですね。",
+        "audioSrc": "/media/jft/jft-lipu-211.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "はい。かぎのおわたしはどようびのごごさんじです。",
+        "script": "はい。{鍵|かぎ}のお{渡|わた}しは{土曜日|どようび}の{午後|ごご}{三時|さんじ}です。",
+        "audioSrc": "/media/jft/jft-lipu-211.mp3"
+      },
+      {
+        "speaker": "kakek",
+        "reading": "にちようびですか。",
+        "script": "{日曜日|にちようび}ですか。",
+        "audioSrc": "/media/jft/jft-lipu-211.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "いいえ、どようびです。にちようびはじむしょがやすみです。",
+        "script": "いいえ、{土曜日|どようび}です。{日曜日|にちようび}は{事務所|じむしょ}が{休|やす}みです。",
+        "audioSrc": "/media/jft/jft-lipu-211.mp3"
+      },
+      {
+        "speaker": "kakek",
+        "reading": "やちんはいつまでにはらいますか。",
+        "script": "{家賃|やちん}はいつまでに{払|はら}いますか。",
+        "audioSrc": "/media/jft/jft-lipu-211.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "まいつきにじゅうごにちまでです。にじゅうしちにちではありません。",
+        "script": "{毎月|まいつき}{二十五日|にじゅうごにち}までです。{二十七日|にじゅうしちにち}ではありません。",
+        "audioSrc": "/media/jft/jft-lipu-211.mp3"
+      },
+      {
+        "speaker": "kakek",
+        "reading": "ちゅうしゃじょうはどうしますか。",
+        "script": "{駐車場|ちゅうしゃじょう}はどうしますか。",
+        "audioSrc": "/media/jft/jft-lipu-211.mp3"
+      },
+      {
+        "speaker": "sato",
+        "reading": "くるまをつかうなら、こんしゅうちゅうにもうしこんでください。",
+        "script": "{車|くるま}を{使|つか}うなら、{今週中|こんしゅうちゅう}に{申|もう}し{込|こ}んでください。",
+        "audioSrc": "/media/jft/jft-lipu-211.mp3"
+      }
+    ]
+  }
+]

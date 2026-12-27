@@ -1,0 +1,1209 @@
+[
+  {
+    "kind": "stimulus",
+    "id": "n3-stim-rein-201",
+    "exam": "n3",
+    "title": "さくら荘 秋のお知らせ",
+    "text": "さくら荘に住んでいる人へ、十月のお知らせです。\n○大掃除\n十月六日（日）午前八時から十時まで。アパートの周りと駐輪場をそうじします。住んでいる人は全員参加してください。参加費はいりません。ほうきとぞうきんは管理室で貸します。雨の日は次の日に行います。\n○防災教室\n十月十一日（金）午後七時から八時半まで。一階の集会室で、地震のときの逃げ方と消火器の使い方を勉強します。参加費は無料です。申し込みはいりません。少し遅れても参加できます。\n○住民交流会\n十月十九日（土）午後六時から八時まで。集会室でカレーを食べながら話します。大人は一人三百円、小学生以下は無料です。材料を用意するので、十五日までに管理室の箱に名前を書いた紙を入れてください。飲み物は自分で持ってきてください。\n○ごみの分け方説明会\n十月二十四日（木）午後七時から八時まで。集会室で、新しいごみのルールを説明します。参加費は無料ですが、席の数が二十人までなので、二十日までに電話か管理室で申し込んでください。\n○駐輪場のルール\n自転車は北側の駐輪場に置いてください。南側の出入り口の前は消防車が通る場所なので、止めてはいけません。使わなくなった自転車は、十月末までに自分で片づけてください。名前のない自転車は、十一月に管理人さんが動かします。\n○友だちが泊まるとき\n家族以外の人が二日以上泊まる場合は、前の週までに管理人さんに知らせてください。一日だけなら知らせなくてもかまいません。夜十時以降は、部屋でも小さな声で話してください。そうでないと、となりの人から苦情が来ることがあります。\n連絡は管理室（朝九時から夕方五時まで）まで。日曜日は閉まっています。",
+    "translation": "Pengumuman Musim Gugur Sakura-sou. Untuk penghuni Sakura-sou, ini pengumuman bulan Oktober.\nPembersihan besar dilakukan Minggu, 6 Oktober, pukul 08.00 sampai 10.00. Kita membersihkan sekitar apartemen dan tempat parkir sepeda. Semua penghuni diminta ikut. Tidak ada biaya. Sapu dan lap dipinjamkan di kantor pengelola. Jika hujan, kegiatan diadakan keesokan harinya.\nKelas pencegahan bencana diadakan Jumat, 11 Oktober, pukul 19.00 sampai 20.30 di ruang pertemuan lantai satu. Peserta belajar cara menyelamatkan diri saat gempa dan cara memakai alat pemadam api. Gratis dan tidak perlu mendaftar. Terlambat sedikit tetap boleh ikut.\nPertemuan warga diadakan Sabtu, 19 Oktober, pukul 18.00 sampai 20.00. Di ruang pertemuan, warga makan kari sambil mengobrol. Orang dewasa membayar 300 yen per orang dan anak SD ke bawah gratis. Karena bahan disiapkan, masukkan kertas berisi nama ke kotak di kantor pengelola paling lambat tanggal 15. Bawa minuman sendiri.\nPenjelasan cara memilah sampah diadakan Kamis, 24 Oktober, pukul 19.00 sampai 20.00 di ruang pertemuan. Akan dijelaskan aturan sampah yang baru. Gratis, tetapi tempatnya hanya 20 orang, jadi daftar lewat telepon atau kantor pengelola paling lambat tanggal 20.\nAturan tempat parkir sepeda. Letakkan sepeda di tempat parkir sisi utara. Di depan pintu masuk sisi selatan tidak boleh memarkir sepeda karena jalur mobil pemadam kebakaran. Sepeda yang tidak dipakai lagi harus dibereskan sendiri paling lambat akhir Oktober. Sepeda tanpa nama akan dipindahkan pengelola pada bulan November.\nSaat teman menginap. Jika orang di luar keluarga menginap dua hari atau lebih, beri tahu pengelola paling lambat minggu sebelumnya. Jika hanya satu hari, tidak perlu memberi tahu. Setelah pukul 22.00, bicaralah dengan suara kecil di dalam kamar juga. Kalau tidak, tetangga bisa mengeluh.\nHubungi kantor pengelola yang buka pukul 09.00 sampai 17.00. Hari Minggu tutup.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n3-rein-201",
+    "exam": "n3",
+    "type": "reading_information",
+    "timedSection": "grammar_reading",
+    "scoringSection": "reading",
+    "order": 334,
+    "prompt": "このお知らせを見て、平日の夜に集会室で開かれ、お金がかからず、申し込みもいらないものはどれですか。",
+    "choices": [
+      {
+        "text": "大掃除"
+      },
+      {
+        "text": "防災教室"
+      },
+      {
+        "text": "ごみの分け方説明会"
+      },
+      {
+        "text": "住民交流会"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Berdasarkan pengumuman ini, kegiatan mana yang diadakan pada malam hari kerja di ruang pertemuan, gratis, dan tidak perlu mendaftar?",
+    "explanation": "Cocokkan hari, waktu, tempat, biaya, dan syarat pendaftaran. Hanya 防災教室 yang diadakan Jumat malam di ruang pertemuan lantai satu, gratis, dan tidak perlu mendaftar.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "大掃除 adalah kerja bakti membersihkan sekitar apartemen dan tempat parkir sepeda, tetapi waktunya Minggu pagi pukul 08.00 sampai 10.00, bukan malam hari kerja, dan tempatnya bukan di ruang pertemuan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ごみの分け方説明会 adalah penjelasan aturan sampah baru pada Kamis malam di ruang pertemuan dan gratis, tetapi tempatnya hanya 20 orang sehingga harus mendaftar lewat telepon atau kantor pengelola."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "住民交流会 adalah pertemuan warga sambil makan kari, tetapi diadakan Sabtu malam dan orang dewasa harus membayar 300 yen serta mendaftar dengan memasukkan kertas nama."
+      }
+    ],
+    "evidence": "防災教室は十月十一日（金）午後七時から八時半まで一階の集会室で行われ、参加費は無料で、申し込みはいりません。Semua syarat terpenuhi.",
+    "tags": [
+      "pencarian-informasi",
+      "rumah-kos",
+      "acara-warga"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n3-stim-rein-201"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n3-stim-rein-202",
+    "exam": "n3",
+    "title": "みなと市役所 電話とメッセージのご案内",
+    "text": "みなと市役所電話とメッセージのご案内\n\nみなと市役所では、電話での問い合わせとメッセージの受付を次のように行っています。\n\n電話相談は、平日の午前八時半から午後五時十五分までです。土曜日、日曜日、祝日はお休みです。毎月第三水曜日は、午後一時から三時までシステム点検のため電話がつながりません。その間に電話をかけた人は、次の日の午前中に市役所からかけ直します。\n\n平日の午後五時十五分から翌朝八時半までと、土曜日、日曜日、祝日は、自動音声で案内します。「一」を押すと住所の変更、「二」を押すと証明書の取り方、「三」を押すと苦情の受付です。証明書の取り方については、音声の説明を聞いたあと、ファックス番号を入力すると、必要な用紙の名前がファックスで届きます。\n\n用件を伝えたいときは、電話のあと「九」を押し、名前、電話番号、用件を三十秒以内で録音してください。録音したメッセージは、平日の午前中に担当者が聞き、必要があれば電話をかけ直します。ただし、住所の変更と証明書の申し込みは、メッセージでは受け付けません。窓口か、市のホームページにある申し込み用紙を使ってください。\n\n電話番号は〇三・一二三四・五六七八です。間違い電話が増えていますので、かける前に番号をよく確かめてください。携帯電話からかける場合も同じ番号です。電話のお問い合わせは、平日の午後五時十五分までに窓口へお願いします。",
+    "translation": "Balai Kota Minato, Panduan Telepon dan Pesan\n\nBalai Kota Minato menerima pertanyaan melalui telepon dan pesan sebagai berikut.\n\nKonsultasi telepon dibuka pada hari kerja pukul 08.30 sampai 17.15. Hari Sabtu, Minggu, dan hari libur tutup. Setiap Rabu ketiga, telepon tidak tersambung pukul 13.00 sampai 15.00 karena pemeriksaan sistem. Orang yang menelepon pada waktu itu akan ditelepon kembali oleh balai kota pada pagi hari berikutnya.\n\nPada hari kerja pukul 17.15 sampai pagi berikutnya pukul 08.30, serta pada hari Sabtu, Minggu, dan hari libur, tersedia panduan suara otomatis. Tekan 「一」 untuk perubahan alamat, 「二」 untuk cara mendapatkan sertifikat, dan 「三」 untuk penerimaan keluhan. Untuk cara mendapatkan sertifikat, setelah mendengarkan penjelasan suara, masukkan nomor faks, lalu nama formulir yang diperlukan akan dikirim melalui faks.\n\nJika ingin menyampaikan keperluan, setelah telepon tekan 「九」, lalu rekam nama, nomor telepon, dan keperluan dalam waktu paling lama tiga puluh detik. Pesan yang direkam akan didengarkan oleh petugas pada pagi hari kerja, dan jika perlu akan ditelepon kembali. Namun, perubahan alamat dan permohonan sertifikat tidak diterima melalui pesan. Gunakan loket atau formulir permohonan di situs web kota.\n\nNomor teleponnya 03-1234-5678. Karena salah sambung semakin banyak, periksa nomor dengan baik sebelum menelepon. Saat menelepon dari ponsel juga memakai nomor yang sama. Pertanyaan tentang telepon dapat disampaikan ke loket sampai pukul 17.15 pada hari kerja.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n3-rein-202",
+    "exam": "n3",
+    "type": "reading_information",
+    "timedSection": "grammar_reading",
+    "scoringSection": "reading",
+    "order": 335,
+    "prompt": "休日の午後六時に、証明書に必要な用紙の名前をファックスで受け取りたい。どうすればよいか。",
+    "choices": [
+      {
+        "text": "「九」を押して、名前と電話番号と用件を録音する。"
+      },
+      {
+        "text": "第三水曜日の午後一時から三時までに電話をかける。"
+      },
+      {
+        "text": "自動音声で「一」を押し、住所を変更する。"
+      },
+      {
+        "text": "自動音声で「二」を押し、説明のあとファックス番号を入力する。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Pada hari libur pukul 18.00, seseorang ingin menerima nama formulir yang diperlukan untuk sertifikat melalui faks. Apa yang harus dilakukan?",
+    "explanation": "Hari libur dan malam memakai panduan suara otomatis. Untuk mengetahui cara mendapatkan sertifikat, tekan 「二」, lalu setelah penjelasan suara masukkan nomor faks supaya nama formulir yang diperlukan dikirim.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini berarti merekam nama, nomor telepon, dan keperluan lewat menu 「九」. Pesan memang dicatat, tetapi permohonan sertifikat tidak diterima lewat pesan, dan nama formulir juga tidak dikirim lewat faks."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini berarti menelepon pada Rabu ketiga pukul 13.00 sampai 15.00. Pada waktu itu telepon tidak tersambung karena pemeriksaan sistem, jadi tidak bisa mendapatkan informasi yang dicari."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti menekan 「一」 untuk mengubah alamat. Itu bukan menu tentang sertifikat, jadi tidak bisa dipakai untuk meminta nama formulir lewat faks."
+      }
+    ],
+    "evidence": "Teks menyebut 土曜日、日曜日、祝日は自動音声で案内します. Untuk sertifikat ada 「二」を押すと証明書の取り方 dan ファックス番号を入力すると、必要な用紙の名前がファックスで届きます.",
+    "tags": [
+      "pencarian-informasi",
+      "telepon",
+      "pesan"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n3-stim-rein-202"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n3-stim-rein-203",
+    "exam": "n3",
+    "title": "あおば動物公園 春のどうぶつ教室",
+    "text": "あおば動物公園春のどうぶつ教室\n日時五月十八日（日）午前九時から午後四時まで\n会場あおば動物公園中央広場と管理棟\n入園料は無料ですが、教室によって材料費がかかります。\n○どうぶつ観察会\n午前九時半から十時半まで。中央広場に集合します。どなたでも参加でき、申し込みはいりません。双眼鏡を持っている人は持ってきてください。貸し出しはありません。小雨なら行いますが、強い雨のときは中止します。\n○うさぎの世話体験\n午前十時から十一時半まで。管理棟の裏の小屋で行います。小学生以上の人と大人が一組になって参加します。一組三百円で、十組までです。前日までに電話で申し込みます。えさは会場で用意します。軍手を持ってきてください。\n○野鳥の巣箱作り\n午後一時から三時まで。管理棟二階の工作室です。中学生以上の人が参加できます。一人五百円で、申し込みはいりません。道具は会場で用意します。作った巣箱を持ち帰る袋を持ってきてください。\n○動物園の裏側ツアー\n午後二時から三時まで。管理棟の前に集合します。小学生以上の人が参加できます。一人七百円で、先着十五人です。当日の朝九時から受付します。長ぐつと帽子を持ってきてください。雨の日も行います。\n教室に参加する人は、動きやすい服で来てください。動物にえさをあげないでください。公園の駐車場は台数が少ないので、電車かバスで来てください。申し込みや質問は管理棟の窓口へ。",
+    "translation": "Kelas Hewan Musim Semi Kebun Binatang Aoba\nAcara berlangsung Minggu, 18 Mei, pukul 09.00 sampai 16.00 di Lapangan Tengah dan Gedung Pengelola Kebun Binatang Aoba.\nTiket masuk gratis, tetapi ada kelas yang memerlukan biaya bahan.\n○ Pengamatan Hewan\nPukul 09.30 sampai 10.30, berkumpul di Lapangan Tengah. Siapa pun boleh ikut dan tidak perlu mendaftar. Bawalah teropong jika punya, karena tidak ada peminjaman. Kegiatan tetap jalan saat gerimis, tetapi dibatalkan jika hujan deras.\n○ Pengalaman Merawat Kelinci\nPukul 10.00 sampai 11.30 di kandang belakang Gedung Pengelola. Peserta adalah pasangan seorang anak SD atau lebih tua dan seorang dewasa. Biaya 300 yen per pasangan dan kuotanya sepuluh pasangan. Daftar lewat telepon paling lambat sehari sebelumnya. Pakan disiapkan di tempat. Bawalah sarung tangan kain.\n○ Membuat Rumah Burung Liar\nPukul 13.00 sampai 15.00 di ruang kerja lantai dua Gedung Pengelola. Dapat diikuti siswa SMP atau lebih tua. Biaya 500 yen per orang dan tidak perlu mendaftar. Peralatan disediakan. Bawalah tas untuk membawa pulang rumah burung yang dibuat.\n○ Tur Belakang Layar Kebun Binatang\nPukul 14.00 sampai 15.00, berkumpul di depan Gedung Pengelola. Dapat diikuti anak SD atau lebih tua. Biaya 700 yen per orang dan kuota untuk 15 orang pertama. Pendaftaran dibuka pukul 09.00 pagi di hari yang sama. Bawalah sepatu bot dan topi. Kegiatan tetap jalan saat hujan.\nPeserta kelas diminta memakai pakaian yang mudah bergerak. Jangan memberi makan hewan. Parkir kebun binatang terbatas, jadi datanglah naik kereta atau bus. Pendaftaran dan pertanyaan ke loket Gedung Pengelola.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n3-rein-203",
+    "exam": "n3",
+    "type": "reading_information",
+    "timedSection": "grammar_reading",
+    "scoringSection": "reading",
+    "order": 336,
+    "prompt": "日曜日の午前中に、小学生の子どもと大人が一組で参加でき、前日までに申し込むものはどれですか。",
+    "choices": [
+      {
+        "text": "どうぶつ観察会"
+      },
+      {
+        "text": "うさぎの世話体験"
+      },
+      {
+        "text": "野鳥の巣箱作り"
+      },
+      {
+        "text": "動物園の裏側ツアー"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Kegiatan mana yang dapat diikuti pada Minggu pagi oleh pasangan anak SD dan orang dewasa serta didaftarkan paling lambat sehari sebelumnya?",
+    "explanation": "Cocokkan waktu, syarat peserta, dan cara pendaftaran. Hanya うさぎの世話体験 yang berlangsung pagi, menerima pasangan anak SD dan orang dewasa, serta didaftarkan lewat telepon paling lambat sehari sebelumnya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "どうぶつ観察会 adalah kegiatan mengamati hewan. Kegiatan ini memang pagi dan bisa diikuti siapa saja, tetapi tidak perlu mendaftar, jadi tidak cocok dengan syarat pendaftaran sehari sebelumnya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "野鳥の巣箱作り adalah kegiatan membuat rumah burung. Kegiatan ini berlangsung siang pukul 13.00 sampai 15.00 dan hanya untuk siswa SMP ke atas, jadi tidak cocok."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "動物園の裏側ツアー adalah tur ke belakang layar kebun binatang. Kegiatan ini berlangsung siang dan pendaftarannya baru dibuka pada pagi hari yang sama, bukan sehari sebelumnya."
+      }
+    ],
+    "evidence": "うさぎの世話体験 dijadwalkan 午前十時から十一時半まで, 小学生以上の人と大人が一組になって参加します, dan 前日までに電話で申し込みます. Ketiga syarat itu terpenuhi.",
+    "tags": [
+      "pencarian-informasi",
+      "kegiatan-hewan",
+      "syarat-peserta"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n3-stim-rein-203"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n3-stim-rein-204",
+    "exam": "n3",
+    "title": "落とし物のお知らせ",
+    "text": "落とし物のお知らせ\n九月一日から九月三十日までに、みなと市民センターと、となりの中央公園で拾った物を、十月一日から十月三十一日まで、市民センター一階の受付で預かっています。預かり時間は、平日の午前九時から午後五時までです。土曜日、日曜日、祝日は受け付けていません。\n取りに来るときは、学生証や定期券など、持ち主だとわかる物を持ってきてください。名前が書いていない物は、いつ、どこでなくしたか、どんな物かを、受付の人に説明してください。お金は、持ち主だとわかったときにお返しします。食べ物と、こわれている物は、預かりません。\n拾った物の一部は、次のとおりです。\n黒い財布九月三日市民センターの玄関\n青いかさ九月八日中央公園のベンチ\n水色のタオル九月十五日二階の図書室\n赤い水筒九月二十一日体育館\n財布とかさと水筒は一階の受付、タオルは二階の事務室にあります。くわしい一覧は、受付のとなりに貼ってあります。\n九月より前に拾った物は、市のセンターに移してあります。ここでは取り扱いません。\n十月三十一日までに持ち主が見つからない物は、市の別の場所に移します。そのあとは、この受付では返せません。\n遠くに住んでいる人は、電話で相談してください。持ち主だとわかれば、郵便で送ることもできます。送るお金は、自分で払います。\n落とし物についての質問は、一階の受付か、電話で市民センターまでお願いします。",
+    "translation": "Pemberitahuan barang hilang\nBarang yang dipungut di Balai Warga Minato dan Taman Chuo di sebelahnya pada 1 sampai 30 September disimpan di loket lantai satu balai warga dari 1 sampai 31 Oktober. Jam penyimpanan pukul 09.00 sampai 17.00 pada hari kerja. Hari Sabtu, Minggu, dan hari libur loket tidak melayani.\nSaat datang mengambil, bawalah kartu pelajar, kartu langganan, atau barang lain yang menunjukkan bahwa Anda pemiliknya. Untuk barang yang tidak bertuliskan nama, jelaskan kepada petugas loket kapan, di mana, dan barang seperti apa yang hilang. Uang akan dikembalikan setelah pemiliknya diketahui. Makanan dan barang yang sudah rusak tidak disimpan.\nSebagian barang temuan adalah sebagai berikut.\nDompet hitam, 3 September, pintu masuk Balai Warga Minato\nPayung biru, 8 September, bangku Taman Chuo\nHanduk biru muda, 15 September, ruang baca lantai dua\nBotol air merah, 21 September, gedung olahraga\nDompet, payung, dan botol air ada di loket lantai satu; handuk ada di kantor lantai dua. Daftar lengkap ditempel di sebelah loket.\nBarang yang dipungut sebelum September sudah dipindahkan ke balai kota. Di sini tidak ditangani.\nBarang yang sampai 31 Oktober belum ditemukan pemiliknya akan dipindahkan ke tempat lain di kota. Setelah itu, tidak bisa diambil lagi di loket ini.\nYang tinggal jauh silakan menghubungi lewat telepon. Jika terbukti pemiliknya, barang dapat dikirim lewat pos. Biaya pengiriman ditanggung sendiri.\nPertanyaan tentang barang hilang dapat disampaikan ke loket lantai satu atau melalui telepon ke balai warga.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n3-rein-204",
+    "exam": "n3",
+    "type": "reading_information",
+    "timedSection": "grammar_reading",
+    "scoringSection": "reading",
+    "order": 337,
+    "prompt": "山田さんは、九月八日に中央公園のベンチで青いかさをなくしました。取りに行くときの説明として、正しいものはどれですか。",
+    "choices": [
+      {
+        "text": "二階の事務室へ行けば、いつでも受け取ることができる。"
+      },
+      {
+        "text": "中央公園のベンチにまだ置いてあるので、公園へ行けば受け取ることができる。"
+      },
+      {
+        "text": "学生証などを持って、平日の午前九時から午後五時までの間に一階の受付へ行き、かさの色となくした日、場所を説明すれば受け取ることができる。"
+      },
+      {
+        "text": "日曜日でも、市民センター一階の受付へ行けば受け取ることができる。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Yamada kehilangan payung biru di bangku Taman Chuo pada 8 September. Penjelasan mana yang benar tentang cara mengambilnya?",
+    "explanation": "Yang perlu dicocokkan adalah tempat penyimpanan, jam layanan, dan syarat pengambilan. Payung biru ada di loket lantai satu, loket hanya buka pada hari kerja pukul 09.00 sampai 17.00, dan karena payung tidak bertuliskan nama, pemilik harus menjelaskan kapan, di mana, dan barang seperti apa yang hilang sambil membawa tanda pengenal.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini menyebut kantor lantai dua dan bisa diambil kapan saja. Padahal 二階の事務室 adalah tempat penyimpanan 水色のタオル, sedangkan payung biru ada di loket lantai satu yang hanya buka pada hari kerja."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini mengira payung masih ada di bangku Taman Chuo. Padahal 青いかさ sudah dipungut dan disimpan di 一階の受付, jadi pergi ke taman tidak akan menemukannya."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini berarti payung bisa diambil pada hari Minggu di loket lantai satu. Padahal 土曜日、日曜日、祝日は受け付けていません, jadi loket tutup pada hari Sabtu, Minggu, dan hari libur."
+      }
+    ],
+    "evidence": "青いかさ tercatat dipungut 九月八日 di 中央公園のベンチ dan disimpan di 一階の受付. 預かり時間は、平日の午前九時から午後五時までです. Untuk barang tanpa nama, 名前が書いていない物は、いつ、どこでなくしたか、どんな物かを説明してください.",
+    "tags": [
+      "pencarian-informasi",
+      "barang-hilang",
+      "jam-layanan"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n3-stim-rein-204"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n3-stim-rein-205",
+    "exam": "n3",
+    "title": "あおぞら市民体育館　秋のスポーツ体験教室",
+    "text": "あおぞら市民体育館秋のスポーツ体験教室\n日時十月十三日（日）午前九時から午後五時まで\n会場あおぞら市民体育館と、となりの市民プール、市民公園のテニスコート\n参加は無料ですが、教室によって用具代や参加費がかかります。\n○水泳教室\n午前九時半から十一時まで。市民プールの二十五メートルプール。\n小学生以上ならだれでも参加できます。参加費は一人三百円で、申し込みが必要です。水着と帽子を持ってきてください。定員は二十五人です。\n○卓球教室\n午前十時から十一時半まで。体育館二階の第二体育室。\n中学生以上の人が参加できます。用具代として一人二百円かかります。申し込みはいりません。ラケットとボールは会場で借りられます。動きやすい服で来てください。\n○テニス教室\n午後一時から三時まで。市民公園のテニスコート。\n小学生と大人が二人一組になって参加します。参加費は一組六百円で、申し込みが必要です。ラケットを持っている人だけ持ってきてください。定員は十組で、雨の日は中止します。\n○バドミントン教室\n午後三時半から五時まで。体育館一階の第一体育室。\nだれでも参加でき、参加費は無料です。申し込みはいりませんが、定員になり次第締め切ります。ラケットは会場で借りることもできますが、数が少ないので、持っている人は持ってきてください。\n申し込みは九月十日から十月十日まで、体育館の受付かインターネットで受け付けます。当日、空きがあれば、受付で申し込むことができます。\n自転車は体育館の西側の駐輪場を使ってください。あおぞら駅から歩いて十分です。お問い合わせは体育館の受付まで。",
+    "translation": "Kelas Olahraga Musim Gugur Balai Olahraga Kota Aozora\nTanggal dan waktu: Minggu, 13 Oktober, pukul 09.00 sampai 17.00.\nTempat: Balai Olahraga Kota Aozora, kolam renang kota di sebelahnya, dan lapangan tenis Taman Kota.\nIkut serta gratis, tetapi ada kelas yang memerlukan biaya peralatan atau biaya peserta.\n○ Kelas Renang\nPukul 09.30 sampai 11.00 di kolam 25 meter kolam renang kota.\nSemua orang mulai dari siswa SD boleh ikut. Biaya peserta 300 yen per orang dan wajib mendaftar. Bawalah pakaian renang dan topi. Kuota dua puluh lima orang.\n○ Kelas Tenis Meja\nPukul 10.00 sampai 11.30 di ruang olahraga kedua lantai dua balai olahraga.\nDapat diikuti siswa SMP atau yang lebih tua. Ada biaya peralatan 200 yen per orang. Pendaftaran tidak diperlukan. Raket dan bola dapat dipinjam di tempat. Datanglah dengan pakaian yang mudah digerakkan.\n○ Kelas Tenis\nPukul 13.00 sampai 15.00 di lapangan tenis Taman Kota.\nPeserta mengikuti dalam pasangan seorang anak SD dan seorang dewasa. Biaya peserta 600 yen per pasangan dan wajib mendaftar. Hanya yang punya raket yang boleh membawanya. Kuota sepuluh pasangan, dan dibatalkan jika hari hujan.\n○ Kelas Bulu Tangkis\nPukul 15.30 sampai 17.00 di ruang olahraga pertama lantai satu balai olahraga.\nSiapa pun boleh ikut dan biaya pesertanya gratis. Pendaftaran tidak diperlukan, tetapi ditutup begitu kuota penuh. Raket bisa dipinjam di tempat, namun jumlahnya sedikit, jadi yang punya raket sebaiknya membawanya.\nPendaftaran diterima dari 10 September sampai 10 Oktober di loket balai olahraga atau melalui internet. Jika pada hari kegiatan masih ada tempat kosong, pendaftaran dapat dilakukan di loket.\nGunakan parkir sepeda di sisi barat balai olahraga. Dari Stasiun Aozora berjalan kaki sepuluh menit. Pertanyaan dapat disampaikan ke loket balai olahraga.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n3-rein-205",
+    "exam": "n3",
+    "type": "reading_information",
+    "timedSection": "grammar_reading",
+    "scoringSection": "reading",
+    "order": 338,
+    "prompt": "ラケットを借りることができ、予約をしなくても参加できる午後の教室はどれですか。",
+    "choices": [
+      {
+        "text": "バドミントン教室"
+      },
+      {
+        "text": "卓球教室"
+      },
+      {
+        "text": "水泳教室"
+      },
+      {
+        "text": "テニス教室"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Kelas siang hari mana yang bisa diikuti tanpa reservasi dan pesertanya boleh meminjam raket?",
+    "explanation": "Yang dicari harus memenuhi tiga hal sekaligus, yaitu boleh meminjam raket, tidak perlu mendaftar lebih dulu, dan diadakan siang hari. Hanya バドミントン教室 yang memenuhi ketiganya, karena dimulai pukul 15.30, tidak perlu mendaftar, dan raketnya bisa dipinjam di tempat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "卓球教室 adalah kelas tenis meja. Pesertanya memang tidak perlu mendaftar dan boleh meminjam raket, tetapi kelas ini berlangsung pagi pukul 10.00 sampai 11.30, bukan siang."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "水泳教室 adalah kelas renang. Kelas ini diadakan pagi pukul 09.30 sampai 11.00, biayanya 300 yen, dan pesertanya wajib mendaftar, jadi tidak cocok dengan syarat soal."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "テニス教室 adalah kelas tenis. Kelas ini diadakan siang pukul 13.00 sampai 15.00, tetapi pesertanya harus mendaftar dan membawa raket sendiri, karena raket tidak dipinjamkan di tempat."
+      }
+    ],
+    "evidence": "バドミントン教室 dijadwalkan 午後三時半から五時まで dengan 参加費は無料です dan 申し込みはいりません. Teks juga menyebut ラケットは会場で借りることもできます, sehingga syarat meminjam raket, tanpa pendaftaran, dan siang hari terpenuhi.",
+    "tags": [
+      "pencarian-informasi",
+      "olahraga",
+      "syarat-pendaftaran"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n3-stim-rein-205"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n3-stim-reme-201",
+    "exam": "n3",
+    "title": "食前の言葉",
+    "text": "日本では、食事の前に「いただきます」と言います。この言葉には、料理を作ってくれた人だけでなく、野菜や魚などの命にも感謝する意味があるそうです。私は子どものころ、意味を考えずに言っていました。\n\n大学で日本語を勉強してから、国によって食前の言葉が違うことに気づきました。私の国では、食前に特別な言葉を言わない家庭も多いです。日本では家族でも当たり前に言うので、少し不思議でした。言葉にしなくても感謝の気持ちは持てると思います。でも、声に出すと、一緒に食べる人や作った人に気持ちが伝わりやすくなると思います。\n\n先月、留学生の友達にこの話をしたら、自分の国にも食べる前に感謝を言う習慣があると教えてくれました。言葉は違っても、食べ物を大切にする気持ちは共通していると感じました。文化を比べるときは、違いだけでなく似ているところも大切だと思います。",
+    "translation": "Di Jepang, sebelum makan orang mengucapkan 「いただきます」. Katanya, kata ini bukan hanya mengandung rasa terima kasih kepada orang yang memasak, tetapi juga kepada nyawa sayuran dan ikan. Waktu kecil, saya mengucapkannya tanpa memikirkan artinya.\n\nSetelah belajar bahasa Jepang di universitas, saya menyadari bahwa kata sebelum makan berbeda di tiap negara. Di negara saya, banyak keluarga yang tidak mengucapkan kata khusus sebelum makan. Di Jepang, bahkan dalam keluarga kata itu diucapkan secara wajar, jadi awalnya saya merasa atidak aneh. Saya pikir rasa syukur tetap bisa dimiliki tanpa diucapkan. Tetapi, jika diucapkan, perasaan itu lebih mudah tersampaikan kepada orang yang makan bersama atau orang yang memasak.\n\nBulan lalu, ketika saya menceritakan hal ini kepada teman mahasiswa asing, ia memberitahu bahwa di negaranya juga ada kebiasaan mengucapkan rasa terima kasih sebelum makan. Saya merasa bahwa meskipun katanya berbeda, perasaan menghargai makanan itu sama. Ketika membandingkan budaya, bukan hanya perbedaan, tetapi juga persamaan yang perlu diperhatikan.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n3-reme-201",
+    "exam": "n3",
+    "type": "reading_medium",
+    "timedSection": "grammar_reading",
+    "scoringSection": "reading",
+    "order": 339,
+    "prompt": "筆者は、あいさつの言葉を声に出すことについて、どのように考えていますか。",
+    "choices": [
+      {
+        "text": "声に出すことで、一緒に食べる人や作った人に感謝の気持ちが伝わりやすくなると考えている。"
+      },
+      {
+        "text": "感謝の気持ちは言葉にしなくても持てるので、声に出さないほうがよいと考えている。"
+      },
+      {
+        "text": "国によって食前の言葉が違うので、自分の国の習慣だけを大切にすべきだと考えている。"
+      },
+      {
+        "text": "意味を考えずに言っても、作った人に気持ちが伝わりやすいと考えている。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Bagaimana pendapat penulis tentang mengucapkan kata sapaan sebelum makan dengan suara?",
+    "explanation": "Penulis memang mengatakan rasa syukur bisa dimiliki tanpa diucapkan, tetapi setelah itu ia menekankan manfaat mengucapkannya. Kalimat でも、声に出すと、一緒に食べる人や作った人に気持ちが伝わりやすくなると思います berarti jika diucapkan, perasaan lebih mudah tersampaikan kepada orang yang makan bersama atau yang memasak. Itulah pandangannya tentang mengucapkan kata sebelum makan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini berarti rasa syukur bisa ada tanpa kata sehingga sebaiknya tidak diucapkan. Penulis tidak menyarankan diam saja, ia justru mengatakan bahwa mengucapkannya membuat perasaan lebih mudah tersampaikan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti karena kata sebelum makan berbeda antarbudaya, sebaiknya hanya menghargai kebiasaan negara sendiri. Penulis tidak mengatakan itu, ia malah merasa ada perasaan yang sama dan menganggap persamaan budaya juga penting."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini berarti meskipun diucapkan tanpa memikirkan makna, perasaan mudah sampai kepada orang yang memasak. Teks hanya menyebut penulis waktu kecil mengucapkannya tanpa berpikir, bukan bahwa cara itu membuat perasaan tersampaikan."
+      }
+    ],
+    "evidence": "でも、声に出すと、一緒に食べる人や作った人に気持ちが伝わりやすくなると思います menunjukkan pandangan penulis tentang mengucapkan kata sebelum makan.",
+    "tags": [
+      "membaca-medium",
+      "bahasa-dan-budaya",
+      "kebiasaan-makan"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n3-stim-reme-201"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n3-stim-reme-202",
+    "exam": "n3",
+    "title": "郵便局と銀行",
+    "text": "先週、引っ越しの荷物を友達に送るため、郵便局へ行きました。重い荷物だったので、できるだけ安い方法を聞くと、局員の人が「この大きさなら、この箱がいいですよ」と教えてくれました。住所を書く紙をなくしそうになりましたが、窓口の横に用意されていて、助かりました。\n\n郵便局を出た後、家賃を払うために銀行へ行く予定でした。しかし、その日は日曜日で、銀行は閉まっていました。困っていると、友達が「郵便局でもお金を下ろせるよ」と言いました。調べてみると、同じ郵便局にATMがあり、カードでお金を下ろすことができました。\n\n今まで、郵便局は手紙や荷物を出すだけの場所だと思っていました。でも、今は銀行と同じように使えることが分かり、雨の日でも近い場所で用事が済むので、とても便利だと感じています。ただし、送る荷物の大きさや重さによって料金が変わるので、次は家で調べてから行こうと思っています。",
+    "translation": "Pekan lalu, untuk mengirim barang pindahan kepada teman, saya pergi ke kantor pos. Karena barangnya berat, ketika saya bertanya cara termurah, petugas berkata, 'Kalau ukurannya segini, kotak ini bagus.' Saya hampir kehilangan kertas untuk menulis alamat, tetapi kertas itu sudah disediakan di samping loket, jadi saya tertolong.\n\nSetelah keluar dari kantor pos, saya berencana pergi ke bank untuk membayar uang sewa. Namun, hari itu hari Minggu, dan bank tutup. Ketika saya kebingungan, teman berkata, 'Di kantor pos juga bisa menarik uang, lho.' Ternyata di kantor pos yang sama ada ATM, dan saya bisa menarik uang dengan kartu.\n\nSampai sekarang saya mengira kantor pos hanya tempat untuk mengirim surat dan barang. Tetapi sekarang saya tahu kantor pos bisa dipakai seperti bank, dan pada hari hujan pun urusan selesai di tempat dekat, jadi saya merasa sangat praktis. Namun, karena tarif berubah sesuai ukuran dan berat barang yang dikirim, lain kali saya akan memeriksanya di rumah dulu sebelum pergi.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n3-reme-202",
+    "exam": "n3",
+    "type": "reading_medium",
+    "timedSection": "grammar_reading",
+    "scoringSection": "reading",
+    "order": 340,
+    "prompt": "筆者が郵便局を便利だと感じているのは、なぜですか。",
+    "choices": [
+      {
+        "text": "荷物の大きさや重さを家で調べなくても、料金がいつも同じだから。"
+      },
+      {
+        "text": "銀行が閉まっている日でも、窓口で家賃を払えるから。"
+      },
+      {
+        "text": "重い荷物でも、局員が無料で箱を用意してくれるから。"
+      },
+      {
+        "text": "銀行と同じようにお金を下ろせて、近い場所で用事が済むから。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Mengapa penulis merasa kantor pos praktis?",
+    "explanation": "Penulis merasa terbantu karena di kantor pos yang sama ada ATM, jadi ia bisa menarik uang dan urusannya selesai di tempat yang dekat. Perhatikan bagian 銀行と同じように使えることが分かり、雨の日でも近い場所で用事が済むので、とても便利だと感じています. Di situlah alasan yang berhubungan langsung dengan rasa praktis.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "料金がいつも同じ berarti tarifnya selalu sama, padahal teks mengatakan tarif berubah tergantung ukuran dan berat barang, dan penulis justru berencana memeriksanya di rumah."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "窓口で家賃を払える berarti bisa membayar uang sewa di loket, sedangkan yang bisa dilakukan adalah menarik uang lewat ATM, bukan membayar uang sewa di loket."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "無料で箱を用意してくれる berarti petugas menyiapkan kotak secara gratis, padahal teks hanya menyebut petugas memberi saran ukuran kotak dan kertas alamat tersedia di dekat loket. Itu bukan alasan kantor pos terasa praktis."
+      }
+    ],
+    "evidence": "銀行と同じように使えることが分かり、雨の日でも近い場所で用事が済むので、とても便利だと感じています menjelaskan alasan penulis merasa kantor pos praktis.",
+    "tags": [
+      "membaca-medium",
+      "bank-dan-pos",
+      "alasan-kesimpulan"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n3-stim-reme-202"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n3-stim-reme-203",
+    "exam": "n3",
+    "title": "放課後の勉強",
+    "text": "私の学校では、毎週水曜日の放課後に、ボランティアの人が勉強を教えてくれる時間があります。私は数学が苦手で、最初は計算問題だけを聞こうと思っていました。しかし、担当の佐藤さんは「答えより、どこで分からなくなったかを一緒に見つけよう」と言いました。\n\n最初の日、私は分からないところをそのままにして進んでいたことに気づきました。佐藤さんは、私が書いた式を見ながら、一つずつ質問してくれました。おかげで、自分では計算ミスだと思っていたところが、実は意味を理解していなかったのだと分かりました。\n\n今は英語の長文でも、分からない言葉を飛ばさずに確認するようになりました。先生に聞くのは恥ずかしかったですが、質問すると、次に何を勉強すればいいかがはっきりします。この時間は、成績だけでなく、勉強の仕方を知るためにも必要だと思っています。",
+    "translation": "Di sekolah saya, setiap hari Rabu setelah pulang sekolah, ada waktu ketika orang sukarelawan mengajar saya belajar. Karena saya lemah dalam matematika, awalnya saya berniat hanya menanyakan soal hitungan. Namun, Pak Sato yang bertanggung jawab berkata, 'Daripada jawabannya, ayo cari bersama di mana kamu berhenti mengerti.'\n\nPada hari pertama, saya menyadari bahwa saya membiarkan bagian yang tidak saya mengerti begitu saja dan terus maju. Pak Sato melihat rumus yang saya tulis, lalu bertanya satu per satu. Berkat itu, saya tahu bahwa bagian yang saya kira salah hitung ternyata sebenarnya saya belum memahami maknanya.\n\nSekarang, bahkan dalam teks panjang bahasa Inggris, saya menjadi memeriksa kata yang tidak saya mengerti tanpa melewatinya. Bertanya kepada guru terasa memalukan, tetapi ketika bertanya, hal yang perlu dipelajari berikutnya menjadi jelas. Saya rasa waktu ini perlu bukan hanya untuk menaikkan nilai, tetapi juga untuk mengetahui cara belajar.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n3-reme-203",
+    "exam": "n3",
+    "type": "reading_medium",
+    "timedSection": "grammar_reading",
+    "scoringSection": "reading",
+    "order": 341,
+    "prompt": "筆者は、この時間を通して、どのようなことを学んだと考えていますか。",
+    "choices": [
+      {
+        "text": "分からないところを確認してから進む勉強の方法。"
+      },
+      {
+        "text": "計算問題を早く解くための方法。"
+      },
+      {
+        "text": "先生に質問しないで一人で勉強する方法。"
+      },
+      {
+        "text": "英語の長文を速く読むための方法。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Menurut penulis, hal apa yang dipelajari melalui waktu ini?",
+    "explanation": "Inti jawabannya ada pada perubahan cara belajar penulis. Ia tidak hanya mengejar nilai, tetapi belajar memeriksa bagian yang belum dipahami sebelum melanjutkan, seperti saat membaca teks panjang bahasa Inggris.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini berarti cara menyelesaikan soal hitungan dengan cepat. Teks memang menyebut soal hitungan, tetapi tidak membahas kecepatan. Masalah penulis adalah belum memahami arti, bukan lambat menghitung."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti cara belajar sendiri tanpa bertanya kepada guru. Teks justru mengatakan bertanya membuat hal yang perlu dipelajari berikutnya menjadi jelas, jadi bukan menghindari guru."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini berarti cara membaca teks panjang bahasa Inggris dengan cepat. Teks menyebut teks panjang bahasa Inggris, tetapi yang dilatih adalah tidak melewati kata yang belum dipahami, bukan kecepatan membaca."
+      }
+    ],
+    "evidence": "今は英語の長文でも、分からない言葉を飛ばさずに確認するようになりました dan 勉強の仕方を知るためにも必要だと思っています menunjukkan perubahan cara belajar yang dimaksud.",
+    "tags": [
+      "membaca-medium",
+      "kegiatan-sekolah",
+      "cara-belajar"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n3-stim-reme-203"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n3-stim-reme-204",
+    "exam": "n3",
+    "title": "はじめてのアルバイト",
+    "text": "私は大学の近くのカフェでアルバイトをしています。週に三日、夕方から五時間働いています。お金をためて、友だちと旅行に行きたかったからです。\n\n始めたばかりのころは、失敗ばかりでした。注文を間違えたり、お客さんの質問にすぐに答えられなかったりして、一日が終わると疲れていました。店長に「分からないことはメモして、家で復習するといいよ」と言われました。それから私は、毎晩寝る前に三十分、その日覚えたことをノートに書くようにしました。ノートを見返すと、次に気をつけることがよく分かりました。\n\n三か月たつと、自分で注文を全部受けられるようになりました。うれしかったのは、お客さんに「ありがとう」と言われたときです。今は、お金のためだけではなく、人と話すことが楽しいので続けています。これからも、卒業するまで続けるつもりです。",
+    "translation": "Saya bekerja paruh waktu di kafe dekat kampus. Tiga kali seminggu, dari sore selama lima jam. Waktu itu karena ingin menabung dan pergi jalan-jalan dengan teman.\n\nSaat baru mulai, saya selalu gagal. Salah mencatat pesanan dan tidak bisa langsung menjawab pertanyaan pelanggan, sehingga setelah satu hari selesai badan sudah lelah. Kepala toko berkata, 'Kalau ada yang tidak dipahami, catat, lalu pelajari lagi di rumah.' Sejak itu, setiap malam sebelum tidur selama tiga puluh menit saya menuliskan hal yang saya hafal hari itu di buku catatan. Kalau catatan itu saya buka lagi, saya jadi tahu apa yang harus diperhatikan berikutnya.\n\nSetelah tiga bulan, saya bisa menerima semua pesanan sendiri. Yang paling menyenangkan adalah ketika pelanggan mengucapkan 'terima kasih'. Sekarang bukan hanya karena uang, tapi karena senang mengobrol dengan orang, saya terus bekerja. Ke depannya pun saya berniat lanjut sampai lulus.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n3-reme-204",
+    "exam": "n3",
+    "type": "reading_medium",
+    "timedSection": "grammar_reading",
+    "scoringSection": "reading",
+    "order": 342,
+    "prompt": "アルバイトを始めたころと比べて、今の筆者の気持ちはどう変わりましたか。",
+    "choices": [
+      {
+        "text": "お金をためるためだけではなく、人と話すことも楽しいので続けている。"
+      },
+      {
+        "text": "お客さんの質問に答えられるようになったので、店長の代わりに教える仕事をしたいと思っている。"
+      },
+      {
+        "text": "注文の失敗がなくなったので、店長にほめられることが一番うれしいと思っている。"
+      },
+      {
+        "text": "旅行のためにお金がたまったら、早くアルバイトをやめようと思っている。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Dibandingkan saat baru mulai bekerja paruh waktu, bagaimana perubahan perasaan penulis sekarang?",
+    "explanation": "Di paragraf pertama penulis cerita bahwa ia bekerja demi menabung untuk jalan-jalan dengan teman. Di akhir teks ia bilang sekarang bukan hanya karena uang, tapi juga karena senang mengobrol dengan orang, jadi ia tetap bekerja.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "店長の代わりに教える仕事をしたい berarti ingin bekerja mengajari orang menggantikan kepala toko, padahal teks hanya menyebut penulis bisa menerima pesanan sendiri."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "店長にほめられる berarti dipuji kepala toko, padahal yang membuat penulis senang adalah ucapan terima kasih dari pelanggan, dan pujian kepala toko tidak disebut sama sekali."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "早くやめようと思っている berarti berniat cepat berhenti, sedangkan penulis justru menulis 卒業するまで続けるつもりです, jadi mau lanjut sampai lulus."
+      }
+    ],
+    "evidence": "今は、お金のためだけではなく、人と話すことが楽しいので続けています dibandingkan dengan alasan awal お金をためて、友だちと旅行に行きたかったからです, lalu ditutup dengan これからも、卒業するまで続けるつもりです.",
+    "tags": [
+      "membaca-medium",
+      "kerja-paruh-waktu",
+      "perubahan-perasaan"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n3-stim-reme-204"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n3-stim-reme-205",
+    "exam": "n3",
+    "title": "台所のタブレット",
+    "text": "以前、料理をするときは、紙に印刷したレシピを見ていました。しかし、料理中に手が汚れると、ページをめくるのが大変でした。また、材料を買う前に冷蔵庫の中を確認するのも面倒でした。\n\nそこで、去年の春から、台所に小さなタブレットを置くようになりました。タブレットには料理のアプリが入っていて、材料や作り方をすぐに調べられます。音声で「次の手順」と話すと、画面を触らなくても進められるので、手が汚れていても安心です。\n\n最初は、機械の操作が難しく、あまり使わないかもしれないと思っていました。しかし、慣れてからは、買い物の前に冷蔵庫の写真を撮っておいたり、家族と献立を相談したりするようにもなりました。もちろん、タブレットがあれば料理が必ずおいしくなるわけではありません。でも、準備の時間が短くなり、料理を楽しめるようになったと思います。",
+    "translation": "Dulu, saat memasak, saya melihat resep yang dicetak di kertas. Namun, jika tangan menjadi kotor saat memasak, membalik halaman terasa merepotkan. Selain itu, memeriksa isi kulkas sebelum membeli bahan juga terasa menyusahkan.\n\nKarena itu, sejak musim semi tahun lalu, saya mulai menaruh tablet kecil di dapur. Di tablet ada aplikasi masak, sehingga saya bisa langsung mencari bahan atau cara membuatnya. Jika saya mengatakan 'langkah berikutnya' dengan suara, saya bisa melanjutkan tanpa menyentuh layar, jadi aman meskipun tangan kotor.\n\nAwalnya, mengoperasikan mesinnya sulit, dan saya berpikir mungkin tidak akan sering memakainya. Namun, setelah terbiasa, saya juga mulai memotret isi kulkas sebelum berbelanja dan membicarakan menu dengan keluarga. Tentu saja, bukan berarti masakan pasti enak hanya karena ada tablet. Tetapi, waktu persiapan menjadi lebih singkat, dan saya merasa sekarang bisa menikmati memasak.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n3-reme-205",
+    "exam": "n3",
+    "type": "reading_medium",
+    "timedSection": "grammar_reading",
+    "scoringSection": "reading",
+    "order": 343,
+    "prompt": "筆者は、タブレットを使うようになって、どのような点をよいと考えていますか。",
+    "choices": [
+      {
+        "text": "タブレットがあれば料理が必ずおいしくなり、家族にも好評だと考えている点。"
+      },
+      {
+        "text": "機械の操作が最初から簡単で、料理の時間が半分になった点。"
+      },
+      {
+        "text": "準備の時間が短くなり、料理を楽しめるようになった点。"
+      },
+      {
+        "text": "冷蔵庫の中を確認しなくても、材料を買えるようになった点。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Menurut penulis, hal apa yang dianggap baik setelah mulai menggunakan tablet?",
+    "explanation": "Manfaat yang penulis rasakan muncul di bagian akhir. Penulis mengatakan 準備の時間が短くなり、料理を楽しめるようになった, jadi waktu persiapan menjadi lebih singkat dan ia bisa menikmati memasak.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "必ずおいしくなる berarti pasti menjadi enak, padahal teks justru mengatakan 必ずおいしくなるわけではありません dan tidak ada cerita bahwa keluarganya memberi pujian."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "最初から簡単 berarti mudah sejak awal, padahal penulis merasa 操作が難しく pada awalnya, dan teks tidak menyebut waktu memasak menjadi setengah."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "確認しなくても berarti tanpa memeriksa, sedangkan penulis tetap memeriksa isi kulkas dengan memotretnya sebelum berbelanja."
+      }
+    ],
+    "evidence": "準備の時間が短くなり、料理を楽しめるようになったと思います menunjukkan hal baik yang penulis rasakan setelah memakai tablet.",
+    "tags": [
+      "membaca-medium",
+      "teknologi",
+      "kebiasaan-memasak"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n3-stim-reme-205"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n3-stim-reme-206",
+    "exam": "n3",
+    "title": "青いノート",
+    "text": "先週の金曜日、仕事が終わってから、駅の近くの本屋に寄りました。会計のとき、いつも使っている青いノートをカバンから出して、そのまま店の台に置いたようです。家に帰ってから気がつき、中には大切な書類が入っていたので、とても慌てました。\n\n次の朝、本屋に電話すると、店の人は「青いノートは届いていますよ」と教えてくれました。しかし、店は十時から開くので、それまで待たなければなりませんでした。バスに乗ったとき、ノートをカバンに入れたつもりで、手に持ったままだったのかもしれません。\n\n十時になって店に行くと、ノートはきれいなままでした。店の人は「昨日は忙しくて、届いたことを確認したのが閉店後でした。連絡が遅くなってすみません」と説明しました。それからは、出かける前にカバンの中を一度たしかめるようになりました。",
+    "translation": "Jumat lalu, setelah selesai kerja, saya mampir ke toko buku dekat stasiun. Saat membayar, sepertinya saya mengeluarkan buku catatan biru yang biasa saya pakai dari tas, lalu meninggalkannya di meja toko. Setelah sampai rumah saya baru sadar, dan karena di dalamnya ada dokumen penting, saya sangat panik.\n\nKeesokan paginya, ketika saya menelepon toko buku, orang di toko memberi tahu, 'Buku catatan biru sudah sampai di sini.' Namun, toko baru buka jam sepuluh, jadi saya harus menunggu sampai saat itu. Saat naik bus, saya mengira sudah memasukkan buku catatan ke tas, tetapi mungkin sebenarnya masih saya pegang.\n\nSetelah jam sepuluh, saya pergi ke toko dan buku catatan itu masih dalam keadaan bersih. Orang di toko menjelaskan, 'Kemarin kami sibuk, dan baru memastikan buku itu sudah sampai setelah toko tutup. Maaf memberi kabar terlambat.' Sejak itu, sebelum pergi saya jadi memastikan sekali isi tas.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n3-reme-206",
+    "exam": "n3",
+    "type": "reading_medium",
+    "timedSection": "grammar_reading",
+    "scoringSection": "reading",
+    "order": 344,
+    "prompt": "店の人は、ノートが届いたことをすぐに知らせられなかった理由を何と言っていますか。",
+    "choices": [
+      {
+        "text": "店が十時から開くので、それまで確認する人がいなかったから。"
+      },
+      {
+        "text": "昨日は忙しくて、届いたことを確認したのが閉店後だったから。"
+      },
+      {
+        "text": "バスに乗ったときに手に持ったままで、店の台に置いていなかったから。"
+      },
+      {
+        "text": "ノートの中に大切な書類があり、持ち主が分からなかったから。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Menurut orang toko, apa alasan mereka tidak bisa segera memberi tahu bahwa buku catatan sudah sampai?",
+    "explanation": "Jawabannya ada pada kata-kata orang toko di bagian akhir. Ia mengatakan 昨日は忙しくて、届いたことを確認したのが閉店後でした, jadi mereka baru memastikan setelah toko tutup dan baru menghubungi keesokan harinya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini berarti toko buka jam sepuluh sehingga belum ada yang memeriksa. Jam sepuluh disebut sebagai waktu penulis menunggu, bukan alasan toko lambat menghubungi."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti saat naik bus buku masih dipegang dan tidak ditaruh di meja toko. Itu dugaan penulis tentang tempat hilang, bukan alasan toko belum menghubungi."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini berarti ada dokumen penting di dalam buku dan pemiliknya tidak diketahui. Penulis yang panik karena dokumen itu, sedangkan orang toko tidak menyebut hal itu sebagai alasan."
+      }
+    ],
+    "evidence": "店の人は「昨日は忙しくて、届いたことを確認したのが閉店後でした。連絡が遅くなってすみません」と説明しました。",
+    "tags": [
+      "membaca-medium",
+      "barang-hilang",
+      "alasan-toko"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n3-stim-reme-206"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n3-stim-resh-201",
+    "exam": "n3",
+    "title": "留守番電話のメッセージ",
+    "text": "昨日の夜、友だちの佐藤さんから電話があった。でも、私はお風呂に入っていて出られなかった。後で留守番電話を聞くと、『明日の朝、駅に八時に来てほしい。電車が止まるかもしれないので、遅れるときはメールして』と入っていた。私はすぐに『八時に行きます』と返事を送った。今朝、駅に着いたが、佐藤さんはまだ来ていなかった。どうやら私のメールに気づいていないようだ。",
+    "translation": "Tadi malam teman saya, Sato, menelepon. Tetapi saya sedang mandi sehingga tidak bisa mengangkat. Setelah itu, ketika saya mendengarkan mesin penjawab, ada pesan, 'Besok pagi tolong datang ke stasiun pukul delapan. Karena kereta mungkin berhenti, kalau terlambat kirim email.' Saya langsung mengirim balasan, 'Saya akan datang pukul delapan.' Pagi ini saya sampai di stasiun, tetapi Sato belum datang. Sepertinya dia belum menyadari email saya.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n3-resh-201",
+    "exam": "n3",
+    "type": "reading_short",
+    "timedSection": "grammar_reading",
+    "scoringSection": "reading",
+    "order": 345,
+    "prompt": "この文章から分かることは何ですか。",
+    "choices": [
+      {
+        "text": "佐藤さんは、この人からの返事にまだ気づいていないようだ。"
+      },
+      {
+        "text": "この人は、八時に駅に着いて、佐藤さんを待たずに帰った。"
+      },
+      {
+        "text": "佐藤さんは、電車が止まって駅に来られなかったようだ。"
+      },
+      {
+        "text": "この人は、お風呂に入る前に佐藤さんへ電話をかけ直した。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Apa yang dapat diketahui dari teks ini?",
+    "explanation": "Kalimat terakhir, どうやら私のメールに気づいていないようだ, menunjukkan bahwa Sato belum melihat balasan yang dikirim penulis. Penulis sudah menulis 八時に行きます lewat pesan, tetapi Sato sepertinya belum membaca pesan itu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "待たずに帰った berarti pulang tanpa menunggu. Teks hanya menyebut penulis tiba di stasiun pagi itu dan Sato belum datang, tanpa menyebut penulis pergi meninggalkan stasiun."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "電車が止まって駅に来られなかったようだ berarti sepertinya kereta berhenti sehingga Sato tidak bisa datang ke stasiun. Teks hanya menyebut 電車が止まるかもしれない sebagai kemungkinan yang dikhawatirkan Sato di dalam pesannya, bukan kejadian yang benar-benar terjadi."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "電話をかけ直した berarti menelepon balik. Penulis tidak menelepon balik dan juga tidak melakukannya sebelum mandi. Dia baru mendengar pesan setelah keluar dari kamar mandi, lalu membalas dengan pesan tertulis."
+      }
+    ],
+    "evidence": "Kalimat 私はすぐに『八時に行きます』と返事を送った menunjukkan balasan sudah dikirim, sedangkan kalimat penutup どうやら私のメールに気づいていないようだ menunjukkan balasan itu belum disadari Sato.",
+    "tags": [
+      "telepon",
+      "pesan",
+      "pemahaman"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n3-stim-resh-201"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n3-stim-resh-202",
+    "exam": "n3",
+    "title": "父の料理",
+    "text": "私の父は去年仕事をやめ、母が病気になったのをきっかけに料理を始めた。最初は味が薄いと言われることもあったが、今では母が父の作るスープを楽しみにしている。父は休みの日には自分で市場へ行き、野菜を選ぶようになった。「家族のために作る料理は、仕事より難しいが、とても楽しい」と父は話す。私も実家に帰ったとき、父と一緒に台所に立つようになった。",
+    "translation": "Ayah saya berhenti bekerja tahun lalu dan mulai memasak setelah ibu sakit. Awalnya kadang ada yang bilang rasanya hambar, tetapi sekarang ibu menantikan sup buatan ayah. Pada hari libur ayah pergi sendiri ke pasar dan memilih sayur. Ayah berkata, memasak untuk keluarga lebih sulit daripada pekerjaan, tetapi sangat menyenangkan. Saya pun ikut berdiri di dapur bersama ayah ketika pulang ke rumah.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n3-resh-202",
+    "exam": "n3",
+    "type": "reading_short",
+    "timedSection": "grammar_reading",
+    "scoringSection": "reading",
+    "order": 346,
+    "prompt": "この文章から、筆者の父について正しいものはどれか。",
+    "choices": [
+      {
+        "text": "父は仕事をしていたころから、料理が得意だった。"
+      },
+      {
+        "text": "母の病気をきっかけに料理を始め、今は家族に喜ばれている。"
+      },
+      {
+        "text": "母に味が薄いと言われて、料理を作るのをやめた。"
+      },
+      {
+        "text": "家族のために作る料理より、仕事のほうが難しいと感じている。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Dari teks ini, pernyataan yang benar tentang ayah penulis adalah yang mana?",
+    "explanation": "Jawaban yang benar ada di pilihan kedua. Teks menyebut ayah mulai memasak setelah berhenti bekerja dan ibunya sakit, lalu sekarang ibunya menantikan sup buatannya. Jadi ayah berubah karena keluarga dan masakannya dinikmati keluarga.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini berarti ayah sudah pandai memasak sejak masih bekerja, padahal teks menyebut dia baru mulai memasak setelah berhenti bekerja dan ibunya sakit."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti ayah berhenti memasak setelah ibunya bilang rasanya hambar, padahal teks hanya menyebut kadang ada yang bilang hambar dan sekarang ibunya justru menantikan sup buatannya."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini berarti ayah merasa pekerjaan lebih sulit daripada memasak untuk keluarga, sedangkan teks justru menyebut memasak untuk keluarga lebih sulit daripada pekerjaan."
+      }
+    ],
+    "evidence": "Teks menyebut 母が病気になったのをきっかけに料理を始めた dan 今では母が父の作るスープを楽しみにしている, jadi ayah mulai memasak karena sakitnya ibu dan sekarang masakannya dinikmati keluarga.",
+    "tags": [
+      "keluarga",
+      "bacaan-pendek",
+      "kesimpulan"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n3-stim-resh-202"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n3-stim-resh-203",
+    "exam": "n3",
+    "title": "市の図書館からのお知らせ",
+    "text": "市の図書館からのお知らせです。来月から、平日の開館時間が午後八時までに延びます。本は三週間借りられ、返すときは閉館後でも入口の返却箱に入れられます。また、土曜日の午後には、本の選び方を相談できるサービスが始まります。利用には前の週の木曜日までの予約が必要です。カードを持っていない人も、受付でその場で作れます。相談は先着十人までで、電話でも申し込めます。毎月第三月曜日は休みです。",
+    "translation": "Ini pengumuman dari perpustakaan kota. Mulai bulan depan, jam buka hari biasa diperpanjang sampai pukul delapan malam. Buku dapat dipinjam selama tiga minggu, dan saat mengembalikan, buku tetap bisa dimasukkan ke kotak pengembalian di pintu masuk meskipun perpustakaan sudah tutup. Selain itu, pada Sabtu sore akan dimulai layanan konsultasi untuk memilih buku. Untuk memakainya, diperlukan reservasi paling lambat Kamis minggu sebelumnya. Orang yang belum punya kartu juga bisa membuatnya langsung di meja penerimaan. Konsultasi dibatasi untuk sepuluh orang pertama, dan pendaftaran juga bisa dilakukan lewat telepon. Setiap Senin ketiga dalam sebulan, perpustakaan tutup.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n3-resh-203",
+    "exam": "n3",
+    "type": "reading_short",
+    "timedSection": "grammar_reading",
+    "scoringSection": "reading",
+    "order": 347,
+    "prompt": "このお知らせについて、正しいものはどれですか。",
+    "choices": [
+      {
+        "text": "平日の開館時間は、午後七時までに延びる。"
+      },
+      {
+        "text": "閉館後に本を返すときは、返却箱に入れられない。"
+      },
+      {
+        "text": "本は、これまでより短い二週間借りられるようになる。"
+      },
+      {
+        "text": "土曜日の相談サービスは、前の週の木曜日までに予約が必要だ。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Tentang pengumuman ini, manakah yang benar?",
+    "explanation": "Teks menyebut 利用には前の週の木曜日までの予約が必要です untuk layanan konsultasi hari Sabtu. Jadi, untuk memakai layanan itu, pengguna harus melakukan reservasi paling lambat Kamis minggu sebelumnya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini berarti jam buka hari biasa diperpanjang sampai pukul tujuh malam. Padahal pengumuman menyebut 午後八時まで, jadi jam bukanya sampai pukul delapan malam."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini berarti buku tidak bisa dimasukkan ke kotak pengembalian setelah perpustakaan tutup. Teks justru menyebut 閉館後でも入口の返却箱に入れられます, jadi buku tetap bisa dikembalikan lewat kotak itu."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti buku bisa dipinjam dua minggu, lebih singkat dari sebelumnya. Teks justru menyebut 三週間借りられ, jadi masa pinjamnya tiga minggu."
+      }
+    ],
+    "evidence": "Kalimat 利用には前の週の木曜日までの予約が必要です menjadi dasar bahwa layanan konsultasi hari Sabtu memerlukan reservasi sampai Kamis minggu sebelumnya. Bagian lain menyebut jam buka 午後八時まで, masa pinjam 三週間, dan pengembalian lewat 返却箱 setelah perpustakaan tutup.",
+    "tags": [
+      "pengumuman-perpustakaan",
+      "informasi",
+      "detail"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n3-stim-resh-203"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n3-stim-resh-204",
+    "exam": "n3",
+    "title": "公園を走る習慣",
+    "text": "私は去年の春から、週に二回、近くの公園を走っている。最初は十分走るだけで疲れていたが、今は三十分続けて走れる。走る前に水を飲むことと、走った後は同じ場所で体を伸ばすことを決めている。雨の日は無理をせず、家で軽い運動をする。忙しくて行けない週もあったが、次の週に一回でも走れば続けられると思っている。走ることが生活の一部になり、夜もよく眠れるようになった。",
+    "translation": "Sejak musim semi tahun lalu, saya berlari di taman dekat rumah dua kali seminggu. Awalnya, berlari sepuluh menit saja sudah membuat saya lelah, tetapi sekarang saya bisa berlari terus selama tiga puluh menit. Saya memutuskan untuk minum air sebelum berlari dan melakukan peregangan di tempat yang sama setelah berlari. Pada hari hujan, saya tidak memaksakan diri dan melakukan olahraga ringan di rumah. Ada juga minggu ketika saya sibuk dan tidak bisa pergi, tetapi saya berpikir bahwa jika minggu berikutnya berlari sekali saja, saya tetap bisa melanjutkan. Berlari menjadi bagian dari hidup saya, dan sekarang saya juga bisa tidur nyenyak di malam hari.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n3-resh-204",
+    "exam": "n3",
+    "type": "reading_short",
+    "timedSection": "grammar_reading",
+    "scoringSection": "reading",
+    "order": 348,
+    "prompt": "筆者は、走ることを続けるために、どのような考えを持っていますか。",
+    "choices": [
+      {
+        "text": "忙しい週は休み、その次の週に二回走って取り戻すようにしている。"
+      },
+      {
+        "text": "雨の日も公園へ出て、三十分走るのをやめないようにしている。"
+      },
+      {
+        "text": "走った後は場所を変えて体を伸ばし、よく眠れるようにしている。"
+      },
+      {
+        "text": "走れない週があっても、次の週に少しでも走れば続いていると考えている。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Apa pandangan penulis agar dapat terus berlari?",
+    "explanation": "Kalimat tentang minggu yang sibuk menunjukkan pandangan penulis. Penulis tidak menuntut diri untuk berlari setiap minggu; asalkan minggu berikutnya berlari sekali saja, ia merasa bisa terus melanjutkan. Pilihan benar menyampaikan gagasan itu dengan kata-kata sendiri.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "忙しい週は休み、その次の週に二回走って取り戻す berarti meliburkan diri pada minggu sibuk lalu berlari dua kali minggu berikutnya untuk mengejar. Teks menyebut satu kali pun pada minggu berikutnya sudah cukup, bukan dua kali."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "雨の日も公園へ出て、三十分走るのをやめないようにしている berarti tetap keluar ke taman dan berlari tiga puluh menit meski hujan. Teks justru menyebut pada hari hujan penulis tidak memaksakan diri dan hanya berolahraga ringan di rumah."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "走った後は場所を変えて体を伸ばし、よく眠れるようにしている berarti setelah berlari pindah tempat untuk peregangan agar bisa tidur nyenyak. Teks menyebut peregangan dilakukan di tempat yang sama, dan tidur nyenyak adalah hasil kebiasaan berlari, bukan tujuan peregangan."
+      }
+    ],
+    "evidence": "忙しくて行けない週もあったが、次の週に一回でも走れば続けられると思っている berisi cara penulis memandang kelanjutan lari. Kalimat sebelumnya juga menyebut aturan saat hujan dan peregangan di tempat yang sama.",
+    "tags": [
+      "olahraga",
+      "kebiasaan",
+      "pemahaman"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n3-stim-resh-204"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n3-stim-resh-205",
+    "exam": "n3",
+    "title": "地域の緑のカーテン",
+    "text": "去年の夏、町内会で「緑のカーテン」を作ることにした。朝顔やゴーヤを植えて、建物の窓の前に育てる。最初は手間がかかると反対する人もいたが、夏になると部屋の温度が下がり、冷房の使用も減った。収穫したゴーヤは子ども会の料理会で使った。今年は参加する家が増え、苗を交換する日もできた。植物を育てるだけでなく、近所の人が話すきっかけにもなっている。",
+    "translation": "Musim panas lalu, paguyuban warga memutuskan membuat tirai hijau. Mereka menanam bunga pagi dan labu pahit di depan jendela bangunan. Awalnya ada orang yang menentang karena dianggap merepotkan, tetapi saat musim panas tiba suhu ruangan turun dan pemakaian pendingin udara juga berkurang. Labu pahit hasil panen dipakai dalam acara memasak anak-anak. Tahun ini jumlah keluarga yang ikut bertambah, dan bahkan muncul hari untuk bertukar bibit. Bukan hanya menanam tanaman, kegiatan ini juga menjadi kesempatan bagi warga sekitar untuk berbicara.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n3-resh-205",
+    "exam": "n3",
+    "type": "reading_short",
+    "timedSection": "grammar_reading",
+    "scoringSection": "reading",
+    "order": 349,
+    "prompt": "この活動について、筆者が一番伝えたいことは何ですか。",
+    "choices": [
+      {
+        "text": "ゴーヤの料理会のために、町内会が毎年苗を配っている。"
+      },
+      {
+        "text": "植物を育てる活動を通して、地域の人のつながりも生まれている。"
+      },
+      {
+        "text": "反対する人がいたので、緑のカーテンの活動はあまり広がらなかった。"
+      },
+      {
+        "text": "冷房を使わないために、窓の前に必ずゴーヤを植えるべきだ。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Apa hal yang paling ingin disampaikan penulis tentang kegiatan ini?",
+    "explanation": "Bagian akhir teks menekankan bahwa selain menanam tanaman, kegiatan ini menjadi kesempatan bagi warga sekitar untuk berbicara. Manfaat suhu ruangan dan hasil panen hanya contoh tambahan, bukan pesan utama.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini berarti warga membagikan bibit setiap tahun untuk acara masak labu pahit. Teks menyebut labu pahit hasil panen dipakai di acara masak anak-anak dan tahun ini ada hari bertukar bibit, bukan pembagian bibit oleh paguyuban setiap tahun untuk acara masak."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti karena ada yang menentang, kegiatan tirai hijau tidak berkembang luas. Padahal teks menyebut penentang hanya muncul di awal dan tahun ini jumlah keluarga yang ikut bertambah."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini berarti untuk menghindari pemakaian pendingin, di depan jendela wajib ditanam labu pahit. Teks hanya menyebut pemakaian pendingin berkurang dan tanaman yang dipakai juga bunga pagi, jadi pilihan ini terlalu berlebihan."
+      }
+    ],
+    "evidence": "Kalimat penutup 植物を育てるだけでなく、近所の人が話すきっかけにもなっている menunjukkan bahwa kegiatan menanam juga menciptakan kesempatan bagi warga sekitar untuk berkomunikasi.",
+    "tags": [
+      "lingkungan",
+      "gagasan-utama",
+      "warga"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n3-stim-resh-205"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n3-stim-resh-206",
+    "exam": "n3",
+    "title": "なくした傘",
+    "text": "昨日の夕方、電車を降りたとき、傘を忘れたことに気づいた。黒い傘で、取っ手に青いひもがついている。駅の忘れ物センターに電話したら、同じような傘が届いていると言われた。今朝見に行くと、私の傘ではなかった。ひもが赤い傘だった。センターの人は、ほかの駅から届くこともあるので、明日もう一度来るように言った。傘は母にもらった大切なものなので、早く見つかってほしい。",
+    "translation": "Kemarin sore, saat turun dari kereta, saya menyadari payung saya tertinggal. Payungnya hitam dan ada tali biru di pegangannya. Ketika saya menelepon pusat barang hilang stasiun, saya diberi tahu bahwa ada payung yang mirip. Pagi ini saya pergi melihatnya, tetapi itu bukan payung saya. Payung itu bertali merah. Petugas pusat barang hilang mengatakan bahwa barang juga bisa datang dari stasiun lain, jadi saya diminta datang lagi besok. Payung itu penting karena pemberian ibu, jadi saya berharap segera ditemukan.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n3-resh-206",
+    "exam": "n3",
+    "type": "reading_short",
+    "timedSection": "grammar_reading",
+    "scoringSection": "reading",
+    "order": 350,
+    "prompt": "この人は、明日また忘れ物センターへ行くのはなぜですか。",
+    "choices": [
+      {
+        "text": "電話で傘の特徴を説明しなかったので、明日もう一度説明するように言われたから。"
+      },
+      {
+        "text": "自分の傘がほかの駅から届くかもしれないと、センターの人に言われたから。"
+      },
+      {
+        "text": "母にもらった傘をなくしたことを、母に伝えるために帰るから。"
+      },
+      {
+        "text": "今朝見た赤いひもの傘を、自分のものと間違えて持ち帰ったから。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Mengapa orang ini besok akan pergi lagi ke pusat barang hilang?",
+    "explanation": "Orang ini sudah menelepon dan pagi ini melihat ke pusat barang hilang, tetapi payung yang ada di sana bukan miliknya. Petugas menjelaskan bahwa payung bisa datang dari stasiun lain, jadi ia diminta datang lagi besok.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini berarti dia tidak menjelaskan ciri-ciri payung lewat telepon dan disuruh menjelaskan lagi besok. Teks hanya menyebut dia menelepon, lalu disuruh datang lagi karena payung bisa datang dari stasiun lain, bukan karena penjelasannya kurang."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti dia pulang untuk memberi tahu ibunya bahwa payung pemberian ibu hilang. Alasan dia kembali ke pusat barang hilang adalah menunggu kemungkinan payungnya datang dari stasiun lain, bukan untuk memberi tahu ibunya."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini berarti dia membawa pulang payung bertali merah karena mengira itu miliknya. Di teks dia justru melihat payung itu dan tahu bahwa itu bukan payungnya, jadi tidak ada yang dibawa pulang."
+      }
+    ],
+    "evidence": "Kalimat ほかの駅から届くこともあるので、明日もう一度来るように言った menunjukkan alasan ia diminta datang lagi besok, setelah payung yang dilihat pagi ini ternyata bukan miliknya.",
+    "tags": [
+      "barang-hilang",
+      "isi-teks",
+      "kereta"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n3-stim-resh-206"
+  }
+]

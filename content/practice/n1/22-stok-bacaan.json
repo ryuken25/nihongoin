@@ -1,0 +1,1067 @@
+[
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-rein-201",
+    "exam": "n1",
+    "title": "Pemberitahuan Tempat Penyimpanan Barang Hilang Pusat Kegiatan Warga",
+    "text": "市民交流センター落とし物保管所からのお知らせ\n\n十月一日から三十一日までに当センター内で届けられた落とし物は、下表のとおりです。保管期間は拾得日から三か月で、過ぎた物は処分します。ただし、現金、カード、携帯電話などは警察署に届けていますので、当センターではお返しできません。心当たりのある方は、受付時間内に身分証明書を持って一階総合案内へお越しください。受付時間は平日が午前九時から午後七時まで、土日祝日は午前九時から午後五時までです。電話での問い合わせは受け付けますが、郵送や代理の方への引き渡しはできません。傘や文房具、衣類などは、同じ特徴の物が複数ある場合、ご本人と確認できるまでお渡しできません。また、保管所にある物でも、施設の利用目的と関係のない物はお返しできないことがあります。届けられた物に名前や連絡先が書かれている場合は、こちらから連絡することがあります。ただし、読み取れない場合は連絡できません。受け取りの際は、拾得日と拾得場所を伝えてください。拾得物の持ち帰りは、必ず一階総合案内で手続きをしてください。勝手に持ち帰った場合は、盗難として扱うことがあります。\n\n品目拾得日拾得場所特徴・備考\n黒い折りたたみ傘十月三日二階閲覧室青い持ち手、白いタグに名前あり\n銀色の水筒十月七日会議室前五百ミリリットル、赤いふた\n図書館の本十月十二日一階ロビー表紙に「海と島」とある\n紺色の手袋十月十五日駐車場左手のみ\n黒い折りたたみ傘十月二十日一階ロビー青い持ち手、名前なし\n白いマフラー十月二十五日二階階段毛糸、端に緑の線",
+    "translation": "Pusat Kegiatan Warga, Pemberitahuan Tempat Penyimpanan Barang Hilang\n\nBarang hilang yang diserahkan di dalam pusat kegiatan ini antara 1 sampai 31 Oktober adalah seperti pada tabel di bawah. Masa penyimpanan tiga bulan sejak tanggal ditemukan, dan barang yang lewat masa itu akan dibuang. Namun, uang tunai, kartu, telepon seluler, dan sejenisnya telah diserahkan ke kantor polisi, jadi tidak dapat diambil di pusat kegiatan ini. Yang merasa kehilangan, silakan datang ke loket informasi lantai satu pada jam layanan dengan membawa kartu identitas. Jam layanan adalah hari kerja pukul 09.00 sampai 19.00, dan hari Sabtu, Minggu, serta hari libur pukul 09.00 sampai 17.00. Pertanyaan melalui telepon diterima, tetapi pengiriman pos dan penyerahan kepada wakil tidak dapat dilakukan. Untuk payung, alat tulis, pakaian, dan sejenisnya, jika ada beberapa barang dengan ciri yang sama, barang tidak akan diserahkan sampai identitas pemilik dapat dipastikan. Selain itu, meskipun barang ada di tempat penyimpanan, barang yang tidak berkaitan dengan tujuan penggunaan fasilitas mungkin tidak dapat dikembalikan. Jika barang yang diserahkan bertuliskan nama atau kontak, pihak pusat kegiatan dapat menghubungi. Namun, jika tulisan tidak dapat dibaca, pihak pusat kegiatan tidak dapat menghubungi. Saat mengambil, sebutkan tanggal dan tempat barang ditemukan. Pengambilan barang temuan harus melalui prosedur di loket informasi lantai satu. Jika membawa pulang tanpa prosedur, dapat dianggap sebagai pencurian.\n\nJenis barang | Tanggal ditemukan | Tempat ditemukan | Ciri dan keterangan\nPayung lipat hitam | 3 Oktober | Ruang baca lantai dua | Pegangan biru, ada nama pada tag putih\nBotol air perak | 7 Oktober | Depan ruang rapat | 500 mililiter, tutup merah\nBuku perpustakaan | 12 Oktober | Lobi lantai satu | Sampul bertuliskan \"Laut dan Pulau\"\nSarung tangan biru tua | 15 Oktober | Tempat parkir | Hanya tangan kiri\nPayung lipat hitam | 20 Oktober | Lobi lantai satu | Pegangan biru, tanpa nama\nSyal putih | 25 Oktober | Tangga lantai dua | Wol, ada garis hijau di ujung",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n1-rein-201",
+    "exam": "n1",
+    "type": "reading_information",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 331,
+    "prompt": "十月三日に二階閲覧室で、青い持ち手の黒い折りたたみ傘をなくした。白いタグに名前が書いてあった。十一月二十日（月）の午後六時に取りに行く場合、どのようにすればよいか。",
+    "choices": [
+      {
+        "text": "受付時間が過ぎているので、翌日の午前中に行く。"
+      },
+      {
+        "text": "警察署に届いているので、警察署で受け取る。"
+      },
+      {
+        "text": "電話で問い合わせ、家族に代理で取りに行ってもらう。"
+      },
+      {
+        "text": "一階総合案内で身分証明書を見せ、名前を確認してもらって受け取る。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Seseorang kehilangan payung lipat hitam berpegangan biru di ruang baca lantai dua pada 3 Oktober. Pada tag putih tertulis namanya. Jika ia hendak mengambilnya pada Senin, 20 November pukul 18.00, apa yang harus dilakukan?",
+    "explanation": "Cocokkan tanggal, jam, dan aturan pengambilan. 20 November adalah hari kerja dan pukul 18.00 masih dalam jam layanan sampai 19.00. Di tabel ada dua payung lipat hitam berpegangan biru, jadi tag putih berisi nama menjadi pembeda. Ambil di loket informasi lantai satu dengan menunjukkan kartu identitas.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini berarti pengambilan ditunda keesokan harinya karena jam layanan sudah lewat. Itu salah karena 20 November adalah hari kerja dan pukul 18.00 masih sebelum batas pukul 19.00."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini berarti payung diambil di kantor polisi karena sudah diserahkan ke sana. Itu salah karena yang diserahkan ke polisi hanya uang tunai, kartu, dan telepon seluler, sedangkan payung masih disimpan di pusat kegiatan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti cukup menelepon lalu keluarga mengambil sebagai wakil. Itu salah karena telepon hanya untuk bertanya, sedangkan penyerahan kepada wakil tidak diperbolehkan."
+      }
+    ],
+    "evidence": "受付時間は平日が午前九時から午後七時まで、土日祝日は午前九時から午後五時までです。表には「黒い折りたたみ傘　十月三日　二階閲覧室　青い持ち手、白いタグに名前あり」とあり、同じ特徴の物が複数ある場合はご本人と確認できるまでお渡しできません。",
+    "tags": [
+      "pencarian-informasi",
+      "barang-hilang",
+      "aturan-pengambilan"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n1-stim-rein-201"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-rein-202",
+    "exam": "n1",
+    "title": "Panduan Kursus Musim Dingin Universitas Warga Himawari",
+    "text": "ひまわり市民大学冬の講座案内\n申込みは十二月一日から八日まで、市のホームページか窓口で受け付けます。定員を超えた場合は抽選を行い、結果は十日までにメールで知らせます。受講料は初日に現金で支払ってください。市外に住む人も申し込めますが、市内在住者を優先します。一度に申し込めるのは二講座までで、時間が重なる講座は同時に申し込めません。講座によってはテキスト代が別にかかります。\n一初めての手話\n毎週水曜日、午後七時から八時半まで、全六回。高校生以上が対象で、定員二十人。受講料四千円のほか、テキスト代千二百円が必要です。手話を学んだことがない人向けで、簡単なあいさつと自己紹介を練習します。見学はできません。\n二写真で残す家族の記録\n毎週土曜日、午前十時から正午まで、全四回。中学生以上が対象で、定員十五人、受講料五千円。スマートフォンかカメラを持参してください。写真の撮り方と整理の仕方を学び、最後に小さなアルバムを作ります。パソコンは使いません。\n三文章を書く基礎\n毎週日曜日、午後一時半から三時まで、全五回。高校生以上が対象で、定員二十五人、受講料三千五百円。持ち物は筆記用具だけで、追加の費用はかかりません。案内文や手紙の書き方を学び、提出した文章には講師が添削をします。パソコンは使いません。\n四エクセルで家計簿\n毎週金曜日、午後六時半から八時まで、全四回。高校生以上が対象で、定員十二人、受講料四千五百円。ノートパソコンを持参し、エクセルの基本操作ができる人に限ります。家計簿の表を作り、グラフで支出を確認する方法を学びます。テキストはこちらで用意します。\n各講座の初回は、開始二十分前から会場で受付をします。駐車場はありませんので、自転車か公共交通機関をご利用ください。欠席した回の補講はありません。申込み後の講座変更はできません。",
+    "translation": "Panduan Kursus Musim Dingin Universitas Warga Himawari\nPendaftaran diterima dari 1 sampai 8 Desember melalui situs web kota atau loket. Jika pendaftar melebihi kuota, akan dilakukan undian dan hasilnya diberitahukan lewat email paling lambat tanggal 10. Biaya kursus dibayar tunai pada hari pertama. Warga luar kota juga dapat mendaftar, tetapi warga kota diprioritaskan. Dalam satu waktu hanya boleh mendaftar dua kursus, dan kursus yang jadwalnya bertabrakan tidak dapat didaftarkan bersamaan. Pada beberapa kursus, biaya buku teks dikenakan terpisah.\n1. Bahasa isyarat untuk pemula\nSetiap Rabu pukul 19.00 sampai 20.30, total enam kali. Untuk pelajar SMA ke atas, kuota 20 orang. Selain biaya kursus 4.000 yen, diperlukan biaya buku teks 1.200 yen. Untuk orang yang belum pernah belajar bahasa isyarat, peserta berlatih sapaan sederhana dan perkenalan diri. Tidak boleh hanya melihat.\n2. Merekam keluarga dalam foto\nSetiap Sabtu pukul 10.00 sampai 12.00, total empat kali. Untuk pelajar SMP ke atas, kuota 15 orang, biaya 5.000 yen. Bawa ponsel pintar atau kamera. Peserta belajar cara memotret dan menata foto, lalu membuat album kecil di akhir. Tidak menggunakan komputer.\n3. Dasar menulis kalimat\nSetiap Minggu pukul 13.30 sampai 15.00, total lima kali. Untuk pelajar SMA ke atas, kuota 25 orang, biaya 3.500 yen. Barang bawaan hanya alat tulis, dan tidak ada biaya tambahan. Peserta belajar menulis teks pengumuman dan surat, dan tulisan yang dikumpulkan akan dikoreksi pengajar. Tidak menggunakan komputer.\n4. Buku kas rumah tangga dengan Excel\nSetiap Jumat pukul 18.30 sampai 20.00, total empat kali. Untuk pelajar SMA ke atas, kuota 12 orang, biaya 4.500 yen. Bawa laptop dan hanya untuk orang yang bisa mengoperasikan Excel dasar. Peserta membuat tabel buku kas dan belajar memeriksa pengeluaran dengan grafik. Buku teks disediakan di sini.\nPada pertemuan pertama setiap kursus, pendaftaran ulang di lokasi dibuka dua puluh menit sebelum mulai. Tidak ada tempat parkir, jadi gunakan sepeda atau transportasi umum. Tidak ada kelas pengganti untuk pertemuan yang dilewatkan. Kursus tidak dapat diubah setelah mendaftar.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n1-rein-202",
+    "exam": "n1",
+    "type": "reading_information",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 332,
+    "prompt": "市外に住む会社員が、土日だけ通える講座を一つ探している。予算は四千円以内で、追加の費用はかけたくない。パソコンやカメラは持っておらず、添削を受けながら文章を書く力を伸ばしたい。どの講座を選ぶべきか。",
+    "choices": [
+      {
+        "text": "初めての手話"
+      },
+      {
+        "text": "文章を書く基礎"
+      },
+      {
+        "text": "写真で残す家族の記録"
+      },
+      {
+        "text": "エクセルで家計簿"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Seorang pegawai kantor yang tinggal di luar kota mencari satu kursus yang bisa diikuti hanya pada akhir pekan. Anggarannya maksimal 4.000 yen dan tidak ingin ada biaya tambahan. Ia tidak memiliki komputer atau kamera, dan ingin meningkatkan kemampuan menulis sambil mendapat koreksi. Kursus mana yang sebaiknya dipilih?",
+    "explanation": "Cocokkan hari, biaya total, barang bawaan, dan isi kursus. 文章を書く基礎 diadakan hari Minggu, biayanya 3.500 yen tanpa biaya tambahan, cukup membawa alat tulis, dan tulisan peserta dikoreksi pengajar.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "初めての手話 berarti kursus bahasa isyarat untuk pemula. Jadwalnya hari Rabu, jadi tidak bisa diikuti pada akhir pekan, dan total biayanya 5.200 yen karena masih ada biaya buku teks, sehingga melebihi anggaran."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "写真で残す家族の記録 berarti kursus memotret dan menata foto keluarga. Memang diadakan hari Sabtu, tetapi biayanya 5.000 yen dan peserta harus membawa ponsel pintar atau kamera, sedangkan orang itu tidak punya dan anggarannya di bawah 4.000 yen."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "エクセルで家計簿 berarti kursus membuat buku kas rumah tangga dengan Excel. Jadwalnya hari Jumat dan peserta wajib membawa laptop serta sudah bisa mengoperasikan Excel dasar, jadi tidak memenuhi syarat akhir pekan dan barang bawaan."
+      }
+    ],
+    "evidence": "文章を書く基礎 adalah satu-satunya pilihan yang diadakan 毎週日曜日, yaitu hari Minggu. 受講料三千五百円 dan 追加の費用はかかりません memenuhi batas biaya, 持ち物は筆記用具だけ berarti tidak perlu komputer atau kamera, dan 提出した文章には講師が添削をします sesuai keinginan mendapat koreksi.",
+    "tags": [
+      "pencarian-informasi",
+      "jadwal-kursus",
+      "biaya-kursus"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n1-stim-rein-202"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-rein-203",
+    "exam": "n1",
+    "title": "terjemahan bahasa Indonesia lengkap",
+    "text": "東雲駅前バスターミナル改修工事に伴う乗り場と時刻の変更\n十一月六日から十二月二十日まで、東雲駅前バスターミナルの改修工事を行います。工事中は一部の乗り場が使えないため、乗車場所と運行時刻が変わります。定期券と回数券は臨時運行のバスでもそのまま使えますが、空港連絡バスと深夜バスでは使えません。運賃は現金のほか交通系のカードでも払えます。つり銭は出ませんので、小銭を用意してください。\n一市内循環バス（市役所・市民病院経由）\n工事中は北口の仮設乗り場、三番から出ます。平日は午前七時から午後八時まで十分おき、土曜と休日は二十分おきに運行します。市役所前までは約十二分、市民病院までは約二十五分です。運賃は全区間二百二十円です。土曜と休日に限り、市役所前で乗り換えずに市民病院まで行ける便があり、行き先表示に「病院直行」と書いてあります。\n二東雲団地行き\n南口の四番乗り場から出ます。ただし午前九時から午後四時までの便は北口の三番から出ますので、ご注意ください。この系統は市役所や市民病院を通りません。\n三空港連絡バス\n北口の五番乗り場から一日六便。予約が必要で、発車の二十分前までに乗車券を買ってください。工事中は道路の混雑で到着が遅れることがあります。\n四深夜バス\n金曜と土曜の深夜だけ、南口の六番乗り場から午前零時三十分と一時十分に出ます。運賃は通常の二倍で、定期券は使えません。\n工事期間中、北口の駐輪場は利用できません。自転車で来る方は南口の臨時駐輪場を使ってください。詳しくは東雲交通案内所（午前八時半から午後六時）までお問い合わせください。",
+    "translation": "Terminal Bus Depan Stasiun Shinonome, Perubahan Halte dan Jam karena Perbaikan\nDari 6 November sampai 20 Desember akan dilakukan perbaikan di terminal bus depan Stasiun Shinonome. Karena sebagian halte tidak bisa dipakai selama perbaikan, tempat naik dan jam operasi berubah. Tiket bulanan dan kupon tetap bisa dipakai di bus operasi sementara, tetapi tidak berlaku di bus penghubung bandara dan bus tengah malam. Ongkos bisa dibayar tunai atau dengan kartu transportasi. Tidak ada uang kembalian, jadi siapkan uang receh.\n1. Bus lingkar kota (lewat balai kota dan rumah sakit kota)\nSelama perbaikan berangkat dari halte sementara nomor tiga di pintu utara. Hari kerja dari pukul 07.00 sampai 20.00 setiap sepuluh menit, Sabtu dan hari libur setiap dua puluh menit. Ke depan balai kota sekitar dua belas menit, ke rumah sakit kota sekitar dua puluh lima menit. Ongkos semua rute 220 yen. Khusus Sabtu dan hari libur ada bus yang sampai ke rumah sakit kota tanpa transit di depan balai kota, dan pada papan tujuan tertulis 病院直行.\n2. Tujuan Perumahan Shinonome\nBerangkat dari halte nomor empat di pintu selatan. Namun bus dari pukul 09.00 sampai 16.00 berangkat dari nomor tiga di pintu utara, mohon diperhatikan. Rute ini tidak melewati balai kota maupun rumah sakit kota.\n3. Bus penghubung bandara\nDari halte nomor lima pintu utara, enam kali sehari. Wajib reservasi, dan tiket harus dibeli paling lambat dua puluh menit sebelum berangkat. Selama perbaikan, bus bisa terlambat karena kemacetan.\n4. Bus tengah malam\nHanya Jumat dan Sabtu dini hari, dari halte nomor enam pintu selatan pukul 00.30 dan 01.10. Ongkos dua kali lipat dari biasa, dan tiket bulanan tidak berlaku.\nSelama perbaikan, tempat parkir sepeda di pintu utara tidak bisa dipakai. Yang datang bersepeda silakan memakai tempat parkir sepeda sementara di pintu selatan. Untuk informasi lebih lanjut hubungi kantor informasi Shinonome Kotsu (pukul 08.30 sampai 18.00).",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n1-rein-203",
+    "exam": "n1",
+    "type": "reading_information",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 333,
+    "prompt": "土曜日の午前十一時に、定期券を持っている会社員が東雲駅から市民病院へ行きたい。乗り換えずに一本で行きたい場合、どうすればよいか。",
+    "choices": [
+      {
+        "text": "南口の六番乗り場から、深夜バスに乗る。"
+      },
+      {
+        "text": "北口の三番乗り場から、東雲団地行きのバスに乗る。"
+      },
+      {
+        "text": "北口の五番乗り場から、空港連絡バスに乗る。"
+      },
+      {
+        "text": "北口の三番乗り場から、行き先表示に「病院直行」とある市内循環バスに乗る。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Seorang karyawan yang punya tiket bulanan ingin pergi dari Stasiun Shinonome ke rumah sakit kota pada Sabtu pukul 11.00. Kalau ingin naik satu bus saja tanpa transit, apa yang sebaiknya dilakukan?",
+    "explanation": "Yang perlu dicek berurutan: jam keberangkatan, halte mana yang dipakai saat ada perbaikan, dan apakah busnya benar lewat rumah sakit. Bus lingkar kota berangkat dari halte sementara nomor tiga di pintu utara. Khusus Sabtu dan hari libur ada bus bertanda 病院直行 yang langsung ke rumah sakit tanpa transit di depan balai kota, dan tiket bulanan tetap berlaku di bus ini.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "深夜バス berarti bus tengah malam dari halte nomor enam pintu selatan. Bus ini hanya jalan Jumat dan Sabtu dini hari, tarifnya dua kali lipat, dan tiket bulanan tidak bisa dipakai, jadi tidak cocok untuk perjalanan Sabtu pukul sebelas siang."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "東雲団地行き berarti bus tujuan Perumahan Shinonome. Halte nomor tiga di pintu utara memang benar untuk jam sebelas siang, tetapi bus ini tidak melewati balai kota maupun rumah sakit, jadi tidak mungkin sampai ke rumah sakit."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "空港連絡バス berarti bus penghubung bandara dari halte nomor lima pintu utara. Bus ini menuju bandara, harus dipesan paling lambat dua puluh menit sebelum berangkat, dan tiket bulanan tidak berlaku, jadi jelas bukan pilihan untuk ke rumah sakit."
+      }
+    ],
+    "evidence": "工事中は北口の仮設乗り場、三番から出ます。土曜と休日に限り、市役所前で乗り換えずに市民病院まで行ける便があり、行き先表示に「病院直行」と書いてあります。定期券と回数券は臨時運行のバスでもそのまま使えます。",
+    "tags": [
+      "pencarian-informasi",
+      "halte-bus",
+      "jadwal-dan-tiket"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n1-stim-rein-203"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-rein-204",
+    "exam": "n1",
+    "title": "Kelas Memasak Rumahan, Kursus Musim Gugur",
+    "text": "くらしの料理教室秋の講座\n参加費には材料費が含まれます。申込みは十月二日から八日まで、窓口か電話で受け付けます。定員を超えた場合は抽選で、結果は十日に電話で知らせます。会員でない人も申し込めますが、講座ごとの条件を確かめてください。申込みは一家族につき各講座一件までです。参加費は当日、現金で払ってください。受付は各講座の二十分前からです。駐車場に限りがあるため、公共交通機関を利用してください。都合が悪くなった場合は前日までに連絡してください。\n一親子で作るハンバーグ\n十月二十八日土曜日、午前十時から正午。小学生と保護者の二人一組が対象です。参加費は一組千五百円、定員八組。焼きたてをその場で試食しますが、持ち帰りはできません。エプロンと手拭きを持参してください。保護者だけ、子供だけでは参加できません。\n二基本のだし巻き卵\n十月二十九日日曜日、午前十時から正午。高校生以上が対象で、一人でも参加できます。参加費は五百円、定員十六人。卵の選び方と火加減を練習し、作ったものはその場で試食します。エプロンは教室で用意します。持ち帰り用の容器はありません。\n三お弁当のおかず\n十一月四日土曜日、午後一時から三時。中学生以上が対象で、一人でも参加できます。参加費は千円、定員十二人。揚げ物と煮物を二品作り、容器を持ってくれば持ち帰れます。エプロンは用意しますが数に限りがあるので、できるだけ持参してください。\n四パン作り入門\n十一月四日土曜日、午前十時から正午。小学生と保護者の二人一組が対象です。参加費は一組二千円、定員六組。生地をこねて三種類のパンを焼き、全部持ち帰れます。エプロンは教室で用意します。汚れてもよい服で来てください。保護者だけ、子供だけでは参加できません。",
+    "translation": "Kelas Memasak Rumahan, Kursus Musim Gugur\nBiaya kursus sudah termasuk biaya bahan. Pendaftaran diterima di loket atau lewat telepon dari tanggal 2 sampai 8 Oktober. Jika pendaftar melebihi kuota, peserta dipilih lewat undian dan hasilnya diberitahukan lewat telepon pada tanggal 10. Orang yang bukan anggota juga boleh mendaftar, tetapi harap periksa syarat setiap kursus. Pendaftaran dibatasi satu untuk setiap kursus per keluarga. Biaya dibayar tunai pada hari kursus. Loket dibuka dua puluh menit sebelum setiap kursus. Karena tempat parkir terbatas, gunakan transportasi umum. Jika berhalangan setelah mendaftar, beri kabar paling lambat sehari sebelumnya.\n1. Membuat hamburger steak bersama orang tua dan anak\nSabtu, 28 Oktober pukul 10.00 sampai 12.00. Untuk pasangan satu anak SD dan satu orang tua atau wali. Biaya 1.500 yen per pasangan, kuota delapan pasangan. Peserta mencicipi hamburger steak yang baru matang di tempat, tetapi tidak boleh membawa pulang. Siapkan celemek dan lap tangan sendiri. Orang tua saja atau anak saja tidak dapat mengikuti.\n2. Telur dadar gulung dashi dasar\nMinggu, 29 Oktober pukul 10.00 sampai 12.00. Untuk pelajar SMA ke atas dan boleh ikut sendiri. Biaya 500 yen, kuota 16 orang. Peserta berlatih memilih telur dan mengatur api, lalu mencicipi hasilnya di tempat. Celemek disediakan panitia. Tidak ada wadah untuk dibawa pulang.\n3. Lauk untuk bekal\nSabtu, 4 November pukul 13.00 sampai 15.00. Untuk pelajar SMP ke atas dan boleh ikut sendiri. Biaya 1.000 yen, kuota 12 orang. Peserta membuat dua macam lauk, yaitu gorengan dan masakan rebus, dan boleh membawanya pulang jika membawa wadah sendiri. Celemek disediakan, tetapi jumlahnya terbatas, jadi sebaiknya membawa sendiri.\n4. Pengantar membuat roti\nSabtu, 4 November pukul 10.00 sampai 12.00. Untuk pasangan satu anak SD dan satu orang tua atau wali. Biaya 2.000 yen per pasangan, kuota enam pasangan. Peserta menguleni adonan dan memanggang tiga jenis roti, lalu semuanya boleh dibawa pulang. Celemek disediakan panitia. Kenakan pakaian yang boleh kotor. Orang tua saja atau anak saja tidak dapat mengikuti.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n1-rein-204",
+    "exam": "n1",
+    "type": "reading_information",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 334,
+    "prompt": "Seorang ibu dan anak perempuannya yang duduk di kelas 5 SD ingin mengikuti kursus yang sama berdua pada Sabtu pagi. Di rumah mereka tidak punya celemek, dan masakan yang dibuat ingin dibawa pulang. Jika biaya harus maksimal 2.000 yen untuk satu pasangan, kursus mana yang sebaiknya dipilih?",
+    "choices": [
+      {
+        "text": "基本のだし巻き卵"
+      },
+      {
+        "text": "親子で作るハンバーグ"
+      },
+      {
+        "text": "パン作り入門"
+      },
+      {
+        "text": "お弁当のおかず"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Seorang ibu dan anak perempuannya kelas 5 SD ingin ikut kursus yang sama berdua pada Sabtu pagi. Mereka tidak punya celemek di rumah dan ingin membawa pulang masakan yang dibuat. Kalau biayanya harus maksimal 2.000 yen per pasangan, kursus mana yang sebaiknya dipilih?",
+    "explanation": "Cocokkan syarat hari, umur peserta, celemek, dan boleh tidaknya membawa pulang satu per satu. パン作り入門 diadakan Sabtu pukul 10.00 sampai 12.00 untuk pasangan anak SD dan orang tua, biayanya 2.000 yen per pasangan, celemek disediakan panitia, dan semua roti yang dipanggang boleh dibawa pulang, jadi semua syarat terpenuhi.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "基本のだし巻き卵 berarti kursus membuat telur dadar gulung dashi, celemeknya memang disediakan tetapi kursus ini diadakan hari Minggu dan hanya untuk pelajar SMA ke atas, sehingga anak SD tidak bisa ikut pada Sabtu pagi."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "親子で作るハンバーグ berarti kursus membuat hamburger steak bersama orang tua dan anak, memang untuk anak SD pada Sabtu pagi dengan biaya 1.500 yen, tetapi peserta wajib membawa celemek sendiri dan hasil masakannya tidak boleh dibawa pulang, jadi dua syarat keluarga ini tidak terpenuhi."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "お弁当のおかず berarti kursus membuat lauk untuk bekal, diadakan hari Sabtu tetapi mulai pukul 13.00 siang, hanya untuk pelajar SMP ke atas, dan celemek sebaiknya dibawa sendiri karena jumlahnya terbatas, jadi tidak cocok untuk anak SD pada Sabtu pagi."
+      }
+    ],
+    "evidence": "パン作り入門 diadakan 十一月四日土曜日、午前十時から正午 untuk 小学生と保護者の二人一組, biayanya 参加費は一組二千円, lalu エプロンは教室で用意します dan 全部持ち帰れます memenuhi semua syarat.",
+    "tags": [
+      "pencarian-informasi",
+      "syarat-peserta",
+      "biaya-kursus"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n1-stim-rein-204"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-rein-205",
+    "exam": "n1",
+    "title": "Brosur tur bus sehari Minato Kanko musim gugur",
+    "text": "みなと観光秋の日帰りバスツアーのご案内\n各ツアーとも、出発の十日までに電話か窓口でお申し込みください。定員になり次第締め切ります。最少催行人数は各十五人で、満たない場合は中止とし、前日までに連絡します。参加費は当日、出発前にバスの中でお支払いください。キャンセルは前日まで無料、当日は参加費の半額をいただきます。雨天でも実施しますが、荒天の場合は中止することがあります。昼食付きのツアーでは、食物アレルギーがある方は、申込みの際にお知らせください。座席は往復とも自由席です。\n一紅葉の渓谷ハイキング\n十一月三日（金・祝）。午前七時発、午後六時帰着。渓谷を歩く距離は八キロで、坂道が続きます。中学生以上が対象で、参加費は一人六千円、昼食の弁当と入浴料を含みます。歩きやすい靴と雨具をご用意ください。\n二温泉と陶芸体験\n十一月十一日（土）。午前九時発、午後四時半ごろ帰着。小学生以上が対象ですが、小学生は保護者と一緒に参加してください。参加費は大人五千円、小学生四千円で、昼食と入浴料を含みます。作った器は一か月後に郵送します。送料は別にかかります。\n三港町の朝市と水族館\n十一月十八日（土）。午前六時発、午後三時帰着。未就学児は無料、小学生三千円、大人四千円。水族館の入館料を含みます。昼食は各自で取っていただきます。朝市では食べ歩きもできます。歩く距離は少なめで、水族館は屋内です。\n四星空観察と天文台\n十一月二十五日（土）。午後六時発、午後十時帰着。大人と中学生以上が対象で、参加費は一人五千五百円。夕食は済ませてから集合してください。防寒具が必要です。曇りや雨の場合は中止し、当日の午後三時までに連絡します。",
+    "translation": "Minato Kanko, Panduan Tur Bus Sehari Musim Gugur\nUntuk setiap tur, daftarlah lewat telepon atau loket paling lambat tanggal 10 sebelum keberangkatan. Pendaftaran ditutup begitu kuota penuh. Jumlah peserta minimal lima belas orang per tur, dan jika tidak terpenuhi tur dibatalkan dengan pemberitahuan paling lambat sehari sebelumnya. Biaya peserta dibayar tunai di dalam bus sebelum berangkat pada hari itu. Pembatalan gratis sampai sehari sebelumnya, sedangkan pada hari itu dikenakan setengah dari biaya peserta. Tur tetap jalan meski hujan, tetapi bisa dibatalkan jika cuaca buruk. Pada tur yang menyertakan makan siang, yang punya alergi makanan diminta memberi tahu saat mendaftar. Kursi bersifat bebas tempat duduk untuk pergi dan pulang.\n1. Hiking di lembah berdaun merah\nJumat, 3 November (hari libur nasional). Berangkat pukul 07.00, tiba kembali pukul 18.00. Jarak jalan kaki di lembah delapan kilometer dengan tanjakan yang panjang. Peserta minimal pelajar SMP, biaya 6.000 yen per orang, sudah termasuk bekal makan siang dan biaya pemandian. Bawa sepatu yang nyaman dipakai jalan dan jas hujan.\n2. Pemandian air panas dan pengalaman keramik\nSabtu, 11 November. Berangkat pukul 09.00, tiba kembali sekitar pukul 16.30. Peserta minimal anak SD, tetapi anak SD harus ikut bersama orang tua atau wali. Biayanya 5.000 yen untuk dewasa dan 4.000 yen untuk anak SD, sudah termasuk makan siang dan biaya pemandian. Barang keramik yang dibuat dikirim lewat pos sebulan kemudian. Ongkos kirim dihitung terpisah.\n3. Pasar pagi kota pelabuhan dan akuarium\nSabtu, 18 November. Berangkat pukul 06.00, tiba kembali pukul 15.00. Anak prasekolah gratis, anak SD 3.000 yen, dewasa 4.000 yen. Tiket masuk akuarium sudah termasuk. Makan siang diurus sendiri. Di pasar pagi peserta bisa mencicipi makanan sambil jalan. Jarak jalan kakinya sedikit dan akuariumnya di dalam ruangan.\n4. Pengamatan bintang dan observatorium\nSabtu, 25 November. Berangkat pukul 18.00, tiba kembali pukul 22.00. Untuk orang dewasa dan pelajar SMP ke atas, biayanya 5.500 yen per orang. Makan malam diurus sendiri sebelum berkumpul. Perlu pakaian hangat. Jika mendung atau hujan tur dibatalkan dengan pemberitahuan paling lambat pukul 15.00 hari itu.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n1-rein-205",
+    "exam": "n1",
+    "type": "reading_information",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 335,
+    "prompt": "小学生の子供と両親の三人で、土曜日に参加できる日帰りツアーを探している。昼食代が参加費に含まれ、午後六時までに帰着し、三人分の費用が一万五千円以内に収まるものはどれか。",
+    "choices": [
+      {
+        "text": "紅葉の渓谷ハイキング"
+      },
+      {
+        "text": "星空観察と天文台"
+      },
+      {
+        "text": "温泉と陶芸体験"
+      },
+      {
+        "text": "港町の朝市と水族館"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Seorang anak SD bersama kedua orang tuanya mencari tur sehari yang bisa diikuti pada hari Sabtu. Tur mana yang biaya makan siangnya sudah termasuk dalam biaya peserta, pulang paling lambat pukul 18.00, dan total biaya untuk tiga orang tidak lebih dari 15.000 yen?",
+    "explanation": "Cocokkan hari, syarat umur, jam pulang, dan biaya satu per satu. 温泉と陶芸体験 diadakan hari Sabtu, menerima anak SD asalkan ikut orang tua, biayanya sudah termasuk makan siang, pulang sekitar pukul 16.30, dan totalnya 5.000 yen dua orang dewasa ditambah 4.000 yen satu anak SD jadi 14.000 yen, masih di bawah batas.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "紅葉の渓谷ハイキング artinya tur mendaki di lembah berdaun merah. Tur ini jatuh pada Jumat tanggal 3 November, pesertanya harus SMP ke atas, dan biayanya 6.000 yen per orang sehingga tiga orang menjadi 18.000 yen, jadi hari, umur, dan biayanya semua meleset."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "星空観察と天文台 artinya tur mengamati bintang di observatorium. Dijalankan hari Sabtu, tetapi baru pulang pukul 22.00, hanya untuk orang dewasa dan pelajar SMP ke atas, serta tidak menyediakan makan siang, sehingga tiga syarat sekaligus gagal."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "港町の朝市と水族館 artinya tur pasar pagi di kota pelabuhan dan akuarium. Memang hari Sabtu dan tiket masuk akuarium sudah termasuk, tetapi teks menyebut makan siang diurus sendiri, jadi syarat makan siang yang termasuk dalam biaya tidak terpenuhi."
+      }
+    ],
+    "evidence": "温泉と陶芸体験 adalah satu-satunya yang memenuhi semua syarat: 十一月十一日（土）、小学生は保護者と一緒に参加してください、昼食と入浴料を含みます、午後四時半ごろ帰着。Biayanya 大人五千円、小学生四千円 sehingga tiga orang cukup dengan 一万四千円.",
+    "tags": [
+      "pencarian-informasi",
+      "syarat-tur",
+      "biaya-tur"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n1-stim-rein-205"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-reme-201",
+    "exam": "n1",
+    "title": "Meninjau ulang penanganan barang tertinggal",
+    "text": "私が勤める市立図書館では、昨年から忘れ物の扱いを見直した。以前は、受付の隅に置いた箱に品物を入れ、持ち主が名乗り出るのを待つだけだった。ところが、傘や水筒などは一向に減らず、一年もたたないうちに箱がいっぱいになった。忘れ物をする人は少なくないにもかかわらず、取りに来る人はごくわずかだったのである。\n館内で聞き取りをしてみると、多くの人が「まだ届いているとは思わなかった」「受け取りに行くのが気恥ずかしい」と答えていた。紛失届を出した時点で、見つかる可能性は低いと諦めてしまうらしい。そこで、拾った日時と場所、品物の特徴を記録し、持ち主について心当たりがある場合にはこちらから連絡するようにした。個人情報の扱いには慎重を要するが、名前を伏せて館内に掲示するだけでは、持ち主に届くとは限らない。\n一方で、すべてをいつまでも保管するのではなく、一定の期間を過ぎたものは地域の施設に譲ることにした。持ち主にとって大切なものを粗末に扱わないことは当然だが、保管していれば済むというものでもない。返せる仕組みを整えてこそ、忘れ物への対応は成り立つのだと思う。",
+    "translation": "Perpustakaan kota tempat saya bekerja meninjau ulang penanganan barang tertinggal sejak tahun lalu. Sebelumnya, kami hanya memasukkan barang ke dalam kotak di sudut resepsionis dan menunggu pemiliknya mengaku. Namun, payung dan botol minum tidak kunjung berkurang, dan dalam waktu kurang dari setahun kotak itu penuh. Meskipun banyak orang meninggalkan barang, yang datang mengambil hanya sangat sedikit.\nKetika kami melakukan wawancara di dalam perpustakaan, banyak orang menjawab, \"Saya tidak menyangka barang itu masih tersimpan\" atau \"Saya malu datang untuk mengambilnya.\" Ternyata begitu mengajukan laporan kehilangan, mereka sudah menyerah karena menganggap kemungkinan ditemukan kecil. Karena itu, kami mulai mencatat waktu dan tempat barang ditemukan serta ciri-ciri barangnya, dan jika ada petunjuk tentang pemiliknya, kami menghubunginya dari pihak perpustakaan. Penanganan data pribadi memang menuntut kehati-hatian, tetapi sekadar menempelkan pengumuman di perpustakaan tanpa menyebut nama belum tentu sampai kepada pemiliknya.\nDi sisi lain, kami tidak lagi menyimpan semua barang selamanya; barang yang sudah melewati batas waktu tertentu kami serahkan ke fasilitas di wilayah setempat. Tentu saja barang yang berharga bagi pemiliknya tidak boleh diperlakukan sembarangan, tetapi menyimpannya saja bukan berarti masalah selesai. Saya pikir penanganan barang tertinggal baru bisa berjalan baik jika sistem pengembaliannya sudah tertata.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n1-reme-201",
+    "exam": "n1",
+    "type": "reading_medium",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 336,
+    "prompt": "筆者は、忘れ物への対応で何が大切だと考えているか。",
+    "choices": [
+      {
+        "text": "品物を箱に入れたまま長く保管し、持ち主が名乗り出るのを待ち続けること。"
+      },
+      {
+        "text": "拾った日時や場所を記録し、持ち主に届くよう働きかけたうえで、返す仕組みを整えること。"
+      },
+      {
+        "text": "紛失届が出されたら、見つかる見込みは低いと伝えて諦めてもらうこと。"
+      },
+      {
+        "text": "忘れ物をした人の名前を館内に公表し、早く受け取りに来るよう促すこと。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Menurut penulis, apa yang penting dalam penanganan barang tertinggal?",
+    "explanation": "Bagian akhir teks menegaskan bahwa menyimpan barang saja tidak cukup, dan penanganan barang tertinggal baru berjalan jika ada sistem untuk mengembalikannya. Kuncinya ada pada mencatat informasi barang, menghubungi pemilik bila ada petunjuk, lalu menyiapkan mekanisme pengembalian.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "品物を箱に入れたまま長く保管し、持ち主が名乗り出るのを待ち続ける berarti menyimpan barang di dalam kotak untuk waktu lama dan terus menunggu pemiliknya mengaku. Ini justru cara lama yang gagal karena barang menumpuk, dan teks bagian akhir menegaskan bahwa menyimpan terus-menerus bukan penyelesaian."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "見つかる見込みは低いと伝えて諦めてもらう berarti memberi tahu bahwa kemungkinan ditemukan kecil lalu meminta mereka menyerah. Yang menyerah adalah para pengguna menurut hasil wawancara, bukan sikap yang dianjurkan penulis."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "忘れ物をした人の名前を館内に公表する berarti mengumumkan nama orang yang kehilangan barang di dalam perpustakaan. Teks justru menyebut pengumuman dilakukan dengan 名前を伏せて, jadi namanya disembunyikan, dan teks tidak meminta pemilik dipaksa cepat datang."
+      }
+    ],
+    "evidence": "拾った日時と場所、品物の特徴を記録し、持ち主について心当たりがある場合にはこちらから連絡するようにした。…返せる仕組みを整えてこそ、忘れ物への対応は成り立つのだと思う。",
+    "tags": [
+      "membaca",
+      "barang-hilang",
+      "simpulan"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n1-stim-reme-201"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-reme-202",
+    "exam": "n1",
+    "title": "Pelajaran dari Festival Kota",
+    "text": "市が毎年開く「秋のまち市」は、当初、遠方からの客を呼び込むため、有名な菓子店や大型のステージを中心に構成されていた。初年度の来場者数は目標を上回ったが、翌年、実行委員会が店や住民に聞き取りを行うと、市内の小さな工房や商店は「客が通りの一部に集中し、自分たちの店には立ち寄ってもらえない」と答え、住民からは「準備や片付けを任されるばかりで、楽しむ余裕がない」という声が上がった。また、来場者の多くが駅と会場を往復するだけで、市内の別の地区を訪れないことも分かった。\nそこで市は、会場を一か所に集めるのをやめ、空き店舗や公民館を小さな会場として開放し、住民が案内役を務めることにした。ステージの予算を減らし、その分を参加する店への補助や、地区を結ぶ循環バスの運行に充てた。さらに、前日から準備を手伝った住民には、当日の催しを優先的に案内する仕組みを作った。今年の調査では、来場者が立ち寄る地区の数が増え、住民の満足度も上がった。市の担当者は「にぎわいを作ること自体が目的ではなく、終わった後も人と店のつながりが残るかどうかを見るべきだった」と振り返る。",
+    "translation": "Festival Musim Gugur Kota yang diadakan setiap tahun oleh kota mula-mula disusun dengan pusat pada toko kue terkenal dan panggung besar untuk menarik pengunjung dari jauh. Jumlah pengunjung tahun pertama melampaui target. Namun, tahun berikutnya, ketika komite pelaksana melakukan wawancara dengan toko dan warga, bengkel kecil serta toko di dalam kota menjawab bahwa pengunjung terkonsentrasi di sebagian jalan dan tidak mampir ke toko mereka. Warga juga menyuarakan bahwa mereka hanya dibebani persiapan dan pembersihan sehingga tidak punya kesempatan menikmati acara. Selain itu, diketahui banyak pengunjung hanya bolak-balik antara stasiun dan venue sehingga tidak mengunjungi daerah lain di kota.\nKarena itu, kota berhenti mengumpulkan venue di satu tempat, membuka toko kosong dan balai warga sebagai venue kecil, dan meminta warga berperan sebagai pemandu. Anggaran panggung dikurangi, lalu dialihkan untuk subsidi bagi toko yang berpartisipasi dan pengoperasian bus lingkar yang menghubungkan daerah. Selain itu, dibuat mekanisme yang mengutamakan warga yang membantu persiapan sejak sehari sebelumnya untuk memandu acara pada hari pelaksanaan. Dalam survei tahun ini, jumlah daerah yang dikunjungi pengunjung meningkat dan kepuasan warga juga naik. Pejabat kota menuturkan bahwa tujuan bukanlah menciptakan keramaian itu sendiri, melainkan melihat apakah hubungan antara orang dan toko tetap terjaga setelah acara selesai.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n1-reme-202",
+    "exam": "n1",
+    "type": "reading_medium",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 337,
+    "prompt": "市が催しの構成を見直した主な理由は何か。",
+    "choices": [
+      {
+        "text": "有名な菓子店や大型ステージに客が集まり、来場者数が目標を下回ったこと。"
+      },
+      {
+        "text": "客の立ち寄り先が一部に偏り、住民に準備の負担が重なり、各地区に広がらなかったこと。"
+      },
+      {
+        "text": "循環バスの運行費がかさみ、店への補助をやめざるを得なくなったこと。"
+      },
+      {
+        "text": "住民が案内役を務めることに慣れず、会場を一つにまとめる案が出たこと。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Apa alasan utama kota meninjau ulang susunan acara?",
+    "explanation": "Perubahan cara pelaksanaan terjadi karena evaluasi menunjukkan tiga masalah sekaligus. Pengunjung menumpuk di sebagian jalan sehingga toko kecil tidak kebagian, warga merasa hanya dibebani persiapan dan pembersihan, dan pengunjung tidak menyebar ke daerah lain. Pilihan yang benar merangkum ketiga hal itu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "有名な菓子店や大型ステージに客が集まり、来場者数が目標を下回ったこと berarti pengunjung menumpuk di toko kue terkenal dan panggung besar sehingga jumlah pengunjung di bawah target. Ini salah karena teks menyebut tahun pertama justru melampaui target."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "循環バスの運行費がかさみ、店への補助をやめざるを得なくなったこと berarti biaya operasional bus membengkak sehingga subsidi toko terpaksa dihentikan. Ini salah karena teks tidak menyebut pembengkakan biaya atau penghentian subsidi, bus dan subsidi justru disebut sebagai bagian dari solusi."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "住民が案内役を務めることに慣れず、会場を一つにまとめる案が出たこと berarti muncul usulan menyatukan venue karena warga belum terbiasa menjadi pemandu. Ini salah karena teks menunjukkan warga kemudian dilibatkan sebagai pemandu dan venue justru dipecah ke beberapa tempat."
+      }
+    ],
+    "evidence": "市内の小さな工房や商店は「客が通りの一部に集中し、自分たちの店には立ち寄ってもらえない」と答え、住民からは「準備や片付けを任されるばかりで、楽しむ余裕がない」という声が上がった。また、来場者の多くが駅と会場を往復するだけで、市内の別の地区を訪れないことも分かった。",
+    "tags": [
+      "membaca",
+      "festival-kota",
+      "alasan"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n1-stim-reme-202"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-reme-203",
+    "exam": "n1",
+    "title": "Terjemahan bahasa Indonesia lengkap",
+    "text": "地元の商店街にある食堂を継いで二年目に、私は日替わりのおまかせ定食だけを出す形に変えた。食堂は昼だけの営業で、客の七割は近所の勤め人と高齢者だった。仕入れの量を読みやすくし、売れ残りを減らすのが狙いだった。厨房の負担も軽くなり、昼どきに客を待たせる時間も短くなったので、当初は手応えを感じていた。\nところが一か月たつと、常連だった客の姿が減り始めた。話を聞くと、その日の気分で一品を選ぶ楽しみがなくなったという声が多かった。家族連れからは、苦手なものを除いてもらえないので来にくいという指摘もあった。値段を下げても、通い続ける理由にはならないようだった。[[このこと]]は、効率を上げれば客が満足するわけではないという当たり前の事実を私に思い出させた。\nそこで、主菜はおまかせのままにして、副菜を二品の中から選べるようにし、苦手な食材は事前に伝えてもらう紙を用意した。仕込みの予測は少し難しくなったが、廃棄は以前より減った。客は選ぶ手間を楽しみ、厨房は無駄を抑えられる。実際、常連の一人は、今日はこれを選ぼうと迷う時間が楽しいと話してくれた。仕組みを変えること自体を目的にせず、その店で誰がどんな時間を過ごすのかを先に考えるべきだった。",
+    "translation": "Pada tahun kedua setelah saya meneruskan rumah makan di pasar tradisional setempat, saya mengubahnya menjadi bentuk yang hanya menyajikan paket harian pilihan dapur. Rumah makan itu hanya buka siang, dan tujuh puluh persen pelanggannya adalah pekerja di sekitar situ serta orang lanjut usia. Tujuannya ialah agar jumlah bahan yang dibeli lebih mudah diperkirakan dan sisa makanan berkurang. Beban dapur pun lebih ringan dan waktu menunggu pelanggan saat jam makan siang menjadi lebih pendek, sehingga pada awalnya saya merasa cara itu berhasil.\nNamun, setelah sebulan, pelanggan yang dulu langganan mulai berkurang. Ketika saya bertanya, banyak yang mengatakan bahwa mereka kehilangan kesenangan memilih satu lauk sesuai suasana hati hari itu. Dari keluarga yang datang bersama anak, ada pula yang menilai bahwa mereka jadi enggan datang karena tidak bisa meminta lauk yang tidak mereka sukai disingkirkan. Menurunkan harga pun ternyata bukan alasan yang membuat orang mau terus datang. Hal ini menyadarkan saya pada kenyataan sederhana bahwa menaikkan efisiensi tidak otomatis membuat pelanggan puas.\nKarena itu, lauk utama tetap ditentukan dapur, tetapi lauk pendamping bisa dipilih dari dua macam, dan saya menyiapkan kertas agar pelanggan bisa memberi tahu lebih dulu bahan yang tidak mereka sukai. Perkiraan persiapan bahan jadi atidak sulit, tetapi makanan yang terbuang lebih sedikit daripada sebelumnya. Pelanggan menikmati waktu memilih, sementara dapur dapat menekan pemborosan. Bahkan salah seorang pelanggan tetap berkata bahwa waktu ragu memilih menu hari itu menyenangkan baginya. Mengubah sistem tidak boleh dijadikan tujuan pada dirinya sendiri, dan seharusnya saya memikirkan lebih dulu siapa yang ingin menghabiskan waktu seperti apa di rumah makan itu.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n1-reme-203",
+    "exam": "n1",
+    "type": "reading_medium",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 338,
+    "prompt": "筆者は、食堂のやり方を通して最終的にどう考えるようになったか。",
+    "choices": [
+      {
+        "text": "常連客の声よりも、家族連れが来やすくなることを先に考えるべきだ。"
+      },
+      {
+        "text": "仕組みを変える前に、客がその店でどんな時間を過ごしたいのかを考えるべきだ。"
+      },
+      {
+        "text": "売れ残りを減らすには、おまかせの形を崩さず、厨房の手間が増えても続けるべきだ。"
+      },
+      {
+        "text": "客が選べる品を増やすほど、店への満足も高まるようにするべきだ。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Setelah melalui pengalaman mengelola rumah makan itu, apa yang akhirnya penulis pikirkan?",
+    "explanation": "Jawabannya terletak di kalimat penutup. Penulis sadar bahwa mengubah sistem bukanlah tujuan, jadi ia harus memikirkan lebih dulu bagaimana orang ingin menghabiskan waktu di restorannya. Waktu efisiensi naik pun pelanggan tetap sempat menjauh karena kehilangan kesempatan memilih sesuai suasana hati.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "家族連れが来やすくなることを先に考える artinya mengutamakan keluarga agar mudah datang. Keluhan keluarga hanya salah satu tanda yang menyadarkan penulis, bukan hal yang ia tempatkan di atas kepentingan pelanggan tetap."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "おまかせの形を崩さず、厨房の手間が増えても続ける artinya tetap mempertahankan bentuk omakase meski tenaga dapur bertambah. Ini berlawanan dengan teks, sebab setelah pelanggan boleh memilih lauk pendamping, sisa makanan justru berkurang dan penulis tidak menambah beban dapur."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "客が選べる品を増やすほど満足も高まる artinya makin banyak pilihan makin tinggi kepuasan. Teks hanya menyebut dua pilihan lauk pendamping sudah cukup membuat pelanggan menikmati waktu memilih, jadi tidak ada anjuran memperbanyak pilihan tanpa batas."
+      }
+    ],
+    "evidence": "仕組みを変えること自体を目的にせず、その店で誰がどんな時間を過ごすのかを先に考えるべきだった。 Sebelumnya juga tertulis 効率を上げれば客が満足するわけではないという当たり前の事実を私に思い出させた.",
+    "tags": [
+      "membaca",
+      "restoran",
+      "kesimpulan"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n1-stim-reme-203"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-reme-204",
+    "exam": "n1",
+    "title": "terjemahan bahasa Indonesia lengkap",
+    "text": "十年前まで、うちの町では秋になるとイノシシが田んぼに現れ、収穫前の米を荒らしていた。町は金をかけて柵を高くし、農家が交代で夜回りもしたが、柵を越える個体が出ると、対策はいたちごっこになった。しかも、追い払われるほど警戒心の強い群れが残り、翌年はもっと人里近くに住み着くという報告も上がっていた。\n転機は、農家の一人が「村の外側に、収穫しなくてもよい畑を作ってはどうか」と言い出したことだった。食べ物を求めて来るなら、まずそこに寄せてしまおうというのである。最初は無駄だという声が多かったが、二年続けると、山に近い場所で落ち着いて餌を取る群れが増え、住宅の庭を掘り返す例は半分以下に減った。同時に、住民が目撃した時刻と場所を地図に記録するようになり、夕方に人の気配が消える道では被害が少ないことも分かった。\n大切なのは、追い払うことではなく、なぜそこへ来るのかを理解することだ。柵は来た獣を防ぐが、来る理由には触れていない。",
+    "translation": "Sampai sepuluh tahun lalu, setiap musim gugur babi hutan muncul di sawah di kota kami dan merusak padi yang belum dipanen. Kota mengeluarkan biaya untuk meninggikan pagar, dan para petani bergiliran berjaga malam, tetapi begitu ada hewan yang bisa melompati pagar, upaya itu menjadi kejar-kejaran tanpa akhir. Bahkan ada laporan bahwa makin sering diusir, makin banyak kelompok berhati-hati yang tersisa, dan tahun berikutnya mereka justru menetap lebih dekat ke permukiman.\nTitik baliknya ialah ketika seorang petani mengusulkan, \"Bagaimana kalau kita membuat ladang di luar kampung yang tidak perlu dipanen?\" Maksudnya, kalau mereka datang mencari makan, biarkan mereka tertarik ke sana lebih dulu. Awalnya banyak yang menganggapnya sia-sia, tetapi setelah dua tahun, kelompok yang makan dengan tenang di dekat gunung bertambah, dan kasus halaman rumah yang digali turun menjadi kurang dari setengah. Bersamaan dengan itu, warga mulai mencatat waktu dan tempat penampakan di peta, dan diketahui pula bahwa kerusakan jarang terjadi di jalan yang sepi orang pada sore hari.\nYang penting bukan mengusir, melainkan memahami mengapa mereka datang ke situ. Pagar menghalangi hewan yang sudah tiba, tetapi tidak menyentuh alasan kedatangannya.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n1-reme-204",
+    "exam": "n1",
+    "type": "reading_medium",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 339,
+    "prompt": "この町の取り組みについて、筆者が言いたいことは何か。",
+    "choices": [
+      {
+        "text": "柵を高くする対策を続けていけば、いずれイノシシは人里に近づかなくなる。"
+      },
+      {
+        "text": "目撃した時刻と場所を記録すれば、被害は確実になくなる。"
+      },
+      {
+        "text": "夜回りを増やして追い払うほど、群れの警戒心は弱まっていく。"
+      },
+      {
+        "text": "食べ物を求めて来るのなら山側に寄せ、来る理由を考えるほうが効果的だ。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Apa yang ingin penulis sampaikan tentang upaya kota ini?",
+    "explanation": "Inti bacaan ada pada pergeseran cara pandang. Warga berhenti hanya mengusir, lalu membuat lahan di sisi gunung supaya hewan itu punya tempat makan sendiri, dan mereka mulai mencari tahu alasan hewan datang ke permukiman. Hasilnya, kerusakan di halaman rumah turun drastis, sementara pagar tinggi hanya menghadang hewan yang sudah datang tanpa menyentuh penyebabnya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "「柵を高くする対策を続ければ」 berarti melanjutkan pagar tinggi, padahal teks justru menyebut cara itu seperti いたちごっこ dan hewan yang terdesak malah makin dekat ke permukiman tahun berikutnya."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "「記録すれば被害は確実になくなる」 berarti pencatatan pasti menghilangkan kerusakan, padahal catatan itu hanya menunjukkan bahwa jalan yang sepi orang pada sore hari jarang kena, bukan menjamin kerusakan hilang."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "「追い払うほど警戒心は弱まる」 berarti makin diusir makin kurang waspada, sedangkan teks menulis yang tersisa adalah kelompok yang kewaspadaannya tinggi dan makin dekat ke rumah warga."
+      }
+    ],
+    "evidence": "「大切なのは、追い払うことではなく、なぜそこへ来るのかを理解することだ。」の直前に、収穫しなくてもよい畑を村の外側に作り、二年続けたら庭を掘り返す例が半分以下に減った経緯が述べられている。",
+    "tags": [
+      "membaca",
+      "hewan",
+      "gagasan-utama"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n1-stim-reme-204"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-resh-201",
+    "exam": "n1",
+    "title": "院内処方箋の案内",
+    "text": "当院の処方箋は、発行日から四日以内に薬局へお持ちください。期限を過ぎると、再度診察が必要になります。ジェネリック医薬品を希望する方は、診察の際に医師へ申し出てください。会計後の変更はできません。また、薬局では初回に保険証とお薬手帳が必要です。二回目以降もお薬手帳は持参してください。提携薬局は駅前店と市役所前店ですが、市役所前店は土曜午後が休みです。土曜の午後に受け取りたい方は駅前店をご利用ください。",
+    "translation": "Resep dari klinik kami harap dibawa ke apotek dalam empat hari sejak tanggal penerbitan. Jika melewati batas, pasien perlu diperiksa ulang. Pasien yang menginginkan obat generik harap menyampaikannya kepada dokter saat pemeriksaan. Perubahan setelah pembayaran tidak dapat dilakukan. Selain itu, pada kunjungan pertama ke apotek diperlukan kartu asuransi dan buku catatan obat. Mulai kunjungan kedua pun buku catatan obat tetap harus dibawa. Apotek kerja sama kami adalah Apotek Depan Stasiun dan Apotek Depan Balai Kota, tetapi Apotek Depan Balai Kota tutup pada Sabtu sore. Pasien yang ingin mengambil obat pada Sabtu sore harap menggunakan Apotek Depan Stasiun.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n1-resh-201",
+    "exam": "n1",
+    "type": "reading_short",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 340,
+    "prompt": "この案内に従って薬を受け取る際、患者がする必要があることはどれか。",
+    "choices": [
+      {
+        "text": "処方箋の期限が過ぎた場合は、薬局で新しい処方箋をもらう。"
+      },
+      {
+        "text": "土曜の午後に受け取りたい場合は、市役所前店を利用する。"
+      },
+      {
+        "text": "ジェネリック医薬品を希望する場合は、診察の時に医師に申し出る。"
+      },
+      {
+        "text": "初回の受け取りでは、保険証とお薬手帳の両方は必要ない。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Apa yang perlu dilakukan pasien saat mengambil obat sesuai panduan ini?",
+    "explanation": "Kuncinya ada pada bagian yang membahas ジェネリック医薬品. Permintaan itu harus disampaikan saat pemeriksaan kepada dokter, bukan setelah membayar di apotek. Karena itu pilihan kedua yang benar.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "処方箋の期限が過ぎた場合は、薬局で新しい処方箋をもらう berarti kalau masa berlaku resep lewat, ambil resep baru di apotek. Padahal teks menyebut perlu pemeriksaan ulang di klinik, bukan resep baru di apotek."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "土曜の午後に受け取りたい場合は、市役所前店を利用する berarti pakai apotek depan balai kota kalau ingin mengambil Sabtu sore. Teks justru menyebut apotek itu tutup Sabtu sore, jadi yang dipakai apotek depan stasiun."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "初回の受け取りでは、保険証とお薬手帳の両方は必要ない berarti pada pengambilan pertama tidak perlu keduanya. Justru teks menyatakan keduanya diperlukan pada kunjungan pertama."
+      }
+    ],
+    "evidence": "「ジェネリック医薬品を希望する方は、診察の際に医師へ申し出てください」が直接の根拠。期限切れは「再度診察が必要」、初回は「保険証とお薬手帳が必要」、土曜午後は「市役所前店は休み」とある。",
+    "tags": [
+      "membaca",
+      "klinik",
+      "apotek"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n1-stim-resh-201"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-resh-202",
+    "exam": "n1",
+    "title": "Catatan dari kelas memasak",
+    "text": "料理教室に通い始めたころ、私はレシピの分量を一分一秒守っていた。それなのに、同じはずの味にならない。先生に「途中で味見をしていますか」と聞かれ、はっとした。分量どおりに作れば失敗しないと思い込んでいたのだ。以来、塩は少しずつ加え、味を見ながら決めるようにした。同じ野菜でも、雨の日は水分が多く、味の入り方が違う。レシピは出発点であって、最後の調整は自分の舌でするものだと分かった。",
+    "translation": "Saat mulai mengikuti kelas memasak, saya mematuhi takaran resep sampai ke hitungan menit dan detik. Meski begitu, rasanya tidak menjadi sama seperti yang seharusnya. Ketika guru bertanya, \"Apakah Anda mencicipi di tengah memasak?\", saya tersadar. Ternyata saya mengira kalau memasak sesuai takaran pasti tidak akan gagal. Sejak itu, saya menambahkan garam sedikit demi sedikit dan menentukannya sambil mencicipi. Bahkan dengan sayur yang sama, pada hari hujan kandungan airnya lebih banyak sehingga rasanya meresap secara berbeda. Saya jadi paham bahwa resep adalah titik awal, dan penyesuaian terakhir dilakukan dengan lidah sendiri.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n1-resh-202",
+    "exam": "n1",
+    "type": "reading_short",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 341,
+    "prompt": "筆者が料理教室で気づいたことは何か。",
+    "choices": [
+      {
+        "text": "味見をせずに作るほうが、味が安定して失敗しない。"
+      },
+      {
+        "text": "雨の日は野菜の水分が少ないので、塩を控えめにするとよい。"
+      },
+      {
+        "text": "レシピは目安として使い、途中で味を見ながら自分で調整する。"
+      },
+      {
+        "text": "レシピの分量を正確に守れば、野菜の水分が変わっても同じ味になる。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Apa yang penulis sadari di kelas memasak?",
+    "explanation": "Penulis sempat mengira kalau memasak sesuai takaran resep pasti tidak gagal, lalu tersadar setelah gurunya bertanya apakah ia mencicipi di tengah memasak. Sejak itu ia menambah garam sedikit demi sedikit sambil mencicipi, dan ia paham bahwa resep hanyalah titik awal sedangkan penyesuaian terakhir ditentukan lidah sendiri.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "味見をせずに作るほうが、味が安定して失敗しない berarti memasak tanpa mencicipi justru membuat rasa lebih stabil dan tidak gagal. Ini bertentangan dengan pertanyaan guru dan kebiasaan baru penulis yang sekarang mencicipi sambil menyesuaikan rasa."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "雨の日は野菜の水分が少ないので、塩を控えめにするとよい berarti di hari hujan kadar air sayur sedikit sehingga sebaiknya garam dikurangi. Teks menyebut kebalikannya, yaitu 雨の日は水分が多く, jadi pilihan ini salah arah."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "レシピの分量を正確に守れば、野菜の水分が変わっても同じ味になる berarti kalau takaran resep dipatuhi, rasa tetap sama walaupun kadar air sayur berubah. Ini justru dibantah teks, karena sayur yang sama pun rasanya bisa berbeda saat hari hujan."
+      }
+    ],
+    "evidence": "Kalimat 分量どおりに作れば失敗しないと思い込んでいたのだ menunjukkan kesalahan pikir penulis, dan はっとした menandai momen sadarnya setelah ditanya 途中で味見をしていますか. Perubahan sikapnya tampak pada 塩は少しずつ加え、味を見ながら決めるようにした serta kesimpulan レシピは出発点であって、最後の調整は自分の舌でするものだ.",
+    "tags": [
+      "membaca",
+      "esai-singkat",
+      "memasak"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n1-stim-resh-202"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-resh-203",
+    "exam": "n1",
+    "title": "Kunci rumah",
+    "text": "父は定年後、母と二人で古い家に住み続けると言っていた。しかし去年、階段で転んでから、私たち夫婦の家の近くに引っ越してきた。父は「世話になるつもりはない」と繰り返し、母も「干渉しないで」と笑う。それでも、夕方になると父は決まって、庭の手入れを口実にこちらへ来る。先週、父が「お前の家の鍵を一本もらえないか」と言った。断る理由はなかったが、私はその一言を、父なりの歩み寄りだと受け取った。",
+    "translation": "Ayah berkata bahwa setelah pensiun ia akan terus tinggal bersama ibu di rumah lama. Namun sejak jatuh di tangga tahun lalu, mereka pindah ke dekat rumah kami. Ayah berulang kali berkata tidak akan merepotkan kami, dan ibu tertawa sambil berkata tidak akan ikut campur. Meski begitu, setiap sore ayah pasti datang dengan alasan merawat taman. Pekan lalu ayah berkata, bolehkah aku minta satu kunci rumahmu. Tidak ada alasan untuk menolak, tetapi aku menangkap kalimat itu sebagai cara ayah mendekatkan diri dengan caranya sendiri.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n1-resh-203",
+    "exam": "n1",
+    "type": "reading_short",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 342,
+    "prompt": "父が「鍵を一本もらえないか」と言ったことについて、筆者はどう理解したか。",
+    "choices": [
+      {
+        "text": "庭の手入れを手伝ってほしいという、遠回しな頼みだと理解した。"
+      },
+      {
+        "text": "世話になるつもりはないと言いながら、本心では同居を望んでいると気づいた。"
+      },
+      {
+        "text": "鍵をなくしやすいので、筆者に管理を任せたいのだと考えた。"
+      },
+      {
+        "text": "自分から距離を縮めようとする、父なりの歩み寄りだと受け止めた。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Tentang ucapan ayahnya yang meminta satu kunci rumah, bagaimana penulis memahaminya?",
+    "explanation": "Kalimat terakhir menyebut 父なりの歩み寄り. Ayah terus menegaskan tidak mau merepotkan dan hanya datang dengan alasan merawat taman, tetapi permintaan kunci itu justru cara ayah mendekatkan diri. Jadi penulis menangkapnya sebagai bentuk keterbukaan ayah, bukan permintaan bantuan atau keinginan pindah rumah.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "庭の手入れを手伝ってほしいという遠回しな頼み berarti permintaan terselubung agar dibantu merawat taman, padahal merawat taman hanya disebut sebagai 口実, sekadar alasan agar bisa datang, bukan isi permintaannya."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "本心では同居を望んでいる berarti sebenarnya ingin tinggal bersama, tetapi teks tidak pernah menyebut keinginan itu. Ayah malah berulang kali berkata tidak akan merepotkan, dan penulis hanya menangkap langkah mendekat, bukan rencana serumah."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "鍵をなくしやすいので管理を任せたい berarti ingin menitipkan pengelolaan kunci karena mudah hilang, hal yang sama sekali tidak dibahas. Teks tidak menyinggung kelupaan atau penyerahan tanggung jawab."
+      }
+    ],
+    "evidence": "断る理由はなかったが、私はその一言を、父なりの歩み寄りだと受け取った adalah kunci jawabannya. Sebelumnya disebut 世話になるつもりはない dan 庭の手入れを口実に, jadi permintaan kunci bukan soal bantuan taman maupun keinginan merepotkan anak.",
+    "tags": [
+      "membaca",
+      "keluarga",
+      "kesimpulan"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n1-stim-resh-203"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-resh-204",
+    "exam": "n1",
+    "title": "Hujan Lebat dan Evakuasi Dini",
+    "text": "近年、短時間で激しく降る雨が増え、川の水位が急に上がるようになった。市は、従来のように指示を待つのでは間に合わないと考え、予報で危険が予想される段階で早めに避難指示を出すことにした。ただし、指示を待つ人ばかりだと道路が混み、かえって危険が増す。住民には、テレビや防災アプリで雨雲の動きを見て、自分たちで避難を始める時期を判断してほしい。高齢者や子どものいる家庭は、早めに親戚の家などに移ることも考えておく必要がある。",
+    "translation": "Dalam beberapa tahun terakhir, hujan yang turun deras dalam waktu singkat meningkat, dan permukaan air sungai tiba-tiba naik. Kota berpikir bahwa menunggu perintah seperti biasanya akan terlambat, sehingga memutuskan untuk mengeluarkan perintah evakuasi lebih awal pada tahap ketika bahaya diperkirakan muncul dari ramalan cuaca. Namun, jika banyak orang menunggu perintah, jalan akan padat dan bahaya justru meningkat. Kota meminta warga melihat pergerakan awan hujan melalui TV atau aplikasi bencana, lalu menilai sendiri kapan mulai mengungsi. Keluarga yang memiliki lansia atau anak kecil perlu mempertimbangkan untuk pindah lebih awal ke rumah kerabat dan sebagainya.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n1-resh-204",
+    "exam": "n1",
+    "type": "reading_short",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 343,
+    "prompt": "市は住民にどのような行動を求めているか。",
+    "choices": [
+      {
+        "text": "道路が混まないよう、高齢者だけを親戚の家に移してから避難指示を待つ。"
+      },
+      {
+        "text": "雨雲の動きを見て、指示を待たずに自分で避難を始める時期を決める。"
+      },
+      {
+        "text": "防災アプリで危険が予想されたら、市の避難指示を待ってから一斉に避難する。"
+      },
+      {
+        "text": "避難指示が出るまで自宅で待ち、テレビで雨雲の動きを確認する。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Tindakan seperti apa yang diminta kota kepada warga?",
+    "explanation": "Kota meminta warga melihat pergerakan awan hujan lewat TV atau aplikasi bencana dan menentukan sendiri kapan mulai mengungsi, tanpa menunggu perintah. Kalimat 指示を待つ人ばかりだと道路が混み、かえって危険が増す menegaskan bahwa menunggu perintah justru berisiko.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "高齢者だけを親戚の家に移してから避難指示を待つ berarti hanya memindahkan lansia ke rumah kerabat lalu menunggu perintah evakuasi. Teks menyebut keluarga dengan lansia atau anak kecil perlu mempertimbangkan pindah lebih awal, bukan hanya lansia, dan tetap tidak menyuruh menunggu perintah."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "市の避難指示を待ってから一斉に避難する berarti menunggu perintah evakuasi kota lalu mengungsi serentak. Ini salah karena teks menekankan agar warga tidak menunggu perintah dan tidak menyarankan evakuasi serentak setelah perintah."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "避難指示が出るまで自宅で待ち berarti menunggu di rumah sampai perintah evakuasi keluar. Ini bertentangan karena teks justru meminta warga tidak menunggu perintah dan mulai menilai sendiri kapan mengungsi."
+      }
+    ],
+    "evidence": "予報で危険が予想される段階で早めに避難指示を出す dan 自分たちで避難を始める時期を判断してほしい menunjukkan perubahan kebijakan dan permintaan kepada warga. 指示を待つ人ばかりだと道路が混み、かえって危険が増す menjelaskan risiko menunggu perintah.",
+    "tags": [
+      "membaca",
+      "cuaca",
+      "bencana"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n1-stim-resh-204"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-resh-205",
+    "exam": "n1",
+    "title": "Pemberitahuan bus jurusan Rumah Sakit Kota",
+    "text": "駅前バスターミナルの改修に伴い、来月から市立病院方面のバスは、駅西口の臨時停留所から発車します。工事中は東口の停留所が使えないため、駅構内の連絡通路を通って西口へ向かってください。市立病院行きは本数が減り、朝夕は十分おき、昼は二十分おきになります。なお、定期券は臨時停留所でも使えますが、券売機は設置されません。乗車前に駅の窓口で購入するか、交通系カードをご利用ください。朝の通勤時間帯は道路が混むため、余裕を持ってお出かけください。",
+    "translation": "Seiring renovasi terminal bus di depan stasiun, mulai bulan depan bus jurusan Rumah Sakit Kota akan berangkat dari halte sementara di pintu barat stasiun. Karena halte di pintu timur tidak bisa digunakan selama pengerjaan, silakan menuju pintu barat melalui lorong penghubung di dalam stasiun. Bus jurusan Rumah Sakit Kota jumlahnya berkurang, pagi dan sore datang setiap sepuluh menit, siang setiap dua puluh menit. Kartu langganan tetap bisa digunakan di halte sementara, tetapi mesin tiket tidak dipasang. Silakan membeli tiket di loket stasiun sebelum naik atau gunakan kartu transportasi. Karena jalan ramai pada jam berangkat kerja pagi, silakan berangkat dengan waktu yang cukup.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n1-resh-205",
+    "exam": "n1",
+    "type": "reading_short",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 344,
+    "prompt": "市立病院方面のバスを利用する人は、工事中どうすればよいか。",
+    "choices": [
+      {
+        "text": "東口の停留所でバスを待ち、西口の臨時停留所には連絡通路で向かう。"
+      },
+      {
+        "text": "西口の臨時停留所へ行き、昼は二十分おきのバスを待って、券売機で切符を買う。"
+      },
+      {
+        "text": "東口の停留所が使えないので、駅の窓口でバスを待ち、交通系カードで乗る。"
+      },
+      {
+        "text": "連絡通路を通って西口の臨時停留所へ行き、定期券ならそのまま乗り、現金なら駅の窓口で切符を買ってから乗る。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Apa yang perlu dilakukan orang yang menggunakan bus jurusan Rumah Sakit Kota selama pengerjaan?",
+    "explanation": "Halte bus di depan stasiun sedang direnovasi, jadi bus jurusan Rumah Sakit Kota berangkat dari halte sementara di pintu barat. Penumpang harus lewat lorong penghubung di dalam stasiun, dan karena di halte sementara tidak ada mesin tiket, tiket dibeli di loket stasiun atau pakai kartu transportasi. Kartu langganan tetap bisa dipakai.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini berarti menunggu bus di halte timur lalu menuju halte sementara barat lewat lorong penghubung. Halte timur justru tidak bisa dipakai selama pengerjaan, jadi orang harus langsung ke halte barat, bukan menunggu di timur."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini berarti pergi ke halte sementara barat, menunggu bus yang siang hari datang tiap dua puluh menit, lalu membeli tiket di mesin tiket. Jadwal siangnya benar, tetapi di halte sementara tidak dipasang mesin tiket, jadi membeli tiket di sana tidak bisa."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti karena halte timur tidak bisa dipakai, orang menunggu bus di loket stasiun dan naik dengan kartu transportasi. Loket stasiun tempat membeli tiket, bukan tempat menunggu bus, dan bus tetap berangkat dari halte sementara barat."
+      }
+    ],
+    "evidence": "駅西口の臨時停留所から発車します menunjukkan bus berangkat dari halte sementara barat. 駅構内の連絡通路を通って西口へ向かってください menunjukkan rute penumpang. 定期券は臨時停留所でも使えますが、券売機は設置されません dan 乗車前に駅の窓口で購入するか、交通系カードをご利用ください menjelaskan cara membayar.",
+    "tags": [
+      "membaca",
+      "transportasi",
+      "pemberitahuan"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n1-stim-resh-205"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-resh-206",
+    "exam": "n1",
+    "title": "Bahasa yang berubah",
+    "text": "言葉は時代とともに変化する。若い世代が使う新しい言い方に違和感を覚える人も多いが、かつての言葉もまた、変化の結果として残ってきたものだ。大切なのは、古い形をそのまま守ることではなく、なぜその言葉が使われてきたのかを理解し、相手や場に応じて使い分けることである。方言も同じだ。共通語に直すことを強制するより、場面によって選べるほうが、言葉を豊かにする。言葉を守るとは、変化を拒むことではなく、その背景にある暮らしや考え方を伝えていくことだ。",
+    "translation": "Bahasa berubah seiring zaman. Banyak orang merasa canggung dengan ungkapan baru yang dipakai generasi muda, tetapi kata-kata masa lalu pun merupakan hasil perubahan yang bertahan sampai sekarang. Yang penting bukanlah mempertahankan bentuk lama apa adanya, melainkan memahami mengapa kata itu digunakan dan memilih pemakaiannya sesuai lawan bicara serta situasi. Hal yang sama berlaku untuk dialek. Dibandingkan memaksa orang mengubahnya menjadi bahasa standar, kemampuan memilih sesuai situasi justru memperkaya bahasa. Menjaga bahasa bukan berarti menolak perubahan, melainkan mewariskan cara hidup dan cara berpikir yang melatarbelakanginya.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n1-resh-206",
+    "exam": "n1",
+    "type": "reading_short",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 345,
+    "prompt": "筆者は、言葉を守るとはどのようなことだと考えているか。",
+    "choices": [
+      {
+        "text": "方言を共通語に直し、誰にでも同じ言い方で話すこと。"
+      },
+      {
+        "text": "言葉の成り立ちや暮らしとの関わりを踏まえ、状況に合わせて表現を選ぶこと。"
+      },
+      {
+        "text": "古い言い方をそのまま残し、新しい表現を避けること。"
+      },
+      {
+        "text": "若い世代の言い方に合わせ、かつての言葉を忘れること。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Menurut penulis, apa arti menjaga bahasa?",
+    "explanation": "Penulis menekankan bahwa menjaga bahasa bukan berarti mempertahankan bentuk lama begitu saja. Kuncinya ada pada memahami latar penggunaan kata, lalu memilih ungkapan sesuai lawan bicara dan situasi. Pilihan yang benar merangkum gagasan itu dengan kata-kata sendiri.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "「方言を共通語に直し」 berarti mengubah dialek ke bahasa standar untuk semua orang, sedangkan teks menyebut pemaksaan seperti itu tidak diperlukan karena pilihan sesuai situasi lebih memperkaya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "「古い言い方をそのまま残し」 berarti mempertahankan ungkapan lama apa adanya, padahal teks justru menolak cara berpikir itu dan menekankan pemahaman latar belakang kata."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "「若い世代の言い方に合わせ」 berarti menyesuaikan diri dengan gaya generasi muda dan melupakan kata lama, tetapi teks tidak menyuruh melupakan; yang ditekankan adalah memahami dan memilih."
+      }
+    ],
+    "evidence": "「なぜその言葉が使われてきたのかを理解し、相手や場に応じて使い分けることである」が中心。最後の「変化を拒むことではなく、その背景にある暮らしや考え方を伝えていくことだ」も、選択肢2の言い換えを支えている。",
+    "tags": [
+      "membaca",
+      "esai-bahasa",
+      "pandangan-penulis"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n1-stim-resh-206"
+  }
+]

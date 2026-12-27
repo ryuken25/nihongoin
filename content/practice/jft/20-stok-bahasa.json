@@ -1,0 +1,6213 @@
+[
+  {
+    "id": "jft-cogr-201",
+    "exam": "jft",
+    "type": "jft_conversation_grammar",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-conversation-grammar",
+    "order": 301,
+    "prompt": "Ａ「{新|あたら}しい{家|いえ}の{近|ちか}くで、{燃|も}えるごみは{何曜日|なんようび}に{出|だ}せばいいですか。」Ｂ「{月曜日|げつようび}と{木曜日|もくようび}です。{朝|あさ}８{時|じ}までに＿＿＿。」",
+    "choices": [
+      {
+        "text": "{出|だ}さなければなりません"
+      },
+      {
+        "text": "{出|だ}さなくてもいいです"
+      },
+      {
+        "text": "{出|だ}したことがあります"
+      },
+      {
+        "text": "{出|だ}してはいけません"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Di dekat rumah baru, sampah yang bisa dibakar harus dikeluarkan paling lambat pukul delapan pagi.",
+    "explanation": "B menyebutkan hari pengambilan sampah lalu memberi batas waktu 朝８時までに. Karena ini aturan kota yang wajib diikuti, 出さなければなりません yang pas.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "出さなくてもいいです berarti tidak perlu mengeluarkan sampah, padahal B sedang menjelaskan kewajiban warga soal jam buang sampah."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "出したことがあります berarti pernah mengeluarkan sampah, itu cerita pengalaman dan tidak cocok dengan 朝８時までに yang membahas aturan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "出してはいけません berarti tidak boleh mengeluarkan sampah, jadi kebalikan dari aturan yang baru saja dijelaskan B."
+      }
+    ],
+    "evidence": "何曜日にと朝８時までに menunjukkan aturan pembuangan sampah, jadi 出さなければなりません yang tepat.",
+    "tags": [
+      "latihan",
+      "percakapan",
+      "pindah-rumah"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-cogr-202",
+    "exam": "jft",
+    "type": "jft_conversation_grammar",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-conversation-grammar",
+    "order": 302,
+    "prompt": "Ａ「{日曜日|にちようび}の{市|し}の{祭|まつ}り、{何時|なんじ}からですか。」Ｂ「{市|し}のホームページに{書|か}いてありますよ。{今|いま}、{調|しら}べて＿＿＿か。」Ａ「はい、お{願|ねが}いします。」",
+    "choices": [
+      {
+        "text": "{調|しら}べたことがあります"
+      },
+      {
+        "text": "{調|しら}べないでください"
+      },
+      {
+        "text": "{調|しら}べてみましょうか"
+      },
+      {
+        "text": "{調|しら}べましたか"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "B menawarkan untuk mencoba mengecek jam mulai festival di situs kota, lalu A menerima tawaran itu.",
+    "explanation": "B tahu informasinya ada di situs kota dan menawarkan diri untuk mengecek. 〜てみましょうか artinya bagaimana kalau saya coba, dan cocok dengan jawaban A yang setuju.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "調べたことがあります berarti pernah mengecek, itu pengalaman lampau dan tidak nyambung dengan 今 dan jawaban お願いします."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "調べないでください berarti meminta orang lain jangan mengecek, jadi bertentangan dengan tawaran B yang justru mau mengecek."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "調べましたか berarti menanyakan apakah lawan bicara sudah mengecek, padahal B sendiri yang mau mengecek dan A menjawab dengan お願いします."
+      }
+    ],
+    "evidence": "B menyebut ホームページに書いてありますよ lalu A menjawab お願いします, jadi tawaran 調べてみましょうか yang tepat.",
+    "tags": [
+      "latihan",
+      "percakapan",
+      "acara-kota"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-cogr-203",
+    "exam": "jft",
+    "type": "jft_conversation_grammar",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-conversation-grammar",
+    "order": 303,
+    "prompt": "Ａ「{来月|らいげつ}からジムに{通|かよ}おうと{思|おも}っています。」Ｂ「いいですね。でも、{急|きゅう}に{激|はげ}しい{運動|うんどう}は＿＿＿よ。」Ａ「わかりました。{少|すこ}しずつ{始|はじ}めます。」",
+    "choices": [
+      {
+        "text": "したことがあります"
+      },
+      {
+        "text": "しないほうがいいです"
+      },
+      {
+        "text": "しなければなりません"
+      },
+      {
+        "text": "してもいいです"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Sebaiknya jangan langsung olahraga berat, jadi mulai pelan-pelan saja.",
+    "explanation": "B memberi nasihat supaya A tidak memaksakan diri di awal, dan A menjawab dengan 少しずつ始めます. 〜ないほうがいいです dipakai untuk menyarankan agar tidak melakukan sesuatu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "したことがあります berarti pernah melakukan olahraga berat, itu pengalaman pribadi dan bukan nasihat untuk A."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "しなければなりません berarti harus melakukan olahraga berat, padahal B justru mengingatkan A supaya tidak memaksakan diri."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "してもいいです berarti boleh melakukan olahraga berat, jadi tidak cocok dengan jawaban A yang mau mulai pelan-pelan."
+      }
+    ],
+    "evidence": "Kalimat B dibuka dengan でも dan A menjawab 少しずつ始めます, jadi nasihat negatif しないほうがいいです yang tepat.",
+    "tags": [
+      "latihan",
+      "percakapan",
+      "olahraga"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-cogr-204",
+    "exam": "jft",
+    "type": "jft_conversation_grammar",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-conversation-grammar",
+    "order": 304,
+    "prompt": "Ａ「{日本語|にほんご}が{上手|じょうず}ですね。」Ｂ「ありがとうございます。{日本|にほん}に{来|き}たときは{全然|ぜんぜん}{分|わ}かりませんでしたが、{今|いま}は{簡単|かんたん}な{日本語|にほんご}を＿＿＿。」",
+    "choices": [
+      {
+        "text": "{話|はな}すことができません"
+      },
+      {
+        "text": "{話|はな}したことがありません"
+      },
+      {
+        "text": "{話|はな}せるようになりました"
+      },
+      {
+        "text": "{話|はな}さなければなりません"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "A: Bahasa Jepang Anda bagus ya. B: Terima kasih. Waktu datang ke Jepang saya sama sekali tidak paham, tetapi sekarang saya sudah bisa berbicara bahasa Jepang sederhana.",
+    "explanation": "～ようになりました menunjukkan perubahan kemampuan. Karena dulu tidak paham dan sekarang sudah bisa, 話せるようになりました cocok.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "話すことができません berarti tidak bisa berbicara, jadi bertentangan dengan pujian 上手ですね dan keadaan sekarang."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "話したことがありません berarti belum pernah berbicara, jadi bertentangan dengan 今は dan pujian lawan bicara."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "話さなければなりません berarti harus berbicara, yaitu kewajiban, bukan perubahan kemampuan yang diceritakan B."
+      }
+    ],
+    "evidence": "日本に来たときは全然分かりませんでしたが dan 今は menunjukkan perubahan kemampuan, sehingga 話せるようになりました tepat.",
+    "tags": [
+      "bahasa",
+      "budaya",
+      "percakapan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-cogr-205",
+    "exam": "jft",
+    "type": "jft_conversation_grammar",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-conversation-grammar",
+    "order": 305,
+    "prompt": "Ａ「{新|あたら}しいアパートで{犬|いぬ}を{飼|か}ってもいいですか。」Ｂ「いいえ、このアパートでは{犬|いぬ}を＿＿＿。」",
+    "choices": [
+      {
+        "text": "{飼|か}ってはいけません"
+      },
+      {
+        "text": "{飼|か}ってもいいです"
+      },
+      {
+        "text": "{飼|か}ったことがあります"
+      },
+      {
+        "text": "{飼|か}わなくてもいいです"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "A: Apakah boleh memelihara anjing di apartemen baru? B: Tidak, di apartemen ini tidak boleh memelihara anjing.",
+    "explanation": "いいえ menunjukkan jawaban larangan. 飼ってはいけません berarti tidak boleh memelihara dan cocok dengan aturan apartemen.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "飼ってもいいです berarti boleh memelihara, jadi bertentangan dengan jawaban いいえ."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "飼ったことがあります berarti pernah memelihara, yaitu pengalaman lampau dan bukan aturan di apartemen."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "飼わなくてもいいです berarti tidak perlu memelihara, bukan larangan, jadi tidak menjawab pertanyaan izin."
+      }
+    ],
+    "evidence": "いいえ dan pertanyaan 飼ってもいいですか menunjukkan larangan, sehingga 飼ってはいけません tepat.",
+    "tags": [
+      "hewan",
+      "aturan",
+      "percakapan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-cogr-206",
+    "exam": "jft",
+    "type": "jft_conversation_grammar",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-conversation-grammar",
+    "order": 306,
+    "prompt": "Ａ「すみません、{駅|えき}で{財布|さいふ}を＿＿＿。{探|さが}してもらえませんか。」Ｂ「はい、どんな{財布|さいふ}ですか。」Ａ「{黒|くろ}くて、{小|ちい}さい{財布|さいふ}です。」",
+    "choices": [
+      {
+        "text": "{落|お}とすつもりです"
+      },
+      {
+        "text": "{落|お}としたいです"
+      },
+      {
+        "text": "{落|お}としてしまいました"
+      },
+      {
+        "text": "{落|お}とさなければなりません"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "A: Permisi, saya tidak sengaja menjatuhkan dompet di stasiun. Bisakah Anda mencarikannya? B: Baik, dompetnya seperti apa? A: Dompet kecil berwarna hitam.",
+    "explanation": "～てしまいました dipakai untuk menyatakan tindakan yang sudah terjadi dan menimbulkan penyesalan, cocok untuk situasi dompet hilang.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "落とすつもりです berarti berniat menjatuhkan dompet, jadi bukan kejadian yang sudah terjadi dan tidak masuk akal dalam situasi kehilangan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "落としたいです berarti ingin menjatuhkan dompet, jadi bukan kejadian yang sudah terjadi dan tidak masuk akal."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "落とさなければなりません berarti harus menjatuhkan dompet, jadi maknanya kewajiban dan tidak cocok dengan situasi kehilangan."
+      }
+    ],
+    "evidence": "Permintaan 探してもらえませんか dan situasi kehilangan menunjukkan tindakan sudah terjadi, sehingga 落としてしまいました tepat.",
+    "tags": [
+      "barang",
+      "hilang",
+      "percakapan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-cogr-207",
+    "exam": "jft",
+    "type": "jft_conversation_grammar",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-conversation-grammar",
+    "order": 307,
+    "prompt": "Ａ「{本|ほん}を{借|か}りたいんですが、{何|なに}が{必要|ひつよう}ですか。」Ｂ「{利用|りよう}カードは＿＿＿。まず{受付|うけつけ}で{作|つく}ってください。」",
+    "choices": [
+      {
+        "text": "{必要|ひつよう}です"
+      },
+      {
+        "text": "{作|つく}ったことがあります"
+      },
+      {
+        "text": "{作|つく}ってはいけません"
+      },
+      {
+        "text": "{要|い}りません"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "A: Saya mau meminjam buku, apa yang diperlukan? B: Kartu anggota perpustakaan diperlukan. Silakan buat dulu di resepsionis.",
+    "explanation": "A bertanya apa yang dibutuhkan untuk meminjam buku, lalu B menyuruh membuat kartu di resepsionis lebih dulu. Jadi jawaban yang pas adalah 必要です.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "作ったことがあります berarti pernah membuat, jadi membicarakan pengalaman lampau dan bukan kebutuhan sekarang."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "作ってはいけません berarti tidak boleh membuat, padahal B malah menyuruh membuat kartunya."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "要りません berarti tidak perlu, padahal B justru menyuruh membuat kartu di resepsionis."
+      }
+    ],
+    "evidence": "Kalimat 「まず受付で作ってください」 menunjukkan kartu harus dibuat dulu, jadi 必要です yang tepat.",
+    "tags": [
+      "perpustakaan",
+      "percakapan",
+      "jft"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-cogr-208",
+    "exam": "jft",
+    "type": "jft_conversation_grammar",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-conversation-grammar",
+    "order": 308,
+    "prompt": "Ａ「{山田|やまだ}さん、{佐藤|さとう}さんから{電話|でんわ}がありましたよ。{折|お}り{返|かえ}し{電話|でんわ}がほしいそうです。」Ｂ「そうですか。じゃ、{今|いま}すぐ＿＿＿。」",
+    "choices": [
+      {
+        "text": "{電話|でんわ}をかけたことがあります"
+      },
+      {
+        "text": "{電話|でんわ}をかけます"
+      },
+      {
+        "text": "{電話|でんわ}をかけてください"
+      },
+      {
+        "text": "{電話|でんわ}をかけました"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "A: Yamada, tadi ada telepon dari Sato. Katanya minta ditelepon balik. B: Oh begitu. Kalau begitu saya telepon sekarang juga.",
+    "explanation": "Sato minta ditelepon balik, dan B menjawab dengan じゃ yang menunjukkan ia akan segera melakukannya. Karena itu bentuk 電話をかけます yang tepat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "電話をかけたことがあります berarti pernah menelepon, jadi pengalaman lampau dan bukan tindakan yang akan dilakukan sekarang."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "電話をかけてください berarti menyuruh orang lain menelepon, padahal yang diminta menelepon balik adalah B sendiri."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "電話をかけました berarti sudah menelepon, padahal B baru diberi tahu dan belum menelepon."
+      }
+    ],
+    "evidence": "「折り返し電話がほしいそうです」 dan 「じゃ、今すぐ」 menunjukkan B akan segera menelepon balik, jadi 電話をかけます tepat.",
+    "tags": [
+      "telepon",
+      "pesan",
+      "jft"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-cogr-209",
+    "exam": "jft",
+    "type": "jft_conversation_grammar",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-conversation-grammar",
+    "order": 309,
+    "prompt": "Ａ「{昨夜|ゆうべ}、{隣|となり}の{部屋|へや}がうるさくて、よく{寝|ね}られませんでした。」Ｂ「それは{大変|たいへん}でしたね。{大家|おおや}さんに＿＿＿。」",
+    "choices": [
+      {
+        "text": "{相談|そうだん}したことがあります"
+      },
+      {
+        "text": "{相談|そうだん}しなくてもいいですよ"
+      },
+      {
+        "text": "{相談|そうだん}したほうがいいですよ"
+      },
+      {
+        "text": "{相談|そうだん}しないほうがいいですよ"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "A: Semalam kamar sebelah berisik, jadi saya tidak bisa tidur nyenyak. B: Waduh, berat sekali ya. Sebaiknya kamu bicara dengan pemilik kos.",
+    "explanation": "B menunjukkan simpati dengan それは大変でしたね, lalu memberi saran kepada A. Bentuk saran 相談したほうがいいですよ yang cocok di sini.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "相談したことがあります berarti pernah bicara, jadi pengalaman pembicara sendiri dan bukan saran untuk A."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "相談しなくてもいいですよ berarti tidak perlu bicara, jadi menganggap masalahnya tidak usah ditangani."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "相談しないほうがいいですよ berarti sebaiknya jangan bicara, padahal masalah tetangga berisik perlu ditangani."
+      }
+    ],
+    "evidence": "「それは大変でしたね」 menunjukkan simpati atas keluhan tetangga, jadi saran 相談したほうがいいですよ tepat.",
+    "tags": [
+      "kos",
+      "tetangga",
+      "jft"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-cogr-210",
+    "exam": "jft",
+    "type": "jft_conversation_grammar",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-conversation-grammar",
+    "order": 310,
+    "prompt": "Ａ「{来週|らいしゅう}の{試験|しけん}、{難|むずか}しいですか。」Ｂ「はい、{難|むずか}しいです。だから、{毎日|まいにち}＿＿＿。」",
+    "choices": [
+      {
+        "text": "{勉強|べんきょう}したことがありません"
+      },
+      {
+        "text": "{勉強|べんきょう}してはいけません"
+      },
+      {
+        "text": "{勉強|べんきょう}しなくてもいいです"
+      },
+      {
+        "text": "{勉強|べんきょう}しなければなりません"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "A: Ujian minggu depan susah ya? B: Iya, susah. Makanya setiap hari saya harus belajar.",
+    "explanation": "Karena ujiannya susah, B merasa wajib belajar tiap hari. Bentuk しなければなりません menyatakan keharusan, jadi itu yang pas.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "勉強したことがありません berarti belum pernah belajar, jadi membicarakan pengalaman dan bukan keharusan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "勉強してはいけません berarti tidak boleh belajar, jelas bertentangan dengan ujian yang susah."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "勉強しなくてもいいです berarti tidak perlu belajar, padahal ujiannya susah dan B merasa harus belajar."
+      }
+    ],
+    "evidence": "「難しいです」 lalu 「だから」 menunjukkan alasan, jadi 勉強しなければなりません tepat.",
+    "tags": [
+      "kursus",
+      "sekolah",
+      "jft"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-cogr-211",
+    "exam": "jft",
+    "type": "jft_conversation_grammar",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-conversation-grammar",
+    "order": 311,
+    "prompt": "Ａ「{明日|あした}は{台風|たいふう}が{来|く}るそうです。{明日|あした}の{仕事|しごと}はどうなりますか。」Ｂ「{安全|あんぜん}のために、{明日|あした}は{仕事|しごと}を＿＿＿。」",
+    "choices": [
+      {
+        "text": "{休|やす}んだことがあります"
+      },
+      {
+        "text": "{休|やす}むことにしました"
+      },
+      {
+        "text": "{休|やす}まなくてもいいです"
+      },
+      {
+        "text": "{休|やす}むことになりました"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Besok katanya topan datang. Bagaimana dengan kerjaan besok? Demi keselamatan, besok diputuskan libur kerja.",
+    "explanation": "Pertanyaan 会社はどうなりますか menanyakan keputusan kantor, bukan keputusan pembicara sendiri. Karena itu ことになりました yang pas untuk keputusan dari pihak lain.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "休んだことがあります berarti pernah libur sebelumnya, itu pengalaman lampau dan bukan rencana libur besok."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "休むことにしました berarti pembicara sendiri yang memutuskan untuk libur, padahal keputusan itu datang dari kantor."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "休まなくてもいいです berarti tidak perlu libur, jadi bertentangan dengan alasan keselamatan saat topan datang."
+      }
+    ],
+    "evidence": "台風が来るそうです dan 安全のために menunjukkan keputusan kantor untuk meliburkan kerja besok, jadi 休むことになりました tepat.",
+    "tags": [
+      "cuaca",
+      "bencana",
+      "percakapan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-cogr-212",
+    "exam": "jft",
+    "type": "jft_conversation_grammar",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-conversation-grammar",
+    "order": 312,
+    "prompt": "Ａ「{週末|しゅうまつ}は{何|なに}をしていますか。」Ｂ「{山|やま}に{登|のぼ}るのが{好|す}きです。{先週|せんしゅう}も{友達|ともだち}と＿＿＿。」",
+    "choices": [
+      {
+        "text": "{山|やま}に{登|のぼ}るつもりです"
+      },
+      {
+        "text": "{山|やま}に{登|のぼ}ったことがありません"
+      },
+      {
+        "text": "{山|やま}に{登|のぼ}らなければなりません"
+      },
+      {
+        "text": "{山|やま}に{登|のぼ}りました"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Akhir pekan ngapain? Saya suka mendaki gunung. Minggu lalu juga mendaki dengan teman.",
+    "explanation": "Kata 先週も menunjukkan kegiatan yang sudah terjadi minggu lalu. Karena itu bentuk lampau 登りました yang cocok.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "登るつもりです berarti berencana mau mendaki, padahal 先週も membicarakan kegiatan minggu lalu yang sudah terjadi."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "登ったことがありません berarti belum pernah mendaki, jadi bertentangan dengan 山に登るのが好きです dan 先週も."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "登らなければなりません berarti harus mendaki, tidak cocok untuk menceritakan hobi minggu lalu."
+      }
+    ],
+    "evidence": "先週も menunjukkan kegiatan lampau yang sudah dilakukan, jadi 山に登りました tepat.",
+    "tags": [
+      "hobi",
+      "akhir-pekan",
+      "percakapan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-cogr-213",
+    "exam": "jft",
+    "type": "jft_conversation_grammar",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-conversation-grammar",
+    "order": 313,
+    "prompt": "Ａ「この{書類|しょるい}、{部長|ぶちょう}に{渡|わた}しましたか。」Ｂ「いいえ、まだです。{今|いま}から{部長|ぶちょう}に＿＿＿。」",
+    "choices": [
+      {
+        "text": "{渡|わた}すつもりはありません"
+      },
+      {
+        "text": "{渡|わた}したことがあります"
+      },
+      {
+        "text": "{渡|わた}すところです"
+      },
+      {
+        "text": "{渡|わた}したところです"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Surat ini sudah diserahkan ke kepala bagian? Belum. Sekarang saya mau menyerahkannya.",
+    "explanation": "Jawaban まだです menunjukkan belum dilakukan, lalu 今から menunjukkan tindakan dimulai sekarang. Karena itu 渡すところです yang pas.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "渡すつもりはありません berarti tidak berniat menyerahkan, padahal alur percakapan menunjukkan akan segera menyerahkan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "渡したことがあります berarti pernah menyerahkan sebelumnya, itu pengalaman lampau dan bukan tindakan sekarang."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "渡したところです berarti baru saja menyerahkan, jadi bertentangan dengan まだです yang berarti belum."
+      }
+    ],
+    "evidence": "まだです dan 今から menunjukkan tindakan yang belum dilakukan dan akan segera dilakukan, jadi 渡すところです tepat.",
+    "tags": [
+      "kantor",
+      "rekan-kerja",
+      "percakapan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-cogr-214",
+    "exam": "jft",
+    "type": "jft_conversation_grammar",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-conversation-grammar",
+    "order": 314,
+    "prompt": "Ａ「この{紙|かみ}はどこに{捨|す}てますか。」Ｂ「{紙|かみ}は{資源|しげん}ゴミですから、{燃|も}えるゴミと＿＿＿。」",
+    "choices": [
+      {
+        "text": "{一緒|いっしょ}に{捨|す}ててもいいです"
+      },
+      {
+        "text": "{一緒|いっしょ}に{捨|す}てたことがあります"
+      },
+      {
+        "text": "{一緒|いっしょ}に{捨|す}てなくてもいいです"
+      },
+      {
+        "text": "{一緒|いっしょ}に{捨|す}ててはいけません"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Kertas ini dibuang di mana? Kertas itu sampah daur ulang, jadi tidak boleh dibuang bersama sampah mudah terbakar.",
+    "explanation": "Karena 資源ゴミ berarti sampah yang bisa didaur ulang, sampah ini harus dipisahkan. Bentuk てはいけません dipakai untuk menyatakan larangan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "捨ててもいいです berarti boleh dibuang bersama, padahal sampah daur ulang tidak boleh dicampur dengan sampah mudah terbakar."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "捨てたことがあります berarti pernah membuang bersama sebelumnya, itu pengalaman lampau dan bukan aturan yang sedang dijelaskan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "捨てなくてもいいです berarti tidak perlu dibuang bersama, tetapi ini bukan larangan dan tidak menjelaskan aturan pemilahan sampah."
+      }
+    ],
+    "evidence": "資源ゴミですから menunjukkan sampah harus dipisahkan, jadi larangan 一緒に捨ててはいけません tepat.",
+    "tags": [
+      "lingkungan",
+      "sampah",
+      "percakapan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-cogr-215",
+    "exam": "jft",
+    "type": "jft_conversation_grammar",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-conversation-grammar",
+    "order": 315,
+    "prompt": "Ａ「{料理|りょうり}の{本|ほん}に、{野菜|やさい}を{切|き}ってから{炒|いた}めると{書|か}いてありますね。」Ｂ「はい。だから、{野菜|やさい}を＿＿＿。」",
+    "choices": [
+      {
+        "text": "{切|き}る{前|まえ}に{炒|いた}めます"
+      },
+      {
+        "text": "{切|き}らないで{炒|いた}めます"
+      },
+      {
+        "text": "{切|き}ってから{炒|いた}めます"
+      },
+      {
+        "text": "{切|き}ったことがありません"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Buku resepnya menulis bahwa setelah memotong sayur, sayur ditumis. Jadi, saya memotong sayurnya dulu lalu menumis.",
+    "explanation": "Kalimat A menyebut urutan 切ってから炒める, jadi B mengikuti urutan itu. 切ってから炒めます berarti setelah memotong, menumis.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "切る前に炒めます berarti menumis sebelum memotong, padahal resep bilang memotong dulu baru menumis."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "切らないで炒めます berarti menumis tanpa memotong, jadi urutannya bertentangan dengan resep."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "切ったことがありません berarti belum pernah memotong, bukan jawaban tentang urutan memasak."
+      }
+    ],
+    "evidence": "Kalimat 切ってから炒めると書いてあります dan だから menunjukkan B mengikuti urutan potong lalu tumis, sehingga 切ってから炒めます tepat.",
+    "tags": [
+      "latihan",
+      "percakapan",
+      "memasak"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-cogr-216",
+    "exam": "jft",
+    "type": "jft_conversation_grammar",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-conversation-grammar",
+    "order": 316,
+    "prompt": "Ａ「{新|あたら}しい{勤務|きんむ}{表|ひょう}はアプリで{見|み}られますよ。」Ｂ「そうですか。じゃあ、{今|いま}からアプリを＿＿＿。」",
+    "choices": [
+      {
+        "text": "{入|い}れてみます"
+      },
+      {
+        "text": "{入|い}れたことがあります"
+      },
+      {
+        "text": "{入|い}れる{前|まえ}に{見|み}ます"
+      },
+      {
+        "text": "{入|い}れないでください"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Jadwal kerja baru bisa dilihat di aplikasi. Kalau begitu, sekarang saya coba memasang aplikasinya.",
+    "explanation": "A memberi tahu bahwa jadwal bisa dilihat lewat aplikasi. Karena B baru mau mencoba, 入れてみます yang berarti mencoba memasang aplikasi itu pas.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "入れたことがあります berarti pernah memasang, tetapi 今から menunjukkan B akan melakukannya sekarang, bukan pengalaman lampau."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "入れる前に見ます berarti melihat sebelum memasang, jadi bukan tindakan memasang aplikasi yang dimaksud."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "入れないでください berarti minta orang lain jangan memasang, padahal B sendiri yang akan memasang aplikasi."
+      }
+    ],
+    "evidence": "新しい勤務表はアプリで見られますよ dan 今から menunjukkan B perlu mencoba memasang aplikasi sekarang, jadi 入れてみます tepat.",
+    "tags": [
+      "latihan",
+      "percakapan",
+      "teknologi"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-cogr-217",
+    "exam": "jft",
+    "type": "jft_conversation_grammar",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-conversation-grammar",
+    "order": 317,
+    "prompt": "Ａ「{燃|も}えるごみは{月曜日|げつようび}と{木曜日|もくようび}に{出|だ}します。{今日|きょう}は{金曜日|きんようび}ですよ。」Ｂ「あ、{今日|きょう}は{出|だ}せませんね。{次|つぎ}は＿＿＿。」",
+    "choices": [
+      {
+        "text": "{月曜日|げつようび}に{出|だ}します"
+      },
+      {
+        "text": "{出|だ}さなくてもいいです"
+      },
+      {
+        "text": "{土曜日|どようび}に{出|だ}します"
+      },
+      {
+        "text": "{月曜日|げつようび}に{出|だ}したことがあります"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Sampah yang bisa terbakar dibuang hari Senin dan Kamis. Hari ini Jumat. Berarti hari ini tidak bisa, berikutnya saya buang hari Senin.",
+    "explanation": "Hari ini Jumat, jadi hari pengumpulan berikutnya adalah Senin. 月曜日に出します berarti akan membuang pada hari Senin.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "出さなくてもいいです berarti tidak perlu membuang, padahal B sedang membicarakan kapan membuang berikutnya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "土曜日に出します berarti membuang hari Sabtu, padahal hari Sabtu bukan jadwal sampah terbakar."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "月曜日に出したことがあります berarti pernah membuang hari Senin, jadi itu pengalaman lampau dan bukan rencana berikutnya."
+      }
+    ],
+    "evidence": "今日は金曜日 dan jadwal 月曜日と木曜日 menunjukkan pengumpulan berikutnya adalah Senin, jadi 月曜日に出します tepat.",
+    "tags": [
+      "latihan",
+      "percakapan",
+      "sampah"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-cogr-218",
+    "exam": "jft",
+    "type": "jft_conversation_grammar",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-conversation-grammar",
+    "order": 318,
+    "prompt": "Ａ「この{料理|りょうり}は{辛|から}いですよ。」Ｂ「そうですか。じゃあ、{辛|から}くない{料理|りょうり}を＿＿＿。」",
+    "choices": [
+      {
+        "text": "{頼|たの}んだことがあります"
+      },
+      {
+        "text": "{頼|たの}んだほうがいいです"
+      },
+      {
+        "text": "{頼|たの}まないほうがいいです"
+      },
+      {
+        "text": "{頼|たの}まなくてもいいです"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "A bilang masakan ini pedas. Kalau begitu sebaiknya saya pesan masakan yang tidak pedas.",
+    "explanation": "Karena A memperingatkan masakan itu pedas, B memilih masakan yang tidak pedas. 頼んだほうがいいです berarti sebaiknya memesan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "頼んだことがあります berarti pernah memesan, jadi itu pengalaman lampau dan bukan saran untuk pilihan sekarang."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "頼まないほうがいいです berarti sebaiknya tidak memesan, padahal B justru ingin memesan yang tidak pedas."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "頼まなくてもいいです berarti tidak perlu memesan, padahal B sedang memilih pesanan."
+      }
+    ],
+    "evidence": "この料理は辛いですよ dan じゃあ menunjukkan B mencari pilihan tidak pedas, jadi 頼んだほうがいいです tepat.",
+    "tags": [
+      "latihan",
+      "percakapan",
+      "restoran"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-ex-201",
+    "exam": "jft",
+    "type": "jft_expression",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-expression",
+    "order": 319,
+    "prompt": "Di kantor, kamu demam dan ingin pulang lebih cepat. Kamu ingin minta izin kepada atasan. Apa yang kamu katakan?",
+    "choices": [
+      {
+        "text": "すみません、{熱|ねつ}が{出|で}たので、{今日|きょう}は{早|はや}く{帰|かえ}りました。"
+      },
+      {
+        "text": "すみません、{熱|ねつ}が{出|で}たので、{今日|きょう}は{早|はや}く{帰|かえ}ってもいいですか。"
+      },
+      {
+        "text": "すみません、{熱|ねつ}が{出|で}たので、{今日|きょう}は{早|はや}く{帰|かえ}ってください。"
+      },
+      {
+        "text": "すみません、{熱|ねつ}が{出|で}たので、{今日|きょう}は{早|はや}く{来|き}てもいいですか。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Permisi, karena saya demam, bolehkah saya pulang lebih cepat hari ini?",
+    "explanation": "Kamu sedang meminta izin pulang lebih cepat karena demam, jadi pakai 帰ってもいいですか yang berarti bolehkah pulang. Kalimat ini sopan dan cocok disampaikan kepada atasan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "帰りました berarti sudah pulang, jadi kamu malah bilang sudah pulang lebih cepat, bukan minta izin."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "帰ってください berarti tolong pulang, jadi kamu menyuruh atasan pulang lebih cepat, jelas salah."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "来てもいいですか berarti bolehkah datang, jadi kamu minta izin datang lebih cepat, tidak nyambung dengan demam dan ingin pulang."
+      }
+    ],
+    "evidence": "Meminta izin pulang lebih cepat karena sakit diungkapkan dengan 熱が出たので、今日は早く帰ってもいいですか。",
+    "tags": [
+      "jft",
+      "ungkapan",
+      "kantor"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-ex-202",
+    "exam": "jft",
+    "type": "jft_expression",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-expression",
+    "order": 320,
+    "prompt": "Di kantor, kamu menelepon rekan kerja tetapi tidak ada yang menjawab. Kamu ingin meninggalkan pesan untuknya. Apa yang kamu katakan?",
+    "choices": [
+      {
+        "text": "すみません、{田中|たなか}さんに{電話|でんわ}をかけました。"
+      },
+      {
+        "text": "すみません、{田中|たなか}さんから{伝言|でんごん}をもらいました。"
+      },
+      {
+        "text": "すみません、{田中|たなか}さんに{伝言|でんごん}をお{願|ねが}いします。"
+      },
+      {
+        "text": "すみません、{田中|たなか}さんに{伝言|でんごん}を{書|か}きました。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Permisi, tolong sampaikan pesan kepada Tanaka.",
+    "explanation": "Kamu ingin orang lain menyampaikan pesan kepada Tanaka, jadi pakai 伝言をお願いします yang berarti tolong sampaikan pesan. Kalimat ini pas saat menelepon dan meninggalkan pesan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "電話をかけました berarti saya sudah menelepon, jadi hanya memberi tahu bahwa kamu menelepon, bukan menitip pesan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "伝言をもらいました berarti saya menerima pesan, jadi arahnya terbalik, kamu yang dapat pesan bukan menitipkan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "伝言を書きました berarti saya menulis pesan, jadi tidak jelas pesannya untuk siapa dan tidak berfungsi sebagai titipan pesan lewat telepon."
+      }
+    ],
+    "evidence": "Menitip pesan untuk rekan kerja lewat telepon diungkapkan dengan 田中さんに伝言をお願いします。",
+    "tags": [
+      "jft",
+      "ungkapan",
+      "telepon"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-ex-203",
+    "exam": "jft",
+    "type": "jft_expression",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-expression",
+    "order": 321,
+    "prompt": "Kamu tinggal di kos. Tetangga di sebelah kamar berisik setiap malam. Kamu ingin meminta mereka tenang. Apa yang kamu katakan?",
+    "choices": [
+      {
+        "text": "すみません、{夜|よる}はもう{少|すこ}し{静|しず}かにしてください。"
+      },
+      {
+        "text": "すみません、{夜|よる}はもう{少|すこ}し{静|しず}かになりました。"
+      },
+      {
+        "text": "すみません、{夜|よる}はもう{少|すこ}し{静|しず}かにするのが{好|す}きです。"
+      },
+      {
+        "text": "すみません、{夜|よる}はもう{少|すこ}し{大|おお}きい{声|こえ}で{話|はな}してください。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Permisi, malam ini tolong lebih tenang sedikit.",
+    "explanation": "Kamu ingin meminta tetangga mengurangi suara berisik, jadi pakai 静かにしてください yang berarti tolong buat lebih tenang. Kalimat ini sopan untuk meminta tetangga tenang di malam hari.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "静かになりました berarti sudah menjadi tenang, jadi kamu malah bilang keadaan sudah tenang, bukan meminta mereka tenang."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "静かにするのが好きです berarti saya suka bersikap tenang, jadi hanya menyatakan selera, bukan meminta tetangga tenang."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "大きい声で話してください berarti tolong bicara dengan suara besar, jadi kamu justru minta mereka lebih berisik."
+      }
+    ],
+    "evidence": "Meminta tetangga kos tenang di malam hari diungkapkan dengan 夜はもう少し静かにしてください。",
+    "tags": [
+      "jft",
+      "ungkapan",
+      "tetangga"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-ex-204",
+    "exam": "jft",
+    "type": "jft_expression",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-expression",
+    "order": 322,
+    "prompt": "Di kantor, kamu melihat poster festival musim panas kota. Kamu ingin mengajak rekan kerja pergi bersama. Apa yang kamu katakan?",
+    "choices": [
+      {
+        "text": "すみません、{夏祭|なつまつ}りに{一緒|いっしょ}に{行|い}きませんか。"
+      },
+      {
+        "text": "すみません、{夏祭|なつまつ}りに{一人|ひとり}で{行|い}きませんか。"
+      },
+      {
+        "text": "すみません、{夏祭|なつまつ}りに{一緒|いっしょ}に{行|い}くつもりです。"
+      },
+      {
+        "text": "すみません、{夏祭|なつまつ}りに{一緒|いっしょ}に{行|い}きました。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Permisi, mau pergi bersama ke festival musim panas?",
+    "explanation": "Kamu ingin mengajak rekan kerja pergi bersama, jadi pakai 一緒に行きませんか yang berarti mau pergi bersama? Bentuk ませんか dipakai untuk mengajak dengan sopan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "一人で行きませんか berarti mau pergi sendiri? Jadi kamu mengajak pergi sendiri, tidak sesuai dengan keinginan pergi bersama."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "一緒に行くつもりです berarti saya berniat pergi bersama, jadi hanya menyatakan rencana sendiri, bukan mengajak rekan kerja."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "一緒に行きました berarti sudah pergi bersama, jadi kamu melaporkan kejadian yang sudah lewat, bukan mengajak."
+      }
+    ],
+    "evidence": "Mengajak rekan kerja pergi ke festival kota diungkapkan dengan 夏祭りに一緒に行きませんか。",
+    "tags": [
+      "jft",
+      "ungkapan",
+      "acara-kota"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-ex-205",
+    "exam": "jft",
+    "type": "jft_expression",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-expression",
+    "order": 323,
+    "prompt": "Di kantor, kamu menunjukkan foto kepada rekan kerja. Kamu ingin mengatakan bahwa foto itu adalah anak kamu. Apa yang kamu katakan?",
+    "choices": [
+      {
+        "text": "これは{私|わたし}の{子|こ}どもの{写真|しゃしん}をください。"
+      },
+      {
+        "text": "これは{私|わたし}の{子|こ}どもの{写真|しゃしん}が{上手|じょうず}です。"
+      },
+      {
+        "text": "これは{私|わたし}の{子|こ}どもの{写真|しゃしん}ではありません。"
+      },
+      {
+        "text": "これは{私|わたし}の{子|こ}どもの{写真|しゃしん}です。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Ini foto anak saya.",
+    "explanation": "Karena kamu mau menjelaskan bahwa foto yang kamu tunjukkan adalah foto anakmu, kamu pakai これは私の子どもの写真です. Pola ini pas untuk memperkenalkan foto kepada rekan kerja.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "写真をください berarti tolong beri saya fotonya, bukan menjelaskan foto yang sedang kamu tunjukkan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "写真が上手です terdengar seperti memuji keterampilan fotonya, tidak cocok untuk menjelaskan bahwa itu foto anakmu."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "写真ではありません berarti bukan foto, jadi justru menyangkal bahwa itu foto anakmu."
+      }
+    ],
+    "evidence": "Untuk menjelaskan foto anak kepada rekan kerja, dipakai これは私の子どもの写真です.",
+    "tags": [
+      "jft",
+      "keluarga",
+      "ungkapan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-ex-206",
+    "exam": "jft",
+    "type": "jft_expression",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-expression",
+    "order": 324,
+    "prompt": "Kamu ingin mengajak rekan kerja berolahraga bersama di akhir pekan. Apa yang kamu katakan kepada rekan kerja?",
+    "choices": [
+      {
+        "text": "{週末|しゅうまつ}、{一緒|いっしょ}に{運動|うんどう}しました。"
+      },
+      {
+        "text": "{週末|しゅうまつ}、{一緒|いっしょ}に{運動|うんどう}を{教|おし}えます。"
+      },
+      {
+        "text": "{週末|しゅうまつ}、{一緒|いっしょ}に{運動|うんどう}する{人|ひと}です。"
+      },
+      {
+        "text": "{週末|しゅうまつ}、{一緒|いっしょ}に{運動|うんどう}しませんか。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Akhir pekan, mau berolahraga bersama?",
+    "explanation": "Karena kamu mengajak rekan kerja, kamu pakai bentuk しませんか yang berarti bagaimana kalau kita lakukan bersama. 週末、一緒に運動しませんか terdengar sopan dan natural untuk ajakan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "運動しました berarti sudah berolahraga, jadi terdengar seperti laporan, bukan ajakan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "運動を教えます berarti saya akan mengajari olahraga, bukan mengajak berolahraga bersama."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "運動する人です berarti orang yang berolahraga, tidak berfungsi sebagai ajakan."
+      }
+    ],
+    "evidence": "Ajakan berolahraga bersama diungkapkan dengan 週末、一緒に運動しませんか.",
+    "tags": [
+      "jft",
+      "olahraga",
+      "ajakan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-ex-207",
+    "exam": "jft",
+    "type": "jft_expression",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-expression",
+    "order": 325,
+    "prompt": "Kamu pergi ke bank untuk membuka rekening. Kamu ingin bertanya kepada pegawai bank bagaimana cara membuka rekening. Apa yang kamu katakan?",
+    "choices": [
+      {
+        "text": "すみません、{口座|こうざ}を{売|う}りたいです。どうすればいいですか。"
+      },
+      {
+        "text": "すみません、{口座|こうざ}を{作|つく}りたいです。どうすればいいですか。"
+      },
+      {
+        "text": "すみません、{口座|こうざ}を{作|つく}りました。どうすればいいですか。"
+      },
+      {
+        "text": "すみません、{口座|こうざ}を{作|つく}らないでください。どうすればいいですか。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Permisi, saya ingin membuka rekening. Bagaimana caranya?",
+    "explanation": "Karena kamu mau membuka rekening, kamu pakai 口座を作りたいです yang berarti ingin membuat rekening. Ditambah どうすればいいですか untuk bertanya caranya kepada pegawai bank.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "口座を売りたいです berarti ingin menjual rekening, bukan membuka rekening baru."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "口座を作りました berarti sudah membuat rekening, jadi tidak cocok saat kamu masih ingin bertanya cara membukanya."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "口座を作らないでください berarti tolong jangan buat rekening, malah bertentangan dengan tujuanmu."
+      }
+    ],
+    "evidence": "Pertanyaan cara membuka rekening di bank disampaikan dengan 口座を作りたいです。どうすればいいですか.",
+    "tags": [
+      "jft",
+      "bank",
+      "ungkapan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-ex-208",
+    "exam": "jft",
+    "type": "jft_expression",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-expression",
+    "order": 326,
+    "prompt": "Kamu baru pindah ke apartemen baru. Kamu ingin memberi tahu rekan kerja alamat baru kamu. Apa yang kamu katakan?",
+    "choices": [
+      {
+        "text": "{引|ひ}っ{越|こ}しませんでした。{新|あたら}しい{住所|じゅうしょ}はこれです。"
+      },
+      {
+        "text": "{引|ひ}っ{越|こ}しませんか。{新|あたら}しい{住所|じゅうしょ}はこれです。"
+      },
+      {
+        "text": "{引|ひ}っ{越|こ}しました。{新|あたら}しい{住所|じゅうしょ}を{忘|わす}れました。"
+      },
+      {
+        "text": "{引|ひ}っ{越|こ}しました。{新|あたら}しい{住所|じゅうしょ}はこれです。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Saya sudah pindah. Ini alamat baru saya.",
+    "explanation": "Karena kamu sudah pindah dan mau memberi tahu alamat baru, kamu pakai 引っ越しました lalu 新しい住所はこれです. Kalimat ini pas untuk memberi informasi alamat baru kepada rekan kerja.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "引っ越しませんでした berarti tidak pindah, jadi bertentangan dengan situasi kamu yang baru pindah."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "引っ越しませんか berarti mau mengajak pindah, bukan memberi tahu bahwa kamu sudah pindah."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "住所を忘れました berarti lupa alamat baru, jadi kamu tidak bisa memberi tahu alamatnya."
+      }
+    ],
+    "evidence": "Memberi tahu alamat baru setelah pindah diungkapkan dengan 引っ越しました。新しい住所はこれです.",
+    "tags": [
+      "jft",
+      "pindah-rumah",
+      "ungkapan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-ex-209",
+    "exam": "jft",
+    "type": "jft_expression",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-expression",
+    "order": 327,
+    "prompt": "Di kantor, kamu ingin membuang botol plastik. Kamu tidak tahu harus membuangnya di tempat sampah yang mana. Kamu bertanya kepada rekan kerja. Apa yang kamu katakan?",
+    "choices": [
+      {
+        "text": "すみません、ペットボトルはどこで{買|か}いますか。"
+      },
+      {
+        "text": "すみません、ペットボトルはどこで{飲|の}みますか。"
+      },
+      {
+        "text": "すみません、ペットボトルはどこで{売|う}りますか。"
+      },
+      {
+        "text": "すみません、ペットボトルはどこに{捨|す}てますか。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Permisi, botol plastik dibuang di mana?",
+    "explanation": "Karena kamu menanyakan tempat membuang botol plastik, kamu pakai どこに捨てますか. Kalimat ini cocok diucapkan kepada rekan kerja.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "どこで買いますか berarti di mana membeli. Itu menanyakan tempat beli, bukan tempat buang botol plastik."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "どこで飲みますか berarti di mana minum. Tidak nyambung dengan pertanyaan tempat membuang."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "どこで売りますか berarti di mana menjual. Jelas bukan pertanyaan tempat membuang."
+      }
+    ],
+    "evidence": "Pertanyaan tempat membuang botol plastik diungkapkan dengan ペットボトルはどこに捨てますか。",
+    "tags": [
+      "jft",
+      "ungkapan",
+      "lingkungan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-ex-210",
+    "exam": "jft",
+    "type": "jft_expression",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-expression",
+    "order": 328,
+    "prompt": "Kamu dan teman berencana liburan ke Kyoto. Kamu ingin menanyakan kapan dia mau berangkat. Apa yang kamu katakan kepada temanmu?",
+    "choices": [
+      {
+        "text": "{今度|こんど}の{休|やす}み、いつ{京都|きょうと}に{行|い}きますか。"
+      },
+      {
+        "text": "{今度|こんど}の{休|やす}み、いつ{京都|きょうと}で{泳|およ}ぎますか。"
+      },
+      {
+        "text": "{今度|こんど}の{休|やす}み、いつ{京都|きょうと}で{働|はたら}きますか。"
+      },
+      {
+        "text": "{今度|こんど}の{休|やす}み、いつ{京都|きょうと}に{住|す}みますか。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Liburan nanti, kapan kamu pergi ke Kyoto?",
+    "explanation": "Karena menanyakan kapan pergi ke Kyoto, kamu pakai いつ京都に行きますか. 行きます cocok untuk rencana liburan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "いつ京都で泳ぎますか berarti kapan berenang di Kyoto. Terlalu aneh dan bukan pertanyaan kapan berangkat."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "いつ京都で働きますか berarti kapan bekerja di Kyoto. Itu menanyakan jadwal kerja, bukan rencana liburan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "いつ京都に住みますか berarti kapan tinggal di Kyoto. Tidak nyambung dengan rencana pergi liburan."
+      }
+    ],
+    "evidence": "Menanyakan waktu berangkat liburan ke Kyoto diungkapkan dengan いつ京都に行きますか。",
+    "tags": [
+      "jft",
+      "ungkapan",
+      "liburan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-ex-211",
+    "exam": "jft",
+    "type": "jft_expression",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-expression",
+    "order": 329,
+    "prompt": "Kamu ikut kelas bahasa Jepang. Kemarin kamu tidak masuk karena sakit. Kamu ingin tahu PR yang diberikan. Kamu bertanya kepada teman sekelas. Apa yang kamu katakan?",
+    "choices": [
+      {
+        "text": "すみません、{昨日|きのう}の{宿題|しゅくだい}は{何|なん}でしたか。"
+      },
+      {
+        "text": "すみません、{昨日|きのう}の{宿題|しゅくだい}は{何時|なんじ}でしたか。"
+      },
+      {
+        "text": "すみません、{昨日|きのう}の{宿題|しゅくだい}はいくらでしたか。"
+      },
+      {
+        "text": "すみません、{昨日|きのう}の{宿題|しゅくだい}は{誰|だれ}でしたか。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Permisi, kemarin PR-nya apa?",
+    "explanation": "Karena menanyakan isi PR kemarin, kamu pakai 何でしたか. Kalimat ini pas untuk bertanya kepada teman sekelas.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "何時でしたか berarti jam berapa. Itu menanyakan waktu, bukan isi PR."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "いくらでしたか berarti berapa harganya. Itu menanyakan harga, bukan isi PR."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "誰でしたか berarti siapa. Itu menanyakan orang, bukan isi PR."
+      }
+    ],
+    "evidence": "Menanyakan isi PR kemarin diungkapkan dengan 昨日の宿題は何でしたか。",
+    "tags": [
+      "jft",
+      "ungkapan",
+      "sekolah"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-ex-212",
+    "exam": "jft",
+    "type": "jft_expression",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-expression",
+    "order": 330,
+    "prompt": "Di kantor, komputer kamu tidak mau menyala. Kamu ingin minta bantuan rekan kerja untuk memeriksanya. Apa yang kamu katakan?",
+    "choices": [
+      {
+        "text": "すみません、パソコンの{電源|でんげん}が{入|はい}りません。{買|か}ってもらえますか。"
+      },
+      {
+        "text": "すみません、パソコンの{電源|でんげん}が{入|はい}りません。{捨|す}ててもらえますか。"
+      },
+      {
+        "text": "すみません、パソコンの{電源|でんげん}が{入|はい}りません。{飲|の}んでもらえますか。"
+      },
+      {
+        "text": "すみません、パソコンの{電源|でんげん}が{入|はい}りません。{見|み}てもらえますか。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Permisi, komputer saya tidak mau menyala. Bisa tolong lihat?",
+    "explanation": "Karena meminta rekan kerja memeriksa komputer yang tidak menyala, kamu pakai 見てもらえますか. 電源が入りません adalah ungkapan alami untuk komputer tidak menyala.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "買ってもらえますか berarti bisa tolong belikan. Tidak nyambung dengan komputer yang tidak menyala."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "捨ててもらえますか berarti bisa tolong buang. Itu bukan minta diperiksa, malah minta dibuang."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "飲んでもらえますか berarti bisa tolong minum. Jelas tidak masuk akal untuk komputer."
+      }
+    ],
+    "evidence": "Permintaan memeriksa komputer yang tidak menyala diungkapkan dengan 電源が入りません。見てもらえますか。",
+    "tags": [
+      "jft",
+      "ungkapan",
+      "teknologi"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-ex-213",
+    "exam": "jft",
+    "type": "jft_expression",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-expression",
+    "order": 331,
+    "prompt": "Kamu kehilangan dompet di dalam kereta. Kamu turun di stasiun dan ingin melapor kepada petugas. Apa yang kamu katakan?",
+    "choices": [
+      {
+        "text": "すみません、{電車|でんしゃ}の{中|なか}で{財布|さいふ}を{売|う}りました。"
+      },
+      {
+        "text": "すみません、{電車|でんしゃ}の{中|なか}で{財布|さいふ}を{拾|ひろ}いました。"
+      },
+      {
+        "text": "すみません、{電車|でんしゃ}の{中|なか}で{財布|さいふ}を{買|か}いました。"
+      },
+      {
+        "text": "すみません、{電車|でんしゃ}の{中|なか}で{財布|さいふ}をなくしました。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Permisi, saya kehilangan dompet di dalam kereta.",
+    "explanation": "Karena kamu melaporkan dompet yang hilang, kamu pakai なくしました yang berarti kehilangan. 電車の中で財布をなくしました cocok diucapkan kepada petugas stasiun.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "財布を売りました berarti kamu menjual dompet, tidak nyambung dengan laporan kehilangan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "財布を拾いました berarti kamu menemukan atau memungut dompet, bukan melaporkan dompet hilang."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "財布を買いました berarti kamu membeli dompet, jelas bukan laporan dompet hilang."
+      }
+    ],
+    "evidence": "Laporan kehilangan dompet di kereta disampaikan dengan 電車の中で財布をなくしました.",
+    "tags": [
+      "jft",
+      "ungkapan",
+      "barang-hilang"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-ex-214",
+    "exam": "jft",
+    "type": "jft_expression",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-expression",
+    "order": 332,
+    "prompt": "Kamu duduk di restoran dan pelayan datang ke meja. Kamu sudah memilih makanan dan ingin memesan. Apa yang kamu katakan?",
+    "choices": [
+      {
+        "text": "すみません、{注文|ちゅうもん}をお{願|ねが}いします。"
+      },
+      {
+        "text": "すみません、{注文|ちゅうもん}を{忘|わす}れます。"
+      },
+      {
+        "text": "すみません、{注文|ちゅうもん}を{作|つく}ります。"
+      },
+      {
+        "text": "すみません、{注文|ちゅうもん}を{払|はら}います。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Permisi, saya mau pesan.",
+    "explanation": "Karena kamu ingin memesan makanan, kamu pakai 注文をお願いします yang berarti tolong terima pesanan saya. Ungkapan ini sopan dan biasa dipakai kepada pelayan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "注文を忘れます berarti melupakan pesanan, jelas tidak cocok saat ingin memesan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "注文を作ります berarti membuat pesanan, bukan meminta pelayan menerima pesanan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "注文を払います berarti membayar pesanan, padahal kamu belum memesan dan sedang ingin memesan."
+      }
+    ],
+    "evidence": "Saat ingin memesan di restoran, ungkapan yang dipakai adalah 注文をお願いします.",
+    "tags": [
+      "jft",
+      "ungkapan",
+      "restoran"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-ex-215",
+    "exam": "jft",
+    "type": "jft_expression",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-expression",
+    "order": 333,
+    "prompt": "Di tempat kerja, rekan kerja memakai kata bahasa Jepang yang belum kamu mengerti. Kamu ingin menanyakan artinya. Apa yang kamu katakan?",
+    "choices": [
+      {
+        "text": "すみません、この{言葉|ことば}の{意味|いみ}が{上手|じょうず}です。"
+      },
+      {
+        "text": "すみません、この{言葉|ことば}の{意味|いみ}を{書|か}きます。"
+      },
+      {
+        "text": "すみません、この{言葉|ことば}の{意味|いみ}は{何|なん}ですか。"
+      },
+      {
+        "text": "すみません、この{言葉|ことば}を{食|た}べます。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Permisi, apa arti kata ini?",
+    "explanation": "Karena kamu menanyakan arti kata, kamu pakai 意味は何ですか yang berarti artinya apa. この言葉の意味は何ですか cocok dipakai saat bertanya kepada rekan kerja.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "意味が上手です berarti artinya pandai atau bagus, bukan menanyakan arti kata."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "意味を書きます berarti saya akan menulis artinya, bukan bertanya arti kata."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "言葉を食べます berarti memakan kata, jelas tidak nyambung dengan pertanyaan arti."
+      }
+    ],
+    "evidence": "Pertanyaan arti kata dalam bahasa Jepang diungkapkan dengan この言葉の意味は何ですか.",
+    "tags": [
+      "jft",
+      "ungkapan",
+      "bahasa-budaya"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-ex-216",
+    "exam": "jft",
+    "type": "jft_expression",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-expression",
+    "order": 334,
+    "prompt": "Kamu sakit kepala dan demam, lalu pergi ke klinik. Dokter bertanya keluhanmu. Apa yang kamu katakan?",
+    "choices": [
+      {
+        "text": "すみません、{頭|あたま}が{痛|いた}くて、{熱|ねつ}を{買|か}います。"
+      },
+      {
+        "text": "すみません、{頭|あたま}が{痛|いた}くて、{熱|ねつ}もあります。"
+      },
+      {
+        "text": "すみません、{頭|あたま}が{痛|いた}くて、{熱|ねつ}を{飲|の}みます。"
+      },
+      {
+        "text": "すみません、{頭|あたま}が{痛|いた}くて、{熱|ねつ}が{上手|じょうず}です。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Permisi, kepala saya sakit dan saya juga demam.",
+    "explanation": "Karena kamu menjelaskan keluhan sakit kepala dan demam, kamu pakai 頭が痛くて、熱もあります. Pola て menghubungkan dua keluhan, lalu もあります berarti juga ada.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "熱を買います berarti membeli demam, jelas tidak cocok dengan keluhan sakit."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "熱を飲みます berarti minum demam, bukan mengatakan sedang demam."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "熱が上手です berarti demamnya pandai atau bagus, bukan menjelaskan demam."
+      }
+    ],
+    "evidence": "Keluhan sakit kepala dan demam disampaikan dengan 頭が痛くて、熱もあります.",
+    "tags": [
+      "jft",
+      "ungkapan",
+      "klinik-apotek"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-ex-217",
+    "exam": "jft",
+    "type": "jft_expression",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-expression",
+    "order": 335,
+    "prompt": "Kamu bekerja paruh waktu di sebuah toko. Minggu depan ada ujian di sekolah, jadi kamu ingin minta izin mengganti jadwal shift. Apa yang kamu katakan kepada manajer toko?",
+    "choices": [
+      {
+        "text": "すみません、{来週|らいしゅう}のシフトを{変|か}えてもいいですか。"
+      },
+      {
+        "text": "すみません、{来週|らいしゅう}のシフトが{変|か}わりやすいです。"
+      },
+      {
+        "text": "すみません、{来週|らいしゅう}のシフトを{変|か}えないでください。"
+      },
+      {
+        "text": "すみません、{来週|らいしゅう}のシフトを{変|か}えましたか。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Permisi, bolehkah saya mengganti shift minggu depan?",
+    "explanation": "Karena kamu minta izin mengganti jadwal, kamu pakai bentuk 〜てもいいですか. 来週のシフトを変えてもいいですか adalah cara sopan meminta izin kepada manajer.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "変わりやすいです berarti mudah berubah, tidak nyambung dengan permintaan mengganti jadwal kerja."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "変えないでください berarti tolong jangan ganti, jadi kamu justru melarang shift diganti."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "変えましたか berarti sudahkah diganti, jadi kamu malah bertanya apakah manajer sudah mengganti shift, bukan minta izin."
+      }
+    ],
+    "evidence": "Permintaan izin mengganti jadwal kerja disampaikan dengan 来週のシフトを変えてもいいですか。",
+    "tags": [
+      "jft",
+      "ungkapan",
+      "kerja-paruh-waktu"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-ex-218",
+    "exam": "jft",
+    "type": "jft_expression",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-expression",
+    "order": 336,
+    "prompt": "Di jalan dekat rumahmu ada anak anjing yang duduk sendirian. Kamu bertanya kepada orang yang lewat apakah anjing itu miliknya. Apa yang kamu katakan?",
+    "choices": [
+      {
+        "text": "すみません、この{犬|いぬ}はいくつですか。"
+      },
+      {
+        "text": "すみません、この{犬|いぬ}は{誰|だれ}の{犬|いぬ}ですか。"
+      },
+      {
+        "text": "すみません、この{犬|いぬ}は{何|なに}を{食|た}べましたか。"
+      },
+      {
+        "text": "すみません、この{犬|いぬ}はどこへ{行|い}きますか。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Permisi, anjing ini milik siapa?",
+    "explanation": "Karena kamu ingin tahu pemiliknya, kamu tanya 誰の犬ですか. この犬は誰の犬ですか cocok diucapkan kepada orang di jalan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "いくつですか menanyakan umur atau jumlah, jadi kamu bertanya berapa umur anjing itu, bukan siapa pemiliknya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "何を食べましたか berarti tanya anjing itu sudah makan apa, tidak nyambung dengan pertanyaan pemilik."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "どこへ行きますか berarti tanya mau pergi ke mana, jelas bukan menanyakan pemilik anjing."
+      }
+    ],
+    "evidence": "Menanyakan pemilik hewan diungkapkan dengan この犬は誰の犬ですか。",
+    "tags": [
+      "jft",
+      "ungkapan",
+      "hewan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-ex-219",
+    "exam": "jft",
+    "type": "jft_expression",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-expression",
+    "order": 337,
+    "prompt": "Berita malam bilang nanti malam hujan sangat deras dan angin kencang. Kamu memberi tahu teman yang tinggal serumah supaya berhati-hati. Apa yang kamu katakan?",
+    "choices": [
+      {
+        "text": "{今夜|こんや}は{雨|あめ}が{強|つよ}いから、{出|で}かけよう。"
+      },
+      {
+        "text": "{今夜|こんや}は{雨|あめ}が{強|つよ}いから、{気|き}をつけてね。"
+      },
+      {
+        "text": "{今夜|こんや}は{雨|あめ}が{強|つよ}いから、{窓|まど}を{開|あ}けてね。"
+      },
+      {
+        "text": "{今夜|こんや}は{雨|あめ}が{強|つよ}いから、{洗濯|せんたく}してね。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Karena malam ini hujan deras, hati-hati ya.",
+    "explanation": "Karena kamu mengingatkan teman supaya waspada, kamu pakai 気をつけてね. Kalimat ini pas diucapkan kepada teman serumah saat cuaca buruk.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "出かけよう berarti ayo pergi keluar, malah mengajak keluar saat hujan deras dan angin kencang."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "窓を開けてね berarti tolong buka jendela, justru berbahaya saat angin kencang."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "洗濯してね berarti tolong cucikan pakaian, tidak nyambung dengan peringatan cuaca buruk."
+      }
+    ],
+    "evidence": "Peringatan cuaca buruk kepada teman diungkapkan dengan 雨が強いから、気をつけてね。",
+    "tags": [
+      "jft",
+      "ungkapan",
+      "cuaca-bencana"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-ex-220",
+    "exam": "jft",
+    "type": "jft_expression",
+    "timedSection": "conversation_expressions",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-expression",
+    "order": 338,
+    "prompt": "Kamu baru pindah ke apartemen di Jepang dan belum tahu aturan membuang sampah. Kamu bertanya kepada tetangga tentang sampah plastik. Apa yang kamu katakan?",
+    "choices": [
+      {
+        "text": "すみません、プラスチックのゴミはいくらですか。"
+      },
+      {
+        "text": "すみません、プラスチックのゴミは{誰|だれ}が{作|つく}りましたか。"
+      },
+      {
+        "text": "すみません、プラスチックのゴミはどこで{買|か}えますか。"
+      },
+      {
+        "text": "すみません、プラスチックのゴミはいつ{出|だ}せばいいですか。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Permisi, sampah plastik sebaiknya dikeluarkan kapan?",
+    "explanation": "Karena kamu ingin tahu hari membuang sampah, kamu tanya いつ出せばいいですか. ゴミを出す artinya mengeluarkan sampah untuk dibuang.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "いくらですか berarti tanya harga, jelas bukan pertanyaan tentang cara membuang sampah."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "誰が作りましたか berarti siapa yang membuat, jadi kamu bertanya siapa pembuat sampah plastik, bukan aturan buangnya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "どこで買えますか berarti tanya di mana bisa membeli, tidak nyambung dengan aturan membuang sampah."
+      }
+    ],
+    "evidence": "Menanyakan jadwal membuang sampah diungkapkan dengan ゴミはいつ出せばいいですか。",
+    "tags": [
+      "jft",
+      "ungkapan",
+      "sampah-aturan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kameus-201",
+    "exam": "jft",
+    "type": "jft_kanji_meaning_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-meaning-usage",
+    "order": 349,
+    "prompt": "このアパートでは、ごみを[[{分別|ぶんべつ}]]してから{出|だ}さなければなりません。",
+    "choices": [
+      {
+        "text": "pengangkutan"
+      },
+      {
+        "text": "penimbunan"
+      },
+      {
+        "text": "pembakaran"
+      },
+      {
+        "text": "pemilahan"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Di apartemen ini, sampah harus dipilah dulu sebelum dibuang.",
+    "explanation": "分別 adalah pemilahan sampah sesuai jenisnya. Kalimat ini menjelaskan aturan sebelum membuang sampah.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pengangkutan berarti 運搬, memindahkan sampah dengan kendaraan, bukan 分別."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Penimbunan berarti 埋め立て, menimbun sampah di tanah, bukan 分別."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pembakaran berarti 焼却, kegiatan membakar sampah, bukan 分別."
+      }
+    ],
+    "evidence": "分別してから出す berarti memilah sampah sebelum membuangnya.",
+    "tags": [
+      "jft",
+      "latihan",
+      "sampah"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kameus-202",
+    "exam": "jft",
+    "type": "jft_kanji_meaning_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-meaning-usage",
+    "order": 350,
+    "prompt": "{駅|えき}の{前|まえ}で[[{乗|の}り{換|か}え]]て、バスに{乗|の}ります。",
+    "choices": [
+      {
+        "text": "ganti kendaraan"
+      },
+      {
+        "text": "membeli tiket"
+      },
+      {
+        "text": "menunggu bus"
+      },
+      {
+        "text": "turun dari bus"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Di depan stasiun saya ganti kendaraan, lalu naik bus.",
+    "explanation": "乗り換え adalah berganti kendaraan di tengah perjalanan. Kalimat ini menyebut setelah itu naik bus.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Membeli tiket berarti 切符を買う, kegiatan membeli tiket, bukan 乗り換え."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Menunggu bus berarti バスを待つ, berdiri menunggu bus datang, bukan 乗り換え."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Turun dari bus berarti バスを降りる, keluar dari bus, sedangkan 乗り換え berarti lanjut naik kendaraan lain."
+      }
+    ],
+    "evidence": "駅の前で乗り換えてバスに乗ります berarti ganti kendaraan di depan stasiun lalu naik bus.",
+    "tags": [
+      "jft",
+      "latihan",
+      "transportasi"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kameus-203",
+    "exam": "jft",
+    "type": "jft_kanji_meaning_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-meaning-usage",
+    "order": 351,
+    "prompt": "{来月|らいげつ}、{家族|かぞく}と{一緒|いっしょ}に[[{引|ひ}っ{越|こ}し]]ます。",
+    "choices": [
+      {
+        "text": "pulang kampung"
+      },
+      {
+        "text": "pindah kerja"
+      },
+      {
+        "text": "berlibur"
+      },
+      {
+        "text": "pindah rumah"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Bulan depan saya pindah rumah bersama keluarga.",
+    "explanation": "引っ越し adalah pindah tempat tinggal ke rumah atau apartemen lain. Kalimat ini menyebut kegiatan itu dilakukan bersama keluarga bulan depan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pulang kampung berarti 帰省, kembali sementara ke kampung halaman, bukan 引っ越し."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pindah kerja berarti 転職, berganti pekerjaan, bukan 引っ越し."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Berlibur berarti 旅行, pergi jalan-jalan untuk rekreasi, bukan 引っ越し."
+      }
+    ],
+    "evidence": "家族と一緒に引っ越します berarti pindah rumah bersama keluarga.",
+    "tags": [
+      "jft",
+      "latihan",
+      "pindah-rumah"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kameus-204",
+    "exam": "jft",
+    "type": "jft_kanji_meaning_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-meaning-usage",
+    "order": 352,
+    "prompt": "{私|わたし}の[[{夫|おっと}]]は{毎日|まいにち}バスで{会社|かいしゃ}へ{行|い}きます。",
+    "choices": [
+      {
+        "text": "teman kerja"
+      },
+      {
+        "text": "suami"
+      },
+      {
+        "text": "ayah"
+      },
+      {
+        "text": "kakak laki-laki"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Suami saya setiap hari pergi ke kantor naik bus.",
+    "explanation": "夫 adalah suami, laki-laki yang menikah dengan pembicara. Kalimat ini menjelaskan kebiasaan suami berangkat kerja.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Teman kerja berarti 同僚, orang yang bekerja bersama, bukan 夫."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Ayah berarti 父, orang tua laki-laki, bukan 夫."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Kakak laki-laki berarti 兄, saudara laki-laki yang lebih tua, bukan 夫."
+      }
+    ],
+    "evidence": "私の夫 berarti suami saya.",
+    "tags": [
+      "jft",
+      "latihan",
+      "keluarga"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kameus-205",
+    "exam": "jft",
+    "type": "jft_kanji_meaning_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-meaning-usage",
+    "order": 353,
+    "prompt": "{会社|かいしゃ}に{電話|でんわ}があったら、{私|わたし}に[[{伝言|でんごん}]]をお{願|ねが}いします。",
+    "choices": [
+      {
+        "text": "pesan"
+      },
+      {
+        "text": "alamat"
+      },
+      {
+        "text": "nomor telepon"
+      },
+      {
+        "text": "janji temu"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Kalau ada telepon ke kantor, tolong sampaikan pesannya kepada saya.",
+    "explanation": "伝言 adalah pesan yang dititipkan atau diteruskan kepada orang lain. Kalimat ini meminta pesan dari telepon disampaikan kepada pembicara.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Alamat berarti 住所, tempat tinggal atau lokasi, bukan pesan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Nomor telepon berarti 電話番号, deretan angka untuk menelepon, bukan isi pesan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Janji temu berarti 約束, kesepakatan untuk bertemu, bukan pesan yang dititipkan."
+      }
+    ],
+    "evidence": "伝言をお願いします berarti tolong sampaikan pesan, biasanya lewat telepon atau orang lain.",
+    "tags": [
+      "jft",
+      "arti-kanji",
+      "telepon"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kameus-206",
+    "exam": "jft",
+    "type": "jft_kanji_meaning_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-meaning-usage",
+    "order": 354,
+    "prompt": "{私|わたし}の[[{趣味|しゅみ}]]は{写真|しゃしん}を{撮|と}ることです。",
+    "choices": [
+      {
+        "text": "cita-cita"
+      },
+      {
+        "text": "hobi"
+      },
+      {
+        "text": "pekerjaan"
+      },
+      {
+        "text": "kebiasaan"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Hobi saya adalah memotret.",
+    "explanation": "趣味 adalah kegiatan yang disukai dan dilakukan saat waktu luang. Kalimat ini menyebut kegiatan favorit pembicara.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Cita-cita berarti 夢, sesuatu yang ingin dicapai di masa depan, bukan kegiatan yang disukai sekarang."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pekerjaan berarti 仕事, kegiatan untuk mencari nafkah, bukan kegiatan waktu luang seperti 趣味."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Kebiasaan berarti 習慣, hal yang sering dilakukan secara rutin, belum tentu disukai; 趣味 lebih menekankan kegiatan yang dinikmati."
+      }
+    ],
+    "evidence": "趣味は写真を撮ることです berarti hobi saya memotret.",
+    "tags": [
+      "jft",
+      "arti-kanji",
+      "hobi"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kameus-207",
+    "exam": "jft",
+    "type": "jft_kanji_meaning_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-meaning-usage",
+    "order": 355,
+    "prompt": "{毎朝|まいあさ}、{犬|いぬ}に[[{餌|えさ}]]をあげます。",
+    "choices": [
+      {
+        "text": "mainan"
+      },
+      {
+        "text": "pakan"
+      },
+      {
+        "text": "air minum"
+      },
+      {
+        "text": "obat"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Setiap pagi saya memberi pakan kepada anjing.",
+    "explanation": "餌 adalah makanan untuk hewan, seperti pakan anjing atau kucing. Kalimat ini menunjukkan kegiatan memberi makan hewan peliharaan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Mainan berarti おもちゃ, benda untuk bermain, bukan makanan yang diberikan kepada hewan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Air minum berarti 飲み水, air untuk diminum, bukan makanan hewan seperti 餌."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Obat berarti 薬, bahan untuk menyembuhkan penyakit, bukan makanan sehari-hari hewan."
+      }
+    ],
+    "evidence": "犬に餌をあげます berarti memberi makan atau pakan kepada anjing.",
+    "tags": [
+      "jft",
+      "arti-kanji",
+      "hewan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kameus-208",
+    "exam": "jft",
+    "type": "jft_kanji_meaning_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-meaning-usage",
+    "order": 356,
+    "prompt": "この{店|みせ}は[[{値段|ねだん}]]が{安|やす}いです。",
+    "choices": [
+      {
+        "text": "jumlah"
+      },
+      {
+        "text": "harga"
+      },
+      {
+        "text": "warna"
+      },
+      {
+        "text": "barang"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Toko ini harganya murah.",
+    "explanation": "値段 adalah harga yang harus dibayar untuk membeli barang. Kalimat ini memuji toko karena harganya murah.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Jumlah berarti 数, banyaknya sesuatu, bukan harga barang."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Warna berarti 色, tampilan warna barang, bukan harga."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Barang berarti 品物, benda yang dijual, bukan angka harga yang dibayar."
+      }
+    ],
+    "evidence": "値段が安い berarti harganya murah.",
+    "tags": [
+      "jft",
+      "arti-kanji",
+      "belanja"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kameus-209",
+    "exam": "jft",
+    "type": "jft_kanji_meaning_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-meaning-usage",
+    "order": 357,
+    "prompt": "コンビニのアルバイトは、{毎月|まいつき}２５{日|にち}に[[{給料|きゅうりょう}]]をもらいます。",
+    "choices": [
+      {
+        "text": "gaji"
+      },
+      {
+        "text": "uang lembur"
+      },
+      {
+        "text": "biaya transportasi"
+      },
+      {
+        "text": "seragam kerja"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Kerja paruh waktu di minimarket, gajinya diterima setiap tanggal 25.",
+    "explanation": "給料 adalah gaji, yaitu uang upah yang dibayarkan tempat kerja kepada pekerja. Kalimat ini memberi tahu tanggal pembayaran gaji dari kerja paruh waktu di minimarket.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Uang lembur berarti 残業代, tambahan upah karena bekerja melebihi jam kerja, sedangkan kalimat membicarakan pembayaran upah bulanan yang rutin."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Biaya transportasi berarti 交通費, uang ongkos pergi pulang kerja, bukan upah yang diterima setiap tanggal 25."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Seragam kerja berarti 制服, pakaian yang dipakai saat bekerja, jadi bukan uang yang diterima."
+      }
+    ],
+    "evidence": "給料をもらいます berarti menerima gaji, biasanya disebut bersama tanggal pembayaran seperti 毎月２５日.",
+    "tags": [
+      "latihan",
+      "kanji",
+      "gaji"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kameus-210",
+    "exam": "jft",
+    "type": "jft_kanji_meaning_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-meaning-usage",
+    "order": 358,
+    "prompt": "{明日|あした}の{午後|ごご}、[[{台風|たいふう}]]が{近|ちか}くに{来|く}ます。{外|そと}に{出|で}ないでください。",
+    "choices": [
+      {
+        "text": "gempa bumi"
+      },
+      {
+        "text": "kabut tebal"
+      },
+      {
+        "text": "topan"
+      },
+      {
+        "text": "salju lebat"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Besok sore topan akan datang mendekat. Tolong jangan keluar rumah.",
+    "explanation": "台風 adalah topan, angin kencang berputar yang sering datang bersama hujan deras. Kalimat ini memperingatkan supaya orang tidak keluar rumah saat topan mendekat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Gempa bumi berarti 地震, guncangan tanah yang datang tiba tiba, jadi tidak cocok dengan kalimat ramalan cuaca besok sore."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Kabut tebal berarti 濃い霧, udara berkabut yang mengurangi jarak pandang, bukan badai seperti 台風."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Salju lebat berarti 大雪, turunnya salju dalam jumlah banyak, sedangkan 台風 adalah angin badai, bukan salju."
+      }
+    ],
+    "evidence": "台風が来ます berarti topan datang, dipakai dalam berita cuaca dan peringatan bencana.",
+    "tags": [
+      "latihan",
+      "kanji",
+      "topan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kameus-211",
+    "exam": "jft",
+    "type": "jft_kanji_meaning_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-meaning-usage",
+    "order": 359,
+    "prompt": "レストランで{店員|てんいん}が「ご[[{注文|ちゅうもん}]]はお{決|き}まりですか」と{聞|き}きました。",
+    "choices": [
+      {
+        "text": "tagihan"
+      },
+      {
+        "text": "pesanan"
+      },
+      {
+        "text": "menu"
+      },
+      {
+        "text": "tempat duduk"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Di restoran, pelayan bertanya, \"Apakah pesanan Anda sudah diputuskan?\"",
+    "explanation": "注文 adalah pesanan, yaitu makanan atau minuman yang diminta pembeli di restoran. Pelayan memakai ご注文 untuk menanyakan apakah pembeli sudah memutuskan mau memesan apa.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Tagihan berarti お会計, uang yang harus dibayar setelah makan selesai, jadi ditanyakan di akhir, bukan saat memesan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Menu berarti メニュー, daftar makanan dan minuman, sedangkan pelayan menanyakan apa yang mau dipesan, bukan daftarnya."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Tempat duduk berarti 席, tempat untuk duduk di restoran, bukan hal yang ditanyakan dengan kata ご注文."
+      }
+    ],
+    "evidence": "ご注文はお決まりですか adalah ungkapan pelayan restoran untuk menanyakan pesanan pembeli.",
+    "tags": [
+      "latihan",
+      "kanji",
+      "restoran"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kameus-212",
+    "exam": "jft",
+    "type": "jft_kanji_meaning_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-meaning-usage",
+    "order": 360,
+    "prompt": "この{薬|くすり}は、{駅|えき}の{前|まえ}の[[{薬局|やっきょく}]]で{買|か}えます。",
+    "choices": [
+      {
+        "text": "rumah sakit"
+      },
+      {
+        "text": "apotek"
+      },
+      {
+        "text": "klinik"
+      },
+      {
+        "text": "toko kelontong"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Obat ini bisa dibeli di apotek depan stasiun.",
+    "explanation": "薬局 adalah apotek, tempat menjual obat termasuk obat yang diresepkan dokter. Kalimat ini menjelaskan tempat membeli obat di depan stasiun.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Rumah sakit berarti 病院, tempat dokter memeriksa dan merawat pasien, bukan tempat membeli obat biasa."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Klinik berarti 診療所, tempat dokter memeriksa dan mengobati, jadi berbeda dari 薬局 yang menjual obat."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Toko kelontong berarti スーパー atau コンビニ, toko kebutuhan sehari hari, bukan tempat khusus untuk membeli obat."
+      }
+    ],
+    "evidence": "薬局で薬を買います berarti membeli obat di apotek, sering ada di dekat stasiun atau rumah sakit.",
+    "tags": [
+      "latihan",
+      "kanji",
+      "apotek"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kameus-213",
+    "exam": "jft",
+    "type": "jft_kanji_meaning_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-meaning-usage",
+    "order": 361,
+    "prompt": "{明日|あした}の[[{授業|じゅぎょう}]]は{九時|くじ}に{始|はじ}まります。",
+    "choices": [
+      {
+        "text": "pelajaran"
+      },
+      {
+        "text": "rapat"
+      },
+      {
+        "text": "ujian"
+      },
+      {
+        "text": "libur"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Pelajaran besok mulai pukul sembilan.",
+    "explanation": "授業 adalah pelajaran atau kegiatan belajar di sekolah dan kursus. Kalimat ini memberi tahu jam mulai pelajaran.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Rapat berarti 会議, pertemuan untuk membahas sesuatu, bukan kegiatan belajar di kelas."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Ujian berarti 試験, kegiatan menjawab soal untuk menilai kemampuan, bukan 授業."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Libur berarti 休み, waktu tidak belajar atau bekerja, sedangkan 授業 justru kegiatan belajar."
+      }
+    ],
+    "evidence": "授業 berarti pelajaran atau jam belajar di sekolah dan kursus.",
+    "tags": [
+      "jft",
+      "latihan",
+      "sekolah"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kameus-214",
+    "exam": "jft",
+    "type": "jft_kanji_meaning_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-meaning-usage",
+    "order": 362,
+    "prompt": "このスープは[[{味|あじ}]]が{薄|うす}いです。{塩|しお}を{少|すこ}し{入|い}れましょう。",
+    "choices": [
+      {
+        "text": "suhu"
+      },
+      {
+        "text": "rasa"
+      },
+      {
+        "text": "warna"
+      },
+      {
+        "text": "bau"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Sup ini rasanya hambar. Mari tambahkan sedikit garam.",
+    "explanation": "味 adalah rasa yang dirasakan lidah saat makan atau minum. Karena supnya hambar, lalu ditambah garam.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Suhu berarti 温度, panas dinginnya sesuatu, bukan rasa."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Warna berarti 色, tampilan warna benda, bukan rasa yang dirasakan di lidah."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Bau berarti におい, yang dicium hidung, bukan rasa makanan."
+      }
+    ],
+    "evidence": "味が薄い berarti rasanya kurang atau hambar.",
+    "tags": [
+      "jft",
+      "latihan",
+      "memasak"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kameus-215",
+    "exam": "jft",
+    "type": "jft_kanji_meaning_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-meaning-usage",
+    "order": 363,
+    "prompt": "{毎月|まいつき}、[[{大家|おおや}]]さんに{家賃|やちん}を{払|はら}います。",
+    "choices": [
+      {
+        "text": "tetangga"
+      },
+      {
+        "text": "satpam"
+      },
+      {
+        "text": "pemilik rumah"
+      },
+      {
+        "text": "teman sekamar"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Setiap bulan saya membayar sewa kepada pemilik rumah.",
+    "explanation": "大家 adalah pemilik rumah atau kos yang menyewakan kamar. Di kalimat, pembicara membayar sewa setiap bulan kepada 大家.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Tetangga berarti 隣の人, orang yang tinggal di sebelah, bukan pemilik yang menerima sewa."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Satpam berarti 警備員, petugas keamanan, bukan 大家."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Teman sekamar berarti ルームメイト, orang yang berbagi kamar, bukan 大家."
+      }
+    ],
+    "evidence": "大家さんに家賃を払う berarti membayar sewa kepada pemilik rumah atau kos.",
+    "tags": [
+      "jft",
+      "latihan",
+      "kos"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kameus-216",
+    "exam": "jft",
+    "type": "jft_kanji_meaning_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-meaning-usage",
+    "order": 364,
+    "prompt": "{日本|にほん}の[[{文化|ぶんか}]]を{勉強|べんきょう}しています。",
+    "choices": [
+      {
+        "text": "bahasa"
+      },
+      {
+        "text": "musik"
+      },
+      {
+        "text": "sejarah"
+      },
+      {
+        "text": "budaya"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Saya sedang mempelajari budaya Jepang.",
+    "explanation": "文化 adalah kebiasaan, adat, dan cara hidup suatu masyarakat. Kalimat mengatakan pembicara mempelajari budaya Jepang.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Bahasa berarti 言葉 atau 言語, alat komunikasi, bukan 文化."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Musik berarti 音楽, seni suara, hanya salah satu bagian budaya, bukan arti 文化."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Sejarah berarti 歴史, cerita masa lalu, berbeda dari 文化."
+      }
+    ],
+    "evidence": "文化 berarti budaya atau kebudayaan.",
+    "tags": [
+      "jft",
+      "latihan",
+      "budaya"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kare-201",
+    "exam": "jft",
+    "type": "jft_kanji_reading",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-reading",
+    "order": 365,
+    "prompt": "{週末|しゅうまつ}に{友達|ともだち}と[[映画館]]で{新|あたら}しい{映画|えいが}を{見|み}ます。",
+    "choices": [
+      {
+        "text": "えがかん"
+      },
+      {
+        "text": "えいかん"
+      },
+      {
+        "text": "えいががん"
+      },
+      {
+        "text": "えいがかん"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Pada akhir pekan, saya menonton film baru di bioskop bersama teman.",
+    "explanation": "映画館 dibaca えいがかん. 映画 menjadi えいが dan 館 menjadi かん.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Bacaan えがかん menghilangkan bunyi い di 映画, jadi salah."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Bacaan えいかん kehilangan bunyi が dari 映画, jadi tidak tepat."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Bacaan えいががん mengubah 館 menjadi がん, padahal 館 dibaca かん."
+      }
+    ],
+    "evidence": "映画館 dibaca えいがかん dan berarti bioskop.",
+    "tags": [
+      "jft",
+      "bacaan-kanji",
+      "hobi"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kare-202",
+    "exam": "jft",
+    "type": "jft_kanji_reading",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-reading",
+    "order": 366,
+    "prompt": "アルバイトを{休|やす}むときは、[[店長]]に{電話|でんわ}で{連絡|れんらく}します。",
+    "choices": [
+      {
+        "text": "でんちょう"
+      },
+      {
+        "text": "てんちょう"
+      },
+      {
+        "text": "てんしょう"
+      },
+      {
+        "text": "てんちよう"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Kalau tidak masuk kerja paruh waktu, saya menghubungi kepala toko lewat telepon.",
+    "explanation": "店長 dibaca てんちょう. 店 menjadi てん dan 長 menjadi ちょう.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Bacaan でんちょう memakai で di awal, padahal 店 di sini dibaca てん."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Bacaan てんしょう mengubah 長 menjadi しょう, padahal 長 dibaca ちょう."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Bacaan てんちよう memakai よ besar, padahal 長 dibaca ちょう dengan ょ kecil."
+      }
+    ],
+    "evidence": "店長 dibaca てんちょう dan berarti kepala toko.",
+    "tags": [
+      "jft",
+      "bacaan-kanji",
+      "kerja"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kare-203",
+    "exam": "jft",
+    "type": "jft_kanji_reading",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-reading",
+    "order": 367,
+    "prompt": "バスの[[乗り場]]は{駅|えき}の{前|まえ}にあります。",
+    "choices": [
+      {
+        "text": "のりは"
+      },
+      {
+        "text": "のりぼ"
+      },
+      {
+        "text": "のりば"
+      },
+      {
+        "text": "のりぱ"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Tempat naik bus ada di depan stasiun.",
+    "explanation": "乗り場 dibaca のりば. 乗り menjadi のり dan 場 menjadi ば.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Bacaan のりは memakai は, padahal 場 di sini dibaca ば."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Bacaan のりぼ memakai ぼ, padahal 場 dibaca ば."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Bacaan のりぱ memakai ぱ, padahal 場 dibaca ば."
+      }
+    ],
+    "evidence": "乗り場 dibaca のりば dan berarti tempat naik.",
+    "tags": [
+      "jft",
+      "bacaan-kanji",
+      "transportasi"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kare-204",
+    "exam": "jft",
+    "type": "jft_kanji_reading",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-reading",
+    "order": 368,
+    "prompt": "{毎日|まいにち}{日本語|にほんご}の[[授業]]を{受|う}けています。",
+    "choices": [
+      {
+        "text": "じゅうぎょう"
+      },
+      {
+        "text": "じゅぎょう"
+      },
+      {
+        "text": "じょぎょう"
+      },
+      {
+        "text": "じゅきょう"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Setiap hari saya mengikuti pelajaran bahasa Jepang.",
+    "explanation": "授業 dibaca じゅぎょう. 授 menjadi じゅ dan 業 menjadi ぎょう.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Bacaan じゅうぎょう memakai じゅう, padahal 授 dibaca じゅ dengan ゅ kecil."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Bacaan じょぎょう memakai じょ, padahal 授 dibaca じゅ."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Bacaan じゅきょう memakai き, padahal 業 di sini dibaca ぎょう."
+      }
+    ],
+    "evidence": "授業 dibaca じゅぎょう dan berarti pelajaran.",
+    "tags": [
+      "jft",
+      "bacaan-kanji",
+      "sekolah"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kare-205",
+    "exam": "jft",
+    "type": "jft_kanji_reading",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-reading",
+    "order": 369,
+    "prompt": "{明日|あした}の[[会議]]は{午前|ごぜん}{十時|じゅうじ}からです。",
+    "choices": [
+      {
+        "text": "かいき"
+      },
+      {
+        "text": "かいぎ"
+      },
+      {
+        "text": "かいじ"
+      },
+      {
+        "text": "かえぎ"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Rapat besok dimulai pukul sepuluh pagi.",
+    "explanation": "会議 dibaca かいぎ. 会 dibaca かい dan 議 dibaca ぎ, jadi bunyi ぎ memakai dakuten.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan かいき tidak berarti rapat dan bukan bacaan 会議, jadi salah."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan かいじ tidak berarti rapat dan bukan bacaan 会議, jadi salah."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan かえぎ tidak berarti rapat dan bukan bacaan 会議, jadi salah."
+      }
+    ],
+    "evidence": "会議 dibaca かいぎ dan berarti rapat.",
+    "tags": [
+      "kantor",
+      "rapat",
+      "bacaan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kare-206",
+    "exam": "jft",
+    "type": "jft_kanji_reading",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-reading",
+    "order": 370,
+    "prompt": "{同僚|どうりょう}に[[伝言]]をお{願|ねが}いします。",
+    "choices": [
+      {
+        "text": "でんがん"
+      },
+      {
+        "text": "てんごん"
+      },
+      {
+        "text": "でんこん"
+      },
+      {
+        "text": "でんごん"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Tolong sampaikan pesan kepada rekan kerja.",
+    "explanation": "伝言 dibaca でんごん. 伝 dibaca でん dan 言 di sini berubah bunyi menjadi ごん.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan でんがん tidak berarti pesan dan bukan bacaan 伝言, jadi salah."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan てんごん tidak berarti pesan dan bukan bacaan 伝言, jadi salah."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan でんこん tidak berarti pesan dan bukan bacaan 伝言, jadi salah."
+      }
+    ],
+    "evidence": "伝言 dibaca でんごん dan berarti pesan.",
+    "tags": [
+      "telepon",
+      "pesan",
+      "bacaan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kare-207",
+    "exam": "jft",
+    "type": "jft_kanji_reading",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-reading",
+    "order": 371,
+    "prompt": "{今朝|けさ}、{小|ちい}さい[[地震]]がありました。",
+    "choices": [
+      {
+        "text": "ちしん"
+      },
+      {
+        "text": "じんしん"
+      },
+      {
+        "text": "じっしん"
+      },
+      {
+        "text": "じしん"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Pagi ini ada gempa kecil.",
+    "explanation": "地震 dibaca じしん. 地 dibaca じ dan 震 dibaca しん, tanpa っ kecil atau ん tambahan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ちしん tidak berarti gempa dan bukan bacaan 地震, jadi salah."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan じんしん tidak berarti gempa dan bukan bacaan 地震, jadi salah."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan じっしん tidak berarti gempa dan bukan bacaan 地震, jadi salah."
+      }
+    ],
+    "evidence": "地震 dibaca じしん dan berarti gempa.",
+    "tags": [
+      "cuaca",
+      "bencana",
+      "bacaan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kare-208",
+    "exam": "jft",
+    "type": "jft_kanji_reading",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-reading",
+    "order": 372,
+    "prompt": "{日曜日|にちようび}は[[家族]]と{買い物|かいもの}に{行|い}きます。",
+    "choices": [
+      {
+        "text": "かづく"
+      },
+      {
+        "text": "かぞう"
+      },
+      {
+        "text": "かそく"
+      },
+      {
+        "text": "かぞく"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Hari Minggu saya pergi berbelanja dengan keluarga.",
+    "explanation": "家族 dibaca かぞく. 家 dibaca か dan 族 dibaca ぞく dengan dakuten.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan かづく tidak berarti keluarga dan bukan bacaan 家族, jadi salah."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan かぞう tidak berarti keluarga dan bukan bacaan 家族, jadi salah."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan かそく tidak berarti keluarga dan bukan bacaan 家族, jadi salah."
+      }
+    ],
+    "evidence": "家族 dibaca かぞく dan berarti keluarga.",
+    "tags": [
+      "keluarga",
+      "bacaan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kare-209",
+    "exam": "jft",
+    "type": "jft_kanji_reading",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-reading",
+    "order": 373,
+    "prompt": "{日本|にほん}の{会社|かいしゃ}では、[[環境]]を{守|まも}るために、{電気|でんき}を{大切|たいせつ}に{使|つか}います。",
+    "choices": [
+      {
+        "text": "かんきゅう"
+      },
+      {
+        "text": "かんきょう"
+      },
+      {
+        "text": "かんきょ"
+      },
+      {
+        "text": "かんぎょう"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Di perusahaan Jepang, untuk menjaga lingkungan, listrik digunakan dengan hemat.",
+    "explanation": "環境 dibaca かんきょう. 環 memakai bunyi かん dan 境 memakai きょう dengan ょ kecil.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "かんきゅう tidak punya arti umum sebagai bacaan 環境, vokal panjangnya salah."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "かんきょ tidak punya arti umum dan kurang う, jadi bukan bacaan 環境."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "かんぎょう tidak punya arti umum sebagai bacaan 環境, bunyi ぎ yang voiced membuatnya salah."
+      }
+    ],
+    "evidence": "環境 dibaca かんきょう dan berarti lingkungan.",
+    "tags": [
+      "jft",
+      "latihan",
+      "lingkungan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kare-210",
+    "exam": "jft",
+    "type": "jft_kanji_reading",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-reading",
+    "order": 374,
+    "prompt": "{会社|かいしゃ}の{人|ひと}と{日曜日|にちようび}にサッカーの[[試合]]をします。",
+    "choices": [
+      {
+        "text": "しあい"
+      },
+      {
+        "text": "しがい"
+      },
+      {
+        "text": "じあい"
+      },
+      {
+        "text": "しあ"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Saya bertanding sepak bola dengan orang kantor pada hari Minggu.",
+    "explanation": "試合 dibaca しあい. 試 memakai bunyi し dan 合 memakai bunyi あい.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "しがい bisa berarti 市外, luar kota, bukan 試合, jadi salah."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "じあい tidak punya arti umum dan bunyi awalnya voiced, jadi salah."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "しあ tidak punya arti umum dan kurang い, jadi bukan bacaan 試合."
+      }
+    ],
+    "evidence": "試合 dibaca しあい dan berarti pertandingan.",
+    "tags": [
+      "jft",
+      "latihan",
+      "olahraga"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kare-211",
+    "exam": "jft",
+    "type": "jft_kanji_reading",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-reading",
+    "order": 375,
+    "prompt": "{日本|にほん}では、{電車|でんしゃ}に[[動物]]を{連|つ}れて{乗|の}ることができません。",
+    "choices": [
+      {
+        "text": "どうぶち"
+      },
+      {
+        "text": "どうぶつ"
+      },
+      {
+        "text": "とうぶつ"
+      },
+      {
+        "text": "どぶつ"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Di Jepang, tidak bisa membawa hewan naik kereta.",
+    "explanation": "動物 dibaca どうぶつ. 動 memakai bunyi どう dan 物 memakai bunyi ぶつ.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "どうぶち tidak punya arti umum, bunyi 物 salah."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "とうぶつ tidak punya arti umum sebagai bacaan 動物, bunyi 動 salah."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "どぶつ tidak punya arti umum dan kurang う, jadi salah."
+      }
+    ],
+    "evidence": "動物 dibaca どうぶつ dan berarti hewan.",
+    "tags": [
+      "jft",
+      "latihan",
+      "hewan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kare-212",
+    "exam": "jft",
+    "type": "jft_kanji_reading",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-reading",
+    "order": 376,
+    "prompt": "{料理|りょうり}をするとき、[[包丁]]を{安全|あんぜん}に{使|つか}います。",
+    "choices": [
+      {
+        "text": "ぼうちょう"
+      },
+      {
+        "text": "ほうじょう"
+      },
+      {
+        "text": "ほうちょ"
+      },
+      {
+        "text": "ほうちょう"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Saat memasak, saya menggunakan pisau dapur dengan aman.",
+    "explanation": "包丁 dibaca ほうちょう. 包 memakai bunyi ほう dan 丁 memakai ちょう dengan ょ kecil dan う.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ぼうちょう tidak punya arti umum sebagai bacaan 包丁, bunyi awalnya voiced."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "ほうじょう tidak punya arti umum, bunyi 丁 salah."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ほうちょ tidak punya arti umum dan kurang う, jadi bukan bacaan 包丁."
+      }
+    ],
+    "evidence": "包丁 dibaca ほうちょう dan berarti pisau dapur.",
+    "tags": [
+      "jft",
+      "latihan",
+      "memasak"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kare-213",
+    "exam": "jft",
+    "type": "jft_kanji_reading",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-reading",
+    "order": 377,
+    "prompt": "{仕事|しごと}で[[電話]]をよく使います。{会社|かいしゃ}の{人|ひと}と{連絡|れんらく}するとき、とても{便利|べんり}です。",
+    "choices": [
+      {
+        "text": "でんは"
+      },
+      {
+        "text": "てんわ"
+      },
+      {
+        "text": "でんわ"
+      },
+      {
+        "text": "でんか"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Di tempat kerja saya sering memakai telepon. Sangat praktis saat menghubungi orang kantor.",
+    "explanation": "電話 dibaca でんわ. 電 tetap でん dan 話 di sini dibaca わ.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "でんは bukan bacaan 電話 dan tidak punya arti telepon; 話 di kata ini dibaca わ."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "てんわ mengubah bunyi awal で menjadi て, jadi bukan kata telepon yang benar."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "でんか adalah 電化 yang berarti elektrifikasi, bukan 電話 yang berarti telepon."
+      }
+    ],
+    "evidence": "電話 dibaca でんわ dan berarti telepon.",
+    "tags": [
+      "jft",
+      "latihan",
+      "teknologi"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kare-214",
+    "exam": "jft",
+    "type": "jft_kanji_reading",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-reading",
+    "order": 378,
+    "prompt": "{来月|らいげつ}の{休|やす}みに、{家族|かぞく}と[[旅行]]に{行|い}く{予定|よてい}です。{新幹線|しんかんせん}の{切符|きっぷ}ももう{買|か}いました。",
+    "choices": [
+      {
+        "text": "りょごう"
+      },
+      {
+        "text": "りょうこう"
+      },
+      {
+        "text": "りょこ"
+      },
+      {
+        "text": "りょこう"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Liburan bulan depan saya berencana pergi berjalan-jalan dengan keluarga. Tiket shinkansen juga sudah saya beli.",
+    "explanation": "旅行 dibaca りょこう. 旅 di sini りょ dengan ょ kecil, dan 行 dibaca こう.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "りょごう mengubah こう jadi ごう, jadi tidak berarti perjalanan seperti 旅行."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "りょうこう memakai ょう panjang dan bukan bacaan 旅行; 旅 di sini dibaca りょ."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "りょこ kehilangan bunyi う di akhir, jadi bukan bacaan 旅行 yang berarti perjalanan."
+      }
+    ],
+    "evidence": "旅行 dibaca りょこう dan berarti perjalanan atau jalan-jalan.",
+    "tags": [
+      "jft",
+      "latihan",
+      "liburan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kare-215",
+    "exam": "jft",
+    "type": "jft_kanji_reading",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-reading",
+    "order": 379,
+    "prompt": "ゴミを分けて出して、[[環境]]を{大切|たいせつ}にしています。",
+    "choices": [
+      {
+        "text": "かんきょ"
+      },
+      {
+        "text": "かんきょう"
+      },
+      {
+        "text": "かんこう"
+      },
+      {
+        "text": "かんぎょう"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Saya memisahkan sampah saat membuangnya dan menjaga lingkungan.",
+    "explanation": "環境 dibaca かんきょう. 境 memakai ょう kecil dan tetap きょう.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "かんきょ tidak memakai bunyi う di akhir, jadi bukan bacaan 環境; 境 di sini きょう."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "かんこう adalah 観光 yang berarti wisata, bukan 環境 yang berarti lingkungan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "かんぎょう memakai ぎ, padahal 境 dibaca き, jadi bukan lingkungan."
+      }
+    ],
+    "evidence": "環境 dibaca かんきょう dan berarti lingkungan.",
+    "tags": [
+      "jft",
+      "latihan",
+      "sampah"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kare-216",
+    "exam": "jft",
+    "type": "jft_kanji_reading",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-reading",
+    "order": 380,
+    "prompt": "{今日|きょう}はスーパーで[[割引]]シールがあります。{野菜|やさい}を{安|やす}く{買|か}えます。",
+    "choices": [
+      {
+        "text": "わりびき"
+      },
+      {
+        "text": "わりひき"
+      },
+      {
+        "text": "わりびく"
+      },
+      {
+        "text": "わびき"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Hari ini di supermarket ada stiker diskon. Saya bisa membeli sayur dengan lebih murah.",
+    "explanation": "割引 dibaca わりびき. 引 di sini berbunyi びき karena menempel setelah 割り.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "わりひき memakai ひ, bukan び; 引 di kata ini berbunyi びき."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "わりびく adalah bentuk kata kerja yang berarti memotong harga, bukan bacaan kata benda 割引."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "わびき kehilangan bunyi り, jadi bukan bacaan 割引 yang berarti diskon."
+      }
+    ],
+    "evidence": "割引 dibaca わりびき dan berarti diskon.",
+    "tags": [
+      "jft",
+      "latihan",
+      "belanja"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kare-217",
+    "exam": "jft",
+    "type": "jft_kanji_reading",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-reading",
+    "order": 381,
+    "prompt": "{引|ひ}っ{越|こ}しの{前日|ぜんじつ}に、[[荷物]]を{大|おお}きな{箱|はこ}に{入|い}れました。",
+    "choices": [
+      {
+        "text": "にもつ"
+      },
+      {
+        "text": "かぶつ"
+      },
+      {
+        "text": "にぶつ"
+      },
+      {
+        "text": "かもつ"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Sehari sebelum pindah rumah, saya memasukkan barang bawaan ke dalam kotak besar.",
+    "explanation": "荷物 dibaca にもつ. 荷 dibaca に dan 物 dibaca もつ, jadi bunyinya にもつ.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "かぶつ bukan bacaan 荷物 dan bukan kata untuk barang bawaan; 荷 di sini dibaca に."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "にぶつ bukan bacaan 荷物 dan tidak berarti barang bawaan; 物 di sini tetap dibaca もつ."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "かもつ adalah bacaan 貨物 yang berarti barang muatan atau kargo, bukan barang bawaan pribadi seperti 荷物."
+      }
+    ],
+    "evidence": "荷物 dibaca にもつ dan berarti barang bawaan.",
+    "tags": [
+      "latihan",
+      "membaca",
+      "pindah-rumah"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kare-218",
+    "exam": "jft",
+    "type": "jft_kanji_reading",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-reading",
+    "order": 382,
+    "prompt": "{日本|にほん}の{文化|ぶんか}について、[[教室]]で{先生|せんせい}に{質問|しつもん}しました。",
+    "choices": [
+      {
+        "text": "きょうしつ"
+      },
+      {
+        "text": "きょしつ"
+      },
+      {
+        "text": "きょうじつ"
+      },
+      {
+        "text": "きょうしゅつ"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Saya bertanya kepada guru di ruang kelas tentang budaya Jepang.",
+    "explanation": "教室 dibaca きょうしつ. 教 dibaca きょう dan 室 dibaca しつ.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "きょしつ adalah bacaan 居室 yang berarti kamar tinggal, bukan ruang kelas."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "きょうじつ bukan bacaan 教室 karena 室 di sini dibaca しつ, bukan じつ."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "きょうしゅつ adalah bacaan 供出 yang berarti penyerahan barang, bukan ruang kelas."
+      }
+    ],
+    "evidence": "教室 dibaca きょうしつ dan berarti ruang kelas.",
+    "tags": [
+      "latihan",
+      "membaca",
+      "budaya"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kare-219",
+    "exam": "jft",
+    "type": "jft_kanji_reading",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-reading",
+    "order": 383,
+    "prompt": "{銀行|ぎんこう}のATMでお{金|かね}を{下|お}ろしてから、[[郵便局]]で{切手|きって}を{買|か}いました。",
+    "choices": [
+      {
+        "text": "ゆうびんきょうく"
+      },
+      {
+        "text": "ゆびんきょく"
+      },
+      {
+        "text": "ゆうべんきょく"
+      },
+      {
+        "text": "ゆうびんきょく"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Setelah mengambil uang di ATM bank, saya membeli perangko di kantor pos.",
+    "explanation": "郵便局 dibaca ゆうびんきょく. 郵 dibaca ゆう, 便 dibaca びん, dan 局 dibaca きょく.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ゆうびんきょうく bukan bacaan kantor pos karena 局 dibaca きょく, bukan きょうく."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "ゆびんきょく bukan bacaan kantor pos karena 郵 dibaca ゆう dengan bunyi う panjang."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ゆうべんきょく bukan bacaan kantor pos karena 便 di sini dibaca びん, bukan べん."
+      }
+    ],
+    "evidence": "郵便局 dibaca ゆうびんきょく dan berarti kantor pos.",
+    "tags": [
+      "latihan",
+      "membaca",
+      "kantor-pos"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-kare-220",
+    "exam": "jft",
+    "type": "jft_kanji_reading",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-kanji-reading",
+    "order": 384,
+    "prompt": "アパートの[[大家]]さんに、{部屋|へや}の{鍵|かぎ}をなくしたことを{話|はな}しました。",
+    "choices": [
+      {
+        "text": "だいか"
+      },
+      {
+        "text": "おおか"
+      },
+      {
+        "text": "たいか"
+      },
+      {
+        "text": "おおや"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Saya memberi tahu pemilik apartemen bahwa saya kehilangan kunci kamar.",
+    "explanation": "大家 dibaca おおや. 大 dibaca おお dan 家 dibaca や. Di sini artinya pemilik apartemen atau kos.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "だいか bukan bacaan 大家 dan tidak berarti pemilik apartemen; 大 di sini dibaca おお."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "おおか bukan bacaan 大家 karena 家 di sini dibaca や, bukan か."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "たいか adalah bacaan 大家 yang berarti ahli besar atau orang hebat, bukan pemilik apartemen."
+      }
+    ],
+    "evidence": "大家 dibaca おおや dan berarti pemilik apartemen atau kos.",
+    "tags": [
+      "latihan",
+      "membaca",
+      "kos-tetangga"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wome-201",
+    "exam": "jft",
+    "type": "jft_word_meaning",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-meaning",
+    "order": 428,
+    "prompt": "{駅|えき}で{財布|さいふ}をなくして、{交番|こうばん}に[[おとしもの]]の{届|とど}けを{出|だ}しました。",
+    "choices": [
+      {
+        "text": "uang kembalian"
+      },
+      {
+        "text": "barang baru"
+      },
+      {
+        "text": "tiket kereta"
+      },
+      {
+        "text": "barang hilang"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Di stasiun saya kehilangan dompet, lalu menyerahkan laporan barang hilang ke pos polisi.",
+    "explanation": "おとしもの berarti barang hilang, yaitu benda yang jatuh atau tertinggal dan dicari pemiliknya. Di sini saya melaporkan dompet yang hilang.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Uang kembalian berarti uang yang dikembalikan saat membayar, bukan barang yang hilang."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Barang baru berarti benda yang baru dibeli, bukan benda yang hilang dan dilaporkan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Tiket kereta berarti karcis untuk naik kereta, bukan barang yang hilang."
+      }
+    ],
+    "evidence": "交番に落とし物の届けを出す menunjukkan laporan tentang barang yang hilang.",
+    "tags": [
+      "latihan",
+      "kosakata",
+      "hilang"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wome-202",
+    "exam": "jft",
+    "type": "jft_word_meaning",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-meaning",
+    "order": 429,
+    "prompt": "{銀行|ぎんこう}と{郵便局|ゆうびんきょく}は{同|おな}じビルにあります。[[まどぐち]]で{番号|ばんごう}が{呼|よ}ばれるまで{待|ま}ちます。",
+    "choices": [
+      {
+        "text": "loket"
+      },
+      {
+        "text": "ruang tunggu"
+      },
+      {
+        "text": "mesin ATM"
+      },
+      {
+        "text": "lift"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Bank dan kantor pos ada di gedung yang sama. Di loket saya menunggu sampai nomor saya dipanggil.",
+    "explanation": "まどぐち berarti loket, tempat petugas melayani pengunjung. Di bank atau kantor pos kita menunggu nomor dipanggil di loket.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Ruang tunggu berarti まちあいしつ, tempat duduk menunggu, bukan loket tempat nomor dipanggil."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Mesin ATM berarti エーティーエム, tempat menarik uang, bukan loket tempat petugas melayani."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Lift berarti エレベーター, alat untuk naik turun antar lantai, bukan tempat nomor dipanggil."
+      }
+    ],
+    "evidence": "窓口で番号が呼ばれるまで待つ berarti menunggu di loket sampai nomor dipanggil.",
+    "tags": [
+      "latihan",
+      "kosakata",
+      "bank"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wome-203",
+    "exam": "jft",
+    "type": "jft_word_meaning",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-meaning",
+    "order": 430,
+    "prompt": "{体育館|たいいくかん}でバスケットボールをしました。{疲|つか}れたので、[[きゅうけい]]をしました。",
+    "choices": [
+      {
+        "text": "latihan"
+      },
+      {
+        "text": "pertandingan"
+      },
+      {
+        "text": "pemanasan"
+      },
+      {
+        "text": "istirahat"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Saya bermain bola basket di gedung olahraga. Karena lelah, saya istirahat.",
+    "explanation": "きゅうけい berarti istirahat sejenak, misalnya setelah berolahraga karena lelah. Di sini saya berhenti sebentar untuk beristirahat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Latihan berarti れんしゅう, kegiatan berlatih, bukan berhenti untuk istirahat."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pertandingan berarti しあい, kegiatan bertanding, bukan istirahat sejenak."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pemanasan berarti ウォーミングアップ atau じゅんびうんどう, gerakan sebelum olahraga, bukan berhenti karena lelah."
+      }
+    ],
+    "evidence": "疲れたので休憩をしました menunjukkan berhenti sebentar karena lelah.",
+    "tags": [
+      "latihan",
+      "kosakata",
+      "olahraga"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wome-204",
+    "exam": "jft",
+    "type": "jft_word_meaning",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-meaning",
+    "order": 431,
+    "prompt": "この{町|まち}では、ごみを{出|だ}す{前|まえ}に[[ぶんべつ]]が{必要|ひつよう}です。",
+    "choices": [
+      {
+        "text": "pembuangan"
+      },
+      {
+        "text": "pembakaran"
+      },
+      {
+        "text": "pemilahan"
+      },
+      {
+        "text": "pengumpulan"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Di kota ini, sebelum membuang sampah, pemilahan diperlukan.",
+    "explanation": "ぶんべつ berarti pemilahan, yaitu memisahkan sampah sesuai jenisnya. Di sini sampah harus dipilah sebelum dibuang.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pembuangan berarti すてること, kegiatan membuang sampah, bukan memisahkan jenisnya."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pembakaran berarti しょうきゃく, kegiatan membakar, bukan memisahkan sampah sesuai jenis."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pengumpulan berarti しゅうしゅう, kegiatan mengumpulkan, bukan memisahkan jenis sampah."
+      }
+    ],
+    "evidence": "ごみを出す前に分別が必要 menunjukkan sampah harus dipilah sebelum dibuang.",
+    "tags": [
+      "latihan",
+      "kosakata",
+      "sampah"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wome-205",
+    "exam": "jft",
+    "type": "jft_word_meaning",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-meaning",
+    "order": 432,
+    "prompt": "スーパーで、{千円|せんえん}を{出|だ}して、[[おつり]]をもらいました。",
+    "choices": [
+      {
+        "text": "harga barang"
+      },
+      {
+        "text": "kantong plastik"
+      },
+      {
+        "text": "struk belanja"
+      },
+      {
+        "text": "uang kembalian"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Di supermarket, saya mengeluarkan seribu yen dan menerima uang kembalian.",
+    "explanation": "おつり adalah uang kembalian yang dikembalikan setelah kita membayar. Di sini orang itu membayar dengan seribu yen lalu menerimanya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Harga barang adalah ねだん, yaitu jumlah uang yang harus dibayar, bukan uang yang kembali setelah membayar."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Kantong plastik adalah ふくろ, tempat membawa barang, bukan uang yang kembali."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Struk belanja adalah レシート, kertas bukti pembayaran, bukan uang yang kembali."
+      }
+    ],
+    "evidence": "千円を出しておつりをもらう berarti membayar dengan seribu yen lalu menerima uang kembalian.",
+    "tags": [
+      "latihan",
+      "kosakata",
+      "belanja"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wome-206",
+    "exam": "jft",
+    "type": "jft_word_meaning",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-meaning",
+    "order": 433,
+    "prompt": "{台風|たいふう}が{来|く}る{前|まえ}に、{市|し}の{人|ひと}が[[ひなん]]の{場所|ばしょ}を{教|おし}えてくれました。",
+    "choices": [
+      {
+        "text": "tempat wisata"
+      },
+      {
+        "text": "tempat parkir"
+      },
+      {
+        "text": "tempat berlindung"
+      },
+      {
+        "text": "tempat kerja"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Sebelum topan datang, orang dari kota memberi tahu saya tempat evakuasi.",
+    "explanation": "ひなん berarti pergi ke tempat aman untuk melindungi diri dari bencana. Di sini ひなんの場所 adalah tempat berlindung.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Tempat wisata adalah かんこうち, tempat untuk jalan-jalan, bukan tempat evakuasi."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Tempat parkir adalah ちゅうしゃじょう, tempat menaruh kendaraan, bukan tempat berlindung."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Tempat kerja adalah しごとば, tempat untuk bekerja, bukan tempat melindungi diri dari bencana."
+      }
+    ],
+    "evidence": "台風が来る前にひなんの場所を教えてくれました menunjukkan persiapan evakuasi saat bencana.",
+    "tags": [
+      "latihan",
+      "kosakata",
+      "bencana"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wome-207",
+    "exam": "jft",
+    "type": "jft_word_meaning",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-meaning",
+    "order": 434,
+    "prompt": "アルバイトの{店長|てんちょう}が、{昼|ひる}の[[きゅうけい]]は{三十分|さんじゅっぷん}だと{言|い}いました。",
+    "choices": [
+      {
+        "text": "istirahat"
+      },
+      {
+        "text": "libur"
+      },
+      {
+        "text": "gaji"
+      },
+      {
+        "text": "lembur"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Manajer toko tempat saya bekerja paruh waktu mengatakan bahwa istirahat siang tiga puluh menit.",
+    "explanation": "きゅうけい adalah waktu berhenti sebentar dari pekerjaan untuk istirahat. Di sini disebutkan lamanya istirahat siang.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Libur adalah やすみ, hari atau waktu tidak bekerja, bukan istirahat di tengah jam kerja."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Gaji adalah きゅうりょう, uang yang diterima dari pekerjaan, bukan waktu istirahat."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Lembur adalah ざんぎょう, bekerja melewati jam kerja, bukan waktu berhenti sebentar."
+      }
+    ],
+    "evidence": "昼のきゅうけいは三十分だと言いました menunjukkan lamanya waktu istirahat siang.",
+    "tags": [
+      "latihan",
+      "kosakata",
+      "kerja"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wome-208",
+    "exam": "jft",
+    "type": "jft_word_meaning",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-meaning",
+    "order": 435,
+    "prompt": "{毎朝|まいあさ}、{公園|こうえん}で{犬|いぬ}に[[えさ]]をあげる{人|ひと}がいます。",
+    "choices": [
+      {
+        "text": "mainan"
+      },
+      {
+        "text": "makanan hewan"
+      },
+      {
+        "text": "obat"
+      },
+      {
+        "text": "air minum"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Setiap pagi, ada orang yang memberi makan anjing di taman.",
+    "explanation": "えさ adalah makanan untuk hewan. Memberi えさ kepada anjing berarti memberi makan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Mainan adalah おもちゃ, benda untuk bermain, bukan makanan yang diberikan kepada hewan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Obat adalah くすり, untuk mengobati, bukan makanan hewan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Air minum adalah のみみず, minuman, bukan makanan hewan."
+      }
+    ],
+    "evidence": "犬にえさをあげる berarti memberi makanan kepada anjing.",
+    "tags": [
+      "latihan",
+      "kosakata",
+      "hewan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wome-209",
+    "exam": "jft",
+    "type": "jft_word_meaning",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-meaning",
+    "order": 436,
+    "prompt": "{来月|らいげつ}の{旅行|りょこう}のために、ホテルを[[よやく]]しました。",
+    "choices": [
+      {
+        "text": "pengembalian"
+      },
+      {
+        "text": "pembayaran"
+      },
+      {
+        "text": "pemesanan"
+      },
+      {
+        "text": "pembatalan"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Untuk liburan bulan depan, saya sudah memesan hotel.",
+    "explanation": "よやく artinya pemesanan, yaitu mengamankan kamar hotel sebelum hari keberangkatan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pengembalian berarti へんきん, yaitu mengembalikan barang atau uang, bukan memesan hotel."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pembayaran berarti しはらい, yaitu menyerahkan uang, sedangkan kalimat ini belum membicarakan uang."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pembatalan berarti キャンセル, yaitu membatalkan yang sudah dipesan, bukan memesan."
+      }
+    ],
+    "evidence": "ホテルをよやくしました menunjukkan tindakan memesan kamar hotel.",
+    "tags": [
+      "jft",
+      "latihan",
+      "liburan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wome-210",
+    "exam": "jft",
+    "type": "jft_word_meaning",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-meaning",
+    "order": 437,
+    "prompt": "{来月|らいげつ}、{新|あたら}しいアパートに[[ひっこし]]します。{荷物|にもつ}の{準備|じゅんび}で{忙|いそが}しいです。",
+    "choices": [
+      {
+        "text": "pindah rumah"
+      },
+      {
+        "text": "renovasi rumah"
+      },
+      {
+        "text": "perjalanan dinas"
+      },
+      {
+        "text": "pembelian rumah"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Bulan depan saya akan pindah ke apartemen baru. Saya sibuk menyiapkan barang bawaan.",
+    "explanation": "ひっこし berarti pindah rumah atau pindah tempat tinggal. Kalimat menyebut apartemen baru dan persiapan barang.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Renovasi rumah berarti リフォーム, yaitu memperbaiki bangunan, bukan berpindah tempat tinggal."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Perjalanan dinas berarti しゅっちょう, yaitu pergi karena pekerjaan, bukan pindah apartemen."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pembelian rumah berarti いえをかう, yaitu membeli properti, sedangkan kalimat ini tentang berpindah ke apartemen baru."
+      }
+    ],
+    "evidence": "新しいアパートにひっこしします menunjukkan perpindahan ke tempat tinggal baru.",
+    "tags": [
+      "jft",
+      "latihan",
+      "pindah"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wome-211",
+    "exam": "jft",
+    "type": "jft_word_meaning",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-meaning",
+    "order": 438,
+    "prompt": "{店員|てんいん}に{飲|の}み{物|もの}の[[ちゅうもん]]を{伝|つた}えました。{少|すこ}し{待|ま}ってください。",
+    "choices": [
+      {
+        "text": "pesanan"
+      },
+      {
+        "text": "tagihan"
+      },
+      {
+        "text": "resep"
+      },
+      {
+        "text": "menu"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Saya menyampaikan pesanan minuman kepada pelayan. Mohon tunggu sebentar.",
+    "explanation": "ちゅうもん adalah pesanan, yaitu hal yang kamu minta disiapkan di restoran.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Tagihan berarti かんじょう, yaitu uang yang harus dibayar setelah makan, bukan permintaan minuman."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Resep berarti レシピ, yaitu cara memasak, bukan pesanan pelanggan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Menu berarti メニュー, yaitu daftar makanan dan minuman, bukan permintaan kepada pelayan."
+      }
+    ],
+    "evidence": "飲み物のちゅうもんを伝えました menunjukkan pesanan minuman disampaikan kepada pelayan.",
+    "tags": [
+      "jft",
+      "latihan",
+      "restoran"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wome-212",
+    "exam": "jft",
+    "type": "jft_word_meaning",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-meaning",
+    "order": 439,
+    "prompt": "{仕事|しごと}が{終|お}わったら、{部長|ぶちょう}に[[ほうこく]]してください。{忘|わす}れないでくださいね。",
+    "choices": [
+      {
+        "text": "permintaan maaf"
+      },
+      {
+        "text": "laporan"
+      },
+      {
+        "text": "jadwal rapat"
+      },
+      {
+        "text": "izin pulang"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Kalau pekerjaan sudah selesai, tolong laporkan kepada kepala bagian. Jangan lupa ya.",
+    "explanation": "ほうこく berarti laporan, yaitu menyampaikan hasil atau keadaan pekerjaan kepada atasan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Permintaan maaf berarti おわび, yaitu ungkapan menyesal karena kesalahan, bukan menyampaikan hasil kerja."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Jadwal rapat berarti かいぎのよてい, yaitu rencana waktu pertemuan, bukan laporan pekerjaan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Izin pulang berarti かえりのきょか, yaitu meminta boleh meninggalkan kantor, bukan menyampaikan hasil kerja."
+      }
+    ],
+    "evidence": "部長にほうこくしてください menunjukkan perintah menyampaikan laporan kepada atasan.",
+    "tags": [
+      "jft",
+      "latihan",
+      "kantor"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wome-213",
+    "exam": "jft",
+    "type": "jft_word_meaning",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-meaning",
+    "order": 440,
+    "prompt": "図書館で、{借|か}りた{本|ほん}を[[へんきゃく]]するとき、カウンターに{持|も}ってきます。",
+    "choices": [
+      {
+        "text": "peminjaman"
+      },
+      {
+        "text": "pencarian"
+      },
+      {
+        "text": "perpanjangan"
+      },
+      {
+        "text": "pengembalian"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Di perpustakaan, saat mengembalikan buku yang dipinjam, saya membawanya ke loket.",
+    "explanation": "へんきゃく berarti pengembalian. Di sini buku yang dipinjam dikembalikan ke loket perpustakaan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Peminjaman berarti かりること, yaitu mengambil buku untuk dipinjam, bukan mengembalikannya."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pencarian berarti さがすこと, yaitu mencari buku, bukan proses mengembalikan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Perpanjangan berarti えんちょう, yaitu menambah waktu pinjam, bukan mengembalikan buku."
+      }
+    ],
+    "evidence": "カウンターに持ってきます dan 借りた本をへんきゃくする menunjukkan kegiatan mengembalikan buku di perpustakaan.",
+    "tags": [
+      "perpustakaan",
+      "kosakata"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wome-214",
+    "exam": "jft",
+    "type": "jft_word_meaning",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-meaning",
+    "order": 441,
+    "prompt": "市の{祭|まつ}りに{参加|さんか}したいので、{先|さき}に[[もうしこみ]]をします。",
+    "choices": [
+      {
+        "text": "pendaftaran"
+      },
+      {
+        "text": "pembersihan"
+      },
+      {
+        "text": "pembayaran"
+      },
+      {
+        "text": "pengumuman"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Karena ingin ikut festival kota, saya mendaftar dulu.",
+    "explanation": "もうしこみ berarti pendaftaran atau permohonan. Sebelum ikut acara, kita perlu mendaftar dulu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Pembersihan berarti そうじ, yaitu membersihkan tempat, bukan mendaftar ke acara."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pembayaran berarti しはらい, yaitu menyerahkan uang, bukan mendaftar untuk ikut acara."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pengumuman berarti おしらせ, yaitu informasi dari penyelenggara, bukan tindakan mendaftar."
+      }
+    ],
+    "evidence": "祭りに参加したいので先に申し込みをします menunjukkan orang mendaftar sebelum ikut festival.",
+    "tags": [
+      "acara",
+      "kosakata"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wome-215",
+    "exam": "jft",
+    "type": "jft_word_meaning",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-meaning",
+    "order": 442,
+    "prompt": "{電話|でんわ}で、{部長|ぶちょう}への[[でんごん]]を{頼|たの}まれました。",
+    "choices": [
+      {
+        "text": "alamat"
+      },
+      {
+        "text": "pesan"
+      },
+      {
+        "text": "janji"
+      },
+      {
+        "text": "nomor"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Lewat telepon, saya diminta menyampaikan pesan kepada kepala bagian.",
+    "explanation": "でんごん berarti pesan yang disampaikan. Di sini orang lain meminta saya meneruskan pesan kepada kepala bagian.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Alamat berarti じゅうしょ, yaitu lokasi tempat tinggal atau kantor, bukan pesan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Janji berarti やくそく, yaitu kesepakatan untuk melakukan sesuatu, bukan pesan yang diteruskan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Nomor berarti ばんごう, yaitu angka seperti nomor telepon, bukan isi pesan."
+      }
+    ],
+    "evidence": "部長へのでんごんを頼まれました menunjukkan ada pesan untuk disampaikan kepada kepala bagian.",
+    "tags": [
+      "telepon",
+      "pesan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wome-216",
+    "exam": "jft",
+    "type": "jft_word_meaning",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-meaning",
+    "order": 443,
+    "prompt": "{日本語|にほんご}の{教室|きょうしつ}で、{先生|せんせい}が[[しゅくだい]]を{出|だ}しました。",
+    "choices": [
+      {
+        "text": "buku teks"
+      },
+      {
+        "text": "jadwal"
+      },
+      {
+        "text": "PR"
+      },
+      {
+        "text": "ujian"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Di kelas bahasa Jepang, guru memberi pekerjaan rumah.",
+    "explanation": "しゅくだい berarti pekerjaan rumah atau PR. Guru memberikannya untuk dikerjakan di rumah.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Buku teks berarti きょうかしょ, yaitu buku pelajaran, bukan tugas."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Jadwal berarti じかんわり, yaitu susunan waktu pelajaran, bukan tugas."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Ujian berarti しけん, yaitu tes di kelas, bukan tugas yang dikerjakan di rumah."
+      }
+    ],
+    "evidence": "先生がしゅくだいを出しました menunjukkan guru memberikan tugas rumah kepada siswa.",
+    "tags": [
+      "kursus",
+      "kosakata"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wome-217",
+    "exam": "jft",
+    "type": "jft_word_meaning",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-meaning",
+    "order": 444,
+    "prompt": "{私|わたし}の[[しゅみ]]は、{休|やす}みの{日|ひ}に{公園|こうえん}で{写真|しゃしん}を{撮|と}ることです。",
+    "choices": [
+      {
+        "text": "kebiasaan makan"
+      },
+      {
+        "text": "hobi"
+      },
+      {
+        "text": "tugas sekolah"
+      },
+      {
+        "text": "pekerjaan"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Hobi saya adalah mengambil foto di taman pada hari libur.",
+    "explanation": "しゅみ berarti hobi, yaitu kegiatan yang disukai dan dilakukan saat waktu luang. Kalimat ini menjelaskan kegiatan yang dilakukan di hari libur.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan kebiasaan makan berarti しょくじのしゅうかん, yaitu cara atau waktu makan yang rutin, tidak cocok dengan kegiatan mengambil foto."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan tugas sekolah berarti がっこうのしゅくだい, yaitu pekerjaan dari sekolah, bukan kegiatan pribadi di waktu libur."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan pekerjaan berarti しごと, yaitu kegiatan untuk mencari nafkah, bukan kegiatan yang disukai saat waktu luang."
+      }
+    ],
+    "evidence": "「私のしゅみは…ことです」 menunjukkan kegiatan yang disukai dan dilakukan saat waktu luang.",
+    "tags": [
+      "latihan",
+      "kosakata",
+      "hobi"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wome-218",
+    "exam": "jft",
+    "type": "jft_word_meaning",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-meaning",
+    "order": 445,
+    "prompt": "{来月|らいげつ}から、{隣|となり}の{部屋|へや}の[[やちん]]が{高|たか}くなるそうです。",
+    "choices": [
+      {
+        "text": "uang sewa"
+      },
+      {
+        "text": "kunci"
+      },
+      {
+        "text": "sampah"
+      },
+      {
+        "text": "biaya listrik"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Katanya mulai bulan depan, uang sewa kamar sebelah akan naik.",
+    "explanation": "やちん adalah uang sewa tempat tinggal, seperti kos atau apartemen. Kalimat ini membicarakan kenaikan biaya sewa.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan kunci berarti かぎ, yaitu alat untuk membuka pintu, bukan biaya yang naik setiap bulan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan sampah berarti ごみ, yaitu barang buangan, bukan biaya sewa tempat tinggal."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan biaya listrik berarti でんきだい, yaitu biaya pemakaian listrik, bukan biaya sewa kamar."
+      }
+    ],
+    "evidence": "「部屋のやちんが高くなる」 berarti uang sewa kamar naik.",
+    "tags": [
+      "latihan",
+      "kosakata",
+      "kos"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wome-219",
+    "exam": "jft",
+    "type": "jft_word_meaning",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-meaning",
+    "order": 446,
+    "prompt": "{私|わたし}の[[きょうだい]]は{三人|さんにん}で、{姉|あね}が{二人|ふたり}います。",
+    "choices": [
+      {
+        "text": "guru"
+      },
+      {
+        "text": "teman kerja"
+      },
+      {
+        "text": "tetangga"
+      },
+      {
+        "text": "saudara kandung"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Saudara kandung saya tiga orang, dan ada dua kakak perempuan.",
+    "explanation": "きょうだい berarti saudara kandung, yaitu orang yang sama orang tua. Kalimat ini menjelaskan jumlah saudara dan kakak.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan guru berarti せんせい, yaitu orang yang mengajar, bukan saudara kandung."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan teman kerja berarti しごとのともだち atau どうりょう, yaitu orang yang bekerja bersama, bukan saudara."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan tetangga berarti となり, yaitu orang yang tinggal di sebelah, bukan orang yang sama orang tua."
+      }
+    ],
+    "evidence": "「きょうだいは三人で、姉が二人います」 menunjukkan jumlah saudara kandung.",
+    "tags": [
+      "latihan",
+      "kosakata",
+      "keluarga"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wome-220",
+    "exam": "jft",
+    "type": "jft_word_meaning",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-meaning",
+    "order": 447,
+    "prompt": "スマホに{便利|べんり}な[[アプリ]]を{入|い}れました。",
+    "choices": [
+      {
+        "text": "aplikasi"
+      },
+      {
+        "text": "kamera"
+      },
+      {
+        "text": "nomor telepon"
+      },
+      {
+        "text": "charger"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Saya sudah memasang aplikasi yang praktis di ponsel.",
+    "explanation": "アプリ adalah aplikasi, yaitu program kecil yang dipasang di ponsel. Kalimat ini berarti memasang aplikasi di smartphone.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan kamera berarti カメラ, yaitu alat untuk memotret, bukan program di dalam ponsel."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan nomor telepon berarti でんわばんごう, yaitu deretan angka untuk menelepon, bukan program yang dipasang."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan charger berarti じゅうでんき, yaitu alat untuk mengisi daya ponsel, bukan program yang dipasang."
+      }
+    ],
+    "evidence": "「スマホにアプリを入れる」 berarti memasang aplikasi di ponsel.",
+    "tags": [
+      "latihan",
+      "kosakata",
+      "teknologi"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wous-201",
+    "exam": "jft",
+    "type": "jft_word_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-usage",
+    "order": 448,
+    "prompt": "{市|し}の{夏祭|なつまつ}りで、{子|こ}どもたちが{太鼓|たいこ}を＿＿＿いました。",
+    "choices": [
+      {
+        "text": "{買|か}って"
+      },
+      {
+        "text": "{食|た}べて"
+      },
+      {
+        "text": "{叩|たた}いて"
+      },
+      {
+        "text": "{飲|の}んで"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Di festival musim panas kota, anak-anak sedang memukul taiko.",
+    "explanation": "叩いて berasal dari 叩きます yang berarti memukul. Di sini anak-anak sedang memukul taiko di festival, jadi 叩いていました cocok.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "買って berarti membeli, sedangkan kalimat ini menjelaskan kegiatan anak-anak memukul taiko."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "食べて berarti makan, bukan kegiatan memukul taiko di festival."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "飲んで berarti minum, tidak cocok untuk taiko yang dimainkan dengan dipukul."
+      }
+    ],
+    "evidence": "太鼓を叩いていました adalah ungkapan alami untuk anak-anak yang sedang memainkan taiko.",
+    "tags": [
+      "acara",
+      "kota",
+      "latihan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wous-202",
+    "exam": "jft",
+    "type": "jft_word_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-usage",
+    "order": 449,
+    "prompt": "{駅|えき}の{前|まえ}で、{空|あ}き{缶|かん}を＿＿＿に{入|い}れましょう。",
+    "choices": [
+      {
+        "text": "{電車|でんしゃ}"
+      },
+      {
+        "text": "{冷蔵庫|れいぞうこ}"
+      },
+      {
+        "text": "{階段|かいだん}"
+      },
+      {
+        "text": "ごみ{箱|ばこ}"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Di depan stasiun, ayo masukkan kaleng kosong ke tempat sampah.",
+    "explanation": "ごみ箱 berarti tempat sampah. Kaleng kosong adalah sampah, jadi memasukkannya ke ごみ箱 adalah tindakan yang tepat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "電車 berarti kereta, bukan tempat untuk membuang kaleng kosong."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "冷蔵庫 berarti kulkas, tempat menyimpan makanan, bukan tempat sampah."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "階段 berarti tangga, bukan tempat membuang kaleng kosong."
+      }
+    ],
+    "evidence": "空き缶をごみ箱に入れましょう adalah kalimat alami untuk membuang kaleng kosong.",
+    "tags": [
+      "lingkungan",
+      "kebersihan",
+      "latihan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wous-203",
+    "exam": "jft",
+    "type": "jft_word_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-usage",
+    "order": 450,
+    "prompt": "{店|みせ}で{靴|くつ}を＿＿＿みましたが、{高|たか}かったので{買|か}いませんでした。",
+    "choices": [
+      {
+        "text": "{食|た}べて"
+      },
+      {
+        "text": "{履|は}いて"
+      },
+      {
+        "text": "{読|よ}んで"
+      },
+      {
+        "text": "{飲|の}んで"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Di toko saya mencoba memakai sepatu, tetapi karena mahal saya tidak membelinya.",
+    "explanation": "履いて berasal dari 履きます yang berarti memakai sepatu. Di toko orang mencoba memakai sepatu, jadi 履いてみました pas.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "食べて berarti makan, sedangkan objek kalimat ini adalah sepatu."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "読んで berarti membaca, tidak cocok untuk sepatu yang dicoba di toko."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "飲んで berarti minum, bukan kegiatan mencoba sepatu."
+      }
+    ],
+    "evidence": "靴を履いてみました adalah ungkapan alami untuk mencoba memakai sepatu.",
+    "tags": [
+      "belanja",
+      "toko",
+      "latihan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wous-204",
+    "exam": "jft",
+    "type": "jft_word_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-usage",
+    "order": 451,
+    "prompt": "{料理|りょうり}が{来|く}るまで、{店員|てんいん}に{水|みず}を＿＿＿。",
+    "choices": [
+      {
+        "text": "{掃除|そうじ}しました"
+      },
+      {
+        "text": "{作|つく}りました"
+      },
+      {
+        "text": "{買|か}いました"
+      },
+      {
+        "text": "{頼|たの}みました"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Sampai pesanan makanan datang, saya meminta air kepada pelayan.",
+    "explanation": "頼みました berasal dari 頼みます yang berarti meminta. Orang yang dimintai ditandai に, jadi 店員に水を頼みました cocok.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "掃除しました berarti membersihkan, tidak cocok dengan kalimat meminta air."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "作りました berarti membuat, sedangkan pembicara tidak membuat air di restoran."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "買いました berarti membeli, bukan meminta air kepada pelayan restoran."
+      }
+    ],
+    "evidence": "店員に水を頼みました adalah pola alami untuk meminta air kepada pelayan.",
+    "tags": [
+      "restoran",
+      "makan",
+      "latihan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wous-205",
+    "exam": "jft",
+    "type": "jft_word_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-usage",
+    "order": 452,
+    "prompt": "{隣|となり}の{部屋|へや}の{人|ひと}に{引|ひ}っ{越|こ}しの{挨拶|あいさつ}を＿＿＿。",
+    "choices": [
+      {
+        "text": "かりました"
+      },
+      {
+        "text": "しました"
+      },
+      {
+        "text": "もらいました"
+      },
+      {
+        "text": "かしました"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Saya memberi salam perkenalan pindahan kepada orang di kamar sebelah.",
+    "explanation": "しました dipakai untuk menyatakan melakukan kegiatan seperti 挨拶. 挨拶をしました berarti memberi salam, jadi cocok untuk situasi pindahan dan tetangga.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "かりました berarti meminjam, sedangkan di sini kamu melakukan salam perkenalan, bukan meminjam sesuatu."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "もらいました berarti menerima, jadi arahnya terbalik karena kamu yang memberi salam kepada tetangga."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "かしました berarti meminjamkan, jadi tidak cocok dengan 挨拶を karena salam bukan barang yang dipinjamkan."
+      }
+    ],
+    "evidence": "隣の人に挨拶をしました adalah kalimat alami untuk memberi salam kepada tetangga kamar sebelah.",
+    "tags": [
+      "kos",
+      "tetangga",
+      "latihan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wous-206",
+    "exam": "jft",
+    "type": "jft_word_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-usage",
+    "order": 453,
+    "prompt": "{診察|しんさつ}のあとで、{医者|いしゃ}に{薬|くすり}の{処方箋|しょほうせん}を＿＿＿。",
+    "choices": [
+      {
+        "text": "あげました"
+      },
+      {
+        "text": "もらいました"
+      },
+      {
+        "text": "かしました"
+      },
+      {
+        "text": "かりました"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Setelah pemeriksaan, saya menerima resep obat dari dokter.",
+    "explanation": "もらいました berarti menerima. 医者に処方箋をもらいました berarti menerima resep dari dokter, jadi cocok dengan situasi di klinik.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "あげました berarti memberi. Di sini dokter yang memberikan resep, jadi arahnya terbalik."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "かしました berarti meminjamkan. Resep bukan sesuatu yang kamu pinjamkan kepada dokter."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "かりました berarti meminjam, sedangkan resep diberikan dokter, bukan dipinjam."
+      }
+    ],
+    "evidence": "医者に処方箋をもらいました adalah kalimat alami setelah pemeriksaan di klinik.",
+    "tags": [
+      "klinik",
+      "apotek",
+      "latihan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wous-207",
+    "exam": "jft",
+    "type": "jft_word_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-usage",
+    "order": 454,
+    "prompt": "{スマホ|スマホ}の{画面|がめん}が{急|きゅう}に＿＿＿ので、{何|なに}も{見|み}えなくなりました。",
+    "choices": [
+      {
+        "text": "{消|き}えた"
+      },
+      {
+        "text": "{消|け}した"
+      },
+      {
+        "text": "{開|ひら}いた"
+      },
+      {
+        "text": "ついた"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Karena layar ponsel tiba-tiba mati, saya jadi tidak bisa melihat apa pun.",
+    "explanation": "消えた berarti hilang atau mati. Untuk layar yang tiba-tiba tidak menampilkan apa pun, 画面が消えた adalah ungkapan yang pas.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "消した berarti mematikan sesuatu. Bentuk ini transitif, jadi tidak cocok kalau layar menjadi subjek yang tiba-tiba mati."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "開いた berarti terbuka. Layar ponsel tidak digambarkan dengan 開いた untuk keadaan mati."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "ついた berarti menyala. Ini berlawanan dengan keadaan layar yang membuat semuanya tidak terlihat."
+      }
+    ],
+    "evidence": "画面が急に消えたので、何も見えなくなりました adalah kalimat alami untuk layar ponsel yang mati tiba-tiba.",
+    "tags": [
+      "jft",
+      "latihan",
+      "teknologi"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wous-208",
+    "exam": "jft",
+    "type": "jft_word_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-usage",
+    "order": 455,
+    "prompt": "{会社|かいしゃ}の{人|ひと}からメッセージが{来|き}たので、すぐに＿＿＿をしました。",
+    "choices": [
+      {
+        "text": "{説明|せつめい}"
+      },
+      {
+        "text": "{予約|よやく}"
+      },
+      {
+        "text": "{相談|そうだん}"
+      },
+      {
+        "text": "{返事|へんじ}"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Karena datang pesan dari orang kantor, saya langsung membalas.",
+    "explanation": "返事をしました berarti memberi balasan. Karena yang datang adalah pesan, membalas pesan dengan 返事をしました sangat cocok.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "説明をしました berarti memberikan penjelasan. Itu bukan balasan atas pesan yang baru datang."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "予約をしました berarti melakukan reservasi. Tidak ada hubungannya dengan membalas pesan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "相談をしました berarti berdiskusi atau berkonsultasi. Tidak pas untuk kegiatan langsung membalas pesan."
+      }
+    ],
+    "evidence": "メッセージが来たので、すぐに返事をしました adalah pola alami untuk membalas pesan.",
+    "tags": [
+      "jft",
+      "latihan",
+      "pesan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wous-209",
+    "exam": "jft",
+    "type": "jft_word_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-usage",
+    "order": 456,
+    "prompt": "{日本|にほん}の{文化|ぶんか}では、{年上|としうえ}の{人|ひと}に{敬語|けいご}を＿＿＿。",
+    "choices": [
+      {
+        "text": "{飲|の}みます"
+      },
+      {
+        "text": "{使|つか}います"
+      },
+      {
+        "text": "{切|き}ります"
+      },
+      {
+        "text": "{洗|あら}います"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Dalam budaya Jepang, kepada orang yang lebih tua kita menggunakan bahasa sopan.",
+    "explanation": "使います berarti menggunakan. 敬語を使います adalah ungkapan alami untuk memakai bahasa sopan kepada orang yang lebih tua.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "飲みます berarti minum. Tidak cocok dengan 敬語 sebagai objek."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "切ります berarti memotong. Tidak cocok dengan 敬語."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "洗います berarti mencuci. Tidak cocok dengan 敬語."
+      }
+    ],
+    "evidence": "敬語を使います adalah ungkapan alami untuk memakai bahasa sopan.",
+    "tags": [
+      "jft",
+      "latihan",
+      "budaya"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wous-210",
+    "exam": "jft",
+    "type": "jft_word_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-usage",
+    "order": 457,
+    "prompt": "{日本語|にほんご}の{授業|じゅぎょう}で、{先生|せんせい}に{質問|しつもん}の{意味|いみ}を＿＿＿。",
+    "choices": [
+      {
+        "text": "{読|よ}みました"
+      },
+      {
+        "text": "{書|か}きました"
+      },
+      {
+        "text": "{歌|うた}いました"
+      },
+      {
+        "text": "{聞|き}きました"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Di kelas bahasa Jepang, saya bertanya kepada guru tentang arti pertanyaan.",
+    "explanation": "聞きました berarti bertanya atau mendengar. Dengan 先生に dan 意味を, kalimat ini berarti bertanya kepada guru tentang arti pertanyaan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "読みました berarti membaca. Di sini kamu meminta penjelasan arti kepada guru, bukan membaca sendiri."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "書きました berarti menulis. Kamu tidak menulis arti pertanyaan, tetapi bertanya kepada guru."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "歌いました berarti menyanyi. Itu tidak berhubungan dengan bertanya arti pertanyaan."
+      }
+    ],
+    "evidence": "先生に質問の意味を聞きました adalah pola alami untuk bertanya arti pertanyaan kepada guru.",
+    "tags": [
+      "jft",
+      "latihan",
+      "kursus"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wous-211",
+    "exam": "jft",
+    "type": "jft_word_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-usage",
+    "order": 458,
+    "prompt": "{兄|あに}は{来月|らいげつ}{結婚|けっこん}します。{家族|かぞく}みんなで{結婚式|けっこんしき}に＿＿＿つもりです。",
+    "choices": [
+      {
+        "text": "{入|はい}ります"
+      },
+      {
+        "text": "{送|おく}ります"
+      },
+      {
+        "text": "{出|で}ます"
+      },
+      {
+        "text": "{帰|かえ}ります"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Kakak laki-laki saya akan menikah bulan depan. Rencananya seluruh keluarga akan menghadiri pesta pernikahan.",
+    "explanation": "出ます dalam pola 式に出ます berarti menghadiri acara. Karena yang dibicarakan rencana keluarga datang ke pernikahan kakak, 結婚式に出ます pas.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "入ります berarti masuk ke dalam sesuatu, misalnya kamar atau toko, bukan menghadiri acara pernikahan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "送ります berarti mengirim atau mengantar, jadi bukan kegiatan menghadiri pesta pernikahan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "帰ります berarti pulang ke rumah atau kampung, bukan datang menghadiri pesta pernikahan."
+      }
+    ],
+    "evidence": "結婚式に出る adalah ungkapan umum untuk menghadiri pesta pernikahan.",
+    "tags": [
+      "jft",
+      "latihan",
+      "keluarga"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wous-212",
+    "exam": "jft",
+    "type": "jft_word_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-usage",
+    "order": 459,
+    "prompt": "{大雨|おおあめ}で{川|かわ}の{水|みず}が＿＿＿います。{危|あぶ}ないので、{川|かわ}に{近|ちか}づかないでください。",
+    "choices": [
+      {
+        "text": "{開|あ}いて"
+      },
+      {
+        "text": "{増|ふ}えて"
+      },
+      {
+        "text": "{消|き}えて"
+      },
+      {
+        "text": "{減|へ}って"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Karena hujan deras, air sungai sedang bertambah banyak. Berbahaya, jadi jangan mendekat ke sungai.",
+    "explanation": "増えて berarti bertambah banyak. Kalimat ini menjelaskan air sungai yang naik karena hujan deras, jadi 水が増えています cocok.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "開いて berarti terbuka, bukan gambaran air sungai yang bertambah banyak."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "消えて berarti menghilang, tidak cocok untuk air sungai yang justru naik."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "減って berarti berkurang, padahal hujan deras membuat air sungai bertambah."
+      }
+    ],
+    "evidence": "川の水が増える adalah ungkapan umum saat hujan deras dan berisiko banjir.",
+    "tags": [
+      "jft",
+      "latihan",
+      "cuaca"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wous-213",
+    "exam": "jft",
+    "type": "jft_word_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-usage",
+    "order": 460,
+    "prompt": "{健康|けんこう}のために、{週|しゅう}に{二回|にかい}スポーツジムで＿＿＿ようにしています。",
+    "choices": [
+      {
+        "text": "{買|か}い{物|もの}する"
+      },
+      {
+        "text": "{洗濯|せんたく}する"
+      },
+      {
+        "text": "{料理|りょうり}する"
+      },
+      {
+        "text": "{運動|うんどう}する"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Demi kesehatan, saya berusaha berolahraga dua kali seminggu di gym.",
+    "explanation": "運動する berarti berolahraga. Kata スポーツジム menunjukkan tempat latihan, jadi 運動するようにしています pas.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "買い物する berarti berbelanja, tidak cocok dengan tempat olahraga."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "洗濯する berarti mencuci pakaian, jelas bukan kegiatan di gym."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "料理する berarti memasak, bukan kegiatan yang cocok di gym."
+      }
+    ],
+    "evidence": "ジムで運動する adalah ungkapan alami untuk berolahraga di pusat kebugaran.",
+    "tags": [
+      "jft",
+      "latihan",
+      "olahraga"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wous-214",
+    "exam": "jft",
+    "type": "jft_word_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-usage",
+    "order": 461,
+    "prompt": "アパートで{犬|いぬ}を{飼|か}うときは、まず{大家|おおや}さんに＿＿＿ください。",
+    "choices": [
+      {
+        "text": "{送|おく}って"
+      },
+      {
+        "text": "{借|か}りて"
+      },
+      {
+        "text": "{返|かえ}して"
+      },
+      {
+        "text": "{相談|そうだん}して"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Kalau mau memelihara anjing di apartemen, pertama-tama tolong konsultasi dulu kepada pemilik apartemen.",
+    "explanation": "相談して berasal dari 相談します yang berarti berkonsultasi atau meminta pendapat. Pola 大家さんに相談する pas di sini karena kamu meminta izin dan pendapat pemilik apartemen soal memelihara anjing.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "送って berasal dari 送ります yang berarti mengirim atau mengantar. Memelihara anjing tidak berhubungan dengan mengirim sesuatu kepada pemilik apartemen."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "借りて berasal dari 借ります yang berarti meminjam. Kamu tidak sedang meminjam sesuatu dari pemilik apartemen, melainkan minta izin memelihara anjing."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "返して berasal dari 返します yang berarti mengembalikan. Tidak ada barang yang mau dikembalikan kepada pemilik apartemen dalam kalimat ini."
+      }
+    ],
+    "evidence": "Pola 大家さんに相談してください adalah ungkapan alami untuk meminta izin atau pendapat sebelum memelihara hewan di apartemen.",
+    "tags": [
+      "jft",
+      "hewan",
+      "penggunaan-kata"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wous-215",
+    "exam": "jft",
+    "type": "jft_word_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-usage",
+    "order": 462,
+    "prompt": "{新|あたら}しいアパートに{引|ひ}っ{越|こ}して、{住所|じゅうしょ}が＿＿＿。",
+    "choices": [
+      {
+        "text": "{変|か}わりました"
+      },
+      {
+        "text": "{変|か}えました"
+      },
+      {
+        "text": "{返|かえ}しました"
+      },
+      {
+        "text": "{取|と}り{替|か}えました"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Setelah pindah ke apartemen baru, alamat saya berubah.",
+    "explanation": "変わりました berarti berubah dan dipakai kalau sesuatu berubah dengan sendirinya. Karena 住所が menjadi subjek, 住所が変わりました pas untuk menyatakan alamatmu jadi berubah setelah pindah.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "変えました berarti mengubah sesuatu dan butuh objek dengan partikel を. Kalimat ini memakai が, jadi bukan kamu yang mengubah alamat."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "返しました berarti mengembalikan. Tidak ada sesuatu yang dikembalikan kepada siapa pun dalam kalimat ini."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "取り替えました berarti mengganti atau menukar barang dengan yang lain, misalnya mengganti lampu. Alamat tidak diganti dengan cara seperti itu."
+      }
+    ],
+    "evidence": "住所が変わりました adalah ungkapan alami untuk memberi tahu bahwa alamat berubah setelah pindah rumah.",
+    "tags": [
+      "jft",
+      "pindah-rumah",
+      "penggunaan-kata"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wous-216",
+    "exam": "jft",
+    "type": "jft_word_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-usage",
+    "order": 463,
+    "prompt": "このアパートでは、ごみを{出|だ}す{場所|ばしょ}と{時間|じかん}が{決|き}まっています。みんな、その＿＿＿を{守|まも}ります。",
+    "choices": [
+      {
+        "text": "{相談|そうだん}"
+      },
+      {
+        "text": "ルール"
+      },
+      {
+        "text": "{切符|きっぷ}"
+      },
+      {
+        "text": "{荷物|にもつ}"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Di apartemen ini, tempat dan waktu membuang sampah sudah ditentukan. Semua orang menaati aturan itu.",
+    "explanation": "ルール berarti aturan dan cocok dengan kata kerja 守ります yang berarti menaati. Kalimat ini membicarakan aturan membuang sampah di apartemen.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "相談 berarti konsultasi atau diskusi. Kamu tidak menaati sebuah konsultasi, jadi その相談を守ります terdengar tidak alami."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "切符 berarti tiket, misalnya tiket kereta. Tiket tidak ada hubungannya dengan tempat dan waktu membuang sampah."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "荷物 berarti barang bawaan. Barang tidak bisa ditaati, jadi その荷物を守ります jadi aneh."
+      }
+    ],
+    "evidence": "ルールを守ります adalah pasangan kata yang biasa dipakai untuk aturan bersama di tempat tinggal atau tempat kerja.",
+    "tags": [
+      "jft",
+      "sampah",
+      "penggunaan-kata"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "jft-wous-217",
+    "exam": "jft",
+    "type": "jft_word_usage",
+    "timedSection": "letters_vocabulary",
+    "scoringSection": "scale",
+    "groupId": "jft-stok-word-usage",
+    "order": 464,
+    "prompt": "アルバイトで{分|わ}からないことがあったら、{一人|ひとり}で{決|き}めないで、{店長|てんちょう}に＿＿＿。",
+    "choices": [
+      {
+        "text": "{見|み}えます"
+      },
+      {
+        "text": "{相談|そうだん}します"
+      },
+      {
+        "text": "{話|はな}し{合|あ}います"
+      },
+      {
+        "text": "{聞|き}こえます"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Kalau ada hal yang tidak dimengerti dalam kerja paruh waktu, jangan putuskan sendiri, konsultasikan kepada kepala toko.",
+    "explanation": "相談します berarti berkonsultasi dan polanya 人に相談します. Jadi 店長に相談します pas untuk menanyakan hal yang belum kamu mengerti kepada kepala toko.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "見えます berarti terlihat, dipakai untuk sesuatu yang masuk ke pandangan mata. Tidak cocok untuk menyatakan kamu minta petunjuk soal pekerjaan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "話し合います berarti berdiskusi bersama dan biasanya memakai partikel と, misalnya 店長と話し合います. Dengan に kalimatnya jadi tidak alami."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "聞こえます berarti terdengar, dipakai untuk suara yang masuk ke telinga tanpa sengaja. Di sini kamu tidak sedang mendengar suara kepala toko."
+      }
+    ],
+    "evidence": "店長に相談します adalah ungkapan alami di tempat kerja paruh waktu saat ada hal yang tidak dimengerti.",
+    "tags": [
+      "jft",
+      "kerja-paruh-waktu",
+      "penggunaan-kata"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  }
+]

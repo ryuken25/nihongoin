@@ -1,0 +1,250 @@
+[
+  {
+    "id": "n3-seor-201",
+    "exam": "n3",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "order": 351,
+    "prompt": "＿＿ ★ ＿＿ ＿＿。",
+    "choices": [
+      {
+        "text": "田中さんに電話をかけたら"
+      },
+      {
+        "text": "メッセージを"
+      },
+      {
+        "text": "留守だったので"
+      },
+      {
+        "text": "残しておいた"
+      }
+    ],
+    "answerIndex": 2,
+    "starPosition": 2,
+    "correctOrder": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "translation": "Waktu kutelepon Tanaka, ternyata dia tidak ada di rumah, jadi kutinggalkan pesan.",
+    "explanation": "Kunci urutannya ada pada たら yang mengawali anak kalimat dan ので yang menautkan sebab ke akibat sesudahnya. Bintang di posisi kedua, jadi 留守だったので tepat di situ karena menerangkan kenapa pesan ditinggalkan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "田中さんに電話をかけたら ada di posisi pertama, sedangkan ★ ada di posisi kedua yang diisi 留守だったので."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "メッセージを ada di posisi ketiga, sedangkan ★ ada di posisi kedua yang diisi 留守だったので."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "残しておいた ada di posisi keempat, sedangkan ★ ada di posisi kedua yang diisi 留守だったので."
+      }
+    ],
+    "evidence": "田中さんに電話をかけたら、留守だったので、メッセージを残しておいた。",
+    "tags": [
+      "susun-kalimat",
+      "telepon",
+      "sebab-akibat"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n3-seor-202",
+    "exam": "n3",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "order": 352,
+    "prompt": "★ ＿＿ ＿＿ ＿＿。",
+    "choices": [
+      {
+        "text": "店員に聞いたら"
+      },
+      {
+        "text": "料理が来るのが"
+      },
+      {
+        "text": "注文がまだ通っていなかった"
+      },
+      {
+        "text": "遅かったので"
+      }
+    ],
+    "answerIndex": 1,
+    "starPosition": 1,
+    "correctOrder": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "translation": "Karena makanannya lama datang, waktu kutanya ke pelayan, ternyata pesananku belum diteruskan.",
+    "explanation": "Kunci urutannya adalah のが yang mengubah 来る menjadi frasa benda yang dilambatkan oleh 遅かった, lalu ので dan たら mengatur sebab dan akibat. Bintang di posisi pertama, jadi 料理が来るのが harus di situ karena 遅かったので membutuhkan subjek itu di depannya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "店員に聞いたら ada di posisi ketiga, sedangkan ★ ada di posisi pertama yang diisi 料理が来るのが."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "注文がまだ通っていなかった ada di posisi keempat, sedangkan ★ ada di posisi pertama yang diisi 料理が来るのが."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "遅かったので ada di posisi kedua, sedangkan ★ ada di posisi pertama yang diisi 料理が来るのが."
+      }
+    ],
+    "evidence": "料理が来るのが遅かったので、店員に聞いたら、注文がまだ通っていなかった。",
+    "tags": [
+      "susun-kalimat",
+      "restoran",
+      "urutan"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n3-seor-203",
+    "exam": "n3",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "order": 353,
+    "prompt": "＿＿ ★ ＿＿ ＿＿。",
+    "choices": [
+      {
+        "text": "図書館で借りた本を"
+      },
+      {
+        "text": "返すのを"
+      },
+      {
+        "text": "しまった"
+      },
+      {
+        "text": "忘れて"
+      }
+    ],
+    "answerIndex": 1,
+    "starPosition": 2,
+    "correctOrder": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "translation": "Aku lupa mengembalikan buku yang kupinjam di perpustakaan.",
+    "explanation": "Kunci urutannya ada pada pola 返すのを忘れる, karena の mengubah 返す menjadi frasa benda yang menjadi objek 忘れて. Bintang di posisi kedua, jadi 返すのを tepat sebelum 忘れて dan melengkapi pola itu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "図書館で借りた本を ada di posisi pertama, sedangkan ★ ada di posisi kedua yang diisi 返すのを."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "しまった ada di posisi keempat, sedangkan ★ ada di posisi kedua yang diisi 返すのを."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "忘れて ada di posisi ketiga, sedangkan ★ ada di posisi kedua yang diisi 返すのを."
+      }
+    ],
+    "evidence": "図書館で借りた本を返すのを忘れてしまった。",
+    "tags": [
+      "susun-kalimat",
+      "perpustakaan",
+      "kebiasaan"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n3-seor-204",
+    "exam": "n3",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "order": 354,
+    "prompt": "＿＿ ＿＿ ★ ＿＿。",
+    "choices": [
+      {
+        "text": "祖母が作ってくれた"
+      },
+      {
+        "text": "私が毎日かばんに入れて持ち歩いているのは"
+      },
+      {
+        "text": "だ"
+      },
+      {
+        "text": "お守り"
+      }
+    ],
+    "answerIndex": 3,
+    "starPosition": 3,
+    "correctOrder": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "translation": "Yang setiap hari kumasukkan ke tas dan kubawa adalah jimat buatan nenek.",
+    "explanation": "Kunci urutannya adalah pola のは...だ yang menunggu kata benda sebelum だ, sedangkan 祖母が作ってくれた menerangkan kata benda itu. Bintang di posisi ketiga, jadi お守り pas di situ sebagai kata benda yang dimaksud sebelum だ.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "祖母が作ってくれた ada di posisi kedua, sedangkan ★ ada di posisi ketiga yang diisi お守り."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "私が毎日かばんに入れて持ち歩いているのは ada di posisi pertama, sedangkan ★ ada di posisi ketiga yang diisi お守り."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "だ ada di posisi keempat, sedangkan ★ ada di posisi ketiga yang diisi お守り."
+      }
+    ],
+    "evidence": "私が毎日かばんに入れて持ち歩いているのは、祖母が作ってくれたお守りだ。",
+    "tags": [
+      "susun-kalimat",
+      "keluarga",
+      "barang"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  }
+]

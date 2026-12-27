@@ -1,0 +1,188 @@
+[
+  {
+    "id": "n4-seor-201",
+    "exam": "n4",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 341,
+    "prompt": "★ ＿＿ ＿＿ ＿＿。",
+    "choices": [
+      {
+        "text": "水で洗います"
+      },
+      {
+        "text": "まずふたを"
+      },
+      {
+        "text": "とって"
+      },
+      {
+        "text": "それから中を"
+      }
+    ],
+    "answerIndex": 1,
+    "starPosition": 1,
+    "correctOrder": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "translation": "Pertama buka tutupnya, lalu bagian dalamnya dicuci dengan air.",
+    "explanation": "まず menandai langkah pertama, lalu とって menyambung ke それから yang menandai langkah berikutnya. Karena ふたを harus langsung dipasangkan dengan とって, potongan itu pas di bintang setelah まずふたを.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "水で洗います ada di posisi keempat, sedangkan ★ ada di posisi pertama yang diisi まずふたを."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "とって ada di posisi kedua, sedangkan ★ ada di posisi pertama yang diisi まずふたを."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "それから中を ada di posisi ketiga, sedangkan ★ ada di posisi pertama yang diisi まずふたを."
+      }
+    ],
+    "evidence": "Bentuk yang benar adalah まずふたをとって、それから中を水で洗います. まず menandai langkah pertama, とって menyambung ke langkah berikutnya, dan それから memulai langkah kedua.",
+    "tags": [
+      "susun-kalimat",
+      "mazu-sorekara",
+      "lingkungan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n4-seor-202",
+    "exam": "n4",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 342,
+    "prompt": "＿＿ ＿＿ ★ ＿＿。",
+    "choices": [
+      {
+        "text": "帰りが遅くなりました"
+      },
+      {
+        "text": "時間がかかったので"
+      },
+      {
+        "text": "作るのに"
+      },
+      {
+        "text": "会議の資料を"
+      }
+    ],
+    "answerIndex": 1,
+    "starPosition": 3,
+    "correctOrder": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "translation": "Karena membuat materi rapat memakan waktu, saya jadi pulang terlambat.",
+    "explanation": "ので menghubungkan sebab ke akibat, jadi 時間がかかったので harus berada sebelum akibat 帰りが遅くなりました. Potongan itu pas di bintang karena sudah lengkap sebagai klausa sebab dan langsung diikuti hasilnya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "帰りが遅くなりました ada di posisi keempat, sedangkan ★ ada di posisi ketiga yang diisi 時間がかかったので."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "作るのに ada di posisi kedua, sedangkan ★ ada di posisi ketiga yang diisi 時間がかかったので."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "会議の資料を ada di posisi pertama, sedangkan ★ ada di posisi ketiga yang diisi 時間がかかったので."
+      }
+    ],
+    "evidence": "Bentuk yang benar adalah 会議の資料を作るのに時間がかかったので、帰りが遅くなりました. 作るのに menghubungkan 会議の資料を dengan 時間がかかった, lalu ので menghubungkannya dengan akibat 帰りが遅くなりました.",
+    "tags": [
+      "susun-kalimat",
+      "kantor",
+      "pekerjaan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n4-seor-203",
+    "exam": "n4",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 343,
+    "prompt": "＿＿ ＿＿ ★ ＿＿。",
+    "choices": [
+      {
+        "text": "作ってくれた"
+      },
+      {
+        "text": "とてもおいしかったです"
+      },
+      {
+        "text": "母が"
+      },
+      {
+        "text": "料理は"
+      }
+    ],
+    "answerIndex": 3,
+    "starPosition": 3,
+    "correctOrder": [
+      2,
+      0,
+      3,
+      1
+    ],
+    "translation": "Masakan yang dibuat ibu saya sangat enak.",
+    "explanation": "Kata benda yang diterangkan klausa 母が作ってくれた harus muncul setelah klausa itu, lalu は menandai topiknya. Karena itu 料理は pas di bintang, tepat sebelum predikat とてもおいしかったです.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "作ってくれた ada di posisi kedua, sedangkan ★ ada di posisi ketiga yang diisi 料理は."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "とてもおいしかったです ada di posisi keempat, sedangkan ★ ada di posisi ketiga yang diisi 料理は."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "母が ada di posisi pertama, sedangkan ★ ada di posisi ketiga yang diisi 料理は."
+      }
+    ],
+    "evidence": "Bentuk yang benar adalah 母が作ってくれた料理は、とてもおいしかったです. 母が作ってくれた menerangkan 料理は, lalu とてもおいしかったです menjadi predikatnya.",
+    "tags": [
+      "susun-kalimat",
+      "keluarga",
+      "masakan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  }
+]

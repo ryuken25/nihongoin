@@ -1,0 +1,996 @@
+[
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-rein-201",
+    "exam": "n2",
+    "title": "みどり市 環境月間イベント",
+    "text": "六月は環境月間です。市では、家庭でもできる取り組みを紹介するイベントを開きます。参加は無料ですが、材料費が必要な催しもあります。各会場とも、開始十分前までに受付を済ませてください。定員になり次第締め切ります。申し込みが必要な催しは、五月二十五日までに電話か市のホームページから申し込んでください。当日は、公共交通機関か自転車でお越しください。駐車場はありません。雨の場合は中止する催しがあります。前日の夕方に市のホームページでお知らせします。\n①　川そうじと生き物調べ\n土曜日九時から十一時半。集合はみどり公園。軍手と長靴は用意します。汚れてもよい服で来てください。小学生は保護者と一緒に参加してください。申し込みは不要です。\n②　古着の交換会\n日曜日十時から十五時。市民会館。きれいな状態の服を五枚まで持ってきてください。持ち込んだ枚数と同じだけ、他の人の服を持って帰れます。子供服は対象外です。申し込みは不要です。\n③　家庭の省エネ相談\n土曜日十三時から十六時。市役所一階。電気代の明細を持参してください。専門の相談員が一人二十分まで対応します。無料で、予約も必要ありません。相談だけで、機器の販売は行いません。\n④　苗木を植えよう\n日曜日九時半から十二時。みどり山のふもと。一人二本まで植えられます。道具と苗木は市が用意しますが、数に限りがあります。軍手と飲み物を持ってきてください。小学生以上なら参加できますが、小学生は保護者と一緒に来てください。五月二十五日までに申し込みが必要です。\n⑤　自転車でエコ通勤\n土曜日十四時から十六時。市役所駐車場。自分の自転車を持参してください。点検の仕方と安全な走り方を学びます。初心者も参加できます。ヘルメットは無料で借りられます。申し込みは不要です。\n⑥　使わなくなった食用油の回収\n日曜日十時から十三時。みどり市民センター。家庭で使った油を、ペットボトルに入れて持ってきてください。一人二本までです。店で買った油は回収できません。無料です。\n問い合わせみどり市環境課電話 012-345-6789（平日八時半から十七時）",
+    "translation": "Pusat Kota Midori, acara Bulan Lingkungan. Juni adalah Bulan Lingkungan. Kota membuka acara yang memperkenalkan upaya yang bisa dilakukan di rumah. Peserta gratis, tetapi ada kegiatan yang memerlukan biaya bahan. Untuk semua tempat, selesaikan pendaftaran paling lambat sepuluh menit sebelum mulai. Kuota ditutup begitu penuh. Kegiatan yang memerlukan pendaftaran harus didaftarkan paling lambat 25 Mei melalui telepon atau situs kota. Pada hari acara, datanglah dengan transportasi umum atau sepeda. Tidak ada tempat parkir. Ada kegiatan yang dibatalkan jika hujan. Pemberitahuan akan disampaikan di situs kota pada sore hari sebelumnya.\n1. Membersihkan sungai dan mengamati makhluk hidup. Sabtu pukul 9.00 sampai 11.30. Titik kumpul Taman Midori. Sarung tangan dan sepatu bot disediakan. Datang dengan pakaian yang boleh kotor. Anak SD ikut bersama wali. Tidak perlu mendaftar.\n2. Tukar-menukar pakaian bekas. Minggu pukul 10.00 sampai 15.00. Balai Warga. Bawa pakaian yang masih bagus paling banyak lima lembar. Anda boleh membawa pulang pakaian orang lain sebanyak jumlah yang dibawa. Pakaian anak tidak termasuk. Tidak perlu mendaftar.\n3. Konsultasi hemat energi rumah. Sabtu pukul 13.00 sampai 16.00. Balai Kota lantai satu. Bawa rincian tagihan listrik. Konsultan ahli melayani paling lama dua puluh menit per orang. Gratis dan tidak perlu reservasi. Hanya konsultasi, tidak ada penjualan peralatan.\n4. Menanam bibit pohon. Minggu pukul 9.30 sampai 12.00. Kaki Gunung Midori. Satu orang bisa menanam paling banyak dua batang. Alat dan bibit disediakan kota, tetapi jumlahnya terbatas. Bawa sarung tangan dan minuman. Anak SD ke atas boleh ikut, tetapi anak SD harus datang bersama wali. Wajib mendaftar paling lambat 25 Mei.\n5. Bersepeda untuk perjalanan ramah lingkungan. Sabtu pukul 14.00 sampai 16.00. Parkir Balai Kota. Bawa sepeda sendiri. Belajar cara memeriksa sepeda dan cara bersepeda yang aman. Pemula juga boleh ikut. Helm bisa dipinjam gratis. Tidak perlu mendaftar.\n6. Pengumpulan minyak goreng bekas. Minggu pukul 10.00 sampai 13.00. Pusat Warga Midori. Bawa minyak yang dipakai di rumah dalam botol plastik. Paling banyak dua botol per orang. Minyak yang dibeli di toko tidak dapat diterima. Gratis.\nPertanyaan: Dinas Lingkungan Hidup Kota Midori, telepon 012-345-6789, hari kerja pukul 8.30 sampai 17.00.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n2-rein-201",
+    "exam": "n2",
+    "type": "reading_information",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 331,
+    "prompt": "日曜日に小学生の子どもと一緒に参加でき、道具を市が用意してくれる催しを探しています。また、前もって申し込みが必要なものを希望しています。どの催しが合っていますか。",
+    "choices": [
+      {
+        "text": "古着の交換会"
+      },
+      {
+        "text": "自転車でエコ通勤"
+      },
+      {
+        "text": "川そうじと生き物調べ"
+      },
+      {
+        "text": "苗木を植えよう"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Saya mencari kegiatan yang bisa diikuti bersama anak SD pada hari Minggu dan peralatannya disediakan oleh kota. Saya juga menginginkan kegiatan yang perlu mendaftar lebih dulu. Kegiatan mana yang cocok?",
+    "explanation": "Cocokkan hari, syarat peserta, dan cara daftar. 苗木を植えよう berlangsung hari Minggu, anak SD boleh ikut bersama wali, alat dan bibit disediakan kota, serta wajib mendaftar paling lambat 25 Mei.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "古着の交換会 adalah tukar-menukar pakaian bekas yang masih layak pakai. Kegiatan ini memang hari Minggu, tetapi tidak perlu mendaftar dan tidak menyediakan alat kegiatan, jadi dua syarat yang dicari tidak terpenuhi."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "自転車でエコ通勤 adalah kegiatan belajar memeriksa sepeda dan bersepeda dengan aman. Helm bisa dipinjam gratis, tetapi kegiatan ini hari Sabtu dan tidak perlu mendaftar, sehingga tidak cocok."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "川そうじと生き物調べ adalah kegiatan membersihkan sungai dan mengamati makhluk hidup. Kegiatan ini diadakan Sabtu, sarung tangan dan sepatu bot disediakan, serta tidak perlu mendaftar, jadi hari dan syarat pendaftarannya tidak cocok."
+      }
+    ],
+    "evidence": "④ memenuhi 日曜日, 小学生は保護者と一緒に来てください, 道具と苗木は市が用意します, dan 五月二十五日までに申し込みが必要です.",
+    "tags": [
+      "pencarian-informasi",
+      "kegiatan-lingkungan",
+      "syarat-daftar"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n2-stim-rein-201"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-rein-202",
+    "exam": "n2",
+    "title": "春の引っ越し相談会",
+    "text": "春の引っ越し相談会\n来月、市役所の一階ホールで、引っ越しに関する相談会を開きます。予約は不要ですが、混み合う場合があります。各コーナーとも、開始十五分前までに受付を済ませてください。資料は無料で配りますが、数に限りがあります。相談は日本語で行います。通訳が必要な人は、一週間前までに市民課へ連絡してください。\n①　住所変更の手続き\n四月十二日（土）十時から十二時。転入・転出の届け出、国民健康保険、児童手当の手続きについて案内します。必要な物は身分証明書と印鑑です。家族が代わりに話を聞くことはできますが、手続きができるのは本人か同じ世帯の人だけです。代理人が手続きをする場合は、本人の委任状が必要です。\n②　不用品の回収とリサイクル\n四月十二日（土）十三時から十五時。家具や家電の処分方法、無料で引き取れるものの案内をします。大型のものは写真を持ってきてください。当日の回収は行いません。回収の申し込みは一週間前までです。まだ使える物を譲りたい人は、登録の方法も聞けます。\n③　賃貸の契約と退去\n四月十三日（日）十時から十二時。部屋を借りるとき、引っ越すときの注意点を説明します。退去時の費用や敷金の返却、大家さんとのトラブルについても相談できます。契約書や写真を事前に準備する必要はありません。予約が必要なのは、個別にゆっくり相談したい人だけです。説明会は予約なしで参加できます。\n④　引っ越しの費用と業者選び\n四月十三日（日）十三時から十五時。引っ越し業者の選び方、料金の見積もりで気をつける点を説明します。見積もりは無料ですが、実際の依頼は各自でしてください。三月末や週末は料金が上がりやすいので、早めに相談するのがおすすめです。学生や一人暮らしの人は、資料を多めに用意しています。\n問い合わせは、市役所市民課（電話 〇三・一二三四・五六七八）へ。平日の九時から十七時まで受け付けています。",
+    "translation": "Konsultasi pindah rumah musim semi\nBulan depan, di aula lantai satu balai kota, akan diadakan konsultasi tentang pindah rumah. Tidak perlu reservasi, tetapi bisa ramai. Untuk semua sudut, selesaikan pendaftaran paling lambat lima belas menit sebelum mulai. Materi dibagikan gratis, tetapi jumlahnya terbatas. Konsultasi dilakukan dalam bahasa Jepang. Yang membutuhkan penerjemah, hubungi bagian kependudukan paling lambat seminggu sebelumnya.\n1. Prosedur perubahan alamat\nSabtu, 12 April, pukul 10.00 sampai 12.00. Kami menjelaskan laporan pindah masuk dan pindah keluar, asuransi kesehatan nasional, serta tunjangan anak. Yang diperlukan adalah kartu identitas dan stempel. Anggota keluarga boleh mendengarkan sebagai pengganti, tetapi prosedur hanya dapat dilakukan oleh orang itu sendiri atau orang dalam rumah tangga yang sama. Jika wakil yang mengurus prosedur, diperlukan surat kuasa dari yang bersangkutan.\n2. Pengambilan barang bekas dan daur ulang\nSabtu, 12 April, pukul 13.00 sampai 15.00. Kami memberikan informasi cara membuang furnitur dan peralatan listrik serta barang yang bisa diambil gratis. Untuk barang besar, bawa foto. Tidak ada pengambilan barang pada hari kegiatan. Pendaftaran pengambilan barang paling lambat seminggu sebelumnya. Orang yang ingin memberikan barang yang masih bisa dipakai juga bisa menanyakan cara mendaftar.\n3. Kontrak sewa dan keluar dari tempat tinggal\nMinggu, 13 April, pukul 10.00 sampai 12.00. Kami menjelaskan hal yang perlu diperhatikan saat menyewa kamar dan saat pindah. Biaya saat keluar, pengembalian uang jaminan, dan masalah dengan pemilik juga bisa dikonsultasikan. Surat kontrak atau foto tidak perlu disiapkan sebelumnya. Reservasi hanya diperlukan bagi yang ingin konsultasi pribadi dengan tenang. Penjelasan bisa diikuti tanpa reservasi.\n4. Biaya pindah rumah dan memilih perusahaan\nMinggu, 13 April, pukul 13.00 sampai 15.00. Kami menjelaskan cara memilih perusahaan pindahan dan hal yang perlu diperhatikan dalam perkiraan biaya. Perkiraan biaya gratis, tetapi permintaan sebenarnya dilakukan masing-masing. Karena akhir Maret dan akhir pekan cenderung lebih mahal, disarankan berkonsultasi lebih awal. Untuk pelajar dan orang yang tinggal sendiri, kami menyiapkan materi lebih banyak.\nPertanyaan dapat disampaikan ke bagian kependudukan balai kota, telepon 03-1234-5678. Layanan dibuka pada hari kerja pukul 9.00 sampai 17.00.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n2-rein-202",
+    "exam": "n2",
+    "type": "reading_information",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 332,
+    "prompt": "日曜日の午前中しか時間がなく、アパートを出るときにかかるお金について知りたいと思っています。予約はせずに説明を聞きたいのですが、どのコーナーに行けばいいですか。",
+    "choices": [
+      {
+        "text": "引っ越しの費用と業者選び"
+      },
+      {
+        "text": "不用品の回収とリサイクル"
+      },
+      {
+        "text": "賃貸の契約と退去"
+      },
+      {
+        "text": "住所変更の手続き"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Saya hanya punya waktu pada Minggu pagi dan ingin tahu tentang biaya yang muncul saat keluar dari apartemen. Saya ingin mendengarkan penjelasan tanpa reservasi. Sudut mana yang harus saya datangi?",
+    "explanation": "Cocokkan dulu hari, waktu, dan isi yang dicari. 賃貸の契約と退去 diadakan Minggu pukul 10.00 sampai 12.00, membahas biaya saat keluar dan pengembalian uang jaminan, serta penjelasannya bisa diikuti tanpa reservasi. Reservasi hanya diperlukan untuk konsultasi pribadi.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "引っ越しの費用と業者選び memang membahas biaya, tetapi itu biaya jasa pindahan dan cara memilih perusahaan; kegiatannya Minggu siang pukul 13.00 sampai 15.00, jadi tidak cocok dengan waktu Minggu pagi."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "不用品の回収とリサイクル adalah sudut pembuangan barang bekas dan daur ulang; kegiatannya Sabtu siang, tidak ada pengambilan barang pada hari itu, dan isinya bukan biaya saat keluar apartemen."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "住所変更の手続き adalah sudut prosedur perubahan alamat seperti laporan pindah dan asuransi kesehatan nasional; kegiatannya Sabtu pagi, bukan Minggu, dan tidak membahas biaya keluar apartemen."
+      }
+    ],
+    "evidence": "③ 賃貸の契約と退去 memenuhi 日曜日の十時から十二時, 退去時の費用や敷金の返却, dan 説明会は予約なしで参加できます.",
+    "tags": [
+      "pencarian-informasi",
+      "pindah-rumah",
+      "syarat-waktu"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n2-stim-rein-202"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-rein-203",
+    "exam": "n2",
+    "title": "来月の社内研修と交流会について",
+    "text": "東西商事総務部からのお知らせ\n来月の社内研修と交流会について\n\n業務時間中に参加できる研修は、所属する部の担当者が受付で名札を配ります。開始十分前までに会議室へ入ってください。参加費は研修によって異なり、当日、受付で現金で払います。定員を超えた場合は、先に申し込んだ人を優先します。研修の開始時刻に遅れる場合は、必ず担当者に連絡してください。申し込んだ研修を休むときは、前日までに総務部まで連絡してください。参加費のおつりは用意していません。名札は研修が終わったら返してください。\n\n①　新しい経費システムの使い方\n火曜日十五時から十六時第三会議室\n対象は経理部と営業部。参加費は無料、申し込み不要。ノートパソコンを持参してください。\n\n②　電話応対の基本\n木曜日十時から十一時第二会議室\n対象は入社三年目までの社員。参加費五百円、前日までに総務部へ申し込み。資料は当日配ります。\n\n③　他部署とのランチ交流会\n金曜日十二時十分から十三時第一会議室\n部署を問わず参加できます。参加費千円、当日払い。申し込みは前日の昼まで。昼食は各自で用意してください。\n\n④　仕事帰りの交流パーティー\n金曜日十八時から十九時半本社一階ラウンジ\n部署を問わず、参加費二千五百円。前日までにメールで申し込み。飲み物と軽食が出ます。\n\n⑤　安全衛生の確認会\n水曜日十七時から十七時半第二会議室\n全社員が対象。参加費無料、申し込み不要。出席は任意ですが、参加した人は受付で名前を書いてください。\n\n⑥　若手社員の相談会\n月曜日十七時半から十八時半第四会議室\n入社五年目までの社員が対象。参加費無料、予約不要。先輩社員が仕事の悩みに答えます。\n\n質問は総務部の田中まで、内線二三四で受け付けます。",
+    "translation": "Pengumuman dari Bagian Umum Perusahaan Timur-Barat. Tentang pelatihan dan pertemuan bulan depan.\n\nUntuk pelatihan yang dapat diikuti pada jam kerja, petugas dari divisi terkait akan membagikan kartu nama di meja penerimaan. Silakan masuk ke ruang rapat paling lambat sepuluh menit sebelum mulai. Biaya berbeda menurut pelatihan dan dibayar tunai pada hari kegiatan di meja penerimaan. Jika jumlah melebihi kuota, yang mendaftar lebih dulu diprioritaskan. Jika akan terlambat datang, pastikan menghubungi penanggung jawab. Jika membatalkan pelatihan yang sudah didaftarkan, hubungi Bagian Umum paling lambat sehari sebelumnya. Uang kembalian biaya tidak disediakan. Kembalikan kartu nama setelah pelatihan selesai.\n\n1. Cara memakai sistem biaya baru. Selasa pukul 15.00 sampai 16.00, Ruang Rapat Ketiga. Sasaran Bagian Akuntansi dan Bagian Penjualan. Gratis, tanpa pendaftaran. Bawa laptop.\n\n2. Dasar melayani telepon. Kamis pukul 10.00 sampai 11.00, Ruang Rapat Kedua. Sasaran karyawan sampai tahun ketiga. Biaya 500 yen, daftar ke Bagian Umum paling lambat sehari sebelumnya. Materi dibagikan pada hari kegiatan.\n\n3. Pertemuan makan siang lintas divisi. Jumat pukul 12.10 sampai 13.00, Ruang Rapat Pertama. Semua divisi boleh ikut. Biaya 1.000 yen, dibayar hari itu. Pendaftaran paling lambat siang sebelumnya. Makan siang disiapkan sendiri.\n\n4. Pesta pertemuan setelah pulang kerja. Jumat pukul 18.00 sampai 19.30, Lounge lantai satu kantor pusat. Semua divisi, biaya 2.500 yen. Daftar lewat email paling lambat sehari sebelumnya. Minuman dan makanan ringan disediakan.\n\n5. Pemeriksaan keselamatan dan kesehatan. Rabu pukul 17.00 sampai 17.30, Ruang Rapat Kedua. Sasaran semua karyawan. Gratis, tanpa pendaftaran. Kehadiran bebas, tetapi yang hadir menulis nama di meja penerimaan.\n\n6. Konsultasi karyawan muda. Senin pukul 17.30 sampai 18.30, Ruang Rapat Keempat. Sasaran karyawan sampai tahun kelima. Gratis, tanpa reservasi. Karyawan senior menjawab masalah pekerjaan.\n\nPertanyaan diterima di Bagian Umum, kepada Tanaka, nomor ekstensi 234.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n2-rein-203",
+    "exam": "n2",
+    "type": "reading_information",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 333,
+    "prompt": "私は営業部で働いています。仕事の時間中に行われて、費用がかからず、前もって申し込む必要がないものに参加したいと思っています。毎日ノートパソコンを会社に持って行っています。どの活動が合っていますか。",
+    "choices": [
+      {
+        "text": "電話応対の基本"
+      },
+      {
+        "text": "新しい経費システムの使い方"
+      },
+      {
+        "text": "若手社員の相談会"
+      },
+      {
+        "text": "安全衛生の確認会"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Saya bekerja di bagian penjualan. Saya ingin ikut kegiatan yang diadakan pada jam kerja, tidak dipungut biaya, dan tidak perlu mendaftar lebih dulu. Saya juga membawa laptop ke kantor setiap hari. Kegiatan mana yang cocok?",
+    "explanation": "Petunjuk pertama adalah kegiatan pada jam kerja, gratis, dan tanpa pendaftaran. 新しい経費システムの使い方 berlangsung Selasa pukul 15.00 sampai 16.00, sasarannya termasuk 営業部, biayanya gratis, tanpa pendaftaran, dan peserta diminta membawa laptop, jadi cocok.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "電話応対の基本 adalah pelatihan dasar melayani telepon; kegiatannya Kamis pukul 10.00 sampai 11.00, tetapi biayanya 500 yen, harus mendaftar ke Bagian Umum sehari sebelumnya, dan sasarannya karyawan sampai tahun ketiga, jadi tidak memenuhi syarat gratis dan tanpa pendaftaran."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "若手社員の相談会 adalah konsultasi untuk karyawan muda; gratis dan tanpa reservasi, tetapi berlangsung Senin pukul 17.30 sampai 18.30 dan sasarannya karyawan sampai tahun kelima, sehingga tidak cocok dengan kegiatan pada jam kerja dan bukan kegiatan yang memakai laptop."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "安全衛生の確認会 adalah pemeriksaan keselamatan dan kesehatan; memang gratis dan tanpa pendaftaran, tetapi diadakan Rabu pukul 17.00 sampai 17.30, tidak meminta peserta membawa laptop, dan isinya bukan kegiatan yang memakai laptop."
+      }
+    ],
+    "evidence": "① memenuhi 対象は経理部と営業部, 参加費は無料, 申し込み不要, ノートパソコンを持参してください, dan 火曜日 十五時から十六時.",
+    "tags": [
+      "pengumuman-kantor",
+      "pencarian-informasi",
+      "kegiatan-gratis"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n2-stim-rein-203"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-rein-204",
+    "exam": "n2",
+    "title": "ことばと文化の秋まつり",
+    "text": "みどり国際交流センターことばと文化の秋まつり\n各プログラムは、開始十分前までに二階の受付を済ませてください。参加費は当日、受付でお支払いください。定員を超えた場合は、先に申し込んだ人を優先します。申し込みが必要なプログラムは、電話か窓口で、前日の午後五時まで受け付けます。材料を使うプログラムでは、材料費が参加費に含まれています。\n①　やさしい日本語で話そう\n土曜日十時から十一時半。参加費は五百円。定員は二十人。申し込みは不要です。日本語を勉強している人と、日本語を母語とする人が、ゆっくりした日本語で話します。初級の人も参加できます。\n②　書道で自分の名前を書く\n日曜日十三時から十五時。参加費は千二百円で、筆と紙は用意します。定員は十二人。三日前までに申し込みが必要です。漢字で自分の名前を書けるように練習します。外国にルーツのある人を対象にしています。\n③　落語を聞く会\n土曜日十四時から十五時半。参加費は無料。定員は四十人。申し込みは不要です。落語家が、昔話をもとにした話を二つ演じます。日本語の聞き取りに自信がない人には、やさしい日本語の資料を配ります。\n④　方言で語る会\n日曜日十時から十二時。参加費は八百円。定員は十五人。前日までに申し込んでください。各地の方言で短い話をします。自分の地域の言葉を紹介したい人も発表できます。\n⑤　茶道入門\n土曜日十時から十二時。参加費は千五百円。定員は十人。前日までに申し込んでください。和室でお茶を立てます。歩きやすい服で来てください。靴下を履いてきてください。\n⑥　世界の絵本を読む\n日曜日十四時から十五時。参加費は無料。定員は二十五人。申し込みは不要です。英語、中国語、ポルトガル語の絵本を、それぞれの言葉で読みます。読み終わった後、日本語で内容を説明します。子どもと一緒に参加できます。\n中止の場合は、前日の夕方五時までに電話で連絡します。車で来る人は、駐車場が少ないので、電車かバスで来てください。",
+    "translation": "Pusat Pertukaran Internasional Midori, Festival Musim Gugur Bahasa dan Budaya. Untuk setiap program, selesaikan pendaftaran di meja layanan lantai dua paling lambat sepuluh menit sebelum dimulai. Biaya partisipasi dibayar pada hari kegiatan di meja layanan. Jika jumlah pendaftar melebihi kuota, orang yang mendaftar lebih dulu diprioritaskan. Program yang memerlukan pendaftaran dilayani melalui telepon atau loket paling lambat pukul lima sore sehari sebelumnya. Pada program yang menggunakan bahan, biaya bahan sudah termasuk dalam biaya partisipasi.\n1. Mari berbicara dalam bahasa Jepang yang mudah. Sabtu pukul 10.00 sampai 11.30. Biaya 500 yen. Kuota dua puluh orang. Tidak perlu mendaftar. Orang yang sedang belajar bahasa Jepang dan penutur asli bahasa Jepang berbicara dengan bahasa Jepang yang lambat. Pemula juga dapat ikut.\n2. Menulis nama sendiri dengan kaligrafi. Minggu pukul 13.00 sampai 15.00. Biaya 1.200 yen dan kuas serta kertas disediakan. Kuota dua belas orang. Pendaftaran diperlukan paling lambat tiga hari sebelumnya. Berlatih agar dapat menulis nama sendiri dengan kanji. Ditujukan bagi orang yang berakar dari luar Jepang.\n3. Pertemuan mendengarkan rakugo. Sabtu pukul 14.00 sampai 15.30. Gratis. Kuota empat puluh orang. Tidak perlu mendaftar. Seorang pelaku rakugo membawakan dua cerita berdasarkan cerita rakyat. Bagi orang yang kurang percaya diri dalam menyimak bahasa Jepang, dibagikan materi bahasa Jepang yang mudah.\n4. Pertemuan berbicara dalam dialek. Minggu pukul 10.00 sampai 12.00. Biaya 800 yen. Kuota lima belas orang. Daftar paling lambat sehari sebelumnya. Membawakan cerita pendek dalam dialek berbagai daerah. Orang yang ingin memperkenalkan bahasa daerahnya juga dapat tampil.\n5. Pengantar upacara minum teh. Sabtu pukul 10.00 sampai 12.00. Biaya 1.500 yen. Kuota sepuluh orang. Daftar paling lambat sehari sebelumnya. Menyiapkan teh di ruang bergaya Jepang. Datang dengan pakaian yang nyaman untuk berjalan. Kenakan kaus kaki.\n6. Membaca buku gambar dari seluruh dunia. Minggu pukul 14.00 sampai 15.00. Gratis. Kuota dua puluh lima orang. Tidak perlu mendaftar. Buku gambar berbahasa Inggris, China, dan Portugis dibaca dalam bahasa masing-masing. Setelah selesai membaca, isinya dijelaskan dalam bahasa Jepang. Anak dapat ikut bersama.\nJika dibatalkan, pemberitahuan disampaikan melalui telepon paling lambat pukul lima sore sehari sebelumnya. Bagi yang datang dengan mobil, karena tempat parkir sedikit, datanglah dengan kereta atau bus.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n2-rein-204",
+    "exam": "n2",
+    "type": "reading_information",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 334,
+    "prompt": "日曜日の午後に子どもを連れて行きたいと思っています。申し込みをせずに参加でき、費用がかからず、日本語で内容の説明も聞けるプログラムはどれですか。",
+    "choices": [
+      {
+        "text": "書道で自分の名前を書く"
+      },
+      {
+        "text": "世界の絵本を読む"
+      },
+      {
+        "text": "方言で語る会"
+      },
+      {
+        "text": "落語を聞く会"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Saya ingin pergi bersama anak pada Minggu siang. Program mana yang bisa diikuti tanpa mendaftar, tidak memerlukan biaya, dan penjelasan isinya juga bisa didengar dalam bahasa Jepang?",
+    "explanation": "Syarat utamanya adalah hari Minggu siang, bisa membawa anak, tanpa pendaftaran, gratis, dan ada penjelasan dalam bahasa Jepang. 世界の絵本を読む memenuhi semuanya, yaitu Minggu pukul 14.00 sampai 15.00, gratis, tanpa pendaftaran, anak boleh ikut, dan setelah pembacaan isinya dijelaskan dalam bahasa Jepang.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "書道で自分の名前を書く berarti berlatih menulis nama sendiri dengan kaligrafi; diadakan Minggu pukul 13.00, tetapi biayanya 1.200 yen, harus mendaftar tiga hari sebelumnya, dan ditujukan untuk orang yang berakar dari luar Jepang."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "方言で語る会 berarti pertemuan berbicara dalam dialek; diadakan Minggu, tetapi pagi pukul 10.00, biayanya 800 yen, dan harus mendaftar sehari sebelumnya."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "落語を聞く会 berarti pertemuan mendengarkan rakugo; memang gratis, tanpa pendaftaran, dan tersedia materi bahasa Jepang yang mudah, tetapi diadakan Sabtu pukul 14.00, bukan Minggu, serta tidak menyebut anak bisa ikut."
+      }
+    ],
+    "evidence": "⑥ 世界の絵本を読む memuat 日曜日の十四時から十五時, 参加費は無料, 申し込みは不要, 日本語で内容を説明します, dan 子どもと一緒に参加できます.",
+    "tags": [
+      "pencarian-informasi",
+      "bahasa-dan-budaya",
+      "syarat-peserta"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n2-stim-rein-204"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-rein-205",
+    "exam": "n2",
+    "title": "さくら内科クリニック　みどり薬局　ご案内",
+    "text": "さくら内科クリニックみどり薬局ご案内\n\nさくら内科クリニックは、駅の北口から歩いて三分、みどり薬局は同じビルの一階にあります。クリニックの診察は、月曜日から金曜日は九時から十二時、十五時から十八時まで、土曜日は九時から十三時までです。日曜日と祝日は休みです。水曜日の午後は、予防接種と健康診断だけを受け付けています。診察を希望する方は、保険証を持って受付に出してください。\n\n風邪や腹痛などの急な診察は、予約がなくても受け付けますが、待ち時間が長くなることがあります。インターネットで予約すると、受付で名前を言うだけで済み、待たずに診てもらえます。電話でも予約できますが、朝は込み合うため、インターネットのほうが確実です。予約は診察の三十分前まで変更できます。\n\nみどり薬局は、平日は九時から十九時まで、土曜日は九時から十四時まで開いています。日曜日と祝日は休みです。クリニックで出した処方箋だけでなく、ほかの病院の処方箋も受け付けます。処方箋の有効期限は四日ですから、早めに持ってきてください。\n\n薬局では、ジェネリック医薬品を選ぶことができます。説明を聞いてから決めたい方は、受付で「説明を受けたい」と伝えてください。薬は一週間分までなら、その日のうちに用意できますが、それより多い場合は二日ほどかかります。遠くに住んでいる方には、一か月に一度、送料無料でお届けします。ただし、冷蔵庫に入れる薬はお届けできません。\n\nまた、薬局では血圧の測定を無料で行っています。待っている間にお使いください。お薬の袋は有料で、一枚五円です。電話での相談は、平日の十時から十七時まで受け付けています。土曜日は相談の担当者がいないため、お答えできません。",
+    "translation": "Klinik Sakura dan Apotek Midori, pemberitahuan. Klinik Sakura berjarak tiga menit jalan kaki dari pintu utara stasiun, dan Apotek Midori berada di lantai satu gedung yang sama. Jam praktik klinik adalah Senin sampai Jumat pukul 9.00 sampai 12.00 dan 15.00 sampai 18.00, sedangkan Sabtu pukul 9.00 sampai 13.00. Hari Minggu dan hari libur tutup. Pada Rabu sore hanya menerima vaksinasi dan pemeriksaan kesehatan. Yang ingin berobat, silakan menyerahkan kartu asuransi di meja pendaftaran.\n\nPemeriksaan mendadak seperti demam atau sakit perut dapat diterima tanpa reservasi, tetapi waktu tunggu bisa menjadi panjang. Jika reservasi lewat internet, cukup menyebut nama di meja pendaftaran dan bisa diperiksa tanpa menunggu. Reservasi juga bisa lewat telepon, tetapi pagi hari ramai sehingga internet lebih pasti. Reservasi dapat diubah paling lambat tiga puluh menit sebelum pemeriksaan.\n\nApotek Midori buka pada hari kerja pukul 9.00 sampai 19.00 dan Sabtu pukul 9.00 sampai 14.00. Minggu dan hari libur tutup. Apotek menerima resep dari klinik maupun dari rumah sakit lain. Masa berlaku resep empat hari, jadi segeralah membawanya.\n\nDi apotek, Anda dapat memilih obat generik. Yang ingin mendengar penjelasan sebelum memutuskan, sampaikan ingin penjelasan di meja pendaftaran. Obat sampai satu minggu dapat disiapkan pada hari yang sama, tetapi jika lebih dari itu perlu sekitar dua hari. Bagi yang tinggal jauh, pengiriman gratis sekali sebulan. Namun obat yang disimpan di lemari pendingin tidak dapat dikirim.\n\nSelain itu, apotek menyediakan pengukuran tekanan darah gratis. Silakan gunakan sambil menunggu. Kantong obat berbayar, lima yen per lembar. Konsultasi lewat telepon dilayani pada hari kerja pukul 10.00 sampai 17.00. Pada Sabtu tidak ada petugas konsultasi, sehingga tidak dapat menjawab.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n2-rein-205",
+    "exam": "n2",
+    "type": "reading_information",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 335,
+    "prompt": "平日は十九時まで仕事があって薬局に行けません。別の病院でもらった処方箋を持っていて、薬は二週間分必要です。薬局から遠くに住んでいるので、できれば届けてもらいたいと思っています。この場合、正しいものはどれですか。",
+    "choices": [
+      {
+        "text": "二週間分の薬は、その日のうちに用意してもらえる。"
+      },
+      {
+        "text": "日曜日でも薬局で薬を受け取れる。"
+      },
+      {
+        "text": "遠くに住んでいても、冷蔵庫に入れる薬でなければ送料無料で届けてもらえる。"
+      },
+      {
+        "text": "処方箋は四日を過ぎても受け付けてもらえる。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Pada hari kerja saya bekerja sampai pukul 19.00 sehingga tidak bisa pergi ke apotek. Saya membawa resep dari rumah sakit lain dan memerlukan obat untuk dua minggu. Saya tinggal jauh dari apotek, jadi kalau bisa ingin dikirim. Dalam hal ini, pernyataan mana yang benar?",
+    "explanation": "Cocokkan dulu syarat yang disebut dalam pertanyaan. Hari Minggu apotek tutup, obat dua minggu lebih dari satu minggu sehingga perlu sekitar dua hari, dan resep hanya berlaku empat hari. Untuk yang tinggal jauh, apotek mengirim gratis sekali sebulan asalkan obatnya tidak perlu disimpan di lemari pendingin.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "二週間分の薬は、その日のうちに用意してもらえる berarti obat dua minggu bisa disiapkan pada hari yang sama; teks menyebut hanya sampai satu minggu yang bisa selesai hari itu, lebih dari itu perlu sekitar dua hari."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "日曜日でも薬局で薬を受け取れる berarti obat bisa diambil di apotek meski hari Minggu; padahal teks menyebut apotek tutup pada hari Minggu dan hari libur."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "処方箋は四日を過ぎても受け付けてもらえる berarti resep masih diterima walau lewat empat hari; teks menyebut masa berlaku resep empat hari sehingga harus dibawa lebih cepat."
+      }
+    ],
+    "evidence": "Teks menyebut 「遠くに住んでいる方には、一か月に一度、送料無料でお届けします。ただし、冷蔵庫に入れる薬はお届けできません」, obat 「一週間分までなら、その日のうちに…それより多い場合は二日ほど」, resep 「有効期限は四日」, dan apotek 「日曜日と祝日は休み」.",
+    "tags": [
+      "pencarian-informasi",
+      "apotek",
+      "syarat-layanan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n2-stim-rein-205"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-resh-201",
+    "exam": "n2",
+    "title": "台風接近に備えて",
+    "text": "市では、強い台風が近づいたとき、川の近くに住む人には早めに避難所へ移るよう呼びかけています。ただし、雨や風が急に強くなってから外に出るのは危険です。避難を始める前に、テレビや市のホームページで、道路が通れるかどうかを確かめてください。また、高齢の家族がいる家庭では、近所の人に声をかけておくと、いざというときに助け合えます。水や食べ物は、三日分を用意しておきましょう。",
+    "translation": "Menghadapi kedatangan topan. Kota mengimbau warga yang tinggal di dekat sungai agar segera pindah ke tempat pengungsian ketika topan kuat mendekat. Namun, keluar rumah setelah hujan dan angin tiba-tiba menjadi kuat itu berbahaya. Sebelum mulai mengungsi, pastikan melalui televisi atau situs kota apakah jalan bisa dilalui. Selain itu, di keluarga yang memiliki anggota lanjut usia, menyapa tetangga lebih dulu akan membuat kalian bisa saling membantu saat keadaan darurat. Siapkan air dan makanan untuk tiga hari.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n2-resh-201",
+    "exam": "n2",
+    "type": "reading_short",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 336,
+    "prompt": "このお知らせで、市は何を呼びかけていますか。",
+    "choices": [
+      {
+        "text": "高齢の家族がいる家庭では、近所の人と避難所で会う約束をしておくこと。"
+      },
+      {
+        "text": "川の近くに住む人は、雨や風が強くなるまで待ってから避難すること。"
+      },
+      {
+        "text": "水や食べ物を一週間分用意しておくこと。"
+      },
+      {
+        "text": "避難を始める前に、テレビや市のホームページで道路が通れるか確かめること。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Dalam pengumuman ini, apa yang diimbau oleh kota?",
+    "explanation": "Yang diimbau adalah memastikan apakah jalan bisa dilalui melalui televisi atau situs kota sebelum mulai mengungsi. Bagian 避難を始める前に、テレビや市のホームページで、道路が通れるかどうかを確かめてください adalah imbauan langsung dari kota.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "避難所で会う約束をしておく berarti membuat janji untuk bertemu di tempat pengungsian, sedangkan teks hanya menyarankan menyapa tetangga lebih dulu agar bisa saling membantu, bukan berjanji bertemu di sana."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "雨や風が強くなるまで待ってから避難する berarti menunggu sampai hujan dan angin menjadi kuat baru mengungsi, padahal teks justru menyebut keluar setelah cuaca memburuk itu berbahaya dan warga di dekat sungai diminta mengungsi lebih awal."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "一週間分用意する berarti menyiapkan persediaan untuk satu minggu, padahal teks menyebut 三日分, yaitu tiga hari."
+      }
+    ],
+    "evidence": "早めに避難所へ移るよう呼びかけています dan 避難を始める前に、テレビや市のホームページで、道路が通れるかどうかを確かめてください menjadi dasar jawaban. 三日分 menegaskan jumlah persediaan yang disebut.",
+    "tags": [
+      "membaca",
+      "bencana",
+      "imbauan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n2-stim-resh-201"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-resh-202",
+    "exam": "n2",
+    "title": "英会話教室の変更",
+    "text": "来月の英会話教室についてお知らせします。これまで金曜日に開いていましたが、講師の都合で水曜日の夜に変わります。時間は七時から八時半までで、長さは変わりません。教室は同じ建物の三階ですが、部屋番号が三〇二から四〇五に移ります。テキストは前と同じものを使いますので、新しく買う必要はありません。ただし、初めて参加する人は、前の週までに受付で名前を書いてください。都合が悪い人は、今週中にメールで連絡してください。",
+    "translation": "Perihal kursus percakapan bahasa Inggris bulan depan. Saya mengabarkan bahwa kursus yang selama ini dibuka pada hari Jumat akan berubah ke malam hari Rabu karena alasan pengajar. Waktunya dari pukul tujuh sampai setengah sembilan malam, dan lamanya tidak berubah. Ruang kelas masih di lantai tiga gedung yang sama, tetapi nomor ruangnya pindah dari 302 ke 405. Buku teksnya memakai yang sama seperti sebelumnya, jadi tidak perlu membeli yang baru. Namun, orang yang baru pertama kali ikut harus menulis nama di resepsionis paling lambat minggu sebelumnya. Bila ada yang tidak bisa hadir, tolong kabari lewat email dalam minggu ini.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n2-resh-202",
+    "exam": "n2",
+    "type": "reading_short",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 337,
+    "prompt": "このお知らせで、参加者に求められていることは何ですか。",
+    "choices": [
+      {
+        "text": "都合が悪い場合は、今週中にメールで知らせる。"
+      },
+      {
+        "text": "部屋番号が変わったので、三〇二の教室へ行く。"
+      },
+      {
+        "text": "新しいテキストを買って、水曜日までに受付に持って行く。"
+      },
+      {
+        "text": "初めての人は、前の週までにメールで名前を送る。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Apa yang diminta dari peserta dalam pemberitahuan ini?",
+    "explanation": "Jawabannya adalah mengirim email bila berhalangan. Bagian 都合が悪い人は、今週中にメールで連絡してください meminta peserta yang tidak bisa datang untuk mengabari lewat email pada minggu ini. Pilihan lain menyebut hal yang memang ada di teks, tetapi isinya keliru.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini berarti peserta pergi ke ruang 302 karena nomor ruang berubah. Teks menyebut 部屋番号が三〇二から四〇五に移ります, jadi ruang yang benar adalah 405, bukan 302."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti membeli buku teks baru lalu membawanya ke resepsionis sebelum hari Rabu. Teks justru menyebut 新しく買う必要はありません, jadi buku baru tidak perlu dibeli, dan tidak ada permintaan untuk membawa buku ke resepsionis."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini berarti orang yang baru pertama kali ikut harus mengirim nama lewat email paling lambat minggu sebelumnya. Teks meminta 受付で名前を書いてください, yaitu menulis nama di resepsionis, bukan mengirimnya lewat email."
+      }
+    ],
+    "evidence": "都合が悪い人は、今週中にメールで連絡してください adalah permintaan langsung. 新しく買う必要はありません, 受付で名前を書いてください, dan 部屋番号が三〇二から四〇五に移ります menunjukkan pilihan lain salah.",
+    "tags": [
+      "membaca",
+      "kursus",
+      "pengumuman"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n2-stim-resh-202"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-resh-203",
+    "exam": "n2",
+    "title": "ごみ置き場の決まり",
+    "text": "来月から、集合住宅のごみ置き場の使い方が変わります。燃えるごみは今までどおり月曜と木曜ですが、朝八時までに出してください。袋は透明のものに限り、名前を書く必要はありません。プラスチックは水曜日のみとし、汚れている場合は軽く洗ってから出してください。決められた日以外に出されたごみは、管理人が確認して、出した人に持ち帰ってもらいます。引っ越しなどで大量のごみを出すときは、一週間前に管理人に連絡してください。ご協力をお願いします。",
+    "translation": "Mulai bulan depan, cara penggunaan tempat pembuangan sampah di kompleks apartemen akan berubah. Sampah mudah terbakar tetap pada hari Senin dan Kamis, tetapi buanglah sebelum pukul delapan pagi. Kantong dibatasi hanya yang transparan, dan tidak perlu menulis nama. Plastik hanya pada hari Rabu, dan jika kotor, cucilah dengan ringan sebelum dibuang. Sampah yang dibuang di luar hari yang ditentukan akan diperiksa oleh pengelola, lalu orang yang membuangnya diminta membawanya kembali. Jika membuang sampah dalam jumlah besar karena pindah rumah dan sebagainya, hubungi pengelola satu minggu sebelumnya. Mohon kerja samanya.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n2-resh-203",
+    "exam": "n2",
+    "type": "reading_short",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 338,
+    "prompt": "このお知らせで、住民がしなければならないことは何ですか。",
+    "choices": [
+      {
+        "text": "燃えるごみを月曜日と木曜日の朝八時までに、透明な袋に入れて出す。"
+      },
+      {
+        "text": "汚れたプラスチックは軽く洗ってから、水曜日以外の日に出す。"
+      },
+      {
+        "text": "引っ越しで大量のごみを出すときは、一週間前に管理人へごみを渡す。"
+      },
+      {
+        "text": "プラスチックを水曜日に出し、汚れていても洗わずに袋へ入れる。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Menurut pengumuman ini, apa yang harus dilakukan warga?",
+    "explanation": "Yang wajib dilakukan warga adalah membuang sampah mudah terbakar pada Senin dan Kamis sebelum pukul delapan pagi dengan kantong transparan. Bagian 朝八時までに出してください dan 袋は透明のものに限り menegaskan dua syarat itu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini berarti plastik kotor dicuci lalu dibuang di hari selain Rabu. Cara mencucinya sesuai, tetapi 水曜日以外の日に出す salah karena plastik hanya boleh dibuang pada hari Rabu."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti sampah besar harus diserahkan kepada pengelola seminggu sebelumnya. Teks hanya meminta 連絡してください, yaitu menghubungi pengelola, bukan menyerahkan sampahnya."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini berarti sampah plastik dibuang hari Rabu dan meskipun kotor tidak dicuci. Teks justru meminta plastik yang kotor dicuci ringan dulu, jadi bagian 汚れていても洗わずに bertentangan dengan aturan."
+      }
+    ],
+    "evidence": "月曜と木曜ですが、朝八時までに出してください dan 袋は透明のものに限り menjadi dasar jawaban. Bagian 汚れている場合は軽く洗ってから出してください dan 水曜日のみ membedakan pilihan lain.",
+    "tags": [
+      "membaca",
+      "pengumuman",
+      "aturan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n2-stim-resh-203"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-resh-204",
+    "exam": "n2",
+    "title": "連休の計画",
+    "text": "来月の連休に家族で海へ行く計画を立てていたが、天気予報では雨が続くそうだ。海はあきらめるが、せっかくの休みなので家にいるのはもったいない。妻は近くの美術館に行きたいと言い、子どもは水族館を希望している。美術館は雨でも歩かずに済むが、子どもが飽きてしまうかもしれない。話し合った結果、午前中は水族館、午後は美術館へ行くことにした。天気が良ければ、次の日に海へ行くつもりだ。準備は前の週に家族で相談する。",
+    "translation": "Untuk libur panjang bulan depan, kami sudah menyusun rencana pergi ke laut bersama keluarga, tetapi menurut ramalan cuaca hujan akan berlanjut. Lautnya kami batalkan, tetapi karena libur yang sudah didapat, rasanya sayang kalau hanya di rumah. Istri saya bilang ingin pergi ke museum dekat rumah, sedangkan anak saya berharap ke akuarium. Museum memang bisa dikunjungi tanpa banyak berjalan meskipun hujan, tetapi anak saya mungkin akan bosan. Setelah berdiskusi, kami memutuskan pergi ke akuarium pada pagi hari dan ke museum pada siang hari. Kalau cuaca bagus, kami berniat ke laut pada hari berikutnya. Persiapan akan kami bicarakan bersama keluarga pada minggu sebelumnya.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n2-resh-204",
+    "exam": "n2",
+    "type": "reading_short",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 339,
+    "prompt": "この人は連休にどうすることにしましたか。",
+    "choices": [
+      {
+        "text": "雨が降ったら美術館だけに行き、水族館は次の日にする。"
+      },
+      {
+        "text": "最初の日に水族館と美術館を回り、天気が良ければ次の日に海へ行く。"
+      },
+      {
+        "text": "天気にかかわらず、最初の日に海へ行く。"
+      },
+      {
+        "text": "天気が良くても海へは行かず、美術館と水族館だけにする。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Apa yang akan dilakukan orang ini pada libur panjang?",
+    "explanation": "Rencana awal ke laut dibatalkan karena ramalan cuaca menyebut hujan berlanjut. Setelah berdiskusi, mereka memutuskan pergi ke akuarium pada pagi hari dan ke museum pada siang hari. Kalau cuaca bagus, mereka berniat ke laut keesokan harinya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini berarti kalau hujan hanya ke museum dan akuarium ditunda ke hari berikutnya. Padahal hasil diskusi justru menetapkan akuarium pada pagi hari dan museum pada siang hari di hari yang sama."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti pergi ke laut pada hari pertama tanpa peduli cuaca. Padahal teks menyebut laut dibatalkan karena ramalan hujan, dan laut baru menjadi rencana cadangan pada hari berikutnya jika cuaca bagus."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini berarti tidak ke laut meskipun cuaca bagus dan hanya mengunjungi museum serta akuarium. Padahal teks menyebut kalau cuaca bagus mereka berniat ke laut pada hari berikutnya."
+      }
+    ],
+    "evidence": "話し合った結果、午前中は水族館、午後は美術館へ行くことにした menunjukkan pembagian kunjungan pada hari pertama. 天気が良ければ、次の日に海へ行くつもりだ menunjukkan laut tetap menjadi rencana berikutnya bila cuaca mendukung.",
+    "tags": [
+      "membaca",
+      "liburan",
+      "kesimpulan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n2-stim-resh-204"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-resh-205",
+    "exam": "n2",
+    "title": "引っ越しの準備",
+    "text": "来月、駅の近くのアパートに引っ越すことになった。今の部屋は会社から遠いので、毎朝一時間もかけて通っているが、新しい部屋からは十分で着く。ただし、家賃は今より二万円高い。荷物を減らすために、使っていない本や服は先週まとめて売った。冷蔵庫や洗濯機は買い替えると高いので、引っ越しの日に運んでもらうことにした。手続きは多いが、母が手伝いに来てくれるので、なんとか間に合いそうだ。",
+    "translation": "Bulan depan saya akan pindah ke apartemen dekat stasiun. Karena kamar sekarang jauh dari kantor, setiap pagi saya harus berangkat lebih dari satu jam, tetapi dari kamar baru cukup sepuluh menit. Namun, sewanya dua puluh ribu yen lebih mahal daripada sekarang. Untuk mengurangi barang bawaan, buku dan pakaian yang tidak terpakai sudah saya jual sekaligus minggu lalu. Karena kulkas dan mesin cuci mahal kalau dibeli baru, saya memutuskan meminta barang itu diangkut pada hari pindah. Urusan administrasinya banyak, tetapi ibu akan datang membantu, jadi sepertinya bisa selesai tepat waktu.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n2-resh-205",
+    "exam": "n2",
+    "type": "reading_short",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 340,
+    "prompt": "筆者は冷蔵庫や洗濯機をどうすると書いていますか。",
+    "choices": [
+      {
+        "text": "引っ越しの日に、そのまま運んでもらう。"
+      },
+      {
+        "text": "母に手伝ってもらって、自分たちで運ぶ。"
+      },
+      {
+        "text": "使っていない本や服と一緒に売ってしまう。"
+      },
+      {
+        "text": "新しく買い替えてから、新しい部屋へ運ぶ。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Apa yang penulis tulis tentang kulkas dan mesin cuci?",
+    "explanation": "Yang ditanyakan adalah rencana penulis untuk kulkas dan mesin cuci. Teks menyebut 買い替えると高い, jadi membeli baru dianggap mahal, lalu penulis memilih 引っ越しの日に運んでもらう, artinya barang itu diangkut pada hari pindah.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "母に手伝ってもらって自分たちで運ぶ berarti mengangkut sendiri dengan bantuan ibu, padahal ibu datang untuk membantu 手続き dan barang besar diangkut oleh jasa pindahan pada hari pindah."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "使っていない本や服と一緒に売る berarti menjualnya bersama buku dan pakaian yang tidak terpakai, sedangkan yang dijual hanya buku dan pakaian, kulkas dan mesin cuci tetap dibawa."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "新しく買い替えてから運ぶ berarti membeli baru dulu lalu mengangkut, padahal teks justru menyebut 買い替えると高い sebagai alasan untuk tidak membeli baru."
+      }
+    ],
+    "evidence": "冷蔵庫や洗濯機は買い替えると高いので、引っ越しの日に運んでもらうことにした。 adalah bagian yang menjawab. 母が手伝いに来てくれる muncul setelah 手続きは多いが, jadi bantuan ibu berkaitan dengan urusan administrasi.",
+    "tags": [
+      "membaca",
+      "pindah-rumah",
+      "isi-teks"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n2-stim-resh-205"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-resh-206",
+    "exam": "n2",
+    "title": "家庭ごみのお知らせ",
+    "text": "町内会からのお知らせ\n来月から、家庭ごみの出し方が変わります。燃えるごみは週に二回、これまでどおりですが、プラスチックの容器は、水で洗って乾かしてから出してください。汚れが残っていると、回収されないことがあります。ペットボトルは、ふたとラベルを外し、別の袋に入れます。また、朝八時までに決められた場所へ出すようにしてください。夏は特に、生ごみのにおいが問題になります。ご協力をお願いします。",
+    "translation": "Pemberitahuan dari rukun tetangga. Mulai bulan depan, cara membuang sampah rumah tangga berubah. Sampah mudah terbakar tetap dua kali seminggu seperti sebelumnya, tetapi wadah plastik harus dicuci dengan air dan dikeringkan sebelum dibuang. Kalau masih ada kotoran, sampah bisa tidak diangkut. Botol PET dilepas tutup dan labelnya, lalu dimasukkan ke kantong terpisah. Selain itu, tolong buang ke tempat yang ditentukan sebelum jam delapan pagi. Terutama di musim panas, bau sampah basah menjadi masalah. Mohon kerja samanya.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n2-resh-206",
+    "exam": "n2",
+    "type": "reading_short",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 341,
+    "prompt": "このお知らせによると、プラスチックの容器はどのように出さなければなりませんか。",
+    "choices": [
+      {
+        "text": "燃えるごみと同じ袋に入れて、週に二回出す。"
+      },
+      {
+        "text": "汚れが残っていても、朝八時までに出せば回収される。"
+      },
+      {
+        "text": "ふたとラベルを外してから、別の袋に入れて出す。"
+      },
+      {
+        "text": "水で洗って乾かし、汚れを残さずに出す。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Menurut pemberitahuan ini, bagaimana wadah plastik harus dibuang?",
+    "explanation": "Yang diminta adalah mencuci wadah plastik dengan air lalu mengeringkannya sebelum dibuang. Kalimat 汚れが残っていると、回収されないことがあります menegaskan bahwa wadah yang masih kotor bisa tidak diangkut, jadi kebersihannya wajib dijaga.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Membuang bersama sampah mudah terbakar dua kali seminggu berarti mencampur wadah plastik ke 燃えるごみ, sedangkan teks membedakan keduanya dan jadwal dua kali seminggu hanya untuk sampah mudah terbakar."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini menganggap wadah boleh masih kotor asalkan dibuang sebelum jam delapan, padahal teks justru memperingatkan bahwa sisa kotoran bisa membuat sampah tidak diangkut."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ふたとラベルを外して別の袋に入れる adalah aturan untuk ペットボトル, bukan untuk wadah plastik biasa, jadi pilihan ini memindahkan aturan botol ke wadah plastik."
+      }
+    ],
+    "evidence": "プラスチックの容器は、水で洗って乾かしてから出してください dan 汚れが残っていると、回収されないことがあります menjadi dasar jawaban. ペットボトルは、ふたとラベルを外し、別の袋に入れます hanya berlaku untuk botol, bukan wadah plastik.",
+    "tags": [
+      "membaca",
+      "lingkungan",
+      "pemberitahuan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n2-stim-resh-206"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-resh-207",
+    "exam": "n2",
+    "title": "味見のしかた",
+    "text": "料理を作るとき、私は味見を必ずする。ただし、鍋から直接味見をすると、食卓に出す量が減ってしまうので、小さな皿に少し取ってから味わうようにしている。塩は最初から多く入れず、最後に少しずつ足す。入れてしまった塩は取り出せないからだ。家族に好評だった日は、入れた調味料をメモしておく。しかし、同じ分量で作っても、野菜から出る水分で味が変わることがある。だから、メモを信じすぎず、仕上げにもう一度味を見るようにしている。",
+    "translation": "Saat memasak, saya selalu mencicipi. Namun, kalau mencicipi langsung dari panci, porsi yang disajikan ke meja makan jadi berkurang, jadi saya mengambil sedikit ke piring kecil lalu mencicipinya. Garam tidak saya masukkan banyak sejak awal, melainkan saya tambahkan sedikit demi sedikit di akhir. Sebab garam yang sudah masuk tidak bisa dikeluarkan lagi. Pada hari masakan saya disukai keluarga, saya mencatat bumbu yang saya pakai. Tetapi, meskipun dibuat dengan takaran yang sama, rasa bisa berubah karena air yang keluar dari sayur. Karena itu, saya tidak terlalu percaya pada catatan dan mencicipi sekali lagi saat masakan hampir selesai.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n2-resh-207",
+    "exam": "n2",
+    "type": "reading_short",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 342,
+    "prompt": "筆者が味見をするときに心がけていることは何ですか。",
+    "choices": [
+      {
+        "text": "野菜の水分で味が変わるので、鍋から直接味見をして確かめる。"
+      },
+      {
+        "text": "塩は最初に多く入れ、後から味見をして余分な塩を取り出す。"
+      },
+      {
+        "text": "家族に好評だった料理は、メモの分量を守って仕上げの味見をやめる。"
+      },
+      {
+        "text": "食卓に出す量が減らないように、小さな皿に少し取ってから味を見る。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Apa yang penulis perhatikan saat mencicipi masakan?",
+    "explanation": "Penulis mengambil sedikit masakan ke piring kecil lalu mencicipinya supaya jumlah yang disajikan ke meja makan tidak berkurang, dan itulah jawaban yang benar. Bagian 鍋から直接味見をすると、食卓に出す量が減ってしまうので menegaskan alasan ini. Hal tentang garam dan catatan hanya pelengkap, bukan inti kebiasaan mencicipinya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "鍋から直接味見をして確かめる berarti mencicipi langsung dari panci. Teks justru menghindari cara itu karena bisa mengurangi porsi, dan bagian tentang air sayur hanya alasan untuk mencicipi ulang di akhir, bukan alasan mencicipi dari panci."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "塩は最初に多く入れ、後から味見をして余分な塩を取り出す berarti memasukkan banyak garam sejak awal lalu membuang kelebihannya setelah mencicipi. Ini salah karena teks menyebut 入れてしまった塩は取り出せない, dan penulis justru menambahkan garam sedikit demi sedikit di akhir."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "メモの分量を守って仕上げの味見をやめる berarti mengikuti takaran catatan lalu berhenti mencicipi di akhir. Bertentangan dengan teks yang mengatakan メモを信じすぎず、仕上げにもう一度味を見る, jadi penulis tetap mencicipi lagi sebelum disajikan."
+      }
+    ],
+    "evidence": "小さな皿に少し取ってから味わうようにしている dan 食卓に出す量が減ってしまうので adalah dua bagian yang menjelaskan cara penulis mencicipi.",
+    "tags": [
+      "membaca",
+      "memasak",
+      "kebiasaan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n2-stim-resh-207"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-resh-208",
+    "exam": "n2",
+    "title": "薬局での受け取り",
+    "text": "昨日、風邪でクリニックに行きました。診察の後、医師から「この薬は食後ではなく、寝る前に一つ飲んでください。薬局で受け取ったら、熱が下がっても三日分は続けてください」と言われました。ところが、薬局は午後六時で閉まるため、今日は仕事の帰りに寄れません。薬局で聞くと、処方箋は一週間有効で、土曜日の午前中なら受け取れるそうです。私は土曜日に受け取り、その日の夜から飲み始めることにしました。",
+    "translation": "Kemarin saya pergi ke klinik karena flu. Setelah pemeriksaan, dokter berkata, “Obat ini bukan setelah makan, minumlah satu sebelum tidur. Setelah menerimanya di apotek, teruskan tiga hari meskipun demam sudah turun.” Namun, apotek tutup pukul enam sore, jadi hari ini saya tidak bisa mampir sepulang kerja. Waktu saya tanya di apotek, resepnya berlaku satu minggu dan kalau pagi hari Sabtu bisa diambil. Saya memutuskan mengambilnya hari Sabtu dan mulai minum pada malam hari itu.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n2-resh-208",
+    "exam": "n2",
+    "type": "reading_short",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 343,
+    "prompt": "この人はこれからどうしますか。",
+    "choices": [
+      {
+        "text": "土曜日の午前中に薬局で薬を受け取り、その日の夜、寝る前に一つ飲む。"
+      },
+      {
+        "text": "今日の仕事の帰りに薬局へ寄り、寝る前に薬を飲む。"
+      },
+      {
+        "text": "土曜日に薬を受け取ったら、熱が下がるまで飲み、下がったらやめる。"
+      },
+      {
+        "text": "処方箋の有効期限が切れる前に、クリニックで薬をもらう。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Apa yang akan dilakukan orang ini mulai sekarang?",
+    "explanation": "Apotek tutup pukul enam sore sehingga hari ini ia tidak bisa mampir sepulang kerja. Resepnya berlaku satu minggu dan bisa diambil Sabtu pagi. Karena obat diminum sebelum tidur, ia mulai minum pada malam Sabtu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini berarti hari ini sepulang kerja ia mampir ke apotek lalu minum obat sebelum tidur. Itu salah karena teks menyebut apotek tutup pukul enam dan ia tidak bisa mampir hari ini, lagipula obatnya belum diambil."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti setelah mengambil obat pada Sabtu, ia berhenti minum begitu demam turun. Teks justru menyuruh terus minum tiga hari walaupun demam sudah turun."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini berarti ia akan mengambil obat di klinik sebelum masa berlaku resep habis. Teks mengatakan obat diambil di apotek dan resep berlaku satu minggu, bukan disuruh kembali ke klinik."
+      }
+    ],
+    "evidence": "薬局は午後六時で閉まるため、今日は仕事の帰りに寄れません dan 土曜日の午前中なら受け取れるそうです menunjukkan waktu pengambilan. 寝る前に一つ飲んでください dan その日の夜から飲み始める menunjukkan cara dan waktu minum.",
+    "tags": [
+      "membaca",
+      "klinik-apotek",
+      "jadwal"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n2-stim-resh-208"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-resh-209",
+    "exam": "n2",
+    "title": "コートを買う前に",
+    "text": "来週の出張で使う冬のコートを探しています。ネットのお店では同じような物が三千円ほど安く買えますが、届くまでに一週間かかると書いてありました。出発までに間に合うか心配なので、昨日は駅前の店に行って試着しました。店の人は、サイズが合わなければ無料で直してくれると言ってくれました。少し高くても、実際に着て確かめられる方が安心だと思い、店で買うことにしました。ポイントカードは次回から使えるそうです。",
+    "translation": "Saya sedang mencari mantel musim dingin untuk dipakai pada perjalanan dinas minggu depan. Di toko online, barang yang mirip bisa dibeli lebih murah sekitar tiga ribu yen, tetapi tertulis bahwa barang baru tiba setelah satu minggu. Karena khawatir tidak sampai sebelum keberangkatan, kemarin saya pergi ke toko di depan stasiun dan mencoba mantelnya. Orang di toko mengatakan bahwa jika ukurannya tidak pas, mantel bisa diperbaiki gratis. Meskipun sedikit lebih mahal, saya merasa lebih aman karena bisa benar-benar memakainya untuk memastikan, jadi saya memutuskan membeli di toko. Kartu poinnya bisa dipakai mulai pembelian berikutnya.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n2-resh-209",
+    "exam": "n2",
+    "type": "reading_short",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 344,
+    "prompt": "筆者はなぜ店でコートを買うことにしましたか。",
+    "choices": [
+      {
+        "text": "出張までに届くか心配で、試着もしたいから。"
+      },
+      {
+        "text": "ネットには欲しい色がなかったから。"
+      },
+      {
+        "text": "店の人に無料でコートを直してもらうため。"
+      },
+      {
+        "text": "ネットより安く、ポイントカードもすぐ使えるから。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Mengapa penulis memutuskan membeli mantel di toko?",
+    "explanation": "Penulis khawatir mantel dari toko online tidak sampai sebelum keberangkatan, lalu ia pergi ke toko untuk mencoba ukurannya. Karena itu, membeli di toko terasa lebih aman meskipun sedikit lebih mahal.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "欲しい色がなかった berarti warna yang diinginkan tidak ada. Teks tidak menyebut masalah warna, hanya menyebut barang yang mirip dijual lebih murah secara online."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "無料で直してもらう berarti meminta toko memperbaiki mantel secara gratis. Itu hanya layanan jika ukurannya tidak pas, bukan alasan utama penulis memilih membeli di toko."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "ネットより安く berarti lebih murah daripada online, padahal teks menyebut toko online lebih murah sekitar tiga ribu yen. Point card juga baru bisa dipakai pada pembelian berikutnya, bukan langsung."
+      }
+    ],
+    "evidence": "出発までに間に合うか心配なので、昨日は駅前の店に行って試着しました dan 実際に着て確かめられる方が安心だと思い、店で買うことにしました menunjukkan alasan utama.",
+    "tags": [
+      "membaca",
+      "belanja",
+      "keputusan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n2-stim-resh-209"
+  }
+]

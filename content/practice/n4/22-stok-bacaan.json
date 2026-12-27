@@ -1,0 +1,925 @@
+[
+  {
+    "kind": "stimulus",
+    "id": "n4-stim-rein-201",
+    "exam": "n4",
+    "title": "春の趣味教室",
+    "text": "あおぞら{市民|しみん}センター春の{趣味|しゅみ}教室\n申し込みは四月五日までに、受付かインターネットでしてください。料金と{材料費|ざいりょうひ}は申し込みの日に{払|はら}います。六人{以下|いか}なら中止し、全額返します。\nＡ　写真教室｜四月十七日と二十四日の日曜日｜十時から十二時まで｜二回で千六百円｜{材料費|ざいりょうひ}三百円｜初心者も参加できます。カメラは借りられます。撮った写真は家へ持って帰れます。\nＢ　草花の{育て方|そだてかた}｜四月十六日の土曜日｜十三時半から十五時半まで｜千円｜{材料費|ざいりょうひ}四百円｜初心者も参加できます。育てた草花の{苗|なえ}を持って帰れます。\nＣ　木の{小物作|こものづく}り｜四月二十三日の土曜日｜十時から十二時まで｜千四百円｜{材料費|ざいりょうひ}六百円｜初心者も参加できます。作った小物を持って帰れます。\nＤ　ギター{入門|にゅうもん}｜四月二十日の水曜日｜十九時から二十時半まで｜二千円｜{材料費|ざいりょうひ}なし｜ギターを少し{弾|ひ}いたことがある人の教室です。\n教室の日の二日前までは中止の連絡ができます。その場合は料金だけ返し、{材料費|ざいりょうひ}は返しません。申し込んだ人だけが参加できます。",
+    "translation": "Pusat Warga Aozora, Kelas Hobi Musim Semi\nPendaftaran dilakukan paling lambat 5 April melalui meja layanan atau internet. Biaya kelas dan biaya bahan dibayar pada hari pendaftaran. Jika peserta enam orang atau kurang, kelas dibatalkan dan seluruh uang dikembalikan.\nA, Kelas Foto, Minggu 17 dan 24 April, pukul 10.00 sampai 12.00, 1.600 yen untuk dua pertemuan, biaya bahan 300 yen. Pemula juga boleh ikut. Kamera dapat dipinjam. Foto yang diambil dapat dibawa pulang.\nB, Cara Menanam Bunga dan Tanaman, Sabtu 16 April, pukul 13.30 sampai 15.30, 1.000 yen, biaya bahan 400 yen. Pemula juga boleh ikut. Bibit bunga dan tanaman yang ditanam dapat dibawa pulang.\nC, Membuat Barang Kecil dari Kayu, Sabtu 23 April, pukul 10.00 sampai 12.00, 1.400 yen, biaya bahan 600 yen. Pemula juga boleh ikut. Barang kecil yang dibuat dapat dibawa pulang.\nD, Pengantar Gitar, Rabu 20 April, pukul 19.00 sampai 20.30, 2.000 yen, tanpa biaya bahan. Kelas ini untuk orang yang pernah sedikit memainkan gitar.\nPembatalan dapat disampaikan paling lambat dua hari sebelum hari kelas. Dalam hal itu biaya kelas saja yang dikembalikan, biaya bahan tidak. Hanya orang yang mendaftar yang boleh ikut.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n4-rein-201",
+    "exam": "n4",
+    "type": "reading_information",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 328,
+    "prompt": "ラニさんは初めて趣味の教室に参加します。日曜日の午前しか行けません。料金と{材料費|ざいりょうひ}を合わせて二千円以内で、作った物や撮った写真を家へ持って帰りたいです。どの教室を申し込めますか。",
+    "choices": [
+      {
+        "text": "Ａ　写真教室"
+      },
+      {
+        "text": "Ｄ　ギター{入門|にゅうもん}"
+      },
+      {
+        "text": "Ｂ　草花の{育て方|そだてかた}"
+      },
+      {
+        "text": "Ｃ　木の{小物作|こものづく}り"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Rani baru pertama kali mengikuti kelas hobi. Ia hanya bisa datang pada Minggu pagi. Biaya kelas dan bahan paling banyak 2.000 yen, dan ia ingin membawa pulang barang yang dibuat atau foto yang diambil. Kelas mana yang dapat ia pilih?",
+    "explanation": "Cocokkan empat syaratnya. A berlangsung Minggu pagi, biayanya 1.600 yen ditambah bahan 300 yen menjadi 1.900 yen, pemula boleh ikut, dan foto yang diambil dapat dibawa pulang.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Ｄ adalah ギター入門, kelas dasar gitar. Kelas ini diadakan Rabu malam dan hanya untuk orang yang pernah sedikit memainkan gitar, jadi tidak cocok untuk pemula."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Ｂ adalah 草花の育て方, kelas menanam bunga dan tanaman. Kelas ini diadakan Sabtu siang, bukan Minggu pagi, jadi jadwalnya tidak cocok."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Ｃ adalah 木の小物作り, kelas membuat barang kecil dari kayu. Biayanya pas 2.000 yen dan hasilnya bisa dibawa pulang, tetapi kelas ini berlangsung Sabtu pagi, bukan Minggu."
+      }
+    ],
+    "evidence": "A memenuhi 日曜日の午前, 初心者も参加できます, dan 撮った写真は家へ持って帰れます. Total 千六百円 dan 材料費三百円 adalah 千九百円, masih di bawah batas 二千円.",
+    "tags": [
+      "pencarian-informasi",
+      "brosur-kelas",
+      "hobi"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n4-stim-rein-201"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n4-stim-rein-202",
+    "exam": "n4",
+    "title": "秋のスマホ教室",
+    "text": "みどり{市民|しみん}センター秋のスマホ教室\n申し込みは九月二十日までに電話かサイトでしてください。料金は申し込みの日に{払|はら}います。四人{以下|いか}なら中止し、お金は全部返します。教室の日には、自分のスマホを持ってきてください。ただし、Ｄだけはセンターのスマホを{借|か}ります。\nＡ　スマホの基本｜十月二日の土曜日｜十時から十二時まで｜八百円｜スマホを初めて使う人｜写真の{撮|と}り方と{送|おく}り方を練習します。自分のスマホを持ってきてください。\nＢ　写真を送ろう｜十月三日の日曜日｜十時から十二時まで｜千円｜スマホで写真を撮ったことがある人｜友達に写真を送る練習をします。\nＣ　ネットで買い物｜十月九日の土曜日｜十四時から十六時まで｜千二百円｜ネットで買い物をしたことがある人｜安全な{払|はら}い方を勉強します。\nＤ　スマホの安全｜十月十日の日曜日｜十三時半から十五時半まで｜七百円｜初めての人も参加できます｜パスワードの作り方を勉強します。スマホはセンターの物を借ります。",
+    "translation": "Pusat Warga Midori, Kelas Smartphone Musim Gugur. Pendaftaran paling lambat 20 September melalui telepon atau situs. Biaya dibayar pada hari pendaftaran. Jika peserta empat orang atau kurang, kelas dibatalkan dan seluruh uang dikembalikan. Pada hari kelas, bawa smartphone sendiri. Namun, khusus D, smartphone dipinjamkan oleh pusat. A, Dasar Smartphone, Sabtu 2 Oktober pukul 10.00 sampai 12.00, 800 yen, untuk orang yang baru pertama kali memakai smartphone, latihan memotret dan mengirim foto. Bawa smartphone sendiri. B, Ayo Kirim Foto, Minggu 3 Oktober pukul 10.00 sampai 12.00, 1.000 yen, untuk orang yang sudah pernah memotret dengan smartphone, latihan mengirim foto ke teman. C, Belanja Online, Sabtu 9 Oktober pukul 14.00 sampai 16.00, 1.200 yen, untuk orang yang sudah pernah berbelanja online, belajar cara membayar dengan aman. D, Keamanan Smartphone, Minggu 10 Oktober pukul 13.30 sampai 15.30, 700 yen, pemula boleh ikut, belajar cara membuat kata sandi. Smartphone yang dipakai adalah milik pusat.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n4-rein-202",
+    "exam": "n4",
+    "type": "reading_information",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 329,
+    "prompt": "リンさんはスマホを買ったばかりで、写真の送り方をまだ知りません。土曜日の午前しか行けません。料金は千円以内で、自分のスマホを使って練習したいです。どの教室を申し込めますか。",
+    "choices": [
+      {
+        "text": "Ａ　スマホの基本"
+      },
+      {
+        "text": "Ｄ　スマホの安全"
+      },
+      {
+        "text": "Ｃ　ネットで買い物"
+      },
+      {
+        "text": "Ｂ　写真を送ろう"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Lin baru saja membeli smartphone dan belum tahu cara mengirim foto. Ia hanya bisa datang pada Sabtu pagi. Biaya kelas paling banyak 1.000 yen, dan ia ingin berlatih memakai smartphone sendiri. Kelas mana yang dapat ia pilih?",
+    "explanation": "Cocokkan syarat satu per satu. Kelas A berlangsung Sabtu pagi, biayanya 800 yen, ditujukan untuk pemula, dan peserta berlatih memotret serta mengirim foto dengan smartphone sendiri.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Ｄ adalah スマホの安全 pada Minggu sore. Kelas ini terbuka untuk pemula dan murah, tetapi smartphone dipinjam dari pusat kegiatan sehingga tidak memakai HP sendiri."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Ｃ adalah ネットで買い物 pada Sabtu sore dengan biaya 1.200 yen dan syarat sudah pernah berbelanja online, sehingga waktu, biaya, dan syaratnya meleset."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Ｂ adalah 写真を送ろう pada hari Minggu dan untuk orang yang sudah pernah memotret dengan smartphone, jadi jadwal serta syarat pesertanya tidak cocok."
+      }
+    ],
+    "evidence": "Kelas A tertulis 十月二日の土曜日, 十時から十二時まで, 八百円, スマホを初めて使う人, dan 写真の撮り方と送り方を練習します. Aturan umum menyebut peserta membawa smartphone sendiri, kecuali D.",
+    "tags": [
+      "pencarian-informasi",
+      "kelas-smartphone",
+      "syarat-peserta"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n4-stim-rein-202"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n4-stim-rein-203",
+    "exam": "n4",
+    "title": "みどり公園　家族の日",
+    "text": "みどり{公園|こうえん}{家族|かぞく}の{日|ひ}\n{十月|じゅうがつ}{十日|とおか}の{日曜日|にちようび}、{十時|じゅうじ}から{十五時|じゅうごじ}まで{行|おこな}います。{雨|あめ}の{日|ひ}は{次|つぎ}の{日曜日|にちようび}にします。お{金|かね}はプログラムの{場所|ばしょ}で{払|はら}います。{受付|うけつけ}は{公園|こうえん}の{入口|いりぐち}にあり、プログラムの{場所|ばしょ}は{受付|うけつけ}の{地図|ちず}に{書|か}いてあります。\nＡ　{親子|おやこ}で{凧作|たこづく}り｜{十時半|じゅうじはん}から{十二時|じゅうにじ}まで｜{父|ちち}か{母|はは}と{小学生|しょうがくせい}の{子|こ}どもで{一組|ひとくみ}｜{一組|ひとくみ}{五百円|ごひゃくえん}｜{材料費|ざいりょうひ}{込|こ}み｜{作|つく}った{凧|たこ}を{持|も}って{帰|かえ}れます。\nＢ　{家族対抗|かぞくたいこう}リレー｜{十三時|じゅうさんじ}から{十四時|じゅうよじ}まで｜{無料|むりょう}｜{大人|おとな}{二人|ふたり}と{子|こ}ども{二人|ふたり}の{家族|かぞく}｜{十月|じゅうがつ}{三日|みっか}までに{申|もう}し{込|こ}む。\nＣ　{祖父母|そふぼ}と{折|お}り{紙|がみ}｜{十一時|じゅういちじ}から{十二時|じゅうにじ}まで｜{無料|むりょう}｜おじいさんかおばあさんと{一緒|いっしょ}に{参加|さんか}する｜{作|つく}った{物|もの}を{持|も}って{帰|かえ}れます。\nＤ　{家族|かぞく}でカレー{作|づく}り｜{十一時半|じゅういちじはん}から{十三時半|じゅうさんじはん}まで｜{家族|かぞく}{一組|ひとくみ}{千五百円|せんごひゃくえん}｜{材料費|ざいりょうひ}{込|こ}み｜カレーはそこで{食|た}べます。\n{同|おな}じ{時間|じかん}に{二|ふた}つのプログラムには{参加|さんか}できません。{申|もう}し{込|こ}みは{十月|じゅうがつ}{五日|いつか}までにサイトでしてください。お{弁当|べんとう}を{持|も}ってきてもいいです。ごみは{自分|じぶん}で{持|も}って{帰|かえ}ってください。",
+    "translation": "Taman Midori, Hari Keluarga. Diadakan hari Minggu 10 Oktober pukul 10.00 sampai 15.00. Kalau hujan, diadakan hari Minggu berikutnya. Uang dibayar di lokasi program. Meja penerimaan ada di pintu masuk taman, dan lokasi tiap program tertulis di peta di meja penerimaan. A, Membuat Layang-layang Orang Tua dan Anak, pukul 10.30 sampai 12.00, satu kelompok terdiri dari ayah atau ibu dan anak SD, satu kelompok 500 yen sudah termasuk bahan, layang-layang buatan boleh dibawa pulang. B, Estafet Antarkeluarga, pukul 13.00 sampai 14.00, gratis, untuk keluarga dengan dua orang dewasa dan dua anak, daftar paling lambat 3 Oktober. C, Origami Bersama Kakek-Nenek, pukul 11.00 sampai 12.00, gratis, ikut bersama kakek atau nenek, benda buatannya boleh dibawa pulang. D, Masak Kari Bersama Keluarga, pukul 11.30 sampai 13.30, satu keluarga 1.500 yen sudah termasuk bahan, kari dimakan di tempat. Pada waktu yang sama tidak bisa ikut dua program. Pendaftaran lewat situs paling lambat 5 Oktober. Boleh membawa bekal. Sampah dibawa pulang sendiri.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n4-rein-203",
+    "exam": "n4",
+    "type": "reading_information",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 330,
+    "prompt": "田中さんは、日曜日に家族四人でこのイベントに行きます。家族は田中さんと妻と小学生の子供と田中さんの母です。母と一緒にできて、作った物を家に持って帰ることができて、お金が千円以内ですむプログラムを一つ選びたいと思っています。田中さんたちが参加できるのはどれですか。",
+    "choices": [
+      {
+        "text": "Ｄ　{家族|かぞく}でカレー{作|づく}り"
+      },
+      {
+        "text": "Ｂ　{家族対抗|かぞくたいこう}リレー"
+      },
+      {
+        "text": "Ｃ　{祖父母|そふぼ}と{折|お}り{紙|がみ}"
+      },
+      {
+        "text": "Ａ　{親子|おやこ}で{凧作|たこづく}り"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Tanaka akan pergi ke acara ini hari Minggu bersama keluarganya yang berjumlah empat orang: Tanaka, istrinya, anaknya yang masih SD, dan ibu Tanaka. Ia ingin memilih satu program yang bisa dilakukan bersama ibunya, hasil buatannya bisa dibawa pulang, dan biayanya paling banyak 1.000 yen. Program mana yang bisa mereka ikuti?",
+    "explanation": "Cocokkan tiga syaratnya satu per satu. Program C gratis sehingga masuk batas 1.000 yen, diikuti bersama kakek atau nenek dan ibu Tanaka adalah nenek dari anaknya, lalu origami buatannya boleh dibawa pulang. Ketiganya terpenuhi.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Ｄ adalah 家族でカレー作り yang bisa diikuti seluruh keluarga, tetapi biayanya 1.500 yen sehingga melewati batas 1.000 yen, dan kari dimakan di tempat, bukan dibawa pulang."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Ｂ adalah 家族対抗リレー yang gratis, tetapi syaratnya keluarga dengan dua orang dewasa dan dua anak, sedangkan keluarga Tanaka tiga orang dewasa dan satu anak, dan estafet juga tidak menghasilkan sesuatu untuk dibawa pulang."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Ａ adalah 親子で凧作り yang memang hanya 500 yen dan layang-layangnya boleh dibawa pulang, tetapi pesertanya harus ayah atau ibu bersama anaknya dalam satu kelompok, jadi ibu Tanaka tidak bisa ikut di kelompok itu."
+      }
+    ],
+    "evidence": "Program Ｃ tertulis 無料, おじいさんかおばあさんと一緒に参加する, dan 作った物を持って帰れます. Ibu Tanaka adalah nenek dari anaknya, jadi syarat bersama nenek terpenuhi, biayanya nol yen dan masih di bawah 千円, lalu origami buatannya bisa dibawa pulang.",
+    "tags": [
+      "pencarian-informasi",
+      "acara-keluarga",
+      "syarat-peserta"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n4-stim-rein-203"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n4-stim-rein-204",
+    "exam": "n4",
+    "title": "電話とメッセージの お知らせ",
+    "text": "みどり日本語学校の事務室からのお知らせです。四月から、電話の受付時間が変わります。月曜日から金曜日の九時から十七時までです。土曜日と日曜日、休みの日は受付をしません。受付時間の後や休みの日に電話をかけたときは、{機械|きかい}がメッセージを{録音|ろくおん}します。次の日の朝、事務室の人が聞いて、電話をかけ直します。メッセージを録音するときは、名前とクラスと用事をゆっくり話してください。ですから、{急|いそ}ぐときは、学校のアプリからメッセージを送ってください。アプリのメッセージは、先生がいつでも読むことができます。授業を休むときは、授業が始まる三十分前までに、アプリで連絡してください。電話で休む連絡をするときは、八時半までに事務室に電話をしてください。八時半より後は、電話では受けません。授業の{質問|しつもん}は、アプリのメッセージで先生に聞いてください。電話では答えられません。また、電話番号やメールアドレスが変わった人は、今月の二十日までに事務室に言ってください。番号を間違えたときは、すぐに電話を切ってください。",
+    "translation": "Pengumuman dari kantor Sekolah Bahasa Jepang Midori. Mulai April, jam penerimaan telepon berubah. Hari Senin sampai Jumat pukul sembilan sampai lima sore. Hari Sabtu, Minggu, dan hari libur tidak menerima telepon. Kalau menelepon setelah jam kerja atau pada hari libur, mesin merekam pesan. Besok paginya orang kantor mendengarkan lalu menelepon balik. Saat merekam pesan, bicaralah pelan-pelan tentang nama, kelas, dan keperluan. Jadi kalau sedang terburu-buru, kirim pesan lewat aplikasi sekolah. Pesan di aplikasi bisa dibaca guru kapan saja. Kalau tidak ikut kelas, hubungi lewat aplikasi paling lambat tiga puluh menit sebelum kelas mulai. Kalau lapor tidak ikut kelas lewat telepon, telepon kantor paling lambat pukul delapan setengah. Setelah pukul delapan setengah, telepon tidak diterima. Pertanyaan pelajaran dikirim lewat pesan aplikasi kepada guru. Lewat telepon tidak bisa dijawab. Selain itu, orang yang nomor telepon atau alamat emailnya berubah harus memberi tahu kantor paling lambat tanggal dua puluh bulan ini. Kalau salah nomor, segera tutup telepon.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n4-rein-204",
+    "exam": "n4",
+    "type": "reading_information",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 331,
+    "prompt": "アニさんは今日の授業の質問があります。今は夜の七時で、学校の事務室はもう閉まっています。アニさんはどうすればいいですか。",
+    "choices": [
+      {
+        "text": "八時半までに事務室に電話をして、質問する。"
+      },
+      {
+        "text": "事務室に電話をして、機械に質問を{録音|ろくおん}する。"
+      },
+      {
+        "text": "学校のアプリで、先生に質問のメッセージを送る。"
+      },
+      {
+        "text": "次の日の朝、事務室から電話が来るまで待つ。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Ani punya pertanyaan tentang pelajaran hari ini. Sekarang pukul tujuh malam dan kantor sekolah sudah tutup. Apa yang sebaiknya Ani lakukan?",
+    "explanation": "Pertanyaan tentang pelajaran harus dikirim lewat aplikasi sekolah, dan guru bisa membacanya kapan saja. Telepon di luar jam kerja hanya merekam pesan, bukan menjawab pertanyaan pelajaran.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini berarti menelepon kantor sebelum pukul delapan setengah untuk bertanya. Aturan pukul delapan setengah itu untuk lapor tidak ikut kelas, bukan untuk pertanyaan, dan kantor sudah tutup pada pukul tujuh malam."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini berarti menelepon kantor lalu merekam pertanyaan di mesin. Mesin memang merekam pesan di luar jam kerja, tetapi pertanyaan pelajaran tidak dijawab lewat telepon."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini berarti menunggu telepon dari kantor besok pagi. Itu berlaku untuk pesan yang direkam di mesin, sedangkan Ani tidak menelepon dan pertanyaan pelajaran harus lewat aplikasi."
+      }
+    ],
+    "evidence": "Teks menyebut 授業の質問は、アプリのメッセージで先生に聞いてください。電話では答えられません。 Jadi pertanyaan pelajaran dikirim lewat aplikasi, bukan lewat telepon atau mesin perekam.",
+    "tags": [
+      "pencarian-informasi",
+      "telepon-sekolah",
+      "pesan-aplikasi"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n4-stim-rein-204"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n4-stim-rein-205",
+    "exam": "n4",
+    "title": "みなと図書館からのお知らせ",
+    "text": "みなと{図書館|としょかん}からのお知らせ\n十月から、{図書館|としょかん}の開く時間が変わります。月曜日から金曜日は九時から二十時まで、土曜日と日曜日は十時から十八時までです。毎月の最後の水曜日は、本の{整理|せいり}をするため、休みます。\n本は一人五{冊|さつ}まで、二{週間|しゅうかん}借りることができます。返す日が{過|す}ぎても、次の月までなら、カウンターで言えば、もう二週間借りられます。ただし、返していない本があると、新しく借りることはできません。\n{借|か}りたい本が{図書館|としょかん}にないときは、{申|もう}し{込|こ}み{用紙|ようし}に書いて出してください。ほかの図書館から取り{寄|よ}せます。一冊二百円で、一週間ぐらいかかります。\n毎週土曜日の十一時から、子供のための「おはなしの会」があります。申し込みはいりません。大人も{一緒|いっしょ}に聞くことができます。\n{図書館|としょかん}の{入|い}り{口|ぐち}の{横|よこ}に{返却|へんきゃく}ポストがあります。休みの日でも、ここに本を返せます。",
+    "translation": "Pengumuman dari Perpustakaan Minato. Mulai Oktober, jam buka perpustakaan berubah. Senin sampai Jumat pukul 9.00 sampai 20.00, Sabtu dan Minggu pukul 10.00 sampai 18.00. Rabu terakhir setiap bulan perpustakaan tutup untuk merapikan buku. Satu orang dapat meminjam paling banyak lima buku selama dua minggu. Kalau lewat tanggal kembali, asalkan belum lewat bulan berikutnya, cukup bilang di loket dan buku bisa diperpanjang dua minggu lagi. Namun, kalau masih ada buku yang belum dikembalikan, buku baru tidak bisa dipinjam. Kalau buku yang ingin dipinjam tidak ada di perpustakaan, tulis di formulir permintaan lalu serahkan. Buku akan didatangkan dari perpustakaan lain. Satu buku 200 yen dan perlu waktu sekitar satu minggu. Setiap Sabtu pukul 11.00 ada おはなしの会 untuk anak-anak. Tidak perlu mendaftar. Orang dewasa juga bisa ikut mendengarkan. Di samping pintu masuk perpustakaan ada kotak pengembalian. Pada hari libur pun buku bisa dikembalikan di situ.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n4-rein-205",
+    "exam": "n4",
+    "type": "reading_information",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 332,
+    "prompt": "サリさんは十月の土曜日の午前中に、子供と{一緒|いっしょ}に{図書館|としょかん}へ行く予定です。十一時からの「おはなしの会」に参加してから、本を五冊借りたいと思っています。この予定について、正しい説明はどれですか。",
+    "choices": [
+      {
+        "text": "土曜日は九時から開いているので、「おはなしの会」の前に本を五{冊|さつ}借りられる。"
+      },
+      {
+        "text": "「おはなしの会」は子供だけの会で、{大人|おとな}は中で聞くことができない。"
+      },
+      {
+        "text": "「おはなしの会」に参加するには、一{週間|しゅうかん}ぐらい前に申し込んで、二百{円|えん}払わなければならない。"
+      },
+      {
+        "text": "「おはなしの会」は十一時からで、申し込みはいらない。会の後で、本を五{冊|さつ}借りることができる。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Sari berencana pergi ke perpustakaan pada Sabtu pagi bulan Oktober bersama anaknya. Ia ingin ikut おはなしの会 yang mulai pukul 11.00, lalu meminjam lima buku. Penjelasan mana yang benar tentang rencana ini?",
+    "explanation": "Sabtu termasuk akhir pekan, jadi perpustakaan baru buka pukul 10.00 dan tutup pukul 18.00. おはなしの会 diadakan setiap Sabtu pukul 11.00 untuk anak-anak, tidak perlu mendaftar, dan orang dewasa juga boleh ikut mendengarkan. Setelah acara selesai, Sari masih punya waktu sampai pukul 18.00 dan bisa meminjam sampai lima buku sesuai batas 一人五冊まで.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini menyebut perpustakaan buka pukul 9.00 pada Sabtu dan buku bisa dipinjam sebelum おはなしの会, padahal jam 9.00 hanya berlaku Senin sampai Jumat, sedangkan Sabtu dan Minggu baru buka pukul 10.00."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini menganggap おはなしの会 hanya untuk anak dan orang dewasa tidak bisa mendengarkan di dalam, padahal teks justru menyebut 大人も一緒に聞くことができます."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini menyebut harus mendaftar sekitar seminggu sebelumnya dan membayar 200 yen, padahal itu syarat untuk 取り寄せ buku dari perpustakaan lain, bukan untuk おはなしの会 yang tidak memerlukan pendaftaran."
+      }
+    ],
+    "evidence": "Teks menyebut 土曜日と日曜日は十時から十八時まで, 毎週土曜日の十一時から、子供のための「おはなしの会」があります。申し込みはいりません。大人も一緒に聞くことができます, dan 本は一人五冊まで.",
+    "tags": [
+      "pencarian-informasi",
+      "pengumuman-perpustakaan",
+      "jam-buka"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n4-stim-rein-205"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n4-stim-resh-201",
+    "exam": "n4",
+    "title": "うさぎのモカ",
+    "text": "{学校|がっこう}でうさぎを{飼|か}っています。{名前|なまえ}はモカです。{世話|せわ}は{日直|にっちょく}がします。{朝|あさ}は{教室|きょうしつ}に{来|く}る{前|まえ}に、{水|みず}を{新|あたら}しいものに{変|か}えて、えさをあげます。{昼休み|ひるやすみ}には、{小屋|こや}をきれいにします。でも、{雨|あめ}の{日|ひ}は{外|そと}に{出|だ}さないで、{小屋|こや}の{中|なか}で{休|やす}ませます。{土曜日|どようび}と{日曜日|にちようび}は{先生|せんせい}が{世話|せわ}をします。モカは{大|おお}きな{音|おと}がきらいなので、{静|しず}かに{見|み}てください。",
+    "translation": "Di sekolah kami memelihara kelinci. Namanya Moka. Yang merawatnya adalah siswa piket harian. Pagi hari, sebelum masuk ke kelas, kami mengganti air dengan yang baru dan memberi makan. Saat istirahat siang, kami membersihkan kandangnya. Tetapi, pada hari hujan kami tidak mengeluarkannya dan membiarkannya beristirahat di dalam kandang. Pada hari Sabtu dan Minggu, guru yang merawat. Karena Moka tidak suka suara keras, tolong lihat dengan tenang.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n4-resh-201",
+    "exam": "n4",
+    "type": "reading_short",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 333,
+    "prompt": "モカの{世話|せわ}について、{正|ただ}しいものはどれですか。",
+    "choices": [
+      {
+        "text": "{土曜日|どようび}と{日曜日|にちようび}は、{日直|にっちょく}の{生徒|せいと}が{世話|せわ}をします。"
+      },
+      {
+        "text": "{朝|あさ}、{教室|きょうしつ}に{来|き}てから{水|みず}を{変|か}えて、えさをあげます。"
+      },
+      {
+        "text": "{雨|あめ}の{日|ひ}も、うさぎを{外|そと}に{出|だ}して{遊|あそ}ばせます。"
+      },
+      {
+        "text": "{大|おお}きな{音|おと}を{出|だ}さないで、{静|しず}かに{見|み}ます。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Manakah yang benar tentang cara merawat Moka?",
+    "explanation": "Teks menjelaskan urutan perawatan harian, siapa yang bertugas di akhir pekan, dan aturan saat hujan. Yang benar adalah menjaga agar tidak berisik karena Moka tidak suka suara keras, jadi kita harus melihatnya dengan tenang.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "日直の生徒が世話をします berarti siswa piket yang merawat, padahal di hari Sabtu dan Minggu yang merawat adalah guru."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "朝、教室に来てから水を変えて berarti mengganti air setelah sampai di kelas, padahal teks menyebut 教室に来る前に, yaitu sebelum masuk kelas."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "雨の日も外に出して遊ばせます berarti tetap mengajak keluar saat hujan, sedangkan teks melarang mengeluarkannya pada hari hujan."
+      }
+    ],
+    "evidence": "朝は教室に来る前に、水を新しいものに変えて、えさをあげます menunjukkan waktu yang benar. 雨の日は外に出さないで、小屋の中で休ませます menjelaskan aturan saat hujan. 土曜日と日曜日は先生が世話をします menunjukkan siapa yang bertugas di akhir pekan. 大きな音がきらいなので、静かに見てください menjelaskan kenapa harus tenang.",
+    "tags": [
+      "membaca-pendek",
+      "hewan",
+      "perawatan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n4-stim-resh-201"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n4-stim-resh-202",
+    "exam": "n4",
+    "title": "土曜日の買い物",
+    "text": "{今週|こんしゅう}の{土曜日|どようび}、{友達|ともだち}の{誕生日|たんじょうび}のプレゼントを{買|か}いに{行|い}きます。{駅|えき}の{前|まえ}の{店|みせ}で、{青|あお}いマグカップを{買|か}うつもりです。でも、{天気|てんき}が{悪|わる}かったら、{家|いえ}の{近|ちか}くの{店|みせ}にします。{予算|よさん}は2000{円|えん}です。{袋|ふくろ}は{要|い}りません。{自分|じぶん}の{袋|ふくろ}を{持|も}って{行|い}きます。{友達|ともだち}と{駅|えき}で{会|あ}って、{一緒|いっしょ}に{行|い}きます。プレゼントは{渡|わた}した{後|あと}で、{店|みせ}の{近|ちか}くのカフェでお{茶|ちゃ}を{飲|の}みます。",
+    "translation": "Hari Sabtu minggu ini, saya akan pergi membeli hadiah ulang tahun teman. Saya berencana membeli mug biru di toko depan stasiun. Tetapi, kalau cuaca buruk, saya akan memilih toko dekat rumah. Anggarannya 2000 yen. Saya tidak perlu kantong. Saya akan membawa kantong sendiri. Saya bertemu teman di stasiun lalu pergi bersama. Setelah memberikan hadiah, saya akan minum teh di kafe dekat toko.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n4-resh-202",
+    "exam": "n4",
+    "type": "reading_short",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 334,
+    "prompt": "この{人|ひと}はプレゼントを{買|か}う{日|ひ}にどうしますか。",
+    "choices": [
+      {
+        "text": "{友達|ともだち}と{家|いえ}で{会|あ}ってから、{一緒|いっしょ}に{店|みせ}へ{行|い}きます。"
+      },
+      {
+        "text": "{店|みせ}の{袋|ふくろ}をもらって、その{中|なか}にプレゼントを{入|い}れます。"
+      },
+      {
+        "text": "{天気|てんき}が{良|よ}ければ、{駅|えき}の{前|まえ}の{店|みせ}で{青|あお}いマグカップを{買|か}います。"
+      },
+      {
+        "text": "{天気|てんき}が{悪|わる}くても、{駅|えき}の{前|まえ}の{店|みせ}で{青|あお}いマグカップを{買|か}います。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Apa yang dilakukan orang ini pada hari membeli hadiah?",
+    "explanation": "Orang ini berencana membeli mug biru di toko depan stasiun, tetapi kalau cuaca buruk akan memilih toko dekat rumah. Ia juga bertemu teman di stasiun dan membawa kantong sendiri. Jadi pilihan yang benar adalah yang menyebut cuaca baik dan toko depan stasiun.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini berarti bertemu teman di rumah lalu pergi bersama. Teks menyebut mereka bertemu di stasiun."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini berarti meminta kantong toko dan memasukkan hadiah ke dalamnya. Teks menyebut kantong tidak diperlukan dan ia membawa kantong sendiri."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini berarti tetap membeli di toko depan stasiun walaupun cuaca buruk. Teks menyebut kalau cuaca buruk, orang ini memilih toko dekat rumah."
+      }
+    ],
+    "evidence": "駅の前の店で、青いマグカップを買うつもりです menunjukkan rencana awal. 天気が悪かったら、家の近くの店にします menunjukkan toko berubah jika cuaca buruk. 友達と駅で会って menunjukkan tempat bertemu. 袋は要りません dan 自分の袋を持って行きます menunjukkan ia tidak memakai kantong toko.",
+    "tags": [
+      "membaca-pendek",
+      "belanja",
+      "rencana"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n4-stim-resh-202"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n4-stim-resh-203",
+    "exam": "n4",
+    "title": "秋まつりの お知らせ",
+    "text": "{十一月|じゅういちがつ}{三日|みっか}（{日|にち}）に、{中央公園|ちゅうおうこうえん}で{秋|あき}まつりがあります。{午前|ごぜん}{十時|じゅうじ}から、{子ども会|こどもかい}のダンスがあります。{十一時|じゅういちじ}からは、{町|まち}の{人|ひと}が{作|つく}った{料理|りょうり}を{売|う}ります。{食|た}べ{物|もの}を{買|か}う{人|ひと}は、{自分|じぶん}の{お皿|おさら}を{持|も}ってきてください。{午後|ごご}{二時|にじ}からは、みんなで{写真|しゃしん}を{撮|と}ります。{雨|あめ}の{日|ひ}は、ダンスと{写真|しゃしん}は{体育館|たいいくかん}で{行|おこな}いますが、{料理|りょうり}は{売|う}りません。",
+    "translation": "Pengumuman Festival Musim Gugur. Pada tanggal 3 November (Minggu), di Taman Chuo ada festival musim gugur. Mulai pukul 10 pagi ada tari dari perkumpulan anak-anak. Mulai pukul 11, orang-orang kota menjual makanan yang mereka buat. Orang yang membeli makanan, tolong bawa piring sendiri. Mulai pukul 2 siang, semua orang berfoto bersama. Kalau hari hujan, tari dan foto dilakukan di gedung olahraga, tetapi makanan tidak dijual.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n4-resh-203",
+    "exam": "n4",
+    "type": "reading_short",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 335,
+    "prompt": "このお知らせによると、{雨|あめ}の{日|ひ}はどうなりますか。",
+    "choices": [
+      {
+        "text": "{雨|あめ}の{日|ひ}は、ダンスだけ{体育館|たいいくかん}で{行|おこな}いますが、{写真|しゃしん}と{料理|りょうり}は{公園|こうえん}でやります。"
+      },
+      {
+        "text": "{雨|あめ}の{日|ひ}は、ダンスと{写真|しゃしん}は{体育館|たいいくかん}で{行|おこな}いますが、{料理|りょうり}は{売|う}りません。"
+      },
+      {
+        "text": "{雨|あめ}の{日|ひ}は、{写真|しゃしん}と{料理|りょうり}は{公園|こうえん}で{行|おこな}いますが、ダンスはありません。"
+      },
+      {
+        "text": "{雨|あめ}の{日|ひ}は、ダンスと{料理|りょうり}は{体育館|たいいくかん}で{行|おこな}いますが、{写真|しゃしん}は{撮|と}りません。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Menurut pengumuman ini, apa yang terjadi pada hari hujan?",
+    "explanation": "Jawabannya ada di kalimat terakhir. Saat hujan, tari dan foto pindah ke gedung olahraga, sedangkan penjualan makanan dibatalkan. Pilihan lain menukar kegiatan dan tempatnya, jadi keliru.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini berarti hanya tari yang dilakukan di gedung olahraga, sedangkan foto dan makanan tetap di taman. Itu salah karena foto juga pindah ke gedung olahraga dan makanan tidak dijual."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti foto dan makanan dilakukan di taman, tetapi tidak ada tari. Itu salah karena saat hujan foto dilakukan di gedung olahraga dan makanan tidak dijual, bukan di taman."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini berarti tari dan penjualan makanan dilakukan di gedung olahraga, tetapi foto tidak diambil. Itu salah karena teks menyebutkan tari dan foto yang pindah ke gedung olahraga, sedangkan makanan tidak dijual."
+      }
+    ],
+    "evidence": "雨の日は、ダンスと写真は体育館で行いますが、料理は売りません menunjukkan perubahan saat hujan. 午前十時から dan 午後二時から hanya jadwal kegiatan, bukan aturan saat hujan.",
+    "tags": [
+      "membaca-pendek",
+      "acara-kota",
+      "pengumuman"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n4-stim-resh-203"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n4-stim-resh-204",
+    "exam": "n4",
+    "title": "明日の会議",
+    "text": "{佐藤|さとう}さんへ\nおつかれさまです。{山田|やまだ}です。\n{明日|あした}の{会議|かいぎ}は、{午後|ごご}2{時|じ}からになりました。{午前中|ごぜんちゅう}に{使|つか}う{会議室|かいぎしつ}が{取|と}れなかったからです。{資料|しりょう}は、{今日|きょう}の{夕方|ゆうがた}までに{私|わたし}がコピーします。{佐藤|さとう}さんは、{机|つくえ}の{上|うえ}にある{青|あお}いファイルを{確認|かくにん}して、{足|た}りないページがあればメールで{知|し}らせてください。お{昼|ひる}は12{時|じ}に{会社|かいしゃ}の{前|まえ}で{集|あつ}まります。",
+    "translation": "Untuk Sato. Terima kasih atas kerja kerasmu. Saya Yamada. Rapat besok menjadi mulai jam 2 siang. Penyebabnya, ruang rapat yang akan dipakai pada pagi hari tidak bisa didapat. Dokumennya akan saya salin sebelum sore ini. Sato, tolong periksa file biru di atas meja, dan kalau ada halaman yang kurang, beri tahu saya lewat email. Makan siang kita kumpul di depan kantor jam 12.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n4-resh-204",
+    "exam": "n4",
+    "type": "reading_short",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 336,
+    "prompt": "{佐藤|さとう}さんは{明日|あした}、{何|なに}をしなければなりませんか。",
+    "choices": [
+      {
+        "text": "{午後|ごご}2{時|じ}までに{会議室|かいぎしつ}へ{行|い}って、ファイルを{山田|やまだ}さんに{渡|わた}す。"
+      },
+      {
+        "text": "12{時|じ}に{会社|かいしゃ}の{前|まえ}で{集|あつ}まって、みんなで{資料|しりょう}を{作|つく}る。"
+      },
+      {
+        "text": "{机|つくえ}の{上|うえ}の{青|あお}いファイルを{見|み}て、ページが{足|た}りなければメールで{知|し}らせる。"
+      },
+      {
+        "text": "{午前中|ごぜんちゅう}に{会議室|かいぎしつ}を{取|と}って、{資料|しりょう}をコピーする。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Apa yang harus dilakukan Sato besok?",
+    "explanation": "Yang ditanyakan adalah tugas Sato. Yamada yang akan menyalin dokumen, jadi Sato hanya perlu memeriksa file biru di atas meja dan memberi tahu halaman yang kurang lewat email. Pertemuan jam 12 di depan kantor hanya untuk makan siang bersama.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "午後2時までに会議室へ行って、ファイルを渡す berarti pergi ke ruang rapat sebelum jam 2 dan menyerahkan file. Rapat memang jam 2, tetapi Sato tidak diminta pergi ke ruang rapat atau menyerahkan file kepada Yamada."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "みんなで資料を作る berarti membuat dokumen bersama. Jam 12 di depan kantor hanya untuk makan siang bersama, bukan untuk membuat dokumen."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "午前中に会議室を取って、資料をコピーする berarti memesan ruang rapat pada pagi hari dan menyalin dokumen. Padahal ruang rapat pagi itu tidak bisa dipakai, dan yang menyalin dokumen adalah Yamada, bukan Sato."
+      }
+    ],
+    "evidence": "佐藤さんは、机の上にある青いファイルを確認して、足りないページがあればメールで知らせてください menegaskan tugas Sato. 資料は、今日の夕方までに私がコピーします menunjukkan Yamada yang menyalin dokumen, dan お昼は12時に会社の前で集まります hanya untuk makan siang bersama.",
+    "tags": [
+      "membaca-pendek",
+      "email-kantor",
+      "tugas-kerja"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n4-stim-resh-204"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n4-stim-resh-205",
+    "exam": "n4",
+    "title": "アルバイトの お知らせ",
+    "text": "アルバイトのみなさんへ\n{来週|らいしゅう}の{土曜日|どようび}はお{客|きゃく}さんが{多|おお}いので、{田中|たなか}さんと{山田|やまだ}さんは{朝|あさ} 9{時|じ}から 3{時|じ}まで{店|みせ}に{入|はい}ってください。お{昼|ひる}{休|やす}みは 30{分|ふん}で、{二人|ふたり}は{一緒|いっしょ}に{休|やす}まないで、{一人|ひとり}ずつ{休|やす}みます。{新|あたら}しいレジの{使|つか}い{方|かた}は、{金曜日|きんようび}の{夜|よる} 7{時|じ}から{練習|れんしゅう}します。その{前|まえ}に、マニュアルを{読|よ}んでおいてください。わからないことがあれば、{店長|てんちょう}の{佐々木|ささき}に{聞|き}いてください。",
+    "translation": "Untuk semua pekerja paruh waktu. Karena Sabtu minggu depan banyak pembeli, Tanaka dan Yamada tolong masuk toko dari jam 9 pagi sampai jam 3. Istirahat makan siangnya 30 menit, dan keduanya tidak istirahat bersamaan, melainkan satu per satu. Cara memakai kasir baru akan dilatih mulai Jumat malam jam 7. Sebelum itu, tolong baca manualnya. Kalau ada yang tidak dimengerti, tanyakan kepada manajer Sasaki.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n4-resh-205",
+    "exam": "n4",
+    "type": "reading_short",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 337,
+    "prompt": "{田中|たなか}さんと{山田|やまだ}さんは{来週|らいしゅう}の{土曜日|どようび}のお{昼|ひる}にどうしますか。",
+    "choices": [
+      {
+        "text": "{一緒|いっしょ}に{休|やす}まないで、{一人|ひとり}ずつ 30{分|ふん}{休|やす}みます。"
+      },
+      {
+        "text": "お{昼|ひる}{休|やす}みはないので、3{時|じ}まで{休|やす}まないで{働|はたら}きます。"
+      },
+      {
+        "text": "{店長|てんちょう}の{佐々木|ささき}さんも{一緒|いっしょ}に{休|やす}みます。"
+      },
+      {
+        "text": "{二人|ふたり}は{一緒|いっしょ}に 30{分|ふん}{休|やす}みます。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Apa yang dilakukan Tanaka dan Yamada pada waktu makan siang Sabtu minggu depan?",
+    "explanation": "Yang ditanyakan adalah kegiatan Tanaka dan Yamada saat makan siang hari Sabtu. Teks menyebut jam makan siang 30 menit dan 二人は 一緒に 休まないで、一人ずつ 休みます, jadi mereka tidak istirahat bersamaan, melainkan bergiliran satu per satu. Jam 9 sampai 3 adalah jam kerja mereka, bukan jam istirahat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "お昼休みは ない artinya tidak ada istirahat makan siang, dan 3時まで 休まないで 働きます artinya bekerja tanpa istirahat sampai jam 3. Teks menyebut ada istirahat 30 menit, jadi pilihan ini keliru."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "店長の 佐々木さんも 一緒に 休みます artinya manajer Sasaki juga ikut istirahat bersama mereka, padahal Sasaki hanya disebut sebagai orang yang bisa ditanya kalau ada yang tidak mengerti."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "二人は 一緒に 30分 休みます artinya keduanya istirahat bersama selama 30 menit, padahal teks justru menyuruh mereka tidak istirahat bersamaan."
+      }
+    ],
+    "evidence": "お昼休みは 30分で、二人は 一緒に 休まないで、一人ずつ 休みます menjadi dasar jawaban. 朝 9時から 3時まで adalah jam kerja mereka, dan 店長の 佐々木に 聞いてください hanya menunjukkan tempat bertanya.",
+    "tags": [
+      "membaca-pendek",
+      "kerja-paruh-waktu",
+      "pengumuman-toko"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n4-stim-resh-205"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n4-stim-resh-206",
+    "exam": "n4",
+    "title": "ことばと文化の会",
+    "text": "{来週|らいしゅう}の{土曜日|どようび}に、{日本語|にほんご}クラスで「ことばと{文化|ぶんか}」の{会|かい}があります。{一人|ひとり}ずつ、{自分|じぶん}の{国|くに}のあいさつを{紹介|しょうかい}します。{紹介|しょうかい}する{言葉|ことば}は、{前|まえ}の{日|ひ}までに{先生|せんせい}にメールで{送|おく}ってください。{当日|とうじつ}は、{写真|しゃしん}や{地図|ちず}を{使|つか}ってもいいですが、{長|なが}い{説明|せつめい}は{要|い}りません。{聞|き}いている{人|ひと}に、その{言葉|ことば}をいつ{使|つか}うかが{分|わ}かるように{話|はな}してください。",
+    "translation": "Sabtu minggu depan, di kelas bahasa Jepang ada acara 'Kata dan Budaya'. Setiap orang memperkenalkan salam dari negaranya masing-masing. Kata yang akan diperkenalkan harus dikirim ke guru lewat email paling lambat sehari sebelumnya. Pada hari acara, boleh memakai foto atau peta, tetapi penjelasan panjang tidak perlu. Tolong bicara agar orang yang mendengarkan bisa mengerti kapan kata itu dipakai.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n4-resh-206",
+    "exam": "n4",
+    "type": "reading_short",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 338,
+    "prompt": "この{会|かい}で、{発表|はっぴょう}する{人|ひと}は何をしなければなりませんか。",
+    "choices": [
+      {
+        "text": "{写真|しゃしん}や{地図|ちず}をたくさん{使|つか}って、{長|なが}い{説明|せつめい}をします。"
+      },
+      {
+        "text": "{前|まえ}の{日|ひ}までに{言葉|ことば}を{先生|せんせい}に{送|おく}り、{当日|とうじつ}はその{言葉|ことば}をいつ{使|つか}うかが{分|わ}かるように{話|はな}します。"
+      },
+      {
+        "text": "{自分|じぶん}の{国|くに}のあいさつを、{先生|せんせい}だけに{写真|しゃしん}で{見|み}せます。"
+      },
+      {
+        "text": "{当日|とうじつ}、{先生|せんせい}に{言葉|ことば}をメールで{送|おく}ってから、あいさつを{紹介|しょうかい}します。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Apa yang harus dilakukan orang yang tampil di acara ini?",
+    "explanation": "Yang ditanyakan adalah kewajiban orang yang tampil. Mereka harus mengirim kata ke guru lewat email paling lambat sehari sebelumnya, lalu pada hari acara menjelaskan kapan kata itu dipakai agar pendengar paham. Foto dan peta hanya boleh dipakai, bukan wajib, dan penjelasan panjang tidak diminta.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini berarti memakai banyak foto dan peta lalu memberi penjelasan panjang. Teks membolehkan foto dan peta, tetapi justru mengatakan penjelasan panjang tidak perlu."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti memperlihatkan salam dari negaranya hanya kepada guru dengan foto. Teks bilang salam diperkenalkan kepada orang-orang yang mendengarkan, dan foto bukan keharusan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini berarti pada hari acara mengirim kata lewat email ke guru dulu, baru memperkenalkan salam. Padahal pengiriman harus dilakukan paling lambat sehari sebelumnya."
+      }
+    ],
+    "evidence": "前の日までに先生にメールで送ってください menentukan batas pengiriman, sedangkan いつ使うかが分かるように話してください menjelaskan isi presentasi.",
+    "tags": [
+      "membaca-pendek",
+      "bahasa-budaya",
+      "acara-kelas"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n4-stim-resh-206"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n4-stim-resh-207",
+    "exam": "n4",
+    "title": "引っ越しのお知らせ",
+    "text": "{佐藤|さとう}さんへ\n{来月|らいげつ}の{十日|とおか}に{引|ひ}っ{越|こ}します。{新|あたら}しい{家|いえ}は{駅|えき}から{遠|とお}いですが、{静|しず}かです。{今|いま}の{部屋|へや}の{荷物|にもつ}は、{前|まえ}の{日|ひ}に{友達|ともだち}と{運|はこ}びます。{小|ちい}さい{箱|はこ}は{自分|じぶん}で{運|はこ}びます。{引|ひ}っ{越|こ}しの{日|ひ}は、{大|おお}きい{机|つくえ}だけを{運|はこ}びます。{新|あたら}しい{家|いえ}の{鍵|かぎ}は、{八日|ようか}にもらいます。{手伝|てつだ}ってくれるなら、{七日|なのか}までに{教|おし}えてください。よろしくお{願|ねが}いします。{田中|たなか}",
+    "translation": "Untuk Sato. Bulan depan tanggal 10 saya pindah. Rumah baru jauh dari stasiun, tetapi tenang. Barang-barang kamar saya sekarang akan saya angkut sehari sebelumnya bersama teman. Kotak kecil saya angkut sendiri. Pada hari pindahan, hanya meja besar yang saya angkut. Kunci rumah baru saya terima tanggal 8. Kalau kamu bisa membantu, tolong beri tahu paling lambat tanggal 7. Terima kasih banyak. Tanaka.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n4-resh-207",
+    "exam": "n4",
+    "type": "reading_short",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 339,
+    "prompt": "{引|ひ}っ{越|こ}しの{日|ひ}に、{田中|たなか}さんは何をしますか。",
+    "choices": [
+      {
+        "text": "{友達|ともだち}と{一緒|いっしょ}に、{全部|ぜんぶ}の{荷物|にもつ}を{運|はこ}びます。"
+      },
+      {
+        "text": "{大|おお}きい{机|つくえ}だけを{運|はこ}びます。"
+      },
+      {
+        "text": "{駅|えき}の{近|ちか}くの{新|あたら}しい{家|いえ}に{荷物|にもつ}を{運|はこ}びます。"
+      },
+      {
+        "text": "{七日|なのか}までに{佐藤|さとう}さんに{手伝|てつだ}いを{頼|たの}みます。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Pada hari pindahan, apa yang dilakukan Tanaka?",
+    "explanation": "Yang ditanyakan adalah kegiatan Tanaka pada hari pindahan. Memo menyebut barang-barang kamar sekarang diangkut sehari sebelumnya bersama teman, sedangkan pada hari pindahan hanya meja besar yang diangkut. Kunci rumah baru diterima tanggal 8, dan kalau Sato bisa membantu, Sato yang memberi tahu paling lambat tanggal 7.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "友達と一緒に全部の荷物を運びます berarti mengangkut semua barang bersama teman. Itu dilakukan sehari sebelum pindah, bukan pada hari pindahan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "駅の近くの新しい家に荷物を運びます berarti mengangkut barang ke rumah baru dekat stasiun. Padahal di memo tertulis rumah barunya jauh dari stasiun."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "七日に佐藤さんに手伝いを頼みます berarti meminta bantuan Sato paling lambat tanggal 7. Yang diminta justru Sato memberi tahu Tanaka kalau bisa membantu, bukan Tanaka meminta bantuan."
+      }
+    ],
+    "evidence": "引っ越しの日は、大きい机だけを運びます memberi jawaban langsung. 前の日に友達と運びます menjelaskan barang lain, 駅から遠いです menjelaskan rumah baru, dan 手伝ってくれるなら、七日までに教えてください menjelaskan siapa yang memberi kabar.",
+    "tags": [
+      "membaca-pendek",
+      "memo-pindahan",
+      "pindah-rumah"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n4-stim-resh-207"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n4-stim-resh-208",
+    "exam": "n4",
+    "title": "スマホの教室",
+    "text": "{佐藤|さとう}さんへ\n{来週|らいしゅう}の{土曜日|どようび}、{公民館|こうみんかん}でスマホの{教室|きょうしつ}があります。{時間|じかん}は{午前|ごぜん}{十時|じゅうじ}から{十二時|じゅうにじ}までです。{自分|じぶん}のスマホを{持|も}って{来|き}てください。{写真|しゃしん}の{送|おく}り{方|かた}と、{便利|べんり}なアプリの{使|つか}い{方|かた}を{練習|れんしゅう}します。{前|まえ}に{申|もう}し{込|こ}んだ{人|ひと}だけ{参加|さんか}できます。{水曜日|すいようび}までに、{参加|さんか}するかどうかを{返事|へんじ}してください。わからないことがあったら、{教室|きょうしつ}の{先生|せんせい}に{聞|き}いてください。",
+    "translation": "Untuk Sato. Sabtu minggu depan ada kelas smartphone di balai warga. Waktunya dari pukul sepuluh pagi sampai pukul dua belas siang. Tolong bawa smartphone sendiri. Kita akan berlatih cara mengirim foto dan cara memakai aplikasi yang berguna. Yang bisa ikut hanya orang yang sudah mendaftar sebelumnya. Tolong balas apakah akan ikut atau tidak sebelum hari Rabu. Kalau ada yang tidak dimengerti, tanyakan kepada guru di kelas.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n4-resh-208",
+    "exam": "n4",
+    "type": "reading_short",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 340,
+    "prompt": "{佐藤|さとう}さんは{水曜日|すいようび}までに{何|なに}をしなければなりませんか。",
+    "choices": [
+      {
+        "text": "{教室|きょうしつ}で{使|つか}う{自分|じぶん}のスマホを、{水曜日|すいようび}までに{買|か}います。"
+      },
+      {
+        "text": "{水曜日|すいようび}までに、{公民館|こうみんかん}へ{行|い}って{先生|せんせい}に{会|あ}います。"
+      },
+      {
+        "text": "{水曜日|すいようび}までに、{便利|べんり}なアプリを{一|ひと}つ{作|つく}ります。"
+      },
+      {
+        "text": "{水曜日|すいようび}までに、{教室|きょうしつ}に{参加|さんか}するかどうかを{知|し}らせます。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Apa yang harus dilakukan Sato sebelum hari Rabu?",
+    "explanation": "Yang ditanyakan adalah hal yang harus dilakukan Sato sebelum hari Rabu. Teks meminta Sato membalas apakah akan ikut kelas atau tidak, jadi pilihan yang benar adalah memberi kabar tentang keikutsertaannya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini berarti membeli smartphone sendiri untuk dipakai di kelas sebelum hari Rabu. Padahal teks meminta membawa smartphone yang sudah dimiliki, bukan membelinya."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini berarti pergi ke balai warga dan bertemu guru sebelum hari Rabu. Kelasnya diadakan hari Sabtu, dan tidak ada perintah untuk pergi ke sana sebelum Rabu."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti membuat satu aplikasi yang berguna sebelum hari Rabu. Teks hanya menyebut latihan cara memakai aplikasi yang berguna, bukan membuat aplikasi."
+      }
+    ],
+    "evidence": "水曜日までに、参加するかどうかを返事してください adalah permintaan utama kepada Sato. Kalimat lain menjelaskan jadwal kelas, barang yang dibawa, dan isi latihan.",
+    "tags": [
+      "membaca-pendek",
+      "pengumuman",
+      "teknologi"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n4-stim-resh-208"
+  }
+]

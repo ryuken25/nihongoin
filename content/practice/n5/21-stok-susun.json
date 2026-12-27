@@ -1,0 +1,188 @@
+[
+  {
+    "id": "n5-seor-201",
+    "exam": "n5",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 351,
+    "prompt": "＿＿ ★ ＿＿ ＿＿。",
+    "choices": [
+      {
+        "text": "{静|しず}かです"
+      },
+      {
+        "text": "とても"
+      },
+      {
+        "text": "{人|ひと}は"
+      },
+      {
+        "text": "{隣|となり}の{部屋|へや}の"
+      }
+    ],
+    "answerIndex": 2,
+    "starPosition": 2,
+    "correctOrder": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "translation": "Tetangga kamar sebelah sangat pendiam.",
+    "explanation": "Kunci urutannya adalah frasa penerang yang harus mendahului 人 dan とても yang harus mendahului 静かです. Bintang diisi 人は karena topik muncul setelah penerangnya dan sebelum penguat serta kata sifat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "静かです ada di posisi keempat, sedangkan ★ ada di posisi kedua yang diisi 人は."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "とても ada di posisi ketiga, sedangkan ★ ada di posisi kedua yang diisi 人は."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "隣の部屋の ada di posisi pertama, sedangkan ★ ada di posisi kedua yang diisi 人は."
+      }
+    ],
+    "evidence": "Urutan 0,1,2,3 membentuk 隣の部屋の人はとても静かです.",
+    "tags": [
+      "tetangga",
+      "n5",
+      "concept:shizuka-desu"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-seor-202",
+    "exam": "n5",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 352,
+    "prompt": "＿＿ ＿＿ ＿＿ ★。",
+    "choices": [
+      {
+        "text": "ください"
+      },
+      {
+        "text": "{教|おし}えて"
+      },
+      {
+        "text": "{携帯|けいたい}の"
+      },
+      {
+        "text": "{番号|ばんごう}を"
+      }
+    ],
+    "answerIndex": 0,
+    "starPosition": 4,
+    "correctOrder": [
+      2,
+      3,
+      1,
+      0
+    ],
+    "translation": "Tolong beri tahu nomor ponsel.",
+    "explanation": "Kunci urutannya adalah frasa 携帯の yang harus mendahului 番号 dan を yang menandai objek. Bintang diisi ください karena bentuk て di 教えて baru menjadi permintaan lengkap dengan ください.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "教えて ada di posisi ketiga, sedangkan ★ ada di posisi keempat yang diisi ください."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "携帯の ada di posisi pertama, sedangkan ★ ada di posisi keempat yang diisi ください."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "番号を ada di posisi kedua, sedangkan ★ ada di posisi keempat yang diisi ください."
+      }
+    ],
+    "evidence": "Urutan 0,1,2,3 membentuk 携帯の番号を教えてください.",
+    "tags": [
+      "teknologi",
+      "n5",
+      "concept:te-kudasai"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-seor-203",
+    "exam": "n5",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 353,
+    "prompt": "＿＿ ★ ＿＿ ＿＿。",
+    "choices": [
+      {
+        "text": "{帰|かえ}りました"
+      },
+      {
+        "text": "{薬屋|くすりや}で"
+      },
+      {
+        "text": "{薬|くすり}を{買|か}って、"
+      },
+      {
+        "text": "{家|うち}へ"
+      }
+    ],
+    "answerIndex": 2,
+    "starPosition": 2,
+    "correctOrder": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "translation": "Di apotek saya membeli obat, lalu pulang ke rumah.",
+    "explanation": "Kunci urutannya adalah 薬屋で sebagai tempat dan bentuk て yang menyambungkan dua kejadian berurutan. Bintang diisi 薬を買って、 karena kejadian membeli obat harus terjadi sebelum 帰りました.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "帰りました ada di posisi keempat, sedangkan ★ ada di posisi kedua yang diisi 薬を買って、."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "薬屋で ada di posisi pertama, sedangkan ★ ada di posisi kedua yang diisi 薬を買って、."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "家へ ada di posisi ketiga, sedangkan ★ ada di posisi kedua yang diisi 薬を買って、."
+      }
+    ],
+    "evidence": "Urutan 1,2,3,4 membentuk 薬屋で薬を買って、家へ帰りました.",
+    "tags": [
+      "apotek",
+      "n5",
+      "konsep-urutan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T05:02:29.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  }
+]
