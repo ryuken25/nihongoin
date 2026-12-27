@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { Button } from "@/components/Button";
+import { ExamContentNotice } from "@/components/ExamContentNotice";
+import { useExamContent } from "@/components/ExamContentProvider";
 import { Furigana } from "@/components/Furigana";
 import { SpeakerPortrait } from "@/components/SpeakerPortrait";
 import { StampBook } from "@/components/StampBook";
@@ -12,18 +14,17 @@ import { StoryLineView } from "@/components/StoryLineView";
 import { useGuest } from "@/components/GuestProvider";
 import { PEMERAN } from "@/config/pemeran";
 import type { LessonLevel } from "@/content/lesson-schema";
-import type { Question } from "@/content/schema";
 import type { LessonStory } from "@/content/story-schema";
 import { makePlannedSession } from "@/lib/planned-session";
 
-export function LessonOverview({ lesson, story, questions, questionCount }: {
+export function LessonOverview({ lesson, story, questionCount }: {
   lesson: LessonLevel;
   story: LessonStory | null;
-  questions: Question[];
   questionCount: number;
 }) {
   const router = useRouter();
   const { state, updateGuest } = useGuest();
+  const contentState = useExamContent(lesson.exam);
   const [notice, setNotice] = useState<string | null>(null);
   const basePath = `/belajar/${lesson.exam}/${lesson.chapterId}/${lesson.levelId}`;
   const earnedAt = state.stamps[lesson.id]?.earnedAt;
@@ -33,7 +34,7 @@ export function LessonOverview({ lesson, story, questions, questionCount }: {
     : [];
 
   function start() {
-    const session = makePlannedSession(state, questions, "level", lesson.id);
+    const session = makePlannedSession(state, contentState.content?.questions ?? [], "level", lesson.id, lesson.exam);
     if (!session) {
       setNotice("Soal untuk level ini belum cukup. Coba lagi nanti.");
       return;
@@ -59,10 +60,11 @@ export function LessonOverview({ lesson, story, questions, questionCount }: {
         </>
       ) : null}
       <p className="border-y border-line py-3 text-ink/75">{lesson.cards.length} kartu materi, lalu {questionCount} soal latihan.</p>
+      <ExamContentNotice state={contentState} />
       {notice ? <p role="alert" className="text-wrong">{notice}</p> : null}
       <div className="flex flex-col gap-3">
         <Button size="lg" onClick={() => router.push(`${basePath}/materi`)}>Baca materi dulu <ArrowRight aria-hidden size={20} /></Button>
-        <Button size="lg" variant="secondary" onClick={start}>Langsung latihan <ArrowRight aria-hidden size={20} /></Button>
+        <Button size="lg" variant="secondary" disabled={!contentState.content} onClick={start}>Langsung latihan <ArrowRight aria-hidden size={20} /></Button>
       </div>
       <p className="text-sm text-ink/65">Materi boleh dilewati. Kamu tetap bisa mendapat stempel setelah latihan selesai.</p>
       {story && earnedAt ? <StampBook story={story} earnedAt={earnedAt} furigana={state.settings.furigana} /> : null}

@@ -27,16 +27,15 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["postgres", "@electric-sql/pglite"],
   outputFileTracingIncludes: {
     "/api/*": ["./db/migrations/*.sql"],
-    "/api/mock/session": ["./content/mock/**/*"],
+    "/api/mock/session": ["./content/mock/**/*", "./private/media/**/*"],
     "/api/mock/history": ["./content/mock/**/*"],
     "/api/mock/audio/[questionId]": ["./content/mock/**/*", "./private/media/**/*"],
-    "/ujian": ["./content/mock/**/*"],
-    "/ujian/simulasi": ["./content/mock/**/*"],
-    "/": ["./content/practice/**/*"],
+    "/ujian": ["./content/mock/**/*", "./private/media/**/*"],
+    "/ujian/simulasi": ["./content/mock/**/*", "./private/media/**/*"],
     "/belajar": ["./content/practice/**/*"],
-    "/latihan": ["./content/practice/**/*"],
-    "/latihan/sesi": ["./content/practice/**/*"],
-    "/aku": ["./content/practice/**/*"],
+    "/belajar/[exam]/[chapter]/[level]": ["./content/practice/**/*", "./content/lessons/**/*", "./content/stories/**/*"],
+    "/belajar/[exam]/[chapter]/[level]/materi": ["./content/lessons/**/*"],
+    "/konten/[exam]": ["./content/practice/**/*", "./content/lessons/**/*", "./content/stories/**/*"],
   },
   async headers() {
     return [

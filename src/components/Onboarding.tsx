@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { Button } from "@/components/Button";
+import { ExamContentNotice } from "@/components/ExamContentNotice";
+import { useExamContent } from "@/components/ExamContentProvider";
 import { Furigana } from "@/components/Furigana";
 import { Lulu } from "@/components/Lulu";
 import { useGuest } from "@/components/GuestProvider";
@@ -15,7 +17,6 @@ import {
   LEVEL_CHECK_QUESTIONS,
   suggestExam,
 } from "@/config/level-check";
-import type { Question } from "@/content/schema";
 import type { DailyTarget } from "@/lib/guest";
 import { makeActiveSession, selectFirstPracticeQuestions } from "@/lib/practice";
 
@@ -24,13 +25,18 @@ const examChoices: Array<{ id: ExamId | "unknown"; label: string }> = [
   { id: "unknown", label: "Belum tahu levelku" },
 ];
 
-export function Onboarding({ questions }: { questions: Question[] }) {
+export function Onboarding() {
   const router = useRouter();
   const { state, updateGuest } = useGuest();
   const { capabilities, loading: accountLoading, user } = useAccount();
   const [notice, setNotice] = useState<string | null>(null);
   const { onboarding } = state;
   const step = onboarding.step;
+  const practiceExam = onboarding.suggestedExam ?? onboarding.exam;
+  const contentState = useExamContent(
+    practiceExam,
+    step === "start" || (step === "level_check" && Boolean(onboarding.suggestedExam)),
+  );
 
   function goBack(target: "welcome" | "exam" | "target" | "start") {
     setNotice(null);
@@ -49,10 +55,13 @@ export function Onboarding({ questions }: { questions: Question[] }) {
   }
 
   function startFirstPractice(exam: ExamId) {
+    const questions = contentState.content?.questions ?? [];
     const selected = selectFirstPracticeQuestions(questions, exam);
     const session = makeActiveSession(selected, exam, true);
     if (!session) {
-      setNotice("Bank soal level ini belum tersedia. Kamu bisa memakai N5 untuk latihan pertama.");
+      setNotice(contentState.loading
+        ? "Soal masih dimuat. Tunggu sebentar, lalu coba lagi."
+        : "Soal untuk ujian ini belum bisa dimuat. Coba lagi dari tombol di atas.");
       return;
     }
     updateGuest((current) => ({
@@ -71,10 +80,8 @@ export function Onboarding({ questions }: { questions: Question[] }) {
           <p className="text-sm font-medium text-action">Cek level selesai</p>
           <h1 className="font-display text-3xl font-bold">Saran mulai dari {EXAM_INFO[suggested].name}</h1>
           <p className="text-ink/75">Ini saran belajar dari 12 soal, bukan penilaian resmi atau prediksi kelulusan.</p>
-          {suggested !== "n5" ? (
-            <p className="rounded-[10px] border border-line bg-surface p-4 text-sm text-ink/75">Bank latihan saat ini baru berisi N5. Latihan pertama akan memakai N5.</p>
-          ) : null}
-          <Button size="lg" onClick={() => startFirstPractice("n5")}>
+          <ExamContentNotice state={contentState} />
+          <Button size="lg" disabled={!contentState.content} onClick={() => startFirstPractice(suggested)}>
             Mulai latihan pertama <ArrowRight aria-hidden size={20} />
           </Button>
           <Button variant="secondary" onClick={leaveForDashboard}>Simpan dan keluar</Button>
@@ -184,8 +191,9 @@ export function Onboarding({ questions }: { questions: Question[] }) {
       {step === "start" ? (
         <>
           <div><p className="mb-2 text-sm text-action">Langkah 3 dari 3</p><h1 className="font-display text-3xl font-bold">Mulai dari mana?</h1></div>
+          <ExamContentNotice state={contentState} />
           <div className="flex flex-col gap-3">
-            <button type="button" onClick={() => {
+            <button type="button" disabled={!contentState.content} onClick={() => {
               updateGuest((current) => ({ ...current, onboarding: { ...current.onboarding, startMode: "basic" } }));
               startFirstPractice(onboarding.exam);
             }} className="flex min-h-20 items-start gap-3 rounded-[10px] border border-line bg-surface p-4 text-left hover:border-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">
@@ -198,7 +206,6 @@ export function Onboarding({ questions }: { questions: Question[] }) {
               <ArrowRight aria-hidden className="mt-1 shrink-0 text-action" size={22} /><span><span className="block font-display text-lg font-bold">Lewati dulu, lihat isi app</span><span className="mt-1 block text-sm text-ink/70">Buka Belajar tanpa memulai latihan.</span></span>
             </button>
           </div>
-          {onboarding.exam !== "n5" ? <Button variant="secondary" onClick={() => startFirstPractice("n5")}>Pakai N5 untuk latihan pertama</Button> : null}
           {notice ? <p role="alert" className="text-sm text-wrong">{notice}</p> : null}
         </>
       ) : null}

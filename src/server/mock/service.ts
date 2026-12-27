@@ -1,5 +1,8 @@
 import "server-only";
 
+import { existsSync } from "node:fs";
+import path from "node:path";
+
 import {
   JFT_REFERENCE_QUESTION_COUNT,
   JFT_TOTAL_MINUTES,
@@ -26,6 +29,16 @@ export interface MockContent {
   stimuli: Stimulus[];
 }
 
+function hasUsableAudio(question: Question): boolean {
+  return question.audioSegments.every((segment) => {
+    const audioSrc = segment.audioSrc;
+    if (!audioSrc?.startsWith("/media/mock/")) return false;
+    const root = path.resolve(process.cwd(), "private");
+    const filename = path.resolve(root, audioSrc.slice(1));
+    return filename.startsWith(`${root}${path.sep}`) && existsSync(filename);
+  });
+}
+
 export class MockRuleError extends Error {
   constructor(
     public readonly code: string,
@@ -36,19 +49,13 @@ export class MockRuleError extends Error {
   }
 }
 
-const REFERENCE_QUESTION_COUNTS: Record<string, number> = {
-  "n5:vocabulary": 24,
-  "n5:grammar_reading": 24,
-  "n5:listening": 24,
-};
-
 export function miniSectionDurationMs(
   exam: ExamId,
   sectionId: string,
   questionCount: number,
 ): number {
   const section = timedSections[exam].find((item) => item.id === sectionId);
-  const reference = REFERENCE_QUESTION_COUNTS[`${exam}:${sectionId}`];
+  const reference = section?.approxQuestionCount;
   if (!section || section.minutes === undefined || !reference || questionCount < 1) {
     throw new MockRuleError("CONTENT_UNAVAILABLE", "Blok simulasi belum tersedia", 503);
   }
@@ -81,6 +88,8 @@ export function hasCompleteMockContent(content: MockContent, exam: ExamId): bool
   if (
     questions.length !== MOCK_QUESTION_COUNT ||
     questions.some((question) => question.exam !== exam) ||
+    questions.some((question) => !hasUsableAudio(question)) ||
+    content.stimuli.some((stimulus) => stimulus.exam !== exam) ||
     new Set(questions.map((question) => question.id)).size !== questions.length
   ) {
     return false;
@@ -89,7 +98,7 @@ export function hasCompleteMockContent(content: MockContent, exam: ExamId): bool
     if (!questions.some((question) => question.timedSection === section.id)) {
       return false;
     }
-    if (exam !== "jft" && !REFERENCE_QUESTION_COUNTS[`${exam}:${section.id}`]) {
+    if (exam !== "jft" && !section.approxQuestionCount) {
       return false;
     }
   }
@@ -408,7 +417,7 @@ export async function applyMockAction(
         : "Waktu blok sudah habis. Jawaban telat ditolak.";
       const session = structuredClone(before);
       if (settle(session, content, now)) await save(session);
-      if (wasExpired && action.type === "answer") {
+      if (wasExpired) {
         throw new MockRuleError("LATE_ANSWER", expiredMessage);
       }
       if (session.status !== "active") {

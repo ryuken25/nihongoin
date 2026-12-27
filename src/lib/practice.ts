@@ -40,9 +40,16 @@ export function selectFirstPracticeQuestions(
   questions: Question[],
   exam: ExamId,
 ): Question[] {
-  return FIRST_PRACTICE_QUESTION_IDS
-    .map((id) => questions.find((question) => question.id === id && question.exam === exam))
-    .filter((question): question is Question => Boolean(question));
+  const preferred = exam === "n5"
+    ? FIRST_PRACTICE_QUESTION_IDS
+      .map((id) => questions.find((question) => question.id === id && question.exam === exam))
+      .filter((question): question is Question => Boolean(question))
+    : [];
+  const preferredIds = new Set(preferred.map((question) => question.id));
+  const remaining = questions
+    .filter((question) => question.exam === exam && !preferredIds.has(question.id))
+    .sort((left, right) => left.order - right.order);
+  return [...preferred, ...remaining].slice(0, 5);
 }
 
 export function selectPracticeQuestions(

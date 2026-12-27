@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { practiceQuotas, QUESTION_TYPE_META, type QuestionType } from "@/config/exams";
+import { EXAM_IDS, practiceQuotas, QUESTION_TYPE_META, type QuestionType } from "@/config/exams";
 import { loadPracticeContent } from "@/content/practice-reader";
 import { questionSchema, type Question } from "@/content/schema";
 import {
@@ -58,6 +58,13 @@ function makeReview(dueDate: string, lastReviewedAt: string): ReviewRecord {
 }
 
 describe("bank dan pemilihan soal latihan", () => {
+  it.each(EXAM_IDS)("latihan pertama %s memakai lima soal dari ujian yang dipilih", (exam) => {
+    const selected = selectFirstPracticeQuestions(loadPracticeContent(exam).questions, exam);
+    expect(selected).toHaveLength(5);
+    expect(selected.every((question) => question.exam === exam)).toBe(true);
+    expect(new Set(selected.map((question) => question.id)).size).toBe(5);
+  });
+
   it("memenuhi jumlah minimal dan mewakili semua jenis N5", () => {
     expect(content.questions.length).toBeGreaterThanOrEqual(27);
     expect(content.questions.every((question) => question.exam === "n5")).toBe(true);

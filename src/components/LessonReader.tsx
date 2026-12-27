@@ -5,18 +5,20 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 import { Button } from "@/components/Button";
+import { ExamContentNotice } from "@/components/ExamContentNotice";
+import { useExamContent } from "@/components/ExamContentProvider";
 import { Furigana } from "@/components/Furigana";
 import { LessonCardBody } from "@/components/LessonCard";
 import { Lulu } from "@/components/Lulu";
 import { useGuest } from "@/components/GuestProvider";
 import type { LessonLevel } from "@/content/lesson-schema";
-import type { Question } from "@/content/schema";
 import { setLessonCardPosition } from "@/lib/lesson-progress";
 import { makePlannedSession } from "@/lib/planned-session";
 
-export function LessonReader({ lesson, questions }: { lesson: LessonLevel; questions: Question[] }) {
+export function LessonReader({ lesson }: { lesson: LessonLevel }) {
   const router = useRouter();
   const { state, updateGuest } = useGuest();
+  const contentState = useExamContent(lesson.exam);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const previousIndex = useRef<number | null>(null);
   const savedIndex = state.lessonProgress[lesson.id]?.cardIndex ?? 0;
@@ -38,7 +40,7 @@ export function LessonReader({ lesson, questions }: { lesson: LessonLevel; quest
   }
 
   function start() {
-    const session = makePlannedSession(state, questions, "level", lesson.id);
+    const session = makePlannedSession(state, contentState.content?.questions ?? [], "level", lesson.id, lesson.exam);
     if (!session) return;
     updateGuest((current) => ({ ...current, activeSession: session }));
     router.push("/latihan/sesi");
@@ -85,10 +87,11 @@ export function LessonReader({ lesson, questions }: { lesson: LessonLevel; quest
         {cardIndex < lesson.cards.length - 1 ? (
           <Button onClick={() => goTo(cardIndex + 1)}>Lanjut<ArrowRight aria-hidden size={19} /></Button>
         ) : (
-          <Button onClick={start}>Mulai latihan<ArrowRight aria-hidden size={19} /></Button>
+          <Button disabled={!contentState.content} onClick={start}>Mulai latihan<ArrowRight aria-hidden size={19} /></Button>
         )}
       </div>
-      <Button variant="ghost" className="self-center px-2" onClick={start}>Lewati, langsung latihan</Button>
+      <ExamContentNotice state={contentState} />
+      <Button variant="ghost" className="self-center px-2" disabled={!contentState.content} onClick={start}>Lewati, langsung latihan</Button>
     </div>
   );
 }

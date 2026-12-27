@@ -1,11 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { EXAM_IDS, timedSections, type ExamId } from "@/config/exams";
 import type { MockAction, MockSessionRecord } from "@/lib/mock/types";
 import { MemoryMockSessionStore } from "@/server/mock/store";
 import {
   MockRuleError,
   applyMockAction,
   createMockSession,
+  hasCompleteMockContent,
   loadOwnedSession,
   miniJftDurationMs,
   miniSectionDurationMs,
@@ -16,7 +18,7 @@ import { mockContent as content } from "./fixtures/mock-content";
 const START = new Date("2030-01-02T03:04:05.000Z").getTime();
 const OWNER = "pemilik-a";
 
-async function makeSession(exam: "n5" | "jft" = "n5") {
+async function makeSession(exam: ExamId = "n5") {
   const store = new MemoryMockSessionStore();
   const session = await createMockSession(store, content(exam), exam, OWNER, `sesi-${exam}`, START);
   return { store, session, data: content(exam) };
@@ -51,10 +53,66 @@ describe("sesi simulasi server dengan jam palsu", () => {
     vi.setSystemTime(START);
   });
 
-  it("menghitung durasi mini dari kepadatan tiap blok", () => {
-    expect(miniSectionDurationMs("n5", "vocabulary", 4)).toBe(200_000);
-    expect(miniSectionDurationMs("n5", "grammar_reading", 4)).toBe(400_000);
-    expect(miniSectionDurationMs("n5", "listening", 4)).toBe(300_000);
+  it.each([
+    ["n5", [["vocabulary", 4, 200_000], ["grammar_reading", 4, 400_000], ["listening", 4, 300_000]]],
+    ["n4", [["vocabulary", 4, 250_000], ["grammar_reading", 4, 550_000], ["listening", 4, 350_000]]],
+    ["n3", [["vocabulary", 3, 225_000], ["grammar_reading", 5, 875_000], ["listening", 4, 400_000]]],
+    ["n2", [["language_reading", 8, 1_050_000], ["listening", 4, 500_000]]],
+    ["n1", [["language_reading", 8, 1_100_000], ["listening", 4, 550_000]]],
+  ] as const)("menghitung durasi setiap blok mini %s dari config", (exam, sections) => {
+    for (const [section, count, expected] of sections) {
+      expect(miniSectionDurationMs(exam, section, count)).toBe(expected);
+    }
+  });
+
+  it("menyediakan durasi untuk keenam ujian", () => {
+    expect(EXAM_IDS).toHaveLength(6);
+    expect(miniJftDurationMs(12)).toBe(720_000);
+  });
+
+  it.each(EXAM_IDS)("membuka, menjawab, mengumpulkan, dan membaca hasil %s", async (exam) => {
+    const { store, session, data } = await makeSession(exam);
+    let current = await action(store, session, data, {
+      type: "answer",
+      questionId: data.questions[0]!.id,
+      choiceIndex: data.questions[0]!.answerIndex,
+    });
+    while (current.activeSectionIndex < current.sections.length - 1) {
+      const section = timedSections[exam][current.activeSectionIndex]!;
+      if (section.canGoBackward === false && section.canSkip === false) {
+        const indexes = data.questions
+          .map((question, index) => ({ question, index }))
+          .filter(({ question }) => question.timedSection === section.id)
+          .map(({ index }) => index);
+        for (const index of indexes.slice(1)) {
+          current = await action(store, current, data, { type: "navigate", questionIndex: index });
+        }
+      }
+      current = await action(store, current, data, { type: "finishSection" });
+    }
+    current = await action(store, current, data, { type: "submit", confirm: true });
+    const view = toPublicMockSession(current, data, START + 5000);
+    expect(view.result).toMatchObject({ total: 12, correct: 1 });
+    expect(view.result?.reviews).toHaveLength(12);
+    expect(view.sections).toHaveLength(timedSections[exam].length);
+  });
+
+  it.each(EXAM_IDS)("fixture %s lengkap dengan audio", (exam) => {
+    expect(hasCompleteMockContent(content(exam), exam)).toBe(true);
+  });
+
+  it("menutup simulasi ketika ada segmen audio yang belum punya berkas", () => {
+    const broken = content("n4");
+    const listening = broken.questions.find((question) => question.audioSegments.length > 0)!;
+    delete listening.audioSegments[0]!.audioSrc;
+    expect(hasCompleteMockContent(broken, "n4")).toBe(false);
+  });
+
+  it("menutup simulasi ketika nama berkas audio tidak ditemukan", () => {
+    const broken = content("n3");
+    const listening = broken.questions.find((question) => question.audioSegments.length > 0)!;
+    listening.audioSegments[0]!.audioSrc = "/media/mock/berkas-tidak-ada.wav";
+    expect(hasCompleteMockContent(broken, "n3")).toBe(false);
   });
 
   it("menolak pembuatan sesi dengan galat konten 503 ketika tidak ada soal", async () => {
@@ -168,6 +226,17 @@ describe("sesi simulasi server dengan jam palsu", () => {
     expect(stored?.answers).toEqual({});
     expect(stored?.activeSectionIndex).toBe(1);
     expect(stored?.sections[1]?.startedAt).toBe(START + 200_000);
+  });
+
+  it("menolak aksi blok lama yang telat tanpa melewati blok berikutnya", async () => {
+    const { store, session, data } = await makeSession();
+    const error = await action(store, session, data, { type: "finishSection" }, START + 200_000)
+      .catch((cause: unknown) => cause);
+    expectCode(error, "LATE_ANSWER");
+    const stored = await store.get(session.id);
+    expect(stored?.activeSectionIndex).toBe(1);
+    expect(stored?.sections[1]?.startedAt).toBe(START + 200_000);
+    expect(stored?.sections[1]?.deadlineAt).toBe(START + 600_000);
   });
 
   it("menolak pindah ke blok lain dan jawaban dari blok nonaktif", async () => {

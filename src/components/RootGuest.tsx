@@ -5,9 +5,8 @@ import { useEffect } from "react";
 
 import { useGuest } from "@/components/GuestProvider";
 import { Onboarding } from "@/components/Onboarding";
-import type { Question } from "@/content/schema";
 
-export function RootGuest({ questions }: { questions: Question[] }) {
+export function RootGuest() {
   const router = useRouter();
   const { state, loading, storageError } = useGuest();
   const complete = state.onboarding.step === "complete";
@@ -24,7 +23,7 @@ export function RootGuest({ questions }: { questions: Question[] }) {
   return (
     <>
       {storageError ? <p role="alert" className="border-b border-wrong px-4 py-2 text-sm text-wrong">Progres belum bisa disimpan. {storageError}</p> : null}
-      <Onboarding questions={questions} />
+      <Onboarding />
     </>
   );
 }

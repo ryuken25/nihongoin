@@ -7,6 +7,7 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error("E2E_PO
 
 export default defineConfig({
   testDir: "./tests/e2e",
+  globalSetup: "./tests/e2e/all-mock-setup.ts",
   testIgnore: ["**/mock-availability.spec.ts", "**/pwa.spec.ts"],
   fullyParallel: false,
   workers: 1,
@@ -35,7 +36,7 @@ export default defineConfig({
       AUTH_SECRET: "development-only-test-secret-32-characters",
       EMAIL_MODE: "development",
       AUTH_DEV_LOG_FILE: "development-email.log",
-      NIHONGOIN_TEST_MOCK_CONTENT_DIR: "tests/fixtures/mock",
+      NIHONGOIN_TEST_MOCK_CONTENT_DIR: "test-results/mock-all",
     },
   },
 });

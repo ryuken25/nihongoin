@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 
+import { EXAM_IDS } from "../src/config/exams";
 import { questionSchema, type Question } from "../src/content/schema";
 import { mockContent } from "../tests/fixtures/mock-content";
 import { mockSecretMarkers, scanMockSecretMarkers } from "./mock-secret-scan";
@@ -14,19 +15,25 @@ function filesBelow(directory: string): string[] {
 
 function readPrivateQuestions(): Question[] {
   const questions: Question[] = [];
-  for (const exam of ["n5", "jft"] as const) {
-    const file = path.join(process.cwd(), "content", "mock", exam, "questions.json");
-    if (!existsSync(file)) {
-      console.log(`SKIP: ${path.relative(process.cwd(), file)} tidak ada; penanda privat ${exam} tidak diperiksa.`);
+  for (const exam of EXAM_IDS) {
+    const directory = path.join(process.cwd(), "content", "mock", exam);
+    if (!existsSync(directory)) {
+      console.log(`SKIP: ${path.relative(process.cwd(), directory)} tidak ada; penanda privat ${exam} tidak diperiksa.`);
       continue;
     }
-    const raw: unknown = JSON.parse(readFileSync(file, "utf8"));
-    for (const item of raw as unknown[]) questions.push(questionSchema.parse(item));
+    for (const entry of readdirSync(directory).filter((file) => file.endsWith(".json")).sort()) {
+      const file = path.join(directory, entry);
+      const raw: unknown = JSON.parse(readFileSync(file, "utf8"));
+      for (const item of Array.isArray(raw) ? raw : [raw]) {
+        if (typeof item === "object" && item !== null && "kind" in item && item.kind === "stimulus") continue;
+        questions.push(questionSchema.parse(item));
+      }
+    }
   }
   return questions;
 }
 
-const fixtureQuestions = (["n5", "jft"] as const).flatMap((exam) => mockContent(exam).questions);
+const fixtureQuestions = EXAM_IDS.flatMap((exam) => mockContent(exam).questions);
 const privateQuestions = readPrivateQuestions();
 const questions = [...fixtureQuestions, ...privateQuestions];
 

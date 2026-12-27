@@ -1,15 +1,22 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
+
+import { EXAM_IDS } from "../src/config/exams";
 
 interface Trace {
   files: string[];
 }
 
 const root = process.cwd();
-const mockFiles = [
-  "content/mock/n5/questions.json",
-  "content/mock/jft/questions.json",
-];
+const mockFiles = EXAM_IDS.flatMap((exam) => {
+  const directory = path.join(root, "content", "mock", exam);
+  return existsSync(directory)
+    ? readdirSync(directory)
+      .filter((file) => file.endsWith(".json"))
+      .sort()
+      .map((file) => path.posix.join("content/mock", exam, file))
+    : [];
+});
 const presentMockFiles: string[] = [];
 for (const file of mockFiles) {
   if (existsSync(path.join(root, file))) {

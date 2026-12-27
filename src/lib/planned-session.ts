@@ -23,8 +23,9 @@ export function makePlannedSession(
   questions: readonly Question[],
   mode: "random" | "level",
   lessonId?: string,
+  examOverride?: ExamId,
 ): ActiveSession | null {
-  const exam = state.onboarding.exam;
+  const exam = examOverride ?? state.onboarding.exam;
   const seed = createSessionSeed();
   const options = {
     exam,
@@ -38,5 +39,5 @@ export function makePlannedSession(
   const plan = mode === "level" && lessonId
     ? buildLevelSession({ ...options, lessonId })
     : buildRandomSession(options);
-  return plan ? makeStoryActiveSession(plan, exam as ExamId) : null;
+  return plan ? makeStoryActiveSession(plan, exam) : null;
 }

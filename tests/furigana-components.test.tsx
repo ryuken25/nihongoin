@@ -24,6 +24,7 @@ import type { MockResult } from "@/lib/mock/types";
 
 const mocks = vi.hoisted(() => ({
   useAccount: vi.fn(),
+  useExamContent: vi.fn(),
   useGuest: vi.fn(),
   useRouter: vi.fn(),
 }));
@@ -31,6 +32,10 @@ const mocks = vi.hoisted(() => ({
 vi.mock("next/navigation", () => ({ useRouter: mocks.useRouter }));
 vi.mock("@/components/GuestProvider", () => ({ useGuest: mocks.useGuest }));
 vi.mock("@/components/AccountProvider", () => ({ useAccount: mocks.useAccount }));
+vi.mock("@/components/ExamContentProvider", async (importOriginal) => ({
+  ...await importOriginal<typeof import("@/components/ExamContentProvider")>(),
+  useExamContent: mocks.useExamContent,
+}));
 vi.mock("@/components/SaveStatus", () => ({ SaveStatus: () => null }));
 
 const rawFurigana = /\{[^{}|]*\|[^{}]*\}/;
@@ -108,6 +113,13 @@ beforeEach(() => {
     syncStatus: "idle",
     logout: vi.fn(),
     accountDeleted: vi.fn(),
+  });
+  mocks.useExamContent.mockReturnValue({
+    exam: "n5",
+    content: null,
+    loading: true,
+    error: null,
+    retry: vi.fn(),
   });
 });
 
@@ -477,9 +489,16 @@ describe("latihan dan hasil", () => {
       firstPractice: false,
     };
     mockGuest(state);
+    mocks.useExamContent.mockReturnValue({
+      exam: "n5",
+      content: { exam: "n5", questions: [question], stimuli: [stimulus], lessons: [], stories: [] },
+      loading: false,
+      error: null,
+      retry: vi.fn(),
+    });
 
     const html = renderClean(
-      <PracticeSession questions={[question]} stimuli={[stimulus]} />,
+      <PracticeSession />,
     );
     for (const reading of ["ほん", "もんだい", "かいとう", "りゆう", "ほんやく", "ぶんみゃく"]) {
       expect(html).toContain(reading);
@@ -601,8 +620,16 @@ describe("stempel dan profil", () => {
     state.savedQuestions = [savedQuestion.id];
     mockGuest(state);
 
+    mocks.useExamContent.mockReturnValue({
+      exam: "n5",
+      content: { exam: "n5", questions: [reviewQuestion, savedQuestion], stimuli: [], lessons: [], stories: [story] },
+      loading: false,
+      error: null,
+      retry: vi.fn(),
+    });
+
     const html = renderClean(
-      <ProfilePage questions={[reviewQuestion, savedQuestion]} stories={[story]} />,
+      <ProfilePage />,
     );
     expect(html).toContain("<ruby>物語");
     expect(html).toContain("<ruby>復習");

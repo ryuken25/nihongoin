@@ -271,12 +271,11 @@ test("API hanya membuka blok aktif dan menolak aksi listening JFT di luar soal a
   expect(nextView.questions.some((question) => question.id === listeningQuestions[2]!.id)).toBe(false);
 });
 
-test("struktur simulasi level lain menampilkan Masih disiapkan", async ({ page }) => {
+test("simulasi N4 terbuka ketika fixturenya lengkap", async ({ page }) => {
   await startBasicOnboarding(page);
   await finishFirstPractice(page);
   await page.getByRole("button", { name: "Kembali ke Belajar" }).click();
   await page.getByLabel("Pilih ujian").selectOption("n4");
   await page.goto("/ujian");
-  await expect(page.getByText("Masih disiapkan", { exact: true }).first()).toBeVisible();
-  await expect(page.getByRole("button", { name: "Mulai simulasi mini" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Mulai simulasi mini" })).toBeVisible();
 });

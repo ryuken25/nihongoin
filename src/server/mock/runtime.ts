@@ -41,11 +41,11 @@ export function createMockToken(): string {
 }
 
 export function isMockExam(value: unknown): value is ExamId {
-  return value === "n5" || value === "jft" || (typeof value === "string" && EXAM_IDS.includes(value as ExamId));
+  return typeof value === "string" && EXAM_IDS.includes(value as ExamId);
 }
 
-export function isSupportedMockExam(value: unknown): value is "n5" | "jft" {
-  return value === "n5" || value === "jft";
+export function isSupportedMockExam(value: unknown): value is ExamId {
+  return isMockExam(value);
 }
 
 export function mockStoreOrThrow() {
@@ -60,7 +60,6 @@ export async function loadMockContent(exam: ExamId) {
 
 export async function mockExamAvailability(): Promise<Record<ExamId, boolean>> {
   const entries = await Promise.all(EXAM_IDS.map(async (exam) => {
-    if (!isSupportedMockExam(exam)) return [exam, false] as const;
     const content = await readMockContent(exam);
     return [exam, hasCompleteMockContent(content, exam)] as const;
   }));

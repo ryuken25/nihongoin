@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
 
+import { EXAM_IDS } from "@/config/exams";
 import { MemoryMockSessionStore } from "@/server/mock/store";
 import { createMockSession, toPublicMockSession } from "@/server/mock/service";
 import { assertSafePreSubmission, scanMockSecretMarkers } from "../scripts/mock-secret-scan";
 import { mockContent } from "./fixtures/mock-content";
 
-const questions = (["n5", "jft"] as const).flatMap((exam) => mockContent(exam).questions);
+const questions = EXAM_IDS.flatMap((exam) => mockContent(exam).questions);
 
 describe("proyeksi rahasia simulasi", () => {
   it("tidak memakai awalan internal pada pembahasan yang terlihat pengguna", () => {

@@ -14,10 +14,12 @@
     static: `${CACHE_PREFIX}static-${CACHE_VERSION}`,
     assets: `${CACHE_PREFIX}assets-${CACHE_VERSION}`,
     audio: `${CACHE_PREFIX}audio-${CACHE_VERSION}`,
+    content: `${CACHE_PREFIX}content-${CACHE_VERSION}`,
   });
   const AUDIO_CACHE_LIMIT = 60;
   const ASSET_CACHE_LIMIT = 80;
   const STATIC_CACHE_LIMIT = 200;
+  const CONTENT_CACHE_LIMIT = 6;
   const NAVIGATION_CACHE_DELAY_MS = 4000;
 
   const exactPagePaths = new Set([
@@ -69,6 +71,10 @@
     return normalizedPathname(pathname).startsWith("/_next/static/");
   }
 
+  function isExamContentPath(pathname) {
+    return /^\/konten\/(?:n5|n4|n3|n2|n1|jft)\/?$/u.test(normalizedPathname(pathname));
+  }
+
   function isPublicAssetRequest(pathname, destination) {
     const path = normalizedPathname(pathname);
     if (isApiPath(path) || isBlockedPagePath(path) || path.startsWith("/media/")) return false;
@@ -107,6 +113,13 @@
     const details = responseDetails(response);
     if (details.status !== 200 || details.redirected || details.hasSetCookie) return false;
     return !/(?:private|no-store)/iu.test(details.cacheControl);
+  }
+
+  function canCacheExamContent(pathname, response) {
+    const details = responseDetails(response);
+    return isExamContentPath(pathname)
+      && details.contentType.toLocaleLowerCase("en-US").includes("application/json")
+      && canCacheResource(response);
   }
 
   function parseByteRange(header, size) {
@@ -152,6 +165,7 @@
     AUDIO_CACHE_LIMIT,
     ASSET_CACHE_LIMIT,
     STATIC_CACHE_LIMIT,
+    CONTENT_CACHE_LIMIT,
     NAVIGATION_CACHE_DELAY_MS,
     isApiPath,
     isBlockedPagePath,
@@ -159,6 +173,7 @@
     isMockMediaPath,
     isAudioPath,
     isStaticPath,
+    isExamContentPath,
     isPublicAssetRequest,
     isRscRequest(hasRscHeader, search) {
       return hasRscHeader || new URLSearchParams(search).has("_rsc");
@@ -166,6 +181,7 @@
     pageCacheKey,
     canCachePage,
     canCacheResource,
+    canCacheExamContent,
     parseByteRange,
     overflowKeys,
   });

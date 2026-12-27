@@ -87,8 +87,7 @@ export function completedGuestState(overrides: Partial<GuestState> = {}): GuestS
   };
 }
 
-export async function seedCompletedGuest(page: Page, overrides: Partial<GuestState> = {}) {
-  const state = completedGuestState(overrides);
+export async function seedGuestState(page: Page, state: GuestState) {
   await page.goto("/dev/komponen");
   await page.evaluate(async (guestState) => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => {
@@ -108,4 +107,8 @@ export async function seedCompletedGuest(page: Page, overrides: Partial<GuestSta
     });
     database.close();
   }, state);
+}
+
+export async function seedCompletedGuest(page: Page, overrides: Partial<GuestState> = {}) {
+  await seedGuestState(page, completedGuestState(overrides));
 }

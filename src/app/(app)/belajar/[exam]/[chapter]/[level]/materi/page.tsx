@@ -4,7 +4,6 @@ import { LessonReader } from "@/components/LessonReader";
 import { EXAM_IDS, type ExamId } from "@/config/exams";
 import { LESSON_CATALOG } from "@/config/lessons";
 import { loadLessonLevel } from "@/content/lesson-reader";
-import { loadPracticeContent } from "@/content/practice-reader";
 
 export default async function LessonMaterialPage({ params }: {
   params: Promise<{ exam: string; chapter: string; level: string }>;
@@ -16,5 +15,5 @@ export default async function LessonMaterialPage({ params }: {
   if (!knownLevel) notFound();
   const lesson = loadLessonLevel(exam, chapter, level);
   if (!lesson) notFound();
-  return <LessonReader lesson={lesson} questions={loadPracticeContent(exam).questions} />;
+  return <LessonReader lesson={lesson} />;
 }

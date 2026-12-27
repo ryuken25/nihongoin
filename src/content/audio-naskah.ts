@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-import { QUESTION_TYPE_META } from "@/config/exams";
+import { EXAM_IDS, QUESTION_TYPE_META } from "@/config/exams";
 import { questionSchema, type Question } from "@/content/schema";
 import { stripFurigana } from "@/lib/furigana";
 
@@ -16,7 +16,7 @@ export interface AudioNaskahRow {
 export function audioNaskahRows(contentRoot: string): AudioNaskahRow[] {
   const questions: Question[] = [];
   for (const collection of ["practice", "mock"]) {
-    for (const exam of ["n5", "jft"] as const) {
+    for (const exam of EXAM_IDS) {
       const directory = path.join(contentRoot, collection, exam);
       if (!existsSync(directory)) continue;
       for (const entry of readdirSync(directory, { withFileTypes: true })) {

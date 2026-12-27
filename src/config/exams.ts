@@ -293,32 +293,33 @@ export interface ExamInfo {
 
 export const timedSections: Record<ExamId, readonly TimedSection[]> = {
   n5: [
-    { id: "vocabulary", label: "Kosakata", minutes: 20 },
-    { id: "grammar_reading", label: "Tata bahasa dan Membaca", minutes: 40 },
-    { id: "listening", label: "Mendengar", minutes: 30 },
+    { id: "vocabulary", label: "Kosakata", minutes: 20, approxQuestionCount: 24 },
+    { id: "grammar_reading", label: "Tata bahasa dan Membaca", minutes: 40, approxQuestionCount: 24 },
+    { id: "listening", label: "Mendengar", minutes: 30, approxQuestionCount: 24 },
   ],
   n4: [
-    { id: "vocabulary", label: "Kosakata", minutes: 25 },
-    { id: "grammar_reading", label: "Tata bahasa dan Membaca", minutes: 55 },
-    { id: "listening", label: "Mendengar", minutes: 35 },
+    { id: "vocabulary", label: "Kosakata", minutes: 25, approxQuestionCount: 24 },
+    { id: "grammar_reading", label: "Tata bahasa dan Membaca", minutes: 55, approxQuestionCount: 24 },
+    { id: "listening", label: "Mendengar", minutes: 35, approxQuestionCount: 24 },
   ],
   n3: [
-    { id: "vocabulary", label: "Kosakata", minutes: 30 },
-    { id: "grammar_reading", label: "Tata bahasa dan Membaca", minutes: 70 },
-    { id: "listening", label: "Mendengar", minutes: 40 },
+    { id: "vocabulary", label: "Kosakata", minutes: 30, approxQuestionCount: 24 },
+    { id: "grammar_reading", label: "Tata bahasa dan Membaca", minutes: 70, approxQuestionCount: 24 },
+    { id: "listening", label: "Mendengar", minutes: 40, approxQuestionCount: 24 },
   ],
   n2: [
-    { id: "language_reading", label: "Bahasa dan Membaca", minutes: 105 },
-    { id: "listening", label: "Mendengar", minutes: 50 },
+    { id: "language_reading", label: "Bahasa dan Membaca", minutes: 105, approxQuestionCount: 48 },
+    { id: "listening", label: "Mendengar", minutes: 50, approxQuestionCount: 24 },
   ],
   n1: [
-    { id: "language_reading", label: "Bahasa dan Membaca", minutes: 110 },
-    { id: "listening", label: "Mendengar", minutes: 55 },
+    { id: "language_reading", label: "Bahasa dan Membaca", minutes: 110, approxQuestionCount: 48 },
+    { id: "listening", label: "Mendengar", minutes: 55, approxQuestionCount: 24 },
   ],
   jft: [
     {
       id: "letters_vocabulary",
       label: "Huruf dan kosakata",
+      approxQuestionCount: 15,
       canReturnToPreviousSection: false,
       canGoBackward: true,
       canSkip: true,
@@ -326,6 +327,7 @@ export const timedSections: Record<ExamId, readonly TimedSection[]> = {
     {
       id: "conversation_expressions",
       label: "Percakapan dan ungkapan",
+      approxQuestionCount: 15,
       canReturnToPreviousSection: false,
       canGoBackward: true,
       canSkip: true,
@@ -333,6 +335,7 @@ export const timedSections: Record<ExamId, readonly TimedSection[]> = {
     {
       id: "listening",
       label: "Mendengar",
+      approxQuestionCount: 15,
       canReturnToPreviousSection: false,
       canGoBackward: false,
       canSkip: false,
@@ -342,6 +345,7 @@ export const timedSections: Record<ExamId, readonly TimedSection[]> = {
     {
       id: "reading",
       label: "Membaca",
+      approxQuestionCount: 15,
       canReturnToPreviousSection: false,
       canGoBackward: true,
       canSkip: true,

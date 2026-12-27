@@ -19,5 +19,5 @@ export default async function LessonLevelPage({ params }: {
   if (!lesson) notFound();
   const questions = loadPracticeContent(exam).questions;
   const questionCount = Math.min(10, questions.filter((question) => question.lessonIds?.includes(lesson.id)).length);
-  return <LessonOverview lesson={lesson} story={loadStoryForLesson(lesson.id)} questions={questions} questionCount={questionCount} />;
+  return <LessonOverview lesson={lesson} story={loadStoryForLesson(lesson.id)} questionCount={questionCount} />;
 }

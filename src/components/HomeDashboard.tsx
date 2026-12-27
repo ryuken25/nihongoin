@@ -6,21 +6,24 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { Button } from "@/components/Button";
+import { ExamContentNotice } from "@/components/ExamContentNotice";
+import { useExamContent } from "@/components/ExamContentProvider";
 import { Furigana } from "@/components/Furigana";
 import { Lulu } from "@/components/Lulu";
 import { ProgressBar } from "@/components/ProgressBar";
 import { useGuest } from "@/components/GuestProvider";
 import type { LessonChapterListing } from "@/content/lesson-reader";
-import type { Question } from "@/content/schema";
 import { makePlannedSession } from "@/lib/planned-session";
 import { createSessionSeed, makeActiveSession, selectPracticeQuestions } from "@/lib/practice";
 import { addDaysToDateKey, isReviewDue, toLocalDateKey } from "@/lib/review";
 
-export function HomeDashboard({ questions, chapters }: { questions: Question[]; chapters: LessonChapterListing[] }) {
+export function HomeDashboard({ chapters }: { chapters: LessonChapterListing[] }) {
   const router = useRouter();
   const { state, updateGuest } = useGuest();
+  const contentState = useExamContent();
   const [notice, setNotice] = useState<string | null>(null);
   const exam = state.onboarding.exam;
+  const questions = contentState.content?.questions ?? [];
   const today = toLocalDateKey(new Date());
   const activity = state.activity[today] ?? { answered: 0, correct: 0, minutes: 0 };
   const target = state.onboarding.targetMinutes ?? 5;
@@ -60,6 +63,10 @@ export function HomeDashboard({ questions, chapters }: { questions: Question[]; 
     if (!session) return;
     updateGuest((current) => ({ ...current, activeSession: session }));
     router.push("/latihan/sesi");
+  }
+
+  if (!contentState.content) {
+    return <ExamContentNotice state={contentState} />;
   }
 
   return (

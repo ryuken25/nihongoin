@@ -45,6 +45,7 @@ export function loadLessonLevel(
   if (!existsSync(filePath)) return null;
   const data: unknown = JSON.parse(readFileSync(filePath, "utf8"));
   const lesson = lessonLevelSchema.parse(data);
+  if (process.env.NODE_ENV === "production" && lesson.status === "draft") return null;
   const expectedId = makeLessonId(exam, chapterId, levelId);
   if (lesson.id !== expectedId) {
     throw new Error(`Materi di ${filePath} memiliki id ${lesson.id}, seharusnya ${expectedId}`);

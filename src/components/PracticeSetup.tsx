@@ -5,15 +5,19 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 
 import { Button } from "@/components/Button";
+import { ExamContentNotice } from "@/components/ExamContentNotice";
+import { useExamContent } from "@/components/ExamContentProvider";
 import { useGuest } from "@/components/GuestProvider";
 import { EXAM_INFO, QUESTION_TYPE_META, practiceQuotas, timedSections, type ExamId, type QuestionType } from "@/config/exams";
 import type { Question } from "@/content/schema";
 import { createSessionSeed, makeActiveSession, selectPracticeQuestions } from "@/lib/practice";
 import { toLocalDateKey } from "@/lib/review";
 
-export function PracticeSetup({ questions }: { questions: Question[] }) {
+export function PracticeSetup() {
   const { state } = useGuest();
-  return <PracticeSetupForm key={state.onboarding.exam} questions={questions} exam={state.onboarding.exam} />;
+  const contentState = useExamContent();
+  if (!contentState.content) return <ExamContentNotice state={contentState} />;
+  return <PracticeSetupForm key={state.onboarding.exam} questions={contentState.content.questions} exam={state.onboarding.exam} />;
 }
 
 function PracticeSetupForm({ questions, exam }: { questions: Question[]; exam: ExamId }) {

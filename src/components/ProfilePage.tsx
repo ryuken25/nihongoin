@@ -5,29 +5,33 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { Button } from "@/components/Button";
+import { ExamContentNotice } from "@/components/ExamContentNotice";
+import { useExamContent } from "@/components/ExamContentProvider";
 import { Furigana } from "@/components/Furigana";
 import { Lulu } from "@/components/Lulu";
 import { SaveStatus } from "@/components/SaveStatus";
 import { HankoStamp } from "@/components/StampBook";
 import { useGuest } from "@/components/GuestProvider";
 import { useAccount } from "@/components/AccountProvider";
-import type { Question } from "@/content/schema";
-import type { LessonStory } from "@/content/story-schema";
 import type { DailyTarget } from "@/lib/guest";
 import { createId } from "@/lib/id";
 import { createSessionSeed, makeActiveSession, selectPracticeQuestions } from "@/lib/practice";
 import { formatReviewDue, toLocalDateKey } from "@/lib/review";
 import { changeSavedQuestion } from "@/lib/progress";
 
-export function ProfilePage({ questions, stories }: { questions: Question[]; stories: LessonStory[] }) {
+export function ProfilePage() {
   const router = useRouter();
   const { state, updateGuest, resetGuest } = useGuest();
+  const contentState = useExamContent();
   const { user, capabilities, loading, syncStatus, logout, accountDeleted } = useAccount();
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [confirmAccountDelete, setConfirmAccountDelete] = useState(false);
   const [confirmation, setConfirmation] = useState("");
   const [accountMessage, setAccountMessage] = useState<string | null>(null);
   const [accountBusy, setAccountBusy] = useState(false);
+  const exam = state.onboarding.exam;
+  const questions = contentState.content?.questions ?? [];
+  const stories = contentState.content?.stories ?? [];
   const activities = Object.values(state.activity);
   const answered = activities.reduce((sum, day) => sum + day.answered, 0);
   const correct = activities.reduce((sum, day) => sum + day.correct, 0);
@@ -39,7 +43,7 @@ export function ProfilePage({ questions, stories }: { questions: Question[]; sto
   function startReview() {
     const seed = createSessionSeed();
     const selected = selectPracticeQuestions(questions, {
-      exam: "n5",
+      exam,
       count: 20,
       questionIds: reviewQuestions.map((question) => question.id),
       seed,
@@ -47,9 +51,9 @@ export function ProfilePage({ questions, stories }: { questions: Question[]; sto
       reviews: state.reviews,
       lastAnsweredAt: state.lastAnsweredAt,
     });
-    const session = makeActiveSession(selected, "n5", false, seed);
+    const session = makeActiveSession(selected, exam, false, seed);
     if (!session) return;
-    updateGuest((current) => ({ ...current, onboarding: { ...current.onboarding, exam: "n5" }, activeSession: session }));
+    updateGuest((current) => ({ ...current, activeSession: session }));
     router.push("/latihan/sesi");
   }
 
@@ -83,6 +87,10 @@ export function ProfilePage({ questions, stories }: { questions: Question[]; sto
     } finally {
       setAccountBusy(false);
     }
+  }
+
+  if (!contentState.content) {
+    return <ExamContentNotice state={contentState} />;
   }
 
   return (

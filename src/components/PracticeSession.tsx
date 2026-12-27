@@ -8,6 +8,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AnswerChoice } from "@/components/AnswerChoice";
 import { BottomPanel } from "@/components/BottomPanel";
 import { Button } from "@/components/Button";
+import { ExamContentNotice } from "@/components/ExamContentNotice";
+import { useExamContent } from "@/components/ExamContentProvider";
 import { Furigana } from "@/components/Furigana";
 import { Genkouyoushi } from "@/components/Genkouyoushi";
 import { LessonCardBody } from "@/components/LessonCard";
@@ -24,8 +26,7 @@ import { QUESTION_TYPE_META } from "@/config/exams";
 import { PEMERAN } from "@/config/pemeran";
 import { getQuestionInstruction } from "@/config/question-instructions";
 import type { LessonCard, LessonLevel } from "@/content/lesson-schema";
-import type { Question, Stimulus } from "@/content/schema";
-import type { LessonStory } from "@/content/story-schema";
+import type { Question } from "@/content/schema";
 import type { ActiveSession, CompletedSession, SessionAnswer } from "@/lib/guest";
 import { getMarkedWords, stripFurigana } from "@/lib/furigana";
 import { createId } from "@/lib/id";
@@ -39,13 +40,6 @@ import { changeSavedQuestion } from "@/lib/progress";
 import { scheduleReview, toLocalDateKey } from "@/lib/review";
 import { stimulusForQuestion } from "@/lib/practice";
 import { drawStoryReaction } from "@/lib/story-reactions";
-
-interface PracticeSessionProps {
-  questions: Question[];
-  stimuli: Stimulus[];
-  lessons?: LessonLevel[];
-  stories?: LessonStory[];
-}
 
 interface Interaction {
   questionId: string;
@@ -62,6 +56,7 @@ interface ResultDetails {
 }
 
 const noFuriganaBeforeAnswer = new Set(["kanji_reading", "kanji_writing", "vocabulary_paraphrase"]);
+const emptyQuestions: Question[] = [];
 
 function answerFor(session: ActiveSession, questionId: string, index: number): SessionAnswer | undefined {
   const originalCount = session.questionIds.length - (session.retryQueuedIds?.length ?? 0);
@@ -84,7 +79,7 @@ function relatedLessonCard(lesson: LessonLevel, question: Question): LessonCard 
   return null;
 }
 
-export function PracticeSession({ questions, stimuli, lessons = [], stories = [] }: PracticeSessionProps) {
+export function PracticeSession() {
   const router = useRouter();
   const { state, loading, updateGuest } = useGuest();
   const session = state.activeSession;
@@ -97,6 +92,11 @@ export function PracticeSession({ questions, stimuli, lessons = [], stories = []
   const [interlude, setInterlude] = useState(false);
   const [interludeComplete, setInterludeComplete] = useState(false);
   const [interludeUsed, setInterludeUsed] = useState(false);
+  const contentState = useExamContent(session?.exam ?? result?.exam ?? state.onboarding.exam);
+  const questions = contentState.content?.questions ?? emptyQuestions;
+  const stimuli = contentState.content?.stimuli ?? [];
+  const lessons = contentState.content?.lessons ?? [];
+  const stories = contentState.content?.stories ?? [];
   const headingRef = useRef<HTMLHeadingElement>(null);
   const choicesRef = useRef<HTMLDivElement>(null);
   const materialLinkRef = useRef<HTMLButtonElement>(null);
@@ -180,12 +180,16 @@ export function PracticeSession({ questions, stimuli, lessons = [], stories = []
     return <p className="mx-auto max-w-xl px-4 py-10">Memuat sesi…</p>;
   }
 
+  if (!contentState.content) {
+    return <div className="mx-auto max-w-xl px-4 py-10"><ExamContentNotice state={contentState} /></div>;
+  }
+
   function practiceAgain() {
     if (!resultDetails?.mode) {
       router.push("/latihan");
       return;
     }
-    const next = makePlannedSession(state, questions, resultDetails.mode, resultDetails.lessonId);
+    const next = makePlannedSession(state, questions, resultDetails.mode, resultDetails.lessonId, result?.exam);
     if (!next) return;
     updateGuest((current) => ({ ...current, activeSession: next }));
     setInteraction(null);

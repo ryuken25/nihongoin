@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { brand } from "@/config/brand";
 import { GuestProvider } from "@/components/GuestProvider";
+import { ExamContentProvider } from "@/components/ExamContentProvider";
 import { AccountProvider } from "@/components/AccountProvider";
 import { ServiceWorkerRegistration } from "@/components/ServiceWorkerRegistration";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -50,12 +51,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="flex min-h-dvh flex-col">
         <ServiceWorkerRegistration />
         <GuestProvider>
-          <AccountProvider>
-          <div className="flex min-h-dvh min-w-0 flex-1 flex-col">
-            <main className="min-w-0 flex-1">{children}</main>
-            <SiteFooter />
-          </div>
-          </AccountProvider>
+          <ExamContentProvider>
+            <AccountProvider>
+            <div className="flex min-h-dvh min-w-0 flex-1 flex-col">
+              <main className="min-w-0 flex-1">{children}</main>
+              <SiteFooter />
+            </div>
+            </AccountProvider>
+          </ExamContentProvider>
         </GuestProvider>
       </body>
     </html>

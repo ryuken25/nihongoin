@@ -177,6 +177,21 @@ async function cacheFirst(request, cacheName, limit) {
   return response;
 }
 
+async function handleExamContent(request, url) {
+  try {
+    const response = await fetch(request);
+    if (core.canCacheExamContent(url.pathname, detailsFromResponse(response))) {
+      await putWithLimit(core.CACHE_NAMES.content, request.url, response.clone(), core.CONTENT_CACHE_LIMIT);
+    }
+    return response;
+  } catch (error) {
+    const cache = await caches.open(core.CACHE_NAMES.content);
+    const cached = await cache.match(request.url);
+    if (cached) return cached;
+    throw error;
+  }
+}
+
 function audioHeaders(source) {
   const headers = new Headers();
   for (const name of ["content-type", "cache-control", "etag", "last-modified"]) {
@@ -255,6 +270,11 @@ self.addEventListener("fetch", (event) => {
 
   if (core.isAudioPath(url.pathname)) {
     event.respondWith(handleAudio(request, url));
+    return;
+  }
+
+  if (core.isExamContentPath(url.pathname)) {
+    event.respondWith(handleExamContent(request, url));
     return;
   }
 

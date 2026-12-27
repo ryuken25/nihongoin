@@ -35,6 +35,11 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
   const expiryRequest = useRef<string | null>(null);
   const now = clientNow + clockOffset;
 
+  const applyView = useCallback((next: PublicMockSession) => {
+    setView(next);
+    setClockOffset(next.serverNow - Date.now());
+  }, []);
+
   const refresh = useCallback(async (quiet = false) => {
     try {
       const response = await fetch("/api/mock/session", { cache: "no-store", credentials: "same-origin" });
@@ -46,8 +51,7 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
       const body: unknown = await response.json();
       if (!response.ok) throw new Error("Sesi belum bisa dibuka. Coba lagi.");
       const next = body as PublicMockSession;
-      setView(next);
-      setClockOffset(next.serverNow - Date.now());
+      applyView(next);
       setError(null);
     } catch (cause) {
       if (!quiet || !(cause instanceof TypeError)) {
@@ -58,7 +62,7 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [applyView]);
 
   useEffect(() => {
     if (!simulationAvailable) return;
@@ -130,7 +134,7 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
         throw new Error(message);
       }
       const next = body as PublicMockSession;
-      setView(next);
+      applyView(next);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Simulasi belum bisa dimulai.");
     } finally {
@@ -155,7 +159,7 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
         throw new Error(message);
       }
       const next = body as PublicMockSession;
-      setView(next);
+      applyView(next);
       return true;
     } catch (cause) {
       setError(cause instanceof TypeError ? "Koneksi putus. Jawaban terakhir mungkin belum tersimpan. Coba lagi." : cause instanceof Error ? cause.message : "Aksi gagal.");

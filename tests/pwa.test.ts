@@ -75,6 +75,21 @@ describe("aturan penyimpanan PWA", () => {
     expect(core.canCacheResource({ ...html, status: 206 })).toBe(false);
   });
 
+  it("hanya mengizinkan JSON paket latihan keenam ujian", () => {
+    const json = { ...html, contentType: "application/json; charset=utf-8" };
+    for (const exam of ["n5", "n4", "n3", "n2", "n1", "jft"]) {
+      expect(core.isExamContentPath(`/konten/${exam}`)).toBe(true);
+      expect(core.canCacheExamContent(`/konten/${exam}`, json)).toBe(true);
+    }
+    for (const path of ["/konten", "/konten/lain", "/konten/n5/soal", "/api/konten/n5"]) {
+      expect(core.isExamContentPath(path)).toBe(false);
+      expect(core.canCacheExamContent(path, json)).toBe(false);
+    }
+    expect(core.canCacheExamContent("/konten/n5", html)).toBe(false);
+    expect(core.canCacheExamContent("/konten/n5", { ...json, cacheControl: "no-store" })).toBe(false);
+    expect(core.canCacheExamContent("/konten/n5", { ...json, hasSetCookie: true })).toBe(false);
+  });
+
   it("mengenali RSC tanpa mencampur kunci HTML", () => {
     expect(core.isRscRequest(true, "")).toBe(true);
     expect(core.isRscRequest(false, "?_rsc=abc")).toBe(true);
