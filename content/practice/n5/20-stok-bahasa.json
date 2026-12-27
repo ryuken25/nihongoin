@@ -1,0 +1,4014 @@
+[
+  {
+    "id": "n5-gf-101",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 101,
+    "prompt": "どんな{料理|りょうり}＿＿＿{好|す}きですか。",
+    "choices": [
+      {
+        "text": "で"
+      },
+      {
+        "text": "に"
+      },
+      {
+        "text": "が"
+      },
+      {
+        "text": "を"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Masakan seperti apa yang kamu suka?",
+    "explanation": "好き adalah kata sifat na yang menunjukkan selera. Masakan yang disukai ditandai dengan が, jadi どんな料理が好きですか. Kata どんな menanyakan jenis, lalu が menunjuk masakan yang kamu sukai.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "で menandai tempat atau alat, misalnya 台所で食べます. Di sini yang ditanya jenis masakan yang disukai, jadi で tidak cocok; pakai が."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "に menandai tujuan atau waktu, misalnya 学校に行きます. Masakan bukan tujuan, jadi に tidak cocok; pakai が."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "を menandai objek kata kerja seperti 食べます. Di sini 好き adalah kata sifat, jadi を tidak cocok; pakai が."
+      }
+    ],
+    "evidence": "どんな{料理|りょうり}が{好|す}きですか berarti masakan seperti apa yang kamu sukai.",
+    "tags": [
+      "makanan",
+      "n5",
+      "concept:ga-suki"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-gf-102",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 102,
+    "prompt": "{来週|らいしゅう}、{家族|かぞく}と{京都|きょうと}＿＿＿{行|い}きます。",
+    "choices": [
+      {
+        "text": "を"
+      },
+      {
+        "text": "で"
+      },
+      {
+        "text": "へ"
+      },
+      {
+        "text": "が"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Minggu depan saya pergi ke Kyoto bersama keluarga.",
+    "explanation": "京都 adalah tujuan pergi, jadi pakai へ setelah nama tempat. Kalimat lengkapnya 来週、家族と京都へ行きます.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "を menandai objek kata kerja. 行きます tidak mengambil objek tempat seperti itu, jadi 京都を行きます tidak cocok; pakai へ."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "で menandai tempat kegiatan atau alat. 京都 adalah tujuan, bukan tempat kegiatan atau alat, jadi で tidak cocok; pakai へ."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "が menandai subjek. Kalau dipakai di sini, 京都 menjadi pelaku yang pergi, jadi tidak cocok; pakai へ."
+      }
+    ],
+    "evidence": "{京都|きょうと}へ{行|い}きます berarti pergi ke Kyoto.",
+    "tags": [
+      "perjalanan",
+      "n5",
+      "concept:he-ikimasu"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-gf-103",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 103,
+    "prompt": "{台所|だいどころ}のテーブルに、りんご＿＿＿みかんなどがあります。",
+    "choices": [
+      {
+        "text": "と"
+      },
+      {
+        "text": "も"
+      },
+      {
+        "text": "か"
+      },
+      {
+        "text": "や"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Di meja dapur ada apel, jeruk, dan lain-lain.",
+    "explanation": "や dipakai untuk menyebut contoh barang dalam daftar yang tidak lengkap. Karena ada など yang berarti dan lain-lain, daftarnya memang tidak lengkap, jadi りんごやみかんなどがあります.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "と menyebut daftar lengkap, misalnya りんごとみかんです. Kalau ada など, daftarnya tidak lengkap, jadi と tidak cocok; pakai や."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "も berarti juga. Pola も biasanya perlu pasangan, misalnya りんごもみかんもあります. Dengan satu も saja sebelum みかん, kalimatnya tidak cocok; pakai や."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "か berarti atau dan dipakai untuk pilihan, misalnya りんごかみかん. Di sini kamu menyebut beberapa contoh, bukan pilihan, jadi か tidak cocok; pakai や."
+      }
+    ],
+    "evidence": "りんごやみかんなどがあります berarti ada apel, jeruk, dan lain-lain.",
+    "tags": [
+      "daftar",
+      "n5",
+      "concept:ya-listing"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-gf-104",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 104,
+    "prompt": "この{町|まち}はとても{静|しず}か＿＿＿{町|まち}です。",
+    "choices": [
+      {
+        "text": "な"
+      },
+      {
+        "text": "い"
+      },
+      {
+        "text": "だ"
+      },
+      {
+        "text": "の"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Kota ini adalah kota yang sangat tenang.",
+    "explanation": "静か adalah kata sifat na. Sebelum kata benda seperti 町, kata sifat na memakai な, jadi 静かな町です.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "い dipakai pada kata sifat i sebelum kata benda, misalnya 安い町. 静か bukan kata sifat i, jadi 静かい町 tidak cocok; pakai な."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "だ adalah bentuk akhir kata sifat na, misalnya 静かだ. Sebelum kata benda, だ tidak dipakai; ganti dengan な."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "の menghubungkan dua kata benda, misalnya 日本の町. 静か bukan kata benda, jadi の tidak cocok; pakai な."
+      }
+    ],
+    "evidence": "{静|しず}かな{町|まち} berarti kota yang tenang.",
+    "tags": [
+      "sifat",
+      "n5",
+      "concept:na-adjective"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-gf-105",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 105,
+    "prompt": "この{本|ほん}はあの{本|ほん}＿＿＿{安|やす}いです。",
+    "choices": [
+      {
+        "text": "まで"
+      },
+      {
+        "text": "ほど"
+      },
+      {
+        "text": "より"
+      },
+      {
+        "text": "から"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Buku ini lebih murah daripada buku itu.",
+    "explanation": "より dipakai untuk membandingkan dua hal. Karena 安い adalah sifat yang dibandingkan, あの本より安いです berarti lebih murah daripada buku itu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "まで berarti sampai dan menandai batas akhir, misalnya 五時まで. Di sini kamu membandingkan harga, jadi まで tidak cocok; pakai より."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "ほど dipakai untuk perbandingan setara dan biasanya dengan bentuk negatif, misalnya あの本ほど安くない. Kalimat ini positif dan ingin mengatakan lebih murah, jadi ほど tidak cocok; pakai より."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "から berarti dari dan menandai titik awal, misalnya 十時から. Di sini bukan titik awal, jadi から tidak cocok; pakai より."
+      }
+    ],
+    "evidence": "あの{本|ほん}より{安|やす}いです berarti lebih murah daripada buku itu.",
+    "tags": [
+      "perbandingan",
+      "n5",
+      "concept:yori"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-gf-106",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 106,
+    "prompt": "{毎朝|まいあさ}、{何時|なんじ}＿＿＿{家|いえ}を{出|で}ますか。",
+    "choices": [
+      {
+        "text": "ごろ"
+      },
+      {
+        "text": "まで"
+      },
+      {
+        "text": "より"
+      },
+      {
+        "text": "から"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Setiap pagi, sekitar pukul berapa kamu keluar rumah?",
+    "explanation": "Karena menanyakan perkiraan waktu keluar rumah, pakai 何時ごろ. Kalimat lengkapnya 毎朝、何時ごろ家を出ますか.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "まで berarti sampai dan menunjuk batas akhir. 家を出ます adalah tindakan sesaat, bukan kegiatan yang berlangsung sampai jam tertentu."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "より berarti daripada atau dari. Kata ini dipakai untuk perbandingan atau titik awal yang formal, jadi tidak cocok untuk menanyakan perkiraan waktu di sini."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "から berarti dari dan menunjuk titik awal. Kalau dipakai, terdengar seperti menanyakan mulai jam berapa keluar, bukan perkiraan waktu keluar."
+      }
+    ],
+    "evidence": "Menanyakan perkiraan waktu keluar rumah memakai {何時|なんじ}ごろ{家|いえ}を{出|で}ますか.",
+    "tags": [
+      "waktu",
+      "n5",
+      "perkiraan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-gf-107",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 107,
+    "prompt": "{学生|がくせい}の＿＿＿、{毎日|まいにち}アルバイトをしていました。",
+    "choices": [
+      {
+        "text": "まで"
+      },
+      {
+        "text": "あと"
+      },
+      {
+        "text": "とき"
+      },
+      {
+        "text": "まえ"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Waktu masih siswa, setiap hari saya bekerja paruh waktu.",
+    "explanation": "Kamu menceritakan kegiatan saat masih menjadi siswa. Pola 学生のとき berarti waktu menjadi siswa. Lengkapnya 学生のとき、毎日アルバイトをしていました.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "まで berarti sampai dan menunjuk batas. 学生まで tidak membentuk keterangan waktu yang wajar di kalimat ini."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "あと berarti sesudah, jadi 学生のあと berarti sesudah masa siswa. Ini bertentangan dengan kegiatan setiap hari yang terjadi saat itu."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "まえ berarti sebelum, jadi 学生のまえ berarti sebelum menjadi siswa. Tidak cocok karena kegiatan itu terjadi selama masa siswa."
+      }
+    ],
+    "evidence": "{学生|がくせい}のとき berarti waktu menjadi siswa, cocok dengan kegiatan selama masa itu.",
+    "tags": [
+      "sekolah",
+      "n5",
+      "saat"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-gf-108",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 108,
+    "prompt": "{先生|せんせい}は{学生|がくせい}に「この{漢字|かんじ}を{読|よ}んで＿＿＿」と{言|い}いました。",
+    "choices": [
+      {
+        "text": "もいいですか"
+      },
+      {
+        "text": "ください"
+      },
+      {
+        "text": "います"
+      },
+      {
+        "text": "ないでください"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Guru berkata kepada siswa, 'Tolong baca kanji ini.'",
+    "explanation": "Guru meminta siswa membaca kanji, jadi pakai 読んでください. Lengkapnya この漢字を読んでください.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "もいいですか dipakai untuk minta izin, seperti bolehkah. Di sini guru memberi perintah, bukan siswa minta izin."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "います membuat 読んでいます yang berarti sedang membaca. Itu bukan permintaan, jadi tidak cocok setelah guru berkata kepada siswa."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "ないでください berarti jangan. 読んでないでください tidak sesuai. Bentuk larangan dari 読む adalah 読まないでください."
+      }
+    ],
+    "evidence": "Guru menyuruh siswa membaca, sehingga {読|よ}んでください yang tepat.",
+    "tags": [
+      "sekolah",
+      "n5",
+      "permintaan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-gf-109",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 109,
+    "prompt": "{今日|きょう}は{雨|あめ}です。{傘|かさ}を＿＿＿。",
+    "choices": [
+      {
+        "text": "{忘|わす}れてもいいですか"
+      },
+      {
+        "text": "{忘|わす}れないでください"
+      },
+      {
+        "text": "{忘|わす}れてください"
+      },
+      {
+        "text": "{忘|わす}れます"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Hari ini hujan. Tolong jangan lupa payung.",
+    "explanation": "Karena hujan, kamu meminta orang lain jangan sampai lupa payung. Pola ないでください dipakai untuk permintaan agar tidak melakukan sesuatu. Lengkapnya 傘を忘れないでください.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "忘れてもいいですか berarti bolehkah saya lupa. Ini meminta izin, bukan meminta orang lain jangan lupa."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "忘れてください berarti tolong lupakan. Itu justru menyuruh lupa, jadi tidak cocok karena hujan dan payung dibutuhkan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "忘れます berarti saya akan lupa. Ini pernyataan biasa, bukan permintaan."
+      }
+    ],
+    "evidence": "Karena hujan dan payung dibutuhkan, permintaannya {傘|かさ}を{忘|わす}れないでください.",
+    "tags": [
+      "cuaca",
+      "n5",
+      "larangan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-gf-110",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 110,
+    "prompt": "みんなで{決|き}めました。{日曜日|にちようび}に{公園|こうえん}を{掃除|そうじ}します。では、みんなで＿＿＿。",
+    "choices": [
+      {
+        "text": "{掃除|そうじ}しましょう"
+      },
+      {
+        "text": "{掃除|そうじ}しています"
+      },
+      {
+        "text": "{掃除|そうじ}しませんか"
+      },
+      {
+        "text": "{掃除|そうじ}したいです"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Kami sudah memutuskan bersama. Hari Minggu kami membersihkan taman. Kalau begitu, ayo kita bersih-bersih bersama.",
+    "explanation": "Keputusan sudah dibuat dan ini ajakan untuk mulai bersama, jadi pakai 掃除しましょう. Pola ましょう dipakai untuk mengajak melakukan sesuatu bersama.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "しています berarti sedang bersih-bersih. Kegiatannya belum dimulai karena baru akan dilakukan hari Minggu, jadi tidak cocok."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "しませんか berarti mau ikut bersih-bersih? Bentuk ini menanyakan kesediaan orang lain, padahal kalimat sudah menyebut keputusan bersama dan tinggal mengajak mulai. Jadi kurang cocok, pakai ましょう."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "したいです berarti ingin bersih-bersih. Itu keinginan pribadi, bukan ajakan untuk semua orang setelah keputusan bersama."
+      }
+    ],
+    "evidence": "では、みんなで{掃除|そうじ}しましょう。",
+    "tags": [
+      "ajakan",
+      "kebersihan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-gf-111",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 111,
+    "prompt": "わたしは{暑|あつ}いですから、{冷|つめ}たい{水|みず}を＿＿＿。",
+    "choices": [
+      {
+        "text": "{飲|の}みたいです"
+      },
+      {
+        "text": "{飲|の}みましょう"
+      },
+      {
+        "text": "{飲|の}みませんか"
+      },
+      {
+        "text": "{飲|の}んでいます"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Saya kepanasan, jadi ingin minum air dingin.",
+    "explanation": "Subjeknya わたし dan kalimat menyatakan keinginan, jadi pakai 飲みたいです. Pola たいです dipakai untuk menyatakan ingin melakukan sesuatu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "飲みましょう berarti ayo minum. Itu ajakan untuk orang banyak, bukan keinginan pribadi わたし."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "飲みませんか berarti mau minum? Bentuk ini menawari atau mengajak orang lain, bukan menyatakan keinginan sendiri."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "飲んでいます berarti sedang minum. Kalimat ini belum mengatakan sedang minum, hanya ingin minum."
+      }
+    ],
+    "evidence": "{冷|つめ}たい{水|みず}を{飲|の}みたいです。",
+    "tags": [
+      "keinginan",
+      "minum"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-gf-112",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 112,
+    "prompt": "{母|はは}は{今|いま}、{台所|だいどころ}で{料理|りょうり}を＿＿＿。",
+    "choices": [
+      {
+        "text": "しませんか"
+      },
+      {
+        "text": "したいです"
+      },
+      {
+        "text": "しています"
+      },
+      {
+        "text": "しましょう"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Ibu sekarang sedang memasak di dapur.",
+    "explanation": "Kata 今 menunjukkan kegiatan yang sedang berlangsung. Karena itu pakai しています, pola untuk kegiatan yang sedang dilakukan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "しませんか berarti mau memasak? Bentuk ini pertanyaan ajakan, bukan pernyataan kegiatan yang sedang berlangsung."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "したいです berarti ingin memasak. Itu keinginan, bukan kegiatan yang sedang berlangsung sekarang."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "しましょう berarti ayo memasak. Itu ajakan, bukan menjelaskan apa yang sedang dilakukan ibu."
+      }
+    ],
+    "evidence": "{母|はは}は{今|いま}、{台所|だいどころ}で{料理|りょうり}をしています。",
+    "tags": [
+      "kegiatan",
+      "dapur"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-gf-113",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 113,
+    "prompt": "ここは{美術館|びじゅつかん}で、{写真|しゃしん}はだめです。ですから、{写真|しゃしん}を{撮|と}って＿＿＿。",
+    "choices": [
+      {
+        "text": "もいいです"
+      },
+      {
+        "text": "から"
+      },
+      {
+        "text": "はいけません"
+      },
+      {
+        "text": "ください"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Di sini museum, dan foto dilarang. Karena itu, tidak boleh memotret.",
+    "explanation": "Karena fotonya dilarang, kata kerja 撮る dipakai bentuk て lalu ditambah はいけません. Jadi kalimat lengkapnya 写真を撮ってはいけません, artinya tidak boleh memotret.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "もいいです dipakai untuk izin, misalnya 撮ってもいいです berarti boleh memotret. Ini bertentangan dengan 写真はだめです."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "から setelah bentuk て berarti setelah melakukan. 撮ってから butuh kegiatan lanjutan dan tidak menyatakan larangan, jadi tidak cocok dengan だめです."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "ください setelah bentuk て berarti tolong lakukan. 撮ってください berarti tolong ambilkan foto, padahal di sini foto dilarang."
+      }
+    ],
+    "evidence": "ここは{美術館|びじゅつかん}で、{写真|しゃしん}はだめです。",
+    "tags": [
+      "larangan",
+      "n5",
+      "museum"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-gf-114",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 114,
+    "prompt": "わたしの{今|いま}の{部屋|へや}はあまり{広|ひろ}＿＿＿。でも、{机|つくえ}とベッドがあります。",
+    "choices": [
+      {
+        "text": "かったです"
+      },
+      {
+        "text": "じゃありません"
+      },
+      {
+        "text": "いです"
+      },
+      {
+        "text": "くないです"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Kamar saya sekarang tidak terlalu luas. Tapi ada meja dan tempat tidur.",
+    "explanation": "広い adalah kata sifat i. Bentuk negatif sopan sekarangnya adalah 広くないです. Kata あまり di sini menuntut bentuk negatif, jadi jawabannya くないです.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "かったです adalah bentuk lampau positif kata sifat i, misalnya 広かったです berarti dulu luas. Kalimat ini membicarakan 今の部屋 dan memakai あまり yang butuh negatif."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "じゃありません dipakai untuk kata benda atau kata sifat na, misalnya 静かじゃありません. Untuk kata sifat i seperti 広い, bentuk negatifnya 広くないです."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "いです membuat 広いです yang berarti luas. Itu positif dan bertentangan dengan あまり yang di sini butuh negatif."
+      }
+    ],
+    "evidence": "あまり{広|ひろ}くないです",
+    "tags": [
+      "rumah",
+      "n5",
+      "sifat"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-gf-115",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 115,
+    "prompt": "{昨日|きのう}の{天気|てんき}はとても{寒|さむ}＿＿＿。{今日|きょう}は{暖|あたた}かいです。",
+    "choices": [
+      {
+        "text": "かったです"
+      },
+      {
+        "text": "じゃありません"
+      },
+      {
+        "text": "くないです"
+      },
+      {
+        "text": "いです"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Cuaca kemarin sangat dingin. Hari ini hangat.",
+    "explanation": "寒い adalah kata sifat i. Karena yang dibicarakan cuaca kemarin dan sifatnya positif, bentuk lampau sopannya adalah 寒かったです. Kalimat berikutnya 今日は暖かいです menguatkan bahwa ini cerita lampau.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "じゃありません dipakai untuk kata benda atau sifat na, bukan 寒い. Lagi pula bentuk itu bukan lampau positif."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "くないです adalah bentuk negatif sekarang, misalnya 寒くないです berarti tidak dingin. Itu tidak cocok dengan とても dan cerita kemarin."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "いです membuat 寒いです yang berarti dingin sekarang. Kalimat ini membandingkan 昨日 dengan 今日, jadi cuaca kemarin harus lampau."
+      }
+    ],
+    "evidence": "{昨日|きのう}の{天気|てんき}はとても{寒|さむ}かったです。{今日|きょう}は{暖|あたた}かいです。",
+    "tags": [
+      "cuaca",
+      "n5",
+      "lampau"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-gf-116",
+    "exam": "n5",
+    "type": "grammar_form",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 116,
+    "prompt": "わたしは{学生|がくせい}＿＿＿。{会社員|かいしゃいん}です。",
+    "choices": [
+      {
+        "text": "じゃありません"
+      },
+      {
+        "text": "かったです"
+      },
+      {
+        "text": "くないです"
+      },
+      {
+        "text": "です"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Saya bukan siswa. Saya pegawai kantor.",
+    "explanation": "学生 adalah kata benda. Untuk menyangkal kata benda dengan sopan, pakai じゃありません. Karena kalimat berikutnya bilang 会社員です, artinya kamu bukan siswa.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "かったです adalah lampau positif kata sifat i, misalnya 寒かったです. Tidak cocok untuk kata benda dan bukan negatif."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "くないです adalah negatif untuk kata sifat i, misalnya 高くないです. Tidak bisa dipakai langsung setelah kata benda 学生."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "です membuat 学生です yang berarti saya siswa. Itu bertentangan dengan 会社員です di kalimat berikutnya."
+      }
+    ],
+    "evidence": "{学生|がくせい}じゃありません。{会社員|かいしゃいん}です。",
+    "tags": [
+      "pekerjaan",
+      "n5",
+      "identitas"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-kr-101",
+    "exam": "n5",
+    "type": "kanji_reading",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 117,
+    "prompt": "わたしの[[学校]]は{駅|えき}の{前|まえ}にあります。",
+    "choices": [
+      {
+        "text": "がっこう"
+      },
+      {
+        "text": "がくこう"
+      },
+      {
+        "text": "かっこう"
+      },
+      {
+        "text": "がっこ"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Sekolah saya ada di depan stasiun.",
+    "explanation": "学校 dibaca がっこう. Bunyi がく dan こう menyatu menjadi がっこう dengan っ kecil.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "がくこう memisahkan がく dan こう, padahal 学校 dibaca menyatu がっこう dengan っ kecil."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "かっこう (恰好) berarti penampilan atau bentuk, bukan sekolah. Bacaan 学校 dimulai dengan が bersuara."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "がっこ kehilangan bunyi う di akhir, padahal 校 dalam 学校 dibaca こう."
+      }
+    ],
+    "evidence": "わたしの学校は{駅|えき}の{前|まえ}にあります。",
+    "tags": [
+      "kanji",
+      "sekolah",
+      "n5"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-kr-102",
+    "exam": "n5",
+    "type": "kanji_reading",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 118,
+    "prompt": "{学校|がっこう}の[[先生]]はとてもやさしいです。",
+    "choices": [
+      {
+        "text": "せんせ"
+      },
+      {
+        "text": "せんせえ"
+      },
+      {
+        "text": "せんせい"
+      },
+      {
+        "text": "せいせい"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Guru di sekolah sangat baik.",
+    "explanation": "先生 dibaca せんせい. 先 terbaca せん dan 生 terbaca せい.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "せんせ kurang bunyi い di akhir, padahal 生 dalam 先生 dibaca せい."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "せんせえ memakai え panjang, padahal akhir 先生 adalah せい."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "せいせい menukar bunyi 先 menjadi せい, padahal 先 dalam 先生 dibaca せん."
+      }
+    ],
+    "evidence": "{学校|がっこう}の先生はとてもやさしいです。",
+    "tags": [
+      "kanji",
+      "guru",
+      "sekolah"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-kr-103",
+    "exam": "n5",
+    "type": "kanji_reading",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 119,
+    "prompt": "きのう、[[友達]]と{映画|えいが}を{見|み}ました。",
+    "choices": [
+      {
+        "text": "ともだっち"
+      },
+      {
+        "text": "どもだち"
+      },
+      {
+        "text": "ともたち"
+      },
+      {
+        "text": "ともだち"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Kemarin saya menonton film bersama teman.",
+    "explanation": "友達 dibaca ともだち. 達 di sini berbunyi だち dengan だ bersuara.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ともだっち punya っ kecil tambahan, padahal 友達 dibaca ともだち tanpa っ."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "どもだち memakai ど di awal, padahal 友 dalam 友達 dibaca とも."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ともたち membaca 達 sebagai たち tanpa dakuten, padahal dalam 友達 bunyinya だち."
+      }
+    ],
+    "evidence": "きのう、友達と{映画|えいが}を{見|み}ました。",
+    "tags": [
+      "kanji",
+      "teman",
+      "sehari-hari"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-kr-104",
+    "exam": "n5",
+    "type": "kanji_reading",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 120,
+    "prompt": "わたしは[[毎日]]、{六時|ろくじ}に{起|お}きます。",
+    "choices": [
+      {
+        "text": "まいび"
+      },
+      {
+        "text": "まいにじ"
+      },
+      {
+        "text": "まいにち"
+      },
+      {
+        "text": "めいにち"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Setiap hari saya bangun pukul enam.",
+    "explanation": "毎日 dibaca まいにち. 毎 terbaca まい dan 日 terbaca にち.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "まいび mengubah 日 menjadi び, padahal 毎日 dibaca まいにち."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "まいにじ membaca 日 sebagai にじ, padahal dalam 毎日 bunyinya にち."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "めいにち membaca 毎 sebagai めい, padahal 毎 dalam 毎日 dibaca まい."
+      }
+    ],
+    "evidence": "わたしは毎日、{六時|ろくじ}に{起|お}きます。",
+    "tags": [
+      "kanji",
+      "kebiasaan",
+      "waktu"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-kr-105",
+    "exam": "n5",
+    "type": "kanji_reading",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 121,
+    "prompt": "[[今日]]は{午後|ごご}から{雨|あめ}が{降|ふ}ります。",
+    "choices": [
+      {
+        "text": "きょう"
+      },
+      {
+        "text": "こんや"
+      },
+      {
+        "text": "きのう"
+      },
+      {
+        "text": "あした"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Hari ini mulai sore akan turun hujan.",
+    "explanation": "今日 dibaca きょう. Ini bacaan khusus untuk kata hari ini.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "こんや adalah bacaan 今夜 yang berarti malam ini, bukan hari ini."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "きのう adalah bacaan 昨日 yang berarti kemarin. Kanji di soal adalah 今日."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "あした adalah bacaan 明日 yang berarti besok. Kanji di soal adalah 今日."
+      }
+    ],
+    "evidence": "今日は{午後|ごご}から{雨|あめ}が{降|ふ}ります。",
+    "tags": [
+      "kanji",
+      "hari",
+      "waktu"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-kr-106",
+    "exam": "n5",
+    "type": "kanji_reading",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 122,
+    "prompt": "{明日|あした}は[[水曜日]]ですから、{学校|がっこう}は{休|やす}みです。",
+    "choices": [
+      {
+        "text": "すいよび"
+      },
+      {
+        "text": "すいようひ"
+      },
+      {
+        "text": "すいようび"
+      },
+      {
+        "text": "みずようび"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Karena besok hari Rabu, sekolah libur.",
+    "explanation": "水曜日 dibaca すいようび. Ini nama hari Rabu, jadi bukan みずようび.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "すいよび kurang bunyi う. Ini bukan bacaan 水曜日 yang berarti hari Rabu."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "すいようひ memakai ひ tanpa dakuten. 日 dalam 曜日 di sini dibaca び, jadi bukan bacaan hari Rabu."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "みずようび memakai bacaan みず untuk 水. Dalam nama hari Rabu, 水 dibaca すい, jadi tidak cocok."
+      }
+    ],
+    "evidence": "{明日|あした}は水曜日ですから、{学校|がっこう}は{休|やす}みです。水曜日 dibaca すいようび dan berarti hari Rabu.",
+    "tags": [
+      "kanji",
+      "bacaan",
+      "hari"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-kr-107",
+    "exam": "n5",
+    "type": "kanji_reading",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 123,
+    "prompt": "この{犬|いぬ}はとても[[大きい]]です。",
+    "choices": [
+      {
+        "text": "おおぎい"
+      },
+      {
+        "text": "おおきな"
+      },
+      {
+        "text": "おおきい"
+      },
+      {
+        "text": "だいきい"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Anjing ini sangat besar.",
+    "explanation": "大きい dibaca おおきい. Artinya besar, dan bentuk い-adjektiva ini berdiri sebelum です.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "おおぎい memakai bunyi ぎ. 大きい dibaca dengan き, jadi おおぎい tidak cocok."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "おおきな juga berarti besar, tetapi bentuk な-adjektiva dan dipakai sebelum kata benda, bukan sebelum です. Kalimat ini butuh おおきい."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "だいきい bukan bacaan 大きい. だい adalah bacaan 大 dalam kata lain, tetapi 大きい dibaca おおきい."
+      }
+    ],
+    "evidence": "この{犬|いぬ}はとても大きいです。大きい dibaca おおきい dan berarti besar.",
+    "tags": [
+      "kanji",
+      "bacaan",
+      "adjektiva"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-kr-108",
+    "exam": "n5",
+    "type": "kanji_reading",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 124,
+    "prompt": "{朝|あさ}ごはんにパンを[[食べます]]。",
+    "choices": [
+      {
+        "text": "くべます"
+      },
+      {
+        "text": "たびます"
+      },
+      {
+        "text": "たべます"
+      },
+      {
+        "text": "しょくます"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Saya makan roti untuk sarapan.",
+    "explanation": "食べます dibaca たべます. Ini bentuk ます dari 食べる yang berarti makan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "くべます bukan bacaan 食べます. 食 di sini dibaca た, bukan く."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "たびます memakai bunyi び. 食べます dibaca dengan べ, jadi たびます bukan bacaan yang benar."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "しょくます memakai bacaan on しょく untuk 食. Bentuk ます dari 食べる adalah たべます, bukan しょくます."
+      }
+    ],
+    "evidence": "{朝|あさ}ごはんにパンを食べます。食べます dibaca たべます dan berarti makan.",
+    "tags": [
+      "kanji",
+      "bacaan",
+      "makan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-kr-109",
+    "exam": "n5",
+    "type": "kanji_reading",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 125,
+    "prompt": "{薬|くすり}を{水|みず}で[[飲みます]]。",
+    "choices": [
+      {
+        "text": "かいます"
+      },
+      {
+        "text": "のります"
+      },
+      {
+        "text": "よみます"
+      },
+      {
+        "text": "のみます"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Saya minum obat dengan air.",
+    "explanation": "飲みます dibaca のみます. Kata ini berarti minum, dan di kalimat ini dipakai untuk minum obat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "かいます berarti membeli. Kalimat menyebut 薬を水で, bukan membeli obat dengan air. Membeli obat tidak memakai 水で."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "のります berarti naik kendaraan. Tidak cocok dengan 薬を水で karena obat bukan kendaraan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "よみます berarti membaca. Kalimat menyebut 薬を水で, jadi kegiatan yang cocok adalah minum obat, bukan membaca."
+      }
+    ],
+    "evidence": "{薬|くすり}を{水|みず}で飲みます。飲みます dibaca のみます dan berarti minum.",
+    "tags": [
+      "kanji",
+      "kata-kerja",
+      "kesehatan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-kr-110",
+    "exam": "n5",
+    "type": "kanji_reading",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 126,
+    "prompt": "パンやさんで{百円|ひゃくえん}を{出|だ}して、パンを[[買います]]。",
+    "choices": [
+      {
+        "text": "つくります"
+      },
+      {
+        "text": "うります"
+      },
+      {
+        "text": "かいます"
+      },
+      {
+        "text": "かります"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Di toko roti saya mengeluarkan 100 yen lalu membeli roti.",
+    "explanation": "買います dibaca かいます. Kata ini berarti membeli, cocok dengan mengeluarkan uang di toko.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "つくります berarti membuat. Di toko kamu membayar lalu membeli, bukan membuat roti sendiri."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "うります berarti menjual. Kalau menjual, uang diterima, bukan dikeluarkan untuk membayar."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "かります berarti meminjam. Kalau meminjam, kamu tidak mengeluarkan 100 yen di toko untuk membayar."
+      }
+    ],
+    "evidence": "パンやさんで{百円|ひゃくえん}を{出|だ}してパンを買います。買います dibaca かいます dan berarti membeli.",
+    "tags": [
+      "kanji",
+      "kata-kerja",
+      "belanja"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-kr-111",
+    "exam": "n5",
+    "type": "kanji_reading",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 127,
+    "prompt": "{小|ちい}さい[[自転車]]を{買|か}いました。{毎日|まいにち}、それに{乗|の}って{学校|がっこう}へ{行|い}きます。{夜|よる}は{家|いえ}の{中|なか}に{入|い}れます。",
+    "choices": [
+      {
+        "text": "じどうしゃ"
+      },
+      {
+        "text": "ひこうき"
+      },
+      {
+        "text": "でんしゃ"
+      },
+      {
+        "text": "じてんしゃ"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Saya membeli sepeda kecil. Setiap hari saya mengendarainya ke sekolah. Malamnya saya menyimpannya di dalam rumah.",
+    "explanation": "自転車 dibaca じてんしゃ. Kata ini berarti sepeda, cocok dengan benda kecil yang disimpan di rumah dan dipakai ke sekolah.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "じどうしゃ berarti mobil. Mobil tidak muat disimpan di dalam rumah dan biasanya tidak disebut kecil seperti ini."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "ひこうき berarti pesawat. Jelas bukan benda kecil yang disimpan di rumah dan dipakai ke sekolah setiap hari."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "でんしゃ berarti kereta listrik. Tidak cocok karena benda ini kecil, dibeli, dan disimpan di dalam rumah."
+      }
+    ],
+    "evidence": "{小|ちい}さい自転車を{買|か}って、{家|いえ}の{中|なか}に{入|い}れます。自転車 dibaca じてんしゃ dan berarti sepeda.",
+    "tags": [
+      "kanji",
+      "kendaraan",
+      "sekolah"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-kr-112",
+    "exam": "n5",
+    "type": "kanji_reading",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 128,
+    "prompt": "{本|ほん}を{借|か}りに[[図書館]]へ{行|い}きます。",
+    "choices": [
+      {
+        "text": "びじゅつかん"
+      },
+      {
+        "text": "たいいくかん"
+      },
+      {
+        "text": "ゆうびんきょく"
+      },
+      {
+        "text": "としょかん"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Saya pergi ke perpustakaan untuk meminjam buku.",
+    "explanation": "図書館 dibaca としょかん. Kata ini berarti perpustakaan, tempat untuk meminjam buku.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "びじゅつかん berarti museum seni. Di sana orang melihat karya seni, bukan meminjam buku."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "たいいくかん berarti gedung olahraga. Tempat ini untuk olahraga, bukan untuk meminjam buku."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ゆうびんきょく berarti kantor pos. Di sana orang mengurus surat atau paket, bukan meminjam buku."
+      }
+    ],
+    "evidence": "{本|ほん}を{借|か}りに{図書館|としょかん}へ{行|い}きます。図書館 dibaca としょかん dan berarti perpustakaan.",
+    "tags": [
+      "kanji",
+      "tempat",
+      "buku"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-kr-113",
+    "exam": "n5",
+    "type": "kanji_reading",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 129,
+    "prompt": "{今日|きょう}はとてもいい[[天気]]ですね。",
+    "choices": [
+      {
+        "text": "てんぎ"
+      },
+      {
+        "text": "てんけ"
+      },
+      {
+        "text": "でんき"
+      },
+      {
+        "text": "てんき"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Hari ini cuacanya sangat bagus ya.",
+    "explanation": "天気 dibaca てんき dan berarti cuaca. Huruf 天 dibaca てん dan 気 dibaca き.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "てんぎ bukan bacaan 天気 dan tidak berarti cuaca. Di sini 気 tetap dibaca き, bukan berubah menjadi ぎ."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "てんけ bukan bacaan 天気 dan tidak berarti cuaca. 気 dalam 天気 dibaca き, bukan け."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "でんき adalah bacaan 電気 yang berarti listrik. Kalimat ini membicarakan cuaca bagus, bukan listrik."
+      }
+    ],
+    "evidence": "{今日|きょう}はとてもいい天気ですね。",
+    "tags": [
+      "kanji",
+      "cuaca",
+      "n5"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-kw-101",
+    "exam": "n5",
+    "type": "kanji_writing",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 130,
+    "prompt": "わたしは[[まいあさ]]六時におきて、あさごはんを食べます。",
+    "choices": [
+      {
+        "text": "毎月"
+      },
+      {
+        "text": "毎朝"
+      },
+      {
+        "text": "毎週"
+      },
+      {
+        "text": "毎日"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Saya setiap pagi bangun jam enam lalu makan sarapan.",
+    "explanation": "まいあさ berarti setiap pagi. 毎 dibaca まい dan 朝 dibaca あさ, jadi まいあさ ditulis 毎朝.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "毎月 dibaca まいつき dan berarti setiap bulan. Tidak cocok karena kalimat tidak membicarakan rutinitas bulanan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "毎週 dibaca まいしゅう dan berarti setiap minggu. Tidak cocok karena kalimat menyebut rutinitas pagi, bukan mingguan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "毎日 dibaca まいにち dan berarti setiap hari. Tidak cocok karena まいあさ menunjuk setiap pagi, bukan seharian."
+      }
+    ],
+    "evidence": "六時におきて、あさごはんを食べます menunjukkan kegiatan pagi, jadi まいあさ ditulis 毎朝.",
+    "tags": [
+      "kanji",
+      "rutinitas",
+      "waktu"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-kw-102",
+    "exam": "n5",
+    "type": "kanji_writing",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 131,
+    "prompt": "昼ごはんのあと、[[ごご]]三時から日本語を勉強します。",
+    "choices": [
+      {
+        "text": "午前中"
+      },
+      {
+        "text": "午後"
+      },
+      {
+        "text": "正午"
+      },
+      {
+        "text": "午前"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Setelah makan siang, mulai jam tiga sore saya belajar bahasa Jepang.",
+    "explanation": "ごご berarti sesudah tengah hari atau sore. Kanjinya 午後, dengan 午 terbaca ご dan 後 terbaca ご.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "午前中 dibaca ごぜんちゅう dan berarti selama pagi. Bertentangan dengan 昼ごはんのあと yang menunjukkan setelah makan siang."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "正午 dibaca しょうご dan berarti tepat tengah hari. Tidak cocok karena waktunya 三時, bukan jam dua belas."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "午前 dibaca ごぜん dan berarti sebelum tengah hari atau pagi. Kalimat menyebut 昼ごはんのあと, jadi bukan pagi."
+      }
+    ],
+    "evidence": "昼ごはんのあと、ごご三時から menunjukkan waktu setelah makan siang, jadi ごご ditulis 午後.",
+    "tags": [
+      "kanji",
+      "waktu",
+      "sekolah"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-kw-103",
+    "exam": "n5",
+    "type": "kanji_writing",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 132,
+    "prompt": "わたしの[[おとうさん]]は60さいで、母は55さいです。",
+    "choices": [
+      {
+        "text": "お父さん"
+      },
+      {
+        "text": "お姉さん"
+      },
+      {
+        "text": "お母さん"
+      },
+      {
+        "text": "お兄さん"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Ayah saya berumur 60 tahun, dan ibu saya 55 tahun.",
+    "explanation": "おとうさん berarti ayah. Ditulis お父さん, dengan 父 terbaca とう. Kalimat juga menyebut 母, jadi pasangannya adalah ayah.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "お姉さん dibaca おねえさん dan berarti kakak perempuan. Tidak cocok karena bukan kakak, melainkan ayah."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "お母さん dibaca おかあさん dan berarti ibu. Tidak cocok karena kalimat sudah menyebut 母 dan yang dicari adalah pasangannya, yaitu ayah."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "お兄さん dibaca おにいさん dan berarti kakak laki-laki. Tidak cocok karena konteksnya orang tua yang berpasangan dengan 母."
+      }
+    ],
+    "evidence": "母は55さいです menunjukkan pasangan orang tua, jadi おとうさん adalah お父さん.",
+    "tags": [
+      "kanji",
+      "keluarga",
+      "usia"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-kw-104",
+    "exam": "n5",
+    "type": "kanji_writing",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 133,
+    "prompt": "今日は[[すいようび]]です。あしたは木曜日です。",
+    "choices": [
+      {
+        "text": "火曜日"
+      },
+      {
+        "text": "木曜日"
+      },
+      {
+        "text": "月曜日"
+      },
+      {
+        "text": "水曜日"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Hari ini hari Rabu. Besok hari Kamis.",
+    "explanation": "すいようび berarti hari Rabu. Ditulis 水曜日, dengan 水 terbaca すい. Karena besok 木曜日, hari ini pasti 水曜日.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "火曜日 dibaca かようび dan berarti hari Selasa. Kalau hari ini Selasa, besok Rabu, bukan 木曜日."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "木曜日 dibaca もくようび dan berarti hari Kamis. Kalau hari ini Kamis, besok Jumat, bukan 木曜日."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "月曜日 dibaca げつようび dan berarti hari Senin. Kalau hari ini Senin, besok Selasa, bukan 木曜日."
+      }
+    ],
+    "evidence": "あしたは木曜日です menunjukkan hari ini sehari sebelumnya, yaitu 水曜日.",
+    "tags": [
+      "kanji",
+      "hari",
+      "waktu"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-kw-105",
+    "exam": "n5",
+    "type": "kanji_writing",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 134,
+    "prompt": "わたしは[[やさい]]をたくさん食べます。とくににんじんが好きです。",
+    "choices": [
+      {
+        "text": "野菜"
+      },
+      {
+        "text": "飲み物"
+      },
+      {
+        "text": "果物"
+      },
+      {
+        "text": "肉"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Saya banyak makan sayur. Terutama saya suka wortel.",
+    "explanation": "やさい berarti sayur. Ditulis 野菜, dengan 野 terbaca や dan 菜 terbaca さい. にんじん adalah sayur, jadi cocok dengan 野菜.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "飲み物 dibaca のみもの dan berarti minuman. Tidak cocok karena にんじん tidak diminum sebagai minuman."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "果物 dibaca くだもの dan berarti buah. Tidak cocok karena にんじん adalah sayur, bukan buah."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "肉 dibaca にく dan berarti daging. Tidak cocok karena にんじん bukan daging."
+      }
+    ],
+    "evidence": "とくににんじんが好きです menunjukkan contoh sayur, jadi やさい ditulis 野菜.",
+    "tags": [
+      "kanji",
+      "makanan",
+      "kesehatan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-kw-106",
+    "exam": "n5",
+    "type": "kanji_writing",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 135,
+    "prompt": "暑いから、冷たい水を[[のみます]]。",
+    "choices": [
+      {
+        "text": "飲みます"
+      },
+      {
+        "text": "食べます"
+      },
+      {
+        "text": "見ます"
+      },
+      {
+        "text": "読みます"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Karena panas, saya minum air dingin.",
+    "explanation": "Kata kerja untuk memasukkan air ke mulut dan menelannya adalah 飲みます, dibaca のみます. Kanji 飲 dipakai untuk kegiatan minum.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "食べます dibaca たべます dan berarti makan, biasanya untuk makanan padat. Air dingin tidak cocok dengan 食べます."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "見ます dibaca みます dan berarti melihat. Kalimat menyebut 暑いから dan air dingin, jadi tindakannya adalah minum, bukan cuma melihat."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "読みます dibaca よみます dan berarti membaca. Kata ini dipakai untuk buku atau tulisan, bukan untuk air dingin."
+      }
+    ],
+    "evidence": "冷たい水をのみます menunjukkan tindakan minum air, jadi ditulis 飲みます.",
+    "tags": [
+      "kanji",
+      "minum",
+      "kata-kerja"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-kw-107",
+    "exam": "n5",
+    "type": "kanji_writing",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 136,
+    "prompt": "日曜日にデパートで[[かいもの]]をします。",
+    "choices": [
+      {
+        "text": "売り物"
+      },
+      {
+        "text": "買い手"
+      },
+      {
+        "text": "買い方"
+      },
+      {
+        "text": "買い物"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Hari Minggu saya berbelanja di department store.",
+    "explanation": "かいもの berarti berbelanja dan ditulis 買い物. 買 berarti membeli, sedangkan 物 berarti barang.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "売り物 dibaca うりもの dan berarti barang yang dijual. Ini bukan kegiatan berbelanja, jadi tidak cocok dengan をします."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "買い手 dibaca かいて dan berarti pembeli atau orang yang membeli. Ini orang, bukan kegiatan, jadi tidak cocok dengan をします."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "買い方 dibaca かいかた dan berarti cara membeli. 買い方をします tidak cocok untuk menyatakan kegiatan berbelanja di department store."
+      }
+    ],
+    "evidence": "デパートでかいものをする adalah kegiatan berbelanja, ditulis 買い物.",
+    "tags": [
+      "kanji",
+      "belanja",
+      "kata-benda"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-kw-108",
+    "exam": "n5",
+    "type": "kanji_writing",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 137,
+    "prompt": "県の大きい[[としょかん]]で本を借りました。",
+    "choices": [
+      {
+        "text": "図書室"
+      },
+      {
+        "text": "映画館"
+      },
+      {
+        "text": "図書館"
+      },
+      {
+        "text": "美術館"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Saya meminjam buku di perpustakaan besar milik prefektur.",
+    "explanation": "としょかん adalah perpustakaan umum dan ditulis 図書館. Kata ini cocok dengan 県の大きい dan kegiatan meminjam buku.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "図書室 dibaca としょしつ dan berarti ruang baca atau perpustakaan kecil di sekolah. Ini bukan perpustakaan besar milik prefektur."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "映画館 dibaca えいがかん dan berarti bioskop. Tempat ini untuk menonton film, bukan untuk meminjam buku."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "美術館 dibaca びじゅつかん dan berarti museum seni. Tempat ini untuk melihat karya seni, bukan untuk meminjam buku."
+      }
+    ],
+    "evidence": "県の大きいとしょかんで本を借りました menunjukkan perpustakaan umum, ditulis 図書館.",
+    "tags": [
+      "kanji",
+      "perpustakaan",
+      "tempat"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-kw-109",
+    "exam": "n5",
+    "type": "kanji_writing",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 138,
+    "prompt": "電車を降りて、駅の[[でぐち]]から外へ出ました。",
+    "choices": [
+      {
+        "text": "出口"
+      },
+      {
+        "text": "外出"
+      },
+      {
+        "text": "入口"
+      },
+      {
+        "text": "出発"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Setelah turun dari kereta, saya keluar ke luar lewat pintu keluar stasiun.",
+    "explanation": "でぐち adalah pintu keluar dan ditulis 出口. 出 berarti keluar, sedangkan 口 berarti mulut atau pintu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "外出 dibaca がいしゅつ dan berarti pergi keluar atau keluar rumah. Ini bukan pintu keluar stasiun."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "入口 dibaca いりぐち dan berarti pintu masuk. Kalimat menyebut 外へ出ました, jadi tempat yang dipakai adalah pintu keluar, bukan pintu masuk."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "出発 dibaca しゅっぱつ dan berarti keberangkatan. Ini bukan pintu atau tempat keluar."
+      }
+    ],
+    "evidence": "駅のでぐちから外へ出ました menunjukkan pintu keluar, ditulis 出口.",
+    "tags": [
+      "kanji",
+      "stasiun",
+      "tempat"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-kw-110",
+    "exam": "n5",
+    "type": "kanji_writing",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 139,
+    "prompt": "今日はいい[[てんき]]ですね。さんぽしましょう。",
+    "choices": [
+      {
+        "text": "病気"
+      },
+      {
+        "text": "元気"
+      },
+      {
+        "text": "電気"
+      },
+      {
+        "text": "天気"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Hari ini cuacanya bagus ya. Ayo jalan-jalan.",
+    "explanation": "てんき yang berhubungan dengan keadaan langit dan cuaca ditulis 天気. Kalimat さんぽしましょう cocok dengan cuaca yang bagus.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "病気 dibaca びょうき dan berarti sakit atau penyakit. いい病気ですね justru berarti penyakit yang bagus, jadi tidak cocok."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "元気 dibaca げんき dan berarti sehat atau bersemangat. いい元気ですね tidak wajar untuk menyebut cuaca."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "電気 dibaca でんき dan berarti listrik atau lampu. Kalimat ini membicarakan cuaca untuk berjalan-jalan, bukan listrik."
+      }
+    ],
+    "evidence": "今日はいいてんきですね dan さんぽしましょう menunjukkan pembicaraan tentang cuaca, ditulis 天気.",
+    "tags": [
+      "kanji",
+      "cuaca",
+      "kata-benda"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-kw-111",
+    "exam": "n5",
+    "type": "kanji_writing",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 140,
+    "prompt": "今日は仕事が多くて、休む時間がありません。とても[[いそがしい]]です。",
+    "choices": [
+      {
+        "text": "弱い"
+      },
+      {
+        "text": "楽しい"
+      },
+      {
+        "text": "強い"
+      },
+      {
+        "text": "忙しい"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Hari ini pekerjaan saya banyak dan tidak ada waktu untuk istirahat. Saya sangat sibuk.",
+    "explanation": "いそがしい berarti sibuk dan ditulis 忙しい. 忙 dibaca いそが, lalu しい melengkapi kata sifatnya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "弱い dibaca よわい dan berarti lemah, bukan sibuk seperti 忙しい（いそがしい）."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "楽しい dibaca たのしい dan berarti menyenangkan, tidak cocok dengan keadaan pekerjaan banyak sampai tidak ada waktu istirahat."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "強い dibaca つよい dan berarti kuat, bukan sibuk seperti 忙しい（いそがしい）."
+      }
+    ],
+    "evidence": "今日は仕事が多くて、休む時間がありません。とても忙しいです。",
+    "tags": [
+      "kanji",
+      "pekerjaan",
+      "kata-sifat"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-kw-112",
+    "exam": "n5",
+    "type": "kanji_writing",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 141,
+    "prompt": "毎朝、[[じてんしゃ]]で学校へ行きます。車の免許はありません。駅も遠いです。",
+    "choices": [
+      {
+        "text": "自動車"
+      },
+      {
+        "text": "飛行機"
+      },
+      {
+        "text": "自転車"
+      },
+      {
+        "text": "地下鉄"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Setiap pagi saya pergi ke sekolah dengan sepeda. Saya tidak punya SIM mobil. Stasiun juga jauh.",
+    "explanation": "じてんしゃ berarti sepeda dan ditulis 自転車. 自 dibaca じ, 転 dibaca てん, 車 dibaca しゃ.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "自動車 dibaca じどうしゃ dan berarti mobil. Kalimat menyebut tidak punya SIM mobil, jadi bukan mobil."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "飛行機 dibaca ひこうき dan berarti pesawat. Tidak mungkin dipakai setiap pagi ke sekolah dan bunyinya bukan じてんしゃ."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "地下鉄 dibaca ちかてつ dan berarti kereta bawah tanah. Stasiun jauh, jadi tidak cocok; bunyinya juga bukan じてんしゃ."
+      }
+    ],
+    "evidence": "毎朝、じてんしゃで学校へ行きます。車の免許はありません。駅も遠いです。",
+    "tags": [
+      "kanji",
+      "kendaraan",
+      "sekolah"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-kw-113",
+    "exam": "n5",
+    "type": "kanji_writing",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 142,
+    "prompt": "熱が38度あります。私は[[びょうき]]です。",
+    "choices": [
+      {
+        "text": "元気"
+      },
+      {
+        "text": "電気"
+      },
+      {
+        "text": "天気"
+      },
+      {
+        "text": "病気"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Saya demam 38 derajat. Saya sakit.",
+    "explanation": "びょうき berarti sakit dan ditulis 病気. 病 dibaca びょう, 気 dibaca き.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "元気 dibaca げんき dan berarti sehat atau energik, berlawanan dengan demam 38 derajat."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "電気 dibaca でんき dan berarti listrik, bukan sakit."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "天気 dibaca てんき dan berarti cuaca, bukan keadaan badan."
+      }
+    ],
+    "evidence": "熱が38度あります。私は病気です。",
+    "tags": [
+      "kanji",
+      "kesehatan",
+      "kata-benda"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-kw-114",
+    "exam": "n5",
+    "type": "kanji_writing",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 143,
+    "prompt": "この店は先週できたばかりで、とても[[あたらしい]]です。",
+    "choices": [
+      {
+        "text": "新しい"
+      },
+      {
+        "text": "安い"
+      },
+      {
+        "text": "古い"
+      },
+      {
+        "text": "高い"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Toko ini baru saja berdiri minggu lalu dan sangat baru.",
+    "explanation": "あたらしい berarti baru dan ditulis 新しい. 新 dibaca あたら, lalu しい.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "安い dibaca やすい dan berarti murah, tentang harga, bukan baru atau lama."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "古い dibaca ふるい dan berarti lama, bertentangan dengan 先週できたばかり."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "高い dibaca たかい dan berarti mahal, tentang harga, bukan baru atau lama."
+      }
+    ],
+    "evidence": "この店は先週できたばかりで、とても新しいです。",
+    "tags": [
+      "kanji",
+      "kata-sifat",
+      "toko"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-kw-115",
+    "exam": "n5",
+    "type": "kanji_writing",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 144,
+    "prompt": "日本語が[[すこし]]わかります。まだ全部はわかりません。",
+    "choices": [
+      {
+        "text": "小さい"
+      },
+      {
+        "text": "少し"
+      },
+      {
+        "text": "少ない"
+      },
+      {
+        "text": "多い"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Saya sedikit mengerti bahasa Jepang. Belum mengerti semuanya.",
+    "explanation": "すこし berarti sedikit dan ditulis 少し. 少 dibaca すこ, lalu し.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "小さい dibaca ちいさい dan berarti kecil untuk ukuran, bukan jumlah pemahaman."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "少ない dibaca すくない dan berarti sedikit untuk jumlah, tetapi bentuknya kata sifat dan tidak dibaca すこし. Tidak cocok sebagai keterangan わかります."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "多い dibaca おおい dan berarti banyak, berlawanan dengan まだ全部はわかりません."
+      }
+    ],
+    "evidence": "日本語が少しわかります。まだ全部はわかりません。",
+    "tags": [
+      "kanji",
+      "belajar",
+      "kata-keterangan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-kw-116",
+    "exam": "n5",
+    "type": "kanji_writing",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 145,
+    "prompt": "母は台所でカレーを[[つくります]]。",
+    "choices": [
+      {
+        "text": "使います"
+      },
+      {
+        "text": "着きます"
+      },
+      {
+        "text": "消します"
+      },
+      {
+        "text": "作ります"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Ibu membuat kari di dapur.",
+    "explanation": "Kegiatan di dapur dengan objek カレー menunjukkan tindakan membuat masakan, jadi つくります ditulis 作ります. Kanji 作 dibaca つく dan bentuk sopannya menjadi 作ります.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "使います dibaca つかいます dan berarti memakai atau menggunakan. Kalimat ini menyatakan ibu membuat kari, bukan memakai kari."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "着きます dibaca つきます dan berarti tiba atau sampai. Tidak cocok dengan カレーを yang menjadi objek tindakan membuat masakan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "消します dibaca けします dan berarti mematikan atau menghapus. Tidak cocok karena di dapur ibu membuat kari, bukan menghapus kari."
+      }
+    ],
+    "evidence": "台所でカレーをつくります",
+    "tags": [
+      "kanji",
+      "makanan",
+      "kata-kerja"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-vc-101",
+    "exam": "n5",
+    "type": "vocabulary_context",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 146,
+    "prompt": "{毎朝|まいあさ}{七時|しちじ}に＿＿＿を{食|た}べます。",
+    "choices": [
+      {
+        "text": "ひるごはん"
+      },
+      {
+        "text": "あさごはん"
+      },
+      {
+        "text": "ばんごはん"
+      },
+      {
+        "text": "おやつ"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Setiap pagi jam tujuh saya makan sarapan.",
+    "explanation": "Karena waktunya 毎朝七時, yaitu pagi jam tujuh, makanannya あさごはん. Kalimat jadi あさごはんを食べます.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ひるごはん berarti makan siang. Jam tujuh pagi bukan waktu makan siang, jadi tidak cocok."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ばんごはん berarti makan malam. Pagi jam tujuh bukan waktu makan malam."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "おやつ berarti camilan. Kalimat ini menyebut makan pagi jam tujuh, bukan camilan."
+      }
+    ],
+    "evidence": "毎朝七時に食べます",
+    "tags": [
+      "kosakata",
+      "makanan",
+      "waktu"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-vc-102",
+    "exam": "n5",
+    "type": "vocabulary_context",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 147,
+    "prompt": "＿＿＿は{線路|せんろ}の{上|うえ}を{走|はし}ります。{駅|えき}から{会社|かいしゃ}までそれに{乗|の}って{行|い}きます。",
+    "choices": [
+      {
+        "text": "ひこうき"
+      },
+      {
+        "text": "じてんしゃ"
+      },
+      {
+        "text": "ふね"
+      },
+      {
+        "text": "でんしゃ"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Kereta berjalan di atas rel. Dari stasiun sampai kantor saya naik kereta itu.",
+    "explanation": "Kendaraan yang berjalan di atas 線路 adalah でんしゃ. Jadi でんしゃは線路の上を走ります.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ひこうき berarti pesawat. Pesawat terbang di langit, bukan di atas 線路."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "じてんしゃ berarti sepeda. Sepeda tidak berjalan di atas 線路, jadi tidak cocok."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ふね berarti kapal. Kapal berjalan di air, bukan di atas 線路."
+      }
+    ],
+    "evidence": "線路の上を走ります",
+    "tags": [
+      "kosakata",
+      "transportasi",
+      "stasiun"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-vc-103",
+    "exam": "n5",
+    "type": "vocabulary_context",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 148,
+    "prompt": "{熱|ねつ}がありますから、＿＿＿へ{行|い}きます。{医者|いしゃ}に{見|み}てもらいます。",
+    "choices": [
+      {
+        "text": "ゆうびんきょく"
+      },
+      {
+        "text": "ぎんこう"
+      },
+      {
+        "text": "がっこう"
+      },
+      {
+        "text": "びょういん"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Karena demam, saya pergi ke rumah sakit. Saya diperiksa dokter.",
+    "explanation": "Karena demam dan mau diperiksa 医者, tempat yang tepat adalah びょういん. Jadi びょういんへ行きます.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ゆうびんきょく berarti kantor pos. Tempat ini untuk kirim surat atau paket, bukan untuk diperiksa 医者."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "ぎんこう berarti bank. Di bank tidak ada 医者 yang memeriksa demam."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "がっこう berarti sekolah. Sekolah bukan tempat memeriksa demam ke 医者."
+      }
+    ],
+    "evidence": "医者に見てもらいます",
+    "tags": [
+      "kosakata",
+      "kesehatan",
+      "tempat"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-vc-104",
+    "exam": "n5",
+    "type": "vocabulary_context",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 149,
+    "prompt": "{駅|えき}で＿＿＿を{買|か}って、{電車|でんしゃ}に{乗|の}ります。",
+    "choices": [
+      {
+        "text": "おかし"
+      },
+      {
+        "text": "くつ"
+      },
+      {
+        "text": "ノート"
+      },
+      {
+        "text": "きっぷ"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Di stasiun saya membeli tiket lalu naik kereta.",
+    "explanation": "Untuk naik 電車 di 駅, benda yang dibeli adalah きっぷ. Jadi きっぷを買って、電車に乗ります.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "おかし berarti camilan. Camilan tidak diperlukan untuk naik 電車, jadi bukan yang dibeli di 駅."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "くつ berarti sepatu. Sepatu bukan benda yang dibeli untuk bisa naik 電車."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ノート berarti buku catatan. Buku catatan bukan tiket untuk naik 電車."
+      }
+    ],
+    "evidence": "電車に乗ります",
+    "tags": [
+      "kosakata",
+      "stasiun",
+      "tiket"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-vc-105",
+    "exam": "n5",
+    "type": "vocabulary_context",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 150,
+    "prompt": "{旅行|りょこう}の＿＿＿が{重|おも}いです。{駅|えき}まで{持|も}って{行|い}きます。",
+    "choices": [
+      {
+        "text": "てがみ"
+      },
+      {
+        "text": "おかね"
+      },
+      {
+        "text": "しごと"
+      },
+      {
+        "text": "にもつ"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Barang bawaan perjalanannya berat. Saya membawanya sampai stasiun.",
+    "explanation": "Benda yang berat dan dibawa sampai 駅 dalam 旅行 adalah にもつ. Jadi 旅行のにもつが重いです.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "てがみ berarti surat. Surat tidak berat, jadi tidak cocok dengan 重いです."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "おかね berarti uang. Uang tidak biasanya disebut 重い untuk dibawa dalam 旅行 seperti ini."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "しごと berarti pekerjaan. Pekerjaan bukan benda yang bisa 持って行きます."
+      }
+    ],
+    "evidence": "重いです。駅まで持って行きます",
+    "tags": [
+      "kosakata",
+      "perjalanan",
+      "barang"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-vc-106",
+    "exam": "n5",
+    "type": "vocabulary_context",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 151,
+    "prompt": "{父|ちち}は{銀行|ぎんこう}で＿＿＿をしています。{毎日|まいにち}、おきゃくさんと{話|はな}します。",
+    "choices": [
+      {
+        "text": "しごと"
+      },
+      {
+        "text": "べんきょう"
+      },
+      {
+        "text": "しゅくだい"
+      },
+      {
+        "text": "れんしゅう"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Ayah saya bekerja di bank. Setiap hari dia berbicara dengan pelanggan.",
+    "explanation": "「銀行でしごとをしています」 berarti bekerja di bank. Petunjuk おきゃくさんと話します menunjukkan itu kegiatan kerja.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "べんきょう berarti belajar. Belajar bukan kegiatan kerja ayah di bank yang berhubungan dengan pelanggan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "しゅくだい berarti PR. PR bukan pekerjaan di bank dan tidak cocok dengan melayani pelanggan setiap hari."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "れんしゅう berarti latihan. Latihan tidak cocok dengan situasi bekerja di bank dan berbicara dengan pelanggan."
+      }
+    ],
+    "evidence": "銀行でしごとをしています。毎日、おきゃくさんと話します。",
+    "tags": [
+      "pekerjaan",
+      "keluarga",
+      "n5"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-vc-107",
+    "exam": "n5",
+    "type": "vocabulary_context",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 152,
+    "prompt": "{母|はは}は{台所|だいどころ}で＿＿＿をしています。とてもいいにおいがします。",
+    "choices": [
+      {
+        "text": "りょうり"
+      },
+      {
+        "text": "べんきょう"
+      },
+      {
+        "text": "せんたく"
+      },
+      {
+        "text": "そうじ"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Ibu sedang memasak di dapur. Wanginya sangat enak.",
+    "explanation": "Kata 台所 dan いい におい menunjukkan kegiatan memasak. 「りょうりをしています」 berarti sedang memasak.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "べんきょう berarti belajar. Belajar bukan kegiatan dapur yang membuat bau enak."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "せんたく berarti mencuci pakaian. Kegiatan ini tidak menimbulkan bau enak di dapur."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "そうじ berarti bersih-bersih. Bersih-bersih tidak cocok dengan petunjuk bau enak di dapur."
+      }
+    ],
+    "evidence": "台所でりょうりをしています。とてもいいにおいがします。",
+    "tags": [
+      "dapur",
+      "makanan",
+      "n5"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-vc-108",
+    "exam": "n5",
+    "type": "vocabulary_context",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 153,
+    "prompt": "{部屋|へや}が{汚|きたな}いですから、{友|とも}だちが{来|く}る{前|まえ}に＿＿＿をします。",
+    "choices": [
+      {
+        "text": "べんきょう"
+      },
+      {
+        "text": "りょうり"
+      },
+      {
+        "text": "せんたく"
+      },
+      {
+        "text": "そうじ"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Karena kamarnya kotor, sebelum teman datang saya bersih-bersih.",
+    "explanation": "Petunjuk 部屋が汚い membuat そうじ tepat. 「そうじをします」 berarti bersih-bersih.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "べんきょう berarti belajar. Belajar tidak cocok dengan tujuan membersihkan kamar sebelum teman datang."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "りょうり berarti memasak. Memasak bukan kegiatan untuk membersihkan kamar yang kotor."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "せんたく berarti mencuci pakaian. Mencuci pakaian tidak menyelesaikan masalah kamar yang kotor."
+      }
+    ],
+    "evidence": "部屋が汚いですから、そうじをします。",
+    "tags": [
+      "rumah",
+      "kebersihan",
+      "n5"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-vc-109",
+    "exam": "n5",
+    "type": "vocabulary_context",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 154,
+    "prompt": "{体育|たいいく}の{時間|じかん}にプールで 25メートル＿＿＿。",
+    "choices": [
+      {
+        "text": "あるきました"
+      },
+      {
+        "text": "およぎました"
+      },
+      {
+        "text": "とびました"
+      },
+      {
+        "text": "はしりました"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Pada jam olahraga, saya berenang 25 meter di kolam renang.",
+    "explanation": "Di kolam renang sejauh 25 meter, kata yang tepat adalah およぎました (berenang). Kalimat jadi プールで 25メートル およぎました.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "あるきました berarti berjalan, tidak cocok karena konteks 25 meter di kolam renang menunjukkan kegiatan berenang."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "とびました berarti melompat, tidak cocok karena bukan kegiatan 25 meter di kolam renang."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "はしりました berarti berlari, tidak cocok karena di kolam renang 25 meter biasanya untuk berenang, bukan berlari."
+      }
+    ],
+    "evidence": "プールで 25メートルおよぎました",
+    "tags": [
+      "olahraga",
+      "sekolah",
+      "n5"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-vc-110",
+    "exam": "n5",
+    "type": "vocabulary_context",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 155,
+    "prompt": "{昨日|きのう}、{本屋|ほんや}で{友|とも}だちの{誕生日|たんじょうび}のプレゼントを＿＿＿。",
+    "choices": [
+      {
+        "text": "かいました"
+      },
+      {
+        "text": "うりました"
+      },
+      {
+        "text": "かきました"
+      },
+      {
+        "text": "よみました"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Kemarin, di toko buku saya membeli hadiah ulang tahun teman.",
+    "explanation": "Di toko buku, untuk hadiah ulang tahun, kata yang tepat adalah かいました (membeli). Kalimat jadi プレゼントを かいました.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "うりました berarti menjual, tidak cocok karena kamu sedang membeli hadiah di toko buku, bukan menjual."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "かきました berarti menulis, tidak cocok karena kamu membeli hadiah, bukan menulis sesuatu."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "よみました berarti membaca, tidak cocok karena objeknya プレゼント (hadiah), bukan buku untuk dibaca."
+      }
+    ],
+    "evidence": "本屋で友だちの誕生日のプレゼントをかいました",
+    "tags": [
+      "belanja",
+      "hadiah",
+      "n5"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-vc-111",
+    "exam": "n5",
+    "type": "vocabulary_context",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 156,
+    "prompt": "{図書館|としょかん}で{借|か}りた{本|ほん}を{今日|きょう}＿＿＿。",
+    "choices": [
+      {
+        "text": "かします"
+      },
+      {
+        "text": "かります"
+      },
+      {
+        "text": "かえします"
+      },
+      {
+        "text": "おくります"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Hari ini saya mengembalikan buku yang dipinjam di perpustakaan.",
+    "explanation": "Buku yang sudah dipinjam dari perpustakaan harus dikembalikan. Kata yang tepat adalah かえします (mengembalikan).",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "かします berarti meminjamkan, tidak cocok karena kamu yang meminjam buku dari perpustakaan, bukan meminjamkan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "かります berarti meminjam, tidak cocok karena bukunya sudah 借りた (dipinjam), jadi sekarang dikembalikan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "おくります berarti mengirim, tidak cocok karena buku perpustakaan dikembalikan, bukan dikirim."
+      }
+    ],
+    "evidence": "図書館で借りた本を今日かえします",
+    "tags": [
+      "perpustakaan",
+      "buku",
+      "n5"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-vc-112",
+    "exam": "n5",
+    "type": "vocabulary_context",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 157,
+    "prompt": "{友|とも}だちは{今|いま}{駅|えき}にいます。これから{駅|えき}へ{行|い}って、{友|とも}だちに＿＿＿。",
+    "choices": [
+      {
+        "text": "のります"
+      },
+      {
+        "text": "おくります"
+      },
+      {
+        "text": "まちます"
+      },
+      {
+        "text": "あいます"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Teman saya sekarang ada di stasiun. Dari sekarang saya pergi ke stasiun dan bertemu teman.",
+    "explanation": "Kamu pergi ke stasiun untuk bertemu teman. Kata yang tepat adalah あいます (bertemu). Pola 友だちに 会います memakai partikel に.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "のります berarti naik, biasanya untuk kendaraan seperti 電車に 乗ります, bukan orang; tidak cocok dengan 友だちに."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "おくります berarti mengirim, bisa 友だちに おくります (mengirim ke teman), tapi konteksnya pergi ke stasiun untuk bertemu, bukan mengirim."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "まちます berarti menunggu, tapi 待つ memakai partikel を (友だちを 待ちます), bukan に; jadi tidak cocok dengan 友だちに."
+      }
+    ],
+    "evidence": "駅へ行って、友だちにあいます",
+    "tags": [
+      "pertemuan",
+      "stasiun",
+      "n5"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-vc-113",
+    "exam": "n5",
+    "type": "vocabulary_context",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 158,
+    "prompt": "{冬|ふゆ}ですが、{今日|きょう}はあまり{寒|さむ}くないです。それに{風|かぜ}もありませんから、＿＿＿です。",
+    "choices": [
+      {
+        "text": "さむい"
+      },
+      {
+        "text": "あつい"
+      },
+      {
+        "text": "あたたかい"
+      },
+      {
+        "text": "つめたい"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Musim dingin, tapi hari ini tidak terlalu dingin. Selain itu tidak ada angin, jadi hangat.",
+    "explanation": "あたたかい berarti hangat. Kalimat bilang tidak terlalu dingin dan tidak ada angin, jadi suasananya hangat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "さむい（寒い） berarti dingin. Kalimat justru bilang あまり寒くない, jadi bukan dingin."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "あつい（暑い） berarti panas. Ini musim dingin dan tidak ada petunjuk panas, jadi terlalu kuat."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "つめたい（冷たい） berarti dingin untuk benda atau sentuhan, bukan untuk suasana cuaca seperti ini. Lagi pula kalimat bilang tidak dingin."
+      }
+    ],
+    "evidence": "「あまり寒くない」と「風もありません」が、あたたかいことを示しています。",
+    "tags": [
+      "cuaca",
+      "n5",
+      "hangat"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-vc-114",
+    "exam": "n5",
+    "type": "vocabulary_context",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 159,
+    "prompt": "{図書館|としょかん}の中は＿＿＿ですから、{大|おお}きい{声|こえ}で{話|はな}してはいけません。",
+    "choices": [
+      {
+        "text": "うるさい"
+      },
+      {
+        "text": "しずか"
+      },
+      {
+        "text": "にぎやか"
+      },
+      {
+        "text": "だいじょうぶ"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Karena di dalam perpustakaan tenang, kita tidak boleh berbicara dengan suara keras.",
+    "explanation": "しずか berarti tenang. Perpustakaan tempat yang harus tenang, jadi tidak boleh suara keras.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "うるさい berarti berisik. Kalau berisik, bukan alasan tempatnya tenang; perpustakaan justru harus tenang."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "にぎやか berarti ramai. Kalau ramai, bukan alasan untuk melarang suara keras; malah bertentangan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "だいじょうぶ berarti aman atau tidak apa-apa. Tidak menjelaskan suasana tempat."
+      }
+    ],
+    "evidence": "「大きい声で話してはいけません」が、中が静かであることを示しています。",
+    "tags": [
+      "perpustakaan",
+      "n5",
+      "tenang"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-vc-115",
+    "exam": "n5",
+    "type": "vocabulary_context",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 160,
+    "prompt": "この{道|みち}を＿＿＿{行|い}ってください。{右|みぎ}に{曲|ま}がらないでください。",
+    "choices": [
+      {
+        "text": "かえって"
+      },
+      {
+        "text": "まがって"
+      },
+      {
+        "text": "まっすぐ"
+      },
+      {
+        "text": "とまって"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Tolong jalan lurus di jalan ini. Jangan belok ke kanan.",
+    "explanation": "まっすぐ berarti lurus. Karena diminta tidak belok ke kanan, jalanannya harus lurus.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "かえって berarti pulang atau kembali. Tidak cocok dengan perintah berjalan di jalan ini."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "まがって berarti berbelok. Kalimat bilang jangan belok ke kanan, jadi bukan berbelok."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "とまって berarti berhenti. Ini bukan arah jalan; perintahnya jalan terus."
+      }
+    ],
+    "evidence": "「右に曲がらないでください」が、まっすぐ行くことを示しています。",
+    "tags": [
+      "arah",
+      "n5",
+      "jalan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-vc-116",
+    "exam": "n5",
+    "type": "vocabulary_context",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 161,
+    "prompt": "{今日|きょう}は時間がたくさんありますから、{朝|あさ}ごはんを＿＿＿{食|た}べます。",
+    "choices": [
+      {
+        "text": "ゆっくり"
+      },
+      {
+        "text": "はやく"
+      },
+      {
+        "text": "あまり"
+      },
+      {
+        "text": "すぐに"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Hari ini punya banyak waktu, jadi makan sarapan dengan santai.",
+    "explanation": "ゆっくり berarti pelan-pelan atau santai. Karena waktunya banyak, makan sarapan tidak perlu tergesa-gesa.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "はやく berarti cepat. Bertentangan dengan banyak waktu; kalau cepat, tidak santai."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "あまり berarti tidak terlalu. Kalau dipakai dengan bentuk positif 食べます, kalimatnya jadi tidak alami; untuk menyatakan tidak banyak makan harus あまり食べません."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "すぐに berarti segera. Tidak cocok dengan alasan punya banyak waktu; malah terburu-buru."
+      }
+    ],
+    "evidence": "「時間がたくさんありますから」が、ゆっくり食べることを示しています。",
+    "tags": [
+      "makan",
+      "n5",
+      "santai"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-vp-101",
+    "exam": "n5",
+    "type": "vocabulary_paraphrase",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 162,
+    "prompt": "このスープは[[{少|すこ}し]]{辛|から}いです。",
+    "choices": [
+      {
+        "text": "このスープは{辛|から}くないですが、{少|すこ}し{甘|あま}いです。"
+      },
+      {
+        "text": "このスープは{辛|から}いですが、あまり{辛|から}くありません。"
+      },
+      {
+        "text": "このスープはぜんぜん{辛|から}くありません。"
+      },
+      {
+        "text": "このスープはとても{辛|から}いです。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Sup ini sedikit pedas.",
+    "explanation": "「少し」（すこし） berarti sedikit. 「辛いですが、あまり辛くありません」 berarti pedas tapi tidak terlalu pedas, jadi paling dekat dengan sedikit pedas.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "辛くないですが、少し甘いです berarti tidak pedas dan sedikit manis. Kalimat soal justru bilang pedas."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ぜんぜん辛くありません berarti tidak pedas sama sekali, jadi bertentangan dengan 少し辛い."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "とても辛いです berarti sangat pedas, bukan sedikit."
+      }
+    ],
+    "evidence": "このスープは{少|すこ}し{辛|から}いです。",
+    "tags": [
+      "kosakata",
+      "padanan",
+      "rasa"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-vp-102",
+    "exam": "n5",
+    "type": "vocabulary_paraphrase",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 163,
+    "prompt": "{駅|えき}を{出|で}ると、[[すぐ]]{右|みぎ}に{銀行|ぎんこう}があります。",
+    "choices": [
+      {
+        "text": "{駅|えき}を{出|で}てから、{五分|ごふん}ぐらい{歩|ある}くと{右|みぎ}に{銀行|ぎんこう}があります。"
+      },
+      {
+        "text": "{駅|えき}を{出|で}ると、{右|みぎ}に{銀行|ぎんこう}があります。とても{近|ちか}いです。"
+      },
+      {
+        "text": "{駅|えき}を{出|で}ると、{左|ひだり}に{銀行|ぎんこう}があります。とても{近|ちか}いです。"
+      },
+      {
+        "text": "{駅|えき}を{出|で}ると、{右|みぎ}に{銀行|ぎんこう}がありますが、{少|すこ}し{遠|とお}いです。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Begitu keluar dari stasiun, langsung di sebelah kanan ada bank.",
+    "explanation": "「すぐ右」 berarti langsung di sebelah kanan, jaraknya sangat dekat. Pilihan yang menyebut arah kanan dan sangat dekat paling dekat maknanya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "五分ぐらい歩くと berarti setelah berjalan sekitar lima menit, jadi bukan langsung di kanan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "左にあります berarti ada di kiri, arahnya salah."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "右にありますが、少し遠いです berarti ada di kanan tapi atidak jauh, jadi tidak cocok dengan すぐ右."
+      }
+    ],
+    "evidence": "{駅|えき}を{出|で}ると、すぐ{右|みぎ}に{銀行|ぎんこう}があります。",
+    "tags": [
+      "kosakata",
+      "padanan",
+      "arah"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-vp-103",
+    "exam": "n5",
+    "type": "vocabulary_paraphrase",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 164,
+    "prompt": "この{町|まち}は{外国|がいこく}のお{客|きゃく}さんが[[{多|おお}い]]です。",
+    "choices": [
+      {
+        "text": "この{町|まち}には{外国|がいこく}のお{客|きゃく}さんがたくさんいます。"
+      },
+      {
+        "text": "この{町|まち}には{外国|がいこく}のお{客|きゃく}さんが{一人|ひとり}もいません。"
+      },
+      {
+        "text": "この{町|まち}には{外国|がいこく}のお{客|きゃく}さんが{少|すこ}しだけいます。"
+      },
+      {
+        "text": "この{町|まち}には{外国|がいこく}のお{客|きゃく}さんがあまりいません。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Di kota ini banyak tamu dari luar negeri.",
+    "explanation": "「多い」（おおい） berarti banyak. 「たくさんいます」 berarti ada banyak, jadi paling dekat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "一人もいません berarti tidak ada seorang pun, jelas bukan banyak."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "少しだけいます berarti hanya sedikit, bukan banyak."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "あまりいません berarti tidak banyak, jadi berlawanan dengan 多い."
+      }
+    ],
+    "evidence": "この{町|まち}は{外国|がいこく}のお{客|きゃく}さんが{多|おお}いです。",
+    "tags": [
+      "kosakata",
+      "padanan",
+      "jumlah"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-vp-104",
+    "exam": "n5",
+    "type": "vocabulary_paraphrase",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 165,
+    "prompt": "私は{肉|にく}が[[{好|す}きじゃない]]ので、{肉|にく}の{料理|りょうり}はあまり{食|た}べません。",
+    "choices": [
+      {
+        "text": "私は{肉|にく}が{大好|だいす}きです。"
+      },
+      {
+        "text": "私は{肉|にく}が{嫌|きら}いです。"
+      },
+      {
+        "text": "私は{肉|にく}をたくさん{食|た}べます。"
+      },
+      {
+        "text": "私は{肉|にく}が{好|す}きです。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Karena saya tidak suka daging, saya jarang makan masakan daging.",
+    "explanation": "「好きじゃない」 berarti tidak suka. 「嫌い」（きらい） berarti tidak suka atau benci, jadi paling dekat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "大好きです berarti sangat suka, kebalikan dari tidak suka."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "たくさん食べます berarti makan banyak, padahal kalimat soal bilang あまり食べません."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "好きです berarti suka, jadi tidak cocok."
+      }
+    ],
+    "evidence": "私は{肉|にく}が{好|す}きじゃないので、{肉|にく}の{料理|りょうり}はあまり{食|た}べません。",
+    "tags": [
+      "kosakata",
+      "padanan",
+      "makanan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-vp-105",
+    "exam": "n5",
+    "type": "vocabulary_paraphrase",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 166,
+    "prompt": "この{漢字|かんじ}の{読|よ}み{方|かた}が[[わかります]]。",
+    "choices": [
+      {
+        "text": "この{漢字|かんじ}を{書|か}くことができます。"
+      },
+      {
+        "text": "この{漢字|かんじ}を{見|み}たことがありません。"
+      },
+      {
+        "text": "この{漢字|かんじ}を{読|よ}むことができます。"
+      },
+      {
+        "text": "この{漢字|かんじ}が{好|す}きです。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Saya tahu cara membaca kanji ini.",
+    "explanation": "「わかります」 berarti paham atau tahu. 「読み方がわかります」 berarti tahu cara membacanya, jadi setara dengan bisa membaca kanji itu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "書くことができます berarti bisa menulis. Itu belum tentu sama dengan tahu cara membacanya."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "見たことがありません berarti belum pernah melihat, jadi bukan paham cara bacanya."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "好きです berarti suka, bukan paham cara bacanya."
+      }
+    ],
+    "evidence": "この{漢字|かんじ}の{読|よ}み{方|かた}がわかります。",
+    "tags": [
+      "kosakata",
+      "padanan",
+      "belajar"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-vp-106",
+    "exam": "n5",
+    "type": "vocabulary_paraphrase",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 167,
+    "prompt": "{昨日|きのう}、{先生|せんせい}に{私|わたし}の{国|くに}のことを[[{話|はな}しました]]。",
+    "choices": [
+      {
+        "text": "{昨日|きのう}、{先生|せんせい}に{私|わたし}の{国|くに}のことを{読|よ}みました。"
+      },
+      {
+        "text": "{昨日|きのう}、{先生|せんせい}に{私|わたし}の{国|くに}のことを{書|か}きました。"
+      },
+      {
+        "text": "{昨日|きのう}、{先生|せんせい}に{私|わたし}の{国|くに}のことを{言|い}いました。"
+      },
+      {
+        "text": "{昨日|きのう}、{先生|せんせい}に{私|わたし}の{国|くに}のことを{聞|き}きました。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Kemarin saya bercerita tentang negara saya kepada guru.",
+    "explanation": "「話しました」 berarti bercerita atau mengatakan sesuatu kepada orang lain. Pilihan 「言いました」 paling dekat karena sama-sama menyampaikan sesuatu lewat kata-kata.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "「読みました」 berarti membaca. Kamu tidak sedang membaca sesuatu kepada guru."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "「書きました」 berarti menulis. Kamu sedang berbicara, bukan menulis."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "「聞きました」 berarti mendengar atau bertanya. Di kalimat ini kamu yang menyampaikan cerita, bukan bertanya kepada guru."
+      }
+    ],
+    "evidence": "{先生|せんせい}に{私|わたし}の{国|くに}のことを{話|はな}しました",
+    "tags": [
+      "kosakata",
+      "padanan",
+      "verba"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-vp-107",
+    "exam": "n5",
+    "type": "vocabulary_paraphrase",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 168,
+    "prompt": "すみません、[[トイレ]]はどこですか。",
+    "choices": [
+      {
+        "text": "すみません、{出口|でぐち}はどこですか。"
+      },
+      {
+        "text": "すみません、{電話|でんわ}はどこですか。"
+      },
+      {
+        "text": "すみません、{受付|うけつけ}はどこですか。"
+      },
+      {
+        "text": "すみません、{お手洗い|おてあらい}はどこですか。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Permisi, toilet di mana?",
+    "explanation": "「トイレ」 berarti toilet. Padanan sopan yang dekat adalah 「お手洗い」. Keduanya menanyakan tempat untuk buang air.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "「出口」 berarti pintu keluar. Bukan toilet."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "「電話」 berarti telepon. Bukan toilet."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "「受付」 berarti resepsionis atau meja penerimaan. Bukan toilet."
+      }
+    ],
+    "evidence": "トイレはどこですか",
+    "tags": [
+      "kosakata",
+      "padanan",
+      "tempat"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-vp-108",
+    "exam": "n5",
+    "type": "vocabulary_paraphrase",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 169,
+    "prompt": "すみません、[[もう{一度|いちど}]]{言|い}ってください。",
+    "choices": [
+      {
+        "text": "すみません、{一度|いちど}だけ{言|い}ってください。"
+      },
+      {
+        "text": "すみません、もう{一回|いっかい}{言|い}ってください。"
+      },
+      {
+        "text": "すみません、ゆっくり{言|い}ってください。"
+      },
+      {
+        "text": "すみません、すぐに{言|い}ってください。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Permisi, tolong katakan sekali lagi.",
+    "explanation": "「もう一度」 berarti sekali lagi. Padanan paling dekat adalah 「もう一回」. Keduanya meminta pengulangan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "「一度だけ」 berarti hanya sekali. Ini kebalikan dari meminta sekali lagi."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "「ゆっくり」 berarti pelan-pelan. Ini tentang cara bicara, bukan meminta ulang."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "「すぐに」 berarti segera. Ini tentang waktu, bukan pengulangan."
+      }
+    ],
+    "evidence": "もう{一度|いちど}{言|い}ってください",
+    "tags": [
+      "kosakata",
+      "padanan",
+      "keterangan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-vp-109",
+    "exam": "n5",
+    "type": "vocabulary_paraphrase",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 170,
+    "prompt": "{駅|えき}の[[そば]]に{本屋|ほんや}があります。",
+    "choices": [
+      {
+        "text": "{駅|えき}の{近|ちか}くに{本屋|ほんや}があります。"
+      },
+      {
+        "text": "{駅|えき}の{上|うえ}に{本屋|ほんや}があります。"
+      },
+      {
+        "text": "{駅|えき}の{中|なか}に{本屋|ほんや}があります。"
+      },
+      {
+        "text": "{駅|えき}の{後|うし}ろに{本屋|ほんや}があります。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Di dekat stasiun ada toko buku.",
+    "explanation": "「そば」 berarti dekat atau di samping. Padanan yang paling dekat adalah 「近く」. Keduanya menunjukkan jarak yang dekat dari stasiun.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "「上」 berarti di atas. Ini menunjukkan posisi atas, bukan dekat."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "「中」 berarti di dalam. Toko buku tidak disebut berada di dalam stasiun."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "「後ろ」 berarti di belakang. Ini menunjukkan arah belakang, bukan dekat."
+      }
+    ],
+    "evidence": "{駅|えき}のそばに{本屋|ほんや}があります",
+    "tags": [
+      "kosakata",
+      "padanan",
+      "posisi"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-vp-110",
+    "exam": "n5",
+    "type": "vocabulary_paraphrase",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 171,
+    "prompt": "{母|はは}は{毎日|まいにち}{朝|あさ}から{晩|ばん}までレストランで[[{働|はたら}いて]]います。",
+    "choices": [
+      {
+        "text": "{母|はは}は{毎日|まいにち}{朝|あさ}から{晩|ばん}までレストランで{休|やす}んでいます。"
+      },
+      {
+        "text": "{母|はは}は{毎日|まいにち}{朝|あさ}から{晩|ばん}までレストランで{仕事|しごと}をしています。"
+      },
+      {
+        "text": "{母|はは}は{毎日|まいにち}{朝|あさ}から{晩|ばん}までレストランへ{遊|あそ}びに{行|い}っています。"
+      },
+      {
+        "text": "{母|はは}は{毎日|まいにち}{朝|あさ}から{晩|ばん}までレストランで{友達|ともだち}と{話|はな}しています。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Ibu bekerja di restoran setiap hari dari pagi sampai malam.",
+    "explanation": "「働いて」（はたらいて） berasal dari 働く yang berarti bekerja. 「仕事をして」（しごとをして） berarti melakukan pekerjaan, jadi maknanya paling dekat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "休んで（やすんで） berarti istirahat. Itu kebalikan dari bekerja, jadi tidak cocok dengan kegiatan rutin dari pagi sampai malam."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "遊びに行って（あそびにいって） berarti pergi bermain. Pergi ke restoran untuk bermain bukan berarti bekerja."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "話して（はなして） berarti berbicara atau ngobrol. Ngobrol dengan teman bukan arti 働く dan tidak cocok dengan konteks pekerjaan."
+      }
+    ],
+    "evidence": "「毎日朝から晩までレストランで」 menunjukkan kegiatan rutin bekerja, jadi 働いて sama dengan 仕事をして.",
+    "tags": [
+      "kosakata",
+      "padanan",
+      "pekerjaan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-vp-111",
+    "exam": "n5",
+    "type": "vocabulary_paraphrase",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 172,
+    "prompt": "この{本|ほん}は[[おもしろくない]]です。{読|よ}んでいると{眠|ねむ}くなります。",
+    "choices": [
+      {
+        "text": "この{本|ほん}は{安|やす}くないです。"
+      },
+      {
+        "text": "この{本|ほん}はつまらないです。"
+      },
+      {
+        "text": "この{本|ほん}は{長|なが}くないです。"
+      },
+      {
+        "text": "この{本|ほん}は{難|むずか}しくないです。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Buku ini tidak menarik. Waktu membacanya jadi mengantuk.",
+    "explanation": "「おもしろくない」 berarti tidak menarik atau membosankan. Padanan terdekatnya adalah 「つまらない」 yang juga berarti membosankan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "安くない（やすくない） berarti tidak murah. Itu soal harga, bukan rasa menarik atau membosankan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "長くない（ながくない） berarti tidak panjang. Itu soal jumlah halaman atau durasi, bukan isi yang membosankan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "難しくない（むずかしくない） berarti tidak sulit. Itu soal tingkat kesulitan, bukan soal menarik atau membosankan."
+      }
+    ],
+    "evidence": "「読んでいると眠くなります」 menunjukkan buku itu membosankan, jadi おもしろくない sama dengan つまらない.",
+    "tags": [
+      "kosakata",
+      "padanan",
+      "buku"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n5-vp-112",
+    "exam": "n5",
+    "type": "vocabulary_paraphrase",
+    "timedSection": "vocabulary",
+    "scoringSection": "language_reading",
+    "order": 173,
+    "prompt": "この{辞書|じしょ}は[[よい]]です。{説明|せつめい}がとても{分|わ}かりやすいです。",
+    "choices": [
+      {
+        "text": "この{辞書|じしょ}は{古|ふる}いです。"
+      },
+      {
+        "text": "この{辞書|じしょ}はいいです。"
+      },
+      {
+        "text": "この{辞書|じしょ}は{重|おも}いです。"
+      },
+      {
+        "text": "この{辞書|じしょ}は{安|やす}いです。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Kamus ini bagus. Penjelasannya sangat mudah dipahami.",
+    "explanation": "「よい」 berarti bagus atau baik. Padanan terdekat di N5 adalah 「いい」 yang juga berarti bagus.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "古い（ふるい） berarti tua atau lama. Kamus lama belum tentu bagus, dan tidak cocok dengan pujian pada penjelasan yang mudah dipahami."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "重い（おもい） berarti berat. Itu soal berat benda, bukan kualitas kamus yang bagus."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "安い（やすい） berarti murah. Murah belum tentu bagus, dan kalimat soal menekankan penjelasan yang mudah dipahami."
+      }
+    ],
+    "evidence": "「説明がとても分かりやすいです」 menunjukkan kamus itu bagus, jadi よい sama dengan いい.",
+    "tags": [
+      "kosakata",
+      "padanan",
+      "kualitas"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-27T04:49:04.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  }
+]
