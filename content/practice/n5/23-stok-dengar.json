@@ -432,7 +432,7 @@
     "whyWrong": [
       {
         "choiceIndex": 0,
-        "reason": "Kalimat ini mengatakan akan membeli rumah baru, bukan menjawab tawaran bantuan."
+        "reason": "Kalimat ini mengatakan akan membeli rumah baru, bukan menjawab permintaan bantuan."
       },
       {
         "choiceIndex": 1,
@@ -581,7 +581,7 @@
     ],
     "answerIndex": 0,
     "translation": "Anda sedang melihat smartphone di toko. Seorang laki-laki sedang berbicara tentang smartphone. Saat ingin tahu harganya, apa yang Anda katakan?",
-    "explanation": "Tujuanmu adalah mengetahui harga, jadi kata tanya yang tepat adalah いくら. Orang itu sudah menyebut tempat dan pemilik, tetapi belum menyebut harga.",
+    "explanation": "Tujuanmu adalah mengetahui harga, jadi kata tanya yang tepat adalah いくら. Orang itu sudah menyebut tempatnya dan bilang ponselnya agak mahal, tapi belum menyebut harganya.",
     "whyWrong": [
       {
         "choiceIndex": 1,
@@ -589,7 +589,7 @@
       },
       {
         "choiceIndex": 2,
-        "reason": "だれですか berarti siapa, jadi menanyakan orang. Pemiliknya sudah disebut, dan pertanyaanmu tentang harga."
+        "reason": "だれですか berarti siapa, jadi menanyakan orang. Orangnya sudah disebut, dan pertanyaanmu tentang harga."
       }
     ],
     "evidence": "Naskah menyebut 棚の上 dan 山田さん, tetapi tidak menyebut harga. Karena itu yang perlu ditanyakan adalah いくら.",
@@ -605,8 +605,8 @@
     "audioSegments": [
       {
         "speaker": "tanaka",
-        "reading": "このスマホはあたらしいです。あのたなのうえにあります。やまださんのです。でも、ちょっとたかいです。",
-        "script": "このスマホは{新|あたら}しいです。あの{棚|たな}の{上|うえ}にあります。{山田|やまだ}さんのです。でも、ちょっと{高|たか}いです。",
+        "reading": "このスマホはあたらしいです。あのたなのうえにあります。やまださんもつかっています。でも、ちょっとたかいです。",
+        "script": "このスマホは{新|あたら}しいです。あの{棚|たな}の{上|うえ}にあります。{山田|やまだ}さんも{使|つか}っています。でも、ちょっと{高|たか}いです。",
         "audioSrc": "/media/n5/n5-lisi-201.mp3"
       }
     ]
@@ -988,11 +988,11 @@
     ],
     "answerIndex": 2,
     "translation": "Perempuan itu besok jam berapa pergi ke sekolah?",
-    "explanation": "Si perempuan bilang 八時に行きます, lalu menjelaskan bahwa ia belajar di perpustakaan sebelum kelas. Jadi waktu ia pergi ke sekolah adalah jam delapan. Jam sembilan hanya waktu kelas mulai, sedangkan jam tujuh dan tujuh setengah adalah waktu bangun dan keluar rumah.",
+    "explanation": "Si perempuan bilang 八時に行きます, lalu menjelaskan bahwa ia belajar di perpustakaan sebelum kelas. Jadi waktu ia pergi ke sekolah adalah jam delapan. Jam sembilan hanya waktu kelas mulai, sedangkan jam tujuh dan setengah delapan adalah waktu bangun dan keluar rumah.",
     "whyWrong": [
       {
         "choiceIndex": 0,
-        "reason": "Jam tujuh setengah adalah waktu ia keluar dari rumah, bukan waktu pergi ke sekolah. Kalimatnya 家を出るのは七時半です."
+        "reason": "Jam setengah delapan adalah waktu ia keluar dari rumah, bukan waktu pergi ke sekolah. Kalimatnya 家を出るのは七時半です."
       },
       {
         "choiceIndex": 1,
@@ -1946,7 +1946,7 @@
     ],
     "answerIndex": 3,
     "translation": "Apa yang pertama-tama akan dilakukan laki-laki setelah ini?",
-    "explanation": "Kata まず dan それから di akhir percakapan menunjukkan urutan. Laki-laki bilang akan minta gelas ke pegawai dulu, baru minum air. Toilet dilakukan perempuan, dan urusan bayar baru nanti.",
+    "explanation": "Kata それから di akhir percakapan menunjukkan urutan. Laki-laki bilang akan minta gelas ke pegawai dulu, baru minum air. Toilet dilakukan perempuan, dan urusan bayar baru nanti.",
     "whyWrong": [
       {
         "choiceIndex": 0,

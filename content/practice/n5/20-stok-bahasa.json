@@ -555,7 +555,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 111,
-    "prompt": "わたしは{暑|あつ}いですから、{冷|つめ}たい{水|みず}を＿＿＿。",
+    "prompt": "わたしはとても{暑|あつ}いです。でも、{水|みず}がありません。{冷|つめ}たい{水|みず}を＿＿＿。",
     "choices": [
       {
         "text": "{飲|の}みたいです"
@@ -571,7 +571,7 @@
       }
     ],
     "answerIndex": 0,
-    "translation": "Saya kepanasan, jadi ingin minum air dingin.",
+    "translation": "Saya sangat kepanasan. Tapi tidak ada air. Saya ingin minum air dingin.",
     "explanation": "Subjeknya わたし dan kalimat menyatakan keinginan, jadi pakai 飲みたいです. Pola たいです dipakai untuk menyatakan ingin melakukan sesuatu.",
     "whyWrong": [
       {
@@ -584,7 +584,7 @@
       },
       {
         "choiceIndex": 3,
-        "reason": "飲んでいます berarti sedang minum. Kalimat ini belum mengatakan sedang minum, hanya ingin minum."
+        "reason": "飲んでいます berarti sedang minum. Airnya tidak ada, jadi belum bisa sedang minum."
       }
     ],
     "evidence": "{冷|つめ}たい{水|みず}を{飲|の}みたいです。",
@@ -773,7 +773,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 115,
-    "prompt": "{昨日|きのう}の{天気|てんき}はとても{寒|さむ}＿＿＿。{今日|きょう}は{暖|あたた}かいです。",
+    "prompt": "{昨日|きのう}はとても{寒|さむ}＿＿＿。{今日|きょう}は{暖|あたた}かいです。",
     "choices": [
       {
         "text": "かったです"
@@ -2643,7 +2643,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 149,
-    "prompt": "{駅|えき}で＿＿＿を{買|か}って、{電車|でんしゃ}に{乗|の}ります。",
+    "prompt": "＿＿＿がありませんから、{電車|でんしゃ}に{乗|の}ることができません。{駅|えき}で{買|か}います。",
     "choices": [
       {
         "text": "おかし"
@@ -2659,8 +2659,8 @@
       }
     ],
     "answerIndex": 3,
-    "translation": "Di stasiun saya membeli tiket lalu naik kereta.",
-    "explanation": "Untuk naik 電車 di 駅, benda yang dibeli adalah きっぷ. Jadi きっぷを買って、電車に乗ります.",
+    "translation": "Karena tidak punya tiket, saya tidak bisa naik kereta. Saya membelinya di stasiun.",
+    "explanation": "Untuk naik 電車 di 駅, benda yang dibeli adalah きっぷ. Tanpa きっぷ kamu tidak bisa naik kereta.",
     "whyWrong": [
       {
         "choiceIndex": 0,
@@ -3364,7 +3364,7 @@
         "text": "このスープは{辛|から}くないですが、{少|すこ}し{甘|あま}いです。"
       },
       {
-        "text": "このスープは{辛|から}いですが、あまり{辛|から}くありません。"
+        "text": "このスープはちょっと{辛|から}いです。"
       },
       {
         "text": "このスープはぜんぜん{辛|から}くありません。"
@@ -3375,7 +3375,7 @@
     ],
     "answerIndex": 1,
     "translation": "Sup ini sedikit pedas.",
-    "explanation": "「少し」（すこし） berarti sedikit. 「辛いですが、あまり辛くありません」 berarti pedas tapi tidak terlalu pedas, jadi paling dekat dengan sedikit pedas.",
+    "explanation": "「少し」（すこし） berarti sedikit. 「ちょっと」 juga berarti sedikit, jadi ちょっと辛いです sama artinya dengan sedikit pedas.",
     "whyWrong": [
       {
         "choiceIndex": 0,
@@ -3442,7 +3442,7 @@
       },
       {
         "choiceIndex": 3,
-        "reason": "右にありますが、少し遠いです berarti ada di kanan tapi atidak jauh, jadi tidak cocok dengan すぐ右."
+        "reason": "右にありますが、少し遠いです berarti ada di kanan tapi agak jauh, jadi tidak cocok dengan すぐ右."
       }
     ],
     "evidence": "{駅|えき}を{出|で}ると、すぐ{右|みぎ}に{銀行|ぎんこう}があります。",

@@ -179,7 +179,7 @@ export async function verifyEmailLink(options: Omit<Parameters<typeof verifyEmai
   if (!row || row.latest !== id) {
     throw new HttpError(400, "LINK_REPLACED", "Tautan ini sudah tidak berlaku. Pakai email yang paling baru atau minta tautan lagi.");
   }
-  return verifyEmailCode({ ...rest, email: row.email, code });
+  return verifyEmailCode({ ...rest, email: row.email, code, viaLink: true });
 }
 
 export async function verifyEmailCode(options: {
@@ -190,13 +190,17 @@ export async function verifyEmailCode(options: {
   secret: string;
   now?: number;
   previousToken?: string;
+  /** Tautan membawa id acak yang tidak bisa ditebak, jadi kode asal dari orang lain tidak boleh menguncinya. */
+  viaLink?: boolean;
 }): Promise<{ user: UserRecord; token: string; expiresAt: string }> {
   const now = options.now ?? Date.now();
   const email = emailSchema.parse(options.email);
   const code = z.string().regex(/^\d{6}$/).parse(options.code);
-  await consumeIpRateLimit(options.database, "email-verify-ip", options.ip, 30, EMAIL_REQUEST_WINDOW_MS, now);
-  await consumeRateLimit(options.database, "email-verify-address", email, EMAIL_VERIFY_LIMIT, EMAIL_REQUEST_WINDOW_MS, now);
-  await consumeRateLimit(options.database, "email-verify-address-daily", email, EMAIL_VERIFY_DAILY_LIMIT, DAY_MS, now);
+  if (!options.viaLink) {
+    await consumeIpRateLimit(options.database, "email-verify-ip", options.ip, 30, EMAIL_REQUEST_WINDOW_MS, now);
+    await consumeRateLimit(options.database, "email-verify-address", email, EMAIL_VERIFY_LIMIT, EMAIL_REQUEST_WINDOW_MS, now);
+    await consumeRateLimit(options.database, "email-verify-address-daily", email, EMAIL_VERIFY_DAILY_LIMIT, DAY_MS, now);
+  }
   const outcome = await options.database.transaction(async (transaction) => {
     const rows = await transaction.query<CodeRow>(
       `SELECT id, code_hmac, attempts, expires_at, consumed_at
@@ -210,7 +214,7 @@ export async function verifyEmailCode(options: {
     if (new Date(record.expires_at).getTime() <= now) {
       return { error: new HttpError(400, "CODE_EXPIRED", "Kode sudah kedaluwarsa") };
     }
-    if (record.attempts >= EMAIL_CODE_MAX_ATTEMPTS) {
+    if (!options.viaLink && record.attempts >= EMAIL_CODE_MAX_ATTEMPTS) {
       return { error: new HttpError(429, "CODE_ATTEMPTS_EXCEEDED", "Percobaan kode sudah habis. Minta kode baru.") };
     }
     if (!sameHash(record.code_hmac, codeHmac(options.secret, email, code))) {

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 
 import { Button } from "@/components/Button";
-import { ExamContentNotice } from "@/components/ExamContentNotice";
+import { ExamContentScreen } from "@/components/ExamContentNotice";
 import { useExamContent } from "@/components/ExamContentProvider";
 import { StationNumber } from "@/components/StationSign";
 import { useGuest } from "@/components/GuestProvider";
@@ -17,14 +17,18 @@ import { toLocalDateKey } from "@/lib/review";
 export function PracticeSetup() {
   const { state } = useGuest();
   const contentState = useExamContent();
-  if (!contentState.content) return <ExamContentNotice state={contentState} />;
+  if (!contentState.content) return <ExamContentScreen state={contentState}><h1 className="font-display text-3xl font-extrabold">Atur latihan</h1></ExamContentScreen>;
   return <PracticeSetupForm key={state.onboarding.exam} questions={contentState.content.questions} exam={state.onboarding.exam} />;
 }
 
 function PracticeSetupForm({ questions, exam }: { questions: Question[]; exam: ExamId }) {
   const router = useRouter();
   const { state, updateGuest } = useGuest();
-  const [section, setSection] = useState("all");
+  // Hasil simulasi menautkan ke sini dengan ?bagian=, supaya bagian yang lemah langsung terpilih.
+  const [section, setSection] = useState(() => {
+    const wanted = new URLSearchParams(window.location.search).get("bagian");
+    return timedSections[exam].some((item) => item.id === wanted) ? wanted! : "all";
+  });
   const [type, setType] = useState("all");
   const [count, setCount] = useState(5);
   const [seed] = useState(createSessionSeed);

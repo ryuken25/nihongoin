@@ -6,6 +6,7 @@ import { mockHistoryId, type MockSessionRecord } from "@/lib/mock/types";
 import type { DbClient } from "@/server/db/types";
 import {
   loadOwnedSession,
+  MockRuleError,
   toPublicMockSession,
   type MockContent,
 } from "@/server/mock/service";
@@ -33,15 +34,21 @@ async function readAccountSessions(
       content.set(record.exam, examContent);
     }
     // Menyelesaikan sesi kedaluwarsa memakai aturan settle yang sama dengan GET.
-    const session = await loadOwnedSession(
-      store,
-      examContent,
-      record.ownerId,
-      record.id,
-      now,
-      userId,
-    );
-    result.push({ session, content: examContent });
+    try {
+      const session = await loadOwnedSession(
+        store,
+        examContent,
+        record.ownerId,
+        record.id,
+        now,
+        userId,
+      );
+      // Soal lama bisa sudah diganti. Sesi itu dilewati, riwayat lainnya tetap tampil.
+      toPublicMockSession(session, examContent, now);
+      result.push({ session, content: examContent });
+    } catch (error) {
+      if (!(error instanceof MockRuleError) || error.code !== "CONTENT_UNAVAILABLE") throw error;
+    }
   }
   return result;
 }

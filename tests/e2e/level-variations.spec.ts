@@ -87,7 +87,7 @@ test("kartu keenam Janjian dan Naik kereta tidak menampilkan furigana mentah", a
 
   for (const level of levels) {
     await page.goto(`/belajar/n5/baru-sampai/${level}/materi`);
-    await expect(page.getByText("Kartu 6 dari 6", { exact: true })).toBeVisible();
+    await expect(page.getByText("Kartu 6 dari 6", { exact: true }).filter({ visible: true })).toHaveCount(1);
     expect(await page.locator("body").innerText()).not.toMatch(/\{[^{}|]*\|[^{}]*\}/);
   }
 });

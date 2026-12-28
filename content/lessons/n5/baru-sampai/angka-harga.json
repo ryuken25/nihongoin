@@ -192,7 +192,7 @@
           "meaning": "yen, diletakkan setelah angka harga",
           "example": {
             "japanese": "これは{八百円|はっぴゃくえん}です。",
-            "translation": "Harga ini 800 yen."
+            "translation": "Ini harganya 800 yen."
           },
           "audioSegments": [
             {

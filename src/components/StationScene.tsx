@@ -1,3 +1,5 @@
+"use client";
+
 import type { ReactNode } from "react";
 
 import { Lulu, type LuluScene } from "@/components/Lulu";
@@ -48,7 +50,7 @@ function Train() {
 /** Peron dengan kereta berwarna jalur ujian. Hiasan, jadi tidak dibaca pembaca layar. */
 export function StationScene({ lulu, mountainShift = 0, children, className }: { lulu: LuluScene; mountainShift?: number; children?: ReactNode; className?: string }) {
   return (
-    <div className={cn("relative isolate overflow-hidden bg-[var(--sky)]", className)}>
+    <div onAnimationEnd={(event) => { if (event.animationName === "train-arrive") document.documentElement.dataset.kereta = "sudah-tiba"; }} className={cn("station-scene relative isolate overflow-hidden bg-[var(--sky)]", className)}>
       <svg aria-hidden viewBox="0 0 820 340" preserveAspectRatio="xMidYMax slice" className="absolute inset-0 -z-10 h-full w-full">
         <rect y="120" width="820" height="120" fill="var(--sky-low)" />
         <g transform={`translate(${mountainShift} 0)`}>

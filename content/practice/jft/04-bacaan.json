@@ -94,7 +94,7 @@
     "groupId": "jft-04-bacaan",
     "stimulusId": "jft-stim-tc-002",
     "order": 2,
-    "prompt": "Paling lambat pukul berapa Dewi harus tiba di klinik?",
+    "prompt": "Paling lambat pukul berapa Dewi harus tiba di rumah sakit?",
     "choices": [
       {
         "text": "午後３時"
@@ -119,7 +119,7 @@
       },
       {
         "choiceIndex": 1,
-        "reason": "午後４時半 berarti pukul 16.30, sedangkan pendaftaran harus selesai lima belas menit sebelumnya."
+        "reason": "午後４時半 berarti pukul 16.30, tetapi itu waktu bertemu dokter. Dewi harus sudah tiba lima belas menit sebelumnya."
       },
       {
         "choiceIndex": 2,

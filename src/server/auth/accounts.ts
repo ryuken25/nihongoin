@@ -105,6 +105,21 @@ export async function userForSessionToken(
   return rows[0] ? userFromRow(rows[0]) : null;
 }
 
+/** Sesi yang masih dipakai diperpanjang, jadi pengguna aktif tidak tiba-tiba keluar. */
+export async function renewSession(database: DbClient, token: string, now = Date.now()): Promise<boolean> {
+  const rows = await database.query<{ id: string }>(
+    `UPDATE auth_sessions SET expires_at = $2
+     WHERE token_hash = $1 AND expires_at > $3 AND expires_at < $4 RETURNING id`,
+    [
+      hashSessionToken(token),
+      new Date(now + AUTH_SESSION_DURATION_MS).toISOString(),
+      new Date(now).toISOString(),
+      new Date(now + AUTH_SESSION_DURATION_MS / 2).toISOString(),
+    ],
+  );
+  return rows.length > 0;
+}
+
 export async function deleteSession(database: DbClient, token: string | undefined): Promise<void> {
   if (token) await database.query("DELETE FROM auth_sessions WHERE token_hash = $1", [hashSessionToken(token)]);
 }

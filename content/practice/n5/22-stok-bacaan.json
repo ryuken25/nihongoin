@@ -21,7 +21,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 333,
-    "prompt": "五月十二日の午後一時に、お父さんと六歳の子供が二人で来て、お弁当を作ります。入るお金とお弁当のお金は全部でいくら払いますか。",
+    "prompt": "五月十二日の昼の十二時に、お父さんと六歳の子供が二人で来て、午後一時からお弁当を作ります。入るお金とお弁当のお金は全部でいくら払いますか。",
     "choices": [
       {
         "text": "千円です。"
@@ -37,7 +37,7 @@
       }
     ],
     "answerIndex": 1,
-    "translation": "Pada 12 Mei pukul satu siang, ayah dan anak berumur enam tahun datang berdua dan membuat bento. Berapa total uang masuk dan uang bento yang harus dibayar?",
+    "translation": "Pada 12 Mei pukul dua belas siang, ayah dan anak berumur enam tahun datang berdua, lalu membuat bento mulai pukul satu. Berapa total uang masuk dan uang bento yang harus dibayar?",
     "explanation": "Ambil dua biaya sekaligus. Uang masuk ayah 300 yen dan anak 100 yen, jadi 400 yen. Membuat bento untuk ayah dan anak 800 yen. Totalnya 1200 yen, dan waktunya juga pas karena bento dibuat pukul satu sampai dua siang.",
     "whyWrong": [
       {
@@ -76,7 +76,7 @@
     "exam": "n5",
     "title": "みどり{日本語教室|にほんごきょうしつ}{春|はる}のクラス",
     "text": "みどり{日本語教室|にほんごきょうしつ}{春|はる}のクラス\nクラスは{四月|しがつ}{十日|とおか}から{七月|しちがつ}{二十日|はつか}までです。\n{休|やす}みは{日曜日|にちようび}です。\nクラスの{前日|ぜんじつ}に、{電話|でんわ}で{名前|なまえ}を{言|い}ってください。\nお{金|かね}はクラスの{前日|ぜんじつ}に{払|はら}います。\n\n●{会話|かいわ}クラス\n{火曜日|かようび}{午後|ごご}{四時|よじ}から{五時半|ごじはん}まで\n{初級|しょきゅう}の{人|ひと}{二千円|にせんえん}\n{日本語|にほんご}だけで{話|はな}します。\n\n●{漢字|かんじ}クラス\n{水曜日|すいようび}{午後|ごご}{六時|ろくじ}から{七時半|しちじはん}まで\n{初級|しょきゅう}の{人|ひと}{二千五百円|にせんごひゃくえん}\n{毎週|まいしゅう}、{漢字|かんじ}を{二十個|にじゅっこ}{勉強|べんきょう}します。\n\n●{漢字|かんじ}クラス\n{金曜日|きんようび}{午後|ごご}{四時|よじ}から{五時半|ごじはん}まで\n{初級|しょきゅう}の{人|ひと}{三千円|さんぜんえん}\nテストはありません。\n\n●{日本文化|にほんぶんか}クラス\n{土曜日|どようび}{午前|ごぜん}{十時|じゅうじ}から{十一時|じゅういちじ}まで\n{三千円|さんぜんえん}\n{日本語|にほんご}で{日本|にほん}の{歌|うた}と{料理|りょうり}を{勉強|べんきょう}します。",
-    "translation": "Kelas Musim Semi Sekolah Bahasa Jepang Midori\nKelas berlangsung dari tanggal sepuluh April sampai dua puluh Juli.\nHari libur adalah hari Minggu.\nSehari sebelum kelas, sebutkan nama lewat telepon.\nUang dibayar sehari sebelum kelas.\n\nKelas percakapan\nSelasa, pukul empat sampai setengah lima sore\nUntuk pemula, dua ribu yen\nKami berbicara hanya dengan bahasa Jepang.\n\nKelas kanji\nRabu, pukul enam sampai setengah delapan malam\nUntuk pemula, dua ribu lima ratus yen\nSetiap minggu belajar dua puluh kanji.\n\nKelas kanji\nJumat, pukul empat sampai setengah lima sore\nUntuk pemula, tiga ribu yen\nTidak ada tes.\n\nKelas budaya Jepang\nSabtu, pukul sepuluh sampai sebelas pagi\nTiga ribu yen\nBelajar lagu dan masakan Jepang dalam bahasa Jepang.",
+    "translation": "Kelas Musim Semi Sekolah Bahasa Jepang Midori\nKelas berlangsung dari tanggal sepuluh April sampai dua puluh Juli.\nHari libur adalah hari Minggu.\nSehari sebelum kelas, sebutkan nama lewat telepon.\nUang dibayar sehari sebelum kelas.\n\nKelas percakapan\nSelasa, pukul empat sampai setengah enam sore\nUntuk pemula, dua ribu yen\nKami berbicara hanya dengan bahasa Jepang.\n\nKelas kanji\nRabu, pukul enam sampai setengah delapan malam\nUntuk pemula, dua ribu lima ratus yen\nSetiap minggu belajar dua puluh kanji.\n\nKelas kanji\nJumat, pukul empat sampai setengah enam sore\nUntuk pemula, tiga ribu yen\nTidak ada tes.\n\nKelas budaya Jepang\nSabtu, pukul sepuluh sampai sebelas pagi\nTiga ribu yen\nBelajar lagu dan masakan Jepang dalam bahasa Jepang.",
     "version": 1,
     "status": "ai_checked",
     "review": {
@@ -109,7 +109,7 @@
     ],
     "answerIndex": 3,
     "translation": "Ani bekerja dari Senin sampai Jumat pukul enam sampai delapan malam. Ia ingin belajar kanji. Ia punya uang tiga ribu yen. Kelas mana yang ia ikuti?",
-    "explanation": "Ani harus memilih kelas kanji yang tidak bentrok dengan jam kerja dan biayanya tidak lebih dari tiga ribu yen. Kelas kanji hari Jumat berlangsung pukul empat sampai setengah lima sore, selesai sebelum ia bekerja, dan biayanya tepat tiga ribu yen.",
+    "explanation": "Ani harus memilih kelas kanji yang tidak bentrok dengan jam kerja dan biayanya tidak lebih dari tiga ribu yen. Kelas kanji hari Jumat berlangsung pukul empat sampai setengah enam sore, selesai sebelum ia bekerja, dan biayanya tepat tiga ribu yen.",
     "whyWrong": [
       {
         "choiceIndex": 0,
@@ -146,8 +146,8 @@
     "id": "n5-stim-rein-203",
     "exam": "n5",
     "title": "みなと公民館のスマホ教室",
-    "text": "みなと{公民館|こうみんかん}スマホ{教室|きょうしつ}\n{時間|じかん}：{午前十時|ごぜんじゅうじ}から{午後四時|ごごよじ}まで{日曜日|にちようび}は{休|やす}み\n{自分|じぶん}のスマホを{持|も}って{来|き}てください。お{金|かね}は{受付|うけつけ}で{払|はら}います。\n\n●{初|はじ}めてのスマホ\n{月曜日|げつようび}{午前十時|ごぜんじゅうじ}から{十一時半|じゅういちじはん}まで\n{六十歳|ろくじゅっさい}{以上|いじょう}{一|いち}かい{三百円|さんびゃくえん}\n{電話|でんわ}の{使|つか}い{方|かた}を{練習|れんしゅう}します。\n\n●{写真|しゃしん}とメール\n{水曜日|すいようび}{午後一時|ごごいちじ}から{二時半|にじはん}まで\n{十八歳|じゅうはっさい}{以上|いじょう}{一|いち}かい{五百円|ごひゃくえん}\n{自分|じぶん}のスマホに{写真|しゃしん}を{入|い}れます。\n\n●インターネットで{買|か}い{物|もの}\n{木曜日|もくようび}{午後三時|ごごさんじ}から{四時|よじ}まで\n{二十歳|はたち}{以上|いじょう}{一|いち}かい{六百円|ろっぴゃくえん}\nネットで{物|もの}を{買|か}います。\n\n●{子|こ}どものプログラミング\n{土曜日|どようび}{午前九時|ごぜんくじ}から{十時半|じゅうじはん}まで\n{八歳|はっさい}から{十二歳|じゅうにさい}まで{一|いち}かい{四百円|よんひゃくえん}\n{子|こ}どもだけ{教室|きょうしつ}に{入|はい}ります。",
-    "translation": "Balai Warga Minato, kelas smartphone\nJam: pukul sepuluh pagi sampai empat sore, hari Minggu libur\nBawa smartphone sendiri. Uang dibayarkan di resepsionis.\n\nSmartphone untuk pemula\nSenin, pukul sepuluh pagi sampai setengah dua belas\nEnam puluh tahun ke atas, tiga ratus yen per sesi\nBerlatih cara memakai telepon.\n\nFoto dan email\nRabu, pukul satu sampai setengah tiga siang\nDelapan belas tahun ke atas, lima ratus yen per sesi\nMemasukkan foto ke smartphone sendiri.\n\nBelanja di internet\nKamis, pukul tiga sampai empat sore\nDua puluh tahun ke atas, enam ratus yen per sesi\nMembeli barang lewat internet.\n\nPemrograman anak\nSabtu, pukul sembilan sampai setengah sebelas pagi\nUmur delapan sampai dua belas tahun, empat ratus yen per sesi\nHanya anak yang masuk ke kelas.",
+    "text": "みなと{公民館|こうみんかん}スマホ{教室|きょうしつ}\n{時間|じかん}：{午前九時|ごぜんくじ}から{午後四時|ごごよじ}まで{日曜日|にちようび}は{休|やす}み\n{自分|じぶん}のスマホを{持|も}って{来|き}てください。お{金|かね}は{受付|うけつけ}で{払|はら}います。\n\n●{初|はじ}めてのスマホ\n{月曜日|げつようび}{午前十時|ごぜんじゅうじ}から{十一時半|じゅういちじはん}まで\n{六十歳|ろくじゅっさい}{以上|いじょう}{一回|いっかい}{三百円|さんびゃくえん}\n{電話|でんわ}の{使|つか}い{方|かた}を{練習|れんしゅう}します。\n\n●{写真|しゃしん}とメール\n{水曜日|すいようび}{午後一時|ごごいちじ}から{二時半|にじはん}まで\n{十八歳|じゅうはっさい}{以上|いじょう}{一回|いっかい}{五百円|ごひゃくえん}\n{自分|じぶん}のスマホに{写真|しゃしん}を{入|い}れます。\n\n●インターネットで{買|か}い{物|もの}\n{木曜日|もくようび}{午後三時|ごごさんじ}から{四時|よじ}まで\n{二十歳|はたち}{以上|いじょう}{一回|いっかい}{六百円|ろっぴゃくえん}\nネットで{物|もの}を{買|か}います。\n\n●{子|こ}どものプログラミング\n{土曜日|どようび}{午前九時|ごぜんくじ}から{十時半|じゅうじはん}まで\n{八歳|はっさい}から{十二歳|じゅうにさい}まで{一回|いっかい}{四百円|よんひゃくえん}\n{子|こ}どもだけ{教室|きょうしつ}に{入|はい}ります。",
+    "translation": "Balai Warga Minato, kelas smartphone\nJam: pukul sembilan pagi sampai empat sore, hari Minggu libur\nBawa smartphone sendiri. Uang dibayarkan di resepsionis.\n\nSmartphone untuk pemula\nSenin, pukul sepuluh pagi sampai setengah dua belas\nEnam puluh tahun ke atas, tiga ratus yen per sesi\nBerlatih cara memakai telepon.\n\nFoto dan email\nRabu, pukul satu sampai setengah tiga siang\nDelapan belas tahun ke atas, lima ratus yen per sesi\nMemasukkan foto ke smartphone sendiri.\n\nBelanja di internet\nKamis, pukul tiga sampai empat sore\nDua puluh tahun ke atas, enam ratus yen per sesi\nMembeli barang lewat internet.\n\nPemrograman anak\nSabtu, pukul sembilan sampai setengah sebelas pagi\nUmur delapan sampai dua belas tahun, empat ratus yen per sesi\nHanya anak yang masuk ke kelas.",
     "version": 1,
     "status": "ai_checked",
     "review": {
@@ -195,7 +195,7 @@
         "reason": "インターネットで買い物 berlangsung hari Kamis dengan biaya enam ratus yen, jadi harinya bukan Rabu dan uang lima ratus yen belum cukup."
       }
     ],
-    "evidence": "Bagian 写真とメール memuat 水曜日, 十八歳以上, 一かい五百円, dan 自分のスマホに写真を入れます. Keempat syarat itu terpenuhi semua.",
+    "evidence": "Bagian 写真とメール memuat 水曜日, 十八歳以上, 一回五百円, dan 自分のスマホに写真を入れます. Keempat syarat itu terpenuhi semua.",
     "tags": [
       "membaca",
       "kelas-smartphone",
@@ -359,7 +359,7 @@
     "id": "n5-stim-reme-201",
     "exam": "n5",
     "title": "料理とタブレット",
-    "text": "{先月|せんげつ}、{私|わたし}は{料理|りょうり}のアプリをスマホに{入|い}れました。{母|はは}の{誕生日|たんじょうび}に、{日本|にほん}の{料理|りょうり}を{作|つく}りたかったからです。{台所|だいどころ}でスマホを{見|み}ながら{料理|りょうり}しましたが、{手|て}が{水|みず}でぬれて、スマホを{使|つか}うのが{大変|たいへん}でした。それで、{先週|せんしゅう}、{大|おお}きいタブレットを{買|か}いました。タブレットは{画面|がめん}が{大|おお}きくて、{字|じ}も{見|み}やすいです。{今|いま}は、{台所|だいどころ}にタブレットを{置|お}いて、{料理|りょうり}をしています。タブレットで{料理|りょうり}の{写真|しゃしん}も{見|み}ます。{写真|しゃしん}を{見|み}ながら{料理|りょうり}を{作|つく}ります。とても{便利|べんり}です。でも、{料理|りょうり}の{後|あと}で、タブレットの{電池|でんち}が{少|すく}ないと{思|おも}いました。{夜|よる}は{毎晩|まいばん}、{充電|じゅうでん}します。",
+    "text": "{先月|せんげつ}、{私|わたし}は{料理|りょうり}のアプリをスマホに{入|い}れました。{母|はは}の{誕生日|たんじょうび}に、{日本|にほん}の{料理|りょうり}を{作|つく}りたかったからです。{台所|だいどころ}でスマホを{見|み}ながら{料理|りょうり}しましたが、{手|て}が{水|みず}でぬれて、スマホを{使|つか}うのが{大変|たいへん}でした。それで、{先週|せんしゅう}、{大|おお}きいタブレットを{買|か}いました。タブレットは{画面|がめん}が{大|おお}きくて、{字|じ}も{見|み}やすいです。{今|いま}は、{台所|だいどころ}にタブレットを{置|お}いて、{料理|りょうり}をしています。タブレットで{料理|りょうり}の{写真|しゃしん}も{見|み}ます。{写真|しゃしん}を{見|み}ながら{料理|りょうり}を{作|つく}ります。とても{便利|べんり}です。でも、{料理|りょうり}の{後|あと}で、タブレットの{電池|でんち}が{少|すく}ないと{思|おも}いました。{毎晩|まいばん}、{充電|じゅうでん}します。",
     "translation": "Bulan lalu saya memasang aplikasi masakan di ponsel. Alasannya, saya ingin membuat masakan Jepang untuk ulang tahun ibu. Saya memasak sambil melihat ponsel di dapur, tetapi tangan saya basah sehingga memakai ponsel terasa merepotkan. Karena itu, minggu lalu saya membeli tablet besar. Layar tablet besar dan hurufnya juga mudah dilihat. Sekarang saya meletakkan tablet di dapur dan memasak. Saya juga melihat foto masakan di tablet. Saya memasak sambil melihat foto. Itu sangat praktis. Namun, setelah memasak, saya merasa baterai tablet tinggal sedikit. Setiap malam saya mengisi baterainya.",
     "version": 1,
     "status": "ai_checked",
@@ -464,7 +464,7 @@
     ],
     "answerIndex": 0,
     "translation": "Mengapa ibu memasukkan susu ke dalam kari?",
-    "explanation": "Perhatikan urutan kejadian setelah kari dimasak. Penulis mencicipi kari dan merasa kari itu sedikit pedas, lalu ibu menambahkan susu sedikit. Jadi alasan ibu memasukkan susu adalah karena kari terasa atidak pedas.",
+    "explanation": "Perhatikan urutan kejadian setelah kari dimasak. Penulis mencicipi kari dan merasa kari itu sedikit pedas, lalu ibu menambahkan susu sedikit. Jadi alasan ibu memasukkan susu adalah karena kari terasa agak pedas.",
     "whyWrong": [
       {
         "choiceIndex": 1,
@@ -827,7 +827,7 @@
       },
       {
         "choiceIndex": 1,
-        "reason": "駅の人に電話して berarti orang ini yang menelepon petugas stasiun. Di teks justru 駅の人に言うと、電話で聞いてくれました, jadi petugas stasiun yang menelpon dan mengecek untuknya, bukan orang ini."
+        "reason": "駅の人に電話して berarti orang ini yang menelepon petugas stasiun. Di teks justru 駅の人に言うと、電話で聞いてくれました, jadi petugas stasiun yang menelepon dan mengecek untuknya, bukan orang ini."
       },
       {
         "choiceIndex": 3,

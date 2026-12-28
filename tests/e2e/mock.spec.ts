@@ -24,7 +24,7 @@ async function openMock(page: Page, exam: "n5" | "jft") {
   await page.goto("/ujian");
   await page.getByRole("button", { name: "Mulai simulasi mini" }).click();
   await page.getByRole("button", { name: "Mulai simulasi", exact: true }).click();
-  await expect(page.getByText("Jawaban tersimpan", { exact: true })).toBeVisible();
+  await expect(page.getByRole("group", { name: "Pilihan jawaban simulasi" })).toBeVisible();
   await expect(page.locator("footer")).toHaveCount(0);
 }
 
@@ -54,6 +54,10 @@ test("alur penuh N5 bertahan setelah refresh dan menyimpan riwayat perangkat", a
     const nextQuestion = n5Questions[index + 1];
     if (nextQuestion && nextQuestion.timedSection !== n5Questions[index]!.timedSection) {
       await page.getByRole("button", { name: "Selesaikan blok" }).click();
+      if (answers.slice(0, index + 1).some((answer, at) => answer === null && n5Questions[at]!.timedSection === n5Questions[index]!.timedSection)) {
+        await expect(page.getByRole("alertdialog")).toContainText("1 soal kosong");
+        await page.getByRole("button", { name: "Ya, lanjut" }).click();
+      }
     } else if (nextQuestion) {
       await page.getByRole("button", { name: "Berikutnya" }).click();
     }
@@ -66,7 +70,7 @@ test("alur penuh N5 bertahan setelah refresh dan menyimpan riwayat perangkat", a
   const correct = answers.filter((answer, index) => answer === n5Questions[index]!.answerIndex).length;
   await expect(page.getByRole("heading", { name: `${correct} dari ${n5Questions.length} benar` })).toBeVisible();
   await expect(page.getByText("Ini hasil soal latihan, bukan nilai resmi atau prediksi kelulusan.")).toBeVisible();
-  await expect(page.locator("article")).toHaveCount(n5Questions.length);
+  await expect(page.locator("[data-mock-review]")).toHaveCount(n5Questions.length);
   const transcript = n5Questions.flatMap((question) => question.audioSegments).find((segment) => segment.script.includes("TRANSKRIP_UNIK_"))?.script;
   expect(transcript).toBeTruthy();
   await expect(page.locator("body")).toContainText(transcript!);
@@ -86,14 +90,14 @@ test("alur penuh JFT menjaga navigasi linear, refresh, dan dua putaran audio", a
     if (index === firstListeningIndex) {
       await expect(page.getByRole("button", { name: `Soal ${listeningCount}`, exact: true })).toBeDisabled();
       await page.getByRole("button", { name: /Putar audio/ }).click();
-      await expect(page.getByRole("button", { name: /Putar audio/ })).toContainText("(1/2)");
-      await page.getByRole("button", { name: /Putar audio/ }).click();
+      await expect(page.getByText("Sisa 1 kali putar.")).toBeVisible();
+      await page.getByRole("button", { name: "Putar lagi" }).click();
       await expect(page.getByRole("button", { name: "Batas putar tercapai" })).toBeDisabled();
     }
     await choose(page, answers[index]!);
     if (index === firstListeningIndex) {
       await page.reload();
-      await expect(page.getByRole("button", { name: "Batas putar tercapai" })).toContainText("(2/2)");
+      await expect(page.getByRole("button", { name: "Batas putar tercapai" })).toBeDisabled();
     }
     if (jftQuestions[index]!.timedSection === "listening") {
       await expect(page.getByRole("button", { name: "Sebelumnya" })).toBeDisabled();
@@ -106,10 +110,10 @@ test("alur penuh JFT menjaga navigasi linear, refresh, dan dua putaran audio", a
     }
   }
   await page.getByRole("button", { name: "Kumpulkan simulasi", exact: true }).click();
-  await expect(page.getByRole("alertdialog")).toContainText("0 soal kosong");
+  await expect(page.getByRole("alertdialog")).toContainText("Semua soal sudah dijawab.");
   await page.getByRole("button", { name: "Ya, kumpulkan" }).click();
   await expect(page.getByRole("heading", { name: `${jftQuestions.length} dari ${jftQuestions.length} benar` })).toBeVisible();
-  await expect(page.locator("article")).toHaveCount(jftQuestions.length);
+  await expect(page.locator("[data-mock-review]")).toHaveCount(jftQuestions.length);
   const transcript = jftQuestions.flatMap((question) => question.audioSegments).find((segment) => segment.script.includes("TRANSKRIP_UNIK_"))?.script;
   expect(transcript).toBeTruthy();
   await expect(page.locator("body")).toContainText(transcript!);
@@ -163,7 +167,7 @@ test("waktu habis memindahkan blok lalu mengumpulkan otomatis", async ({ page })
   await page.request.post("/api/dev/mock-clock", { data: { advanceMs: deadline - view.serverNow + 100 } });
   await page.reload();
   await expect(page.getByRole("heading", { name: "Tata bahasa dan Membaca" })).toBeVisible();
-  await expect(page.getByText("Blok 2 dari 3")).toBeVisible();
+  await expect(page.getByText(/, blok 2 dari 3$/)).toBeVisible();
   await page.request.post("/api/dev/mock-clock", { data: { advanceMs: 700_000 } });
   await page.reload();
   await expect(page.getByRole("heading", { name: `1 dari ${n5Questions.length} benar` })).toBeVisible();

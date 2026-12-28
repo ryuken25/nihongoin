@@ -272,6 +272,15 @@ describe("sesi simulasi server dengan jam palsu", () => {
     expectCode(await action(store, next, data, { type: "answer", questionId: data.questions[6]!.id, choiceIndex: 0 }).catch((error: unknown) => error), "BACKWARD_FORBIDDEN");
   });
 
+  it("tidak melewati bagian berikutnya kalau finishSection terkirim dua kali", async () => {
+    const { store, session, data } = await makeSession();
+    const finish = { type: "finishSection", sectionId: session.sections[0]!.id } as const;
+    const first = await action(store, session, data, finish);
+    expect(first.activeSectionIndex).toBe(1);
+    const again = await action(store, first, data, finish, START + 2000);
+    expect(again.activeSectionIndex).toBe(1);
+  });
+
   it("menolak finishSection listening JFT sebelum soal terakhir dengan 409", async () => {
     const { store, session, data } = await makeSession("jft");
     const listening = await moveToSection(store, session, data, 2);

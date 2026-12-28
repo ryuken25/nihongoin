@@ -50,4 +50,6 @@ export const progressSyncSchema = z.strictObject({
 
 export const progressRequestSchema = progressSyncSchema.extend({
   includeSnapshot: z.boolean().optional(),
+  /** Akun yang sedang dibuka di tab pengirim. */
+  expectedUserId: z.string().max(200).optional(),
 });

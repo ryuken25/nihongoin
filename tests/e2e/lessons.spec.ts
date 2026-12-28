@@ -18,7 +18,7 @@ const allCards = listLessonChapters("n5").flatMap((chapter) =>
   chapter.levels.flatMap((level) => loadLessonLevel("n5", chapter.id, level.id)?.cards ?? []),
 );
 const interludeTitle = /^(Pasangkan kata dengan artinya|Cocokkan kata|Dengar lalu susun|Urutkan kartunya|Balas chat)$/;
-const retryIntroTitle = /^\d+ soal mau dicoba lagi$/;
+const retryIntroTitle = /^Yuk, coba lagi \d+ soal$/;
 const levelPath = "/belajar/n5/baru-sampai/belanja-konbini";
 
 async function openLevel(page: Page) {
@@ -176,7 +176,7 @@ async function continueAfterAnswer(page: Page, keyboard: boolean) {
     .or(page.getByRole("heading", { name: retryIntroTitle }));
   await expect(ready.first()).toBeVisible();
   if (await page.getByRole("heading", { name: retryIntroTitle }).count()) {
-    await press(page, page.getByRole("button", { name: "Lanjut", exact: true }), keyboard);
+    await press(page, page.getByRole("button", { name: "Coba lagi", exact: true }), keyboard);
     await expect(page.locator("[data-question-id]")).toBeVisible();
     return;
   }

@@ -20,7 +20,7 @@
     ],
     "answerIndex": 1,
     "translation": "Balasan yang mana?",
-    "explanation": "Perhatikan urutan pada 上で: manajer memeriksa lebih dulu, baru dokumen dicetak. Jadi kamu perlu menunggu balasannya.",
+    "explanation": "Perhatikan urutan pada 上で. Manajer memeriksa lebih dulu, baru dokumen dicetak. Jadi kamu perlu menunggu balasannya.",
     "whyWrong": [
       {
         "choiceIndex": 0,

@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { Button } from "@/components/Button";
-import { ExamContentNotice } from "@/components/ExamContentNotice";
+import { ExamContentScreen } from "@/components/ExamContentNotice";
 import { useExamContent } from "@/components/ExamContentProvider";
 import { Furigana } from "@/components/Furigana";
 import { ProgressBar } from "@/components/ProgressBar";
@@ -109,7 +109,11 @@ export function HomeDashboard({ chapters }: { chapters: LessonChapterListing[] }
   }
 
   if (!contentState.content) {
-    return <ExamContentNotice state={contentState} />;
+    return (
+      <ExamContentScreen state={contentState}>
+        <h1 className="font-display text-3xl font-extrabold sm:text-4xl">Mau belajar apa hari ini?</h1>
+      </ExamContentScreen>
+    );
   }
 
   const line = exam === "jft" ? "JFT" : exam.toUpperCase();
@@ -127,9 +131,9 @@ export function HomeDashboard({ chapters }: { chapters: LessonChapterListing[] }
   const nextLevel = visibleChapters.flatMap((chapter) => chapter.levels).find((level) => level.status === "ready" && !state.stamps[level.lessonId]);
 
   return (
-    <div className="flex min-w-0 flex-col gap-9 xl:grid xl:grid-cols-[minmax(0,1fr)_19rem] xl:grid-rows-[auto_auto_1fr] xl:gap-x-10">
+    <div className="flex min-w-0 flex-col gap-6 sm:gap-9 xl:grid xl:grid-cols-[minmax(0,1fr)_19rem] xl:grid-rows-[auto_auto_1fr] xl:gap-x-10">
       <header className="-mx-4 -mt-6 sm:mx-0 sm:mt-0 xl:col-span-2">
-        <StationScene lulu="sambutan" mountainShift={150} className="h-72 sm:rounded-lg lg:h-80">
+        <StationScene lulu="sambutan" mountainShift={150} className="h-[min(18rem,36dvh)] min-h-48 sm:rounded-lg lg:h-80 pendek:h-40 pendek:min-h-0">
           <h1 className="max-w-[17rem] px-4 pt-5 font-display text-3xl font-extrabold leading-tight sm:max-w-none sm:px-6 sm:text-4xl lg:absolute lg:left-8 lg:top-8 lg:rounded-md lg:border-2 lg:border-b-[12px] lg:border-[#16202c] lg:border-b-action lg:bg-white lg:px-7 lg:py-4 lg:text-[#16202c]">Mau belajar apa hari ini?</h1>
         </StationScene>
       </header>

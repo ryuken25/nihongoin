@@ -28,7 +28,7 @@ interface AccountContextValue {
   unreachable: boolean;
   syncStatus: SyncStatus;
   refresh: () => Promise<void>;
-  sync: () => Promise<void>;
+  sync: (options?: { snapshot?: boolean }) => Promise<void>;
   logout: (allDevices?: boolean) => Promise<void>;
   accountDeleted: () => void;
 }
@@ -38,14 +38,19 @@ const emptyPayload: ProgressSyncInput = { attempts: [], completedSessions: [], s
 
 class Unauthorized extends Error {}
 class StaleSync extends Error {}
+/** Tab lain sudah berganti akun, jadi progres tab ini tidak boleh dikirim. */
+class AccountChanged extends Error {}
 
-async function postProgress(input: ProgressSyncInput, includeSnapshot: boolean): Promise<SyncServerResult> {
+const ACCOUNT_CHANNEL = "nihongoin-akun";
+
+async function postProgress(accountId: string, input: ProgressSyncInput, includeSnapshot: boolean): Promise<SyncServerResult> {
   const response = await fetch("/api/progress/sync", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...input, includeSnapshot }),
+    body: JSON.stringify({ ...input, includeSnapshot, expectedUserId: accountId }),
   });
   if (response.status === 401) throw new Unauthorized();
+  if (response.status === 409) throw new AccountChanged();
   if (!response.ok) throw new Error("Progres belum tersimpan di akun");
   return response.json() as Promise<SyncServerResult>;
 }
@@ -62,6 +67,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   const epochRef = useRef(0);
   const initialAccountRef = useRef<string | null>(null);
   const syncQueue = useRef<Promise<void>>(Promise.resolve());
+  const channelRef = useRef<BroadcastChannel | null>(null);
 
   useEffect(() => {
     stateRef.current = state;
@@ -79,6 +85,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     if (userRef.current?.id !== next?.id) {
       epochRef.current += 1;
       initialAccountRef.current = null;
+      if (next) channelRef.current?.postMessage(next.id);
     }
     userRef.current = next;
     setUser(next);
@@ -106,7 +113,21 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     return () => window.clearTimeout(timer);
   }, [refresh]);
 
-  const sync = useCallback(async () => {
+  useEffect(() => {
+    if (typeof BroadcastChannel === "undefined") return;
+    const channel = new BroadcastChannel(ACCOUNT_CHANNEL);
+    channelRef.current = channel;
+    channel.onmessage = (event: MessageEvent<unknown>) => {
+      if (event.data !== (userRef.current?.id ?? null)) void refresh();
+    };
+    return () => {
+      channelRef.current = null;
+      channel.close();
+    };
+  }, [refresh]);
+
+  /** Riwayat lengkap hanya diambil saat akun baru dibuka atau internet kembali, bukan di setiap jawaban. */
+  const sync = useCallback(async ({ snapshot = true }: { snapshot?: boolean } = {}) => {
     const account = userRef.current;
     if (!account || guestLoading) return;
     const epoch = epochRef.current;
@@ -118,33 +139,49 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       try {
         const previousOwner = stateRef.current.accountOwnerId;
         if (previousOwner && previousOwner !== account.id) {
+          if (hasPendingProgress(stateRef.current)
+            && !window.confirm("Di perangkat ini masih ada progres dari akun lain yang belum tersimpan. Kalau lanjut dengan akun ini, progres itu dihapus dari perangkat. Lanjut?")) {
+            await fetch("/api/auth/logout", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+            adoptUser(null);
+            setSyncStatus("idle");
+            return;
+          }
           // Jangan pernah mengirim isi state milik akun lain. Ambil snapshot bersih lebih dulu.
-          const result = await postProgress(emptyPayload, true);
+          const result = await postProgress(account.id, emptyPayload, true);
           assertActive();
           if (!result.progress) throw new Error("Snapshot akun tidak tersedia");
           applyGuest((current) => replaceAccountProgress(current, account.id, result.progress!));
         } else {
           for (let round = 0; hasPendingProgress(stateRef.current); round += 1) {
             if (round >= 1000) throw new Error("Terlalu banyak potongan sinkronisasi");
-            const result = await postProgress(progressPayload(stateRef.current), false);
+            const result = await postProgress(account.id, progressPayload(stateRef.current), false);
             assertActive();
             applyGuest((current) => acknowledgeServerProgress(
               { ...current, accountOwnerId: account.id },
               result,
             ));
           }
-          const result = await postProgress(emptyPayload, true);
-          assertActive();
-          if (!result.progress) throw new Error("Snapshot akun tidak tersedia");
-          applyGuest((current) => acknowledgeServerProgress(
-            { ...current, accountOwnerId: account.id },
-            result,
-          ));
+          if (snapshot) {
+            const result = await postProgress(account.id, emptyPayload, true);
+            assertActive();
+            if (!result.progress) throw new Error("Snapshot akun tidak tersedia");
+            applyGuest((current) => acknowledgeServerProgress(
+              { ...current, accountOwnerId: account.id },
+              result,
+            ));
+          }
         }
         assertActive();
         setSyncStatus("saved");
       } catch (error) {
         if (error instanceof StaleSync) return;
+        if (error instanceof AccountChanged) {
+          if (epochRef.current === epoch) {
+            setSyncStatus("idle");
+            void refresh();
+          }
+          return;
+        }
         if (error instanceof Unauthorized) {
           if (epochRef.current === epoch) {
             adoptUser(null);
@@ -159,7 +196,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     };
     syncQueue.current = syncQueue.current.then(run, run);
     return syncQueue.current;
-  }, [adoptUser, applyGuest, guestLoading]);
+  }, [adoptUser, applyGuest, guestLoading, refresh]);
 
   const pending = hasPendingProgress(state);
   const savedRevision = Object.values(state.savedQuestionChanges).map((change) => change.changeId).join("|");
@@ -170,7 +207,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     const initial = initialAccountRef.current !== userId;
     if (!initial && !pending) return;
     initialAccountRef.current = userId;
-    void sync();
+    void sync({ snapshot: initial });
   }, [guestLoading, pending, savedRevision, state.completedSessions.length, state.practiceAttempts.length, stampCount, sync, userId]);
 
   useEffect(() => {
@@ -189,6 +226,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     setUser(null);
     setSyncStatus("idle");
     applyGuest(clearAccountProgress);
+    channelRef.current?.postMessage(null);
   }, [applyGuest]);
 
   const logout = useCallback(async (allDevices = false) => {

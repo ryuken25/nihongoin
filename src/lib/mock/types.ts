@@ -34,7 +34,7 @@ export type MockAction =
   | { type: "answer"; questionId: string; choiceIndex: number }
   | { type: "navigate"; questionIndex: number }
   | { type: "navigateSection"; sectionId: string }
-  | { type: "finishSection" }
+  | { type: "finishSection"; sectionId?: string }
   | { type: "mark"; questionId: string; marked: boolean }
   | { type: "playAudio"; questionId: string }
   | { type: "submit"; confirm: boolean };

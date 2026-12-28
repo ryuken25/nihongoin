@@ -35,7 +35,7 @@
       },
       {
         "choiceIndex": 3,
-        "reason": "社長に電話します berarti menelepon presiden, tetapi presiden sudah menelepon sehingga pekerjaan itu tidak perlu dilakukan."
+        "reason": "社長に電話します berarti menelepon direktur, tetapi direktur sudah menelepon sehingga pekerjaan itu tidak perlu dilakukan."
       }
     ],
     "evidence": "Kalimat penutup まずお茶を用意してきます langsung menunjuk pekerjaan pertama perempuan.",
@@ -764,7 +764,7 @@
       },
       {
         "choiceIndex": 3,
-        "reason": "仕事の量を減らしてもらうよう、社長に頼みたい berarti ingin meminta presiden mengurangi beban kerja, sedangkan ia mengatakan jumlah kerjanya tetap dan akan mengubah caranya sendiri."
+        "reason": "仕事の量を減らしてもらうよう、社長に頼みたい berarti ingin meminta direktur mengurangi beban kerja, sedangkan ia mengatakan jumlah kerjanya tetap dan akan mengubah caranya sendiri."
       }
     ],
     "evidence": "Rencana mengatur waktu telepon dan rapat bermuara pada 残業をなくして、もっと体を休めたいんだ.",

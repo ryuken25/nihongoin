@@ -163,7 +163,7 @@
         "reason": "飲んでいます berarti sedang atau rutin meminum, sehingga bukan bentuk perintah yang dibutuhkan pasien."
       }
     ],
-    "evidence": "Kontes apoteker dan pasien serta kata 必ず membuat instruksi 飲んでください menjadi satu-satunya jawaban yang sesuai.",
+    "evidence": "Konteks apoteker dan pasien serta kata 必ず membuat instruksi 飲んでください menjadi satu-satunya jawaban yang sesuai.",
     "tags": [
       "jft",
       "latihan",
@@ -302,7 +302,7 @@
     "scoringSection": "scale",
     "groupId": "jft-02-percakapan",
     "order": 6,
-    "prompt": "Ａ「{掃除|そうじ}と{音楽|おんがく}、どっちを{先|さき}にするの？」Ｂ「どっちもいっしょ。{音楽|おんがく}を＿＿＿{掃除|そうじ}するよ。」",
+    "prompt": "Ａ「{掃除|そうじ}と{音楽|おんがく}、どっちを{先|さき}にするの？」Ｂ「どっちもいっしょにするよ。{音楽|おんがく}を＿＿＿{掃除|そうじ}するよ。」",
     "choices": [
       {
         "text": "{聞|き}いてから"
@@ -473,7 +473,7 @@
     "scoringSection": "scale",
     "groupId": "jft-02-percakapan",
     "order": 9,
-    "prompt": "Di kelas, murid baru berkata 「はじめまして。{佐藤|さとう}です」. Apa balasanmu?",
+    "prompt": "Di kelas, murid baru berkata 「はじめまして。{佐藤|さとう}です。よろしくお{願|ねが}いします」. Apa balasanmu?",
     "choices": [
       {
         "text": "こちらこそ、よろしくお{願|ねが}いします。"
@@ -644,7 +644,7 @@
     "scoringSection": "scale",
     "groupId": "jft-02-percakapan",
     "order": 12,
-    "prompt": "Temanmu berkata 「{運転免許|うんてんめんきょ}に{合格|ごうかく}しました」. Apa ucapanmu untuk merayakan kabar itu?",
+    "prompt": "Temanmu berkata 「{運転免許|うんてんめんきょ}の{試験|しけん}に{合格|ごうかく}しました」. Apa ucapanmu untuk merayakan kabar itu?",
     "choices": [
       {
         "text": "お{大事|だいじ}になさってください。"
@@ -701,7 +701,7 @@
     "scoringSection": "scale",
     "groupId": "jft-02-percakapan",
     "order": 13,
-    "prompt": "Ａ「このスーパー、{休業日|きゅうぎょうび}がわからなくて。」Ｂ「{入口|いりぐち}のガラスをよく見て。{予定表|よていひょう}を＿＿＿よ。」",
+    "prompt": "Ａ「このスーパー、{休業日|きゅうぎょうび}がわからなくて。」Ｂ「{入口|いりぐち}のガラスをよく{見|み}て。{予定表|よていひょう}が＿＿＿よ。」",
     "choices": [
       {
         "text": "{貼|は}っておきます"

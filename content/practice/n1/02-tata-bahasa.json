@@ -171,7 +171,7 @@
     "timedSection": "language_reading",
     "scoringSection": "language",
     "order": 4,
-    "prompt": "隣の家の人は、近所の人たちが何度も音量を下げるよう頼んだ。しかし、その＿＿＿、毎晩遅くまで大きな音で音楽を流している。",
+    "prompt": "隣の家の人には、近所の人たちが何度も音量を下げるよう頼んだ。しかし、その＿＿＿、毎晩遅くまで大きな音で音楽を流している。",
     "choices": [
       {
         "text": "頼みをもって"
@@ -336,7 +336,7 @@
     "timedSection": "language_reading",
     "scoringSection": "language",
     "order": 7,
-    "prompt": "市の図書館は、来月一日 ★ ＿＿ ＿＿ ＿＿。",
+    "prompt": "市の新しい図書館では、来月一日 ★ ＿＿ ＿＿ ＿＿。",
     "choices": [
       {
         "text": "をもって"
@@ -359,7 +359,7 @@
       2,
       3
     ],
-    "translation": "Perpustakaan kota akan mulai digunakan pada tanggal satu bulan depan.",
+    "translation": "Perpustakaan baru milik kota akan mulai digunakan pada tanggal satu bulan depan.",
     "explanation": "来月一日 sudah berada tepat sebelum ★, jadi hanya をもって yang dapat melengkapinya menjadi penanda waktu mulai. Setelah itu, urutannya 利用を始めることになった.",
     "whyWrong": [
       {
@@ -375,7 +375,7 @@
         "reason": "ことになった berarti ‘telah diputuskan’ dan memerlukan bentuk kamus 始める sebelumnya, sehingga tidak dapat mengisi ★."
       }
     ],
-    "evidence": "市の図書館は来月一日をもって利用を始めることになった。",
+    "evidence": "市の新しい図書館では、来月一日をもって利用を始めることになった。",
     "tags": [
       "susun-kalimat",
       "layanan-umum",

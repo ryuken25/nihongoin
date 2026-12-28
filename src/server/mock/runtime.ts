@@ -70,7 +70,7 @@ export const mockActionFields: Record<MockAction["type"], readonly string[]> = {
   answer: ["type", "questionId", "choiceIndex"],
   navigate: ["type", "questionIndex"],
   navigateSection: ["type", "sectionId"],
-  finishSection: ["type"],
+  finishSection: ["type", "sectionId"],
   mark: ["type", "questionId", "marked"],
   playAudio: ["type", "questionId"],
   submit: ["type", "confirm"],

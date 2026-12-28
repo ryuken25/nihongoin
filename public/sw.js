@@ -87,11 +87,19 @@ self.addEventListener("activate", (event) => {
   })());
 });
 
-async function cacheVisitedPage(request, url, signal) {
-  const response = await fetch(request, { signal });
+// Penyimpanan HP bisa penuh. Halaman tetap harus tampil walau salinannya gagal disimpan.
+function saveInBackground(event, operation) {
+  event.waitUntil(Promise.resolve().then(operation).catch(() => undefined));
+}
+
+async function cacheVisitedPage(event, request, url) {
+  const response = await fetch(request);
   if (core.canCachePage(url.pathname, detailsFromResponse(response), false)) {
-    const cache = await caches.open(core.CACHE_NAMES.pages);
-    await cache.put(core.pageCacheKey(url.href), response.clone());
+    const copy = response.clone();
+    saveInBackground(event, async () => {
+      const cache = await caches.open(core.CACHE_NAMES.pages);
+      await cache.put(core.pageCacheKey(url.href), copy);
+    });
   }
   return response;
 }
@@ -101,10 +109,11 @@ async function offlineResponse() {
   return cache.match(OFFLINE_URL);
 }
 
-async function handleNavigation(request) {
+async function handleNavigation(event, request) {
   const url = new URL(request.url);
-  const controller = new AbortController();
-  const network = cacheVisitedPage(request, url, controller.signal);
+  const network = cacheVisitedPage(event, request, url);
+  // Kalau salinan lama dipakai dulu, unduhan ini tetap diselesaikan supaya kunjungan berikutnya memakai versi baru.
+  event.waitUntil(network.then(() => undefined, () => undefined));
   let timeoutId;
   const cacheDelay = new Promise((resolve) => {
     timeoutId = setTimeout(() => resolve(null), core.NAVIGATION_CACHE_DELAY_MS);
@@ -119,10 +128,7 @@ async function handleNavigation(request) {
     if (response) return response;
 
     const cached = await cachedPage();
-    if (cached) {
-      controller.abort();
-      return cached;
-    }
+    if (cached) return cached;
     // Tanpa salinan, jaringan tetap ditunggu sampai berhasil atau benar-benar gagal.
     return await network;
   } catch {
@@ -135,13 +141,13 @@ async function handleNavigation(request) {
   }
 }
 
-async function warmVisitedHtml(url) {
+async function warmVisitedHtml(event, url) {
   const request = new Request(core.pageCacheKey(url.href), {
     headers: { Accept: "text/html" },
     credentials: "same-origin",
     cache: "no-store",
   });
-  await cacheVisitedPage(request, url);
+  await cacheVisitedPage(event, request, url);
 }
 
 async function handleRsc(event, url) {
@@ -152,12 +158,12 @@ async function handleRsc(event, url) {
     && !response.redirected
     && !event.request.headers.has("next-router-prefetch")
     && core.isAllowedPagePath(url.pathname)) {
-    event.waitUntil(warmVisitedHtml(url).catch(() => undefined));
+    event.waitUntil(warmVisitedHtml(event, url).catch(() => undefined));
   }
   return response;
 }
 
-async function cacheFirst(request, cacheName, limit) {
+async function cacheFirst(event, request, cacheName, limit) {
   const cache = await caches.open(cacheName);
   const cached = await cache.match(request);
   if (cached) return cached;
@@ -168,20 +174,20 @@ async function cacheFirst(request, cacheName, limit) {
 
   const response = await fetch(request);
   if (core.canCacheResource(detailsFromResponse(response))) {
-    if (limit) {
-      await putWithLimit(cacheName, request.url, response.clone(), limit);
-    } else {
-      await cache.put(request, response.clone());
-    }
+    const copy = response.clone();
+    saveInBackground(event, () => limit
+      ? putWithLimit(cacheName, request.url, copy, limit)
+      : cache.put(request, copy));
   }
   return response;
 }
 
-async function handleExamContent(request, url) {
+async function handleExamContent(event, request, url) {
   try {
     const response = await fetch(request);
     if (core.canCacheExamContent(url.pathname, detailsFromResponse(response))) {
-      await putWithLimit(core.CACHE_NAMES.content, request.url, response.clone(), core.CONTENT_CACHE_LIMIT);
+      const copy = response.clone();
+      saveInBackground(event, () => putWithLimit(core.CACHE_NAMES.content, request.url, copy, core.CONTENT_CACHE_LIMIT));
     }
     return response;
   } catch (error) {
@@ -202,7 +208,7 @@ function audioHeaders(source) {
   return headers;
 }
 
-async function handleAudio(request, url) {
+async function handleAudio(event, request, url) {
   url.hash = "";
   const key = url.href;
   const cache = await caches.open(core.CACHE_NAMES.audio);
@@ -215,7 +221,8 @@ async function handleAudio(request, url) {
     });
     const networkResponse = await fetch(fullRequest);
     if (core.canCacheResource(detailsFromResponse(networkResponse))) {
-      await putWithLimit(core.CACHE_NAMES.audio, key, networkResponse.clone(), core.AUDIO_CACHE_LIMIT);
+      const copy = networkResponse.clone();
+      saveInBackground(event, () => putWithLimit(core.CACHE_NAMES.audio, key, copy, core.AUDIO_CACHE_LIMIT));
     }
     fullResponse = networkResponse;
   }
@@ -257,7 +264,7 @@ self.addEventListener("fetch", (event) => {
   if (core.isApiPath(url.pathname) || core.isMockMediaPath(url.pathname)) return;
 
   if (request.mode === "navigate") {
-    event.respondWith(handleNavigation(request));
+    event.respondWith(handleNavigation(event, request));
     return;
   }
 
@@ -269,21 +276,21 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (core.isAudioPath(url.pathname)) {
-    event.respondWith(handleAudio(request, url));
+    event.respondWith(handleAudio(event, request, url));
     return;
   }
 
   if (core.isExamContentPath(url.pathname)) {
-    event.respondWith(handleExamContent(request, url));
+    event.respondWith(handleExamContent(event, request, url));
     return;
   }
 
   if (request.destination === "font" || core.isPublicAssetRequest(url.pathname, request.destination)) {
-    event.respondWith(cacheFirst(request, core.CACHE_NAMES.assets, core.ASSET_CACHE_LIMIT));
+    event.respondWith(cacheFirst(event, request, core.CACHE_NAMES.assets, core.ASSET_CACHE_LIMIT));
     return;
   }
 
   if (core.isStaticPath(url.pathname)) {
-    event.respondWith(cacheFirst(request, core.CACHE_NAMES.static, core.STATIC_CACHE_LIMIT));
+    event.respondWith(cacheFirst(event, request, core.CACHE_NAMES.static, core.STATIC_CACHE_LIMIT));
   }
 });

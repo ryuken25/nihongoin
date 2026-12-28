@@ -137,36 +137,36 @@
     "prompt": "山に着くと、空が{暗|くら}くなって、雨が降り( 3 )。",
     "choices": [
       {
-        "text": "そうです"
+        "text": "そうでした"
       },
       {
-        "text": "すぎます"
+        "text": "すぎました"
       },
       {
-        "text": "やすいです"
+        "text": "やすかったです"
       },
       {
-        "text": "にくいです"
+        "text": "にくかったです"
       }
     ],
     "answerIndex": 0,
     "translation": "Ketika tiba di gunung, langit menjadi gelap dan hujan ( 3 ) turun.",
-    "explanation": "空が暗くなって adalah tanda visual bahwa hujan tampak akan turun. Setelah 降り, gunakan そうです sehingga menjadi 降りそうです.",
+    "explanation": "空が暗くなって adalah tanda visual bahwa hujan tampak akan turun. Setelah 降り, gunakan そうでした sehingga menjadi 降りそうでした.",
     "whyWrong": [
       {
         "choiceIndex": 1,
-        "reason": "降りすぎます berarti terlalu banyak turun hujan, padahal hujan belum turun dan baru tampak akan turun."
+        "reason": "降りすぎました berarti terlalu banyak turun hujan, padahal hujan belum turun dan baru tampak akan turun."
       },
       {
         "choiceIndex": 2,
-        "reason": "降りやすいです berarti cenderung mudah turun hujan untuk keadaan umum, bukan dugaan dari langit yang terlihat gelap saat itu."
+        "reason": "降りやすかったです berarti cenderung mudah turun hujan untuk keadaan umum, bukan dugaan dari langit yang terlihat gelap saat itu."
       },
       {
         "choiceIndex": 3,
-        "reason": "降りにくいです berarti sulit turun hujan, kebalik dari dugaan yang muncul saat langit menjadi gelap."
+        "reason": "降りにくかったです berarti sulit turun hujan, kebalik dari dugaan yang muncul saat langit menjadi gelap."
       }
     ],
-    "evidence": "空が暗くなって menjadi tanda visual bahwa hujan tampak akan turun. Bentuk 降りそうです menyampaikan dugaan dari keadaan yang sedang terlihat.",
+    "evidence": "空が暗くなって menjadi tanda visual bahwa hujan tampak akan turun. Bentuk 降りそうでした menyampaikan dugaan dari keadaan yang sedang terlihat.",
     "tags": [
       "tata-bahasa-dalam-teks",
       "sou-dugaan",
@@ -471,7 +471,7 @@
     "id": "n4-stim-006",
     "exam": "n4",
     "title": "秋の教室",
-    "text": "みどり{市民|しみん}センター　秋の教室\n申し込みは九月十日までに受付かサイトでしてください。料金と{材料費|ざいりょうひ}は申し込みの日に{払|はら}います。五人{以下|いか}なら中止し、お金を全部返します。\nＡ　布に色を{付|つ}ける｜九月二十五日と十月二日の土曜日｜十時から十二時まで｜二回で千八百円｜{材料費|ざいりょうひ}五百円｜初めての人も参加でき、色を{付|つ}けた布を持って帰れます。\nＢ　{親子|おやこ}でパン作り｜九月二十六日の日曜日｜九時半から十一時半まで｜大人一人と子供一人で二千円｜{材料費|ざいりょうひ}八百円｜子供と参加して、パンはそこで食べます。\nＣ　木の{箸作|はしづく}り｜十月二日の土曜日｜十四時から十六時まで｜千五百円｜{材料費|ざいりょうひ}七百円｜初めての人も参加でき、作った{箸|はし}を持って帰れます。\nＤ　布バッグ作り｜九月二十九日の水曜日｜十九時から二十時半まで｜千二百円｜{材料費|ざいりょうひ}四百円｜布で物を作ったことがある人の教室です。\n教室の日の三日前までは、中止の連絡ができます。料金は返しますが、材料費は返せません。その{後|ご}はお金を返せません。申し込んだ人以外は参加できず、家族や友達に代わってもらうこともできません。",
+    "text": "みどり{市民|しみん}センター　秋の教室\n申し込みは九月十日までに受付かサイトでしてください。料金と{材料費|ざいりょうひ}は申し込みの日に{払|はら}います。五人{以下|いか}なら中止し、お金を全部返します。\nＡ　布に色を{付|つ}ける｜九月二十五日と十月二日の土曜日｜十時から十二時まで｜二回で千八百円｜{材料費|ざいりょうひ}五百円｜初めての人も参加でき、色を{付|つ}けた布を持って帰れます。\nＢ　{親子|おやこ}でパン作り｜九月二十六日の日曜日｜九時半から十一時半まで｜大人一人と子供一人で二千円｜{材料費|ざいりょうひ}八百円｜子供と参加して、パンはそこで食べます。\nＣ　木の{箸作|はしづく}り｜十月二日の土曜日｜十四時から十六時まで｜千五百円｜{材料費|ざいりょうひ}七百円｜初めての人も参加でき、作った{箸|はし}を持って帰れます。\nＤ　布バッグ作り｜九月二十九日の水曜日｜十九時から二十時半まで｜千二百円｜{材料費|ざいりょうひ}四百円｜布で物を作ったことがある人の教室です。\n教室の日の三日前までは、キャンセルできます。料金は返しますが、材料費は返せません。その{後|ご}はお金を返せません。申し込んだ人以外は参加できず、家族や友達に代わってもらうこともできません。",
     "translation": "Kelas Musim Gugur Pusat Warga Midori. Pendaftaran dilakukan paling lambat 10 September melalui meja layanan atau situs. Biaya kelas dan biaya bahan dibayar pada hari pendaftaran. Kelas dengan lima peserta atau kurang dibatalkan dan seluruh uang dikembalikan. A, Mewarnai Kain, Sabtu 25 September dan 2 Oktober pukul 10.00 sampai 12.00, 1.800 yen untuk dua pertemuan, biaya bahan 500 yen. Pemula boleh ikut dan kain yang sudah diwarnai dapat dibawa pulang. B, Membuat Roti Bersama Anak, Minggu 26 September pukul 09.30 sampai 11.30, 2.000 yen untuk satu dewasa dan satu anak, biaya bahan 800 yen. Ikutlah bersama anak. Rotinya dimakan di tempat. C, Membuat Sumpit Kayu, Sabtu 2 Oktober pukul 14.00 sampai 16.00, biaya 1.500 yen dan bahan 700 yen. Pemula boleh ikut dan sumpit buatannya dapat dibawa pulang. D, Membuat Tas Kain, Rabu 29 September pukul 19.00 sampai 20.30, biaya 1.200 yen dan bahan 400 yen. Kelas ini untuk orang yang pernah membuat sesuatu dari kain. Pembatalan dapat disampaikan paling lambat tiga hari sebelum hari kelas. Biaya kelas dikembalikan, tetapi biaya bahan tidak. Setelah batas itu tidak ada pengembalian uang. Hanya orang yang mendaftar yang boleh ikut dan keikutsertaan tidak dapat digantikan oleh keluarga atau teman.",
     "version": 2,
     "status": "ai_checked",

@@ -87,8 +87,8 @@
       },
       {
         "speaker": "misaki",
-        "reading": "いいですね。れんらくがこなかったら、しんぱいしますね。",
-        "script": "いいですね。{連絡|れんらく}が{来|こ}なかったら、{心配|しんぱい}しますね。",
+        "reading": "いいですね。でも、れんらくがないとしんぱいですから、ときどきれんらくしてくださいね。",
+        "script": "いいですね。でも、{連絡|れんらく}がないと{心配|しんぱい}ですから、{時々|ときどき}{連絡|れんらく}してくださいね。",
         "audioSrc": "/media/n3/n3-ligi-201.mp3"
       },
       {
@@ -157,8 +157,8 @@
       },
       {
         "speaker": "misaki",
-        "reading": "らいげつからだいがくのじゅぎょうがいそがしくなるから、いまでもしゅうみっかはたいへんなんだよ。",
-        "script": "{来月|らいげつ}から{大学|だいがく}の{授業|じゅぎょう}が{忙|いそが}しくなるから、{今|いま}でも{週三日|しゅうみっか}は{大変|たいへん}なんだよ。",
+        "reading": "らいげつからだいがくのじゅぎょうがいそがしくなるし、いまでもしゅうみっかはたいへんなんだよ。",
+        "script": "{来月|らいげつ}から{大学|だいがく}の{授業|じゅぎょう}が{忙|いそが}しくなるし、{今|いま}でも{週三日|しゅうみっか}は{大変|たいへん}なんだよ。",
         "audioSrc": "/media/n3/n3-ligi-202.mp3"
       },
       {
@@ -363,7 +363,7 @@
     ],
     "answerIndex": 1,
     "translation": "Apa hal yang paling ingin disampaikan laki-laki?",
-    "explanation": "Pembicara ingin menyampaikan bahwa ada halte bus baru dekat rumah, busnya berhenti di depan gerbang tiket stasiun, dan dengan tiket langganan jadi lebih murah. Intinya perjalanan ke stasiun jadi lebih praktis.",
+    "explanation": "Pembicara ingin menyampaikan bahwa ada halte bus baru dekat rumah, busnya berhenti di depan gerbang tiket stasiun, dan dengan tiket langganan biayanya tidak besar. Intinya perjalanan ke stasiun jadi lebih praktis.",
     "whyWrong": [
       {
         "choiceIndex": 0,
@@ -415,8 +415,8 @@
       },
       {
         "speaker": "ren",
-        "reading": "えきのかいさつのまえでおりられるんだ。それに、ていきけんがつかえるから、まえよりやすくなったよ。",
-        "script": "{駅|えき}の{改札|かいさつ}の{前|まえ}で{降|お}りられるんだ。それに、{定期券|ていきけん}が{使|つか}えるから、{前|まえ}より{安|やす}くなったよ。",
+        "reading": "えきのかいさつのまえでおりられるんだ。それに、ていきけんもつかえるから、おかねもあまりかからないよ。",
+        "script": "{駅|えき}の{改札|かいさつ}の{前|まえ}で{降|お}りられるんだ。それに、{定期券|ていきけん}も{使|つか}えるから、お{金|かね}もあまりかからないよ。",
         "audioSrc": "/media/n3/n3-ligi-205.mp3"
       },
       {
@@ -708,7 +708,7 @@
     ],
     "answerIndex": 2,
     "translation": "Manakah balasan yang tepat?",
-    "explanation": "Tetangga mengeluh musik semalam atidak keras karena dia sedang belajar dan minta lebih hati-hati. Balasan yang meminta maaf dan berjanji lebih hati-hati adalah respons yang tepat.",
+    "explanation": "Tetangga mengeluh musik semalam agak keras karena dia sedang belajar dan minta lebih hati-hati. Balasan yang meminta maaf dan berjanji lebih hati-hati adalah respons yang tepat.",
     "whyWrong": [
       {
         "choiceIndex": 0,
@@ -810,7 +810,7 @@
     ],
     "answerIndex": 2,
     "translation": "Manakah balasan yang tepat untuk ucapan wanita itu?",
-    "explanation": "Wanita itu meminta ukuran sepatu satu nomor lebih kecil karena sepatu yang dicobanya atidak kebesaran. Balasan yang tepat adalah yang menawarkan ukuran lebih kecil.",
+    "explanation": "Wanita itu meminta ukuran sepatu satu nomor lebih kecil karena sepatu yang dicobanya agak kebesaran. Balasan yang tepat adalah yang menawarkan ukuran lebih kecil.",
     "whyWrong": [
       {
         "choiceIndex": 0,
@@ -1657,8 +1657,8 @@
       },
       {
         "speaker": "sato",
-        "reading": "かくにんしますね。このほんはいま、へんきゃくされていなくて、よやくがさんにんまっています。でも、へいかしょこにありますよ。",
-        "script": "{確認|かくにん}しますね。この{本|ほん}は{今|いま}、{返却|へんきゃく}されていなくて、{予約|よやく}が{三人|さんにん}{待|ま}っています。でも、{閉架書庫|へいかしょこ}にありますよ。",
+        "reading": "かくにんしますね。このほんはいま、へんきゃくされていなくて、よやくのひとがさんにんまっています。でも、へいかしょこにありますよ。",
+        "script": "{確認|かくにん}しますね。この{本|ほん}は{今|いま}、{返却|へんきゃく}されていなくて、{予約|よやく}の{人|ひと}が{三人|さんにん}{待|ま}っています。でも、{閉架書庫|へいかしょこ}にありますよ。",
         "audioSrc": "/media/n3/n3-lisp-204.mp3"
       },
       {
@@ -1781,8 +1781,8 @@
       },
       {
         "speaker": "sato",
-        "reading": "いえ、でんわでいいそうです。ごじをすぎるとでられないといっていましたから、はやめにねがいします。",
-        "script": "いえ、{電話|でんわ}でいいそうです。{五時|ごじ}を{過|す}ぎると{出|で}られないと{言|い}っていましたから、{早|はや}めに{お願|ねが}いします。",
+        "reading": "いえ、でんわでいいそうです。ごじをすぎるとでられないといっていましたから、はやめにおねがいします。",
+        "script": "いえ、{電話|でんわ}でいいそうです。{五時|ごじ}を{過|す}ぎると{出|で}られないと{言|い}っていましたから、{早|はや}めにお{願|ねが}いします。",
         "audioSrc": "/media/n3/n3-lisp-205.mp3"
       },
       {
@@ -2417,11 +2417,11 @@
     ],
     "answerIndex": 3,
     "translation": "Apa yang pertama-tama akan dilakukan perempuan itu setelah ini?",
-    "explanation": "Percakapan menunjukkan kantor stasiun sudah tutup dan kereta yang ditinggali sudah berangkat. Laki-laki lalu meminta perempuan melapor ke polisi, jadi langkah pertamanya adalah pergi ke kotak polisi.",
+    "explanation": "Percakapan menunjukkan kantor stasiun sudah tutup dan kereta tempat tasnya tertinggal sudah berangkat. Laki-laki lalu meminta perempuan melapor ke polisi, jadi langkah pertamanya adalah pergi ke kotak polisi.",
     "whyWrong": [
       {
         "choiceIndex": 0,
-        "reason": "駅の事務所で書類を書きます berarti menulis formulir di kantor stasiun, tetapi kantor stasiun hari ini sudah tutup dan formulir baru diurus setelah barang ditemukan."
+        "reason": "駅の事務所で書類を書きます berarti menulis formulir di kantor stasiun, tetapi kantor stasiun hari ini sudah tutup dan laki-laki tidak menyebut formulir apa pun."
       },
       {
         "choiceIndex": 1,
@@ -2429,7 +2429,7 @@
       },
       {
         "choiceIndex": 2,
-        "reason": "電車の中でかばんを探します berarti mencari tas di dalam kereta, padahal kereta yang ditinggali sudah berangkat."
+        "reason": "電車の中でかばんを探します berarti mencari tas di dalam kereta, padahal kereta tempat tasnya tertinggal sudah berangkat."
       }
     ],
     "evidence": "Kalimat penutup すぐ交番に行きます menunjukkan langkah pertama perempuan setelah percakapan.",

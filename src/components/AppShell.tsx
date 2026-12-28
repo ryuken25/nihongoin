@@ -74,15 +74,15 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Link href="/belajar" onClick={(event) => guardLinkClick(event, "/belajar")} className="inline-flex min-h-11 items-center lg:self-start font-display text-xl font-extrabold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action lg:text-2xl">{brand.name}</Link>
           </div>
         </header>
-        <nav aria-label="Navigasi utama" className="sticky bottom-0 z-20 order-last border-t-2 border-line bg-surface pb-[env(safe-area-inset-bottom)] lg:static lg:order-none lg:mt-6 lg:border-t-0 lg:px-4 lg:pb-6">
+        <nav aria-label="Navigasi utama" className="main-nav sticky bottom-0 z-20 order-last border-t-2 border-line bg-surface pb-[env(safe-area-inset-bottom)] lg:static lg:order-none lg:mt-6 lg:border-t-0 lg:px-4 lg:pb-6">
           <div className="relative mx-auto grid w-full max-w-3xl grid-cols-4 lg:grid-cols-1 lg:gap-2">
             <span aria-hidden className="absolute bottom-8 left-[1.875rem] top-8 hidden w-2 bg-action lg:block" />
             {tabs.map((tab) => {
               const active = pathname === tab.href || pathname.startsWith(`${tab.href}/`);
               const Icon = tab.icon;
               return (
-                <Link key={tab.href} href={tab.href} onClick={(event) => guardLinkClick(event, tab.href)} aria-current={active ? "page" : undefined} className={cn("flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 px-1 py-2 text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-action lg:flex-row lg:justify-start lg:gap-4 lg:rounded-lg lg:px-3 lg:text-lg lg:hover:bg-soft", active ? "font-bold text-action lg:bg-soft" : "text-ink/70 lg:text-ink")}>
-                  <span aria-hidden className={cn("relative flex h-8 w-14 items-center justify-center rounded-full lg:h-11 lg:w-11 lg:border-4 lg:border-action", active ? "bg-action text-action-contrast" : "lg:bg-surface lg:text-action")}><Icon size={21} /></span><span className="break-words">{tab.label}</span>
+                <Link key={tab.href} href={tab.href} onClick={(event) => guardLinkClick(event, tab.href)} aria-current={active ? "page" : undefined} className={cn("flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 px-1 py-2 text-xs pendek:max-lg:min-h-11 pendek:max-lg:flex-row pendek:max-lg:gap-2 pendek:max-lg:py-1 pendek:max-lg:text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-action lg:flex-row lg:justify-start lg:gap-4 lg:rounded-lg lg:px-3 lg:text-lg lg:hover:bg-soft", active ? "font-bold text-action lg:bg-soft" : "text-ink/70 lg:text-ink")}>
+                  <span aria-hidden className={cn("relative flex h-8 w-14 pendek:max-lg:w-10 items-center justify-center rounded-full lg:h-11 lg:w-11 lg:border-4 lg:border-action", active ? "bg-action text-action-contrast" : "lg:bg-surface lg:text-action")}><Icon size={21} /></span><span className="break-words">{tab.label}</span>
                 </Link>
               );
             })}

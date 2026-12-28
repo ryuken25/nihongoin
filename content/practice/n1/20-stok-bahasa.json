@@ -281,7 +281,7 @@
     "timedSection": "language_reading",
     "scoringSection": "language",
     "order": 106,
-    "prompt": "まだ入社したばかりの新人＿＿＿、至らぬ点があればどうか寛大にお許しください。",
+    "prompt": "まだ入社したばかりの新人の＿＿＿、至らぬ点があればどうか寛大にお許しください。",
     "choices": [
       {
         "text": "せんばかりに"
@@ -302,7 +302,7 @@
     "whyWrong": [
       {
         "choiceIndex": 0,
-        "reason": "せんばかりに berarti seolah-olah akan dan harus menempel pada bentuk masu kata kerja, bukan pada 新人. Pola ini juga tidak menyatakan alasan."
+        "reason": "せんばかりに berarti seolah-olah akan dan merupakan bentuk dari kata kerja する, bukan pada 新人. Pola ini juga tidak menyatakan alasan."
       },
       {
         "choiceIndex": 1,
@@ -455,15 +455,15 @@
         "text": "こととて"
       },
       {
-        "text": "せんばかりに"
+        "text": "さんばかりに"
       },
       {
         "text": "ごとく"
       }
     ],
     "answerIndex": 2,
-    "translation": "Dia menahan bibirnya dan diam, seolah-olah akan menangis kapan saja.",
-    "explanation": "せんばかりに menempel pada bentuk masu kata kerja dan berarti seolah-olah akan atau hampir. 泣き出さんばかりに berarti seolah-olah akan mulai menangis.",
+    "translation": "Dia menggigit bibirnya dan diam, seolah-olah akan menangis kapan saja.",
+    "explanation": "んばかりに menempel pada bentuk ない kata kerja tanpa ない (泣き出さない menjadi 泣き出さんばかりに) dan berarti seolah-olah akan atau hampir. 泣き出さんばかりに berarti seolah-olah akan mulai menangis.",
     "whyWrong": [
       {
         "choiceIndex": 0,
@@ -721,7 +721,7 @@
     "timedSection": "language_reading",
     "scoringSection": "language",
     "order": 114,
-    "prompt": "子どもが生まれて＿＿＿、夫は以前にもまして家庭を大切にするようになった。",
+    "prompt": "子どもが生まれ＿＿＿、夫は以前にもまして家庭を大切にするようになった。",
     "choices": [
       {
         "text": "てからというもの"
@@ -2316,7 +2316,7 @@
     "timedSection": "language_reading",
     "scoringSection": "language",
     "order": 143,
-    "prompt": "彼女は長年、地域の教育に＿＿＿てきた。",
+    "prompt": "彼女は長年、地域の教育に＿＿＿きた。",
     "choices": [
       {
         "text": "関して"
@@ -2921,7 +2921,7 @@
     "timedSection": "language_reading",
     "scoringSection": "language",
     "order": 154,
-    "prompt": "この大学の卒業生は地元の中小企業に進む人がほとんどで、大企業に就職する人はごく少ない。そのため、地元企業から＿＿＿採用されている。",
+    "prompt": "この大学の卒業生は地元の中小企業に進む人がほとんどで、大企業に就職する人はごく少ない。そのため、＿＿＿地元企業に採用されている。",
     "choices": [
       {
         "text": "せっかく"

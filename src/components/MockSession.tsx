@@ -7,7 +7,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { AnswerChoice } from "@/components/AnswerChoice";
 import { Button } from "@/components/Button";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { Furigana } from "@/components/Furigana";
+import { Lulu } from "@/components/Lulu";
 import { MockAudio } from "@/components/MockAudio";
 import { MockResultView } from "@/components/MockResultView";
 import { QuestionPrompt } from "@/components/QuestionPrompt";
@@ -27,12 +29,17 @@ function formatClock(milliseconds: number): string {
 
 export function MockSession({ simulationAvailable, availableExams }: { simulationAvailable: boolean; availableExams: Record<ExamId, boolean> }) {
   const router = useRouter();
-  const { state, updateGuest } = useGuest();
+  const { state, loading: guestLoading, updateGuest } = useGuest();
   const [view, setView] = useState<PublicMockSession | null>(null);
   const [loading, setLoading] = useState(simulationAvailable);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Simulasi yang mungkin sedang berjalan belum bisa dipastikan, jadi jangan tawarkan mulai baru.
+  const [loadFailed, setLoadFailed] = useState(false);
   const [confirmSubmit, setConfirmSubmit] = useState(false);
+  const [confirmFinish, setConfirmFinish] = useState(false);
+  const actionCount = useRef(0);
+  const expiryDelay = useRef(1_000);
   const [clientNow, setClientNow] = useState(() => Date.now());
   const [clockOffset, setClockOffset] = useState(0);
   const expiryRequest = useRef<string | null>(null);
@@ -46,25 +53,40 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
     return setLeaveGuard(setLeaveHref);
   }, [running]);
 
+  // Di HP, menu bawah diganti tombol pindah soal selama simulasi berjalan.
+  useEffect(() => {
+    if (!running) return;
+    document.documentElement.dataset.simulasi = "berjalan";
+    return () => { delete document.documentElement.dataset.simulasi; };
+  }, [running]);
+
   const applyView = useCallback((next: PublicMockSession) => {
     setView(next);
     setClockOffset(next.serverNow - Date.now());
   }, []);
 
   const refresh = useCallback(async (quiet = false) => {
+    const startedAfter = actionCount.current;
     try {
       const response = await fetch("/api/mock/session", { cache: "no-store", credentials: "same-origin" });
+      // Jawaban yang baru dikirim lebih baru dari bacaan ini.
+      if (startedAfter !== actionCount.current) return;
       if (response.status === 204 || response.status === 404) {
         setView(null);
         setError(null);
+        setLoadFailed(false);
         return;
       }
       const body: unknown = await response.json();
       if (!response.ok) throw new Error("Simulasi belum bisa dibuka. Coba lagi.");
+      if (startedAfter !== actionCount.current) return;
       const next = body as PublicMockSession;
       applyView(next);
       setError(null);
+      setLoadFailed(false);
+      expiryDelay.current = 1_000;
     } catch (cause) {
+      setLoadFailed(true);
       if (cause instanceof TypeError) {
         setError(quiet ? "Koneksi putus. Jawaban yang sudah tersimpan tetap aman." : "Koneksi putus. Coba lagi.");
       } else {
@@ -102,9 +124,9 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
   // Simulasi yang sedang berjalan menentukan ujian yang tampil di menu.
   const runningExam = running ? view.exam : null;
   useEffect(() => {
-    if (!runningExam || runningExam === state.onboarding.exam) return;
+    if (guestLoading || !runningExam || runningExam === state.onboarding.exam) return;
     updateGuest((current) => ({ ...current, onboarding: { ...current.onboarding, exam: runningExam } }));
-  }, [runningExam, state.onboarding.exam, updateGuest]);
+  }, [guestLoading, runningExam, state.onboarding.exam, updateGuest]);
 
   const deadline = view?.deadlineAt ?? null;
   const historyId = view ? mockHistoryId(view.exam, view.startedAt) : "";
@@ -114,13 +136,16 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
     if (expiryRequest.current === key) return;
     expiryRequest.current = key;
     void refresh(true).finally(() => {
-      if (expiryRequest.current === key) expiryRequest.current = null;
+      window.setTimeout(() => {
+        if (expiryRequest.current === key) expiryRequest.current = null;
+      }, expiryDelay.current);
+      expiryDelay.current = Math.min(expiryDelay.current * 2, 30_000);
     });
   }, [deadline, historyId, now, refresh, view]);
 
   const result = view?.result;
   useEffect(() => {
-    if (!view || !result || state.mockHistory.some((entry) => entry.id === historyId)) return;
+    if (guestLoading || !view || !result || state.mockHistory.some((entry) => entry.id === historyId)) return;
     updateGuest((current) => current.mockHistory.some((entry) => entry.id === historyId) ? current : {
       ...current,
       mockHistory: [...current.mockHistory, {
@@ -134,7 +159,7 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
         sectionPercentages: result.scoringSections.map(({ id, label, percentage }) => ({ id, label, percentage })),
       }],
     });
-  }, [historyId, result, state.mockHistory, updateGuest, view]);
+  }, [guestLoading, historyId, result, state.mockHistory, updateGuest, view]);
 
   async function start() {
     setBusy(true);
@@ -151,8 +176,10 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
         const message = typeof body === "object" && body !== null && "message" in body && typeof body.message === "string" ? body.message : "Simulasi belum bisa dimulai.";
         throw new Error(message);
       }
+      actionCount.current += 1;
       const next = body as PublicMockSession;
       applyView(next);
+      window.scrollTo(0, 0);
     } catch (cause) {
       setError(cause instanceof TypeError ? "Simulasi belum bisa dimulai. Cek internetmu, lalu coba lagi." : cause instanceof SyntaxError ? "Simulasi belum bisa dimulai. Coba lagi." : cause instanceof Error ? cause.message : "Simulasi belum bisa dimulai.");
     } finally {
@@ -162,6 +189,7 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
 
   async function act(action: MockAction): Promise<boolean> {
     if (busy) return false;
+    actionCount.current += 1;
     setBusy(true);
     setError(null);
     try {
@@ -193,8 +221,22 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
   if (!simulationAvailable) {
     return <div className="rounded-lg border-2 border-line bg-surface p-4"><h1 className="font-display text-2xl font-bold">Simulasi belum tersedia</h1><p className="mt-2 text-sm text-ink/70">Simulasi belum bisa dipakai saat ini. Kamu tetap bisa belajar lewat latihan lain.</p><Button className="mt-4" onClick={() => router.push("/ujian")}>Kembali ke Ujian</Button></div>;
   }
-  if (loading) return <p className="py-10 text-ink/70">Memuat simulasi…</p>;
-  if (view?.result) return <MockResultView result={view.result} furigana={state.settings.furigana} onDone={() => router.push("/ujian")} />;
+  if (loading) return <p role="status" className="py-10 text-ink/70">Memuat simulasi…</p>;
+  if (view?.result) return <MockResultView exam={view.exam} result={view.result} furigana={state.settings.furigana} onDone={() => router.push("/ujian")} />;
+
+  if (!view && loadFailed) {
+    return (
+      <div className="flex max-w-2xl flex-col items-start gap-4">
+        <Lulu scene="offline" className="h-36 w-36" />
+        <h1 className="font-display text-3xl font-bold">Simulasi belum bisa dibuka</h1>
+        <p role="alert" className="text-ink/75">Cek internetmu, lalu coba lagi. Kalau simulasimu sedang berjalan, jawabannya aman tapi waktunya tetap jalan.</p>
+        <div className="flex flex-wrap gap-3">
+          <Button size="lg" onClick={() => { setLoading(true); void refresh(true); }}>Coba lagi</Button>
+          <Button size="lg" variant="secondary" onClick={() => router.push("/ujian")}>Kembali ke Ujian</Button>
+        </div>
+      </div>
+    );
+  }
 
   if (!view) {
     const exam = state.onboarding.exam;
@@ -205,6 +247,7 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
         <p className="text-ink/75">Waktu tetap berjalan walaupun halaman ini ditutup atau dimuat ulang.</p>
         <ul className="list-disc pl-5 text-sm text-ink/75"><li>Jawaban tersimpan setiap kali kamu memilih.</li>{exam === "jft" ? <><li>Satu sisa waktu total dipakai untuk semua bagian. Waktu habis langsung mengumpulkan simulasi.</li><li>Kamu boleh kembali dan mengubah jawaban di dalam bagian, kecuali bagian mendengar. Pindah bagian tidak bisa balik dan audio maksimal 2 kali.</li></> : <><li>Waktu habis memindahkan blok atau mengumpulkan otomatis.</li><li>Kamu bebas berpindah soal di dalam blok aktif.</li></>}</ul>
         <p className="rounded-lg border-2 border-line bg-surface p-4 text-sm">Soal contoh untuk latihan, bukan soal resmi.</p>
+        {error ? <p role="alert" className="rounded-lg border-2 border-wrong bg-surface p-3 text-sm text-wrong">{error}</p> : null}
         {!contentAvailable ? <p role="status" className="font-medium">Masih disiapkan</p> : <Button size="lg" disabled={busy} onClick={() => void start()}>{busy ? "Menyiapkan simulasi…" : "Mulai simulasi"}</Button>}
         <Button variant="ghost" className="self-start" onClick={() => router.push("/ujian")}>Kembali ke Ujian</Button>
       </div>
@@ -225,17 +268,30 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
   const marked = view.markedQuestionIds.includes(question.id);
   const stimulus = question.stimulusId ? view.stimuli.find((item) => item.id === question.stimulusId) : undefined;
   const emptyCount = view.unansweredCount;
+  const sectionEmptyCount = sectionIndexes.filter((index) => {
+    const item = view.questions.find((entry) => entry.questionIndex === index);
+    return !item || view.answers[item.id] === undefined;
+  }).length;
+  const sectionWord = view.exam === "jft" ? "bagian" : "blok";
+  const finishSection = () => act({ type: "finishSection", sectionId: section.id }).then((success) => {
+    setConfirmFinish(false);
+    if (success) window.scrollTo(0, 0);
+    else void refresh(true);
+  });
+  const goTo = (questionIndex: number) => act({ type: "navigate", questionIndex }).then((success) => { if (success) window.scrollTo(0, 0); });
   const lastSection = view.activeSectionIndex === view.sections.length - 1;
   const isLinearListening = !section.canGoBackward && !section.canSkip;
 
   return (
     <div className="flex min-w-0 flex-col gap-5 pb-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div><h1 className="mt-1 font-display text-2xl font-bold">{section.label}</h1></div>
-        <div className="rounded-lg border-2 border-line bg-surface px-4 py-2 text-right"><p className="flex items-center gap-2 text-xs text-ink/65"><Clock3 aria-hidden size={16} /> {view.exam === "jft" ? "Sisa waktu total" : "Sisa waktu blok"}</p><p aria-label={view.exam === "jft" ? "Sisa waktu total" : "Sisa waktu blok"} role="timer" className="font-display text-2xl font-bold tabular-nums">{formatClock((deadline ?? now) - now)}</p></div>
+      <div className="sticky top-0 z-10 -mx-4 -mt-6 flex items-center justify-between gap-3 border-b-2 border-line bg-paper px-4 py-2 pt-[calc(0.5rem+env(safe-area-inset-top))] sm:mx-0 sm:px-0 lg:mt-0">
+        <div className="min-w-0">
+          <h1 className="font-display text-xl font-bold leading-tight sm:text-2xl">{section.label}</h1>
+          <p className="text-sm text-ink/70">Soal {position + 1} dari {section.questionCount}, {sectionWord} {view.activeSectionIndex + 1} dari {view.sections.length}</p>
+        </div>
+        <div className="shrink-0 text-right"><p className="flex items-center justify-end gap-1.5 text-xs text-ink/70"><Clock3 aria-hidden size={14} /> {view.exam === "jft" ? "Sisa waktu total" : "Sisa waktu blok"}</p><p aria-label={view.exam === "jft" ? "Sisa waktu total" : "Sisa waktu blok"} role="timer" className={`font-display text-2xl font-bold tabular-nums ${(deadline ?? now) - now < 60_000 ? "text-wrong" : ""}`}>{formatClock((deadline ?? now) - now)}</p></div>
       </div>
       {error ? <p role="alert" className="rounded-lg border-2 border-wrong bg-surface p-3 text-sm text-wrong">{error}</p> : null}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-ink/70"><span>{view.exam === "jft" ? "Bagian" : "Blok"} {view.activeSectionIndex + 1} dari {view.sections.length}</span><span>Soal {position + 1} dari {section.questionCount}</span><span aria-live="polite">{busy ? "Menyimpan jawaban…" : "Jawaban tersimpan"}</span></div>
       <nav aria-label={view.exam === "jft" ? "Soal dalam bagian" : "Soal dalam blok"} className="flex flex-wrap gap-2">{sectionIndexes.map((index) => {
         const item = view.questions.find((entry) => entry.questionIndex === index);
         const nextLinear = isLinearListening && index === view.currentQuestionIndex + 1;
@@ -257,15 +313,26 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
       </section>
       <div data-answer-choices className="flex flex-col gap-3" role="group" aria-label="Pilihan jawaban simulasi">{question.choices.map((choice, index) => <AnswerChoice key={index} marker={String(index + 1)} selected={selected === index} disabled={busy} onSelect={() => void act({ type: "answer", questionId: question.id, choiceIndex: index })}>{choice.imageSrc ? <Image src={choice.imageSrc} alt={stripFurigana(choice.imageAlt ?? "")} width={140} height={105} unoptimized /> : <Furigana text={choice.text ?? ""} enabled={state.settings.furigana} />}</AnswerChoice>)}</div>
       {section.canMark ? <Button variant="ghost" className="self-start px-2" disabled={busy} aria-pressed={marked} onClick={() => void act({ type: "mark", questionId: question.id, marked: !marked })}>{marked ? <BookmarkCheck aria-hidden size={19} /> : <Bookmark aria-hidden size={19} />}{marked ? "Ditandai untuk dilihat lagi" : "Tandai untuk dilihat lagi"}</Button> : null}
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-        <Button variant="secondary" disabled={busy || position <= 0 || !section.canGoBackward} onClick={() => void act({ type: "navigate", questionIndex: sectionIndexes[position - 1] ?? view.currentQuestionIndex })}><ArrowLeft aria-hidden size={18} /> Sebelumnya</Button>
-        {position < sectionIndexes.length - 1 ? <Button data-enter-action disabled={busy} onClick={() => void act({ type: "navigate", questionIndex: sectionIndexes[position + 1] ?? view.currentQuestionIndex })}>Berikutnya <ArrowRight aria-hidden size={18} /></Button> : <Button disabled={busy} onClick={() => lastSection ? setConfirmSubmit(true) : void act({ type: "finishSection" })}>{lastSection ? "Kumpulkan simulasi" : view.exam === "jft" ? "Selesaikan bagian" : "Selesaikan blok"}<Flag aria-hidden size={18} /></Button>}
-      </div>
-      {lastSection ? <Button variant="ghost" className="self-end" disabled={busy} onClick={() => setConfirmSubmit(true)}>Kumpulkan sekarang</Button> : null}
       </div>
       </div>
-      {leaveHref ? <div className="fixed inset-0 z-50 flex items-end justify-center bg-overlay p-4 sm:items-center"><section role="alertdialog" aria-modal="true" onKeyDown={(event) => { if (event.key === "Escape") setLeaveHref(null); }} aria-labelledby="konfirmasi-keluar" className="w-full max-w-md rounded-lg border-2 border-line bg-surface p-5"><h2 id="konfirmasi-keluar" className="font-display text-xl font-bold">Keluar dari simulasi?</h2><p className="mt-3 text-ink/75">Jawabanmu sudah tersimpan, tapi waktu tetap berjalan. Untuk lanjut lagi, buka tab Ujian lalu pilih Mulai simulasi mini.</p><div className="mt-5 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end"><Button variant="secondary" onClick={() => router.push(leaveHref)}>Ya, keluar</Button><Button autoFocus onClick={() => setLeaveHref(null)}>Lanjut mengerjakan</Button></div></section></div> : null}
-      {confirmSubmit ? <div className="fixed inset-0 z-50 flex items-end justify-center bg-overlay p-4 sm:items-center"><section role="alertdialog" aria-modal="true" aria-labelledby="konfirmasi-kumpul" className="w-full max-w-md rounded-lg border-2 border-line bg-surface p-5"><h2 id="konfirmasi-kumpul" className="font-display text-xl font-bold">Kumpulkan simulasi?</h2><p className="mt-3 text-ink/75">Masih ada <strong>{emptyCount} soal kosong</strong>. Jawaban tidak bisa diubah setelah dikumpulkan.</p><div className="mt-5 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end"><Button variant="secondary" disabled={busy} onClick={() => setConfirmSubmit(false)}>Batal</Button><Button disabled={busy} onClick={() => void act({ type: "submit", confirm: true }).then((success) => { if (success) setConfirmSubmit(false); })}>Ya, kumpulkan</Button></div></section></div> : null}
+      <div className={`sticky bottom-0 z-10 -mx-4 border-t-2 border-line bg-paper px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 sm:mx-0 sm:px-0 lg:static ${stimulus ? "xl:ml-[calc(50%+1rem)]" : "lg:max-w-3xl"}`}>
+        <p aria-live="polite" className="mb-2 min-h-5 text-sm text-ink/70">{busy ? "Menyimpan jawaban…" : selected !== null ? "Jawaban tersimpan" : ""}</p>
+        <div className="flex items-center justify-between gap-3">
+          {section.canGoBackward ? <Button variant="secondary" className="shrink-0" disabled={busy || position <= 0} onClick={() => void goTo(sectionIndexes[position - 1] ?? view.currentQuestionIndex)}><ArrowLeft aria-hidden size={18} /><span className="max-[22rem]:sr-only">Sebelumnya</span></Button> : <span />}
+          {position < sectionIndexes.length - 1 ? <Button data-enter-action disabled={busy} onClick={() => void goTo(sectionIndexes[position + 1] ?? view.currentQuestionIndex)}>Berikutnya <ArrowRight aria-hidden size={18} /></Button> : <Button disabled={busy} onClick={() => lastSection ? setConfirmSubmit(true) : sectionEmptyCount > 0 ? setConfirmFinish(true) : void finishSection()}>{lastSection ? "Kumpulkan simulasi" : `Selesaikan ${sectionWord}`}<Flag aria-hidden size={18} /></Button>}
+        </div>
+        {lastSection && position < sectionIndexes.length - 1 ? <Button variant="ghost" className="mt-2 w-full lg:w-auto" disabled={busy} onClick={() => setConfirmSubmit(true)}>Kumpulkan sekarang</Button> : null}
+      </div>
+      {leaveHref ? <ConfirmDialog id="konfirmasi-keluar" title="Keluar dari simulasi?" onCancel={() => setLeaveHref(null)} actions={<><Button variant="secondary" onClick={() => router.push(leaveHref)}>Ya, keluar</Button><Button autoFocus onClick={() => setLeaveHref(null)}>Lanjut mengerjakan</Button></>}>
+        <p className="mt-3 text-ink/75">Jawabanmu sudah tersimpan, tapi waktu tetap berjalan. Untuk lanjut lagi, buka tab Ujian lalu pilih Mulai simulasi mini.</p>
+      </ConfirmDialog> : null}
+      {confirmFinish ? <ConfirmDialog id="konfirmasi-selesai" title={`Selesaikan ${sectionWord} ini?`} onCancel={() => setConfirmFinish(false)} actions={<><Button variant="secondary" disabled={busy} onClick={() => void finishSection()}>Ya, lanjut</Button><Button autoFocus onClick={() => setConfirmFinish(false)}>Cek lagi</Button></>}>
+        <p className="mt-3 text-ink/75">Masih ada <strong>{sectionEmptyCount} soal kosong</strong>. Setelah lanjut, kamu tidak bisa kembali ke {sectionWord} ini.</p>
+      </ConfirmDialog> : null}
+      {confirmSubmit ? <ConfirmDialog id="konfirmasi-kumpul" title="Kumpulkan simulasi?" onCancel={() => setConfirmSubmit(false)} actions={<><Button autoFocus variant="secondary" disabled={busy} onClick={() => setConfirmSubmit(false)}>Batal</Button><Button disabled={busy} onClick={() => void act({ type: "submit", confirm: true }).then((success) => { if (success) { setConfirmSubmit(false); window.scrollTo(0, 0); } })}>Ya, kumpulkan</Button></>}>
+        <p className="mt-3 text-ink/75">{emptyCount > 0 ? <>Masih ada <strong>{emptyCount} soal kosong</strong>. </> : "Semua soal sudah dijawab. "}Jawaban tidak bisa diubah setelah dikumpulkan.</p>
+        {error ? <p role="alert" className="mt-3 text-sm text-wrong">{error}</p> : null}
+      </ConfirmDialog> : null}
     </div>
   );
 }

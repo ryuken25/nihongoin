@@ -30,7 +30,7 @@
       0
     ],
     "translation": "Pertama buka tutupnya, lalu bagian dalamnya dicuci dengan air.",
-    "explanation": "まず menandai langkah pertama, lalu とって menyambung ke それから yang menandai langkah berikutnya. Karena ふたを harus langsung dipasangkan dengan とって, potongan itu pas di bintang setelah まずふたを.",
+    "explanation": "まず menandai langkah pertama, lalu とって menyambung ke それから yang menandai langkah berikutnya. Karena まず membuka kalimat dan ふたを harus langsung diikuti とって, まずふたを pas di bintang pada posisi pertama.",
     "whyWrong": [
       {
         "choiceIndex": 0,

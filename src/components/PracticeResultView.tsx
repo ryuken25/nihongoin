@@ -23,12 +23,14 @@ export interface ResultAnswerRow {
   questionId: string;
   choiceIndex: number | null;
   correct: boolean;
+  /** Kalimat utuh untuk soal menyusun kata. */
+  sentence?: { selected: string; correct: string };
 }
 
 function Hanamaru({ className }: { className?: string }) {
   return (
-    <svg role="img" aria-label="Hanamaru" viewBox="0 0 120 120" className={cn("shrink-0 text-correct", className)} fill="none">
-      <g stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+    <svg role="img" aria-label="Hanamaru" viewBox="0 0 120 120" className={cn("shrink-0 text-hanamaru", className)} fill="none">
+      <g stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M61 55 C56 51 49 55 50 62 C51 70 62 73 68 67 C77 58 70 45 59 44 C45 43 37 55 40 68 C43 82 58 88 71 82 C80 78 84 68 81 59" />
         <path d="M59 17 C67 12 75 20 79 27 C87 24 98 27 99 37 C101 45 94 49 98 57 C105 64 106 74 98 80 C91 85 84 80 80 88 C77 98 68 103 59 98 C51 94 49 88 41 92 C31 97 23 90 24 80 C25 72 18 70 15 63 C11 53 18 45 27 43 C32 41 29 32 35 26 C42 18 50 23 59 17 Z" />
       </g>
@@ -99,8 +101,8 @@ export function PracticeResultView({
       row,
       question,
       index,
-      correctText: correctChoice?.text ?? correctChoice?.imageAlt ?? "",
-      selectedText: selectedChoice?.text ?? selectedChoice?.imageAlt ?? "",
+      correctText: row.sentence?.correct ?? correctChoice?.text ?? correctChoice?.imageAlt ?? "",
+      selectedText: row.sentence?.selected ?? selectedChoice?.text ?? selectedChoice?.imageAlt ?? "",
     }];
   });
   const cars = rows.map((row): CarOutcome =>
@@ -141,7 +143,6 @@ export function PracticeResultView({
         <div className="flex items-center gap-4 sm:gap-6">
           <div className="relative shrink-0">
             <Lulu scene={luluScene} className="h-32 w-32 shrink-0 sm:h-40 sm:w-40" />
-            {percentage >= 80 ? <Hanamaru className="absolute -bottom-1 -right-2 h-12 w-12 sm:h-16 sm:w-16" /> : null}
           </div>
           <div className="flex min-w-0 flex-1 flex-col">
             <p className="text-sm font-medium text-action">Latihan selesai</p>
@@ -150,6 +151,7 @@ export function PracticeResultView({
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
           <h1 ref={headingRef} tabIndex={-1} data-result-heading className="font-display text-2xl font-extrabold focus:outline-none sm:text-4xl">{result.correct} dari {result.total} benar</h1>
+          {percentage >= 80 ? <Hanamaru className="h-20 w-20 sm:h-24 sm:w-24" /> : null}
           <DateStamp exam={result.exam} dateKey={dateKey} seed={result.id} animate />
         </div>
         <div className="mt-3 min-w-0">
@@ -185,7 +187,7 @@ export function PracticeResultView({
                   <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">Pembahasan</summary>
                   <div data-result-explanation className="flex flex-col gap-3 pb-2 pt-1">
                     {result.retry?.questionIds.includes(item.question.id) ? (
-                      <p className="text-sm text-correct">Di coba lagi dan jadi benar.</p>
+                      <p className="text-sm text-correct">Sudah benar waktu dicoba lagi.</p>
                     ) : null}
                     <div>
                       <h3 className="font-display font-bold">Alasan</h3>

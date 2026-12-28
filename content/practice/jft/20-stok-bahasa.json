@@ -63,7 +63,7 @@
     "scoringSection": "scale",
     "groupId": "jft-stok-conversation-grammar",
     "order": 302,
-    "prompt": "Ａ「{日曜日|にちようび}の{市|し}の{祭|まつ}り、{何時|なんじ}からですか。」Ｂ「{市|し}のホームページに{書|か}いてありますよ。{今|いま}、{調|しら}べて＿＿＿か。」Ａ「はい、お{願|ねが}いします。」",
+    "prompt": "Ａ「{日曜日|にちようび}の{市|し}の{祭|まつ}り、{何時|なんじ}からですか。」Ｂ「{市|し}のホームページに{書|か}いてありますよ。{今|いま}、＿＿＿。」Ａ「はい、お{願|ねが}いします。」",
     "choices": [
       {
         "text": "{調|しら}べたことがあります"
@@ -343,7 +343,7 @@
     "scoringSection": "scale",
     "groupId": "jft-stok-conversation-grammar",
     "order": 307,
-    "prompt": "Ａ「{本|ほん}を{借|か}りたいんですが、{何|なに}が{必要|ひつよう}ですか。」Ｂ「{利用|りよう}カードは＿＿＿。まず{受付|うけつけ}で{作|つく}ってください。」",
+    "prompt": "Ａ「{本|ほん}を{借|か}りたいんですが、{何|なに}が{必要|ひつよう}ですか。」Ｂ「{利用|りよう}カードが＿＿＿。まず{受付|うけつけ}で{作|つく}ってください。」",
     "choices": [
       {
         "text": "{必要|ひつよう}です"
@@ -567,7 +567,7 @@
     "scoringSection": "scale",
     "groupId": "jft-stok-conversation-grammar",
     "order": 311,
-    "prompt": "Ａ「{明日|あした}は{台風|たいふう}が{来|く}るそうです。{明日|あした}の{仕事|しごと}はどうなりますか。」Ｂ「{安全|あんぜん}のために、{明日|あした}は{仕事|しごと}を＿＿＿。」",
+    "prompt": "Ａ「{明日|あした}は{台風|たいふう}が{来|く}るそうです。{明日|あした}の{仕事|しごと}はどうなりますか。」Ｂ「{会社|かいしゃ}からメールが{来|き}ました。{安全|あんぜん}のために、{明日|あした}は{仕事|しごと}を＿＿＿。」",
     "choices": [
       {
         "text": "{休|やす}んだことがあります"
@@ -583,8 +583,8 @@
       }
     ],
     "answerIndex": 3,
-    "translation": "Besok katanya topan datang. Bagaimana dengan kerjaan besok? Demi keselamatan, besok diputuskan libur kerja.",
-    "explanation": "Pertanyaan 会社はどうなりますか menanyakan keputusan kantor, bukan keputusan pembicara sendiri. Karena itu ことになりました yang pas untuk keputusan dari pihak lain.",
+    "translation": "Besok katanya topan datang. Bagaimana dengan kerjaan besok? Ada email dari kantor. Demi keselamatan, besok diputuskan libur kerja.",
+    "explanation": "会社からメールが来ました menunjukkan kantor yang memutuskan, bukan pembicara sendiri. Karena itu ことになりました yang pas untuk keputusan dari pihak lain.",
     "whyWrong": [
       {
         "choiceIndex": 0,
@@ -599,7 +599,7 @@
         "reason": "休まなくてもいいです berarti tidak perlu libur, jadi bertentangan dengan alasan keselamatan saat topan datang."
       }
     ],
-    "evidence": "台風が来るそうです dan 安全のために menunjukkan keputusan kantor untuk meliburkan kerja besok, jadi 休むことになりました tepat.",
+    "evidence": "会社からメールが来ました dan 安全のために menunjukkan keputusan kantor untuk meliburkan kerja besok, jadi 休むことになりました tepat.",
     "tags": [
       "cuaca",
       "bencana",
@@ -1071,7 +1071,7 @@
     "scoringSection": "scale",
     "groupId": "jft-stok-expression",
     "order": 320,
-    "prompt": "Di kantor, kamu menelepon rekan kerja tetapi tidak ada yang menjawab. Kamu ingin meninggalkan pesan untuknya. Apa yang kamu katakan?",
+    "prompt": "Kamu menelepon Tanaka di kantornya, tetapi dia sedang tidak ada dan orang lain yang mengangkat. Kamu ingin menitip pesan untuk Tanaka. Apa yang kamu katakan?",
     "choices": [
       {
         "text": "すみません、{田中|たなか}さんに{電話|でんわ}をかけました。"
@@ -1143,7 +1143,7 @@
       }
     ],
     "answerIndex": 0,
-    "translation": "Permisi, malam ini tolong lebih tenang sedikit.",
+    "translation": "Permisi, kalau malam tolong lebih tenang sedikit.",
     "explanation": "Kamu ingin meminta tetangga mengurangi suara berisik, jadi pakai 静かにしてください yang berarti tolong buat lebih tenang. Kalimat ini sopan untuk meminta tetangga tenang di malam hari.",
     "whyWrong": [
       {
@@ -1967,7 +1967,7 @@
     "scoringSection": "scale",
     "groupId": "jft-stok-expression",
     "order": 336,
-    "prompt": "Di jalan dekat rumahmu ada anak anjing yang duduk sendirian. Kamu bertanya kepada orang yang lewat apakah anjing itu miliknya. Apa yang kamu katakan?",
+    "prompt": "Di jalan dekat rumahmu ada anak anjing yang duduk sendirian. Kamu ingin tahu siapa pemiliknya, lalu bertanya kepada orang yang lewat. Apa yang kamu katakan?",
     "choices": [
       {
         "text": "すみません、この{犬|いぬ}はいくつですか。"
@@ -2660,7 +2660,7 @@
     "whyWrong": [
       {
         "choiceIndex": 0,
-        "reason": "Gempa bumi berarti 地震, guncangan tanah yang datang tiba tiba, jadi tidak cocok dengan kalimat ramalan cuaca besok sore."
+        "reason": "Gempa bumi berarti 地震, guncangan tanah yang datang tiba-tiba, jadi tidak cocok dengan kalimat ramalan cuaca besok sore."
       },
       {
         "choiceIndex": 1,
@@ -2780,7 +2780,7 @@
       },
       {
         "choiceIndex": 3,
-        "reason": "Toko kelontong berarti スーパー atau コンビニ, toko kebutuhan sehari hari, bukan tempat khusus untuk membeli obat."
+        "reason": "Toko kelontong berarti スーパー atau コンビニ, toko kebutuhan sehari-hari, bukan tempat khusus untuk membeli obat."
       }
     ],
     "evidence": "薬局で薬を買います berarti membeli obat di apotek, sering ada di dekat stasiun atau rumah sakit.",
@@ -3031,7 +3031,7 @@
     "scoringSection": "scale",
     "groupId": "jft-stok-kanji-reading",
     "order": 365,
-    "prompt": "{週末|しゅうまつ}に{友達|ともだち}と[[映画館]]で{新|あたら}しい{映画|えいが}を{見|み}ます。",
+    "prompt": "{週末|しゅうまつ}に{友達|ともだち}と[[映画館]]で{新|あたら}しいアニメを{見|み}ます。",
     "choices": [
       {
         "text": "えがかん"
@@ -3047,7 +3047,7 @@
       }
     ],
     "answerIndex": 3,
-    "translation": "Pada akhir pekan, saya menonton film baru di bioskop bersama teman.",
+    "translation": "Pada akhir pekan, saya menonton anime baru di bioskop bersama teman.",
     "explanation": "映画館 dibaca えいがかん. 映画 menjadi えいが dan 館 menjadi かん.",
     "whyWrong": [
       {
@@ -3507,7 +3507,7 @@
       },
       {
         "choiceIndex": 3,
-        "reason": "かんぎょう tidak punya arti umum sebagai bacaan 環境, bunyi ぎ yang voiced membuatnya salah."
+        "reason": "かんぎょう tidak punya arti umum sebagai bacaan 環境, karena 境 dibaca きょう, bukan ぎょう."
       }
     ],
     "evidence": "環境 dibaca かんきょう dan berarti lingkungan.",
@@ -3559,7 +3559,7 @@
       },
       {
         "choiceIndex": 2,
-        "reason": "じあい tidak punya arti umum dan bunyi awalnya voiced, jadi salah."
+        "reason": "じあい bukan bacaan 試合 karena 試 dibaca し, bukan じ."
       },
       {
         "choiceIndex": 3,
@@ -3590,7 +3590,7 @@
     "scoringSection": "scale",
     "groupId": "jft-stok-kanji-reading",
     "order": 375,
-    "prompt": "{日本|にほん}では、{電車|でんしゃ}に[[動物]]を{連|つ}れて{乗|の}ることができません。",
+    "prompt": "{日本|にほん}では、{電車|でんしゃ}に{大|おお}きい[[動物]]を{連|つ}れて{乗|の}ることができません。",
     "choices": [
       {
         "text": "どうぶち"
@@ -3606,7 +3606,7 @@
       }
     ],
     "answerIndex": 1,
-    "translation": "Di Jepang, tidak bisa membawa hewan naik kereta.",
+    "translation": "Di Jepang, tidak bisa membawa hewan besar naik kereta.",
     "explanation": "動物 dibaca どうぶつ. 動 memakai bunyi どう dan 物 memakai bunyi ぶつ.",
     "whyWrong": [
       {
@@ -3667,7 +3667,7 @@
     "whyWrong": [
       {
         "choiceIndex": 0,
-        "reason": "ぼうちょう tidak punya arti umum sebagai bacaan 包丁, bunyi awalnya voiced."
+        "reason": "ぼうちょう bukan bacaan 包丁 karena 包 dibaca ほう, bukan ぼう."
       },
       {
         "choiceIndex": 1,
@@ -3702,7 +3702,7 @@
     "scoringSection": "scale",
     "groupId": "jft-stok-kanji-reading",
     "order": 377,
-    "prompt": "{仕事|しごと}で[[電話]]をよく使います。{会社|かいしゃ}の{人|ひと}と{連絡|れんらく}するとき、とても{便利|べんり}です。",
+    "prompt": "{仕事|しごと}で[[電話]]をよく{使|つか}います。{会社|かいしゃ}の{人|ひと}と{連絡|れんらく}するとき、とても{便利|べんり}です。",
     "choices": [
       {
         "text": "でんは"
@@ -3814,7 +3814,7 @@
     "scoringSection": "scale",
     "groupId": "jft-stok-kanji-reading",
     "order": 379,
-    "prompt": "ゴミを分けて出して、[[環境]]を{大切|たいせつ}にしています。",
+    "prompt": "ゴミを{分|わ}けて{出|だ}して、[[環境]]を{大切|たいせつ}にしています。",
     "choices": [
       {
         "text": "かんきょ"
@@ -4430,7 +4430,7 @@
     "scoringSection": "scale",
     "groupId": "jft-stok-word-meaning",
     "order": 433,
-    "prompt": "{台風|たいふう}が{来|く}る{前|まえ}に、{市|し}の{人|ひと}が[[ひなん]]の{場所|ばしょ}を{教|おし}えてくれました。",
+    "prompt": "{台風|たいふう}が{来|く}る{前|まえ}に、{市|し}の{人|ひと}が[[ひなんの{場所|ばしょ}]]を{教|おし}えてくれました。",
     "choices": [
       {
         "text": "tempat wisata"
@@ -4619,7 +4619,7 @@
     "whyWrong": [
       {
         "choiceIndex": 0,
-        "reason": "Pengembalian berarti へんきん, yaitu mengembalikan barang atau uang, bukan memesan hotel."
+        "reason": "Pengembalian berarti へんきゃく untuk barang atau へんきん untuk uang, yaitu mengembalikan barang atau uang, bukan memesan hotel."
       },
       {
         "choiceIndex": 1,
@@ -4822,7 +4822,7 @@
     "scoringSection": "scale",
     "groupId": "jft-stok-word-meaning",
     "order": 440,
-    "prompt": "図書館で、{借|か}りた{本|ほん}を[[へんきゃく]]するとき、カウンターに{持|も}ってきます。",
+    "prompt": "{図書館|としょかん}で{借|か}りた{本|ほん}を[[へんきゃく]]するとき、カウンターに{持|も}っていきます。",
     "choices": [
       {
         "text": "peminjaman"
@@ -4854,7 +4854,7 @@
         "reason": "Perpanjangan berarti えんちょう, yaitu menambah waktu pinjam, bukan mengembalikan buku."
       }
     ],
-    "evidence": "カウンターに持ってきます dan 借りた本をへんきゃくする menunjukkan kegiatan mengembalikan buku di perpustakaan.",
+    "evidence": "カウンターに持っていきます dan 借りた本をへんきゃくする menunjukkan kegiatan mengembalikan buku di perpustakaan.",
     "tags": [
       "perpustakaan",
       "kosakata"
@@ -4877,7 +4877,7 @@
     "scoringSection": "scale",
     "groupId": "jft-stok-word-meaning",
     "order": 441,
-    "prompt": "市の{祭|まつ}りに{参加|さんか}したいので、{先|さき}に[[もうしこみ]]をします。",
+    "prompt": "{市|し}の{祭|まつ}りに{参加|さんか}したいので、{先|さき}に[[もうしこみ]]をします。",
     "choices": [
       {
         "text": "pendaftaran"
@@ -5434,7 +5434,7 @@
     "scoringSection": "scale",
     "groupId": "jft-stok-word-usage",
     "order": 451,
-    "prompt": "{料理|りょうり}が{来|く}るまで、{店員|てんいん}に{水|みず}を＿＿＿。",
+    "prompt": "{料理|りょうり}が{来|く}る{前|まえ}に、{店員|てんいん}に{水|みず}を＿＿＿。",
     "choices": [
       {
         "text": "{掃除|そうじ}しました"
@@ -5450,7 +5450,7 @@
       }
     ],
     "answerIndex": 3,
-    "translation": "Sampai pesanan makanan datang, saya meminta air kepada pelayan.",
+    "translation": "Sebelum makanan datang, saya meminta air kepada pelayan.",
     "explanation": "頼みました berasal dari 頼みます yang berarti meminta. Orang yang dimintai ditandai に, jadi 店員に水を頼みました cocok.",
     "whyWrong": [
       {
@@ -5602,7 +5602,7 @@
     "scoringSection": "scale",
     "groupId": "jft-stok-word-usage",
     "order": 454,
-    "prompt": "{スマホ|スマホ}の{画面|がめん}が{急|きゅう}に＿＿＿ので、{何|なに}も{見|み}えなくなりました。",
+    "prompt": "スマホの{画面|がめん}が{急|きゅう}に＿＿＿ので、{何|なに}も{見|み}えなくなりました。",
     "choices": [
       {
         "text": "{消|き}えた"
@@ -5826,7 +5826,7 @@
     "scoringSection": "scale",
     "groupId": "jft-stok-word-usage",
     "order": 458,
-    "prompt": "{兄|あに}は{来月|らいげつ}{結婚|けっこん}します。{家族|かぞく}みんなで{結婚式|けっこんしき}に＿＿＿つもりです。",
+    "prompt": "{兄|あに}は{来月|らいげつ}{結婚|けっこん}します。{家族|かぞく}みんなで{結婚式|けっこんしき}に＿＿＿。",
     "choices": [
       {
         "text": "{入|はい}ります"
@@ -5842,7 +5842,7 @@
       }
     ],
     "answerIndex": 2,
-    "translation": "Kakak laki-laki saya akan menikah bulan depan. Rencananya seluruh keluarga akan menghadiri pesta pernikahan.",
+    "translation": "Kakak laki-laki saya akan menikah bulan depan. Seluruh keluarga akan menghadiri pesta pernikahannya.",
     "explanation": "出ます dalam pola 式に出ます berarti menghadiri acara. Karena yang dibicarakan rencana keluarga datang ke pernikahan kakak, 結婚式に出ます pas.",
     "whyWrong": [
       {

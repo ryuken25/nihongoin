@@ -6,10 +6,10 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 301,
-    "prompt": "{女|おんな}の{人|ひと}の{返事|へんじ}はどれですか。",
+    "prompt": "{返事|へんじ}はどれですか。",
     "choices": [
       {
-        "text": "じゃ、{水曜日|すいようび}は{休|やす}みですね。"
+        "text": "じゃ、{水曜日|すいようび}に{来|き}ますね。"
       },
       {
         "text": "じゃ、{来週|らいしゅう}は{授業|じゅぎょう}がありませんね。"
@@ -19,12 +19,12 @@
       }
     ],
     "answerIndex": 2,
-    "translation": "Manakah balasan yang tepat dari perempuan itu?",
+    "translation": "Manakah balasan yang tepat?",
     "explanation": "Kelas bahasa Jepang minggu depan dipindah dari Rabu ke Kamis karena guru sibuk. Jadi datang pada Kamis adalah balasan yang tepat.",
     "whyWrong": [
       {
         "choiceIndex": 0,
-        "reason": "水曜日は休みですね berarti hari Rabu libur, padahal kelasnya tidak libur, hanya dipindah ke Kamis."
+        "reason": "水曜日に来ますね berarti akan datang hari Rabu, padahal kelasnya sudah dipindah ke Kamis."
       },
       {
         "choiceIndex": 1,
@@ -57,7 +57,7 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 302,
-    "prompt": "{男|おとこ}の{人|ひと}の{返事|へんじ}はどれですか。",
+    "prompt": "{返事|へんじ}はどれですか。",
     "choices": [
       {
         "text": "じゃ、{今|いま}の{家|いえ}のほうが{駅|えき}に{近|ちか}いんですね。"
@@ -70,7 +70,7 @@
       }
     ],
     "answerIndex": 2,
-    "translation": "Manakah balasan yang tepat dari laki-laki itu?",
+    "translation": "Manakah balasan yang tepat?",
     "explanation": "Laki-laki itu akan pindah ke apartemen dekat stasiun bulan depan. Apartemen barunya lebih sempit, tetapi dekat sekolah. Jadi balasan bahwa mulai bulan depan dia tinggal dekat sekolah adalah yang tepat.",
     "whyWrong": [
       {
@@ -108,7 +108,7 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 303,
-    "prompt": "{女|おんな}の{人|ひと}の{返事|へんじ}はどれですか。",
+    "prompt": "{返事|へんじ}はどれですか。",
     "choices": [
       {
         "text": "はい、{私|わたし}の{傘|かさ}です。{昨日|きのう}の{夕方|ゆうがた}に{忘|わす}れました。"
@@ -121,7 +121,7 @@
       }
     ],
     "answerIndex": 0,
-    "translation": "Manakah balasan yang tepat dari perempuan itu?",
+    "translation": "Manakah balasan yang tepat?",
     "explanation": "Petugas mengatakan ada payung biru yang dititipkan di resepsionis dan menanyakan siapa yang lupa kemarin sore. Jadi balasan bahwa itu payungnya dan dia lupa kemarin sore adalah yang tepat.",
     "whyWrong": [
       {
@@ -159,7 +159,7 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 304,
-    "prompt": "{女|おんな}の{人|ひと}の{返事|へんじ}はどれですか。",
+    "prompt": "{返事|へんじ}はどれですか。",
     "choices": [
       {
         "text": "じゃ、{明日|あした}の{午後|ごご}{三時|さんじ}に{駅|えき}の{近|ちか}くへ{行|い}きます。"
@@ -172,7 +172,7 @@
       }
     ],
     "answerIndex": 0,
-    "translation": "Manakah balasan yang tepat dari perempuan itu?",
+    "translation": "Manakah balasan yang tepat?",
     "explanation": "Percakapan menyebut wawancara kerja paruh waktu besok jam tiga sore dan tokonya dekat stasiun. Jadi balasan yang menyebut besok jam tiga sore pergi ke dekat stasiun adalah yang tepat.",
     "whyWrong": [
       {
@@ -210,7 +210,7 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 305,
-    "prompt": "{女|おんな}の{人|ひと}の{返事|へんじ}はどれですか。",
+    "prompt": "{返事|へんじ}はどれですか。",
     "choices": [
       {
         "text": "じゃ、{返|かえ}さなくてもいいですね。"
@@ -223,7 +223,7 @@
       }
     ],
     "answerIndex": 2,
-    "translation": "Manakah balasan yang tepat dari perempuan itu?",
+    "translation": "Manakah balasan yang tepat?",
     "explanation": "Pustakawan bilang buku perpustakaan bisa dipinjam sampai dua minggu dan kalau telat mengembalikan, buku berikutnya tidak bisa dipinjam. Jadi balasan untuk mengembalikan dalam dua minggu adalah yang tepat.",
     "whyWrong": [
       {
@@ -261,7 +261,7 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 306,
-    "prompt": "{女|おんな}の{人|ひと}の{返事|へんじ}はどれですか。",
+    "prompt": "{返事|へんじ}はどれですか。",
     "choices": [
       {
         "text": "それは{大変|たいへん}ですね。{管理会社|かんりがいしゃ}に{相談|そうだん}したほうがいいですね。"
@@ -274,7 +274,7 @@
       }
     ],
     "answerIndex": 0,
-    "translation": "Manakah balasan yang tepat dari perempuan itu?",
+    "translation": "Manakah balasan yang tepat?",
     "explanation": "Tetangga di kamar sebelah memutar musik sampai malam, jadi dia berencana konsultasi ke pengelola kos. Balasan yang ikut prihatin dan menyarankan konsultasi adalah yang tepat.",
     "whyWrong": [
       {
@@ -312,7 +312,7 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 307,
-    "prompt": "{女|おんな}の{人|ひと}の{返事|へんじ}はどれですか。",
+    "prompt": "{返事|へんじ}はどれですか。",
     "choices": [
       {
         "text": "{銀行|ぎんこう}で{切手|きって}を{買|か}うんですね。"
@@ -325,7 +325,7 @@
       }
     ],
     "answerIndex": 1,
-    "translation": "Manakah balasan yang tepat dari perempuan itu?",
+    "translation": "Manakah balasan yang tepat?",
     "explanation": "Dia bilang mau beli perangko di kantor pos lalu menarik uang di bank. Jadi balasan yang menyebut setelah kantor pos pergi ke bank adalah yang tepat.",
     "whyWrong": [
       {
@@ -401,8 +401,8 @@
     "audioSegments": [
       {
         "speaker": "aoi",
-        "reading": "もしもし、いま、えきについたよ。あめがふっているから、かさをもってきてくれる。えいがのチケットはわたしがかっておくね。",
-        "script": "もしもし、{今|いま}、{駅|えき}に{着|つ}いたよ。{雨|あめ}が{降|ふ}っているから、{傘|かさ}を{持|も}ってきてくれる。{映画|えいが}のチケットは{私|わたし}が{買|か}っておくね。",
+        "reading": "もしもし、いま、えきについたよ。あめがふっているから、かさをもってきてくれる？えいがのチケットはわたしがかっておくね。",
+        "script": "もしもし、{今|いま}、{駅|えき}に{着|つ}いたよ。{雨|あめ}が{降|ふ}っているから、{傘|かさ}を{持|も}ってきてくれる？{映画|えいが}のチケットは{私|わたし}が{買|か}っておくね。",
         "audioSrc": "/media/n4/n4-lisi-201.mp3"
       }
     ]
@@ -420,7 +420,7 @@
         "text": "わかりました。{昼|ひる}ご{飯|はん}を{持|も}ってきます。"
       },
       {
-        "text": "わかりました。{飲|の}み{物|もの}も{持|も}ってきます。"
+        "text": "わかりました。{昼|ひる}ご{飯|はん}は{会場|かいじょう}で{買|か}います。"
       },
       {
         "text": "わかりました。{申|もう}し{込|こ}みをしてから{来|き}ます。"
@@ -432,7 +432,7 @@
     "whyWrong": [
       {
         "choiceIndex": 1,
-        "reason": "Pilihan ini berarti baik, saya juga akan membawa minuman. Padahal petugas mengatakan minuman bisa dibeli di tempat, bukan diminta membawa sendiri."
+        "reason": "Pilihan ini berarti baik, makan siang saya beli di tempat acara. Padahal petugas meminta makan siang dibawa sendiri, yang bisa dibeli di sana minuman."
       },
       {
         "choiceIndex": 2,
@@ -631,7 +631,7 @@
       }
     ],
     "answerIndex": 2,
-    "translation": "Anda baru pindah ke apartemen di Jepang dan ingin membuang sampah plastik. Anda bertanya kepada wanita di sebelah.",
+    "translation": "Anda baru pindah ke apartemen di Jepang dan ingin membuang sampah plastik. Apa yang Anda katakan kepada perempuan itu?",
     "explanation": "Karena kamu ingin tahu kapan sampah plastik boleh dibuang, tanyakan jadwalnya dengan いつ出せばいいですか.",
     "whyWrong": [
       {
@@ -765,8 +765,8 @@
     "audioSegments": [
       {
         "speaker": "ren",
-        "reading": "さいきん、アルバイトをかえるそうですね。おかねのためですか。",
-        "script": "{最近|さいきん}、アルバイトを{変|か}えるそうですね。{お金|おかね}のためですか。",
+        "reading": "こんど、アルバイトをかえるそうですね。おかねのためですか。",
+        "script": "{今度|こんど}、アルバイトを{変|か}えるそうですね。{お金|おかね}のためですか。",
         "audioSrc": "/media/n4/n4-lisp-201.mp3"
       },
       {
@@ -895,8 +895,8 @@
       },
       {
         "speaker": "ren",
-        "reading": "はちじごろつきます。しちじはんのよりじゅっぷんはやいんです。",
-        "script": "{八時|はちじ}ごろ{着|つ}きます。{七時半|しちじはん}のより{十分|じゅっぷん}{早|はや}いんです。",
+        "reading": "はちじごろつきます。しちじはんのよりさんじゅっぷんはやいんです。",
+        "script": "{八時|はちじ}ごろ{着|つ}きます。{七時半|しちじはん}のより{三十分|さんじゅっぷん}{早|はや}いんです。",
         "audioSrc": "/media/n4/n4-lisp-202.mp3"
       },
       {
@@ -1231,7 +1231,7 @@
     ],
     "answerIndex": 1,
     "translation": "Apa yang akan dikeluarkan perempuan besok pagi?",
-    "explanation": "Percakapan menyebut beberapa jenis sampah dengan hari yang berbeda. Besok hari Selasa, jadi yang bisa dikeluarkan adalah koran dan majalah lama karena hari itu hari sampah sumber daya.",
+    "explanation": "Percakapan menyebut beberapa jenis sampah dengan hari yang berbeda. Besok hari Selasa, jadi yang bisa dikeluarkan adalah koran dan majalah lama karena hari itu hari sampah daur ulang.",
     "whyWrong": [
       {
         "choiceIndex": 0,
@@ -1259,8 +1259,8 @@
     "audioSegments": [
       {
         "speaker": "yamada",
-        "reading": "けさ、ひっこしてきたそうですね。このアパートのごみのルールはもうわかりましたか。",
-        "script": "{今朝|けさ}、{引|ひ}っ{越|こ}してきたそうですね。このアパートのごみのルールはもう{分|わ}かりましたか。",
+        "reading": "きのう、ひっこしてきたそうですね。このアパートのごみのルールはもうわかりましたか。",
+        "script": "{昨日|きのう}、{引|ひ}っ{越|こ}してきたそうですね。このアパートのごみのルールはもう{分|わ}かりましたか。",
         "audioSrc": "/media/n4/n4-lisp-206.mp3"
       },
       {
@@ -1459,8 +1459,8 @@
     "audioSegments": [
       {
         "speaker": "misaki",
-        "reading": "しゅうまつのしゅみはなんですか。",
-        "script": "{週末|しゅうまつ}の{趣味|しゅみ}は{何|なん}ですか。",
+        "reading": "しゅみはなんですか。",
+        "script": "{趣味|しゅみ}は{何|なん}ですか。",
         "audioSrc": "/media/n4/n4-lita-202.mp3"
       },
       {
@@ -1623,7 +1623,7 @@
     "whyWrong": [
       {
         "choiceIndex": 0,
-        "reason": "かさを買います artinya membeli payung, tetapi 田中さんはかさをもう持っているかもしれませんよ membuat ren ragu apakah Tanaka sudah punya payung, jadi pembelian itu belum diputuskan."
+        "reason": "かさを買います artinya membeli payung, tetapi 田中さんはかさをもう持っているかもしれませんよ membuat laki-laki itu ragu apakah Tanaka sudah punya payung, jadi pembelian itu belum diputuskan."
       },
       {
         "choiceIndex": 2,
@@ -1631,7 +1631,7 @@
       },
       {
         "choiceIndex": 3,
-        "reason": "店の人に聞きます artinya bertanya kepada pegawai toko, padahal それは後でいいですよ berarti ren menunda hal itu untuk nanti."
+        "reason": "店の人に聞きます artinya bertanya kepada pegawai toko, padahal それは後でいいですよ berarti laki-laki itu menunda hal itu untuk nanti."
       }
     ],
     "evidence": "Penutup 私が今から田中さんに電話して、何がほしいか聞きますね langsung menyebut tindakan yang akan segera dilakukan perempuan itu.",
@@ -1665,8 +1665,8 @@
       },
       {
         "speaker": "misaki",
-        "reading": "じゃ、みせのひとにきいてみますか。いまなにがにんきですか。",
-        "script": "じゃ、{店|みせ}の{人|ひと}に{聞|き}いてみますか。{今|いま}{何|なに}が{人気|にんき}ですか。",
+        "reading": "じゃ、いまなにがにんきか、みせのひとにきいてみますか。",
+        "script": "じゃ、{今|いま}{何|なに}が{人気|にんき}か、{店|みせ}の{人|ひと}に{聞|き}いてみますか。",
         "audioSrc": "/media/n4/n4-lita-204.mp3"
       },
       {
@@ -1793,7 +1793,7 @@
     "prompt": "{男|おとこ}の{人|ひと}はこのあと、まず{何|なに}をしますか。",
     "choices": [
       {
-        "text": "{図書|としょ}カードを{更新|こうしん}します。"
+        "text": "{図書館|としょかん}カードを{更新|こうしん}します。"
       },
       {
         "text": "{別|べつ}の{本|ほん}を{探|さが}します。"
@@ -1853,8 +1853,8 @@
       },
       {
         "speaker": "misaki",
-        "reading": "そのまえに、としょカードのきげんがきれていますよ。こうしんがひつようです。",
-        "script": "その{前|まえ}に、{図書|としょ}カードの{期限|きげん}が{切|き}れていますよ。{更新|こうしん}が{必要|ひつよう}です。",
+        "reading": "そのまえに、としょかんカードのきげんがきれていますよ。こうしんがひつようです。",
+        "script": "その{前|まえ}に、{図書館|としょかん}カードの{期限|きげん}が{切|き}れていますよ。{更新|こうしん}が{必要|ひつよう}です。",
         "audioSrc": "/media/n4/n4-lita-206.mp3"
       },
       {
@@ -1901,7 +1901,7 @@
     ],
     "answerIndex": 3,
     "translation": "Apa yang pertama-tama akan dilakukan laki-laki setelah ini?",
-    "explanation": "Pegawai menjelaskan bank tutup jam tiga dan sekarang jam dua setengah, jadi laki-laki itu memilih ke bank dulu untuk menarik uang. Formulir pengiriman ditulis nanti setelah dia kembali, dan paketnya dititipkan dulu di kantor pos.",
+    "explanation": "Pegawai menjelaskan bank tutup jam tiga dan sekarang jam setengah tiga, jadi laki-laki itu memilih ke bank dulu untuk menarik uang. Formulir pengiriman ditulis nanti setelah dia kembali, dan paketnya dititipkan dulu di kantor pos.",
     "whyWrong": [
       {
         "choiceIndex": 0,
@@ -1913,7 +1913,7 @@
       },
       {
         "choiceIndex": 2,
-        "reason": "送り状を書きます artinya menulis formulir pengiriman, tetapi pegawai bilang formulirnya bisa ditulis nanti dan laki-laki itu mau kembali dulu setelah ke bank."
+        "reason": "送り状を書きます artinya menulis formulir pengiriman, tetapi pegawai bilang formulirnya bisa ditulis nanti dan laki-laki itu mau ke bank dulu."
       }
     ],
     "evidence": "Pegawai menyebut 銀行は三時までです dan 今は二時半です, lalu laki-laki menjawab じゃあ、先にお金をおろしてきます.",

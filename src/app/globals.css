@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+/* HP yang dimiringkan, tingginya cuma sekitar 390 px. */
+@custom-variant pendek (@media (orientation: landscape) and (max-height: 31.25rem));
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root,
@@ -98,6 +100,11 @@
     background: var(--c-paper);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+  }
+
+  :where(a, button, select, input, summary):focus-visible {
+    outline: 2px solid var(--c-action);
+    outline-offset: 2px;
   }
 
   body {
@@ -239,6 +246,29 @@
   animation: train-arrive 1700ms cubic-bezier(0.12, 0.72, 0.2, 1) both;
 }
 
+/* Kereta cukup datang sekali di setiap kunjungan. */
+[data-kereta="sudah-tiba"] .station-scene .train-arrive {
+  animation: none;
+}
+
+/* Menu bawah HP disembunyikan saat simulasi berjalan. Tempatnya dipakai tombol pindah soal. */
+@media (width < 64rem) {
+  html {
+    scroll-padding-bottom: 6rem;
+  }
+
+  [data-simulasi="berjalan"] .main-nav {
+    display: none;
+  }
+}
+
+/* Layar sangat besar. Semua ukuran memakai rem, jadi cukup naikkan dasarnya. */
+@media (width >= 120rem) and (height >= 62rem) {
+  html {
+    font-size: 125%;
+  }
+}
+
 /* Tombol terasa ditekan seperti tombol mesin tiket. */
 .press {
   box-shadow: 0 3px 0 0 color-mix(in srgb, var(--c-action) 62%, #000000);
@@ -305,7 +335,7 @@
 }
 
 .station-next {
-  animation: station-pulse 1.8s ease-in-out 3;
+  animation: station-pulse 1.8s ease-in-out 1;
 }
 
 /* Tiket ulangan, dua sisi berlubang seperti sobekan tiket kereta. */

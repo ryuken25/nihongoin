@@ -507,8 +507,8 @@
     "audioSegments": [
       {
         "speaker": "misaki",
-        "reading": "さいきん、つかれてるみたいだけど、よるはちゃんとねむれてる。",
-        "script": "{最近|さいきん}、{疲|つか}れてるみたいだけど、{夜|よる}はちゃんと{眠|ねむ}れてる。",
+        "reading": "さいきん、つかれてるみたいだけど、よるはちゃんとねむれてる？",
+        "script": "{最近|さいきん}、{疲|つか}れてるみたいだけど、{夜|よる}はちゃんと{眠|ねむ}れてる？",
         "audioSrc": "/media/n1/n1-ligi-207.mp3"
       },
       {
@@ -616,7 +616,7 @@
     "prompt": "{男|おとこ}の{人|ひと}の{言葉|ことば}への{返事|へんじ}はどれですか。",
     "choices": [
       {
-        "text": "そうですか。では{今週|こんしゅう}の{土曜|どよう}に{孫|まご}さんに{会|あ}えるんですね。"
+        "text": "そうですか。では{今週|こんしゅう}の{土曜|どよう}にお{孫|まご}さんに{会|あ}えるんですね。"
       },
       {
         "text": "{息子|むすこ}さんの{仕事|しごと}が{忙|いそが}しいので、しばらく{来|こ}ないことにしたんですね。"
@@ -1434,7 +1434,7 @@
     ],
     "answerIndex": 1,
     "translation": "Di mana perempuan itu akan mengambil tasnya setelah ini?",
-    "explanation": "Petugas menemukan tas itu dan menjelaskan bahwa malam ini tas ada di loket stasiun terminus, sementara pengiriman ke rumah baru tiba besok siang. Karena besok sore dokumennya tidak akan sempat, perempuan itu memilih mengambil tas malam ini di stasiun terminus.",
+    "explanation": "Petugas menemukan tas itu dan menjelaskan bahwa malam ini tas ada di loket stasiun terminus, sementara pengiriman ke rumah baru tiba besok siang. Karena kalau besok siang dokumennya tidak akan sempat, perempuan itu memilih mengambil tas malam ini di stasiun terminus.",
     "whyWrong": [
       {
         "choiceIndex": 0,
@@ -1446,7 +1446,7 @@
       },
       {
         "choiceIndex": 3,
-        "reason": "Pilihan ini berarti meminta tas dikirim ke rumah lalu mengambilnya besok siang, tetapi perempuan itu menolak karena besok sore dokumennya tidak akan sempat."
+        "reason": "Pilihan ini berarti meminta tas dikirim ke rumah lalu mengambilnya besok siang, tetapi perempuan itu menolak karena kalau besok siang dokumennya tidak akan sempat."
       }
     ],
     "evidence": "終点の駅なら会社の帰りに通りますので、今日の夜、受け取りに行きます。",
@@ -1474,8 +1474,8 @@
       },
       {
         "speaker": "tanaka",
-        "reading": "かばんのなかに、なにかなのはいるものははいっていますか。",
-        "script": "かばんの{中|なか}に、{何|なに}か{名|な}の{入|はい}るものは{入|はい}っていますか。",
+        "reading": "かばんのなかに、なにかおなまえのわかるものははいっていますか。",
+        "script": "かばんの{中|なか}に、{何|なに}かお{名前|なまえ}の{分|わ}かるものは{入|はい}っていますか。",
         "audioSrc": "/media/n1/n1-lisp-204.mp3"
       },
       {
@@ -2138,8 +2138,8 @@
     "audioSegments": [
       {
         "speaker": "ren",
-        "reading": "しゃしんのてんじかい、さくひんのえらびはもうおわった？",
-        "script": "{写真|しゃしん}の{展示会|てんじかい}、{作品|さくひん}の{選|えら}びはもう{終|お}わった？",
+        "reading": "しゃしんのてんじかい、さくひんえらびはもうおわった？",
+        "script": "{写真|しゃしん}の{展示会|てんじかい}、{作品選|さくひんえら}びはもう{終|お}わった？",
         "audioSrc": "/media/n1/n1-lita-205.mp3"
       },
       {

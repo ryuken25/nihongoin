@@ -129,7 +129,7 @@ export function buildWordPairActivities(
       kind: "match_words" as const,
       id: `${lesson.id}/${card.id}/pasangkan`,
       sourceCardId: card.id,
-      prompt: "Pasangkan kata dengan artinya. Pilih satu item dari tiap sisi.",
+      prompt: "Pilih satu kata, lalu artinya.",
       terms: shuffleWithSeed(
         pairs.map((pair) => ({ pairId: pair.pairId, text: pair.word })),
         `${seed}:${card.id}:kata`,

@@ -49,7 +49,7 @@ const actionSchema = z.discriminatedUnion("type", [
   z.strictObject({ type: z.literal("answer"), questionId: z.string().min(1), choiceIndex: z.number().int().min(0).max(3) }),
   z.strictObject({ type: z.literal("navigate"), questionIndex: z.number().int().min(0).max(11) }),
   z.strictObject({ type: z.literal("navigateSection"), sectionId: z.string().min(1) }),
-  z.strictObject({ type: z.literal("finishSection") }),
+  z.strictObject({ type: z.literal("finishSection"), sectionId: z.string().min(1).max(100).optional() }),
   z.strictObject({ type: z.literal("mark"), questionId: z.string().min(1), marked: z.boolean() }),
   z.strictObject({ type: z.literal("playAudio"), questionId: z.string().min(1) }),
   z.strictObject({ type: z.literal("submit"), confirm: z.boolean() }),

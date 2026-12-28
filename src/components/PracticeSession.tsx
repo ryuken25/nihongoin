@@ -323,7 +323,18 @@ export function PracticeSession() {
     const originalIds = session.questionIds.slice(0, originalCount);
     const answerRows: ResultAnswerRow[] = originalIds.map((id) => {
       const answer = session.answers[id];
-      return { questionId: id, choiceIndex: answer?.choiceIndex ?? null, correct: Boolean(answer?.correct) };
+      const activity = tapSentenceActivities.find((item) => item.sourceQuestionId === id);
+      return {
+        questionId: id,
+        choiceIndex: answer?.choiceIndex ?? null,
+        correct: Boolean(answer?.correct),
+        ...(activity && answer?.responseOrder?.length ? {
+          sentence: {
+            selected: sentenceFromTokenOrder(activity, answer.responseOrder),
+            correct: sentenceFromTokenOrder(activity, activity.correctOrder),
+          },
+        } : {}),
+      };
     });
     const retryIds = session.retryQueuedIds ?? [];
     const retryAnswers = session.retryAnswers ?? {};
@@ -441,13 +452,14 @@ export function PracticeSession() {
           />
         </header>
         <div className="flex flex-1 flex-col justify-center gap-4 py-10">
-          <p className="text-sm font-medium text-action">Coba lagi</p>
-          <h1 ref={headingRef} tabIndex={-1} className="font-display text-3xl font-extrabold focus:outline-none">{retryCount} soal mau dicoba lagi</h1>
-          <p className="text-ink/75">Soal yang tadi belum tepat ditanyakan sekali lagi. Nilai utama tidak berubah.</p>
-          <div className="mt-2 flex flex-wrap gap-3">
+          <Lulu scene="pembahasan" className="h-36 w-36" />
+          <h1 ref={headingRef} tabIndex={-1} className="font-display text-3xl font-extrabold focus:outline-none">Yuk, coba lagi {retryCount} soal</h1>
+          <p className="text-ink/75">Ini soal yang tadi meleset. Nilaimu tetap, jadi santai saja.</p>
+          <div className="mt-2 flex flex-col gap-3 sm:flex-row">
             <Button
               data-enter-action
               size="lg"
+              className="sm:min-w-44"
               onClick={() => {
                 window.scrollTo(0, 0);
                 updateGuest((current) => current.activeSession ? {
@@ -459,8 +471,8 @@ export function PracticeSession() {
                   },
                 } : current);
               }}
-            >Lanjut</Button>
-            <Button size="lg" variant="secondary" onClick={() => finishSession()}>Lewati</Button>
+            >Coba lagi</Button>
+            <Button size="lg" variant="secondary" onClick={() => finishSession()}>Langsung lihat hasil</Button>
           </div>
         </div>
       </div>
@@ -722,7 +734,7 @@ export function PracticeSession() {
   }
 
   return (
-    <div data-question-id={question.id} data-session-mode={session.mode ?? "classic"} data-retry={isRetry ? "true" : "false"} className={`session-shell mx-auto flex min-h-dvh w-full max-w-[40rem] min-w-0 flex-col px-4 pt-4 lg:max-w-[76rem] lg:justify-start lg:px-10 lg:pt-6 ${checked ? "" : "sm:justify-center"}`}>
+    <div data-question-id={question.id} data-session-mode={session.mode ?? "classic"} data-retry={isRetry ? "true" : "false"} className={`session-shell mx-auto flex min-h-dvh w-full max-w-[40rem] min-w-0 flex-col px-4 pt-4 lg:max-w-[76rem] lg:px-10 lg:pt-6`}>
       <header className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-3">
           <HomeButton />
@@ -739,9 +751,9 @@ export function PracticeSession() {
       </header>
       <div className="mt-4"><SessionProgressTrack value={progress.value} max={progress.max} currentIndex={isRetry ? Math.max(0, currentIndex - originalCount) : currentIndex} label={progress.label} meta={isRetry ? "Coba lagi" : QUESTION_TYPE_META[question.type].label} ariaLabel="Progres sesi latihan" outcomes={outcomes} /></div>
       <SaveStatus />
-      <div className={`flex flex-1 flex-col gap-5 py-6 sm:flex-none lg:grid lg:items-start lg:gap-x-10 lg:gap-y-6 lg:py-8 ${stimulus ? "lg:grid-cols-2" : "lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_26rem]"}`} style={{ paddingBottom: checked && panelHeight > 0 ? panelHeight : undefined }}>
+      <div className={`flex flex-1 flex-col gap-5 pt-6 ${checked ? "pb-6" : ""} lg:grid lg:items-start lg:gap-x-10 lg:gap-y-6 lg:py-8 ${stimulus ? "lg:grid-cols-2" : "lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_26rem]"}`} style={{ paddingBottom: checked && panelHeight > 0 ? panelHeight : undefined }}>
         {stimulus ? <section data-reading className="min-w-0 lg:sticky lg:top-6 lg:row-span-2 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto lg:p-6 rounded-lg border-2 border-line bg-soft p-4"><h2 className="font-display text-lg font-extrabold" lang="ja"><Furigana text={stimulus.title ?? ""} enabled={state.settings.furigana} /></h2><div className="mt-3"><StimulusText text={stimulus.text} enabled={state.settings.furigana} /></div></section> : null}
-        <div className="flex min-w-0 flex-col gap-5 lg:gap-6">
+        <div className="flex min-w-0 flex-col gap-5 max-lg:contents lg:gap-6">
         {question.audioSegments.some((segment) => segment.audioSrc) ? <section className="rounded-lg bg-soft p-4"><PracticeAudio key={question.id} segments={question.audioSegments} framed={false} /></section> : null}
         <section className="flex min-w-0 flex-col gap-2">
           {promptContent}

@@ -45,7 +45,7 @@
         "reason": "隣の部屋の ada di posisi pertama, sedangkan ★ ada di posisi kedua yang diisi 人は."
       }
     ],
-    "evidence": "Urutan 0,1,2,3 membentuk 隣の部屋の人はとても静かです.",
+    "evidence": "Urutan 3,2,1,0 membentuk 隣の部屋の人はとても静かです.",
     "tags": [
       "tetangga",
       "n5",
@@ -107,7 +107,7 @@
         "reason": "番号を ada di posisi kedua, sedangkan ★ ada di posisi keempat yang diisi ください."
       }
     ],
-    "evidence": "Urutan 0,1,2,3 membentuk 携帯の番号を教えてください.",
+    "evidence": "Urutan 2,3,1,0 membentuk 携帯の番号を教えてください.",
     "tags": [
       "teknologi",
       "n5",
@@ -169,7 +169,7 @@
         "reason": "家へ ada di posisi ketiga, sedangkan ★ ada di posisi kedua yang diisi 薬を買って、."
       }
     ],
-    "evidence": "Urutan 1,2,3,4 membentuk 薬屋で薬を買って、家へ帰りました.",
+    "evidence": "Urutan 1,2,3,0 membentuk 薬屋で薬を買って、家へ帰りました.",
     "tags": [
       "apotek",
       "n5",

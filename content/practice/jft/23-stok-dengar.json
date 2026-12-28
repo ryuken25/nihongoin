@@ -75,7 +75,7 @@
     "prompt": "Menurut perempuan itu, di mana tas hitam yang hilang bisa diambil?",
     "choices": [
       {
-        "text": "{三階|さんかい}の{案内所|あんないじょ}です。"
+        "text": "{三階|さんがい}の{案内所|あんないじょ}です。"
       },
       {
         "text": "{一階|いっかい}の{案内所|あんないじょ}です。"
@@ -123,8 +123,8 @@
       },
       {
         "speaker": "sato",
-        "reading": "このかばんはさんかいのあんないじょにあります。ごごろくじまでにおこしください。しろいさいふはいっかいのこうばんにとどけました。",
-        "script": "このかばんは{三階|さんかい}の{案内所|あんないじょ}にあります。{午後六時|ごごろくじ}までにお{越|こ}しください。{白|しろ}い{財布|さいふ}は{一階|いっかい}の{交番|こうばん}に{届|とど}けました。",
+        "reading": "このかばんはさんがいのあんないじょにあります。ごごろくじまでにおこしください。しろいさいふはいっかいのこうばんにとどけました。",
+        "script": "このかばんは{三階|さんがい}の{案内所|あんないじょ}にあります。{午後六時|ごごろくじ}までにお{越|こ}しください。{白|しろ}い{財布|さいふ}は{一階|いっかい}の{交番|こうばん}に{届|とど}けました。",
         "audioSrc": "/media/jft/jft-lian-202.mp3"
       }
     ]
@@ -169,7 +169,7 @@
         "reason": "エプロンです berarti celemek, tetapi pengumuman justru bilang celemek tidak perlu dibawa."
       }
     ],
-    "evidence": "汚れてもいいタオルを一つだけお持ちください hanya meminta peserta membawa satu handuk.",
+    "evidence": "汚れてもいいタオルを一枚だけお持ちください hanya meminta peserta membawa satu handuk.",
     "tags": [
       "mendengar",
       "pengumuman",
@@ -188,8 +188,8 @@
       },
       {
         "speaker": "sato",
-        "reading": "ざいりょうとどうぐはぜんぶこちらにあります。エプロンはいりません。よごれてもいいタオルをひとつだけおもちください。ほうちょうはあぶないので、つかいません。",
-        "script": "{材料|ざいりょう}と{道具|どうぐ}は{全部|ぜんぶ}こちらにあります。エプロンは{要|い}りません。{汚|よご}れてもいいタオルを{一|ひと}つだけお{持|も}ちください。{包丁|ほうちょう}は{危|あぶ}ないので、{使|つか}いません。",
+        "reading": "ざいりょうとどうぐはぜんぶこちらにあります。エプロンはいりません。よごれてもいいタオルをいちまいだけおもちください。ほうちょうはあぶないので、つかいません。",
+        "script": "{材料|ざいりょう}と{道具|どうぐ}は{全部|ぜんぶ}こちらにあります。エプロンは{要|い}りません。{汚|よご}れてもいいタオルを{一枚|いちまい}だけお{持|も}ちください。{包丁|ほうちょう}は{危|あぶ}ないので、{使|つか}いません。",
         "audioSrc": "/media/jft/jft-lian-203.mp3"
       }
     ]
@@ -318,8 +318,8 @@
       },
       {
         "speaker": "sato",
-        "reading": "しゃしんきょうしつはごごさんじからさんかいです。とうげいきょうしつはごごよじからいっかいです。うけつけはいっかいにあります。",
-        "script": "{写真|しゃしん}{教室|きょうしつ}は{午後|ごご}{三時|さんじ}から{三階|さんかい}です。{陶芸|とうげい}{教室|きょうしつ}は{午後|ごご}{四時|よじ}から{一階|いっかい}です。{受付|うけつけ}は{一階|いっかい}にあります。",
+        "reading": "しゃしんきょうしつはごごさんじからさんがいです。とうげいきょうしつはごごよじからいっかいです。うけつけはいっかいにあります。",
+        "script": "{写真|しゃしん}{教室|きょうしつ}は{午後|ごご}{三時|さんじ}から{三階|さんがい}です。{陶芸|とうげい}{教室|きょうしつ}は{午後|ごご}{四時|よじ}から{一階|いっかい}です。{受付|うけつけ}は{一階|いっかい}にあります。",
         "audioSrc": "/media/jft/jft-lian-205.mp3"
       }
     ]
@@ -763,7 +763,7 @@
     ],
     "answerIndex": 0,
     "translation": "Jam berapa restoran untuk acara penyambutan itu dipesan?",
-    "explanation": "Reservasi dimulai jam tujuh. Tanaka menyebut jam delapan lalu mengoreksinya, dan jam enam hanya pengecoh.",
+    "explanation": "Reservasi dimulai jam tujuh. Tanaka menegaskan bukan jam delapan, dan enam adalah jumlah orang yang dipesankan tempat.",
     "whyWrong": [
       {
         "choiceIndex": 1,
@@ -933,7 +933,7 @@
     "prompt": "Apa yang hanya diberikan perempuan itu kepada kucing pada hari Jumat?",
     "choices": [
       {
-        "text": "{水|みず}を{多|おお}くあげます。"
+        "text": "{水|みず}をたくさんあげます。"
       },
       {
         "text": "{餌|えさ}を{二回|にかい}あげます。"
@@ -951,7 +951,7 @@
     "whyWrong": [
       {
         "choiceIndex": 0,
-        "reason": "水を多くあげます berarti memberi banyak air. Itu dilakukan setiap hari, bukan hanya hari Jumat."
+        "reason": "水をたくさんあげます berarti memberi banyak air. Itu dilakukan setiap hari, bukan hanya hari Jumat."
       },
       {
         "choiceIndex": 1,
@@ -993,8 +993,8 @@
       },
       {
         "speaker": "kakek",
-        "reading": "いいえ、いっかいです。みずはおおくください。くすりはきんようびだけです。",
-        "script": "いいえ、{一回|いっかい}です。{水|みず}は{多|おお}くください。{薬|くすり}は{金曜日|きんようび}だけです。",
+        "reading": "いいえ、いっかいです。みずはたくさんあげてください。くすりはきんようびだけです。",
+        "script": "いいえ、{一回|いっかい}です。{水|みず}はたくさんあげてください。{薬|くすり}は{金曜日|きんようび}だけです。",
         "audioSrc": "/media/jft/jft-lida-204.mp3"
       },
       {
@@ -1313,7 +1313,7 @@
         "text": "{野菜|やさい}を{切|き}ります。"
       },
       {
-        "text": "{肉|にく}を{買|か}いに行きます。"
+        "text": "{肉|にく}を{買|か}いに{行|い}きます。"
       },
       {
         "text": "{米|こめ}を{洗|あら}います。"
@@ -1517,7 +1517,7 @@
     ],
     "answerIndex": 2,
     "translation": "Apa yang harus dilakukan laki-laki itu setelah makan?",
-    "explanation": "Perawat mengatakan obat diminum setelah makan. Laki-laki itu juga diminta istirahat di rumah, dan baru kembali ke klinik jika besok masih demam. Obat diambil di apotek dengan resep, bukan setelah makan. Jadi setelah makan ia minum obat.",
+    "explanation": "Dokter mengatakan obat diminum setelah makan. Laki-laki itu juga diminta istirahat di rumah, dan baru kembali ke klinik jika besok masih demam. Obat diambil di apotek dengan resep, bukan setelah makan. Jadi setelah makan ia minum obat.",
     "whyWrong": [
       {
         "choiceIndex": 0,
@@ -1525,7 +1525,7 @@
       },
       {
         "choiceIndex": 1,
-        "reason": "仕事に行きます berarti pergi bekerja, tetapi perawat berkata 今日は家で休んでください, jadi ia harus istirahat."
+        "reason": "仕事に行きます berarti pergi bekerja, tetapi dokter berkata 今日は家で休んでください, jadi ia harus istirahat."
       },
       {
         "choiceIndex": 3,
@@ -1581,8 +1581,8 @@
       },
       {
         "speaker": "sato",
-        "reading": "いいえ、このびょういんのとなりのやっきょくです。しょほうせんをもっていってください。",
-        "script": "いいえ、この{病院|びょういん}の{隣|となり}の{薬局|やっきょく}です。{処方箋|しょほうせん}を{持|も}って{行|い}ってください。",
+        "reading": "はい、このびょういんのとなりのやっきょくです。しょほうせんをもっていってください。",
+        "script": "はい、この{病院|びょういん}の{隣|となり}の{薬局|やっきょく}です。{処方箋|しょほうせん}を{持|も}って{行|い}ってください。",
         "audioSrc": "/media/jft/jft-lida-210.mp3"
       },
       {
@@ -1705,7 +1705,7 @@
         "text": "{明日|あした}の{会議|かいぎ}は{金曜日|きんようび}で、{銀行|ぎんこう}に{行|い}きます。"
       },
       {
-        "text": "{明日|あした}の{会議|かいぎ}は{三時|さんじ}からで、{田中|たなか}さんに{電話|でんわ}をください。"
+        "text": "{明日|あした}の{会議|かいぎ}は{三時|さんじ}からで、{蓮|れん}さんに{電話|でんわ}をしてください。"
       },
       {
         "text": "{明日|あした}の{会議|かいぎ}は{三時|さんじ}からで、{資料|しりょう}が{必要|ひつよう}です。"
@@ -1842,8 +1842,8 @@
     "audioSegments": [
       {
         "speaker": "sato",
-        "reading": "いらっしゃいませ。きょうはなにをしますか。",
-        "script": "いらっしゃいませ。{今日|きょう}は{何|なに}をしますか。",
+        "reading": "いらっしゃいませ。きょうはどのようなごようけんですか。",
+        "script": "いらっしゃいませ。{今日|きょう}はどのようなご{用件|ようけん}ですか。",
         "audioSrc": "/media/jft/jft-lipu-203.mp3"
       },
       {
@@ -2022,7 +2022,7 @@
     ],
     "answerIndex": 3,
     "translation": "Kalimat apa yang perlu diucapkan Ren ketika pulang sebelum rekan lain?",
-    "explanation": "Yamada mengoreksi ucapan Ren. Saat pulang lebih dulu, ucapan yang benar adalah お先に失礼します. Ucapan お疲れさまです ditujukan untuk orang yang masih tinggal di kantor.",
+    "explanation": "Yamada mengoreksi ucapan Ren. Saat pulang lebih dulu, ucapan yang benar adalah お先に失礼します. Menurut Yamada, お疲れさまです diucapkan oleh orang yang masih tinggal di kantor.",
     "whyWrong": [
       {
         "choiceIndex": 0,
@@ -2034,10 +2034,10 @@
       },
       {
         "choiceIndex": 2,
-        "reason": "お疲れさまです berarti ungkapan untuk orang yang masih bekerja, tetapi Yamada bilang itu untuk orang yang tinggal, bukan yang pulang lebih dulu."
+        "reason": "お疲れさまです berarti terima kasih atas kerja kerasnya, tetapi Yamada bilang itu diucapkan oleh orang yang tinggal, bukan oleh yang pulang lebih dulu."
       }
     ],
-    "evidence": "お先に失礼しますと言います dan お疲れさまです adalah untuk orang yang masih tinggal.",
+    "evidence": "お先に失礼しますと言います dan お疲れさまです adalah ucapan dari orang yang masih tinggal.",
     "tags": [
       "mendengar",
       "budaya-kerja",
@@ -2068,8 +2068,8 @@
       },
       {
         "speaker": "yamada",
-        "reading": "それはのこるひとにいうことばです。さきにかえるときはおさきにしつれいしますといいます。",
-        "script": "それは{残|のこ}る{人|ひと}に{言|い}う{言葉|ことば}です。{先|さき}に{帰|かえ}る{時|とき}はお{先|さき}に{失礼|しつれい}しますと{言|い}います。",
+        "reading": "それはのこるひとがいうことばです。さきにかえるときはおさきにしつれいしますといいます。",
+        "script": "それは{残|のこ}る{人|ひと}が{言|い}う{言葉|ことば}です。{先|さき}に{帰|かえ}る{時|とき}はお{先|さき}に{失礼|しつれい}しますと{言|い}います。",
         "audioSrc": "/media/jft/jft-lipu-205.mp3"
       },
       {

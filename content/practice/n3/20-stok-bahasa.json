@@ -573,7 +573,7 @@
     ],
     "answerIndex": 1,
     "translation": "Ini latihan untuk mengajar anak SD. Coba anggap diri Anda sudah menjadi guru, lalu jelaskan materi ini.",
-    "explanation": "練習ですから dan 自分が先生になった menunjukkan peran yang dibayangkan saat latihan, jadi つもりで yang berarti seolah-olah menjadi tepat.",
+    "explanation": "練習です dan 自分が先生になった menunjukkan peran yang dibayangkan saat latihan, jadi つもりで yang berarti seolah-olah menjadi tepat.",
     "whyWrong": [
       {
         "choiceIndex": 0,
@@ -628,7 +628,7 @@
     ],
     "answerIndex": 0,
     "translation": "Meskipun ponsel rusak, asalkan ada peta tua ini, saya bisa sampai ke tujuan.",
-    "explanation": "あれば dan syarat minimum cukup ada peta ini menuntut pola さえ〜ば, yang berarti asalkan atau bahkan kalau pun.",
+    "explanation": "あれば dan syarat minimum cukup ada peta ini menuntut pola さえ〜ば, yang berarti asalkan.",
     "whyWrong": [
       {
         "choiceIndex": 1,
@@ -957,7 +957,7 @@
       }
     ],
     "answerIndex": 2,
-    "translation": "Hari ini sibuk sekali, jauh dari makan siang, waktu untuk minum air pun tidak ada.",
+    "translation": "Hari ini sibuk sekali. Jangankan makan siang, waktu untuk minum air pun tidak ada.",
     "explanation": "どころか menunjukkan hal yang lebih ekstrem. Makan siang saja tidak bisa, apalagi minum air. Jadi 昼ご飯を食べるどころか adalah pilihan yang tepat.",
     "whyWrong": [
       {
@@ -1956,7 +1956,7 @@
       },
       {
         "choiceIndex": 1,
-        "reason": "拒む memang berarti menolak, tetapi dibaca こばむ. Bacanya tidak cocok dengan ことわる pada soal."
+        "reason": "拒む memang berarti menolak, tetapi dibaca こばむ. Bacaannya tidak cocok dengan ことわる pada soal."
       },
       {
         "choiceIndex": 2,
@@ -2333,7 +2333,7 @@
     ],
     "answerIndex": 1,
     "translation": "Meskipun sudah gagal berkali-kali, dia belum berniat menyerah pada mimpinya.",
-    "explanation": "諦める berarti menyerah atau menanggalkan. 夢を諦める adalah pasangan yang berarti menyerah pada mimpi. Bagian まだ...つもりはない menunjukkan dia belum mau menyerah.",
+    "explanation": "諦める berarti menyerah atau berhenti berharap. 夢を諦める adalah pasangan yang berarti menyerah pada mimpi. Bagian まだ...つもりはない menunjukkan dia belum mau menyerah.",
     "whyWrong": [
       {
         "choiceIndex": 0,
@@ -3086,7 +3086,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language",
     "order": 157,
-    "prompt": "何度も挑戦したが、合格できなかったので、今年は[[諦める]]ことにした。",
+    "prompt": "何度も挑戦したが、合格できなかったので、もう[[諦める]]ことにした。",
     "choices": [
       {
         "text": "もう無理だと判断してやめることにした"
@@ -3102,7 +3102,7 @@
       }
     ],
     "answerIndex": 0,
-    "translation": "Sudah mencoba berkali-kali, tetapi karena tidak lulus, tahun ini saya memutuskan untuk menyerah.",
+    "translation": "Sudah mencoba berkali-kali, tetapi karena tidak lulus, saya memutuskan untuk menyerah saja.",
     "explanation": "諦める berarti berhenti berharap atau berhenti mencoba karena merasa tidak bisa. Karena sudah gagal berkali-kali, ia memutuskan berhenti mencoba, sama dengan もう無理だと判断してやめる.",
     "whyWrong": [
       {
@@ -3118,7 +3118,7 @@
         "reason": "来年まで待つことにした berarti memutuskan menunggu sampai tahun depan, masih berharap, bukan menyerah."
       }
     ],
-    "evidence": "何度も挑戦したが、合格できなかったので、今年は諦めることにした",
+    "evidence": "何度も挑戦したが、合格できなかったので、もう諦めることにした",
     "tags": [
       "parafrase",
       "menyerah",
@@ -3157,7 +3157,7 @@
       }
     ],
     "answerIndex": 0,
-    "translation": "Sebelum keluar, saya memastikan sendiri apakah kunci jendela sudah tertutup.",
+    "translation": "Sebelum keluar, saya memastikan sendiri apakah jendela sudah terkunci.",
     "explanation": "確かめる berarti memeriksa agar yakin keadaan sebenarnya. Di sini ia mengecek sendiri kunci jendela, jadi ちゃんと閉まっているか調べた paling dekat.",
     "whyWrong": [
       {
@@ -3771,7 +3771,7 @@
       },
       {
         "choiceIndex": 1,
-        "reason": "適当に広い di sini terdengar seperti secukupnya atau asal, bukan cukup lebar. Kalimat menyebut mobil dua bisa lewat, jadi yang tepat 十分に広い."
+        "reason": "適当に広い di sini terdengar seperti secukupnya atau asal, bukan cukup lebar. Kalimat menyebut dua mobil bisa lewat, jadi yang tepat 十分に広い."
       },
       {
         "choiceIndex": 3,
@@ -3813,7 +3813,7 @@
         "text": "出かける前に、ガスの火が消えているか確認した。"
       },
       {
-        "text": "彼は自分の考えを確認して、レポートにまとめた。"
+        "text": "壊れたいすを確認したので、また座れるようになった。"
       }
     ],
     "answerIndex": 2,
@@ -3830,7 +3830,7 @@
       },
       {
         "choiceIndex": 3,
-        "reason": "確認 tidak berarti merapikan atau menyusun pikiran. Untuk menyusun pendapat sebelum ditulis dipakai 整理して."
+        "reason": "確認 tidak berarti memperbaiki. Kursi yang rusak bisa diduduki lagi setelah diperbaiki, jadi yang tepat 修理した."
       }
     ],
     "evidence": "ガスの火が消えているか確認した berarti memastikan apakah api gas sudah mati.",
@@ -3995,7 +3995,7 @@
       },
       {
         "choiceIndex": 2,
-        "reason": "落ち着く berarti menjadi tenang, bukan menjatuhkan. Karena dompet dibawa ke pos polisi, kata yang tepat 落として."
+        "reason": "落ち着く berarti menjadi tenang, bukan memungut. Karena dompet dibawa ke pos polisi, kata yang tepat 拾って."
       }
     ],
     "evidence": "深呼吸したら少し落ち着いた berarti setelah menarik napas dalam, sedikit menjadi tenang.",

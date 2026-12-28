@@ -575,9 +575,9 @@ describe("latihan dan hasil", () => {
     } as MockResult;
 
     const html = renderClean(
-      <MockResultView result={result} furigana={true} onDone={() => undefined} />,
+      <MockResultView exam="n5" result={result} furigana={true} onDone={() => undefined} />,
     );
-    for (const base of ["読解", "文法", "語彙", "設問", "正解", "誤答", "全文", "根拠", "選択", "日本語"]) {
+    for (const base of ["読解", "文法", "設問", "正解", "誤答", "全文", "根拠", "選択", "日本語"]) {
       expect(html).toContain(`<ruby>${base}`);
     }
   });

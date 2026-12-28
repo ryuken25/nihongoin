@@ -444,11 +444,11 @@ test("soal salah mampir ke layar coba lagi dan yang benar diulang tercatat", asy
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
   await page.getByRole("button", { name: /Soal berikutnya|Lihat hasil/ }).click();
 
-  const retryHeading = page.getByRole("heading", { name: "1 soal mau dicoba lagi" });
+  const retryHeading = page.getByRole("heading", { name: "Yuk, coba lagi 1 soal" });
   await expect(retryHeading).toBeVisible();
   await expect(retryHeading).toBeFocused();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
-  await page.getByRole("button", { name: "Lanjut", exact: true }).click();
+  await page.getByRole("button", { name: "Coba lagi", exact: true }).click();
   await expect(page.locator("[data-retry='true']")).toBeVisible();
   await expect(page.getByText("Coba lagi", { exact: true })).toBeVisible();
   const progress = page.getByRole("progressbar", { name: "Progres sesi latihan" });
@@ -474,7 +474,7 @@ test("soal salah mampir ke layar coba lagi dan yang benar diulang tercatat", asy
   await expect(page.locator("li details").first()).toHaveCSS("border-top-width", "0px");
   await summary.click();
   await expect(page.locator("[data-result-explanation]").first()).toBeVisible();
-  await expect(page.locator("[data-result-explanation]")).toContainText("Di coba lagi dan jadi benar.");
+  await expect(page.locator("[data-result-explanation]")).toContainText("Sudah benar waktu dicoba lagi.");
   await expect(page.getByRole("button", { name: "Ulangi soal salah", exact: true })).toBeVisible();
 });
 

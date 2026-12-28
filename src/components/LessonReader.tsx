@@ -10,6 +10,7 @@ import { useExamContent } from "@/components/ExamContentProvider";
 import { Furigana } from "@/components/Furigana";
 import { LessonCardBody } from "@/components/LessonCard";
 import { Lulu } from "@/components/Lulu";
+import { SessionProgressTrack } from "@/components/SessionProgressTrack";
 import { useGuest } from "@/components/GuestProvider";
 import type { LessonLevel } from "@/content/lesson-schema";
 import { setLessonCardPosition } from "@/lib/lesson-progress";
@@ -65,16 +66,9 @@ export function LessonReader({ lesson }: { lesson: LessonLevel }) {
     <div className="flex min-w-0 flex-col gap-5 lg:gap-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Button variant="ghost" className="-ml-4" onClick={() => router.push(basePath)}>Keluar dari materi</Button>
-        <p className="text-sm text-ink/70">Kartu {cardIndex + 1} dari {lesson.cards.length}</p>
+        <p className="hidden text-sm text-ink/70 xl:block">Kartu {cardIndex + 1} dari {lesson.cards.length}</p>
       </div>
-      <ol aria-label="Posisi kartu materi" className="flex items-center gap-2 xl:hidden">
-        {lesson.cards.map((item, index) => (
-          <li key={item.id} aria-current={index === cardIndex ? "step" : undefined}>
-            <span aria-hidden className={`block h-2.5 w-2.5 rounded-full border-2 ${index === cardIndex ? "border-action bg-action" : "border-line bg-surface"}`} />
-            <span className="sr-only">Kartu {index + 1}{index === cardIndex ? ", sedang dibaca" : ""}</span>
-          </li>
-        ))}
-      </ol>
+      <SessionProgressTrack className="xl:hidden" value={cardIndex} max={lesson.cards.length} currentIndex={cardIndex} label={`Kartu ${cardIndex + 1} dari ${lesson.cards.length}`} ariaLabel="Posisi kartu materi" />
       <div className="grid min-w-0 xl:grid-cols-[17rem_minmax(0,1fr)] xl:items-start xl:gap-10">
       <nav aria-label="Daftar kartu materi" className="sticky top-8 hidden xl:block">
         <ol className="relative">
@@ -97,7 +91,7 @@ export function LessonReader({ lesson }: { lesson: LessonLevel }) {
         </div>
         <LessonCardBody key={card.id} card={card} furigana={state.settings.furigana} />
       </article>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="sticky bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-10 -mx-4 grid grid-cols-2 gap-3 border-t-2 border-line bg-paper px-4 py-3 sm:mx-0 sm:px-0 lg:static lg:border-t-0 lg:py-0 pendek:static">
         <Button variant="secondary" disabled={cardIndex === 0} onClick={() => goTo(cardIndex - 1)}><ArrowLeft aria-hidden size={19} />Kembali</Button>
         {cardIndex < lesson.cards.length - 1 ? (
           <Button onClick={() => goTo(cardIndex + 1)}>Lanjut<ArrowRight aria-hidden size={19} /></Button>
@@ -106,7 +100,7 @@ export function LessonReader({ lesson }: { lesson: LessonLevel }) {
         )}
       </div>
       <ExamContentNotice state={contentState} />
-      <Button variant="ghost" className="self-center px-2" disabled={!contentState.content} onClick={start}>Lewati, langsung latihan</Button>
+      {cardIndex < lesson.cards.length - 1 ? <Button variant="ghost" className="self-center px-2" disabled={!contentState.content} onClick={start}>Lewati, langsung latihan</Button> : null}
       </div>
       </div>
     </div>

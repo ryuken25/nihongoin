@@ -386,7 +386,7 @@
     ],
     "answerIndex": 1,
     "translation": "Karena cuaca buruk saat perjalanan minggu lalu, saya tidak terlalu menikmatinya.",
-    "explanation": "Perhatikan あまり dan 先週: jawabannya harus negatif dan lampau. Karena itu, pakai 楽しくありませんでした.",
+    "explanation": "Perhatikan あまり dan 先週. Jawabannya harus negatif dan lampau. Karena itu, pakai 楽しくありませんでした.",
     "whyWrong": [
       {
         "choiceIndex": 0,

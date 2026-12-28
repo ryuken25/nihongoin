@@ -76,7 +76,7 @@
     ],
     "answerIndex": 2,
     "translation": "Anda tidak masuk kelas karena flu dan ingin melihat catatan teman sekelas. Apa yang Anda ucapkan?",
-    "explanation": "Perhatikan arah bantuannya: kamu yang ingin melihat catatan teman, jadi pakai 見せてもらえませんか untuk meminta dengan sopan.",
+    "explanation": "Perhatikan arah bantuannya. Kamu yang ingin melihat catatan teman, jadi pakai 見せてもらえませんか untuk meminta dengan sopan.",
     "whyWrong": [
       {
         "choiceIndex": 0,

@@ -486,6 +486,8 @@ export async function applyMockAction(
       break;
     }
     case "finishSection": {
+      // Kiriman ulang setelah koneksi putus: bagian itu sudah selesai, jangan lewati bagian berikutnya.
+      if (action.sectionId && action.sectionId !== section.id) break;
       if (session.activeSectionIndex >= session.sections.length - 1) {
         throw new MockRuleError("SUBMIT_REQUIRED", "Kumpulkan simulasi pada bagian terakhir");
       }

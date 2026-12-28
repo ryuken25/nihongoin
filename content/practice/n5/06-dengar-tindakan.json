@@ -210,7 +210,7 @@
     ],
     "answerIndex": 3,
     "translation": "Apa yang akan dikerjakan murid sekarang?",
-    "explanation": "Pakai penanda tempatnya: ノートに untuk kegiatan di kelas, sedangkan 家で untuk PR di rumah. Bagian melihat gambar juga diundur ke besok.",
+    "explanation": "Pakai penanda tempatnya. ノートに untuk kegiatan di kelas, sedangkan 家で untuk PR di rumah. Bagian melihat gambar juga diundur ke besok.",
     "whyWrong": [
       {
         "choiceIndex": 0,
@@ -398,7 +398,7 @@
     ],
     "answerIndex": 2,
     "translation": "Apa yang akan mereka lakukan bersama setelah ini?",
-    "explanation": "Fokus pada kata いっしょに: cari kegiatan yang dilakukan berdua. Toilet hanya untuk laki-laki, sementara ajakan ホームへ行きましょう ditujukan kepada mereka berdua.",
+    "explanation": "Fokus pada kata いっしょに, lalu cari kegiatan yang dilakukan berdua. Toilet hanya untuk laki-laki, sementara ajakan ホームへ行きましょう ditujukan kepada mereka berdua.",
     "whyWrong": [
       {
         "choiceIndex": 0,
@@ -489,7 +489,7 @@
     ],
     "answerIndex": 0,
     "translation": "Anda berangkat dari rumah ke sekolah. Apa yang Anda ucapkan kepada orang di rumah saat keluar?",
-    "explanation": "Ingat pasangannya: orang yang pergi bilang いってきます, orang yang di rumah menjawab いってらっしゃい. Di sini kamu yang berangkat.",
+    "explanation": "Ingat pasangannya. Orang yang pergi bilang いってきます, orang yang di rumah menjawab いってらっしゃい. Di sini kamu yang berangkat.",
     "whyWrong": [
       {
         "choiceIndex": 1,
@@ -545,7 +545,7 @@
     ],
     "answerIndex": 2,
     "translation": "Makan malam telah disajikan di rumah teman. Apa yang Anda ucapkan sebelum makan?",
-    "explanation": "Waktu mengucapkannya yang menentukan: いただきます sebelum makan, ごちそうさまでした setelah makan. Makanannya baru disajikan, jadi kamu belum mulai makan.",
+    "explanation": "Waktu mengucapkannya yang menentukan. いただきます sebelum makan, ごちそうさまでした setelah makan. Makanannya baru disajikan, jadi kamu belum mulai makan.",
     "whyWrong": [
       {
         "choiceIndex": 0,

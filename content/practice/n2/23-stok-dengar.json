@@ -379,8 +379,8 @@
       },
       {
         "speaker": "tanaka",
-        "reading": "そうでしたね。しごとのかえりにかいものをしてからいえにはいろうとおもっていました。",
-        "script": "そうでしたね。{仕事|しごと}の{帰|かえ}りに{買|か}い{物|もの}をしてから{家|いえ}に{入|はい}ろうと{思|おも}っていました。",
+        "reading": "そうでしたね。しごとのかえりにかいものをしてからいえにかえろうとおもっていました。",
+        "script": "そうでしたね。{仕事|しごと}の{帰|かえ}りに{買|か}い{物|もの}をしてから{家|いえ}に{帰|かえ}ろうと{思|おも}っていました。",
         "audioSrc": "/media/n2/n2-ligi-205.mp3"
       },
       {
@@ -455,8 +455,8 @@
     "audioSegments": [
       {
         "speaker": "sato",
-        "reading": "らいげつから、このまちのごみのだしかたがすこしかわります。いままでは、ペットボトルをそのまましげんごみのふくろにいれていましたが、これからはラベルとふたをはずして、べつべつにあつめます。さいしょはめんどうにかんじるかもしれませんが、リサイクルをすすめるためにひつようです。なお、もえるごみのひはいままでとおなじです。また、しげんごみはあさはちじまでにだしてください。わからないひとは、しやくしょでもらえるあたらしいパンフレットをみてください。みなさん、ごきょうりょくをねがいします。",
-        "script": "{来月|らいげつ}から、この{町|まち}のごみの{出|だ}し{方|かた}が{少|すこ}し{変|か}わります。{今|いま}までは、ペットボトルをそのまま{資源|しげん}ごみの{袋|ふくろ}に{入|い}れていましたが、これからはラベルとふたを{外|はず}して、{別々|べつべつ}に{集|あつ}めます。{最初|さいしょ}は{面倒|めんどう}に{感|かん}じるかもしれませんが、リサイクルを{進|すす}めるために{必要|ひつよう}です。なお、{燃|も}えるごみの{日|ひ}は{今|いま}までと{同|おな}じです。また、{資源|しげん}ごみは{朝|あさ}{八時|はちじ}までに{出|だ}してください。{分|わ}からない{人|ひと}は、{市役所|しやくしょ}でもらえる{新|あたら}しいパンフレットを{見|み}てください。{皆|みな}さん、ご{協力|きょうりょく}を{願|ねが}いします。",
+        "reading": "らいげつから、このまちのごみのだしかたがすこしかわります。いままでは、ペットボトルをそのまましげんごみのふくろにいれていましたが、これからはラベルとふたをはずして、べつべつにあつめます。さいしょはめんどうにかんじるかもしれませんが、リサイクルをすすめるためにひつようです。なお、もえるごみのひはいままでとおなじです。また、しげんごみはあさはちじまでにだしてください。わからないひとは、しやくしょでもらえるあたらしいパンフレットをみてください。みなさん、ごきょうりょくをおねがいします。",
+        "script": "{来月|らいげつ}から、この{町|まち}のごみの{出|だ}し{方|かた}が{少|すこ}し{変|か}わります。{今|いま}までは、ペットボトルをそのまま{資源|しげん}ごみの{袋|ふくろ}に{入|い}れていましたが、これからはラベルとふたを{外|はず}して、{別々|べつべつ}に{集|あつ}めます。{最初|さいしょ}は{面倒|めんどう}に{感|かん}じるかもしれませんが、リサイクルを{進|すす}めるために{必要|ひつよう}です。なお、{燃|も}えるごみの{日|ひ}は{今|いま}までと{同|おな}じです。また、{資源|しげん}ごみは{朝|あさ}{八時|はちじ}までに{出|だ}してください。{分|わ}からない{人|ひと}は、{市役所|しやくしょ}でもらえる{新|あたら}しいパンフレットを{見|み}てください。{皆|みな}さん、ご{協力|きょうりょく}をお{願|ねが}いします。",
         "audioSrc": "/media/n2/n2-ligi-206.mp3"
       }
     ]
@@ -562,7 +562,7 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 308,
-    "prompt": "{女|おんな}の{人|ひと}の{返事|へんじ}はどれですか。",
+    "prompt": "{女|おんな}の{人|ひと}に{対|たい}する{返事|へんじ}はどれですか。",
     "choices": [
       {
         "text": "はい、{部長|ぶちょう}から{電話|でんわ}があったら、{折|お}り{返|かえ}し{連絡|れんらく}すると{伝|つた}えます。"
@@ -613,7 +613,7 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 309,
-    "prompt": "{男|おとこ}の{人|ひと}の{返事|へんじ}はどれですか。",
+    "prompt": "{男|おとこ}の{人|ひと}に{対|たい}する{返事|へんじ}はどれですか。",
     "choices": [
       {
         "text": "じゃあ、{引|ひ}っ{越|こ}しの{日|ひ}に{友達|ともだち}が{来|き}てくれるんですね。"
@@ -664,7 +664,7 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 310,
-    "prompt": "{女|おんな}の{人|ひと}の{返事|へんじ}はどれですか。",
+    "prompt": "{女|おんな}の{人|ひと}に{対|たい}する{返事|へんじ}はどれですか。",
     "choices": [
       {
         "text": "{最近|さいきん}は{忙|いそが}しくて、{写真|しゃしん}をやめたんですね。"
@@ -919,7 +919,7 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 315,
-    "prompt": "{男|おとこ}の{人|ひと}の{返事|へんじ}はどれですか。",
+    "prompt": "{男|おとこ}の{人|ひと}に{対|たい}する{返事|へんじ}はどれですか。",
     "choices": [
       {
         "text": "{工事|こうじ}が{終|お}わったら、{駅前|えきまえ}のバス{停|てい}は{使|つか}えませんね。"
@@ -933,18 +933,18 @@
     ],
     "answerIndex": 2,
     "translation": "Balasan yang mana?",
-    "explanation": "Yamada menjelaskan bahwa bus stop di depan stasiun sedang dipindahkan ke dekat pintu keluar seberang sampai minggu depan karena pekerjaan. Balasan yang cocok adalah yang memahami lokasi baru itu.",
+    "explanation": "Yamada menjelaskan bahwa halte di depan stasiun sedang dipindahkan ke dekat pintu keluar seberang sampai minggu depan karena pekerjaan. Balasan yang cocok adalah yang memahami lokasi baru itu.",
     "whyWrong": [
       {
         "choiceIndex": 0,
-        "reason": "工事が終わったら、駅前のバス停は使えませんね berarti setelah pekerjaan selesai bus stop depan stasiun tidak bisa dipakai, padahal setelah selesai justru bisa dipakai lagi."
+        "reason": "工事が終わったら、駅前のバス停は使えませんね berarti setelah pekerjaan selesai halte depan stasiun tidak bisa dipakai, padahal setelah selesai justru bisa dipakai lagi."
       },
       {
         "choiceIndex": 1,
-        "reason": "では、来週まで駅前で待ちます berarti menunggu di depan stasiun sampai minggu depan, padahal bus stop-nya justru dipindahkan ke seberang."
+        "reason": "では、来週まで駅前で待ちます berarti menunggu di depan stasiun sampai minggu depan, padahal haltenya justru dipindahkan ke seberang."
       }
     ],
-    "evidence": "駅前のバス停は工事のため、来週まで反対側の出口を出たところに移っています menunjukkan lokasi bus stop sementara ada di seberang, jadi balasan tepat mengarah ke 反対側の出口.",
+    "evidence": "駅前のバス停は工事のため、来週まで反対側の出口を出たところに移っています menunjukkan lokasi halte sementara ada di seberang, jadi balasan tepat mengarah ke 反対側の出口.",
     "tags": [
       "mendengar",
       "stasiun",
@@ -970,7 +970,7 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 316,
-    "prompt": "{女|おんな}の{人|ひと}の{返事|へんじ}はどれですか。",
+    "prompt": "{女|おんな}の{人|ひと}に{対|たい}する{返事|へんじ}はどれですか。",
     "choices": [
       {
         "text": "ごめん、{急用|きゅうよう}が{終|お}わったら、{明日|あした}の{夜|よる}に{入|はい}ってね。"
@@ -1021,7 +1021,7 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 317,
-    "prompt": "{男|おとこ}の{人|ひと}の{返事|へんじ}はどれですか。",
+    "prompt": "{男|おとこ}の{人|ひと}に{対|たい}する{返事|へんじ}はどれですか。",
     "choices": [
       {
         "text": "それなら、{塩|しお}をもう{少|すこ}し{足|た}すと、ちょうどいい{味|あじ}になりますよ。"
@@ -1072,7 +1072,7 @@
     "timedSection": "listening",
     "scoringSection": "listening",
     "order": 318,
-    "prompt": "{女|おんな}の{人|ひと}の{返事|へんじ}はどれですか。",
+    "prompt": "{女|おんな}の{人|ひと}に{対|たい}する{返事|へんじ}はどれですか。",
     "choices": [
       {
         "text": "ええ、{目上|めうえ}の{人|ひと}には{深|ふか}くお{辞儀|じぎ}をするのが{一般的|いっぱんてき}ですよ。"
@@ -1086,18 +1086,18 @@
     ],
     "answerIndex": 0,
     "translation": "Balasan yang mana?",
-    "explanation": "Aoi bertanya apakah sudut bow berbeda tergantung lawan bicara. Balasan tepat membenarkan bahwa untuk orang yang lebih senior biasanya bow lebih dalam.",
+    "explanation": "Aoi bertanya apakah sudut membungkuk berbeda tergantung lawan bicara. Balasan tepat membenarkan bahwa untuk orang yang lebih senior biasanya kita membungkuk lebih dalam.",
     "whyWrong": [
       {
         "choiceIndex": 1,
-        "reason": "いいえ、お辞儀の角度は相手が誰でも同じでいいですよ berarti sudut bow boleh sama untuk siapa pun, padahal dalam budaya Jepang sudutnya bisa berbeda tergantung lawan bicara."
+        "reason": "いいえ、お辞儀の角度は相手が誰でも同じでいいですよ berarti sudut membungkuk boleh sama untuk siapa pun, padahal dalam budaya Jepang sudutnya bisa berbeda tergantung lawan bicara."
       },
       {
         "choiceIndex": 2,
-        "reason": "いいえ、日本ではお辞儀をしないで話すのが礼儀ですよ berarti tidak bow saat berbicara justru sopan, padahal bow adalah bagian penting dari kesopanan."
+        "reason": "いいえ、日本ではお辞儀をしないで話すのが礼儀ですよ berarti tidak membungkuk saat berbicara justru sopan, padahal membungkuk adalah bagian penting dari kesopanan."
       }
     ],
-    "evidence": "相手によって角度を変えると聞いたんですが、本当ですか menanyakan apakah sudut bow berubah tergantung lawan bicara, jadi balasan tepat membenarkan dan menyebut 目上の人には深くお辞儀をする.",
+    "evidence": "相手によって角度を変えると聞いたんですが、本当ですか menanyakan apakah sudut membungkuk berubah tergantung lawan bicara, jadi balasan tepat membenarkan dan menyebut 目上の人には深くお辞儀をする.",
     "tags": [
       "mendengar",
       "budaya",
@@ -1168,8 +1168,8 @@
     "audioSegments": [
       {
         "speaker": "ren",
-        "reading": "すみません、きょうからそうだんにきました。へやでかえるどうぶつをさがしています。",
-        "script": "すみません、{今日|きょう}から{相談|そうだん}に{来|き}ました。{部屋|へや}で{飼|か}える{動物|どうぶつ}を{探|さが}しています。",
+        "reading": "すみません、きょうはそうだんにきました。へやでかえるどうぶつをさがしています。",
+        "script": "すみません、{今日|きょう}は{相談|そうだん}に{来|き}ました。{部屋|へや}で{飼|か}える{動物|どうぶつ}を{探|さが}しています。",
         "audioSrc": "/media/n2/n2-lisp-201.mp3"
       },
       {
@@ -1304,8 +1304,8 @@
       },
       {
         "speaker": "misaki",
-        "reading": "それはたいへんですね。でも、そぼさんもよろこびますね。",
-        "script": "それは{大変|たいへん}ですね。でも、{祖母|そぼ}さんも{喜|よろこ}びますね。",
+        "reading": "それはたいへんですね。でも、おばあさんもよろこびますね。",
+        "script": "それは{大変|たいへん}ですね。でも、おばあさんも{喜|よろこ}びますね。",
         "audioSrc": "/media/n2/n2-lisp-202.mp3"
       },
       {
@@ -1340,7 +1340,7 @@
     ],
     "answerIndex": 3,
     "translation": "Apa yang pertama-tama akan ditangani pria itu di pekerjaan paruh waktunya?",
-    "explanation": "Lowongan yang sedang dibuka memang untuk staf dapur dan dia juga suka memasak, tetapi dapurnya sedang cukup orang. Karena itu dia diminta mulai di bagian hall tiga hari seminggu dari sore, dan dapur baru akan diajari setelah terbiasa.",
+    "explanation": "Pekerjaan dapur memang sempat ditanyakan dan dia juga suka memasak, tetapi dapurnya sedang cukup orang. Karena itu dia diminta mulai di bagian hall tiga hari seminggu dari sore, dan dapur baru akan diajari setelah terbiasa.",
     "whyWrong": [
       {
         "choiceIndex": 0,
@@ -1380,8 +1380,8 @@
       },
       {
         "speaker": "sato",
-        "reading": "そうですか。いま、キッチンのスタッフをぼしゅうしているんですが、りょうりはとくいですか。",
-        "script": "そうですか。{今|いま}、キッチンのスタッフを{募集|ぼしゅう}しているんですが、{料理|りょうり}は{得意|とくい}ですか。",
+        "reading": "そうですか。うちにはキッチンのしごともあるんですが、りょうりはとくいですか。",
+        "script": "そうですか。うちにはキッチンの{仕事|しごと}もあるんですが、{料理|りょうり}は{得意|とくい}ですか。",
         "audioSrc": "/media/n2/n2-lisp-203.mp3"
       },
       {
@@ -1423,7 +1423,7 @@
         "text": "{友達|ともだち}と{山|やま}に{登|のぼ}ります。"
       },
       {
-        "text": "{新|あたら}しいカメラを{買|か}いに行きます。"
+        "text": "{新|あたら}しいカメラを{買|か}いに{行|い}きます。"
       }
     ],
     "answerIndex": 1,
@@ -1622,7 +1622,7 @@
     ],
     "answerIndex": 2,
     "translation": "Apa yang akan dibawa pria itu pada hari pertandingan?",
-    "explanation": "Pria itu ikut pertandingan bulu tangkis, tetapi yang ditanyakan adalah barang yang dibawa. Formulir pendaftaran sudah dikumpulkan sehari sebelumnya, makan siang sudah dipesan, dan raket bisa dipinjam di tempat. Karena gym melarang sepatu dipakai di luar, dia harus membawa sepatu untuk dipakai di dalam.",
+    "explanation": "Pria itu ikut pertandingan bulu tangkis, tetapi yang ditanyakan adalah barang yang dibawa. Formulir pendaftaran sudah dikumpulkan kemarin, makan siang sudah dipesan, dan raket bisa dipinjam di tempat. Karena sepatu dari luar tidak boleh dipakai di gedung olahraga, dia harus membawa sepatu untuk dipakai di dalam.",
     "whyWrong": [
       {
         "choiceIndex": 0,
@@ -1630,7 +1630,7 @@
       },
       {
         "choiceIndex": 1,
-        "reason": "申込書 artinya formulir pendaftaran, tapi formulir itu sudah dikumpulkan sehari sebelumnya sehingga tidak perlu dibawa lagi."
+        "reason": "申込書 artinya formulir pendaftaran, tapi formulir itu sudah dikumpulkan kemarin sehingga tidak perlu dibawa lagi."
       },
       {
         "choiceIndex": 3,
@@ -1668,8 +1668,8 @@
       },
       {
         "speaker": "ren",
-        "reading": "はちじにたいいくかんのまえだよ。うけつけにだすもうしこみしょは、まえのひにだしておいたからもっていかない。べんとうもちゅうもんしたし、ラケットもかいじょうでかりられるんだ。",
-        "script": "{八時|はちじ}に{体育館|たいいくかん}の{前|まえ}だよ。{受付|うけつけ}に{出|だ}す{申込書|もうしこみしょ}は、{前|まえ}の{日|ひ}に{出|だ}しておいたから{持|も}っていかない。{弁当|べんとう}も{注文|ちゅうもん}したし、ラケットも{会場|かいじょう}で{借|か}りられるんだ。",
+        "reading": "はちじにたいいくかんのまえだよ。うけつけにだすもうしこみしょは、きのうだしておいたからもっていかない。べんとうもちゅうもんしたし、ラケットもかいじょうでかりられるんだ。",
+        "script": "{八時|はちじ}に{体育館|たいいくかん}の{前|まえ}だよ。{受付|うけつけ}に{出|だ}す{申込書|もうしこみしょ}は、{昨日|きのう}{出|だ}しておいたから{持|も}っていかない。{弁当|べんとう}も{注文|ちゅうもん}したし、ラケットも{会場|かいじょう}で{借|か}りられるんだ。",
         "audioSrc": "/media/n2/n2-lisp-206.mp3"
       },
       {
@@ -2262,8 +2262,8 @@
       },
       {
         "speaker": "aoi",
-        "reading": "うちわはわたしがうけつけへはこんで、くばります。それより、ステージのいすをかいじょうへならべないといけません。",
-        "script": "うちわは{私|わたし}が{受付|うけつけ}へ{運|はこ}んで、{配|くば}ります。それより、ステージのいすを{会場|かいじょう}へ{並|なら}べないといけません。",
+        "reading": "うちわはわたしがうけつけへはこんで、くばります。それより、ステージのいすをかいじょうにならべないといけません。",
+        "script": "うちわは{私|わたし}が{受付|うけつけ}へ{運|はこ}んで、{配|くば}ります。それより、ステージのいすを{会場|かいじょう}に{並|なら}べないといけません。",
         "audioSrc": "/media/n2/n2-lita-206.mp3"
       },
       {

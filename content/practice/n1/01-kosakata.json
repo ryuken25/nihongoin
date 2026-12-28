@@ -391,7 +391,7 @@
     "timedSection": "language_reading",
     "scoringSection": "language",
     "order": 8,
-    "prompt": "魚が死んだのは、工場から流れ出た油で川の水が＿＿＿したためだった。",
+    "prompt": "魚が死んだのは、工場から流れ出た油で川の水が＿＿＿されたためだった。",
     "choices": [
       {
         "text": "浄化"
@@ -423,7 +423,7 @@
         "reason": "消毒 berarti disinfeksi, sedangkan kalimatnya membahas air yang tercemar minyak dari pabrik."
       }
     ],
-    "evidence": "川の水が汚染したとは、川の水が汚れたという意味である。",
+    "evidence": "川の水が汚染されたとは、川の水が汚れたという意味である。",
     "tags": [
       "kosakata",
       "lingkungan",
@@ -446,7 +446,7 @@
     "timedSection": "language_reading",
     "scoringSection": "language",
     "order": 9,
-    "prompt": "利用規約の表現が＿＿＿ため、同じ案内を受けても客によって解釈が分かれていた。",
+    "prompt": "利用規約の表現が＿＿＿、同じ案内を受けても客によって解釈が分かれていた。",
     "choices": [
       {
         "text": "明確で"

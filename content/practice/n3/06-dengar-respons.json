@@ -132,7 +132,7 @@
     ],
     "answerIndex": 0,
     "translation": "Manakah balasan yang tepat?",
-    "explanation": "Tangkap 何が必要ですか: yang ditanya adalah hal yang dibutuhkan untuk mendaftar. メールアドレスが必要です menjawab langsung.",
+    "explanation": "Tangkap 何が必要ですか. Yang ditanya adalah hal yang dibutuhkan untuk mendaftar. メールアドレスが必要です menjawab langsung.",
     "whyWrong": [
       {
         "choiceIndex": 1,

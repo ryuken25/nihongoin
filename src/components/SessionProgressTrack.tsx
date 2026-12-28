@@ -29,6 +29,8 @@ export function SessionProgressTrack({
   const stations = Array.from({ length: safeMax }, (_, index) => index);
   const markerRatio = safeMax <= 1 ? 0.5 : Math.min(Math.max(clamped / safeMax, 0), 1);
 
+  const doneRatio = safeMax > 12 ? markerRatio : safeMax <= 1 ? 0 : currentStation / (safeMax - 1);
+
   return (
     <div className={cn("min-w-0", className)}>
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm text-ink/75">
@@ -43,7 +45,8 @@ export function SessionProgressTrack({
         aria-valuenow={clamped}
         className="relative flex h-8 items-center px-2.5"
       >
-        <span aria-hidden className="absolute left-2.5 right-2.5 top-1/2 h-1 -translate-y-1/2 rounded-full bg-action" />
+        <span aria-hidden className="absolute left-2.5 right-2.5 top-1/2 h-1 -translate-y-1/2 rounded-full bg-line" />
+        <span aria-hidden data-track-done className="absolute left-2.5 right-2.5 top-1/2 h-1 origin-left -translate-y-1/2 rounded-full bg-action" style={{ scale: `${doneRatio} 1` }} />
         {safeMax <= 12 ? (
           <ol aria-hidden className={safeMax === 1 ? "relative z-10 flex w-full items-center justify-center" : "relative z-10 flex w-full items-center justify-between"}>
             {stations.map((index) => {
@@ -58,7 +61,7 @@ export function SessionProgressTrack({
                     data-station-passed={passed ? "true" : undefined}
                     className={cn(
                       "flex items-center justify-center rounded-full border-2",
-                      !current && passed && outcomes?.[index] === false ? "border-wrong" : "border-action",
+                      !current && passed && outcomes?.[index] === false ? "border-wrong" : current || passed ? "border-action" : "border-line",
                       current
                         ? "h-5 w-5 bg-action"
                         : passed

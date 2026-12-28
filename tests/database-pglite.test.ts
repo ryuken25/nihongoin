@@ -204,6 +204,21 @@ describe("kode email dan batas laju", () => {
     await expectHttpCode(verifyEmailLink({ database, link: latest, ip: "ip-link", secret: SECRET, now: NOW + 4000 }), "CODE_USED");
   });
 
+  it("tautan email tetap bisa dipakai walau orang lain menebak kodenya berkali-kali", async () => {
+    const texts: string[] = [];
+    const sender = { send: async (message: { text: string }) => { texts.push(message.text); } };
+    await requestEmailCode({ database, email: "terkunci@example.test", ip: "ip-asli", secret: SECRET, sender, appUrl: "https://app.example", now: NOW });
+    const code = /Kode masuk: (\d{6})/.exec(texts[0]!)![1]!;
+    const wrong = String((Number(code) + 1) % 1_000_000).padStart(6, "0");
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+      await expectHttpCode(verifyEmailCode({ database, email: "terkunci@example.test", code: wrong, ip: "ip-lain", secret: SECRET, now: NOW + 1000 + attempt }), "CODE_INVALID");
+    }
+    await expectHttpCode(verifyEmailCode({ database, email: "terkunci@example.test", code, ip: "ip-asli", secret: SECRET, now: NOW + 2000 }), "CODE_ATTEMPTS_EXCEEDED");
+    const link = new URLSearchParams(new URL(/https:\S+/.exec(texts[0]!)![0]).hash.slice(1)).get("tautan")!;
+    const login = await verifyEmailLink({ database, link, ip: "ip-asli", secret: SECRET, now: NOW + 3000 });
+    expect(login.user.email).toBe("terkunci@example.test");
+  });
+
   it("memberi tahu kalau email gagal dikirim", async () => {
     const sender = { send: async () => { throw new Error("gagal"); } };
     await expectHttpCode(requestEmailCode({ database, email: "gagal@example.test", ip: "ip-gagal", secret: SECRET, sender, now: NOW }), "EMAIL_SEND_FAILED");

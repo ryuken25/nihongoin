@@ -4,8 +4,8 @@
     "id": "n2-stim-kafe-akhir-pekan",
     "exam": "n2",
     "title": "週末の手伝い",
-    "text": "大学の近くにある喫茶店を、友人と週末に手伝っている。店主の佐藤さんは、腰を痛めてから、昼時だけでも若い人に手伝ってほしいと相談してきた。私は店に入って三日目に、コーヒーを入れる機械の使い方を一度説明してもらった( 1 )＿＿＿、ボタンが多くてすぐには覚えられず、閉店後にもう一度教えてもらった。来週の土曜日に何時から手伝えるかは、ゼミの発表が何時に終わるか( 2 )＿＿＿、店に入る時間を変えたいと思っている。初めは、素人が店に入ることで佐藤さんに余計な気を使わせるのではないかと心配した。しかし、佐藤さんは私たちを負担に感じる( 3 )＿＿＿、「若い人と話すのが楽しい」と言って、毎回帰りにお茶を出してくれる。おかげで、手伝う日が楽しみになった。",
-    "translation": "Saya dan seorang teman membantu sebuah kafe di dekat kampus pada akhir pekan. Setelah pinggangnya sakit, pemilik kafe, Sato, meminta bantuan orang muda meski hanya pada jam makan siang. Pada hari ketiga saya di kafe, saya menerima satu kali penjelasan tentang cara menggunakan mesin kopi ( 1 )＿＿＿. Ada banyak tombol sehingga saya tidak langsung dapat mengingatnya dan meminta diajari sekali lagi setelah kafe tutup. Pukul berapa saya dapat mulai membantu Sabtu depan akan berubah ( 2 )＿＿＿ pukul berapa presentasi seminar selesai, jadi saya ingin mengubah waktu masuk kafe. Awalnya saya khawatir kehadiran orang awam di kafe akan membuat Sato harus terlalu berhati-hati kepada kami. Namun, mengenai kemungkinan Sato merasa kami beban ( 3 )＿＿＿, ia justru berkata, 'Senang bisa berbicara dengan orang muda,' dan setiap kali menyajikan teh kepada kami sebelum pulang. Berkat itu, saya menantikan hari saya membantu.",
+    "text": "大学の近くにある喫茶店を、友人と週末に手伝っている。店主の佐藤さんは、腰を痛めてから、昼時だけでも若い人に手伝ってほしいと相談してきた。私は店に入って三日目に、コーヒーを入れる機械の使い方を一度説明してもらった( 1 )＿＿＿、ボタンが多くてすぐには覚えられず、閉店後にもう一度教えてもらった。来週の土曜日は、ゼミの発表が何時に終わるか( 2 )＿＿＿、店に入る時間を変えたいと思っている。初めは、素人が店に入ることで佐藤さんに余計な気を使わせるのではないかと心配した。しかし、佐藤さんは私たちを負担に感じる( 3 )＿＿＿、「若い人と話すのが楽しい」と言って、毎回帰りにお茶を出してくれる。おかげで、手伝う日が楽しみになった。",
+    "translation": "Saya dan seorang teman membantu sebuah kafe di dekat kampus pada akhir pekan. Setelah pinggangnya sakit, pemilik kafe, Sato, meminta bantuan orang muda meski hanya pada jam makan siang. Pada hari ketiga saya di kafe, saya menerima satu kali penjelasan tentang cara menggunakan mesin kopi ( 1 )＿＿＿. Ada banyak tombol sehingga saya tidak langsung dapat mengingatnya dan meminta diajari sekali lagi setelah kafe tutup. Untuk Sabtu depan, saya ingin mengubah waktu masuk kafe ( 2 )＿＿＿ pukul berapa presentasi seminar selesai. Awalnya saya khawatir kehadiran orang awam di kafe akan membuat Sato harus terlalu berhati-hati kepada kami. Namun, mengenai kemungkinan Sato merasa kami beban ( 3 )＿＿＿, ia justru berkata, 'Senang bisa berbicara dengan orang muda,' dan setiap kali menyajikan teh kepada kami sebelum pulang. Berkat itu, saya menantikan hari saya membantu.",
     "version": 1,
     "status": "ai_checked",
     "review": {
@@ -78,7 +78,7 @@
     "scoringSection": "language",
     "stimulusId": "n2-stim-kafe-akhir-pekan",
     "order": 2,
-    "prompt": "来週の土曜日に何時から手伝えるかは、ゼミの発表が何時に終わるか( 2 )＿＿＿、店に入る時間を変えたいと思っている。",
+    "prompt": "来週の土曜日は、ゼミの発表が何時に終わるか( 2 )＿＿＿、店に入る時間を変えたいと思っている。",
     "choices": [
       {
         "text": "次第で"
@@ -94,7 +94,7 @@
       }
     ],
     "answerIndex": 0,
-    "translation": "Pukul berapa saya dapat mulai membantu Sabtu depan akan berubah ( 2 )＿＿＿ pukul berapa presentasi seminar selesai, jadi saya ingin mengubah waktu masuk kafe.",
+    "translation": "Untuk Sabtu depan, saya ingin mengubah waktu masuk kafe ( 2 )＿＿＿ pukul berapa presentasi seminar selesai.",
     "explanation": "Waktu datang ke kafe mengikuti selesainya presentasi. 次第で berarti tergantung pada, jadi jam masuk baru dapat ditentukan setelah waktu selesainya presentasi diketahui.",
     "whyWrong": [
       {
@@ -107,10 +107,10 @@
       },
       {
         "choiceIndex": 3,
-        "reason": "どころか berarti jauh dari atau bukan saatnya, padahal selesainya presentasi justru menjadi dasar untuk menentukan jam masuk kafe."
+        "reason": "どころか berarti jangankan atau jauh dari, padahal selesainya presentasi justru menjadi dasar untuk menentukan jam masuk kafe."
       }
     ],
-    "evidence": "何時から手伝えるか bergantung pada ゼミの発表が何時に終わるか. Bentuk 次第で menghubungkan selesainya presentasi dengan perubahan waktu masuk kafe.",
+    "evidence": "店に入る時間 bergantung pada ゼミの発表が何時に終わるか. Bentuk 次第で menghubungkan selesainya presentasi dengan perubahan waktu masuk kafe.",
     "tags": [
       "tata-bahasa",
       "次第",

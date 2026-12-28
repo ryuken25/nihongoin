@@ -621,7 +621,7 @@
     "whyWrong": [
       {
         "choiceIndex": 1,
-        "reason": "からでないと berarti kalau tidak karena atau sebelum, dan menuntut syarat. Kalimat ini tidak menyatakan syarat yang harus dipenuhi."
+        "reason": "からでないと berarti kalau belum melakukan sesuatu dulu, jadi menyatakan syarat. Kalimat ini tidak menyatakan syarat yang harus dipenuhi."
       },
       {
         "choiceIndex": 2,
@@ -1107,7 +1107,7 @@
     "whyWrong": [
       {
         "choiceIndex": 0,
-        "reason": "気味 berarti atidak atau sedikit dan menggambarkan keadaan yang sudah mulai terasa. Tidak cocok untuk kemungkinan buruk di masa depan setelah tindakan menegur."
+        "reason": "気味 berarti agak atau sedikit dan menggambarkan keadaan yang sudah mulai terasa. Tidak cocok untuk kemungkinan buruk di masa depan setelah tindakan menegur."
       },
       {
         "choiceIndex": 1,
@@ -1256,7 +1256,7 @@
         "text": "いぜん"
       },
       {
-        "text": "いそん"
+        "text": "いそう"
       },
       {
         "text": "いぞん"
@@ -1275,7 +1275,7 @@
       },
       {
         "choiceIndex": 1,
-        "reason": "いそん adalah bacaan 異存 yang berarti keberatan, jadi tidak cocok dengan ketergantungan pada kopi."
+        "reason": "いそう adalah bacaan 移送 yang berarti pemindahan, jadi tidak cocok dengan ketergantungan pada kopi."
       },
       {
         "choiceIndex": 3,
@@ -1381,7 +1381,7 @@
     "whyWrong": [
       {
         "choiceIndex": 0,
-        "reason": "かしげた berasal dari 傾げる, biasanya untuk mencondongkan kepala atau memiringkan pendapat, tidak cocok untuk rumah yang miring."
+        "reason": "かしげた berasal dari 傾げる, biasanya untuk memiringkan kepala saat heran atau ragu, tidak cocok untuk rumah yang miring."
       },
       {
         "choiceIndex": 2,
@@ -1693,16 +1693,16 @@
     "prompt": "駅の係員は、ホームでは走らないよう乗客に[[うながした]]。",
     "choices": [
       {
-        "text": "伺う"
+        "text": "伺った"
       },
       {
-        "text": "促す"
+        "text": "促した"
       },
       {
-        "text": "疑う"
+        "text": "疑った"
       },
       {
-        "text": "侵す"
+        "text": "侵した"
       }
     ],
     "answerIndex": 1,
@@ -2200,7 +2200,7 @@
     ],
     "answerIndex": 2,
     "translation": "Mulai bulan depan, diputuskan untuk melaksanakan sistem pelatihan baru bagi seluruh karyawan.",
-    "explanation": "Melaksanakan suatu制度 atau kegiatan resmi disebut 実施する. Bagian 来月から全社員を対象に menunjukkan kegiatan itu benar-benar dijalankan.",
+    "explanation": "Melaksanakan suatu sistem atau kegiatan resmi disebut 実施する. Bagian 来月から全社員を対象に menunjukkan kegiatan itu benar-benar dijalankan.",
     "whyWrong": [
       {
         "choiceIndex": 0,
@@ -3659,7 +3659,7 @@
         "text": "毎月の家計を見直して、無駄な支出を減らすことにした。"
       },
       {
-        "text": "駅で友達と待ち合わせたが、なかなか来ないので時計を見直した。"
+        "text": "駅で友達と待ち合わせたが、なかなか来ないので電話で見直した。"
       },
       {
         "text": "部屋が暗いので、電球を新しいものに見直した。"
@@ -3675,7 +3675,7 @@
       },
       {
         "choiceIndex": 2,
-        "reason": "見直す berarti meninjau ulang untuk memperbaiki, bukan cuma melihat jam. Di sini seharusnya 時計を確認した."
+        "reason": "見直す berarti meninjau ulang untuk memperbaiki, bukan menghubungi orang. Di sini seharusnya 電話で連絡した."
       },
       {
         "choiceIndex": 3,

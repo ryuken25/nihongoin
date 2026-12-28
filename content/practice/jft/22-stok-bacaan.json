@@ -76,8 +76,8 @@
     "id": "jft-stim-inse-202",
     "exam": "jft",
     "title": "{市民|しみん}スポーツセンター",
-    "text": "【{市民|しみん}スポーツセンター】の{案内|あんない}です。{大人|おとな}は１{回|かい}４００{円|えん}、{高校生|こうこうせい}までは２００{円|えん}です。{初|はじ}めて{使|つか}う{人|ひと}は、{受付|うけつけ}で{申込書|もうしこみしょ}を{書|か}いて、３０{分|ぷん}の{説明|せつめい}を{受|う}けてください。{説明|せつめい}は{毎日|まいにち}{午前|ごぜん}１０{時|じ}と{午後|ごご}２{時|じ}からです。{運動|うんどう}するときの{服|ふく}と、{室内用|しつないよう}の{靴|くつ}を{持|も}ってきてください。{靴|くつ}を{借|か}りることもできますが、１{回|かい}１００{円|えん}かかります。{水|みず}は{自分|じぶん}で{持|も}ってきてください。ロッカーは{無料|むりょう}です。シャワーは{夜|よる}９{時|じ}まで{使|つか}えます。{室内|しつない}では{写真|しゃしん}を{撮|と}らないでください。{夜|よる}８{時|じ}までです。{毎月|まいつき}{第|だい}３{月曜日|げつようび}は{休|やす}みです。",
-    "translation": "Ini pengumuman Pusat Olahraga Kota. Biayanya 400 yen sekali untuk dewasa dan 200 yen sampai siswa SMA. Orang yang pertama kali memakai harus menulis formulir di resepsionis dan mengikuti penjelasan 30 menit. Penjelasan diadakan setiap hari pukul 10.00 dan pukul 14.00. Bawa pakaian olahraga dan sepatu indoor. Sepatu juga bisa dipinjam dengan biaya 100 yen sekali. Bawa air minum sendiri. Loker gratis. Shower bisa dipakai sampai pukul 21.00. Jangan memotret di dalam ruangan. Pusat olahraga buka sampai pukul 20.00. Setiap Senin ketiga libur.",
+    "text": "【{市民|しみん}スポーツセンター】の{案内|あんない}です。{大人|おとな}は１{回|かい}４００{円|えん}、{高校生|こうこうせい}までは２００{円|えん}です。{初|はじ}めて{使|つか}う{人|ひと}は、{受付|うけつけ}で{申込書|もうしこみしょ}を{書|か}いて、３０{分|ぷん}の{説明|せつめい}を{受|う}けてください。{説明|せつめい}は{毎日|まいにち}{午前|ごぜん}１０{時|じ}と{午後|ごご}２{時|じ}からです。{運動|うんどう}するときの{服|ふく}と、{室内用|しつないよう}の{靴|くつ}を{持|も}ってきてください。{靴|くつ}を{借|か}りることもできますが、１{回|かい}１００{円|えん}かかります。{水|みず}は{自分|じぶん}で{持|も}ってきてください。ロッカーは{無料|むりょう}です。シャワーは{夜|よる}７{時|じ}{半|はん}まで{使|つか}えます。{室内|しつない}では{写真|しゃしん}を{撮|と}らないでください。センターは{夜|よる}８{時|じ}までです。{毎月|まいつき}{第|だい}３{月曜日|げつようび}は{休|やす}みです。",
+    "translation": "Ini pengumuman Pusat Olahraga Kota. Biayanya 400 yen sekali untuk dewasa dan 200 yen sampai siswa SMA. Orang yang pertama kali memakai harus menulis formulir di resepsionis dan mengikuti penjelasan 30 menit. Penjelasan diadakan setiap hari pukul 10.00 dan pukul 14.00. Bawa pakaian olahraga dan sepatu indoor. Sepatu juga bisa dipinjam dengan biaya 100 yen sekali. Bawa air minum sendiri. Loker gratis. Shower bisa dipakai sampai pukul 19.30. Jangan memotret di dalam ruangan. Pusat olahraga buka sampai pukul 20.00. Setiap Senin ketiga libur.",
     "version": 1,
     "status": "ai_checked",
     "review": {
@@ -198,7 +198,7 @@
         "reason": "毎月５００円を払って、４月５日までに教室に申し込む berarti membayar 500 yen setiap bulan dan mendaftar kelas paling lambat 5 April. Biaya 500 yen hanya untuk buku teks, bukan biaya bulanan, dan batas 5 April adalah untuk penitipan anak."
       }
     ],
-    "evidence": "「小さい子どもを預けたい人は、４月５日までに申し込んでください」と「申し込みは４月１０日までに、電話か窓口でしてください」が二つの締め切りを示しています。",
+    "evidence": "小さい子どもを預けたい人は、４月５日までに申し込んでください dan 申し込みは４月１０日までに、電話か窓口でしてください menunjukkan dua batas waktunya.",
     "tags": [
       "cari-informasi",
       "kursus",
@@ -292,7 +292,7 @@
     "id": "jft-stim-inse-205",
     "exam": "jft",
     "title": "{会社|かいしゃ}の{寮|りょう}のペット",
-    "text": "【{会社|かいしゃ}の{寮|りょう}のペット】{寮|りょう}では、{猫|ねこ}と{小|ちい}さな{犬|いぬ}を{飼|か}うことができます。{一|ひと}つの{部屋|へや}で２{匹|ひき}までです。ペットは１０キロより{軽|かる}いです。{飼|か}いたいときは、{前|まえ}の{月|つき}の{１０日|とおか}までに{管理人|かんりにん}に{申込書|もうしこみしょ}を{出|だ}してください。{申込書|もうしこみしょ}と{一緒|いっしょ}に、{動物|どうぶつ}の{病院|びょういん}の{紙|かみ}を{見|み}せてください。{紙|かみ}には、{注射|ちゅうしゃ}をした{日|ひ}が{書|か}いてあります。{毎月|まいつき}１０００{円|えん}を{管理人|かんりにん}に{払|はら}ってください。ペットは、{部屋|へや}と{決|き}めた{所|ところ}だけで{歩|ある}かせてください。エレベーターでは、{籠|かご}に{入|い}れてください。{夜|よる}は{鳴|な}かないようにしてください。",
+    "text": "【{会社|かいしゃ}の{寮|りょう}のペット】{寮|りょう}では、{猫|ねこ}と{小|ちい}さな{犬|いぬ}を{飼|か}うことができます。{一|ひと}つの{部屋|へや}で２{匹|ひき}までです。１０キロより{軽|かる}いペットだけです。{飼|か}いたいときは、{前|まえ}の{月|つき}の{１０日|とおか}までに{管理人|かんりにん}に{申込書|もうしこみしょ}を{出|だ}してください。{申込書|もうしこみしょ}と{一緒|いっしょ}に、{動物|どうぶつ}の{病院|びょういん}の{紙|かみ}を{見|み}せてください。{紙|かみ}には、{注射|ちゅうしゃ}をした{日|ひ}が{書|か}いてあります。{毎月|まいつき}１０００{円|えん}を{管理人|かんりにん}に{払|はら}ってください。ペットは、{部屋|へや}と{決|き}めた{所|ところ}だけで{歩|ある}かせてください。エレベーターでは、{籠|かご}に{入|い}れてください。{夜|よる}は{鳴|な}かないようにしてください。",
     "translation": "Di asrama perusahaan, penghuni boleh memelihara kucing dan anjing kecil. Satu kamar maksimal dua ekor. Hewan peliharaan harus lebih ringan dari 10 kg. Jika ingin memelihara, serahkan formulir permohonan kepada pengelola asrama paling lambat tanggal 10 bulan sebelumnya. Bersama formulir, tunjukkan surat dari klinik hewan. Di surat itu tertulis tanggal suntikan. Bayar 1000 yen setiap bulan kepada pengelola asrama. Hewan peliharaan hanya boleh diajak berjalan di kamar dan tempat yang sudah ditentukan. Di lift, masukkan hewan ke keranjang. Pada malam hari, jangan sampai hewan bersuara.",
     "version": 1,
     "status": "ai_checked",
@@ -436,8 +436,8 @@
     "id": "jft-stim-inse-207",
     "exam": "jft",
     "title": "スーパーみどりのお{知|し}らせ",
-    "text": "【スーパーみどり】{毎週|まいしゅう}{水曜日|すいようび}は「ポイント２{倍|ばい}の{日|ひ}」です。ポイントカードをレジで{出|だ}してください。カードがない{人|ひと}は、{受付|うけつけ}で{無料|むりょう}で{作|つく}れます。ポイントカードは{家族|かぞく}と{一緒|いっしょ}に{使|つか}えます。ただし、{肉|にく}と{魚|さかな}はポイント２{倍|ばい}になりません。{午後|ごご}８{時|じ}からは、{弁当|べんとう}とおにぎりが{半額|はんがく}になります。{袋|ふくろ}が{要|い}る{人|ひと}は、１{枚|まい}５{円|えん}{払|はら}ってください。{駐車場|ちゅうしゃじょう}は、{買|か}い{物|もの}をした{人|ひと}は２{時間|じかん}{無料|むりょう}です。レシートを{見|み}せてください。{日曜日|にちようび}は{午前|ごぜん}９{時|じ}から{午後|ごご}９{時|じ}まで{開|あ}いています。{毎月|まいつき}１{日|にち}は{休|やす}みです。",
-    "translation": "Toko Super Midori membuka hari Minggu pukul 09.00 sampai 21.00 dan tutup setiap tanggal 1. Setiap Rabu adalah hari poin ganda, tetapi daging dan ikan tidak mendapat poin ganda. Mulai pukul 20.00, bento dan onigiri dijual setengah harga. Pengunjung yang membutuhkan kantong plastik membayar 5 yen per kantong. Pembeli mendapat parkir gratis dua jam dengan menunjukkan struk.",
+    "text": "【スーパーみどり】{毎週|まいしゅう}{水曜日|すいようび}は「ポイント２{倍|ばい}の{日|ひ}」です。ポイントカードをレジで{出|だ}してください。カードがない{人|ひと}は、{受付|うけつけ}で{無料|むりょう}で{作|つく}れます。ポイントカードは{家族|かぞく}と{一緒|いっしょ}に{使|つか}えます。ただし、{肉|にく}と{魚|さかな}はポイント２{倍|ばい}になりません。{午後|ごご}８{時|じ}からは、{弁当|べんとう}とおにぎりが{半額|はんがく}になります。{袋|ふくろ}が{要|い}る{人|ひと}は、１{枚|まい}５{円|えん}{払|はら}ってください。{駐車場|ちゅうしゃじょう}は、{買|か}い{物|もの}をした{人|ひと}は２{時間|じかん}{無料|むりょう}です。レシートを{見|み}せてください。{日曜日|にちようび}は{午前|ごぜん}９{時|じ}から{午後|ごご}９{時|じ}まで{開|あ}いています。{毎月|まいつき}{１日|ついたち}は{休|やす}みです。",
+    "translation": "Toko Super Midori membuka hari Minggu pukul 09.00 sampai 21.00 dan tutup setiap tanggal 1. Setiap Rabu adalah hari poin ganda, tetapi daging dan ikan tidak mendapat poin ganda. Tunjukkan kartu poin di kasir. Yang belum punya kartu bisa membuatnya gratis di meja layanan, dan kartunya bisa dipakai bersama keluarga. Mulai pukul 20.00, bento dan onigiri dijual setengah harga. Pengunjung yang membutuhkan kantong plastik membayar 5 yen per kantong. Pembeli mendapat parkir gratis dua jam dengan menunjukkan struk.",
     "version": 1,
     "status": "ai_checked",
     "review": {
@@ -652,7 +652,7 @@
     "id": "jft-stim-inse-210",
     "exam": "jft",
     "title": "{家族|かぞく}{交流会|こうりゅうかい}のお{知|し}らせ",
-    "text": "【{家族|かぞく}{交流会|こうりゅうかい}のお{知|し}らせ】{社員|しゃいん}とその{家族|かぞく}が{一緒|いっしょ}に{楽|たの}しむ{会|かい}です。７{月|がつ}２０{日|はつか}の{土曜日|どようび}、{午前|ごぜん}１０{時|じ}から{午後|ごご}３{時|じ}まで、{市民|しみん}センターで{行|おこな}います。{参加|さんか}したい{人|ひと}は、７{月|がつ}１０{日|とおか}までに{事務所|じむしょ}の{田中|たなか}さんに{名前|なまえ}と{人数|にんずう}を{言|い}ってください。{昼|ひる}のご{飯|はん}は{会社|かいしゃ}が{用意|ようい}します。５{歳|さい}より{小|ちい}さい{子|こ}どもは、{午前|ごぜん}の{運動|うんどう}に{参加|さんか}できません。{昼|ひる}１２{時|じ}から{一緒|いっしょ}に{食|た}べることができます。{飲|の}み{物|もの}は{自分|じぶん}で{持|も}ってきてください。{当日|とうじつ}は、{名前|なまえ}を{書|か}いた{紙|かみ}を{胸|むね}に{付|つ}けてください。{車|くるま}で{来|く}る{人|ひと}は、{事務所|じむしょ}に{言|い}ってください。",
+    "text": "【{家族|かぞく}{交流会|こうりゅうかい}のお{知|し}らせ】{社員|しゃいん}とその{家族|かぞく}が{一緒|いっしょ}に{楽|たの}しむ{会|かい}です。７{月|がつ}{２０日|はつか}の{土曜日|どようび}、{午前|ごぜん}１０{時|じ}から{午後|ごご}３{時|じ}まで、{市民|しみん}センターで{行|おこな}います。{参加|さんか}したい{人|ひと}は、７{月|がつ}{１０日|とおか}までに{事務所|じむしょ}の{田中|たなか}さんに{名前|なまえ}と{人数|にんずう}を{言|い}ってください。{昼|ひる}のご{飯|はん}は{会社|かいしゃ}が{用意|ようい}します。５{歳|さい}より{小|ちい}さい{子|こ}どもは、{午前|ごぜん}の{運動|うんどう}に{参加|さんか}できません。{昼|ひる}１２{時|じ}から{一緒|いっしょ}に{食|た}べることができます。{飲|の}み{物|もの}は{自分|じぶん}で{持|も}ってきてください。{当日|とうじつ}は、{名前|なまえ}を{書|か}いた{紙|かみ}を{胸|むね}に{付|つ}けてください。{車|くるま}で{来|く}る{人|ひと}は、{事務所|じむしょ}に{言|い}ってください。",
     "translation": "Pemberitahuan acara pertemuan keluarga. Acara ini untuk karyawan dan keluarganya bersenang-senang bersama. Acara diadakan di pusat warga pada Sabtu, 20 Juli, pukul 10.00 sampai 15.00. Yang ingin ikut harus memberi tahu nama dan jumlah orang kepada Tanaka di kantor paling lambat 10 Juli. Makan siang disediakan perusahaan. Anak yang lebih kecil dari 5 tahun tidak bisa ikut olahraga pagi, tetapi bisa makan bersama mulai pukul 12.00. Minuman dibawa sendiri. Pada hari acara, tempelkan kertas bertuliskan nama di dada. Yang datang dengan mobil harus memberi tahu kantor.",
     "version": 1,
     "status": "ai_checked",
@@ -673,16 +673,16 @@
     "prompt": "Seorang pekerja ingin ikut acara bersama istri dan anak berusia 4 tahun. Apa yang harus dilakukan?",
     "choices": [
       {
-        "text": "７{月|がつ}１０{日|とおか}までに{名前|なまえ}と{人数|にんずう}を{言|い}い、{昼|ひる}ご{飯|はん}と{飲|の}み{物|もの}を{自分|じぶん}で{持|も}ってくる。"
+        "text": "７{月|がつ}{１０日|とおか}までに{名前|なまえ}と{人数|にんずう}を{言|い}い、{昼|ひる}ご{飯|はん}と{飲|の}み{物|もの}を{自分|じぶん}で{持|も}ってくる。"
       },
       {
-        "text": "７{月|がつ}２０{日|はつか}までに{事務所|じむしょ}の{田中|たなか}さんに{名前|なまえ}と{人数|にんずう}を{言|い}い、{子|こ}どもは{昼|ひる}１２{時|じ}から{参加|さんか}する。"
+        "text": "７{月|がつ}{２０日|はつか}までに{事務所|じむしょ}の{田中|たなか}さんに{名前|なまえ}と{人数|にんずう}を{言|い}い、{子|こ}どもは{昼|ひる}１２{時|じ}から{参加|さんか}する。"
       },
       {
         "text": "{当日|とうじつ}の{朝|あさ}、{市民|しみん}センターで{名前|なまえ}と{人数|にんずう}を{書|か}いて、{子|こ}どもと{午前|ごぜん}の{運動|うんどう}に{参加|さんか}する。"
       },
       {
-        "text": "７{月|がつ}１０{日|とおか}までに{事務所|じむしょ}の{田中|たなか}さんに{名前|なまえ}と{人数|にんずう}を{言|い}い、４{歳|さい}の{子|こ}どもは{昼|ひる}１２{時|じ}から{参加|さんか}する。"
+        "text": "７{月|がつ}{１０日|とおか}までに{事務所|じむしょ}の{田中|たなか}さんに{名前|なまえ}と{人数|にんずう}を{言|い}い、４{歳|さい}の{子|こ}どもは{昼|ひる}１２{時|じ}から{参加|さんか}する。"
       }
     ],
     "answerIndex": 3,
@@ -903,7 +903,7 @@
     ],
     "answerIndex": 0,
     "translation": "Apa yang harus dilakukan dengan botol plastik?",
-    "explanation": "Botol plastik harus dilepas tutupnya, dicuci dengan air, lalu dimasukkan ke kotak biru. Jadi pilihan pertama yang benar.",
+    "explanation": "Botol plastik harus dilepas tutupnya, dicuci dengan air, lalu dimasukkan ke kotak biru.",
     "whyWrong": [
       {
         "choiceIndex": 1,
@@ -940,8 +940,8 @@
     "id": "jft-stim-teco-204",
     "exam": "jft",
     "title": "{晩|ばん}ごはんの{会|かい}",
-    "text": "田中さん「ミラさん、{金曜日|きんようび}にうちのアパートの{料理室|りょうりしつ}で{晩|ばん}ごはんの{会|かい}をします。{肉|にく}と{野菜|やさい}はわたしが{買|か}います。ミラさんは、お{米|こめ}を２キロと{玉|たま}ねぎを５つ{買|か}ってきてください。それから、{管理人|かんりにん}さんに{料理室|りょうりしつ}の{鍵|かぎ}を{借|か}りてください。{料理|りょうり}は６{時|じ}から{始|はじ}めます。５{時半|じはん}に{料理室|りょうりしつ}に{来|き}てください。エプロンを{持|も}ってきてください。」",
-    "translation": "Tanaka memberi tahu Mira bahwa pada hari Jumat akan ada acara makan malam di ruang masak apartemennya. Tanaka membeli daging dan sayur, sedangkan Mira diminta membeli beras dua kilo dan lima bawang, lalu meminjam kunci ruang masak dari pengelola. Memasak mulai pukul 18.00 dan Mira harus datang pukul 17.30 sambil membawa celemek.",
+    "text": "{田中|たなか}さん「ミラさん、{金曜日|きんようび}にうちのアパートの{料理室|りょうりしつ}で{晩|ばん}ごはんの{会|かい}をします。{肉|にく}と{野菜|やさい}はわたしが{買|か}います。ミラさんは、お{米|こめ}を２キロと{玉|たま}ねぎを５つ{買|か}ってきてください。それから、{管理人|かんりにん}さんに{料理室|りょうりしつ}の{鍵|かぎ}を{借|か}りてください。{料理|りょうり}は６{時|じ}から{始|はじ}めます。５{時半|じはん}に{料理室|りょうりしつ}に{来|き}てください。エプロンを{持|も}ってきてください。」",
+    "translation": "Tanaka memberi tahu Mira bahwa pada hari Jumat akan ada acara makan malam di ruang masak apartemennya. Tanaka membeli daging dan sayur, sedangkan Mira diminta membeli beras dua kilo dan lima bawang bombai, lalu meminjam kunci ruang masak dari pengelola. Memasak mulai pukul 18.00 dan Mira harus datang pukul 17.30 sambil membawa celemek.",
     "version": 1,
     "status": "ai_checked",
     "review": {
@@ -1062,7 +1062,7 @@
         "reason": "水曜日の夜に出す berarti mengeluarkan pada malam hari Rabu. Harinya memang benar, tetapi teks melarang membuang sampah pada malam hari."
       }
     ],
-    "evidence": "「ペットボトルと缶は水曜日です」と「ペットボトルは、中を洗ってから出してください」の両方から分かります。",
+    "evidence": "ペットボトルと缶は水曜日です dan ペットボトルは、中を洗ってから出してください menunjukkan hari dan caranya.",
     "tags": [
       "membaca",
       "pemberitahuan",
@@ -1301,7 +1301,7 @@
     "exam": "jft",
     "title": "{店長|てんちょう}からの{電話|でんわ}",
     "text": "「リンさん、{店長|てんちょう}の{田中|たなか}です。あしたのシフトですが、{急|きゅう}に{用事|ようじ}ができました。あさっての{朝|あさ}９{時|じ}から３{時|じ}まで、{店|みせ}に{来|き}てください。あしたは{来|こ}なくてもいいです。{今週|こんしゅう}の{金曜日|きんようび}は、いつもの{時間|じかん}でいいです。{制服|せいふく}は{店|みせ}にあります。{弁当|べんとう}はいりません。わからないときは、{今日|きょう}の{夜|よる}８{時|じ}までに、{店|みせ}に{電話|でんわ}してください。」",
-    "translation": "Pesan dari manajer toko Tanaka untuk Lin. Shift besok diubah karena ada urusan mendadak. Lin diminta datang ke toko lusa pukul 09.00 sampai 15.00 dan besok tidak perlu masuk. Jumat cukup seperti jam biasa. Seragam ada di toko, jadi tidak perlu membawa bekal. Kalau ada yang tidak dimengerti, Lin diminta menelepon toko paling lambat pukul 20.00 malam ini.",
+    "translation": "Pesan dari manajer toko Tanaka untuk Lin. Shift besok diubah karena ada urusan mendadak. Lin diminta datang ke toko lusa pukul 09.00 sampai 15.00 dan besok tidak perlu masuk. Jumat cukup seperti jam biasa. Seragam ada di toko. Bekal tidak perlu dibawa. Kalau ada yang tidak dimengerti, Lin diminta menelepon toko paling lambat pukul 20.00 malam ini.",
     "version": 1,
     "status": "ai_checked",
     "review": {
@@ -1372,7 +1372,7 @@
     "id": "jft-stim-teco-210",
     "exam": "jft",
     "title": "{日曜日|にちようび}の{昼|ひる}ごはん",
-    "text": "「けんさん、{お母|かあ}さんは{昨日|きのう}{病院|びょういん}から{帰|かえ}りました。{元気|げんき}です。{来週|らいしゅう}の{日曜日|にちようび}に、{家族|かぞく}みんなでうちで{昼|ひる}ごはんを{食|た}べます。でも、{妹|いもうと}のミカは{仕事|しごと}で{来|こ}られません。ミカは{土曜日|どようび}の{夜|よる}に{電話|でんわ}すると{言|い}いました。けんさんは{日曜日|にちようび}の{午前|ごぜん}11{時|じ}までに{来|き}てください。{飲|の}み{物|もの}はけんさんが{買|か}ってきてください。お{父|とう}さんがカレーを{作|つく}ります。お{母|かあ}さんはサラダを{作|つく}ります。」",
+    "text": "「けんさん、お{母|かあ}さんは{昨日|きのう}{病院|びょういん}から{帰|かえ}りました。{元気|げんき}です。{来週|らいしゅう}の{日曜日|にちようび}に、{家族|かぞく}みんなでうちで{昼|ひる}ごはんを{食|た}べます。でも、{妹|いもうと}のミカは{仕事|しごと}で{来|こ}られません。ミカは{土曜日|どようび}の{夜|よる}に{電話|でんわ}すると{言|い}いました。けんさんは{日曜日|にちようび}の{午前|ごぜん}11{時|じ}までに{来|き}てください。{飲|の}み{物|もの}はけんさんが{買|か}ってきてください。お{父|とう}さんがカレーを{作|つく}ります。お{母|かあ}さんはサラダを{作|つく}ります。」",
     "translation": "Ken mendapat pesan dari keluarganya. Ibunya sudah pulang dari rumah sakit kemarin dan sudah sehat. Minggu depan seluruh keluarga akan makan siang bersama di rumah. Namun, adik perempuan Ken, Mika, tidak bisa datang karena pekerjaan. Mika bilang akan menelepon pada Sabtu malam. Ken diminta datang ke rumah pada Minggu sebelum pukul 11.00 dan membeli minuman. Ayah akan memasak kari, sedangkan ibu membuat salad.",
     "version": 1,
     "status": "ai_checked",

@@ -666,7 +666,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 113,
-    "prompt": "{雨|あめ}が＿＿＿、{運動会|うんどうかい}はあります。",
+    "prompt": "もし{雨|あめ}が＿＿＿、{運動会|うんどうかい}はあります。",
     "choices": [
       {
         "text": "降るのに"
@@ -682,12 +682,12 @@
       }
     ],
     "answerIndex": 2,
-    "translation": "Walaupun hujan turun, pesta olahraga tetap diadakan.",
+    "translation": "Kalaupun hujan turun, pesta olahraga tetap diadakan.",
     "explanation": "ても menyatakan bahwa hasil atau keadaan tetap terjadi walaupun ada hal yang berlawanan. 運動会はあります tetap berlaku walaupun 雨が降る, jadi 降っても cocok.",
     "whyWrong": [
       {
         "choiceIndex": 0,
-        "reason": "降るのに berarti padahal hujan turun. Kalimat ini menyatakan kegiatan yang tetap ada walaupun hujan, bukan pertentangan yang mengagetkan, jadi のに tidak cocok."
+        "reason": "降るのに berarti padahal hujan turun, untuk hal yang sudah pasti. もし menunjukkan hujannya baru pengandaian, jadi のに tidak cocok."
       },
       {
         "choiceIndex": 1,
@@ -779,7 +779,7 @@
     "prompt": "{山|やま}の{道|みち}は{夜|よる}になると{危|あぶ}ないので、{暗|くら}くならない＿＿＿、{宿|やど}へ{戻|もど}りましょう。",
     "choices": [
       {
-        "text": "間に"
+        "text": "あとで"
       },
       {
         "text": "うちに"
@@ -797,7 +797,7 @@
     "whyWrong": [
       {
         "choiceIndex": 0,
-        "reason": "間に berarti selama rentang waktu ketika suatu keadaan berlangsung. 暗くならない adalah perubahan yang belum terjadi, bukan keadaan yang berlangsung, jadi 暗くならない間に tidak cocok."
+        "reason": "あとで berarti setelah dan dipasang pada bentuk た, seperti 暗くなったあとで. 暗くならないあとで bukan bentuk yang benar, dan artinya juga berlawanan dengan ajakan pulang sebelum gelap."
       },
       {
         "choiceIndex": 2,
@@ -831,7 +831,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 116,
-    "prompt": "{昨日|きのう}の{授業|じゅぎょう}の＿＿＿、{私|わたし}は{一度|いちど}も{質問|しつもん}しませんでした。",
+    "prompt": "{昨日|きのう}の{授業|じゅぎょう}の＿＿＿、{私|わたし}は{二回|にかい}{質問|しつもん}しました。",
     "choices": [
       {
         "text": "ために"
@@ -847,8 +847,8 @@
       }
     ],
     "answerIndex": 2,
-    "translation": "Selama pelajaran kemarin, saya tidak bertanya sekali pun.",
-    "explanation": "授業の間に berarti selama pelajaran berlangsung. 間に dipakai untuk menyatakan suatu keadaan atau kejadian berlangsung di dalam rentang waktu tertentu.",
+    "translation": "Selama pelajaran kemarin, saya bertanya dua kali.",
+    "explanation": "授業の間に berarti selama pelajaran berlangsung. 間に dipakai untuk kejadian yang terjadi di dalam rentang waktu tertentu, di sini bertanya dua kali.",
     "whyWrong": [
       {
         "choiceIndex": 0,
@@ -863,7 +863,7 @@
         "reason": "うちに berarti sambil atau sebelum keadaan berubah. 授業のうちに tidak wajar karena うちに tidak dipakai untuk rentang kegiatan seperti pelajaran yang jelas batasnya."
       }
     ],
-    "evidence": "授業の間に menunjukkan rentang waktu pelajaran, dan 一度も質問しませんでした adalah keadaan yang berlangsung di dalam rentang itu.",
+    "evidence": "授業の間に menunjukkan rentang waktu pelajaran, dan 二回質問しました adalah kejadian di dalam rentang itu.",
     "tags": [
       "tata-bahasa",
       "aida-ni",
@@ -1083,7 +1083,7 @@
         "reason": "ても berarti walaupun. Ini juga menunjukkan pertentangan atau konsesi, sedangkan kalimat ini mendaftar sifat perpustakaan tanpa hasil yang berlawanan."
       }
     ],
-    "evidence": "「席も広いし、静かです」と特徴が続くので、前も「本がたくさんあるし」と並列のしにする。",
+    "evidence": "Sesudah bagian kosong ada 席も広いし、静かです yang mendaftar sifat lain, jadi bagian depannya juga memakai し, yaitu 本がたくさんあるし.",
     "tags": [
       "tata-bahasa",
       "alasan",
@@ -2002,7 +2002,7 @@
       }
     ],
     "answerIndex": 0,
-    "translation": "Setelah berdiskusi dengan ayah tentang rencana masa depan, saya memutuskan untuk menentukannya.",
+    "translation": "Saya baru akan menentukan rencana masa depan setelah berdiskusi dengan ayah.",
     "explanation": "Berdiskusi atau berkonsultasi ditulis 相談 dan dibaca そうだん. 父と相談してから berarti setelah berdiskusi dengan ayah.",
     "whyWrong": [
       {
@@ -2484,33 +2484,33 @@
     "prompt": "{電車|でんしゃ}に{遅|おく}れそうなので、{駅|えき}まで[[いそぐ]]。",
     "choices": [
       {
-        "text": "急病"
+        "text": "泳ぐ"
       },
       {
         "text": "急ぐ"
       },
       {
-        "text": "急行"
+        "text": "脱ぐ"
       },
       {
-        "text": "急用"
+        "text": "騒ぐ"
       }
     ],
     "answerIndex": 1,
     "translation": "Karena sepertinya akan terlambat naik kereta, saya bergegas ke stasiun.",
-    "explanation": "Bergegas ditulis 急ぐ dan dibaca いそぐ. 急 juga muncul di 急行, 急用, dan 急病, tetapi artinya berbeda.",
+    "explanation": "Bergegas ditulis 急ぐ dan dibaca いそぐ. Semua pilihan berakhir ぐ, jadi lihat kanjinya.",
     "whyWrong": [
       {
         "choiceIndex": 0,
-        "reason": "急病 dibaca きゅうびょう dan berarti sakit mendadak, bukan いそぐ yang berarti bergegas."
+        "reason": "泳ぐ dibaca およぐ dan berarti berenang, bukan いそぐ yang berarti bergegas."
       },
       {
         "choiceIndex": 2,
-        "reason": "急行 dibaca きゅうこう dan berarti kereta ekspres atau perjalanan cepat, bukan いそぐ yang berarti bergegas."
+        "reason": "脱ぐ dibaca ぬぐ dan berarti melepas pakaian atau sepatu, bukan いそぐ yang berarti bergegas."
       },
       {
         "choiceIndex": 3,
-        "reason": "急用 dibaca きゅうよう dan berarti urusan mendesak, sedangkan いそぐ ditulis 急ぐ."
+        "reason": "騒ぐ dibaca さわぐ dan berarti ribut, sedangkan いそぐ ditulis 急ぐ."
       }
     ],
     "evidence": "{駅|えき}まで急ぐ（いそぐ） berarti bergegas ke stasiun.",
@@ -2937,7 +2937,7 @@
       }
     ],
     "answerIndex": 1,
-    "translation": "Tolong beri tahu kondisi Anda apakah bisa menghadiri rapat besok.",
+    "translation": "Tolong beri tahu apakah Anda bisa menghadiri rapat besok.",
     "explanation": "Yang ditanyakan adalah apakah orang itu bisa hadir atau tidak, jadi つごう yang tepat. つごうを教えてください berarti tolong beri tahu keadaan atau ketersediaan waktu Anda.",
     "whyWrong": [
       {
@@ -2953,7 +2953,7 @@
         "reason": "きけん berarti bahaya, tidak relevan dengan pertanyaan kehadiran rapat."
       }
     ],
-    "evidence": "出席できるかどうか、都合を教えてください berarti menanyakan kondisi apakah bisa hadir.",
+    "evidence": "出席できるかどうか、都合を教えてください berarti menanyakan apakah waktunya cocok untuk hadir.",
     "tags": [
       "rapat",
       "jadwal",
@@ -3416,7 +3416,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 163,
-    "prompt": "{自転車|じてんしゃ}のブレーキがこわれたので、{父|ちち}に＿＿＿てもらいました。",
+    "prompt": "{自転車|じてんしゃ}のブレーキがこわれたので、{父|ちち}に＿＿＿もらいました。",
     "choices": [
       {
         "text": "すてて"
@@ -4473,7 +4473,7 @@
         "text": "レポートを書くには、{図書館|としょかん}で本を借りることが必要です。"
       },
       {
-        "text": "駅の前に必要な店ができて、買い物が便利になりました。"
+        "text": "弟は歌が必要なので、いつもみんなにほめられます。"
       }
     ],
     "answerIndex": 2,
@@ -4490,7 +4490,7 @@
       },
       {
         "choiceIndex": 3,
-        "reason": "必要な店 berarti toko yang diperlukan, padahal yang dimaksud toko baru yang membuat belanja jadi mudah adalah 新しい店. 必要 tidak cocok untuk menyatakan toko yang baru dibangun."
+        "reason": "歌が必要 berarti membutuhkan lagu, padahal maksudnya pandai menyanyi, yaitu 歌が上手. 必要 tidak berarti pandai."
       }
     ],
     "evidence": "本を借りることが必要です berarti meminjam buku itu perlu.",
