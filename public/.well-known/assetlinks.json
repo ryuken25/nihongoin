@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "dev.wyna.nihongoin",
+      "sha256_cert_fingerprints": [
+        "C7:8C:B5:B8:81:34:0D:B9:D3:79:79:68:B3:B1:39:53:B3:06:6C:9A:54:02:61:AA:C6:2C:1E:C7:05:72:ED:34"
+      ]
+    }
+  }
+]

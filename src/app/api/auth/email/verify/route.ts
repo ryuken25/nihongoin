@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { apiError, apiJson } from "@/server/api";
 import { emailAuthenticationConfigured, requireAuthSecret } from "@/server/auth/config";
-import { emailSchema, verifyEmailCode } from "@/server/auth/email";
+import { emailSchema, loginLinkSchema, verifyEmailCode, verifyEmailLink } from "@/server/auth/email";
 import { currentSessionToken, setAuthCookie } from "@/server/auth/session";
 import { toPublicUser } from "@/server/auth/accounts";
 import { getDatabase } from "@/server/db/client";
@@ -17,19 +17,20 @@ export async function POST(request: Request) {
     if (!database || !emailAuthenticationConfigured(true)) {
       return apiJson({ code: "EMAIL_UNAVAILABLE", message: "Login email belum tersedia" }, 503);
     }
-    const body = z.strictObject({
-      email: emailSchema,
-      code: z.string().regex(/^\d{6}$/),
-      next: z.string().max(500).optional(),
-    }).parse(await request.json());
-    const result = await verifyEmailCode({
+    const next = z.string().max(500).optional();
+    const body = z.union([
+      z.strictObject({ email: emailSchema, code: z.string().regex(/^\d{6}$/), next }),
+      z.strictObject({ link: loginLinkSchema, next }),
+    ]).parse(await request.json());
+    const context = {
       database,
-      email: body.email,
-      code: body.code,
       ip: requestIp(request),
       secret: requireAuthSecret(),
       previousToken: await currentSessionToken(),
-    });
+    };
+    const result = "link" in body
+      ? await verifyEmailLink({ ...context, link: body.link })
+      : await verifyEmailCode({ ...context, email: body.email, code: body.code });
     const response = apiJson({ user: toPublicUser(result.user), next: safeInternalPath(body.next) });
     setAuthCookie(response, result.token);
     return response;

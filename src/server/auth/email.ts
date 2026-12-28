@@ -5,9 +5,9 @@ import path from "node:path";
 import { createHmac, randomInt, randomUUID, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 
-import { brand } from "@/config/brand";
 import { HttpError } from "@/server/http";
 import { consumeIpRateLimit, consumeRateLimit } from "@/server/security/rate-limit";
+import { loginEmail } from "@/server/auth/login-email";
 import type { DbClient } from "@/server/db/types";
 import {
   createAuthSession,
@@ -27,6 +27,7 @@ export interface EmailMessage {
   to: string;
   subject: string;
   text: string;
+  html?: string;
 }
 
 export interface EmailSender {
@@ -42,7 +43,8 @@ export class DevelopmentEmailSender implements EmailSender {
 
   async send(message: EmailMessage): Promise<void> {
     const code = /Kode masuk: (\d{6})/.exec(message.text)?.[1] ?? "??????";
-    const line = `[development-email] to=${message.to} code=${code}\n`;
+    const link = /https?:\S+/.exec(message.text)?.[0];
+    const line = `[development-email] to=${message.to} code=${code}${link ? ` link=${link}` : ""}\n`;
     console.info(line.trim());
     if (this.logFile) {
       const filename = path.basename(this.logFile);
@@ -70,6 +72,28 @@ export class WebhookEmailSender implements EmailSender {
   }
 }
 
+export class ResendEmailSender implements EmailSender {
+  constructor(private readonly apiKey: string, private readonly from: string) {}
+
+  async send(message: EmailMessage): Promise<void> {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${this.apiKey}` },
+      body: JSON.stringify({ from: this.from, ...message }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!response.ok) throw new Error(`Resend menolak permintaan (${response.status})`);
+  }
+}
+
+export function configuredEmailSender(): EmailSender {
+  if (process.env.EMAIL_MODE === "development") return new DevelopmentEmailSender();
+  if (process.env.RESEND_API_KEY && process.env.EMAIL_FROM) {
+    return new ResendEmailSender(process.env.RESEND_API_KEY, process.env.EMAIL_FROM);
+  }
+  return new WebhookEmailSender(process.env.EMAIL_WEBHOOK_URL!, process.env.EMAIL_WEBHOOK_TOKEN!);
+}
+
 export const emailSchema = z.string().trim().toLowerCase().pipe(z.email().max(320));
 
 function codeHmac(secret: string, email: string, code: string): string {
@@ -88,6 +112,8 @@ export async function requestEmailCode(options: {
   ip: string | null;
   secret: string;
   sender: EmailSender;
+  appUrl?: string;
+  next?: string;
   now?: number;
 }): Promise<void> {
   const now = options.now ?? Date.now();
@@ -95,6 +121,7 @@ export async function requestEmailCode(options: {
   await consumeIpRateLimit(options.database, "email-request-ip", options.ip, 20, EMAIL_REQUEST_WINDOW_MS, now);
   await consumeRateLimit(options.database, "email-request-address", email, EMAIL_REQUEST_LIMIT, EMAIL_REQUEST_WINDOW_MS, now);
   const code = randomInt(0, 1_000_000).toString().padStart(6, "0");
+  const id = randomUUID();
   const timestamp = new Date(now).toISOString();
   await options.database.transaction(async (transaction) => {
     await transaction.query(
@@ -104,17 +131,17 @@ export async function requestEmailCode(options: {
     await transaction.query(
       `INSERT INTO email_login_codes (id, user_id, email, code_hmac, expires_at, created_at)
        VALUES ($1, (SELECT id FROM users WHERE email = $2), $2, $3, $4, $5)`,
-      [randomUUID(), email, codeHmac(options.secret, email, code), new Date(now + EMAIL_CODE_DURATION_MS).toISOString(), timestamp],
+      [id, email, codeHmac(options.secret, email, code), new Date(now + EMAIL_CODE_DURATION_MS).toISOString(), timestamp],
     );
   });
   try {
     await options.sender.send({
       to: email,
-      subject: `Kode masuk ${brand.name}`,
-      text: `Kode masuk: ${code}\nKode berlaku 10 menit dan hanya bisa dipakai sekali.`,
+      ...loginEmail({ code, link: options.appUrl ? loginLink(options.appUrl, `${id}.${code}`, options.next) : null }),
     });
-  } catch {
-    console.error("Kode email tidak dapat dikirim");
+  } catch (error) {
+    console.error("Email login tidak dapat dikirim", error instanceof Error ? error.message : "unknown");
+    throw new HttpError(502, "EMAIL_SEND_FAILED", "Email belum bisa dikirim. Coba lagi sebentar lagi.");
   }
 }
 
@@ -124,6 +151,35 @@ interface CodeRow {
   attempts: number;
   expires_at: string | Date;
   consumed_at: string | Date | null;
+}
+
+// Isi tautan ada di bagian # supaya tidak ikut terkirim ke server atau tercatat di log.
+export function loginLink(appUrl: string, token: string, next?: string): string {
+  const url = new URL("/masuk", appUrl);
+  if (next) url.searchParams.set("next", next);
+  url.hash = `tautan=${token}`;
+  return url.toString();
+}
+
+export const loginLinkSchema = z.string().regex(/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\.\d{6}$/);
+
+export async function verifyEmailLink(options: Omit<Parameters<typeof verifyEmailCode>[0], "email" | "code"> & {
+  link: string;
+}): ReturnType<typeof verifyEmailCode> {
+  const { link, ...rest } = options;
+  const [id, code] = loginLinkSchema.parse(link).split(".") as [string, string];
+  const now = options.now ?? Date.now();
+  await consumeIpRateLimit(options.database, "email-link-ip", options.ip, 30, EMAIL_REQUEST_WINDOW_MS, now);
+  const rows = await options.database.query<{ email: string; latest: string }>(
+    `SELECT c.email, (SELECT l.id FROM email_login_codes l WHERE l.email = c.email ORDER BY l.created_at DESC LIMIT 1) AS latest
+     FROM email_login_codes c WHERE c.id = $1`,
+    [id],
+  );
+  const row = rows[0];
+  if (!row || row.latest !== id) {
+    throw new HttpError(400, "LINK_REPLACED", "Tautan ini sudah tidak berlaku. Pakai email yang paling baru atau minta tautan lagi.");
+  }
+  return verifyEmailCode({ ...rest, email: row.email, code });
 }
 
 export async function verifyEmailCode(options: {

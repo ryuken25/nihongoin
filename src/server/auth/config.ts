@@ -12,6 +12,7 @@ export function hasAuthSecret(): boolean {
 export function emailAuthenticationConfigured(databaseAvailable: boolean): boolean {
   if (!databaseAvailable || !hasAuthSecret()) return false;
   if (process.env.EMAIL_MODE === "development") return process.env.NODE_ENV !== "production";
+  if (process.env.RESEND_API_KEY && process.env.EMAIL_FROM) return true;
   if (!process.env.EMAIL_WEBHOOK_URL || !process.env.EMAIL_WEBHOOK_TOKEN) return false;
   try {
     const url = new URL(process.env.EMAIL_WEBHOOK_URL);

@@ -19,6 +19,7 @@ import {
 } from "@/server/auth/accounts";
 import {
   requestEmailCode,
+  verifyEmailLink,
   verifyEmailCode,
   type EmailMessage,
 } from "@/server/auth/email";
@@ -186,6 +187,26 @@ describe("kode email dan batas laju", () => {
     await expectHttpCode(verifyEmailCode({ database, email: "once@example.test", code: sender.code, ip: "ip-once", secret: SECRET, now: NOW + 2000 }), "CODE_USED");
     const codes = await database.query<{ code_hmac: string }>("SELECT code_hmac FROM email_login_codes WHERE email = $1", ["once@example.test"]);
     expect(codes[0]!.code_hmac).not.toContain(sender.code);
+  });
+
+  it("masuk lewat tautan email sekali saja dan menolak tautan lama", async () => {
+    const texts: string[] = [];
+    const sender = { send: async (message: { text: string }) => { texts.push(message.text); } };
+    const request = (now: number) => requestEmailCode({ database, email: "link@example.test", ip: "ip-link", secret: SECRET, sender, appUrl: "https://app.example", next: "/belajar", now });
+    await request(NOW);
+    await request(NOW + 1000);
+    const links = texts.map((text) => new URL(/https:\S+/.exec(text)![0]));
+    expect(links[1]!.pathname + links[1]!.search).toBe("/masuk?next=%2Fbelajar");
+    const [old, latest] = links.map((url) => new URLSearchParams(url.hash.slice(1)).get("tautan")!) as [string, string];
+    await expectHttpCode(verifyEmailLink({ database, link: old, ip: "ip-link", secret: SECRET, now: NOW + 2000 }), "LINK_REPLACED");
+    const login = await verifyEmailLink({ database, link: latest, ip: "ip-link", secret: SECRET, now: NOW + 3000 });
+    expect(login.user.email).toBe("link@example.test");
+    await expectHttpCode(verifyEmailLink({ database, link: latest, ip: "ip-link", secret: SECRET, now: NOW + 4000 }), "CODE_USED");
+  });
+
+  it("memberi tahu kalau email gagal dikirim", async () => {
+    const sender = { send: async () => { throw new Error("gagal"); } };
+    await expectHttpCode(requestEmailCode({ database, email: "gagal@example.test", ip: "ip-gagal", secret: SECRET, sender, now: NOW }), "EMAIL_SEND_FAILED");
   });
 
   it("menyimpan lima kegagalan dan menolak percobaan keenam", async () => {

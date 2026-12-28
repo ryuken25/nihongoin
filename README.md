@@ -10,7 +10,7 @@ Nihongoin tidak terafiliasi dengan Japan Foundation atau JEES.
 - Latihan N5 dengan pilihan bagian, jenis soal, dan jumlah soal. Soal yang memakai stimulus yang sama tetap dipilih sebagai satu kelompok.
 - Furigana dengan elemen `ruby`, pembahasan jawaban, sesi yang dapat dilanjutkan, serta navigasi keyboard.
 - Progres tamu di IndexedDB, aktivitas harian, simpanan soal, dan jadwal ulangan dengan interval 1, 3, 7, 14, dan 30 hari menurut tanggal lokal perangkat.
-- Login dengan kode email atau Google jika database dan konfigurasi terkait tersedia. Sesi login, logout, logout dari semua perangkat, ekspor data JSON, dan hapus akun sudah memiliki implementasi server.
+- Login dengan Google, tautan email, atau kode email jika database dan konfigurasi terkait tersedia. Sesi login, logout, logout dari semua perangkat, ekspor data JSON, dan hapus akun sudah memiliki implementasi server.
 - Sinkronisasi progres akun ke Postgres, termasuk penggabungan progres tamu dan penghapusan simpanan soal antarperangkat.
 - Simulasi mini 12 soal untuk N5 atau JFT-Basic jika kontennya tersedia. Sesi, jawaban, batas waktu, dan jumlah putar audio dikelola server. Riwayat tamu disimpan di perangkat, sedangkan riwayat akun dibaca dari database.
 - Pemeriksaan format konten, pemeriksaan teks antarmuka, pemindaian kebocoran kunci simulasi, dan pemeriksaan file tracing build.
@@ -171,3 +171,12 @@ Perubahan simpanan soal memakai waktu perubahan dan `changeId`, termasuk tombsto
 ### Pemeriksaan buta untuk soal
 
 Pilihan diacak dengan sumber acak kriptografis dan ID soal diganti nomor buatan. Berkas untuk pemeriksa tidak memuat ID sumber, kunci, pembahasan, atau metadata review. Peta pengacakan disimpan di folder terpisah. Saat perbandingan, hash isi memastikan soal atau stimulus tidak berubah sejak set dibuat. Identitas review disimpan di log privat, bukan di konten yang akan dipublikasikan.
+
+## Aplikasi Android
+
+Folder `android/` berisi pembungkus Trusted Web Activity. Situsnya dibuka lewat Chrome di HP, jadi login Google, tautan email, dan pembaruan situs langsung ikut. APK baru hanya perlu dibuat kalau ikon, nama, atau alamat situs berubah. Kunci tanda tangan tidak ada di repo, dan sidik jarinya harus sama dengan `public/.well-known/assetlinks.json`.
+
+```sh
+cd android
+KUNCI=/path/kunci.jks SANDI=/path/kunci.jks.pass gradle assembleRelease
+```

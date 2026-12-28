@@ -3,14 +3,13 @@ import { z } from "zod";
 import { apiError, apiJson } from "@/server/api";
 import { emailAuthenticationConfigured } from "@/server/auth/config";
 import {
-  DevelopmentEmailSender,
-  WebhookEmailSender,
+  configuredEmailSender,
   emailSchema,
   requestEmailCode,
 } from "@/server/auth/email";
 import { requireAuthSecret } from "@/server/auth/config";
 import { getDatabase } from "@/server/db/client";
-import { assertSameOrigin, requestIp } from "@/server/http";
+import { assertSameOrigin, requestIp, safeInternalPath } from "@/server/http";
 
 export const dynamic = "force-dynamic";
 
@@ -21,19 +20,18 @@ export async function POST(request: Request) {
     if (!database || !emailAuthenticationConfigured(true)) {
       return apiJson({ code: "EMAIL_UNAVAILABLE", message: "Login email belum tersedia" }, 503);
     }
-    const body = z.strictObject({ email: emailSchema }).parse(await request.json());
-    const sender = process.env.EMAIL_MODE === "development"
-      ? new DevelopmentEmailSender()
-      : new WebhookEmailSender(process.env.EMAIL_WEBHOOK_URL!, process.env.EMAIL_WEBHOOK_TOKEN!);
+    const body = z.strictObject({ email: emailSchema, next: z.string().max(500).optional() }).parse(await request.json());
     await requestEmailCode({
       database,
       email: body.email,
       ip: requestIp(request),
       secret: requireAuthSecret(),
-      sender,
+      sender: configuredEmailSender(),
+      appUrl: process.env.APP_URL,
+      next: safeInternalPath(body.next),
     });
-    return apiJson({ message: "Kalau alamat itu bisa dipakai, kode sudah dikirim. Kode berlaku 10 menit." }, 202);
+    return apiJson({ message: "Email sudah dikirim dan berlaku 10 menit. Belum kelihatan? Cek folder spam." }, 202);
   } catch (error) {
-    return apiError(error, "Kode belum bisa dibuat");
+    return apiError(error, "Email belum bisa dikirim");
   }
 }

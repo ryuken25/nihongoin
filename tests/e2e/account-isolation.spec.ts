@@ -17,8 +17,8 @@ test.use({ extraHTTPHeaders: { Origin: e2eBaseURL } });
 async function login(page: Page, email: string) {
   await page.goto("/masuk?next=/aku");
   await page.getByLabel("Alamat email").fill(email);
-  await page.getByRole("button", { name: "Kirim kode" }).click();
-  await expect(page.getByText(/Kalau alamat itu bisa dipakai/)).toBeVisible();
+  await page.getByRole("button", { name: "Kirim tautan masuk" }).click();
+  await expect(page.getByText(/Email sudah dikirim/)).toBeVisible();
   let code: string | null = null;
   await expect.poll(async () => {
     try {
@@ -31,7 +31,7 @@ async function login(page: Page, email: string) {
     return code;
   }).toMatch(/^\d{6}$/);
   await page.getByRole("textbox", { name: "Kode 6 angka", exact: true }).fill(code!);
-  await page.getByRole("button", { name: "Masuk dan gabungkan progres" }).click();
+  await page.getByRole("button", { name: "Masuk", exact: true }).click();
   await expect(page).toHaveURL(/\/aku$/);
   await expect(page.getByText("Progres tersimpan di akun.", { exact: true })).toBeVisible({ timeout: 20_000 });
 }

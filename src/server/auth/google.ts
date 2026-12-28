@@ -69,6 +69,7 @@ export function googleAuthorizationUrl(config: GoogleConfig, artifacts: OAuthArt
     nonce: artifacts.nonce,
     code_challenge: challenge,
     code_challenge_method: "S256",
+    prompt: "select_account",
   }).toString();
   return url.toString();
 }

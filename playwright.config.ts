@@ -35,6 +35,7 @@ export default defineConfig({
       DB_CLIENT: "pglite",
       AUTH_SECRET: "development-only-test-secret-32-characters",
       EMAIL_MODE: "development",
+      APP_URL: `http://127.0.0.1:${port}`,
       AUTH_DEV_LOG_FILE: "development-email.log",
       NIHONGOIN_TEST_MOCK_CONTENT_DIR: "test-results/mock-all",
     },

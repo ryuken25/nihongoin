@@ -13,7 +13,7 @@ export default function PrivacyPage() {
     </section>
     <section>
       <h2 className="font-display text-xl font-bold">Kalau kamu login</h2>
-      <p className="mt-2">Alamat email yang sudah diverifikasi, jawaban, latihan selesai, dan soal tersimpan disimpan di server supaya bisa dibuka dari perangkat lain. Saat pertama login, progres tamu berupa jawaban, latihan selesai, dan soal tersimpan akan dicoba digabungkan ke akun. Kalau login dengan Google, app hanya memakai alamat email, status verifikasinya, dan ID akun Google. Kode login dari email tidak disimpan dalam bentuk aslinya.</p>
+      <p className="mt-2">Alamat email yang sudah diverifikasi, jawaban, latihan selesai, dan soal tersimpan disimpan di server supaya bisa dibuka dari perangkat lain. Saat pertama login, progres tamu berupa jawaban, latihan selesai, dan soal tersimpan akan dicoba digabungkan ke akun. Kalau login dengan Google, app hanya memakai alamat email, status verifikasinya, dan ID akun Google. Kode dan tautan masuk dari email tidak disimpan dalam bentuk aslinya.</p>
     </section>
     <section>
       <h2 className="font-display text-xl font-bold">Simulasi</h2>

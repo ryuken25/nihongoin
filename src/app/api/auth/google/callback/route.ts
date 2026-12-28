@@ -21,6 +21,7 @@ export async function GET(request: Request) {
   const jar = await cookies();
   const next = safeInternalPath(jar.get("nihongoin_oauth_next")?.value);
   let callbackOrigin: string | null = null;
+  const cancelled = url.searchParams.get("error") === "access_denied";
   try {
     callbackOrigin = new URL(process.env.GOOGLE_REDIRECT_URI!).origin;
     const database = await getDatabase();
@@ -43,8 +44,12 @@ export async function GET(request: Request) {
     setAuthCookie(response, result.token);
     clearOAuthCookies(response);
     return response;
-  } catch {
-    const response = NextResponse.redirect(new URL("/masuk?error=google", callbackOrigin ?? url.origin));
+  } catch (error) {
+    if (!cancelled) console.error("Login Google gagal", error instanceof Error ? error.message : "unknown");
+    const target = new URL("/masuk", callbackOrigin ?? url.origin);
+    target.searchParams.set("error", cancelled ? "batal" : "google");
+    target.searchParams.set("next", next);
+    const response = NextResponse.redirect(target);
     clearOAuthCookies(response);
     return response;
   }

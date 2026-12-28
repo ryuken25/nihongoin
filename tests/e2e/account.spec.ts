@@ -20,18 +20,40 @@ async function latestCode(): Promise<string | null> {
 async function loginWithDevelopmentCode(page: Page) {
   await page.goto("/masuk?next=/aku");
   await page.getByLabel("Alamat email").fill(email);
-  await page.getByRole("button", { name: "Kirim kode" }).click();
-  await expect(page.getByText(/Kalau alamat itu bisa dipakai/)).toBeVisible();
+  await page.getByRole("button", { name: "Kirim tautan masuk" }).click();
+  await expect(page.getByText(/Email sudah dikirim/)).toBeVisible();
   let code: string | null = null;
   await expect.poll(async () => {
     code = await latestCode();
     return code;
   }).toMatch(/^\d{6}$/);
   await page.getByRole("textbox", { name: "Kode 6 angka", exact: true }).fill(code!);
-  await page.getByRole("button", { name: "Masuk dan gabungkan progres" }).click();
+  await page.getByRole("button", { name: "Masuk", exact: true }).click();
   await expect(page).toHaveURL(/\/aku$/);
   await expect(page.getByText("Progres tersimpan di akun.", { exact: true })).toBeVisible({ timeout: 20_000 });
 }
+
+test("tautan dari email langsung masuk dan tab lama ikut masuk", async ({ page, context }) => {
+  const linkEmail = `tautan-${Date.now()}@example.test`;
+  await page.goto("/masuk?next=/latihan");
+  await page.getByLabel("Alamat email").fill(linkEmail);
+  await page.getByRole("button", { name: "Kirim tautan masuk" }).click();
+  await expect(page.getByText(/Email sudah dikirim/)).toBeVisible();
+  let link: string | undefined;
+  await expect.poll(async () => {
+    const log = await readFile(logFile, "utf8");
+    link = log.split(/\r?\n/).find((entry) => entry.includes(`to=${linkEmail} `))?.split("link=")[1];
+    return link;
+  }).toContain("/masuk?next=%2Flatihan#tautan=");
+  const opened = await context.newPage();
+  await opened.goto(link!);
+  await expect(opened).toHaveURL(/\/latihan$/);
+  await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+  await expect(page).toHaveURL(/\/latihan$/);
+  await opened.goto("about:blank");
+  await opened.goto(link!);
+  await expect(opened.getByText(/Kode sudah dipakai/)).toBeVisible();
+});
 
 test("login kode development, gabung progres, keluar, dan hapus akun", async ({ page }) => {
   await startBasicOnboarding(page);
