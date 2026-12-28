@@ -19,7 +19,7 @@ export function SiteFooter({ info = false }: { info?: boolean }) {
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-2 px-4 lg:max-w-[72rem] lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:px-10">
         <p className="break-words">{brand.name} tidak terafiliasi dengan Japan Foundation atau JEES.</p>
         {contactEmailAvailable ? <p className="break-words">Ada masukan? Kirim pesan ke <a href={`mailto:${brand.contactEmail}`} className="inline-flex min-h-11 items-center text-action underline underline-offset-2">{brand.contactEmail}</a>.</p> : null}
-        <nav aria-label="Informasi" className="flex flex-wrap gap-x-5"><a href="/tentang" className="inline-flex min-h-11 items-center text-action underline">Tentang</a><a href="/privasi" className="inline-flex min-h-11 items-center text-action underline">Privasi</a></nav>
+        <nav aria-label="Informasi" className="flex flex-wrap gap-x-5"><a href="/tentang" className="inline-flex min-h-11 items-center text-action underline">Tentang</a><a href="/privasi" className="inline-flex min-h-11 min-w-11 items-center text-action underline">Privasi</a></nav>
       </div>
     </footer>
   );

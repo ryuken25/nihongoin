@@ -9,10 +9,8 @@ import { ExamContentNotice } from "@/components/ExamContentNotice";
 import { useExamContent } from "@/components/ExamContentProvider";
 import { Furigana } from "@/components/Furigana";
 import { useSessionKeys } from "@/components/SessionKeys";
-import { WelcomeScreen } from "@/components/WelcomeScreen";
 import { StationNumber } from "@/components/StationSign";
 import { useGuest } from "@/components/GuestProvider";
-import { useAccount } from "@/components/AccountProvider";
 import { EXAM_IDS, EXAM_INFO, type ExamId } from "@/config/exams";
 import {
   LEVEL_CHECK_QUESTIONS,
@@ -39,7 +37,6 @@ const EXAM_HINTS: Record<ExamId | "unknown", string> = {
 export function Onboarding() {
   const router = useRouter();
   const { state, updateGuest } = useGuest();
-  const { capabilities, loading: accountLoading, user } = useAccount();
   const [notice, setNotice] = useState<string | null>(null);
   useSessionKeys();
   const { onboarding } = state;
@@ -145,17 +142,6 @@ export function Onboarding() {
           return { ...current, onboarding: { ...current.onboarding, levelCheckIndex: index + 1 } };
         })}>{index === LEVEL_CHECK_QUESTIONS.length - 1 ? "Lihat saran" : "Soal berikutnya"}<ArrowRight aria-hidden size={18} /></Button>
       </div>
-    );
-  }
-
-  if (step === "welcome") {
-    return (
-      <WelcomeScreen>
-        <Button size="lg" className="min-h-16 text-lg" onClick={() => updateGuest((current) => ({ ...current, onboarding: { ...current.onboarding, step: "exam" } }))}>
-          Mulai belajar <ArrowRight aria-hidden size={22} />
-        </Button>
-        {!accountLoading && !user && (capabilities.email || capabilities.google) ? <Button variant="secondary" onClick={() => router.push("/masuk")}>Aku sudah punya akun</Button> : null}
-      </WelcomeScreen>
     );
   }
 

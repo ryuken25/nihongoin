@@ -13,7 +13,8 @@
     pages: `${CACHE_PREFIX}pages-${CACHE_VERSION}`,
     static: `${CACHE_PREFIX}static-${CACHE_VERSION}`,
     assets: `${CACHE_PREFIX}assets-${CACHE_VERSION}`,
-    audio: `${CACHE_PREFIX}audio-${CACHE_VERSION}`,
+    // Naikkan angkanya kalau isi MP3 berubah tanpa ganti nama berkas.
+    audio: `${CACHE_PREFIX}audio-${CACHE_VERSION}-2`,
     content: `${CACHE_PREFIX}content-${CACHE_VERSION}`,
   });
   const AUDIO_CACHE_LIMIT = 120;

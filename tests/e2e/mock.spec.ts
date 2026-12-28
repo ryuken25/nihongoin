@@ -100,7 +100,7 @@ test("alur penuh JFT menjaga navigasi linear, refresh, dan dua putaran audio", a
       await expect(page.getByRole("button", { name: "Batas putar tercapai" })).toBeDisabled();
     }
     if (jftQuestions[index]!.timedSection === "listening") {
-      await expect(page.getByRole("button", { name: "Sebelumnya" })).toBeDisabled();
+      await expect(page.getByRole("button", { name: "Sebelumnya" })).toHaveCount(0);
     }
     const nextQuestion = jftQuestions[index + 1];
     if (nextQuestion && nextQuestion.timedSection !== jftQuestions[index]!.timedSection) {
@@ -300,6 +300,9 @@ test("tombol beranda bertanya dulu saat simulasi jalan dan jawaban tetap ada", a
   await expect(dialog).toHaveCount(0);
   await expect(page).toHaveURL(/\/ujian\/simulasi$/);
 
+  // Di HP menu bawah disembunyikan selama simulasi, di layar lebar menu samping tetap ada.
+  await expect(page.getByRole("link", { name: "Latihan", exact: true })).toHaveCount(0);
+  await page.setViewportSize({ width: 1280, height: 844 });
   await page.getByRole("link", { name: "Latihan", exact: true }).click();
   await dialog.getByRole("button", { name: "Lanjut mengerjakan" }).click();
   await expect(page).toHaveURL(/\/ujian\/simulasi$/);
