@@ -11,6 +11,7 @@ import { Furigana } from "@/components/Furigana";
 import { useSessionKeys } from "@/components/SessionKeys";
 import { StationNumber } from "@/components/StationSign";
 import { useGuest } from "@/components/GuestProvider";
+import { EXAM_HINTS } from "@/config/exam-hints";
 import { EXAM_IDS, EXAM_INFO, type ExamId } from "@/config/exams";
 import {
   LEVEL_CHECK_QUESTIONS,
@@ -24,13 +25,8 @@ const examChoices: Array<{ id: ExamId | "unknown"; label: string }> = [
   { id: "unknown", label: "Belum tahu levelku" },
 ];
 
-const EXAM_HINTS: Record<ExamId | "unknown", string> = {
-  n5: "Baru mulai, kalimat pendek",
-  n4: "Obrolan sehari-hari yang pelan",
-  n3: "Tulisan dan obrolan umum",
-  n2: "Berita, kantor, dan bacaan panjang",
-  n1: "Bacaan rumit dan diskusi",
-  jft: "Untuk kerja di Jepang, setara A2",
+const CHOICE_HINTS: Record<ExamId | "unknown", string> = {
+  ...EXAM_HINTS,
   unknown: "Jawab 12 soal, nanti dapat saran",
 };
 
@@ -161,7 +157,7 @@ export function Onboarding() {
                 onboarding: { ...current.onboarding, exam: choice.id === "unknown" ? "n5" : choice.id, unknownLevel: choice.id === "unknown", step: "target" },
               }))} className="flex min-h-20 items-center gap-4 rounded-lg border-2 border-line bg-surface px-4 py-3 text-left last:lg:col-span-3 hover:border-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">
                 <StationNumber line={choice.id === "unknown" ? "?" : choice.id === "jft" ? "JFT" : choice.id.toUpperCase()} />
-                <span className="min-w-0"><span className="block font-display text-lg font-bold">{choice.label}</span><span aria-hidden className="block text-sm text-ink/70">{EXAM_HINTS[choice.id]}</span></span>
+                <span className="min-w-0"><span className="block font-display text-lg font-bold">{choice.label}</span><span aria-hidden className="block text-sm text-ink/70">{CHOICE_HINTS[choice.id]}</span></span>
               </button>
             ))}
           </div>

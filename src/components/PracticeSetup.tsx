@@ -7,9 +7,11 @@ import { useMemo, useState } from "react";
 import { Button } from "@/components/Button";
 import { ExamContentScreen } from "@/components/ExamContentNotice";
 import { useExamContent } from "@/components/ExamContentProvider";
+import { LinePicker, type LineStop } from "@/components/LinePicker";
 import { StationNumber } from "@/components/StationSign";
 import { useGuest } from "@/components/GuestProvider";
 import { EXAM_INFO, QUESTION_TYPE_META, practiceQuotas, timedSections, type ExamId, type QuestionType } from "@/config/exams";
+import { STATION_NAMES } from "@/config/stations";
 import type { Question } from "@/content/schema";
 import { createSessionSeed, makeActiveSession, selectPracticeQuestions } from "@/lib/practice";
 import { toLocalDateKey } from "@/lib/review";
@@ -47,7 +49,27 @@ function PracticeSetupForm({ questions, exam }: { questions: Question[]; exam: E
   const available = questions.filter((question) => question.exam === exam
     && (section === "all" || question.timedSection === section)
     && (type === "all" || question.type === type)).length;
-  const types = Object.entries(practiceQuotas[exam]).filter(([, quota]) => (quota ?? 0) > 0);
+  const badge = EXAM_INFO[exam].shortName;
+  const sectionStops: LineStop[] = [
+    { id: "all", badge, name: "Semua bagian" },
+    ...timedSections[exam].map((item, index) => ({ id: item.id, badge: String(index + 1), name: item.label })),
+  ];
+  const typeStops: LineStop[] = [
+    { id: "all", badge, name: "Semua jenis" },
+    ...typesIn(section).map((id, index) => ({ id, badge: String(index + 1), name: QUESTION_TYPE_META[id].label, japanese: STATION_NAMES[id] })),
+  ];
+
+  /** Jenis soal yang memang ada di bagian itu, supaya tidak ada pilihan yang berujung kosong. */
+  function typesIn(wanted: string): QuestionType[] {
+    return (Object.entries(practiceQuotas[exam]) as Array<[QuestionType, number | undefined]>)
+      .filter(([id, quota]) => (quota ?? 0) > 0 && questions.some((question) => question.exam === exam && question.type === id && (wanted === "all" || question.timedSection === wanted)))
+      .map(([id]) => id);
+  }
+
+  function chooseSection(next: string) {
+    setSection(next);
+    if (type !== "all" && !typesIn(next).includes(type as QuestionType)) setType("all");
+  }
 
   function start() {
     const session = makeActiveSession(selected, exam, false, seed);
@@ -62,8 +84,8 @@ function PracticeSetupForm({ questions, exam }: { questions: Question[]; exam: E
       {state.activeSession ? <section className="rounded-lg border-2 border-action bg-surface p-4"><h2 className="font-display text-lg font-bold">Ada sesi yang belum selesai</h2><Button variant="secondary" className="mt-3" onClick={() => router.push("/latihan/sesi")}>Lanjutkan sesi</Button></section> : null}
       <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-10 xl:grid-cols-[minmax(0,1fr)_21rem]">
       <div className="flex min-w-0 flex-col gap-5">
-        <label className="flex flex-col gap-2 font-medium">Bagian<select value={section} onChange={(event) => setSection(event.target.value)} className="min-h-13 w-full rounded-lg border-2 border-line bg-surface px-3 font-normal text-ink"><option value="all">Semua bagian</option>{timedSections[exam].map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
-        <label className="flex flex-col gap-2 font-medium">Jenis soal<select value={type} onChange={(event) => setType(event.target.value)} className="min-h-13 w-full rounded-lg border-2 border-line bg-surface px-3 font-normal text-ink"><option value="all">Semua jenis</option>{types.map(([id]) => <option key={id} value={id}>{QUESTION_TYPE_META[id as QuestionType].label}</option>)}</select></label>
+        <SetupPicker label="Bagian" title="Mau latihan bagian mana?" stops={sectionStops} value={section} onChange={chooseSection} />
+        <SetupPicker label="Jenis soal" title="Turun di stasiun mana?" stops={typeStops} value={type} onChange={setType} />
         <fieldset><legend className="font-medium">Jumlah soal</legend><div className="mt-2 grid grid-cols-3 gap-2">{[5, 10, 20].map((value) => <button key={value} type="button" aria-pressed={count === value} onClick={() => setCount(value)} className={`press-light min-h-13 rounded-lg border-2 px-3 font-bold ${count === value ? "border-action bg-action text-action-contrast" : "border-line bg-surface"}`}>{value} soal</button>)}</div></fieldset>
       </div>
       <section aria-labelledby="tiket-latihan" className="overflow-hidden rounded-lg border-2 border-line bg-surface lg:self-start">
@@ -77,6 +99,20 @@ function PracticeSetupForm({ questions, exam }: { questions: Question[]; exam: E
         </div>
       </section>
       </div>
+    </div>
+  );
+}
+
+function SetupPicker({ label, title, stops, value, onChange }: { label: string; title: string; stops: LineStop[]; value: string; onChange: (id: string) => void }) {
+  const current = stops.find((stop) => stop.id === value) ?? stops[0]!;
+  return (
+    <div>
+      <p className="font-medium">{label}</p>
+      <LinePicker label={label} title={title} stops={stops} value={value} onChange={onChange} className="mt-2 flex min-h-16 w-full items-center gap-3 border-b-[6px] border-action bg-soft px-3 py-2 text-left">
+        <StationNumber line={current.badge} />
+        <span className="min-w-0 flex-1 break-words font-display text-lg font-extrabold leading-snug">{current.name}</span>
+        <span className="shrink-0 font-bold text-action underline underline-offset-4">Ganti</span>
+      </LinePicker>
     </div>
   );
 }

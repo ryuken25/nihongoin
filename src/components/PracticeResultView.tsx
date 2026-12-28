@@ -183,7 +183,7 @@ export function PracticeResultView({
                 <p className="text-sm text-correct">
                   Yang benar <Furigana text={item.correctText} enabled={furigana} />{sentenceEnd(item.correctText)}
                 </p>
-                <details className="pt-2">
+                <details className="rincian pt-2">
                   <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">Pembahasan</summary>
                   <div data-result-explanation className="flex flex-col gap-3 pb-2 pt-1">
                     {result.retry?.questionIds.includes(item.question.id) ? (

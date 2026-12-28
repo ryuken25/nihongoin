@@ -121,6 +121,15 @@
     font-family: var(--font-mplus), "M PLUS Rounded 1c", sans-serif;
   }
 
+  /* Penanda buka tutup digambar sendiri, segitiga bawaan browser dibuang. */
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
   ruby {
     ruby-position: over;
   }
@@ -338,6 +347,89 @@
   animation: station-pulse 1.8s ease-in-out 1;
 }
 
+/* Papan penunjuk arah, lancip di kiri. */
+.sign-left {
+  clip-path: polygon(0 50%, 0.9rem 0, 100% 0, 100% 100%, 0.9rem 100%);
+}
+
+/* Buka tutup rincian: tanda tambah yang berubah jadi kurang. */
+.rincian > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.rincian > summary::after {
+  content: "";
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  background:
+    linear-gradient(var(--c-action), var(--c-action)) center / 1rem 0.25rem no-repeat,
+    linear-gradient(var(--c-action), var(--c-action)) center / 0.25rem 1rem no-repeat;
+}
+
+.rincian[open] > summary::after {
+  background: linear-gradient(var(--c-action), var(--c-action)) center / 1rem 0.25rem no-repeat;
+}
+
+/* Sakelar pengaturan: stasiun yang pindah dari ujung rel ke ujung lain. */
+.sakelar {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 3.5rem;
+  height: 1.75rem;
+  margin: 0;
+  cursor: pointer;
+  background: linear-gradient(color-mix(in srgb, var(--c-ink) 55%, var(--c-surface)), color-mix(in srgb, var(--c-ink) 55%, var(--c-surface))) center / 100% 0.375rem no-repeat;
+}
+
+.sakelar::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1.75rem;
+  border: 0.3125rem solid color-mix(in srgb, var(--c-ink) 55%, var(--c-surface));
+  border-radius: 999px;
+  background: var(--c-surface);
+  transition: transform 140ms ease-out;
+}
+
+.sakelar:checked {
+  background: linear-gradient(var(--c-action), var(--c-action)) center / 100% 0.375rem no-repeat;
+}
+
+.sakelar:checked::before {
+  transform: translateX(1.75rem);
+  border-color: var(--c-action);
+  background: var(--c-action);
+}
+
+/* Peta jalur untuk memilih ujian atau jenis soal. */
+.line-picker::backdrop {
+  background: var(--c-overlay);
+}
+
+.line-picker {
+  animation: panel-rise 180ms ease-out both;
+}
+
+@keyframes train-loading {
+  from {
+    transform: translateX(-150px);
+  }
+  to {
+    transform: translateX(245px);
+  }
+}
+
+.train-loading {
+  animation: train-loading 1600ms linear infinite;
+}
+
 /* Tiket ulangan, dua sisi berlubang seperti sobekan tiket kereta. */
 .ticket {
   -webkit-mask: radial-gradient(circle 9px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
@@ -419,12 +511,19 @@
   .pen-circle,
   .pen-slash,
   .bottom-panel-rise,
+  .line-picker,
   .date-stamp-drop,
   .train-arrive,
   .station-next {
     animation: none;
   }
 
+  .train-loading {
+    animation: none;
+    transform: translateX(48px);
+  }
+
+  .sakelar::before,
   .press,
   .press-light {
     transition: none;

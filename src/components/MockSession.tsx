@@ -15,6 +15,7 @@ import { MockResultView } from "@/components/MockResultView";
 import { QuestionPrompt } from "@/components/QuestionPrompt";
 import { useSessionKeys } from "@/components/SessionKeys";
 import { StimulusText } from "@/components/StimulusText";
+import { TrainLoading } from "@/components/TrainLoading";
 import { useGuest } from "@/components/GuestProvider";
 import { QUESTION_TYPE_META, type ExamId } from "@/config/exams";
 import { getQuestionInstruction } from "@/config/question-instructions";
@@ -221,7 +222,7 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
   if (!simulationAvailable) {
     return <div className="rounded-lg border-2 border-line bg-surface p-4"><h1 className="font-display text-2xl font-bold">Simulasi belum tersedia</h1><p className="mt-2 text-sm text-ink/70">Simulasi belum bisa dipakai saat ini. Kamu tetap bisa belajar lewat latihan lain.</p><Button className="mt-4" onClick={() => router.push("/ujian")}>Kembali ke Ujian</Button></div>;
   }
-  if (loading) return <p role="status" className="py-10 text-ink/70">Memuat simulasi…</p>;
+  if (loading) return <TrainLoading label="Memuat simulasi" />;
   if (view?.result) return <MockResultView exam={view.exam} result={view.result} furigana={state.settings.furigana} onDone={() => router.push("/ujian")} />;
 
   if (!view && loadFailed) {

@@ -1,6 +1,5 @@
 "use client";
 
-import { BookOpen, ClipboardList, Dumbbell, UserRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
@@ -9,18 +8,31 @@ import { useGuest } from "@/components/GuestProvider";
 import { useAccount } from "@/components/AccountProvider";
 import { Button } from "@/components/Button";
 import { HomeButton, guardLinkClick } from "@/components/HomeButton";
+import { LinePicker, type LineStop } from "@/components/LinePicker";
 import { SiteFooter } from "@/components/SiteFooter";
+import { StationNumber } from "@/components/StationSign";
+import { TrainLoading } from "@/components/TrainLoading";
 import { brand } from "@/config/brand";
+import { EXAM_HINTS } from "@/config/exam-hints";
 import { EXAM_IDS, EXAM_INFO, type ExamId } from "@/config/exams";
 import { cn } from "@/lib/cn";
 import { isOnboardingComplete } from "@/lib/guest";
 
 const tabs = [
-  { href: "/belajar", label: "Belajar", icon: BookOpen },
-  { href: "/latihan", label: "Latihan", icon: Dumbbell },
-  { href: "/ujian", label: "Ujian", icon: ClipboardList },
-  { href: "/aku", label: "Aku", icon: UserRound },
+  { href: "/belajar", label: "Belajar", kanji: "学" },
+  { href: "/latihan", label: "Latihan", kanji: "練" },
+  { href: "/ujian", label: "Ujian", kanji: "試" },
+  { href: "/aku", label: "Aku", kanji: "私" },
 ] as const;
+
+const examStops: LineStop[] = EXAM_IDS.map((id) => ({
+  id,
+  badge: EXAM_INFO[id].shortName,
+  name: EXAM_INFO[id].name,
+  note: EXAM_HINTS[id],
+  line: id,
+  newLine: EXAM_INFO[id].family === "jft",
+}));
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -48,41 +60,53 @@ export function AppShell({ children }: { children: ReactNode }) {
   }, [accountPromptEligible, updateGuest]);
 
   if ((loading || !complete) && !productionExamNotice) {
-    return <p className="mx-auto max-w-xl px-4 py-10 text-ink/70">Memuat progres…</p>;
+    return <TrainLoading label="Memuat progres" />;
   }
 
   const exam = state.onboarding.exam;
+  const examLocked = pathname === "/ujian/simulasi";
 
   return (
     <div className="flex min-h-dvh min-w-0 flex-col lg:flex-row">
       {/* Di HP pembungkus ini hilang, jadi kepala ada di atas dan menu ada di bawah. Di layar lebar keduanya jadi menu samping. */}
       <div className="contents lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-60 lg:shrink-0 lg:flex-col lg:overflow-y-auto lg:border-r-2 lg:border-line lg:bg-surface xl:w-64">
-        <header className="border-b-[6px] border-action bg-surface lg:border-b-0">
-          <div className="mx-auto flex min-h-14 w-full max-w-3xl items-center justify-between gap-3 px-4 py-2 lg:flex-col-reverse lg:relative lg:items-stretch lg:gap-5 lg:px-6 lg:pb-2 lg:pt-7">
-            <div className="flex min-w-0 items-center gap-2 lg:flex-col lg:items-stretch">
-            {pathname !== "/belajar" ? <HomeButton className="lg:absolute lg:right-5 lg:top-7" /> : null}
-            <label className="flex items-center gap-2 text-sm text-ink/70 lg:flex-col lg:items-stretch">
-              <span className="sr-only sm:not-sr-only">Ujian</span>
-              <select aria-label="Pilih ujian" value={exam} disabled={pathname === "/ujian/simulasi"} onChange={(event) => {
-                const next = event.target.value as ExamId;
-                updateGuest((current) => ({ ...current, onboarding: { ...current.onboarding, exam: next } }));
-              }} className="min-h-11 max-w-36 rounded-lg border-2 border-action bg-surface px-3 font-display text-base font-extrabold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:opacity-100 lg:min-h-13 lg:max-w-none lg:text-lg">
-                {EXAM_IDS.map((id) => <option key={id} value={id}>{EXAM_INFO[id].name}</option>)}
-              </select>
-            </label>
+        {/* Kepala halaman adalah potongan peta jalur: papan nama di kiri, ujianmu jadi stasiun di kanan, relnya lewat di belakang. */}
+        <header className="bg-surface">
+          <div className="relative mx-auto w-full max-w-3xl lg:max-w-none">
+            <span aria-hidden className="absolute left-4 right-0 top-1/2 h-2.5 -translate-y-1/2 bg-action sm:right-4 lg:hidden" />
+            <div className="relative flex min-h-16 items-center justify-between gap-3 px-4 py-2 pendek:min-h-14 pendek:py-1 lg:flex-col lg:items-stretch lg:gap-5 lg:px-5 lg:pt-6">
+              <div className="flex min-w-0 items-center gap-1 bg-surface pr-3 lg:flex-col-reverse lg:items-start lg:gap-2 lg:pr-0">
+                {pathname !== "/belajar" ? <HomeButton className="-ml-1 lg:hidden" /> : null}
+                <Link href="/belajar" onClick={(event) => guardLinkClick(event, "/belajar")} className="flex min-h-11 min-w-0 flex-col justify-center text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action lg:w-full lg:overflow-hidden lg:rounded-md lg:border-2 lg:border-[#16202c] lg:bg-white lg:pt-3 lg:text-center lg:text-[#16202c]">
+                  <span className="font-display text-xl font-black leading-none lg:text-2xl">{brand.name}</span>
+                  <span lang="ja" aria-hidden className="mt-1 text-[0.6875rem] font-bold leading-none tracking-[0.18em] lg:text-xs">にほんごいん</span>
+                  <span aria-hidden className="relative mt-3 hidden h-3 bg-action lg:block"><span className="absolute left-1/2 h-3 w-3 -translate-x-1/2 bg-[#f0b400]" /></span>
+                </Link>
+              </div>
+              <LinePicker
+                label="Pilih ujian"
+                title="Pindah jalur ujian"
+                stops={examStops}
+                value={exam}
+                disabled={examLocked}
+                onChange={(next) => updateGuest((current) => ({ ...current, onboarding: { ...current.onboarding, exam: next as ExamId } }))}
+                className="group flex min-h-12 shrink-0 items-center rounded-full bg-action pr-4 text-action-contrast disabled:pr-0 lg:w-full lg:rounded-full"
+              >
+                <StationNumber line={EXAM_INFO[exam].shortName} />
+                {examLocked ? null : <span className="ml-2.5 font-display text-base font-extrabold">Ganti<span className="hidden lg:inline"> ujian</span></span>}
+              </LinePicker>
             </div>
-            <Link href="/belajar" onClick={(event) => guardLinkClick(event, "/belajar")} className="inline-flex min-h-11 items-center lg:self-start font-display text-xl font-extrabold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action lg:text-2xl">{brand.name}</Link>
           </div>
         </header>
         <nav aria-label="Navigasi utama" className="main-nav sticky bottom-0 z-20 order-last border-t-2 border-line bg-surface pb-[env(safe-area-inset-bottom)] lg:static lg:order-none lg:mt-6 lg:border-t-0 lg:px-4 lg:pb-6">
           <div className="relative mx-auto grid w-full max-w-3xl grid-cols-4 lg:grid-cols-1 lg:gap-2">
-            <span aria-hidden className="absolute bottom-8 left-[1.875rem] top-8 hidden w-2 bg-action lg:block" />
+            <span aria-hidden className="absolute left-[12.5%] right-[12.5%] top-[1.375rem] h-1.5 bg-action pendek:max-lg:hidden lg:bottom-8 lg:left-[1.875rem] lg:right-auto lg:top-8 lg:h-auto lg:w-2" />
             {tabs.map((tab) => {
               const active = pathname === tab.href || pathname.startsWith(`${tab.href}/`);
-              const Icon = tab.icon;
               return (
-                <Link key={tab.href} href={tab.href} onClick={(event) => guardLinkClick(event, tab.href)} aria-current={active ? "page" : undefined} className={cn("flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 px-1 py-2 text-xs pendek:max-lg:min-h-11 pendek:max-lg:flex-row pendek:max-lg:gap-2 pendek:max-lg:py-1 pendek:max-lg:text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-action lg:flex-row lg:justify-start lg:gap-4 lg:rounded-lg lg:px-3 lg:text-lg lg:hover:bg-soft", active ? "font-bold text-action lg:bg-soft" : "text-ink/70 lg:text-ink")}>
-                  <span aria-hidden className={cn("relative flex h-8 w-14 pendek:max-lg:w-10 items-center justify-center rounded-full lg:h-11 lg:w-11 lg:border-4 lg:border-action", active ? "bg-action text-action-contrast" : "lg:bg-surface lg:text-action")}><Icon size={21} /></span><span className="break-words">{tab.label}</span>
+                <Link key={tab.href} href={tab.href} onClick={(event) => guardLinkClick(event, tab.href)} aria-current={active ? "page" : undefined} className={cn("relative flex min-h-16 min-w-0 flex-col items-center justify-start gap-1 px-1 pb-2 pt-1.5 text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-action pendek:max-lg:min-h-11 pendek:max-lg:flex-row pendek:max-lg:justify-center pendek:max-lg:gap-2 pendek:max-lg:py-1 pendek:max-lg:text-sm lg:flex-row lg:gap-4 lg:rounded-lg lg:px-3 lg:py-2 lg:text-lg lg:hover:bg-soft", active ? "font-bold text-action lg:bg-soft" : "text-ink/75 lg:text-ink")}>
+                  <span aria-hidden lang="ja" className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-4 border-action font-display text-base font-extrabold leading-none lg:h-11 lg:w-11 lg:text-lg", active ? "bg-action text-action-contrast" : "bg-surface text-ink")}>{tab.kanji}</span>
+                  <span className="break-words">{tab.label}</span>
                 </Link>
               );
             })}

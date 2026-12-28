@@ -28,6 +28,7 @@ import { SessionProgressTrack } from "@/components/SessionProgressTrack";
 import { SoundToggle } from "@/components/SoundToggle";
 import { StoryLineView } from "@/components/StoryLineView";
 import { StimulusText } from "@/components/StimulusText";
+import { TrainLoading } from "@/components/TrainLoading";
 import { useGuest } from "@/components/GuestProvider";
 import { EXAM_INFO, QUESTION_TYPE_META, timedSections } from "@/config/exams";
 import { PEMERAN } from "@/config/pemeran";
@@ -267,7 +268,7 @@ export function PracticeSession() {
   }, [session?.retryIntroPending]);
 
   if (loading) {
-    return <p className="session-shell mx-auto max-w-xl px-4 py-10 text-ink/75">Memuat sesi…</p>;
+    return <TrainLoading label="Memuat sesi" />;
   }
 
   if (!contentState.content) {
@@ -825,8 +826,8 @@ export function PracticeSession() {
             <div data-explanation><h3 className="font-display font-bold">Alasan</h3><p className="mt-1 text-sm text-ink/75"><Furigana text={question.explanation} enabled={state.settings.furigana} /></p></div>
             <div><h3 className="font-display font-bold">Arti kalimat</h3><p className="mt-1 whitespace-pre-line text-sm text-ink/75"><Furigana text={question.translation} enabled={state.settings.furigana} /></p></div>
             {materialCard ? <button ref={materialLinkRef} type="button" onClick={() => setReferenceCardId(materialCard.id)} className="min-h-11 self-start px-0 text-left font-medium text-action underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">Lihat lagi materinya</button> : null}
-            {otherReasons.length > 0 ? <details className="border-t-2 border-line pt-3"><summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-action">Kenapa pilihan lain salah</summary><ul className="flex flex-col gap-3 pt-2">{otherReasons.map((entry) => <li key={entry.choiceIndex} className="text-sm text-ink/75"><span className="font-medium text-ink">{entry.choiceIndex + 1}. <Furigana text={question.choices[entry.choiceIndex]?.text ?? ""} enabled={state.settings.furigana} /></span><p className="mt-1"><Furigana text={entry.reason} enabled={state.settings.furigana} /></p></li>)}</ul></details> : null}
-            {question.audioSegments.some((segment) => segment.audioSrc) ? <details className="border-t-2 border-line pt-3"><summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-action">Transkrip dan bacaan audio</summary><div className="flex flex-col gap-3 pt-2">{question.audioSegments.map((segment, index) => <div key={index}><p className="text-sm font-medium">{PEMERAN[segment.speaker].name}</p><p lang="ja" className="mt-1 text-sm text-ink/75">{segment.reading}</p><p className="mt-1 text-sm"><Furigana text={segment.script} enabled={state.settings.furigana} /></p></div>)}</div></details> : null}
+            {otherReasons.length > 0 ? <details className="rincian border-t-2 border-line pt-3"><summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-action">Kenapa pilihan lain salah</summary><ul className="flex flex-col gap-3 pt-2">{otherReasons.map((entry) => <li key={entry.choiceIndex} className="text-sm text-ink/75"><span className="font-medium text-ink">{entry.choiceIndex + 1}. <Furigana text={question.choices[entry.choiceIndex]?.text ?? ""} enabled={state.settings.furigana} /></span><p className="mt-1"><Furigana text={entry.reason} enabled={state.settings.furigana} /></p></li>)}</ul></details> : null}
+            {question.audioSegments.some((segment) => segment.audioSrc) ? <details className="rincian border-t-2 border-line pt-3"><summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-action">Transkrip dan bacaan audio</summary><div className="flex flex-col gap-3 pt-2">{question.audioSegments.map((segment, index) => <div key={index}><p className="text-sm font-medium">{PEMERAN[segment.speaker].name}</p><p lang="ja" className="mt-1 text-sm text-ink/75">{segment.reading}</p><p className="mt-1 text-sm"><Furigana text={segment.script} enabled={state.settings.furigana} /></p></div>)}</div></details> : null}
             <Button variant="ghost" className="session-flush self-start" disabled={reported} onClick={reportQuestion}>{reported ? "Laporan tersimpan" : "Laporkan soal ini"}<Flag aria-hidden size={18} /></Button>
           </div>
         )}
