@@ -112,3 +112,10 @@ export async function seedGuestState(page: Page, state: GuestState) {
 export async function seedCompletedGuest(page: Page, overrides: Partial<GuestState> = {}) {
   await seedGuestState(page, completedGuestState(overrides));
 }
+
+/** Buka peta jalur, lalu pilih satu pemberhentian. */
+export async function pickStop(page: Page, label: string, id: string) {
+  await page.getByRole("button", { name: new RegExp(`^${label}`) }).click();
+  await page.getByRole("dialog").locator(`[data-stop="${id}"]`).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+}

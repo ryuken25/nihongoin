@@ -33,9 +33,9 @@ export function SessionProgressTrack({
 
   return (
     <div className={cn("min-w-0", className)}>
-      <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm text-ink/75">
-        <span className="font-medium">{label}</span>
-        {meta ? <span className="min-w-0 break-words text-right font-medium text-action">{meta}</span> : null}
+      <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm">
+        <span className="font-display text-base font-extrabold text-ink">{label}</span>
+        {meta ? <span className="min-w-0 break-words text-right font-medium text-ink/75">{meta}</span> : null}
       </div>
       <div
         role="progressbar"
@@ -45,8 +45,8 @@ export function SessionProgressTrack({
         aria-valuenow={clamped}
         className="relative flex h-8 items-center px-2.5"
       >
-        <span aria-hidden className="absolute left-2.5 right-2.5 top-1/2 h-1 -translate-y-1/2 rounded-full bg-line" />
-        <span aria-hidden data-track-done className="absolute left-2.5 right-2.5 top-1/2 h-1 origin-left -translate-y-1/2 rounded-full bg-action" style={{ scale: `${doneRatio} 1` }} />
+        <span aria-hidden className="absolute left-2.5 right-2.5 top-1/2 h-1.5 -translate-y-1/2 bg-line" />
+        <span aria-hidden data-track-done className="absolute left-2.5 right-2.5 top-1/2 h-1.5 origin-left -translate-y-1/2 bg-action" style={{ scale: `${doneRatio} 1` }} />
         {safeMax <= 12 ? (
           <ol aria-hidden className={safeMax === 1 ? "relative z-10 flex w-full items-center justify-center" : "relative z-10 flex w-full items-center justify-between"}>
             {stations.map((index) => {
@@ -60,19 +60,17 @@ export function SessionProgressTrack({
                     data-station-missed={passed && outcomes?.[index] === false ? "true" : undefined}
                     data-station-passed={passed ? "true" : undefined}
                     className={cn(
-                      "flex items-center justify-center rounded-full border-2",
+                      "flex items-center justify-center rounded-full",
                       !current && passed && outcomes?.[index] === false ? "border-wrong" : current || passed ? "border-action" : "border-line",
                       current
-                        ? "h-5 w-5 bg-action"
+                        ? "h-5 w-5 border-[5px] bg-paper"
                         : passed
                           ? outcomes?.[index] === false
-                            ? "h-3 w-3 bg-paper"
-                            : "h-3 w-3 bg-action"
-                          : "h-3 w-3 bg-paper",
+                            ? "h-4 w-4 border-[3px] bg-paper"
+                            : "h-4 w-4 border-[3px] bg-action"
+                          : "h-4 w-4 border-[3px] bg-paper",
                     )}
-                  >
-                    {current ? <span className="h-1.5 w-1.5 rounded-full bg-paper" /> : null}
-                  </span>
+                  />
                 </li>
               );
             })}
@@ -81,11 +79,9 @@ export function SessionProgressTrack({
           <span
             aria-hidden
             data-station-marker
-            className="absolute top-1/2 flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-action bg-action"
+            className="absolute top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[5px] border-action bg-paper"
             style={{ left: `calc(0.625rem + (100% - 1.25rem) * ${markerRatio})` }}
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-paper" />
-          </span>
+          />
         )}
       </div>
     </div>

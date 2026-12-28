@@ -12,8 +12,7 @@ import {
   finishFirstPractice,
   seedCompletedGuest,
   startBasicOnboarding,
-  waitForProgressSaved,
-} from "./helpers";
+  waitForProgressSaved, pickStop } from "./helpers";
 
 const practiceContent = loadPracticeContent("n5");
 
@@ -175,7 +174,7 @@ test("bagian audio hanya tampil dengan berkas dan tanpa transkrip sebelum dicek"
   await finishFirstPractice(page);
   await page.getByRole("button", { name: "Kembali ke Belajar" }).click();
   await page.goto("/latihan");
-  await page.getByLabel("Jenis soal").selectOption("listening_quick_response");
+  await pickStop(page, "Jenis soal", "listening_quick_response");
   await page.getByRole("button", { name: "Mulai latihan" }).click();
 
   const question = await currentPracticeQuestion(page);
@@ -255,7 +254,7 @@ test("tombol berikutnya menempel di panel panjang pada 390x844", async ({ page }
   await finishFirstPractice(page);
   await page.getByRole("button", { name: "Kembali ke Belajar" }).click();
   await page.goto("/latihan");
-  await page.getByLabel("Jenis soal").selectOption("listening_task");
+  await pickStop(page, "Jenis soal", "listening_task");
   await page.getByRole("button", { name: "20 soal" }).click();
   await page.getByRole("button", { name: "Mulai latihan" }).click();
   await page.locator('[role="group"][aria-label="Pilihan jawaban"] button').first().click();
@@ -280,7 +279,7 @@ test("jawaban bertitik Jepang tidak mendapat titik kedua", async ({ page }) => {
   await finishFirstPractice(page);
   await page.getByRole("button", { name: "Kembali ke Belajar" }).click();
   await page.goto("/latihan");
-  await page.getByLabel("Jenis soal").selectOption("reading_short");
+  await pickStop(page, "Jenis soal", "reading_short");
   await page.getByRole("button", { name: "Mulai latihan" }).click();
   let question = await currentPracticeQuestion(page);
   const readingCount = practiceContent.questions.filter((item) => item.type === "reading_short").length;

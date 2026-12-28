@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import type { Question } from "@/content/schema";
 import { assertSafePreSubmission, scanMockSecretMarkers } from "../../scripts/mock-secret-scan";
 import { mockContent } from "../fixtures/mock-content";
-import { e2eBaseURL, finishFirstPractice, startBasicOnboarding } from "./helpers";
+import { e2eBaseURL, finishFirstPractice, startBasicOnboarding, pickStop } from "./helpers";
 
 // APIRequestContext tidak menambahkan Origin otomatis seperti fetch di browser.
 test.use({ extraHTTPHeaders: { Origin: e2eBaseURL } });
@@ -17,8 +17,8 @@ async function openMock(page: Page, exam: "n5" | "jft") {
   await finishFirstPractice(page);
   await page.getByRole("button", { name: "Kembali ke Belajar" }).click();
   if (exam === "jft") {
-    await page.getByLabel("Pilih ujian").selectOption("jft");
-    await expect(page.getByLabel("Pilih ujian")).toHaveValue("jft");
+    await pickStop(page, "Pilih ujian", "jft");
+    await expect(page.getByRole("button", { name: /^Pilih ujian/ })).toHaveAttribute("data-value", "jft");
   }
   await page.request.post("/api/dev/mock-clock", { data: { reset: true } });
   await page.goto("/ujian");
@@ -279,7 +279,7 @@ test("simulasi N4 terbuka ketika fixturenya lengkap", async ({ page }) => {
   await startBasicOnboarding(page);
   await finishFirstPractice(page);
   await page.getByRole("button", { name: "Kembali ke Belajar" }).click();
-  await page.getByLabel("Pilih ujian").selectOption("n4");
+  await pickStop(page, "Pilih ujian", "n4");
   await page.goto("/ujian");
   await expect(page.getByRole("button", { name: "Mulai simulasi mini" })).toBeVisible();
 });

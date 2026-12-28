@@ -1,11 +1,9 @@
 "use client";
 
-import { Volume2 } from "lucide-react";
 import { useEffect, useEffectEvent } from "react";
 
-import { Button } from "@/components/Button";
 import { canAutoplay, useVoice } from "@/components/useVoice";
-import { VoiceBars } from "@/components/VoiceBars";
+import { VoiceButton } from "@/components/VoiceBars";
 import { questionVoiceUrl } from "@/config/voice";
 import { choiceAt } from "@/lib/question-voice";
 
@@ -58,10 +56,7 @@ export function QuestionVoice({
   return (
     <div className="flex min-w-0 flex-col items-start gap-2">
       {element}
-      <Button variant="secondary" onClick={() => speaking ? stop() : play(src)}>
-        {speaking ? <VoiceBars /> : <Volume2 aria-hidden size={19} />}
-        {speaking ? "Berhenti" : label}
-      </Button>
+      <VoiceButton speaking={speaking} onClick={() => speaking ? stop() : play(src)}>{speaking ? "Berhenti" : label}</VoiceButton>
       {failed ? <p role="status" className="text-sm text-ink/75">Suaranya belum bisa dimuat. Cek internetmu, lalu coba lagi.</p> : null}
     </div>
   );
@@ -74,10 +69,11 @@ export function AutoReadSwitch({ enabled, onToggle }: { enabled: boolean; onTogg
       role="switch"
       aria-checked={enabled}
       onClick={onToggle}
-      className="inline-flex min-h-11 items-center gap-2.5 rounded-lg text-sm font-medium text-ink/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
+      className="inline-flex min-h-11 items-center gap-2.5 rounded-lg text-sm font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
     >
-      <span aria-hidden className={`flex h-6 w-10 shrink-0 items-center rounded-full border-2 px-0.5 ${enabled ? "justify-end border-action bg-action" : "justify-start border-ink/60 bg-surface"}`}>
-        <span className={`h-4 w-4 rounded-full ${enabled ? "bg-action-contrast" : "bg-ink/60"}`} />
+      <span aria-hidden className="relative flex h-6 w-12 shrink-0 items-center">
+        <span className={`h-1.5 w-full ${enabled ? "bg-action" : "bg-ink/55"}`} />
+        <span className={`sakelar-stasiun absolute left-0 h-6 w-6 rounded-full border-[5px] ${enabled ? "translate-x-6 border-action bg-action" : "border-[color-mix(in_srgb,var(--c-ink)_55%,var(--c-surface))] bg-surface"}`} />
       </span>
       Bacakan otomatis
     </button>

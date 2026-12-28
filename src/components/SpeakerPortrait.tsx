@@ -4,7 +4,7 @@ export function SpeakerPortrait({ id }: { id: PemeranId }) {
   const person = PEMERAN[id];
 
   return (
-    <span className="inline-flex h-11 w-11 shrink-0 overflow-hidden rounded-full border border-line bg-paper">
+    <span className="inline-flex h-11 w-11 shrink-0 overflow-hidden rounded-full bg-soft">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={person.portrait}

@@ -90,9 +90,10 @@ export function AppShell({ children }: { children: ReactNode }) {
                 value={exam}
                 disabled={examLocked}
                 onChange={(next) => updateGuest((current) => ({ ...current, onboarding: { ...current.onboarding, exam: next as ExamId } }))}
-                className="group flex min-h-12 shrink-0 items-center rounded-full bg-action pr-4 text-action-contrast disabled:pr-0 lg:w-full lg:rounded-full"
+                className="group flex min-h-12 shrink-0 items-center rounded-full bg-action pr-4 text-action-contrast disabled:pr-0 lg:w-full lg:disabled:w-auto lg:disabled:self-start"
               >
                 <StationNumber line={EXAM_INFO[exam].shortName} />
+                <span className="sr-only">{EXAM_INFO[exam].name}. </span>
                 {examLocked ? null : <span className="ml-2.5 font-display text-base font-extrabold">Ganti<span className="hidden lg:inline"> ujian</span></span>}
               </LinePicker>
             </div>
@@ -100,17 +101,18 @@ export function AppShell({ children }: { children: ReactNode }) {
         </header>
         <nav aria-label="Navigasi utama" className="main-nav sticky bottom-0 z-20 order-last border-t-2 border-line bg-surface pb-[env(safe-area-inset-bottom)] lg:static lg:order-none lg:mt-6 lg:border-t-0 lg:px-4 lg:pb-6">
           <div className="relative mx-auto grid w-full max-w-3xl grid-cols-4 lg:grid-cols-1 lg:gap-2">
-            <span aria-hidden className="absolute left-[12.5%] right-[12.5%] top-[1.375rem] h-1.5 bg-action pendek:max-lg:hidden lg:bottom-8 lg:left-[1.875rem] lg:right-auto lg:top-8 lg:h-auto lg:w-2" />
+            <span aria-hidden className="pointer-events-none absolute z-10 left-[12.5%] right-[12.5%] top-[1.375rem] h-1.5 bg-action pendek:max-lg:hidden lg:bottom-8 lg:left-[1.875rem] lg:right-auto lg:top-8 lg:h-auto lg:w-2" />
             {tabs.map((tab) => {
               const active = pathname === tab.href || pathname.startsWith(`${tab.href}/`);
               return (
                 <Link key={tab.href} href={tab.href} onClick={(event) => guardLinkClick(event, tab.href)} aria-current={active ? "page" : undefined} className={cn("relative flex min-h-16 min-w-0 flex-col items-center justify-start gap-1 px-1 pb-2 pt-1.5 text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-action pendek:max-lg:min-h-11 pendek:max-lg:flex-row pendek:max-lg:justify-center pendek:max-lg:gap-2 pendek:max-lg:py-1 pendek:max-lg:text-sm lg:flex-row lg:gap-4 lg:rounded-lg lg:px-3 lg:py-2 lg:text-lg lg:hover:bg-soft", active ? "font-bold text-action lg:bg-soft" : "text-ink/75 lg:text-ink")}>
-                  <span aria-hidden lang="ja" className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-4 border-action font-display text-base font-extrabold leading-none lg:h-11 lg:w-11 lg:text-lg", active ? "bg-action text-action-contrast" : "bg-surface text-ink")}>{tab.kanji}</span>
+                  <span aria-hidden lang="ja" className={cn("relative z-20 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-4 border-action font-display text-base font-extrabold leading-none lg:h-11 lg:w-11 lg:text-lg", active ? "bg-action text-action-contrast" : "bg-surface text-ink")}>{tab.kanji}</span>
                   <span className="break-words">{tab.label}</span>
                 </Link>
               );
             })}
           </div>
+          {pathname !== "/belajar" ? <div className="ml-2 mt-6 hidden lg:block"><HomeButton showLabel /></div> : null}
         </nav>
       </div>
       <div className="flex min-w-0 flex-1 flex-col">

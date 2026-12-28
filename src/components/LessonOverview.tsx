@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -50,44 +49,70 @@ export function LessonOverview({ lesson, story, questionCount }: {
     router.push("/latihan/sesi");
   }
 
+  const showStory = story && state.settings.story ? story : null;
+  const furigana = state.settings.furigana;
+  // Baru ada setelah materi pernah dibuka.
+  const reachedCard = state.lessonProgress[lesson.id]?.cardIndex ?? -1;
+
   return (
-    <div className="flex min-w-0 flex-col gap-6">
-      <Button variant="ghost" className="-ml-4 self-start" onClick={() => router.push("/belajar")}>Kembali ke Belajar</Button>
-      <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start xl:gap-10">
-      <div className="flex min-w-0 flex-col gap-6">
-      <header>
-        <StationSign previous={siblings[position - 1]} next={siblings[position + 1]}>
-          <div className="flex items-center gap-4 text-left">
-            <StationNumber line="R" number={String(position + 1).padStart(2, "0")} size="lg" />
-            <div className="min-w-0">
-              {story && state.settings.story ? <p className="text-sm font-medium"><Furigana text={story.title} enabled={state.settings.furigana} /></p> : null}
-              <h1 className="mt-1 font-display text-3xl font-extrabold"><Furigana text={lesson.title} enabled={state.settings.furigana} /></h1>
+    <div className="flex min-w-0 flex-col gap-4">
+      <button type="button" onClick={() => router.push("/belajar")} className="min-h-11 self-start font-bold text-action underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">Kembali ke Belajar</button>
+      <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_19rem] lg:grid-rows-[auto_1fr] lg:gap-x-10 xl:grid-cols-[minmax(0,1fr)_22rem]">
+        <header className="min-w-0">
+          <StationSign previous={siblings[position - 1]} next={siblings[position + 1]}>
+            <div className="flex items-center gap-4 text-left">
+              <StationNumber line="R" number={String(position + 1).padStart(2, "0")} size="lg" />
+              <div className="min-w-0">
+                {showStory ? <p className="text-sm font-medium"><Furigana text={showStory.title} enabled={furigana} /></p> : null}
+                <h1 className="mt-1 break-words font-display text-3xl font-extrabold"><Furigana text={lesson.title} enabled={furigana} /></h1>
+              </div>
             </div>
+          </StationSign>
+          <p className="mt-5 max-w-[60ch] text-lg font-medium leading-8"><Furigana text={lesson.goal} enabled={furigana} /></p>
+        </header>
+        <section aria-label="Mulai level ini" className="min-w-0 lg:sticky lg:top-8 lg:row-span-2 lg:self-start">
+          <p className="tiket-atas bg-soft px-5 pb-6 pt-5 font-display text-xl font-extrabold leading-snug">{lesson.cards.length} kartu materi, lalu {questionCount} soal latihan.</p>
+          <div className="tiket-bawah flex flex-col gap-3 bg-soft px-5 pb-6 pt-6">
+            <ExamContentNotice state={contentState} />
+            {notice ? <p role="alert" className="font-medium text-wrong">{notice}</p> : null}
+            <Button size="lg" onClick={() => router.push(`${basePath}/materi`)}>Baca materi dulu</Button>
+            <Button size="lg" variant="secondary" disabled={!contentState.content} onClick={start}>Langsung latihan</Button>
+            <p className="mt-1 text-sm text-ink/75">Stempel tetap kamu dapat walau materinya dilewati.</p>
           </div>
-        </StationSign>
-        <p className="mt-5 text-lg leading-8 text-ink/80"><Furigana text={lesson.goal} enabled={state.settings.furigana} /></p>
-      </header>
-      {story && state.settings.story ? (
-        <>
-          <div className="flex flex-wrap gap-5 border-y border-line py-3">
-            {storySpeakers.map((speaker) => <div key={speaker} className="flex items-center gap-2"><SpeakerPortrait id={speaker} /><span className="font-medium">{PEMERAN[speaker].name}</span></div>)}
-          </div>
-          <StoryLineView line={story.opening} furigana={state.settings.furigana} />
-        </>
-      ) : null}
+        </section>
+        <div className="flex min-w-0 flex-col gap-8">
+          {showStory ? (
+            <div className="flex max-w-[60ch] flex-col gap-5">
+              <StoryLineView line={showStory.opening} furigana={furigana} />
+              <ul className="flex flex-wrap gap-x-8 gap-y-3">
+                {storySpeakers.map((speaker) => (
+                  <li key={speaker} className="flex items-center gap-3">
+                    <SpeakerPortrait id={speaker} />
+                    <span className="leading-tight"><span className="block font-bold">{PEMERAN[speaker].name}</span><span className="text-sm text-ink/75">{PEMERAN[speaker].role}</span></span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          <section aria-labelledby="isi-level">
+            <h2 id="isi-level" className="font-display text-xl font-extrabold">Isi level ini</h2>
+            <ol className="relative mt-3">
+              <span aria-hidden className="absolute bottom-6 left-[1.0625rem] top-6 w-2.5 bg-action" />
+              {lesson.cards.map((card, index) => (
+                <li key={card.id} className="relative flex min-h-12 items-center gap-4 py-1.5">
+                  <span aria-hidden className={`mx-2 h-7 w-7 shrink-0 rounded-full border-[5px] border-action ${index <= reachedCard ? "bg-action" : "bg-surface"}`} />
+                  <span className="min-w-0 break-words"><Furigana text={card.title} enabled={furigana} /></span>
+                </li>
+              ))}
+              <li className="relative flex min-h-12 items-center gap-4 py-1.5">
+                <span aria-hidden lang="ja" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-[5px] border-action bg-surface font-display font-extrabold leading-none">練</span>
+                <span className="font-bold">{questionCount} soal latihan</span>
+              </li>
+            </ol>
+          </section>
+        </div>
       </div>
-      <div className="flex min-w-0 flex-col gap-6 xl:rounded-lg xl:border-2 xl:border-line xl:bg-surface xl:p-5">
-      <p className="border-y-2 border-line py-3 text-ink/75 xl:border-0 xl:p-0 xl:font-medium xl:text-ink">{lesson.cards.length} kartu materi, lalu {questionCount} soal latihan.</p>
-      <ExamContentNotice state={contentState} />
-      {notice ? <p role="alert" className="text-wrong">{notice}</p> : null}
-      <div className="flex flex-col gap-3">
-        <Button size="lg" onClick={() => router.push(`${basePath}/materi`)}>Baca materi dulu <ArrowRight aria-hidden size={20} /></Button>
-        <Button size="lg" variant="secondary" disabled={!contentState.content} onClick={start}>Langsung latihan <ArrowRight aria-hidden size={20} /></Button>
-      </div>
-      <p className="text-sm text-ink/65">Materi boleh dilewati. Kamu tetap bisa mendapat stempel setelah latihan selesai.</p>
-      </div>
-      </div>
-      {story && earnedAt ? <StampBook story={story} earnedAt={earnedAt} furigana={state.settings.furigana} /> : null}
+      {story && earnedAt ? <StampBook story={story} earnedAt={earnedAt} furigana={furigana} /> : null}
     </div>
   );
 }

@@ -1,15 +1,15 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
+import { AnswerChoice } from "@/components/AnswerChoice";
 import { Button } from "@/components/Button";
-import { ExamContentNotice } from "@/components/ExamContentNotice";
-import { useExamContent } from "@/components/ExamContentProvider";
+import { examContentLoadingLabel, useExamContent, type ExamContentValue } from "@/components/ExamContentProvider";
 import { Furigana } from "@/components/Furigana";
 import { useSessionKeys } from "@/components/SessionKeys";
-import { StationNumber } from "@/components/StationSign";
+import { SessionProgressTrack } from "@/components/SessionProgressTrack";
+import { StationNumber, StationSign } from "@/components/StationSign";
 import { useGuest } from "@/components/GuestProvider";
 import { EXAM_HINTS } from "@/config/exam-hints";
 import { EXAM_IDS, EXAM_INFO, type ExamId } from "@/config/exams";
@@ -17,18 +17,13 @@ import {
   LEVEL_CHECK_QUESTIONS,
   suggestExam,
 } from "@/config/level-check";
+import { cn } from "@/lib/cn";
 import type { DailyTarget } from "@/lib/guest";
 import { makeActiveSession, selectFirstPracticeQuestions } from "@/lib/practice";
 
-const examChoices: Array<{ id: ExamId | "unknown"; label: string }> = [
-  ...EXAM_IDS.map((id) => ({ id, label: EXAM_INFO[id].name })),
-  { id: "unknown", label: "Belum tahu levelku" },
-];
-
-const CHOICE_HINTS: Record<ExamId | "unknown", string> = {
-  ...EXAM_HINTS,
-  unknown: "Jawab 12 soal, nanti dapat saran",
-};
+/** Jalur JLPT dari yang termudah, supaya petanya berurutan. JFT-Basic punya jalur sendiri. */
+const jlptStops = EXAM_IDS.filter((id) => EXAM_INFO[id].family === "jlpt");
+const targets: DailyTarget[] = [5, 10, 15, 20];
 
 export function Onboarding() {
   const router = useRouter();
@@ -59,6 +54,13 @@ export function Onboarding() {
     router.push("/belajar");
   }
 
+  function chooseExam(choice: ExamId | "unknown") {
+    updateGuest((current) => ({
+      ...current,
+      onboarding: { ...current.onboarding, exam: choice === "unknown" ? "n5" : choice, unknownLevel: choice === "unknown", step: "target" },
+    }));
+  }
+
   function startFirstPractice(exam: ExamId) {
     const questions = contentState.content?.questions ?? [];
     const selected = selectFirstPracticeQuestions(questions, exam);
@@ -80,22 +82,26 @@ export function Onboarding() {
   if (step === "level_check") {
     if (onboarding.suggestedExam) {
       const suggested = onboarding.suggestedExam;
+      const place = jlptStops.indexOf(suggested);
+      const before = jlptStops[place - 1];
+      const after = jlptStops[place + 1];
       return (
-        <div className="mx-auto flex w-full max-w-3xl flex-col gap-5 px-4 py-10">
-          <p className="text-sm font-medium text-action">Cek level selesai</p>
-          <h1 className="font-display text-3xl font-extrabold">Saran mulai dari {EXAM_INFO[suggested].name}</h1>
-          <p className="text-ink/75">Ini saran belajar dari 12 soal, bukan penilaian resmi atau prediksi kelulusan.</p>
-          <ExamContentNotice state={contentState} />
-          <Button size="lg" disabled={!contentState.content} onClick={() => startFirstPractice(suggested)}>
-            Mulai latihan pertama <ArrowRight aria-hidden size={20} />
-          </Button>
-          <Button variant="secondary" onClick={leaveForDashboard}>Simpan dan keluar</Button>
-          <Button variant="ghost" onClick={() => updateGuest((current) => ({
+        <div data-line={suggested} className="mx-auto flex w-full max-w-md flex-col gap-6 px-4 py-10 lg:min-h-dvh lg:justify-center pendek:py-5">
+          <StationSign previous={before ? EXAM_INFO[before].name : undefined} next={after ? EXAM_INFO[after].name : undefined}>
+            <StationNumber line={EXAM_INFO[suggested].shortName} size="lg" />
+            <h1 className="mt-2 font-display text-3xl font-extrabold leading-tight">Saran mulai dari {EXAM_INFO[suggested].name}</h1>
+          </StationSign>
+          <p className="text-ink/80">Ini saran belajar dari 12 soal, bukan penilaian resmi atau prediksi kelulusan.</p>
+          <div className="flex flex-col gap-3">
+            <Button size="lg" className="min-h-16 text-lg" disabled={!contentState.content} onClick={() => startFirstPractice(suggested)}>{contentState.loading ? "Memuat soal" : "Mulai latihan pertama"}</Button>
+            <ContentTrouble state={contentState} />
+            {notice ? <p role="alert" className="font-medium text-wrong">{notice}</p> : null}
+            <Button variant="secondary" size="lg" onClick={leaveForDashboard}>Simpan dan keluar</Button>
+          </div>
+          <TextButton className="self-center" onClick={() => updateGuest((current) => ({
             ...current,
             onboarding: { ...current.onboarding, suggestedExam: null, levelCheckIndex: LEVEL_CHECK_QUESTIONS.length - 1 },
-          }))}>
-            <ArrowLeft aria-hidden size={18} /> Kembali ke soal terakhir
-          </Button>
+          }))}>Kembali ke soal terakhir</TextButton>
         </div>
       );
     }
@@ -107,97 +113,188 @@ export function Onboarding() {
     }
     const selected = onboarding.levelCheckAnswers[index];
     return (
-      <div className="mx-auto flex w-full max-w-3xl flex-col gap-5 px-4 py-8">
+      <div className="mx-auto flex w-full max-w-3xl flex-col gap-5 px-4 py-5 lg:py-10 pendek:gap-3 pendek:py-2">
         <div className="flex items-center justify-between gap-3">
-          <Button variant="ghost" className="px-2" onClick={() => {
+          <TextButton onClick={() => {
             if (index === 0) {
               goBack("start");
             } else {
               updateGuest((current) => ({ ...current, onboarding: { ...current.onboarding, levelCheckIndex: index - 1 } }));
             }
-          }}><ArrowLeft aria-hidden size={18} /> Kembali</Button>
-          <Button variant="ghost" className="px-2" onClick={leaveForDashboard}>Simpan dan keluar</Button>
+          }}>Kembali</TextButton>
+          <TextButton onClick={leaveForDashboard}>Simpan dan keluar</TextButton>
         </div>
-        <p className="text-sm text-ink/70">Cek level, soal {index + 1} dari {LEVEL_CHECK_QUESTIONS.length}</p>
-        <h1 className="font-display text-xl font-bold"><Furigana text={question.prompt} enabled={false} /></h1>
-        <div data-answer-choices className="flex flex-col gap-2" role="group" aria-label="Pilihan cek level">
+        <SessionProgressTrack value={index} max={LEVEL_CHECK_QUESTIONS.length} currentIndex={index} label={`Cek level, soal ${index + 1} dari ${LEVEL_CHECK_QUESTIONS.length}`} ariaLabel="Progres cek level" />
+        <h1 lang="ja" className="mt-2 font-display text-2xl font-bold leading-relaxed pendek:mt-0 pendek:text-xl"><Furigana text={question.prompt} enabled={false} /></h1>
+        <div data-answer-choices className="flex flex-col gap-3 pendek:grid pendek:grid-cols-2" role="group" aria-label="Pilihan cek level">
           {question.choices.map((choice, choiceIndex) => (
-            <button key={choice} type="button" aria-pressed={selected === choiceIndex} onClick={() => updateGuest((current) => {
+            <AnswerChoice key={choice} marker={String(choiceIndex + 1)} selected={selected === choiceIndex} onSelect={() => updateGuest((current) => {
               const answers = [...current.onboarding.levelCheckAnswers];
               answers[index] = choiceIndex;
               return { ...current, onboarding: { ...current.onboarding, levelCheckAnswers: answers } };
-            })} className={`min-h-11 rounded-lg border px-4 py-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action ${selected === choiceIndex ? "border-action bg-surface font-semibold" : "border-line bg-surface"}`}>
-              <span lang="ja">{choiceIndex + 1}. <Furigana text={choice} enabled={false} /></span>
-            </button>
+            })}>
+              <span lang="ja" className="text-lg"><Furigana text={choice} enabled={false} /></span>
+            </AnswerChoice>
           ))}
         </div>
-        <Button data-enter-action disabled={selected === undefined} onClick={() => updateGuest((current) => {
+        <Button data-enter-action size="lg" className="mt-1 lg:min-w-64 lg:self-end" disabled={selected === undefined} onClick={() => updateGuest((current) => {
           if (index === LEVEL_CHECK_QUESTIONS.length - 1) {
             return { ...current, onboarding: { ...current.onboarding, suggestedExam: suggestExam(current.onboarding.levelCheckAnswers) } };
           }
           return { ...current, onboarding: { ...current.onboarding, levelCheckIndex: index + 1 } };
-        })}>{index === LEVEL_CHECK_QUESTIONS.length - 1 ? "Lihat saran" : "Soal berikutnya"}<ArrowRight aria-hidden size={18} /></Button>
+        })}>{index === LEVEL_CHECK_QUESTIONS.length - 1 ? "Lihat saran" : "Soal berikutnya"}</Button>
       </div>
     );
   }
 
+  const stepNumber = step === "exam" ? 1 : step === "target" ? 2 : 3;
+  const checkRow = (
+    <BoardRow key="cek" title="Cek level" note="Nanti dapat saran level" side="12 soal" onClick={() => updateGuest((current) => ({ ...current, onboarding: { ...current.onboarding, startMode: "check", step: "level_check", levelCheckIndex: 0, levelCheckAnswers: [], suggestedExam: null } }))} />
+  );
+  const basicRow = (
+    <BoardRow
+      key="dasar"
+      title="Mulai dari dasar"
+      note="Langsung ke latihan pertama"
+      side={contentState.content ? "5 soal" : contentState.loading ? "Memuat" : "Tertunda"}
+      disabled={!contentState.content}
+      onClick={() => {
+        updateGuest((current) => ({ ...current, onboarding: { ...current.onboarding, startMode: "basic" } }));
+        startFirstPractice(onboarding.exam);
+      }}
+    />
+  );
+
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-10 lg:min-h-dvh lg:max-w-5xl lg:justify-center lg:px-10">
-      <Button variant="ghost" className="-ml-4 self-start" onClick={() => goBack(step === "exam" ? "welcome" : step === "target" ? "exam" : "target")}>
-        <ArrowLeft aria-hidden size={18} /> Kembali
-      </Button>
+    <div className="mx-auto flex w-full max-w-3xl flex-col px-4 pb-10 pt-5 lg:min-h-dvh lg:max-w-5xl lg:justify-center lg:px-10 lg:py-10 pendek:pt-2">
+      <TextButton className="self-start" onClick={() => goBack(step === "exam" ? "welcome" : step === "target" ? "exam" : "target")}>Kembali</TextButton>
+      <div className="mb-6 mt-3 flex flex-col gap-6 md:mb-8 md:flex-row-reverse md:items-end md:justify-between pendek:mb-4 pendek:mt-1">
+        <OnboardingTicket step={stepNumber} line={onboarding.unknownLevel ? "?" : EXAM_INFO[onboarding.exam].shortName} minutes={onboarding.targetMinutes} />
+        <div className="min-w-0">
+          <p className="sr-only">Langkah {stepNumber} dari 3</p>
+          <h1 className="font-display text-3xl font-extrabold leading-tight lg:text-4xl">{step === "exam" ? "Mau belajar apa?" : step === "target" ? "Target harianmu?" : "Mulai dari mana?"}</h1>
+          {step === "target" ? <p className="mt-2 text-ink/80">Bisa diubah lagi dari tab Aku.</p> : null}
+        </div>
+      </div>
 
       {step === "exam" ? (
         <>
-          <div><p className="mb-2 text-sm text-action">Langkah 1 dari 3</p><h1 className="font-display text-3xl font-extrabold">Mau belajar apa?</h1></div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {examChoices.map((choice) => (
-              <button key={choice.id} data-line={choice.id === "unknown" ? undefined : choice.id} type="button" onClick={() => updateGuest((current) => ({
-                ...current,
-                onboarding: { ...current.onboarding, exam: choice.id === "unknown" ? "n5" : choice.id, unknownLevel: choice.id === "unknown", step: "target" },
-              }))} className="flex min-h-20 items-center gap-4 rounded-lg border-2 border-line bg-surface px-4 py-3 text-left last:lg:col-span-3 hover:border-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">
-                <StationNumber line={choice.id === "unknown" ? "?" : choice.id === "jft" ? "JFT" : choice.id.toUpperCase()} />
-                <span className="min-w-0"><span className="block font-display text-lg font-bold">{choice.label}</span><span aria-hidden className="block text-sm text-ink/70">{CHOICE_HINTS[choice.id]}</span></span>
-              </button>
+          <ol className="-mx-2 md:mx-0 md:grid md:grid-cols-5">
+            {jlptStops.map((id, index) => (
+              <li key={id} data-line={id} className="relative">
+                {index < jlptStops.length - 1 ? <span aria-hidden className="pointer-events-none absolute -bottom-8 left-[1.6875rem] top-8 z-10 w-2.5 bg-action md:bottom-auto md:left-1/2 md:top-[2.0625rem] md:h-2.5 md:w-full" /> : null}
+                <StopButton onClick={() => chooseExam(id)} name={EXAM_INFO[id].name} hint={EXAM_HINTS[id]} upright><StationNumber line={EXAM_INFO[id].shortName} className="relative z-20 md:h-14 md:w-14 md:text-base" /></StopButton>
+              </li>
             ))}
+          </ol>
+          <div className="mt-3 border-t-2 border-dashed border-line pt-3 md:mt-6 md:grid md:grid-cols-2 md:gap-4 md:pt-6">
+            <div data-line="jft" className="-mx-2 md:mx-0"><StopButton onClick={() => chooseExam("jft")} name={EXAM_INFO.jft.name} hint={EXAM_HINTS.jft}><StationNumber line={EXAM_INFO.jft.shortName} /></StopButton></div>
+            {/* Belum punya jalur, jadi lambangnya masih kosong. */}
+            <div className="-mx-2 md:mx-0"><StopButton onClick={() => chooseExam("unknown")} name="Belum tahu levelku" hint="Jawab 12 soal, nanti dapat saran"><span aria-hidden className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-4 border-dashed border-ink/55 font-display text-xl font-extrabold">?</span></StopButton></div>
           </div>
         </>
       ) : null}
 
       {step === "target" ? (
-        <>
-          <div><p className="mb-2 text-sm text-action">Langkah 2 dari 3</p><h1 className="font-display text-3xl font-extrabold">Target harianmu?</h1><p className="mt-2 text-ink/70">Bisa diubah lagi dari tab Aku.</p></div>
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {([5, 10, 15, 20] as DailyTarget[]).map((minutes) => (
-              <button key={minutes} type="button" onClick={() => updateGuest((current) => ({ ...current, onboarding: { ...current.onboarding, targetMinutes: minutes, step: "start" } }))} className="min-h-20 rounded-lg border-2 border-line bg-surface px-4 py-3 font-display text-2xl font-extrabold hover:border-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">
-                {minutes} menit
-              </button>
-            ))}
-          </div>
-        </>
+        <div className="grid grid-cols-2 gap-x-3 gap-y-4 md:grid-cols-4">
+          {targets.map((minutes) => (
+            <button key={minutes} type="button" onClick={() => updateGuest((current) => ({ ...current, onboarding: { ...current.onboarding, targetMinutes: minutes, step: "start" } }))} className="flex min-w-0 flex-col items-center gap-3 rounded-lg py-3 hover:bg-soft active:bg-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">
+              <MinuteClock minutes={minutes} />
+              <span className="font-display text-xl font-extrabold lg:text-2xl">{minutes} menit</span>
+            </button>
+          ))}
+        </div>
       ) : null}
 
       {step === "start" ? (
-        <>
-          <div><p className="mb-2 text-sm text-action">Langkah 3 dari 3</p><h1 className="font-display text-3xl font-extrabold">Mulai dari mana?</h1></div>
-          <ExamContentNotice state={contentState} />
-          <div className="flex flex-col gap-3 lg:grid lg:grid-cols-3">
-            <button type="button" disabled={!contentState.content} onClick={() => {
-              updateGuest((current) => ({ ...current, onboarding: { ...current.onboarding, startMode: "basic" } }));
-              startFirstPractice(onboarding.exam);
-            }} className="flex min-h-20 items-start gap-3 rounded-lg border-2 border-line bg-surface p-4 text-left hover:border-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">
-              <Check aria-hidden className="mt-1 shrink-0 text-action" size={22} /><span><span className="block font-display text-lg font-bold">Mulai dari dasar</span><span className="mt-1 block text-sm text-ink/70">Langsung coba latihan pertama 5 soal.</span></span>
-            </button>
-            <button type="button" onClick={() => updateGuest((current) => ({ ...current, onboarding: { ...current.onboarding, startMode: "check", step: "level_check", levelCheckIndex: 0, levelCheckAnswers: [], suggestedExam: null } }))} className="flex min-h-20 items-start gap-3 rounded-lg border-2 border-line bg-surface p-4 text-left hover:border-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">
-              <ArrowRight aria-hidden className="mt-1 shrink-0 text-action" size={22} /><span><span className="block font-display text-lg font-bold">Cek level</span><span className="mt-1 block text-sm text-ink/70">Jawab 12 soal tetap untuk mendapat saran level.</span></span>
-            </button>
-            <button type="button" onClick={leaveForDashboard} className="flex min-h-20 items-start gap-3 rounded-lg border-2 border-line bg-surface p-4 text-left hover:border-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">
-              <ArrowRight aria-hidden className="mt-1 shrink-0 text-action" size={22} /><span><span className="block font-display text-lg font-bold">Lewati dulu, lihat isi app</span><span className="mt-1 block text-sm text-ink/70">Buka Belajar tanpa memulai latihan.</span></span>
-            </button>
-          </div>
-          {notice ? <p role="alert" className="text-sm text-wrong">{notice}</p> : null}
-        </>
+        <div className="flex flex-col gap-4">
+          {contentState.loading ? <p role="status" className="sr-only">{examContentLoadingLabel(practiceExam)}</p> : null}
+          <ul className="overflow-hidden rounded-md bg-[#16202c] text-white dark:border-2 dark:border-line">
+            {/* Yang belum tahu levelnya ditawari cek level lebih dulu. */}
+            {onboarding.unknownLevel ? [checkRow, basicRow] : [basicRow, checkRow]}
+            <BoardRow title="Lewati dulu, lihat isi app" note="Latihannya bisa kapan saja" onClick={leaveForDashboard} />
+          </ul>
+          <ContentTrouble state={contentState} />
+          {notice ? <p role="alert" className="font-medium text-wrong">{notice}</p> : null}
+        </div>
       ) : null}
+    </div>
+  );
+}
+
+function TextButton({ className, children, onClick }: { className?: string; children: string; onClick: () => void }) {
+  return <button type="button" onClick={onClick} className={cn("min-h-11 min-w-11 font-bold text-action underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action", className)}>{children}</button>;
+}
+
+/** Pemberhentian di peta jalur. Yang `upright` berdiri tegak di rel mendatar saat layarnya cukup lebar. */
+function StopButton({ name, hint, upright = false, onClick, children }: { name: string; hint: string; upright?: boolean; onClick: () => void; children: ReactNode }) {
+  return (
+    <button type="button" onClick={onClick} className={cn("flex min-h-16 w-full items-center gap-4 rounded-md px-2 py-1.5 text-left hover:bg-soft active:bg-soft focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-action", upright && "md:h-full md:flex-col md:gap-3 md:py-2.5 md:text-center")}>
+      {children}
+      <span className="min-w-0">
+        <span className="block font-display text-lg font-extrabold leading-snug">{name}</span>
+        <span aria-hidden className="block text-sm text-ink/75">{hint}</span>
+      </span>
+    </button>
+  );
+}
+
+/** Tiket yang terisi sedikit demi sedikit. Kolom yang sedang dipilih berwarna jalur. */
+function OnboardingTicket({ step, line, minutes }: { step: 1 | 2 | 3; line: string; minutes: number | null }) {
+  const cells = [
+    { label: "Jalur", value: line },
+    { label: "Per hari", value: minutes ? `${minutes} menit` : "" },
+    { label: "Mulai", value: "" },
+  ];
+  return (
+    <div aria-hidden className="ticket grid w-full shrink-0 grid-cols-3 bg-soft md:w-88">
+      {cells.map((cell, index) => (
+        <div key={cell.label} className={cn("min-h-16 px-1.5 py-2 text-center pendek:min-h-14 pendek:py-1.5", index > 0 && "border-l-2 border-dashed border-paper", index + 1 === step && "bg-action text-action-contrast")}>
+          <p className="text-xs font-medium">{cell.label}</p>
+          <p className="mt-0.5 font-display text-lg font-extrabold leading-tight">{index + 1 < step ? cell.value : index + 1 === step ? "Pilih" : ""}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Jam peron. Bagian yang berwarna adalah menit belajar tiap hari. */
+function MinuteClock({ minutes }: { minutes: number }) {
+  const angle = (minutes / 60) * Math.PI * 2;
+  const x = (50 + 36 * Math.sin(angle)).toFixed(2);
+  const y = (50 - 36 * Math.cos(angle)).toFixed(2);
+  return (
+    <svg aria-hidden viewBox="0 0 100 100" className="h-28 w-28 lg:h-36 lg:w-36 pendek:h-24 pendek:w-24">
+      <circle cx="50" cy="50" r="46" fill="var(--c-surface)" stroke="var(--c-ink)" strokeWidth="6" />
+      {Array.from({ length: 12 }, (_, tick) => <path key={tick} d="M50 10v5" stroke="var(--c-ink)" strokeWidth={tick % 3 === 0 ? 4 : 2} transform={`rotate(${tick * 30} 50 50)`} />)}
+      <path d={`M50 50V14A36 36 0 0 1 ${x} ${y}Z`} fill="var(--c-action)" />
+      <path d={`M50 14V50L${x} ${y}`} fill="none" stroke="var(--c-ink)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="50" cy="50" r="5" fill="var(--c-ink)" />
+    </svg>
+  );
+}
+
+/** Satu baris papan keberangkatan. Kolom kanan berisi jumlah soalnya. */
+function BoardRow({ title, note, side, disabled = false, onClick }: { title: string; note: string; side?: string; disabled?: boolean; onClick: () => void }) {
+  return (
+    <li className="border-t-2 border-[#3a4a59] first:border-t-0">
+      <button type="button" disabled={disabled} onClick={onClick} className="flex min-h-20 w-full items-center gap-4 px-4 py-3 text-left enabled:hover:bg-[#22303d] enabled:active:bg-[#22303d] disabled:cursor-not-allowed focus-visible:outline-3 focus-visible:outline-offset-[-5px] focus-visible:outline-[#f0b400] lg:min-h-24 lg:px-6">
+        <span className={cn("min-w-0 flex-1", disabled && "opacity-65")}>
+          <span className="block font-display text-xl font-extrabold leading-snug lg:text-2xl">{title}</span>
+          <span className="mt-0.5 block text-sm text-white/80 lg:text-base">{note}</span>
+        </span>
+        {side ? <span className="shrink-0 font-display text-lg font-extrabold text-[#f0b400] lg:text-2xl">{side}</span> : null}
+      </button>
+    </li>
+  );
+}
+
+function ContentTrouble({ state }: { state: ExamContentValue }) {
+  if (!state.error) return null;
+  return (
+    <div role="alert" className="flex flex-wrap items-center justify-between gap-3">
+      <p className="min-w-0 font-medium text-wrong">{state.error}</p>
+      <Button variant="secondary" onClick={state.retry}>Coba lagi</Button>
     </div>
   );
 }

@@ -1,6 +1,5 @@
 "use client";
 
-import { Check, X } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { cn } from "@/lib/cn";
@@ -40,18 +39,16 @@ export function AnswerChoice({
         : selected
           ? "border-action bg-soft"
           : disabled
-            ? "border-line bg-soft"
+            ? "border-line bg-transparent"
             : "border-line bg-surface";
 
   const statusLabel =
     status === "correct" ? (
-      <span className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-correct">
-        <Check aria-hidden size={16} strokeWidth={2.5} />
+      <span className="shrink-0 self-center pr-3 text-sm font-bold text-correct">
         Benar
       </span>
     ) : status === "wrong" ? (
-      <span className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-wrong">
-        <X aria-hidden size={16} strokeWidth={2.5} />
+      <span className="shrink-0 self-center pr-3 text-sm font-bold text-wrong">
         Salah
       </span>
     ) : null;
@@ -65,15 +62,16 @@ export function AnswerChoice({
       data-speaking={speaking || undefined}
       data-answer-status={status ?? (selected ? "selected" : "idle")}
       className={cn(
-        "press-light flex min-h-13 w-full items-center gap-3 rounded-lg border-2 px-3 py-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action enabled:hover:border-action disabled:cursor-not-allowed",
+        "press-light flex min-h-13 w-full items-stretch rounded-lg border-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action enabled:hover:border-action disabled:cursor-not-allowed",
         toneClass,
-        disabled && !selected && !status ? "text-ink/80" : "text-ink",
+        disabled && !selected && !status ? "text-ink/75" : "text-ink",
         speaking && "choice-speaking",
         className,
       )}
     >
+      {/* Sobekan tiket: nomornya dipisah garis perforasi dari isi jawaban. */}
+      <span aria-hidden className={cn("flex w-13 shrink-0 items-center justify-center border-r-2 border-dashed", status === "correct" ? "border-correct" : status === "wrong" ? "border-wrong" : selected ? "border-action" : "border-line")}>
       <span
-        aria-hidden
         className={cn(
           "relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold",
           filled
@@ -126,7 +124,8 @@ export function AnswerChoice({
           </svg>
         ) : null}
       </span>
-      <span className="min-w-0 flex-1 break-words">{children}</span>
+      </span>
+      <span className="min-w-0 flex-1 self-center break-words px-3 py-2.5">{children}</span>
       {statusLabel}
     </button>
   );

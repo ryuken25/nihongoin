@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { finishFirstPractice, startBasicOnboarding } from "./helpers";
+import { finishFirstPractice, startBasicOnboarding, pickStop } from "./helpers";
 
 const baseURL = `http://127.0.0.1:${Number(process.env.E2E_PORT ?? 3100) + 1}`;
 
@@ -14,8 +14,8 @@ async function finishOnboarding(page: Parameters<typeof startBasicOnboarding>[0]
 
 test("ujian tanpa soal tidak menampilkan tombol mulai dan API menjelaskan galatnya", async ({ page }) => {
   await finishOnboarding(page);
-  await page.getByLabel("Pilih ujian").selectOption("jft");
-  await expect(page.getByLabel("Pilih ujian")).toHaveValue("jft");
+  await pickStop(page, "Pilih ujian", "jft");
+  await expect(page.getByRole("button", { name: /^Pilih ujian/ })).toHaveAttribute("data-value", "jft");
   await page.goto("/ujian");
   await expect(page.getByText("Masih disiapkan", { exact: true }).first()).toBeVisible();
   await expect(page.getByRole("button", { name: "Mulai simulasi mini" })).toHaveCount(0);

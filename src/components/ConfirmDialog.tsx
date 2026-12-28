@@ -22,13 +22,13 @@ export function ConfirmDialog({ id, title, children, actions, onCancel }: {
   }, []);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center overflow-y-auto bg-overlay p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:items-center">
+    <div className="fixed inset-0 z-50 flex items-end justify-center overflow-y-auto bg-overlay sm:items-center sm:p-4">
       <section
         ref={panelRef}
         role="alertdialog"
         aria-modal="true"
         aria-labelledby={id}
-        className="w-full max-w-md rounded-lg border-2 border-line bg-surface p-5"
+        className="line-picker w-full border-t-[10px] border-action bg-surface px-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-5 sm:max-w-md sm:rounded-md sm:px-6 sm:pb-6"
         onKeyDown={(event) => {
           if (event.key === "Escape") {
             event.stopPropagation();
@@ -48,7 +48,7 @@ export function ConfirmDialog({ id, title, children, actions, onCancel }: {
           }
         }}
       >
-        <h2 id={id} className="font-display text-xl font-bold">{title}</h2>
+        <h2 id={id} className="font-display text-2xl font-extrabold leading-tight">{title}</h2>
         {children}
         <div className="mt-5 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">{actions}</div>
       </section>

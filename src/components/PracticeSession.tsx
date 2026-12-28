@@ -1,6 +1,5 @@
 "use client";
 
-import { Bookmark, BookmarkCheck, Check, Flag, X } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -23,6 +22,7 @@ import { PracticeAudio } from "@/components/PracticeAudio";
 import { PracticeResultView, type ResultAnswerRow } from "@/components/PracticeResultView";
 import { QuestionPrompt } from "@/components/QuestionPrompt";
 import { AutoReadSwitch, QuestionVoice } from "@/components/QuestionVoice";
+import { TrainCars } from "@/components/ResultTrain";
 import { SaveStatus } from "@/components/SaveStatus";
 import { SessionProgressTrack } from "@/components/SessionProgressTrack";
 import { SoundToggle } from "@/components/SoundToggle";
@@ -101,6 +101,32 @@ function interludeTitle(activity: SessionInterlude): string {
   if (activity.kind === "balas-chat") return "Balas chat";
   return "Dengar lalu susun";
 }
+
+/** Papan jalan keluar: ujung lancip pulang ke beranda, sambungannya menyimpan sesi lalu keluar. */
+function SessionHeader({ sound, onSound, onLeave }: { sound: boolean; onSound: () => void; onLeave: () => void }) {
+  return (
+    <header className="flex items-center justify-between gap-2">
+      <div className="flex min-w-0 items-center">
+        <HomeButton />
+        <button type="button" onClick={onLeave} className="group inline-flex min-h-11 min-w-0 items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">
+          <span className="flex h-10 items-center border-2 border-action bg-surface px-3 font-display font-extrabold text-action group-hover:bg-soft sm:px-4">Simpan dan keluar</span>
+        </button>
+      </div>
+      <SoundToggle enabled={sound} onToggle={onSound} />
+    </header>
+  );
+}
+
+/** Coretan pena guru Jepang, sama dengan coretan di pilihan jawaban. Lingkaran berarti benar, garis miring berarti salah. */
+function VerdictMark({ correct }: { correct: boolean }) {
+  return (
+    <svg aria-hidden viewBox="0 0 36 36" className="h-8 w-8 shrink-0" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round">
+      <path d={correct ? "M18 5 C 9 5 4 11 4 18 C 4 26 10 31 18 31 C 27 31 32 25 32 17 C 32 10 27 4 18 4" : "M6 30 L30 6"} />
+    </svg>
+  );
+}
+
+const linkButton = "inline-flex min-h-11 items-center gap-2 self-start text-left font-bold text-action underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action";
 
 export function PracticeSession() {
   const router = useRouter();
@@ -275,6 +301,12 @@ export function PracticeSession() {
     return <div className="session-shell mx-auto max-w-xl px-4 py-10"><ExamContentNotice state={contentState} /></div>;
   }
 
+  function toggleSound() {
+    const next = !state.settings.sound;
+    setSoundEnabled(next);
+    updateGuest((current) => ({ ...current, settings: { ...current.settings, sound: next } }));
+  }
+
   function practiceAgain() {
     if (!resultDetails?.mode) {
       router.push("/latihan");
@@ -438,24 +470,12 @@ export function PracticeSession() {
     const retryCount = session.retryQueuedIds?.length ?? 0;
     return (
       <div className="session-shell mx-auto flex min-h-dvh w-full max-w-[40rem] min-w-0 flex-col px-4 pt-4 sm:justify-center lg:max-w-[52rem]">
-        <header className="flex items-center justify-between gap-2">
-          <div className="flex min-w-0 items-center gap-3">
-            <HomeButton />
-            <Button variant="ghost" className="session-flush shrink-0" onClick={() => router.push(session.firstPractice || session.mode ? "/belajar" : "/latihan")}>Simpan dan keluar</Button>
-          </div>
-          <SoundToggle
-            enabled={state.settings.sound}
-            onToggle={() => {
-              const next = !state.settings.sound;
-              setSoundEnabled(next);
-              updateGuest((current) => ({ ...current, settings: { ...current.settings, sound: next } }));
-            }}
-          />
-        </header>
+        <SessionHeader sound={state.settings.sound} onSound={toggleSound} onLeave={() => router.push(session.firstPractice || session.mode ? "/belajar" : "/latihan")} />
         <div className="flex flex-1 flex-col justify-center gap-4 py-10">
           <Lulu scene="pembahasan" className="h-36 w-36" />
           <h1 ref={headingRef} tabIndex={-1} className="font-display text-3xl font-extrabold focus:outline-none">Yuk, coba lagi {retryCount} soal</h1>
-          <p className="text-ink/75">Ini soal yang tadi meleset. Nilaimu tetap, jadi santai saja.</p>
+          <p className="text-ink/80">Gerbong yang masih kosong itu soal yang meleset. Nilaimu tetap, jadi santai saja.</p>
+          <TrainCars cars={originalQuestionIds.map((id) => session.answers[id]?.correct ? "right" : "missed")} />
           <div className="mt-2 flex flex-col gap-3 sm:flex-row">
             <Button
               data-enter-action
@@ -487,20 +507,7 @@ export function PracticeSession() {
   if (interlude) {
     return (
       <div className="session-shell mx-auto flex min-h-dvh w-full max-w-[40rem] min-w-0 flex-col px-4 pt-4 sm:justify-center lg:max-w-[52rem]">
-        <header className="flex items-center justify-between gap-2">
-          <div className="flex min-w-0 items-center gap-3">
-            <HomeButton />
-            <Button variant="ghost" className="session-flush shrink-0" onClick={() => router.push("/belajar")}>Simpan dan keluar</Button>
-          </div>
-          <SoundToggle
-            enabled={state.settings.sound}
-            onToggle={() => {
-              const next = !state.settings.sound;
-              setSoundEnabled(next);
-              updateGuest((current) => ({ ...current, settings: { ...current.settings, sound: next } }));
-            }}
-          />
-        </header>
+        <SessionHeader sound={state.settings.sound} onSound={toggleSound} onLeave={() => router.push("/belajar")} />
         <div className="flex flex-1 flex-col gap-5 py-6 sm:flex-none">
           <div className="flex flex-col gap-1">
             <h1 ref={headingRef} tabIndex={-1} className="font-display text-2xl font-extrabold focus:outline-none">{interludeTitle(interlude)}</h1>
@@ -736,26 +743,13 @@ export function PracticeSession() {
 
   return (
     <div data-question-id={question.id} data-session-mode={session.mode ?? "classic"} data-retry={isRetry ? "true" : "false"} className={`session-shell mx-auto flex min-h-dvh w-full max-w-[40rem] min-w-0 flex-col px-4 pt-4 lg:max-w-[76rem] lg:px-10 lg:pt-6`}>
-      <header className="flex items-center justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-3">
-          <HomeButton />
-          <Button variant="ghost" className="session-flush shrink-0" onClick={() => router.push(session.firstPractice || session.mode ? "/belajar" : "/latihan")}>Simpan dan keluar</Button>
-        </div>
-        <SoundToggle
-          enabled={state.settings.sound}
-          onToggle={() => {
-            const next = !state.settings.sound;
-            setSoundEnabled(next);
-            updateGuest((current) => ({ ...current, settings: { ...current.settings, sound: next } }));
-          }}
-        />
-      </header>
+      <SessionHeader sound={state.settings.sound} onSound={toggleSound} onLeave={() => router.push(session.firstPractice || session.mode ? "/belajar" : "/latihan")} />
       <div className="mt-4"><SessionProgressTrack value={progress.value} max={progress.max} currentIndex={isRetry ? Math.max(0, currentIndex - originalCount) : currentIndex} label={progress.label} meta={isRetry ? "Coba lagi" : QUESTION_TYPE_META[question.type].label} ariaLabel="Progres sesi latihan" outcomes={outcomes} /></div>
       <SaveStatus />
       <div className={`flex flex-1 flex-col gap-5 pt-6 ${checked ? "pb-6" : ""} lg:grid lg:items-start lg:gap-x-10 lg:gap-y-6 lg:py-8 ${stimulus ? "lg:grid-cols-2" : "lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_26rem]"}`} style={{ paddingBottom: checked && panelHeight > 0 ? panelHeight : undefined }}>
-        {stimulus ? <section data-reading className="min-w-0 lg:sticky lg:top-6 lg:row-span-2 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto lg:p-6 rounded-lg border-2 border-line bg-soft p-4"><h2 className="font-display text-lg font-extrabold" lang="ja"><Furigana text={stimulus.title ?? ""} enabled={state.settings.furigana} /></h2><div className="mt-3"><StimulusText text={stimulus.text} enabled={state.settings.furigana} /></div></section> : null}
+        {stimulus ? <section data-reading className="min-w-0 lg:sticky lg:top-6 lg:row-span-2 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto lg:p-6 border-2 border-ink/70 bg-surface p-4"><h2 className="font-display text-lg font-extrabold" lang="ja"><Furigana text={stimulus.title ?? ""} enabled={state.settings.furigana} /></h2><div className="mt-3"><StimulusText text={stimulus.text} enabled={state.settings.furigana} /></div></section> : null}
         <div className="flex min-w-0 flex-col gap-5 max-lg:contents lg:gap-6">
-        {question.audioSegments.some((segment) => segment.audioSrc) ? <section className="rounded-lg bg-soft p-4"><PracticeAudio key={question.id} segments={question.audioSegments} framed={false} /></section> : null}
+        {question.audioSegments.some((segment) => segment.audioSrc) ? <section className="min-w-0"><PracticeAudio key={question.id} segments={question.audioSegments} /></section> : null}
         <section className="flex min-w-0 flex-col gap-2">
           {promptContent}
         </section>
@@ -770,8 +764,8 @@ export function PracticeSession() {
           </div>
         ) : null}
         {recalling ? (
-          <div className="flex flex-col gap-1 rounded-lg border-2 border-dashed border-line p-4">
-            <p className="font-medium">Coba ingat jawabannya dulu.</p>
+          <div className="flex flex-col gap-1 border-y-2 border-dashed border-ink/40 py-5">
+            <p className="font-display text-lg font-extrabold">Coba ingat jawabannya dulu.</p>
             <p className="text-sm text-ink/75">Sudah ada di kepala? Baru buka pilihannya.</p>
           </div>
         ) : tapActivity ? (
@@ -784,11 +778,14 @@ export function PracticeSession() {
               return <AnswerChoice key={index} marker={String(index + 1)} selected={selected === index} status={status} disabled={checked} speaking={!checked && speakingChoice === index} markDelay={markDelay} onSelect={() => {
                 playSound("select");
                 setInteraction({ questionId: question.id, questionIndex: currentIndex, choiceIndex: index, checked: false });
-              }}>{choice.imageSrc ? <Image src={choice.imageSrc} alt={stripFurigana(choice.imageAlt ?? "")} width={140} height={105} unoptimized className="max-w-full rounded-lg border-2 border-line" /> : <Furigana text={choice.text ?? ""} enabled={state.settings.furigana} />}</AnswerChoice>;
+              }}>{choice.imageSrc ? <Image src={choice.imageSrc} alt={stripFurigana(choice.imageAlt ?? "")} width={140} height={105} unoptimized className="max-w-full rounded-md" /> : <Furigana text={choice.text ?? ""} enabled={state.settings.furigana} />}</AnswerChoice>;
             })}
           </div>
         )}
-        <Button variant="ghost" className="session-flush self-start" aria-pressed={saved} onClick={() => updateGuest((current) => changeSavedQuestion(current, question.id, saved, new Date().toISOString(), createId()))}>{saved ? "Tersimpan" : "Simpan soal"}{saved ? <BookmarkCheck aria-hidden size={19} /> : <Bookmark aria-hidden size={19} />}</Button>
+        <button type="button" aria-pressed={saved} className={linkButton} onClick={() => updateGuest((current) => changeSavedQuestion(current, question.id, saved, new Date().toISOString(), createId()))}>
+          <svg aria-hidden viewBox="0 0 16 22" className="h-5 w-4 shrink-0"><path d="M1.5 1.5h13v18.5L8 15.2 1.5 20z" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2.5" /></svg>
+          {saved ? "Tersimpan" : "Simpan soal"}
+        </button>
         {!checked ? <div className="sticky bottom-0 z-10 -mx-4 mt-auto border-t-2 border-line bg-paper px-4 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] lg:mx-0 lg:mt-0 lg:border-t-0 lg:px-0">{recalling ? <Button data-enter-action size="lg" className="w-full" onClick={() => setRevealedKey(questionKey)}>Lihat pilihan</Button> : <Button data-enter-action size="lg" className="w-full" disabled={!canCheck} onClick={checkAnswer}>Cek jawaban</Button>}</div> : null}
         </div>
         {!checked && !stimulus ? (
@@ -808,6 +805,7 @@ export function PracticeSession() {
         title={referenceCard ? "Materi terkait" : "Pembahasan"}
         onHeightChange={setPanelHeight}
         dock={stimulus ? "below" : "side"}
+        tone={referenceCard ? undefined : isCorrect ? "correct" : "wrong"}
         footer={referenceCard ? <Button size="lg" className="w-full" onClick={closeReference}>Kembali ke soal</Button> : <Button data-enter-action size="lg" className="w-full" onClick={nextQuestion}>{currentIndex === sessionQuestions.length - 1 ? "Lihat hasil" : "Soal berikutnya"}</Button>}
       >
         {referenceCard ? (
@@ -816,19 +814,21 @@ export function PracticeSession() {
             <LessonCardBody key={referenceCard.id} card={referenceCard} furigana={state.settings.furigana} />
           </div>
         ) : (
-          <div className="flex min-w-0 flex-col gap-4">
-            <p className={`flex items-start gap-2 font-semibold ${isCorrect ? "text-correct" : "text-wrong"}`}>{isCorrect ? <Check aria-hidden className="shrink-0" /> : <X aria-hidden className="shrink-0" />}<span>{isCorrect ? "Benar" : <>Belum tepat, yang benar <Furigana text={correctAnswerText} enabled={state.settings.furigana} /></>}</span>{isCorrect && streak >= 3 ? <span className="ml-auto shrink-0 text-sm text-action">{streak} benar beruntun</span> : null}</p>
-            {!isCorrect ? <div data-selected-reason className="rounded-lg bg-soft p-3"><p className="font-medium">Jawabanmu <Furigana text={selectedAnswerText} enabled={state.settings.furigana} />{sentenceEnd(selectedAnswerText)}</p>{selectedReason ? <p className="mt-1 text-sm"><Furigana text={selectedReason} enabled={state.settings.furigana} /></p> : null}</div> : null}
+          <div className="flex min-w-0 flex-col gap-3 lg:gap-4">
+            <p className={`flex items-center gap-3 font-display text-lg font-extrabold leading-8 ${isCorrect ? "text-correct" : "text-wrong"}`}><VerdictMark correct={isCorrect} /><span className="min-w-0 break-words">{isCorrect ? "Benar" : <>Belum tepat, yang benar <Furigana text={correctAnswerText} enabled={state.settings.furigana} /></>}</span>{isCorrect && streak >= 3 ? <span className="ml-auto shrink-0 text-sm text-action">{streak} benar beruntun</span> : null}</p>
+            {!isCorrect ? <div data-selected-reason><p className="font-bold">Jawabanmu <Furigana text={selectedAnswerText} enabled={state.settings.furigana} />{sentenceEnd(selectedAnswerText)}</p>{selectedReason ? <p className="mt-1 text-sm text-ink/80 lg:text-base"><Furigana text={selectedReason} enabled={state.settings.furigana} /></p> : null}</div> : null}
             {voice?.sentence ? <QuestionVoice key={`jawaban-${questionKey}`} file={voice.sentence} label="Dengarkan kalimatnya" auto={state.settings.autoRead} autoDelay={650} /> : null}
             {storyReaction ? <StoryLineView line={storyReaction} furigana={state.settings.furigana} /> : null}
             {!storyReaction && !isCorrect && state.settings.story && session.mode === "level" && story ? <Lulu scene="pembahasan" className="h-20 w-20" /> : null}
             {kanjiPanelText ? <div><h3 className="font-display font-bold">{question.type === "kanji_writing" ? "Jawaban kanji" : "Kata yang diuji"}</h3><Genkouyoushi text={kanjiPanelText} className="mt-2" /></div> : null}
-            <div data-explanation><h3 className="font-display font-bold">Alasan</h3><p className="mt-1 text-sm text-ink/75"><Furigana text={question.explanation} enabled={state.settings.furigana} /></p></div>
-            <div><h3 className="font-display font-bold">Arti kalimat</h3><p className="mt-1 whitespace-pre-line text-sm text-ink/75"><Furigana text={question.translation} enabled={state.settings.furigana} /></p></div>
-            {materialCard ? <button ref={materialLinkRef} type="button" onClick={() => setReferenceCardId(materialCard.id)} className="min-h-11 self-start px-0 text-left font-medium text-action underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">Lihat lagi materinya</button> : null}
-            {otherReasons.length > 0 ? <details className="rincian border-t-2 border-line pt-3"><summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-action">Kenapa pilihan lain salah</summary><ul className="flex flex-col gap-3 pt-2">{otherReasons.map((entry) => <li key={entry.choiceIndex} className="text-sm text-ink/75"><span className="font-medium text-ink">{entry.choiceIndex + 1}. <Furigana text={question.choices[entry.choiceIndex]?.text ?? ""} enabled={state.settings.furigana} /></span><p className="mt-1"><Furigana text={entry.reason} enabled={state.settings.furigana} /></p></li>)}</ul></details> : null}
-            {question.audioSegments.some((segment) => segment.audioSrc) ? <details className="rincian border-t-2 border-line pt-3"><summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-action">Transkrip dan bacaan audio</summary><div className="flex flex-col gap-3 pt-2">{question.audioSegments.map((segment, index) => <div key={index}><p className="text-sm font-medium">{PEMERAN[segment.speaker].name}</p><p lang="ja" className="mt-1 text-sm text-ink/75">{segment.reading}</p><p className="mt-1 text-sm"><Furigana text={segment.script} enabled={state.settings.furigana} /></p></div>)}</div></details> : null}
-            <Button variant="ghost" className="session-flush self-start" disabled={reported} onClick={reportQuestion}>{reported ? "Laporan tersimpan" : "Laporkan soal ini"}<Flag aria-hidden size={18} /></Button>
+            <div data-explanation><h3 className="font-display font-bold">Alasan</h3><p className="mt-1 text-sm text-ink/80 lg:text-base"><Furigana text={question.explanation} enabled={state.settings.furigana} /></p></div>
+            <div><h3 className="font-display font-bold">Arti kalimat</h3><p className="mt-1 whitespace-pre-line text-sm text-ink/80 lg:text-base"><Furigana text={question.translation} enabled={state.settings.furigana} /></p></div>
+            {materialCard ? <button ref={materialLinkRef} type="button" onClick={() => setReferenceCardId(materialCard.id)} className={linkButton}>Lihat lagi materinya</button> : null}
+            <div className="border-t-2 border-line empty:hidden">
+              {otherReasons.length > 0 ? <details className="rincian border-b-2 border-line"><summary className="min-h-13 py-2 font-bold text-ink focus-visible:-outline-offset-2">Kenapa pilihan lain salah</summary><ul className="flex flex-col gap-3 pb-4 pt-1">{otherReasons.map((entry) => <li key={entry.choiceIndex} className="text-sm text-ink/75"><span className="font-medium text-ink">{entry.choiceIndex + 1}. <Furigana text={question.choices[entry.choiceIndex]?.text ?? ""} enabled={state.settings.furigana} /></span><p className="mt-1"><Furigana text={entry.reason} enabled={state.settings.furigana} /></p></li>)}</ul></details> : null}
+              {question.audioSegments.some((segment) => segment.audioSrc) ? <details className="rincian border-b-2 border-line"><summary className="min-h-13 py-2 font-bold text-ink focus-visible:-outline-offset-2">Transkrip dan bacaan audio</summary><div className="flex flex-col gap-3 pb-4 pt-1">{question.audioSegments.map((segment, index) => <div key={index}><p className="text-sm font-medium">{PEMERAN[segment.speaker].name}</p><p lang="ja" className="mt-1 text-sm text-ink/75">{segment.reading}</p><p className="mt-1 text-sm"><Furigana text={segment.script} enabled={state.settings.furigana} /></p></div>)}</div></details> : null}
+            </div>
+            <button type="button" disabled={reported} onClick={reportQuestion} className="min-h-11 self-start text-left text-sm font-medium text-ink/75 underline underline-offset-4 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:no-underline">{reported ? "Laporan tersimpan" : "Laporkan soal ini"}</button>
           </div>
         )}
       </BottomPanel>

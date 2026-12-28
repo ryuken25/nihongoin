@@ -84,17 +84,15 @@ export function HankoStamp({ story, className = "h-28 w-28" }: { story: LessonSt
   );
 }
 
+/** Halaman buku stempel. Capnya sedikit miring, seperti dicap sendiri di stasiun. */
 export function StampBook({ story, earnedAt, furigana }: { story: LessonStory; earnedAt: string; furigana: boolean }) {
   return (
-    <section aria-labelledby="buku-stempel" className="w-full rounded-lg border-2 border-line bg-surface p-4">
-      <h2 id="buku-stempel" className="font-display text-xl font-bold">Buku stempel</h2>
-      <div className="mt-4 flex items-center gap-4 border-y border-line py-4">
-        <HankoStamp story={story} />
-        <div className="min-w-0">
-          <p className="font-display text-lg font-bold"><Furigana text={story.title} enabled={furigana} /></p>
-          <p className="mt-1 text-sm text-ink/70">Stempel didapat {new Intl.DateTimeFormat("id-ID", { dateStyle: "long" }).format(new Date(earnedAt))}.</p>
-          <p className="mt-2 text-sm text-ink/70">Stempelmu tetap tersimpan.</p>
-        </div>
+    <section aria-labelledby="buku-stempel" className="flex w-full items-center gap-4 rounded-lg bg-soft p-4 sm:gap-6 sm:p-5">
+      <HankoStamp story={story} className="h-28 w-28 -rotate-12" />
+      <div className="min-w-0">
+        <h2 id="buku-stempel" className="font-display text-xl font-extrabold">Buku stempel</h2>
+        <p className="mt-1 break-words font-medium"><Furigana text={story.title} enabled={furigana} /></p>
+        <p className="mt-1 text-sm text-ink/75">Stempel didapat {new Intl.DateTimeFormat("id-ID", { dateStyle: "long" }).format(new Date(earnedAt))}.</p>
       </div>
     </section>
   );

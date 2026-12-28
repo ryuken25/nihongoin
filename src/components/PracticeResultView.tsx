@@ -9,11 +9,13 @@ import { HomeButton } from "@/components/HomeButton";
 import { Lulu } from "@/components/Lulu";
 import { ResultTrain, type CarOutcome } from "@/components/ResultTrain";
 import { SaveStatus } from "@/components/SaveStatus";
+import { StationSign } from "@/components/StationSign";
 import { StampBook } from "@/components/StampBook";
 import { StoryLineView } from "@/components/StoryLineView";
 import type { Question } from "@/content/schema";
 import type { LessonStory } from "@/content/story-schema";
 import type { CompletedSession } from "@/lib/guest";
+import { EXAM_INFO } from "@/config/exams";
 import { cn } from "@/lib/cn";
 import { sentenceEnd } from "@/lib/practice-display";
 import { toLocalDateKey } from "@/lib/review";
@@ -140,24 +142,21 @@ export function PracticeResultView({
       <div className={wrongItems.length > 0 ? "contents lg:flex lg:flex-col lg:items-start lg:gap-6" : "contents"}>
       <HomeButton />
       <header className="w-full">
-        <div className="flex items-center gap-4 sm:gap-6">
-          <div className="relative shrink-0">
-            <Lulu scene={luluScene} className="h-32 w-32 shrink-0 sm:h-40 sm:w-40" />
+        <div className="flex items-end gap-3 sm:gap-5">
+          <Lulu scene={luluScene} className="h-28 w-28 shrink-0 sm:h-36 sm:w-36" />
+          <p className="min-w-0 flex-1 self-center font-display text-xl font-extrabold leading-8" data-lulu-line>{luluLineFor(luluScene)}</p>
+        </div>
+        <StationSign previous="Latihan selesai" next={EXAM_INFO[result.exam].name}>
+          <h1 ref={headingRef} tabIndex={-1} data-result-heading className="py-1 font-display text-3xl font-extrabold focus:outline-none sm:text-4xl">{result.correct} dari {result.total} benar</h1>
+        </StationSign>
+        <div className="mt-6"><ResultTrain cars={cars} /></div>
+        <div className="mt-4 flex items-center justify-between gap-4">
+          <p className="min-w-0 text-ink/80">{summarySentence}</p>
+          <div className="flex shrink-0 items-center gap-2">
+            {percentage >= 80 ? <Hanamaru className="h-20 w-20 sm:h-24 sm:w-24" /> : null}
+            <DateStamp exam={result.exam} dateKey={dateKey} seed={result.id} animate />
           </div>
-          <div className="flex min-w-0 flex-1 flex-col">
-            <p className="text-sm font-medium text-action">Latihan selesai</p>
-            <p className="mt-1 text-lg leading-8 text-ink/80" data-lulu-line>{luluLineFor(luluScene)}</p>
-          </div>
         </div>
-        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-          <h1 ref={headingRef} tabIndex={-1} data-result-heading className="font-display text-2xl font-extrabold focus:outline-none sm:text-4xl">{result.correct} dari {result.total} benar</h1>
-          {percentage >= 80 ? <Hanamaru className="h-20 w-20 sm:h-24 sm:w-24" /> : null}
-          <DateStamp exam={result.exam} dateKey={dateKey} seed={result.id} animate />
-        </div>
-        <div className="mt-3 min-w-0">
-          <p className="text-ink/80">{summarySentence}</p>
-        </div>
-        <div className="mt-5"><ResultTrain cars={cars} /></div>
       </header>
       {resultDetails?.mode === "level" && resultStory && storyEnabled ? (
         <StoryLineView line={resultStory.closing} furigana={furigana} />
@@ -166,36 +165,38 @@ export function PracticeResultView({
       </div>
       {wrongItems.length > 0 ? (
         <section className="w-full min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1" aria-labelledby="soal-salah">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-line pb-3">
-            <h2 id="soal-salah" className="font-display text-xl font-extrabold">Soal yang perlu diulang</h2>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="soal-salah" className="font-display text-2xl font-extrabold">Soal yang perlu diulang</h2>
             {onRetryWrong ? (
               <Button onClick={() => onRetryWrong(wrongItems.map((item) => item.row.questionId))}>Ulangi soal salah</Button>
             ) : null}
           </div>
-          <ol className="flex flex-col">
-            {wrongItems.map((item) => (
-              <li key={`${item.row.questionId}-${item.index}`} className="flex flex-col gap-2 border-b-2 border-line py-4 last:border-b-0">
-                <p className="text-sm font-semibold text-wrong">Soal {item.index + 1}</p>
-                <p lang="ja" className="break-words font-medium"><Furigana text={item.question.prompt} enabled={furigana} /></p>
-                <p className="text-sm text-ink/75">
+          {/* Tiap soal yang meleset jadi pemberhentian di jalur pulang. */}
+          <ol className="mt-5 flex flex-col">
+            {wrongItems.map((item, order) => (
+              <li key={`${item.row.questionId}-${item.index}`} className="relative flex min-w-0 flex-col gap-1.5 pb-5 pl-14 last:pb-0">
+                {order < wrongItems.length - 1 ? <span aria-hidden className="absolute -bottom-2 left-[1.0625rem] top-4 w-1.5 bg-action" /> : null}
+                <p className="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-full border-4 border-action bg-surface font-display font-extrabold leading-none"><span className="sr-only">Soal </span>{item.index + 1}</p>
+                <p lang="ja" className="break-words pt-1.5 text-lg font-medium"><Furigana text={item.question.prompt} enabled={furigana} /></p>
+                <p className="text-ink/75">
                   Jawabanmu <Furigana text={item.selectedText} enabled={furigana} />{sentenceEnd(item.selectedText)}
                 </p>
-                <p className="text-sm text-correct">
+                <p className="font-medium text-correct">
                   Yang benar <Furigana text={item.correctText} enabled={furigana} />{sentenceEnd(item.correctText)}
                 </p>
-                <details className="rincian pt-2">
-                  <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">Pembahasan</summary>
+                <details className="rincian">
+                  <summary className="min-h-11 py-2 font-bold text-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">Pembahasan</summary>
                   <div data-result-explanation className="flex flex-col gap-3 pb-2 pt-1">
                     {result.retry?.questionIds.includes(item.question.id) ? (
-                      <p className="text-sm text-correct">Sudah benar waktu dicoba lagi.</p>
+                      <p className="font-medium text-correct">Sudah benar waktu dicoba lagi.</p>
                     ) : null}
                     <div>
                       <h3 className="font-display font-bold">Alasan</h3>
-                      <p className="mt-1 break-words text-sm text-ink/75"><Furigana text={item.question.explanation} enabled={furigana} /></p>
+                      <p className="mt-1 break-words text-ink/80"><Furigana text={item.question.explanation} enabled={furigana} /></p>
                     </div>
                     <div>
                       <h3 className="font-display font-bold">Arti kalimat</h3>
-                      <p className="mt-1 break-words text-sm text-ink/75"><Furigana text={item.question.translation} enabled={furigana} /></p>
+                      <p className="mt-1 break-words text-ink/80"><Furigana text={item.question.translation} enabled={furigana} /></p>
                     </div>
                   </div>
                 </details>

@@ -33,7 +33,6 @@ export function LinePicker({ label, title, stops, value, onChange, disabled = fa
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
-  const current = stops.find((stop) => stop.id === value) ?? stops[0];
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -53,12 +52,12 @@ export function LinePicker({ label, title, stops, value, onChange, disabled = fa
       <button
         type="button"
         aria-haspopup="dialog"
-        aria-label={`${label}, sekarang ${current?.name ?? ""}`}
         data-value={value}
         disabled={disabled}
         onClick={() => setOpen(true)}
-        className={cn("focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action", className)}
+        className={cn("relative focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action", className)}
       >
+        <span className="sr-only">{label}, </span>
         {children}
       </button>
       {open ? (

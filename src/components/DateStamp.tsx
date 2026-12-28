@@ -46,7 +46,7 @@ export function DateStamp({ exam, dateKey, seed, animate }: DateStampProps) {
         fontSize={examName.length > 3 ? 13 : 17}
         fontWeight="700"
         textAnchor="middle"
-        fontFamily="sans-serif"
+        style={{ fontFamily: "var(--font-display)" }}
       >{examName}</text>
       <text
         x="60"
@@ -55,7 +55,7 @@ export function DateStamp({ exam, dateKey, seed, animate }: DateStampProps) {
         fontSize="17"
         fontWeight="700"
         textAnchor="middle"
-        fontFamily="sans-serif"
+        style={{ fontFamily: "var(--font-display)" }}
       >{date}</text>
       <text
         x="60"
@@ -65,7 +65,7 @@ export function DateStamp({ exam, dateKey, seed, animate }: DateStampProps) {
         fontSize="21"
         fontWeight="700"
         textAnchor="middle"
-        fontFamily="sans-serif"
+        style={{ fontFamily: "var(--font-display)" }}
       >済</text>
     </svg>
   );

@@ -1,6 +1,5 @@
 "use client";
 
-import { X } from "lucide-react";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 
 import { cn } from "@/lib/cn";
@@ -16,6 +15,8 @@ interface BottomPanelProps {
   onHeightChange?: (height: number) => void;
   /** Di layar lebar panel ikut tata letak halaman, bukan menempel di bawah layar. */
   dock?: "side" | "below";
+  /** Warna pita di tepi atas panel. */
+  tone?: "correct" | "wrong";
 }
 
 export function BottomPanel({
@@ -28,6 +29,7 @@ export function BottomPanel({
   className,
   onHeightChange,
   dock,
+  tone,
 }: BottomPanelProps) {
   const titleId = useId();
   const panelRef = useRef<HTMLElement>(null);
@@ -85,9 +87,9 @@ export function BottomPanel({
       type="button"
       onClick={onClose}
       aria-label="Tutup panel"
-      className="press-light inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border-2 border-line bg-paper text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
+      className="-mr-2 -mt-1.5 min-h-11 shrink-0 px-2 font-bold text-action underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
     >
-      <X aria-hidden size={20} />
+      Tutup
     </button>
   ) : null;
   const header = inline ? (
@@ -117,7 +119,7 @@ export function BottomPanel({
       <section
         aria-labelledby={title ? titleId : undefined}
         className={cn(
-          "w-full rounded-lg border-2 border-line bg-surface p-4",
+          "w-full border-t-[10px] border-action bg-surface pt-4",
           className,
         )}
       >
@@ -136,16 +138,17 @@ export function BottomPanel({
         role="dialog"
         aria-labelledby={title ? titleId : undefined}
         className={cn(
-          "bottom-panel-rise pointer-events-auto relative flex max-h-[55dvh] w-full max-w-[40rem] flex-col overflow-hidden rounded-t-lg border-2 border-b-0 border-line bg-surface p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-ink focus:outline-none sm:max-h-[65dvh]",
-          dock && "lg:max-w-none lg:rounded-lg lg:border-b-2 lg:p-5",
-          dock === "side" && "lg:max-h-[calc(100dvh-9rem)]",
+          "bottom-panel-rise pointer-events-auto relative flex max-h-[55dvh] w-full max-w-[40rem] flex-col overflow-hidden border-x-line border-b-line border-t-[10px] bg-surface p-4 sm:border-x-2 pb-[calc(1rem+env(safe-area-inset-bottom))] text-ink focus:outline-none sm:max-h-[65dvh]",
+          tone === "correct" ? "border-t-correct" : tone === "wrong" ? "border-t-wrong" : "border-t-action",
+          dock && "lg:max-w-none lg:border-b-2 lg:p-5",
+          dock === "side" && "lg:max-h-[calc(100dvh-12.5rem)]",
           dock === "below" && "lg:max-h-none lg:overflow-visible",
           className,
         )}
       >
         {header}
         <div data-panel-scroll className="min-h-0 min-w-0 flex-1 overflow-y-auto">{children}</div>
-        {footer ? <div className={cn("shrink-0 border-t-2 border-line pt-3", dock === "below" && "lg:sticky lg:bottom-0 lg:-mx-5 lg:-mb-5 lg:rounded-b-lg lg:bg-surface lg:px-5 lg:pb-5")}>{footer}</div> : null}
+        {footer ? <div className={cn("shrink-0 border-t-2 border-line pt-3", dock === "below" && "lg:sticky lg:bottom-0 lg:-mx-5 lg:-mb-5 lg:bg-surface lg:px-5 lg:pb-5")}>{footer}</div> : null}
       </section>
     </div>
   );
