@@ -54,7 +54,7 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
   const refresh = useCallback(async (quiet = false) => {
     try {
       const response = await fetch("/api/mock/session", { cache: "no-store", credentials: "same-origin" });
-      if (response.status === 404) {
+      if (response.status === 204 || response.status === 404) {
         setView(null);
         setError(null);
         return;
@@ -98,6 +98,13 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
       document.removeEventListener("visibilitychange", onVisible);
     };
   }, [refresh, view]);
+
+  // Simulasi yang sedang berjalan menentukan ujian yang tampil di menu.
+  const runningExam = running ? view.exam : null;
+  useEffect(() => {
+    if (!runningExam || runningExam === state.onboarding.exam) return;
+    updateGuest((current) => ({ ...current, onboarding: { ...current.onboarding, exam: runningExam } }));
+  }, [runningExam, state.onboarding.exam, updateGuest]);
 
   const deadline = view?.deadlineAt ?? null;
   const historyId = view ? mockHistoryId(view.exam, view.startedAt) : "";

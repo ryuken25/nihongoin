@@ -43,6 +43,8 @@ export interface SyncAcknowledged {
   sessionIds: string[];
   // questionId -> changeId yang sudah diterima server.
   savedQuestionChanges: Record<string, string>;
+  // Id level yang stempelnya sudah ada di akun.
+  stampIds?: string[];
 }
 
 export interface ActiveSession {
@@ -94,7 +96,6 @@ export interface MockHistoryEntry {
 export interface ActivityDay {
   answered: number;
   correct: number;
-  minutes: number;
 }
 
 export interface QuestionReport {
@@ -239,6 +240,7 @@ export function normalizeGuestState(value: unknown): GuestState {
       attemptIds: candidate.syncAcknowledged?.attemptIds ?? [],
       sessionIds: candidate.syncAcknowledged?.sessionIds ?? [],
       savedQuestionChanges: candidate.syncAcknowledged?.savedQuestionChanges ?? {},
+      stampIds: candidate.syncAcknowledged?.stampIds ?? [],
     },
   };
 }

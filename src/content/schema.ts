@@ -6,7 +6,8 @@ import {
   isQuestionTypeAllowedForExam,
   type QuestionType,
 } from "@/config/exams";
-import { LESSON_THEMES, lessonIdSchema } from "@/config/lessons";
+import { LESSON_THEMES } from "@/config/lessons";
+import { lessonIdSchema } from "@/content/lesson-id-schema";
 import { PEMERAN_IDS } from "@/config/pemeran";
 import { isValidFuriganaSyntax } from "@/lib/furigana";
 

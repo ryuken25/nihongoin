@@ -2825,7 +2825,7 @@
     ],
     "answerIndex": 0,
     "translation": "Ibu sedang memasak di dapur. Wanginya sangat enak.",
-    "explanation": "Kata 台所 dan いい におい menunjukkan kegiatan memasak. 「りょうりをしています」 berarti sedang memasak.",
+    "explanation": "Kata 台所 dan いいにおい menunjukkan kegiatan memasak. 「りょうりをしています」 berarti sedang memasak.",
     "whyWrong": [
       {
         "choiceIndex": 1,
@@ -2935,7 +2935,7 @@
     ],
     "answerIndex": 1,
     "translation": "Pada jam olahraga, saya berenang 25 meter di kolam renang.",
-    "explanation": "Di kolam renang sejauh 25 meter, kata yang tepat adalah およぎました (berenang). Kalimat jadi プールで 25メートル およぎました.",
+    "explanation": "Di kolam renang sejauh 25 meter, kata yang tepat adalah およぎました (berenang). Kalimat jadi プールで 25メートルおよぎました.",
     "whyWrong": [
       {
         "choiceIndex": 0,
@@ -2990,7 +2990,7 @@
     ],
     "answerIndex": 0,
     "translation": "Kemarin, di toko buku saya membeli hadiah ulang tahun teman.",
-    "explanation": "Di toko buku, untuk hadiah ulang tahun, kata yang tepat adalah かいました (membeli). Kalimat jadi プレゼントを かいました.",
+    "explanation": "Di toko buku, untuk hadiah ulang tahun, kata yang tepat adalah かいました (membeli). Kalimat jadi プレゼントをかいました.",
     "whyWrong": [
       {
         "choiceIndex": 1,
@@ -3100,19 +3100,19 @@
     ],
     "answerIndex": 3,
     "translation": "Teman saya sekarang ada di stasiun. Dari sekarang saya pergi ke stasiun dan bertemu teman.",
-    "explanation": "Kamu pergi ke stasiun untuk bertemu teman. Kata yang tepat adalah あいます (bertemu). Pola 友だちに 会います memakai partikel に.",
+    "explanation": "Kamu pergi ke stasiun untuk bertemu teman. Kata yang tepat adalah あいます (bertemu). Pola 友だちに会います memakai partikel に.",
     "whyWrong": [
       {
         "choiceIndex": 0,
-        "reason": "のります berarti naik, biasanya untuk kendaraan seperti 電車に 乗ります, bukan orang; tidak cocok dengan 友だちに."
+        "reason": "のります berarti naik, biasanya untuk kendaraan seperti 電車に乗ります, bukan orang; tidak cocok dengan 友だちに."
       },
       {
         "choiceIndex": 1,
-        "reason": "おくります berarti mengirim, bisa 友だちに おくります (mengirim ke teman), tapi konteksnya pergi ke stasiun untuk bertemu, bukan mengirim."
+        "reason": "おくります berarti mengirim, bisa 友だちにおくります (mengirim ke teman), tapi konteksnya pergi ke stasiun untuk bertemu, bukan mengirim."
       },
       {
         "choiceIndex": 2,
-        "reason": "まちます berarti menunggu, tapi 待つ memakai partikel を (友だちを 待ちます), bukan に; jadi tidak cocok dengan 友だちに."
+        "reason": "まちます berarti menunggu, tapi 待つ memakai partikel を (友だちを待ちます), bukan に; jadi tidak cocok dengan 友だちに."
       }
     ],
     "evidence": "駅へ行って、友だちにあいます",

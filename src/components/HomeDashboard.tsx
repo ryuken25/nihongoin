@@ -18,6 +18,7 @@ import { EXAM_INFO, QUESTION_TYPE_META, practiceQuotas, type QuestionType } from
 import { STATION_NAMES } from "@/config/stations";
 import type { LessonChapterListing } from "@/content/lesson-reader";
 import { cn } from "@/lib/cn";
+import { studyMinutes } from "@/lib/study-time";
 import { makePlannedSession } from "@/lib/planned-session";
 import { createSessionSeed, makeActiveSession, selectPracticeQuestions } from "@/lib/practice";
 import { canRecall } from "@/lib/recall";
@@ -45,7 +46,8 @@ export function HomeDashboard({ chapters }: { chapters: LessonChapterListing[] }
   const exam = state.onboarding.exam;
   const questions = contentState.content?.questions ?? [];
   const today = toLocalDateKey(new Date());
-  const activity = state.activity[today] ?? { answered: 0, correct: 0, minutes: 0 };
+  const activity = state.activity[today] ?? { answered: 0, correct: 0 };
+  const minutes = studyMinutes(state.practiceAttempts, today);
   const target = state.onboarding.targetMinutes ?? 5;
   const dueIds = Object.entries(state.reviews)
     .filter(([, review]) => isReviewDue(review, today))
@@ -156,7 +158,7 @@ export function HomeDashboard({ chapters }: { chapters: LessonChapterListing[] }
       <section aria-labelledby="progres-hari-ini" className="grid gap-x-8 gap-y-4 rounded-lg bg-soft p-4 sm:grid-cols-[1fr_auto] sm:items-center xl:grid-cols-1">
         <div className="min-w-0">
           <h2 id="progres-hari-ini" className="font-display text-lg font-bold">Progres hari ini</h2>
-          <div className="mt-3"><ProgressBar value={activity.minutes} max={target} label={`${activity.minutes} dari ${target} menit`} ariaLabel="Progres target harian" /></div>
+          <div className="mt-3"><ProgressBar value={minutes} max={target} label={`${minutes} dari ${target} menit latihan`} ariaLabel="Progres target harian" /></div>
           <p className="mt-3 text-sm text-ink/75">{activity.answered} soal dijawab, {activity.correct} benar.</p>
         </div>
         <ol aria-label={`${studyDays} hari belajar minggu ini`} className="flex justify-between gap-1.5 sm:justify-end xl:justify-between xl:gap-0">
@@ -184,7 +186,7 @@ export function HomeDashboard({ chapters }: { chapters: LessonChapterListing[] }
           <h2 id="stempel-beranda" className="font-display text-lg font-bold">Stempelmu</h2>
           <p className="mt-1 text-sm text-ink/70">{earnedCount} dari {chapterStories.length} stasiun Raka sudah distempel.</p>
           <ul className="mt-4 grid grid-cols-3 gap-3">
-            {chapterStories.map((story, index) => <li key={story.id} className="flex items-center justify-center">{state.stamps[story.lessonId] ? <HankoStamp story={story} className="h-20 w-20 -rotate-6" /> : <span aria-label={`Stasiun ${index + 1} belum distempel`} role="img" className="flex h-18 w-18 items-center justify-center rounded-full border-2 border-dashed border-line font-display font-bold text-ink/55">{String(index + 1).padStart(2, "0")}</span>}</li>)}
+            {chapterStories.map((story, index) => <li key={story.id} className="flex items-center justify-center">{state.stamps[story.lessonId] ? <HankoStamp story={story} className="h-20 w-20 -rotate-6" /> : <span aria-label={`Stasiun ${index + 1} belum distempel`} role="img" className="flex h-18 w-18 items-center justify-center rounded-full border-2 border-dashed border-line font-display font-bold text-ink/70">{String(index + 1).padStart(2, "0")}</span>}</li>)}
           </ul>
         </section>
       ) : null}

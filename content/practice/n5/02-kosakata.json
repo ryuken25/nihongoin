@@ -6,7 +6,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 5,
-    "prompt": "熱が ありますから、今日は 会社を＿＿＿。",
+    "prompt": "熱がありますから、今日は会社を＿＿＿。",
     "choices": [
       {
         "text": "働きます"
@@ -61,7 +61,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 6,
-    "prompt": "果物屋で、店の人に「りんごを 三つ＿＿＿」と 言いました。",
+    "prompt": "果物屋で、店の人に「りんごを三つ＿＿＿」と言いました。",
     "choices": [
       {
         "text": "あります"
@@ -116,19 +116,19 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 7,
-    "prompt": "この 文は 難しく ありません。",
+    "prompt": "この文は難しくありません。",
     "choices": [
       {
-        "text": "この 文は 長いです。"
+        "text": "この文は長いです。"
       },
       {
-        "text": "この 文は おもしろいです。"
+        "text": "この文はおもしろいです。"
       },
       {
-        "text": "この 文は 易しいです。"
+        "text": "この文は易しいです。"
       },
       {
-        "text": "この 文は 短いです。"
+        "text": "この文は短いです。"
       }
     ],
     "answerIndex": 2,
@@ -171,7 +171,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 28,
-    "prompt": "料理を 作りますから、にんじんを 小さく＿＿＿。",
+    "prompt": "料理を作りますから、にんじんを小さく＿＿＿。",
     "choices": [
       {
         "text": "切ります"
@@ -226,7 +226,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 29,
-    "prompt": "部屋が まだ 暗いですから、電気を＿＿＿。",
+    "prompt": "部屋がまだ暗いですから、電気を＿＿＿。",
     "choices": [
       {
         "text": "消します"
@@ -281,7 +281,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 30,
-    "prompt": "隣の 部屋の 人が 寝て いますから、ラジオの＿＿＿を 小さく します。",
+    "prompt": "隣の部屋の人が寝ていますから、ラジオの＿＿＿を小さくします。",
     "choices": [
       {
         "text": "いろ"
@@ -336,7 +336,7 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 31,
-    "prompt": "電車が 来るまで、ここで＿＿＿。",
+    "prompt": "電車が来るまで、ここで＿＿＿。",
     "choices": [
       {
         "text": "降ります"
@@ -391,19 +391,19 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 32,
-    "prompt": "あれは 自動車です。",
+    "prompt": "あれは自動車です。",
     "choices": [
       {
-        "text": "あれは 車です。"
+        "text": "あれは車です。"
       },
       {
-        "text": "あれは 自転車です。"
+        "text": "あれは自転車です。"
       },
       {
-        "text": "あれは 電車です。"
+        "text": "あれは電車です。"
       },
       {
-        "text": "あれは 飛行機です。"
+        "text": "あれは飛行機です。"
       }
     ],
     "answerIndex": 0,
@@ -446,19 +446,19 @@
     "timedSection": "vocabulary",
     "scoringSection": "language_reading",
     "order": 33,
-    "prompt": "私の 家族は みんな 眼鏡を かけて います。",
+    "prompt": "私の家族はみんな眼鏡をかけています。",
     "choices": [
       {
-        "text": "私の 家族は だれも 眼鏡を かけて いません。"
+        "text": "私の家族はだれも眼鏡をかけていません。"
       },
       {
-        "text": "私の 家族で 眼鏡を かけて いるのは 一人だけです。"
+        "text": "私の家族で眼鏡をかけているのは一人だけです。"
       },
       {
-        "text": "私の 家族は 時々 眼鏡を かけます。"
+        "text": "私の家族は時々眼鏡をかけます。"
       },
       {
-        "text": "私の 家族に 眼鏡を かけて いない 人は いません。"
+        "text": "私の家族に眼鏡をかけていない人はいません。"
       }
     ],
     "answerIndex": 3,

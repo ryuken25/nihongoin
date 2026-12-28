@@ -6,7 +6,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 201,
-    "prompt": "はじめまして。わたし ＿＿＿ ラカです。",
+    "prompt": "はじめまして。わたし＿＿＿ラカです。",
     "choices": [
       {
         "text": "の"
@@ -68,7 +68,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 202,
-    "prompt": "ラカさんはさくらオフィス ＿＿＿ {会社員|かいしゃいん}です。",
+    "prompt": "ラカさんはさくらオフィス＿＿＿{会社員|かいしゃいん}です。",
     "choices": [
       {
         "text": "から"
@@ -130,7 +130,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 203,
-    "prompt": "レンさんは{会社員|かいしゃいん}です。ラカさん ＿＿＿ {会社員|かいしゃいん}です。",
+    "prompt": "レンさんは{会社員|かいしゃいん}です。ラカさん＿＿＿{会社員|かいしゃいん}です。",
     "choices": [
       {
         "text": "から"
@@ -192,7 +192,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 204,
-    "prompt": "わたしはインドネシア ＿＿＿ {来|き}ました。",
+    "prompt": "わたしはインドネシア＿＿＿{来|き}ました。",
     "choices": [
       {
         "text": "の"

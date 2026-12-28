@@ -14,6 +14,7 @@ export function apiError(error: unknown, fallback = "Permintaan tidak bisa dipro
   if (error instanceof ZodError || error instanceof SyntaxError) {
     return apiJson({ code: "REQUEST_INVALID", message: "Masukan tidak valid" }, 400);
   }
-  console.error(fallback, error instanceof Error ? error.name : "unknown");
+  const code = (error as { code?: unknown } | null)?.code;
+  console.error(fallback, error instanceof Error ? error.name : "unknown", typeof code === "string" ? code : "");
   return apiJson({ code: "INTERNAL_ERROR", message: fallback }, 500);
 }

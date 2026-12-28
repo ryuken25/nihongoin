@@ -33,6 +33,12 @@ interface SessionRow {
   first_practice: boolean;
 }
 
+interface StampRow {
+  lesson_id: string;
+  stamp_id: string;
+  earned_at: string | Date;
+}
+
 interface SavedRow {
   question_id: string;
   deleted_at: string | Date | null;
@@ -66,6 +72,7 @@ export async function mergeProgress(
       attemptIds: input.attempts.map((attempt) => attempt.id),
       sessionIds: input.completedSessions.map((session) => session.id),
       savedQuestionChanges: {},
+      stampIds: (input.stamps ?? []).map((stamp) => stamp.lessonId),
     };
     if (input.attempts.length > 0) {
       await transaction.query(
@@ -132,6 +139,16 @@ export async function mergeProgress(
         [userId, transaction.jsonb(savedChanges)],
       );
     }
+    const stamps = [...new Map((input.stamps ?? []).map((stamp) => [stamp.lessonId, stamp])).values()];
+    if (stamps.length > 0) {
+      await transaction.query(
+        `INSERT INTO lesson_stamps (user_id, lesson_id, stamp_id, earned_at)
+         SELECT $1, x."lessonId", x.id, x."earnedAt"
+         FROM jsonb_to_recordset($2::jsonb) AS x("lessonId" text, id text, "earnedAt" timestamptz)
+         ON CONFLICT (user_id, lesson_id) DO UPDATE SET earned_at = LEAST(lesson_stamps.earned_at, EXCLUDED.earned_at)`,
+        [userId, transaction.jsonb(stamps)],
+      );
+    }
     if (options.includeSnapshot === false) return { acknowledged };
     return { ...(await readProgress(transaction, userId)), acknowledged };
   });
@@ -151,6 +168,10 @@ export async function readProgress(database: DbClient, userId: string): Promise<
   const saved = await database.query<SavedRow>(
     `SELECT question_id, deleted_at, updated_at, change_id
      FROM saved_questions WHERE user_id = $1 ORDER BY question_id`,
+    [userId],
+  );
+  const stamps = await database.query<StampRow>(
+    "SELECT lesson_id, stamp_id, earned_at FROM lesson_stamps WHERE user_id = $1 ORDER BY earned_at, lesson_id",
     [userId],
   );
   const savedQuestionChanges = saved.map((row) => ({
@@ -179,6 +200,11 @@ export async function readProgress(database: DbClient, userId: string): Promise<
     })),
     savedQuestions: savedQuestionChanges.filter((change) => !change.deleted).map((change) => change.questionId),
     savedQuestionChanges,
+    stamps: stamps.map((row) => ({
+      id: row.stamp_id,
+      lessonId: row.lesson_id,
+      earnedAt: new Date(row.earned_at).toISOString(),
+    })),
   };
 }
 

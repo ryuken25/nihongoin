@@ -646,7 +646,7 @@ export function PracticeSession() {
       }
       const reviews = { ...current.reviews };
       if (review) reviews[question.id] = review;
-      const previousActivity = current.activity[today] ?? { answered: 0, correct: 0, minutes: 0 };
+      const previousActivity = current.activity[today] ?? { answered: 0, correct: 0 };
       const attemptId = `${session.id}:${question.id}${isRetry ? `:ulang-${currentIndex}` : ""}`;
       const reactionKey = isRetry ? String(currentIndex) : question.id;
       return {
@@ -671,7 +671,7 @@ export function PracticeSession() {
         },
         reviews,
         lastAnsweredAt: { ...current.lastAnsweredAt, [question.id]: now.toISOString() },
-        activity: { ...current.activity, [today]: { answered: previousActivity.answered + 1, correct: previousActivity.correct + (correct ? 1 : 0), minutes: previousActivity.minutes + 1 } },
+        activity: { ...current.activity, [today]: { answered: previousActivity.answered + 1, correct: previousActivity.correct + (correct ? 1 : 0) } },
       };
     });
     setInteraction({ questionId: question.id, questionIndex: currentIndex, choiceIndex, checked: true, ...(tapActivity ? { responseOrder: [...responseOrder] } : {}) });

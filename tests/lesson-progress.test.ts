@@ -72,7 +72,7 @@ describe("migrasi dan progres materi", () => {
     expect("expiresAt" in repeated.stamps[lessonId]!).toBe(false);
   });
 
-  it("tidak memasukkan progres perangkat ke payload akun yang lama", () => {
+  it("mengirim stempel ke akun, tetapi posisi kartu tetap di perangkat", () => {
     const state = completeLessonLevel(
       createDefaultGuestState(),
       lessonId,
@@ -81,6 +81,6 @@ describe("migrasi dan progres materi", () => {
     );
     expect(LESSON_PROGRESS_SYNC).toBe("device-only");
     expect(progressPayload(state)).not.toHaveProperty("lessonProgress");
-    expect(progressPayload(state)).not.toHaveProperty("stamps");
+    expect(progressPayload(state).stamps).toEqual([{ id: "hanko-konbini", lessonId, earnedAt: "2026-01-10T09:00:00.000Z" }]);
   });
 });

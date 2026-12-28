@@ -6,7 +6,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 8,
-    "prompt": "私は 昨日、友達＿＿＿映画を 見ました。",
+    "prompt": "私は昨日、友達＿＿＿映画を見ました。",
     "choices": [
       {
         "text": "と"
@@ -61,7 +61,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 9,
-    "prompt": "日曜日に 本を 読んだり、音楽を ＿＿＿ します。",
+    "prompt": "日曜日に本を読んだり、音楽を＿＿＿します。",
     "choices": [
       {
         "text": "聞いて"
@@ -204,7 +204,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 34,
-    "prompt": "母は 駅の 前の パン屋＿＿＿ パンを 買います。",
+    "prompt": "母は駅の前のパン屋＿＿＿パンを買います。",
     "choices": [
       {
         "text": "に"
@@ -259,7 +259,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 35,
-    "prompt": "この かばんは 軽いです。あの かばん＿＿＿ 軽いです。",
+    "prompt": "このかばんは軽いです。あのかばん＿＿＿軽いです。",
     "choices": [
       {
         "text": "を"
@@ -314,7 +314,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 36,
-    "prompt": "すみません、この 部屋で スマホを＿＿＿ いいですか。",
+    "prompt": "すみません、この部屋でスマホを＿＿＿いいですか。",
     "choices": [
       {
         "text": "使っても"
@@ -369,7 +369,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 37,
-    "prompt": "先週の 旅行は 天気が 悪かったですから、あまり＿＿＿。",
+    "prompt": "先週の旅行は天気が悪かったですから、あまり＿＿＿。",
     "choices": [
       {
         "text": "楽しいです"
@@ -424,7 +424,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 38,
-    "prompt": "佐藤さんは 今、庭で 花に 水を やって＿＿＿。",
+    "prompt": "佐藤さんは今、庭で花に水をやって＿＿＿。",
     "choices": [
       {
         "text": "いります"

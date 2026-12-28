@@ -63,10 +63,10 @@ export function AppShell({ children }: { children: ReactNode }) {
             {pathname !== "/belajar" ? <HomeButton className="lg:absolute lg:right-5 lg:top-7" /> : null}
             <label className="flex items-center gap-2 text-sm text-ink/70 lg:flex-col lg:items-stretch">
               <span className="sr-only sm:not-sr-only">Ujian</span>
-              <select aria-label="Pilih ujian" value={exam} onChange={(event) => {
+              <select aria-label="Pilih ujian" value={exam} disabled={pathname === "/ujian/simulasi"} onChange={(event) => {
                 const next = event.target.value as ExamId;
                 updateGuest((current) => ({ ...current, onboarding: { ...current.onboarding, exam: next } }));
-              }} className="min-h-11 max-w-36 rounded-lg border-2 border-action bg-surface px-3 font-display text-base font-extrabold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action lg:min-h-13 lg:max-w-none lg:text-lg">
+              }} className="min-h-11 max-w-36 rounded-lg border-2 border-action bg-surface px-3 font-display text-base font-extrabold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:opacity-100 lg:min-h-13 lg:max-w-none lg:text-lg">
                 {EXAM_IDS.map((id) => <option key={id} value={id}>{EXAM_INFO[id].name}</option>)}
               </select>
             </label>

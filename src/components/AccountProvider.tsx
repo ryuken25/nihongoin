@@ -24,6 +24,8 @@ interface AccountContextValue {
   user: PublicUserRecord | null;
   capabilities: AuthCapabilities;
   loading: boolean;
+  /** Status akun gagal dimuat, biasanya karena internet putus. */
+  unreachable: boolean;
   syncStatus: SyncStatus;
   refresh: () => Promise<void>;
   sync: () => Promise<void>;
@@ -53,6 +55,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<PublicUserRecord | null>(null);
   const [capabilities, setCapabilities] = useState<AuthCapabilities>({ email: false, google: false });
   const [loading, setLoading] = useState(true);
+  const [unreachable, setUnreachable] = useState(false);
   const [syncStatus, setSyncStatus] = useState<SyncStatus>("idle");
   const stateRef = useRef(state);
   const userRef = useRef<PublicUserRecord | null>(null);
@@ -88,9 +91,11 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       const body = await response.json() as { user: PublicUserRecord | null; capabilities: AuthCapabilities };
       adoptUser(body.user);
       setCapabilities(body.capabilities);
+      setUnreachable(false);
     } catch {
       adoptUser(null);
       setCapabilities({ email: false, google: false });
+      setUnreachable(true);
     } finally {
       setLoading(false);
     }
@@ -158,6 +163,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
 
   const pending = hasPendingProgress(state);
   const savedRevision = Object.values(state.savedQuestionChanges).map((change) => change.changeId).join("|");
+  const stampCount = Object.keys(state.stamps).length;
   const userId = user?.id ?? null;
   useEffect(() => {
     if (!userId || guestLoading) return;
@@ -165,7 +171,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     if (!initial && !pending) return;
     initialAccountRef.current = userId;
     void sync();
-  }, [guestLoading, pending, savedRevision, state.completedSessions.length, state.practiceAttempts.length, sync, userId]);
+  }, [guestLoading, pending, savedRevision, state.completedSessions.length, state.practiceAttempts.length, stampCount, sync, userId]);
 
   useEffect(() => {
     const online = () => {
@@ -221,7 +227,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     clearLocalAccount();
   }, [clearLocalAccount, sync]);
 
-  return <AccountContext.Provider value={{ user, capabilities, loading, syncStatus, refresh, sync, logout, accountDeleted: clearLocalAccount }}>
+  return <AccountContext.Provider value={{ user, capabilities, loading, unreachable, syncStatus, refresh, sync, logout, accountDeleted: clearLocalAccount }}>
     {children}
   </AccountContext.Provider>;
 }

@@ -1,10 +1,7 @@
 import { z } from "zod";
 
-import {
-  lessonIdSchema,
-  LESSON_THEMES,
-  levelSlugSchema,
-} from "@/config/lessons";
+import { LESSON_THEMES } from "@/config/lessons";
+import { lessonIdSchema, levelSlugSchema } from "@/content/lesson-id-schema";
 import {
   audioSegmentSchema,
   japaneseTextSchema,

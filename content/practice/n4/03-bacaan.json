@@ -205,7 +205,7 @@
     "scoringSection": "language_reading",
     "stimulusId": "n4-stim-002",
     "order": 4,
-    "prompt": "{森|もり}さんが 月曜日の午前中に することは 何ですか。",
+    "prompt": "{森|もり}さんが月曜日の午前中にすることは何ですか。",
     "choices": [
       {
         "text": "新しい{資料|しりょう}を作って、{会議|かいぎ}でみんなに配ります。"
@@ -276,7 +276,7 @@
     "scoringSection": "language_reading",
     "stimulusId": "n4-stim-003",
     "order": 5,
-    "prompt": "健太さんは 薬を どのように 飲みますか。",
+    "prompt": "健太さんは薬をどのように飲みますか。",
     "choices": [
       {
         "text": "熱が下がっても、三日間、朝と夜の食事の後に飲みます。"
@@ -347,7 +347,7 @@
     "scoringSection": "language_reading",
     "stimulusId": "n4-stim-004",
     "order": 6,
-    "prompt": "CDを 返すときは どうすれば いいですか。",
+    "prompt": "CDを返すときはどうすればいいですか。",
     "choices": [
       {
         "text": "本と同じ箱に入れます。"
@@ -418,7 +418,7 @@
     "scoringSection": "language_reading",
     "stimulusId": "n4-stim-005",
     "order": 7,
-    "prompt": "この文を書いた人が 一番 言いたいことは 何ですか。",
+    "prompt": "この文を書いた人が一番言いたいことは何ですか。",
     "choices": [
       {
         "text": "料理のときは、いつもケータイで作り方を見たほうがいいです。"
@@ -489,7 +489,7 @@
     "scoringSection": "language_reading",
     "stimulusId": "n4-stim-006",
     "order": 8,
-    "prompt": "松本さんは 手作りの教室に 初めて参加します。土曜日の午前しか行けません。料金と{材料費|ざいりょうひ}を合わせて二千五百円以内で、作った物を家へ持って帰りたいです。どの教室を申し込めますか。",
+    "prompt": "松本さんは手作りの教室に初めて参加します。土曜日の午前しか行けません。料金と{材料費|ざいりょうひ}を合わせて二千五百円以内で、作った物を家へ持って帰りたいです。どの教室を申し込めますか。",
     "choices": [
       {
         "text": "Ｂ　親子でパン作り"
@@ -545,7 +545,7 @@
     "scoringSection": "language_reading",
     "stimulusId": "n4-stim-006",
     "order": 9,
-    "prompt": "Ａの教室を申し込んだ中村さんは、都合が悪くなり、九月二十二日に行けないと連絡しました。支払ったお金は どうなりますか。",
+    "prompt": "Ａの教室を申し込んだ中村さんは、都合が悪くなり、九月二十二日に行けないと連絡しました。支払ったお金はどうなりますか。",
     "choices": [
       {
         "text": "料金は返してもらえますが、{材料費|ざいりょうひ}は返してもらえません。"

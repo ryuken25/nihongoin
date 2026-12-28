@@ -115,8 +115,10 @@ describe("redirect dan respons login", () => {
 
   it("menangkap kegagalan pada route Google start", async () => {
     createOAuthArtifacts.mockImplementationOnce(() => { throw new Error("random gagal"); });
-    const response = await googleStartGet(new Request("https://app.example/api/auth/google/start"));
-    expect(response.status).toBe(500);
+    const response = await googleStartGet(new Request("https://app.example/api/auth/google/start?next=/ujian"));
+    expect(response.status).toBe(307);
+    const target = new URL(response.headers.get("location")!);
+    expect(target.pathname + target.search).toBe("/masuk?error=google&next=%2Fujian");
   });
 });
 

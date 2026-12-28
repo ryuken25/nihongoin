@@ -68,7 +68,7 @@ export async function GET() {
     const store = mockStoreOrThrow();
     if (!store) return json({ code: "UNAVAILABLE", message: "Simulasi belum tersedia" }, 503);
     const { ownerId, sessionId } = await identity();
-    if (!ownerId || !sessionId) return json({ code: "NO_SESSION", message: "Simulasi belum dimulai" }, 404);
+    if (!ownerId || !sessionId) return new NextResponse(null, { status: 204, headers: noStoreHeaders });
     const now = mockServerNow();
     const existing = await store.get(sessionId);
     if (!existing) return json({ code: "SESSION_NOT_FOUND", message: "Simulasi tidak ditemukan. Mulai simulasi baru." }, 404);

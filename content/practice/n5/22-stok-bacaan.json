@@ -890,22 +890,22 @@
     ],
     "answerIndex": 0,
     "translation": "Apakah orang ini pada awalnya mengerti arti membungkuk? Kalau sekarang bagaimana?",
-    "explanation": "Perhatikan kata はじめ dan 今 di bagian akhir teks. Penulis menyebut わたしは はじめ、おじぎの 意味が 分かりませんでした, lalu でも、今は 分かります. Jadi awalnya belum mengerti, sekarang sudah mengerti. Kalimat 日本では、あいさつの 時、おじぎを します hanya menjelaskan kebiasaan orang Jepang, bukan keadaan penulis.",
+    "explanation": "Perhatikan kata はじめ dan 今 di bagian akhir teks. Penulis menyebut わたしははじめ、おじぎの意味が分かりませんでした, lalu でも、今は分かります. Jadi awalnya belum mengerti, sekarang sudah mengerti. Kalimat 日本では、あいさつの時、おじぎをします hanya menjelaskan kebiasaan orang Jepang, bukan keadaan penulis.",
     "whyWrong": [
       {
         "choiceIndex": 1,
-        "reason": "はじめも 今も、分かりません artinya dari awal sampai sekarang tetap tidak mengerti. Teks menutup dengan でも、今は 分かります, jadi sekarang sudah mengerti."
+        "reason": "はじめも今も、分かりません artinya dari awal sampai sekarang tetap tidak mengerti. Teks menutup dengan でも、今は分かります, jadi sekarang sudah mengerti."
       },
       {
         "choiceIndex": 2,
-        "reason": "はじめは 分かりましたが、今は 分かりません artinya awalnya mengerti lalu sekarang tidak mengerti. Ini kebalikan dari teks, karena はじめ justru 分かりませんでした dan 今は 分かります."
+        "reason": "はじめは分かりましたが、今は分かりません artinya awalnya mengerti lalu sekarang tidak mengerti. Ini kebalikan dari teks, karena はじめ justru 分かりませんでした dan 今は分かります."
       },
       {
         "choiceIndex": 3,
-        "reason": "はじめも 今も、分かります artinya mengerti sejak awal. Padahal penulis jelas menulis はじめ、おじぎの 意味が 分かりませんでした, jadi awalnya tidak mengerti."
+        "reason": "はじめも今も、分かります artinya mengerti sejak awal. Padahal penulis jelas menulis はじめ、おじぎの意味が分かりませんでした, jadi awalnya tidak mengerti."
       }
     ],
-    "evidence": "「わたしは はじめ、おじぎの 意味が 分かりませんでした」 menunjukkan keadaan awal yang belum mengerti, dan 「でも、今は 分かります」 menunjukkan keadaan sekarang yang sudah mengerti.",
+    "evidence": "「わたしははじめ、おじぎの意味が分かりませんでした」 menunjukkan keadaan awal yang belum mengerti, dan 「でも、今は分かります」 menunjukkan keadaan sekarang yang sudah mengerti.",
     "tags": [
       "membaca",
       "budaya-jepang",
@@ -1032,22 +1032,22 @@
     ],
     "answerIndex": 0,
     "translation": "Di apartemen ini, apa yang dikeluarkan pada hari Jumat?",
-    "explanation": "Jadwalnya dipisah menurut jenis sampah. かんと びん disebut bersama 金曜日, sedangkan もえるごみ jatuh pada 月曜日 dan 木曜日. Aturan jamnya juga penting, sampah harus dikeluarkan paling lambat pukul delapan pagi.",
+    "explanation": "Jadwalnya dipisah menurut jenis sampah. かんとびん disebut bersama 金曜日, sedangkan もえるごみ jatuh pada 月曜日 dan 木曜日. Aturan jamnya juga penting, sampah harus dikeluarkan paling lambat pukul delapan pagi.",
     "whyWrong": [
       {
         "choiceIndex": 1,
-        "reason": "八時より 後に 出します berarti mengeluarkan setelah pukul delapan. Teks menyebut 八時までに, jadi harus paling lambat pukul delapan, bukan sesudahnya."
+        "reason": "八時より後に出します berarti mengeluarkan setelah pukul delapan. Teks menyebut 八時までに, jadi harus paling lambat pukul delapan, bukan sesudahnya."
       },
       {
         "choiceIndex": 2,
-        "reason": "もえるごみを 出します berarti membuang sampah yang bisa terbakar. Itu jadwal hari Senin dan Kamis, bukan hari Jumat."
+        "reason": "もえるごみを出します berarti membuang sampah yang bisa terbakar. Itu jadwal hari Senin dan Kamis, bukan hari Jumat."
       },
       {
         "choiceIndex": 3,
-        "reason": "ごみを 何も 出しては いけません berarti tidak boleh mengeluarkan sampah apa pun. Padahal hari Jumat kaleng dan botol justru dikeluarkan, larangan total hanya berlaku hari Minggu."
+        "reason": "ごみを何も出してはいけません berarti tidak boleh mengeluarkan sampah apa pun. Padahal hari Jumat kaleng dan botol justru dikeluarkan, larangan total hanya berlaku hari Minggu."
       }
     ],
-    "evidence": "かんと びんは 金曜日です menunjukkan jenis sampah untuk hari Jumat. Kalimat 朝八時までに 出さなければ なりません menunjukkan batas waktunya, bukan 八時より 後.",
+    "evidence": "かんとびんは金曜日です menunjukkan jenis sampah untuk hari Jumat. Kalimat 朝八時までに出さなければなりません menunjukkan batas waktunya, bukan 八時より後.",
     "tags": [
       "membaca",
       "aturan-sampah",

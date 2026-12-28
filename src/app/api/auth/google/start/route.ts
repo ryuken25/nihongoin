@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { apiError, apiJson } from "@/server/api";
+import { apiJson } from "@/server/api";
 import { googleAuthenticationConfigured } from "@/server/auth/config";
 import { createOAuthArtifacts, googleAuthorizationUrl, OAUTH_COOKIE_OPTIONS } from "@/server/auth/google";
 import { getDatabase } from "@/server/db/client";
@@ -27,6 +27,12 @@ export async function GET(request: Request) {
     response.cookies.set("nihongoin_oauth_next", safeInternalPath(new URL(request.url).searchParams.get("next")), OAUTH_COOKIE_OPTIONS);
     return response;
   } catch (error) {
-    return apiError(error, "Login Google belum bisa dimulai");
+    // Alamat ini dibuka langsung di browser, jadi jangan tampilkan JSON mentah.
+    console.error("Login Google belum bisa dimulai", error instanceof Error ? error.message : "unknown");
+    const url = new URL(request.url);
+    const target = new URL("/masuk", process.env.APP_URL || url.origin);
+    target.searchParams.set("error", "google");
+    target.searchParams.set("next", safeInternalPath(url.searchParams.get("next")));
+    return NextResponse.redirect(target);
   }
 }

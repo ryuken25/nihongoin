@@ -22,7 +22,7 @@
     "scoringSection": "language_reading",
     "stimulusId": "n5-stim-catatan-ren",
     "order": 11,
-    "prompt": "父は 海が 好きです。( 1 )、母は 山のほうが 好きです。",
+    "prompt": "父は海が好きです。( 1 )、母は山のほうが好きです。",
     "choices": [
       {
         "text": "だから"
@@ -78,7 +78,7 @@
     "scoringSection": "language_reading",
     "stimulusId": "n5-stim-catatan-ren",
     "order": 42,
-    "prompt": "楽しかったですから、来月も 家族と 海へ 行き( 2 )です。",
+    "prompt": "楽しかったですから、来月も家族と海へ行き( 2 )です。",
     "choices": [
       {
         "text": "たい"
@@ -134,7 +134,7 @@
     "scoringSection": "language_reading",
     "stimulusId": "n5-stim-catatan-ren",
     "order": 43,
-    "prompt": "母は「いいですね。来月は 朝七時( 3 )うちを 出ましょう」と 言いました。",
+    "prompt": "母は「いいですね。来月は朝七時( 3 )うちを出ましょう」と言いました。",
     "choices": [
       {
         "text": "を"
@@ -205,7 +205,7 @@
     "scoringSection": "language_reading",
     "stimulusId": "n5-stim-sabtu",
     "order": 12,
-    "prompt": "ケンさんは あしたの午後、何を 持って、何時ごろ リナさんのうちへ 着きますか。",
+    "prompt": "ケンさんはあしたの午後、何を持って、何時ごろリナさんのうちへ着きますか。",
     "choices": [
       {
         "text": "本とノートを持って、四時半に着きます。"
@@ -276,7 +276,7 @@
     "scoringSection": "language_reading",
     "stimulusId": "n5-stim-catatan-hewan",
     "order": 13,
-    "prompt": "お父さんは 四時ごろ、犬と猫に 何を しますか。",
+    "prompt": "お父さんは四時ごろ、犬と猫に何をしますか。",
     "choices": [
       {
         "text": "猫に魚をあげて、犬に水をあげます。"
@@ -347,7 +347,7 @@
     "scoringSection": "language_reading",
     "stimulusId": "n5-stim-memo-kerja",
     "order": 44,
-    "prompt": "キムさんは アリさんが 帰る前に 何を しますか。",
+    "prompt": "キムさんはアリさんが帰る前に何をしますか。",
     "choices": [
       {
         "text": "青いかばんの紙をコピーして、白いかばんは開けません。"
@@ -418,7 +418,7 @@
     "scoringSection": "language_reading",
     "stimulusId": "n5-stim-cerita-kebun-binatang",
     "order": 45,
-    "prompt": "パンダの所は 午前と午後で どうでしたか。",
+    "prompt": "パンダの所は午前と午後でどうでしたか。",
     "choices": [
       {
         "text": "午前は人が少なかったですが、午後は多かったです。"

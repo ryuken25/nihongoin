@@ -6,7 +6,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 101,
-    "prompt": "おにぎり ＿＿＿ ください。",
+    "prompt": "おにぎり＿＿＿ください。",
     "choices": [
       {
         "text": "を"
@@ -68,7 +68,7 @@
     "timedSection": "grammar_reading",
     "scoringSection": "language_reading",
     "order": 102,
-    "prompt": "すみません、おはし ＿＿＿ ありますか。",
+    "prompt": "すみません、おはし＿＿＿ありますか。",
     "choices": [
       {
         "text": "を"

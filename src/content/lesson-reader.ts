@@ -4,11 +4,11 @@ import path from "node:path";
 import type { ExamId } from "@/config/exams";
 import {
   LESSON_CATALOG,
-  levelSlugSchema,
   makeLessonId,
   type LessonChapterDefinition,
   type LessonLevelDefinition,
 } from "@/config/lessons";
+import { levelSlugSchema } from "@/content/lesson-id-schema";
 import { lessonLevelSchema, type LessonLevel } from "@/content/lesson-schema";
 import { loadPracticeContent } from "@/content/practice-reader";
 

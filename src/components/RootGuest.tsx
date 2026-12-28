@@ -5,6 +5,7 @@ import { useEffect } from "react";
 
 import { useGuest } from "@/components/GuestProvider";
 import { Onboarding } from "@/components/Onboarding";
+import { WelcomeScreen } from "@/components/WelcomeScreen";
 
 export function RootGuest() {
   const router = useRouter();
@@ -18,7 +19,7 @@ export function RootGuest() {
   }, [complete, loading, router]);
 
   if (loading || complete) {
-    return <p className="mx-auto max-w-xl px-4 py-10 text-ink/70">{complete ? "Membuka beranda…" : "Memuat progres…"}</p>;
+    return <WelcomeScreen><p role="status" className="text-center text-ink/70">{complete ? "Membuka beranda…" : "Memuat progres…"}</p></WelcomeScreen>;
   }
   return (
     <>

@@ -1,5 +1,3 @@
-import { z } from "zod";
-
 import type { ExamId } from "@/config/exams";
 
 export const LESSON_THEMES = [
@@ -13,19 +11,6 @@ export const LESSON_THEMES = [
 ] as const;
 
 export type LessonTheme = (typeof LESSON_THEMES)[number];
-
-const levelSlug = "[a-z0-9]+(?:-[a-z0-9]+)*";
-
-export const levelSlugSchema = z
-  .string()
-  .regex(new RegExp(`^${levelSlug}$`), "Slug level tidak valid");
-
-export const lessonIdSchema = z
-  .string()
-  .regex(
-    new RegExp(`^(?:n5|n4|n3|n2|n1|jft)/${levelSlug}/${levelSlug}$`),
-    "Id materi harus berbentuk exam/bab/level",
-  );
 
 export interface LessonLevelDefinition {
   id: string;

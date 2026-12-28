@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { lessonIdSchema } from "@/config/lessons";
+import { lessonIdSchema } from "@/content/lesson-id-schema";
 import { PEMERAN_IDS } from "@/config/pemeran";
 
 const textSchema = z.string().trim().min(1);

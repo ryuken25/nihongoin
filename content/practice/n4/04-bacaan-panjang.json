@@ -77,7 +77,7 @@
     "scoringSection": "language_reading",
     "stimulusId": "n4-stim-repair-circle",
     "order": 2,
-    "prompt": "このこと とありますが、何のことですか。",
+    "prompt": "「このこと」とありますが、何のことですか。",
     "choices": [
       {
         "text": "ものを捨てないための会が、町の人が仲よくなる場所になったことです。"

@@ -4,7 +4,8 @@ import type { DbClient } from "@/server/db/types";
 import { createTestDatabase } from "./helpers/pglite";
 import { upsertEmailUser } from "@/server/auth/accounts";
 import { mergeProgress, readProgress } from "@/server/progress";
-import { changeSavedQuestion, progressPayload, progressSyncSchema } from "@/lib/progress";
+import { acknowledgeServerProgress, changeSavedQuestion, hasPendingProgress, progressPayload, replaceAccountProgress } from "@/lib/progress";
+import { progressSyncSchema } from "@/lib/progress-schema";
 import { createDefaultGuestState, type GuestState, type PracticeAttempt } from "@/lib/guest";
 
 let database: DbClient;
@@ -113,5 +114,39 @@ describe("sinkron 6000 percobaan", () => {
     expect(insertCount).toBe(12);
     expect((await readProgress(database, user.id)).attempts).toHaveLength(6000);
     expect(progressPayload(state).attempts).toHaveLength(0);
+  });
+});
+
+describe("sesi ulangan dan stempel di akun", () => {
+  const stamp = { id: "hanko-kenalan", lessonId: "n5/baru-sampai/kenalan", earnedAt: "2032-01-01T00:00:00.000Z" };
+  const session = {
+    id: "sesi-ulang", exam: "n5" as const, total: 10, correct: 7, completedAt: "2032-01-01T00:00:00.000Z", firstPractice: false,
+  };
+  const retry = { total: 3, attempted: 3, correct: 2, questionIds: ["a", "b"] };
+
+  it("mengirim sesi yang punya soal ulangan tanpa ditolak server", () => {
+    const state: GuestState = { ...createDefaultGuestState(), completedSessions: [{ ...session, retry }] };
+    expect(progressSyncSchema.parse(progressPayload(state)).completedSessions).toEqual([session]);
+    // Versi app lama mengirim rinciannya apa adanya.
+    expect(progressSyncSchema.parse({
+      attempts: [], completedSessions: [{ ...session, retry }], savedQuestions: [],
+    }).completedSessions).toEqual([session]);
+  });
+
+  it("menyimpan stempel ke akun dan memunculkannya di perangkat lain", async () => {
+    const user = await upsertEmailUser(database, "stamp@example.test", NOW);
+    const first: GuestState = { ...createDefaultGuestState(), stamps: { [stamp.lessonId]: stamp } };
+    expect(hasPendingProgress(first)).toBe(true);
+    const result = await mergeProgress(database, user.id, progressSyncSchema.parse(progressPayload(first)));
+    const { acknowledged, ...progress } = result;
+    expect(hasPendingProgress(acknowledgeServerProgress(first, { acknowledged, progress }))).toBe(false);
+
+    const later = { ...stamp, earnedAt: "2032-02-01T00:00:00.000Z" };
+    await mergeProgress(database, user.id, { attempts: [], completedSessions: [], savedQuestions: [], stamps: [later] });
+    const snapshot = await readProgress(database, user.id);
+    expect(snapshot.stamps).toEqual([stamp]);
+    const second = replaceAccountProgress(createDefaultGuestState(), user.id, snapshot);
+    expect(second.stamps[stamp.lessonId]).toEqual(stamp);
+    expect(hasPendingProgress(second)).toBe(false);
   });
 });

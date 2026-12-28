@@ -1,7 +1,7 @@
 export const brand = {
   name: "Nihongoin",
   shortName: "Nihongoin",
-  url: "https://nihongoin.example",
+  url: "https://nihongoin.vercel.app",
   contactEmail: "halo@nihongoin.example",
   // Sama dengan --c-action dan --c-paper pada tema terang di globals.css.
   themeColor: "#1f4fb0",

@@ -2,7 +2,7 @@ import { apiError, apiJson } from "@/server/api";
 import { requireRequestUser } from "@/server/auth/session";
 import { requireDatabase } from "@/server/db/client";
 import { assertSameOrigin } from "@/server/http";
-import { progressRequestSchema } from "@/lib/progress";
+import { progressRequestSchema } from "@/lib/progress-schema";
 import { mergeProgress } from "@/server/progress";
 
 export const dynamic = "force-dynamic";
