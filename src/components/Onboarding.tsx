@@ -35,7 +35,7 @@ export function Onboarding() {
   const practiceExam = onboarding.suggestedExam ?? onboarding.exam;
   const contentState = useExamContent(
     practiceExam,
-    step === "start" || (step === "level_check" && Boolean(onboarding.suggestedExam)),
+    (step === "start" && !onboarding.kanaFirst) || (step === "level_check" && Boolean(onboarding.suggestedExam)),
   );
 
   function goBack(target: "welcome" | "exam" | "target" | "start") {
@@ -54,10 +54,16 @@ export function Onboarding() {
     router.push("/belajar");
   }
 
-  function chooseExam(choice: ExamId | "unknown") {
+  /** Langkah awal ditandai selesai oleh AppShell setelah halaman menulis terbuka. Kalau ditandai di sini, halaman awal keburu pindah ke Belajar. */
+  function startWriting(path: string) {
+    updateGuest((current) => ({ ...current, onboarding: { ...current.onboarding, startMode: "basic" } }));
+    router.push(path);
+  }
+
+  function chooseExam(choice: ExamId | "unknown" | "kana") {
     updateGuest((current) => ({
       ...current,
-      onboarding: { ...current.onboarding, exam: choice === "unknown" ? "n5" : choice, unknownLevel: choice === "unknown", step: "target" },
+      onboarding: { ...current.onboarding, exam: choice === "unknown" || choice === "kana" ? "n5" : choice, unknownLevel: choice === "unknown", kanaFirst: choice === "kana", step: "target" },
     }));
   }
 
@@ -166,10 +172,10 @@ export function Onboarding() {
   );
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col px-4 pb-10 pt-5 lg:min-h-dvh lg:max-w-5xl lg:justify-center lg:px-10 lg:py-10 pendek:pt-2">
+    <div data-line={onboarding.kanaFirst && step !== "exam" ? "kana" : undefined} className="mx-auto flex w-full max-w-3xl flex-col px-4 pb-10 pt-5 lg:min-h-dvh lg:max-w-5xl lg:justify-center lg:px-10 lg:py-10 pendek:pt-2">
       <TextButton className="self-start" onClick={() => goBack(step === "exam" ? "welcome" : step === "target" ? "exam" : "target")}>Kembali</TextButton>
       <div className="mb-6 mt-3 flex flex-col gap-6 md:mb-8 md:flex-row-reverse md:items-end md:justify-between pendek:mb-4 pendek:mt-1">
-        <OnboardingTicket step={stepNumber} line={onboarding.unknownLevel ? "?" : EXAM_INFO[onboarding.exam].shortName} minutes={onboarding.targetMinutes} />
+        <OnboardingTicket step={stepNumber} line={onboarding.unknownLevel ? "?" : onboarding.kanaFirst ? "あ" : EXAM_INFO[onboarding.exam].shortName} minutes={onboarding.targetMinutes} />
         <div className="min-w-0">
           <p className="sr-only">Langkah {stepNumber} dari 3</p>
           <h1 className="font-display text-3xl font-extrabold leading-tight lg:text-4xl">{step === "exam" ? "Mau belajar apa?" : step === "target" ? "Target harianmu?" : "Mulai dari mana?"}</h1>
@@ -187,10 +193,12 @@ export function Onboarding() {
               </li>
             ))}
           </ol>
-          <div className="mt-3 border-t-2 border-dashed border-line pt-3 md:mt-6 md:grid md:grid-cols-2 md:gap-4 md:pt-6">
+          <div className="mt-3 border-t-2 border-dashed border-line pt-3 md:mt-6 md:grid md:grid-cols-3 md:gap-4 md:pt-6">
             <div data-line="jft" className="-mx-2 md:mx-0"><StopButton onClick={() => chooseExam("jft")} name={EXAM_INFO.jft.name} hint={EXAM_HINTS.jft}><StationNumber line={EXAM_INFO.jft.shortName} /></StopButton></div>
             {/* Belum punya jalur, jadi lambangnya masih kosong. */}
             <div className="-mx-2 md:mx-0"><StopButton onClick={() => chooseExam("unknown")} name="Belum tahu levelku" hint="Jawab 12 soal, nanti dapat saran"><span aria-hidden className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-4 border-dashed border-ink/55 font-display text-xl font-extrabold">?</span></StopButton></div>
+            {/* Tingkat paling awal, di bawah semua ujian. */}
+            <div data-line="kana" className="-mx-2 mt-3 border-t-2 border-dashed border-line pt-3 md:mx-0 md:mt-0 md:border-t-0 md:pt-0"><StopButton onClick={() => chooseExam("kana")} name="Hiragana dan katakana" hint="Belum bisa baca huruf Jepang? Mulai dari sini"><StationNumber line="あ" /></StopButton></div>
           </div>
         </>
       ) : null}
@@ -211,7 +219,10 @@ export function Onboarding() {
           {contentState.loading ? <p role="status" className="sr-only">{examContentLoadingLabel(practiceExam)}</p> : null}
           <ul className="overflow-hidden rounded-md bg-[#16202c] text-white dark:border-2 dark:border-line">
             {/* Yang belum tahu levelnya ditawari cek level lebih dulu. */}
-            {onboarding.unknownLevel ? [checkRow, basicRow] : [basicRow, checkRow]}
+            {onboarding.kanaFirst ? <>
+              <BoardRow title="Mulai dari hiragana" note="Belajar baca dan tulis あいうえお" side="5 huruf" onClick={() => startWriting("/menulis/hiragana-01")} />
+              <BoardRow title="Pilih huruf sendiri" note="Buka peta hiragana dan katakana" onClick={() => startWriting("/menulis/kana")} />
+            </> : onboarding.unknownLevel ? [checkRow, basicRow] : [basicRow, checkRow]}
             <BoardRow title="Lewati dulu, lihat isi app" note="Latihannya bisa kapan saja" onClick={leaveForDashboard} />
           </ul>
           <ContentTrouble state={contentState} />

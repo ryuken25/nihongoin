@@ -1,0 +1,14 @@
+Berkas JSON di folder ini berisi urutan goresan, bacaan, dan contoh kata untuk latihan menulis di Nihongoin.
+Datanya dibagikan dengan lisensi Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0).
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Sumber data
+1. Jalur goresan berasal dari KanjiVG, hak cipta Ulrich Apel, lisensi CC BY-SA 3.0.
+   https://kanjivg.tagaini.net
+   https://creativecommons.org/licenses/by-sa/3.0/
+2. Bacaan kanji berasal dari KANJIDIC2, milik Electronic Dictionary Research and Development Group, lisensi CC BY-SA 4.0.
+   https://www.edrdg.org/edrdg/licence.html
+
+Perubahan
+Data dari kedua sumber dipilih, diringkas, dan disusun ulang menjadi satu berkas per stasiun.
+Arti bahasa Indonesia dan contoh kata ditambahkan oleh Nihongoin.

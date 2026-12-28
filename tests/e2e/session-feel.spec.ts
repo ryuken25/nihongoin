@@ -14,6 +14,7 @@ import {
   seedCompletedGuest,
   tabTo,
   waitForProgressSaved,
+  interludeHeading,
 } from "./helpers";
 
 const n3Questions = loadPracticeContent("n3").questions;
@@ -38,8 +39,6 @@ function seededSession(questionIds: string[], overrides: Partial<ActiveSession> 
     ...overrides,
   };
 }
-
-const interludeHeading = /^(Cocokkan kata|Dengar lalu susun|Pasangkan kata dengan artinya|Urutkan kartunya|Balas chat)$/;
 
 async function expectNoAxeViolations(page: Page) {
   const hasAxe = await page.evaluate(() =>

@@ -16,7 +16,14 @@ import { stripFurigana } from "@/lib/furigana";
 import { buildRandomSession } from "@/lib/lesson-session";
 import { assertSafePreSubmission } from "../../scripts/mock-secret-scan";
 import { mockContent } from "../fixtures/mock-content";
-import { e2eBaseURL, seedCompletedGuest, seedGuestState, waitForProgressSaved } from "./helpers";
+import {
+  e2eBaseURL,
+  interludeHeading,
+  seedCompletedGuest,
+  seedGuestState,
+  skippedInterludeHeading,
+  waitForProgressSaved,
+} from "./helpers";
 
 test.use({ extraHTTPHeaders: { Origin: e2eBaseURL } });
 
@@ -65,10 +72,10 @@ async function useFixedSeed(page: Page) {
 
 async function completeInterludeIfShown(page: Page) {
   const interlude = page.getByRole("heading", {
-    name: /^(Pasangkan kata dengan artinya|Cocokkan kata|Dengar lalu susun|Urutkan kartunya|Balas chat)$/,
+    name: interludeHeading,
   });
   if (await interlude.count() === 0) return;
-  if (await page.getByRole("heading", { name: /^(Cocokkan kata|Dengar lalu susun)$/ }).count()) {
+  if (await page.getByRole("heading", { name: skippedInterludeHeading }).count()) {
     await page.getByRole("button", { name: "Lewati", exact: true }).click();
     return;
   }
@@ -127,7 +134,7 @@ async function answerCorrectAndContinue(page: Page, question: Question) {
   await expect(page.getByRole("dialog", { name: "Pembahasan" })).toBeVisible();
   await page.getByRole("button", { name: /Soal berikutnya|Lihat hasil/ }).click();
   const interlude = page.getByRole("heading", {
-    name: /^(Pasangkan kata dengan artinya|Cocokkan kata|Dengar lalu susun|Urutkan kartunya|Balas chat)$/,
+    name: interludeHeading,
   });
   await page.locator("[data-question-id]")
     .or(interlude)

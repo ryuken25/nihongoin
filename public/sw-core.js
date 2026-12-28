@@ -16,11 +16,13 @@
     // Naikkan angkanya kalau isi MP3 berubah tanpa ganti nama berkas.
     audio: `${CACHE_PREFIX}audio-${CACHE_VERSION}-2`,
     content: `${CACHE_PREFIX}content-${CACHE_VERSION}`,
+    writing: `${CACHE_PREFIX}goresan-${CACHE_VERSION}`,
   });
   const AUDIO_CACHE_LIMIT = 120;
   const ASSET_CACHE_LIMIT = 80;
   const STATIC_CACHE_LIMIT = 200;
   const CONTENT_CACHE_LIMIT = 6;
+  const WRITING_CACHE_LIMIT = 60;
   const NAVIGATION_CACHE_DELAY_MS = 4000;
 
   const exactPagePaths = new Set([
@@ -56,7 +58,8 @@
   function isAllowedPagePath(pathname) {
     const path = normalizedPathname(pathname);
     if (isApiPath(path) || isBlockedPagePath(path)) return false;
-    return exactPagePaths.has(path) || path === "/belajar" || path.startsWith("/belajar/");
+    return exactPagePaths.has(path) || path === "/belajar" || path.startsWith("/belajar/")
+      || path === "/menulis" || /^\/menulis\/[a-z0-9-]+$/u.test(path);
   }
 
   function isMockMediaPath(pathname) {
@@ -75,6 +78,11 @@
 
   function isExamContentPath(pathname) {
     return /^\/konten\/(?:n5|n4|n3|n2|n1|jft)\/?$/u.test(normalizedPathname(pathname));
+  }
+
+  /** Data goresan satu unit latihan menulis. */
+  function isWritingDataPath(pathname) {
+    return /^\/goresan\/[a-z0-9]+-\d{2}\.json$/u.test(pathname);
   }
 
   function isPublicAssetRequest(pathname, destination) {
@@ -124,6 +132,13 @@
       && canCacheResource(response);
   }
 
+  function canCacheWritingData(pathname, response) {
+    const details = responseDetails(response);
+    return isWritingDataPath(pathname)
+      && details.contentType.toLocaleLowerCase("en-US").includes("application/json")
+      && canCacheResource(response);
+  }
+
   function parseByteRange(header, size) {
     if (!Number.isSafeInteger(size) || size < 0) throw new TypeError("Ukuran resource tidak valid");
     if (header === null || header.trim() === "") return { kind: "none" };
@@ -168,6 +183,7 @@
     ASSET_CACHE_LIMIT,
     STATIC_CACHE_LIMIT,
     CONTENT_CACHE_LIMIT,
+    WRITING_CACHE_LIMIT,
     NAVIGATION_CACHE_DELAY_MS,
     isApiPath,
     isBlockedPagePath,
@@ -176,6 +192,7 @@
     isAudioPath,
     isStaticPath,
     isExamContentPath,
+    isWritingDataPath,
     isPublicAssetRequest,
     isRscRequest(hasRscHeader, search) {
       return hasRscHeader || new URLSearchParams(search).has("_rsc");
@@ -184,6 +201,7 @@
     canCachePage,
     canCacheResource,
     canCacheExamContent,
+    canCacheWritingData,
     parseByteRange,
     overflowKeys,
   });

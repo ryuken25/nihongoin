@@ -15,7 +15,7 @@ import { useExamContent } from "@/components/ExamContentProvider";
 import { Furigana } from "@/components/Furigana";
 import { Genkouyoushi } from "@/components/Genkouyoushi";
 import { LessonCardBody } from "@/components/LessonCard";
-import { ChatReplyBoard, ListenOrderBoard, OrderingBoard, TapSentenceInput, WordPairBoard } from "@/components/LightActivities";
+import { ChatReplyBoard, ListenOrderBoard, OrderingBoard, TapSentenceInput, WordPairBoard, WritingBoard } from "@/components/LightActivities";
 import { HomeButton } from "@/components/HomeButton";
 import { Lulu } from "@/components/Lulu";
 import { PracticeAudio } from "@/components/PracticeAudio";
@@ -30,19 +30,21 @@ import { StoryLineView } from "@/components/StoryLineView";
 import { StimulusText } from "@/components/StimulusText";
 import { TrainLoading } from "@/components/TrainLoading";
 import { useGuest } from "@/components/GuestProvider";
+import { CharacterNote, WritingButton } from "@/components/WritingSheet";
 import { EXAM_INFO, QUESTION_TYPE_META, timedSections } from "@/config/exams";
 import { PEMERAN } from "@/config/pemeran";
 import { getQuestionInstruction } from "@/config/question-instructions";
 import type { LessonCard, LessonLevel } from "@/content/lesson-schema";
 import type { Question } from "@/content/schema";
 import type { ActiveSession, CompletedSession, SessionAnswer } from "@/lib/guest";
-import { getMarkedWords, stripFurigana } from "@/lib/furigana";
+import { stripFurigana } from "@/lib/furigana";
+import { loadWritingCharacters, type WritingCharacter } from "@/lib/goresan";
 import { createId } from "@/lib/id";
 import { completeLessonLevel } from "@/lib/lesson-progress";
 import { lessonConceptNames } from "@/lib/lesson-concepts";
 import { canRecall } from "@/lib/recall";
 import { recordStorySessionAnswer } from "@/lib/lesson-session";
-import { buildLightweightActivities, buildTapSentenceActivities, type LightInterludeActivity } from "@/lib/light-activities";
+import { buildLightweightActivities, buildTapSentenceActivities, buildWritingInterlude, isKanjiQuestion, testedWord, writingPositionInLevel, type LightInterludeActivity, type WritingActivity } from "@/lib/light-activities";
 import { makePlannedSession } from "@/lib/planned-session";
 import { isSentenceOrderingScaffold, practiceProgress, sentenceEnd, sentenceFromTokenOrder } from "@/lib/practice-display";
 import { changeSavedQuestion } from "@/lib/progress";
@@ -67,7 +69,7 @@ interface ResultDetails {
   answers?: ResultAnswerRow[];
 }
 
-type SessionInterlude = LightInterludeActivity | ListenOrderActivity;
+type SessionInterlude = LightInterludeActivity | ListenOrderActivity | WritingActivity;
 
 const noFuriganaBeforeAnswer = new Set(["kanji_reading", "kanji_writing", "vocabulary_paraphrase"]);
 const emptyQuestions: Question[] = [];
@@ -99,6 +101,7 @@ function interludeTitle(activity: SessionInterlude): string {
   }
   if (activity.kind === "urutkan") return "Urutkan kartunya";
   if (activity.kind === "balas-chat") return "Balas chat";
+  if (activity.kind === "tulis") return `Tulis ${activity.char}`;
   return "Dengar lalu susun";
 }
 
@@ -141,6 +144,8 @@ export function PracticeSession() {
   const [interlude, setInterlude] = useState<SessionInterlude | null>(null);
   const [interludeComplete, setInterludeComplete] = useState(false);
   const [listenOrderCanCheck, setListenOrderCanCheck] = useState(false);
+  const [writingStarted, setWritingStarted] = useState(false);
+  const [writingCharacter, setWritingCharacter] = useState<WritingCharacter | null>(null);
   const [seenInterludeIds, setSeenInterludeIds] = useState<string[]>([]);
   const contentState = useExamContent(session?.exam ?? result?.exam ?? state.onboarding.exam);
   const questions = contentState.content?.questions ?? emptyQuestions;
@@ -213,8 +218,33 @@ export function PracticeSession() {
       seed: session.seed,
     })
     : [];
+  const levelWritingIndex = activityLesson && session?.mode === "level" ? writingPositionInLevel(originalCount) : null;
+  const levelWriting = session && levelWritingIndex !== null
+    ? buildWritingInterlude({
+      exam: session.exam,
+      questions: sessionQuestions.slice(0, originalCount),
+      afterIndex: levelWritingIndex,
+      lesson: activityLesson,
+      seed: session.seed,
+    })
+    : null;
+  const writingInterlude = session?.recall
+    ? null
+    : levelWriting ?? randomInterludes.map((item) => item.activity).find((activity) => activity.kind === "tulis") ?? null;
+  const writingChar = writingInterlude?.char;
 
   useSessionKeys();
+
+  // Goresannya dimuat selagi mengerjakan soal. Kalau gagal, selingan menulisnya dilewati.
+  useEffect(() => {
+    if (!writingChar) return;
+    let current = true;
+    loadWritingCharacters([writingChar]).then(
+      ([character]) => { if (current && character) setWritingCharacter(character); },
+      () => undefined,
+    );
+    return () => { current = false; };
+  }, [writingChar, currentIndex]);
 
   useEffect(() => {
     setSoundEnabled(state.settings.sound);
@@ -508,19 +538,26 @@ export function PracticeSession() {
     return (
       <div className="session-shell mx-auto flex min-h-dvh w-full max-w-[40rem] min-w-0 flex-col px-4 pt-4 sm:justify-center lg:max-w-[52rem]">
         <SessionHeader sound={state.settings.sound} onSound={toggleSound} onLeave={() => router.push("/belajar")} />
-        <div className="flex flex-1 flex-col gap-5 py-6 sm:flex-none">
+        <div className={interlude.kind === "tulis" ? "selingan-tulis flex flex-1 flex-col gap-3 py-3 sm:flex-none" : "flex flex-1 flex-col gap-5 py-6 sm:flex-none"}>
           <div className="flex flex-col gap-1">
             <h1 ref={headingRef} tabIndex={-1} className="font-display text-2xl font-extrabold focus:outline-none">{interludeTitle(interlude)}</h1>
-            <p className="text-ink/75"><Furigana text={interlude.prompt} enabled={state.settings.furigana} /></p>
+            {interlude.kind === "tulis" && writingCharacter ? <CharacterNote character={writingCharacter} /> : null}
+            <p className="text-ink/75">{interlude.kind === "tulis" && interlude.word !== interlude.char ? <>Dari kata <span lang="ja" className="font-bold text-ink">{interlude.word}</span>. </> : null}<Furigana text={interlude.prompt} enabled={state.settings.furigana} /></p>
           </div>
           {interlude.kind === "match_words" ? <WordPairBoard activity={interlude} furigana={state.settings.furigana} onComplete={() => setInterludeComplete(true)} /> : null}
           {interlude.kind === "urutkan" ? <OrderingBoard activity={interlude} furigana={state.settings.furigana} onComplete={() => setInterludeComplete(true)} /> : null}
           {interlude.kind === "balas-chat" ? <ChatReplyBoard activity={interlude} furigana={state.settings.furigana} onComplete={() => setInterludeComplete(true)} /> : null}
+          {interlude.kind === "tulis" && writingCharacter ? <WritingBoard character={writingCharacter} started={writingStarted} onStart={() => setWritingStarted(true)} onComplete={completeWriting} /> : null}
           {interlude.kind === "listen_order" ? <ListenOrderBoard activity={interlude} furigana={state.settings.furigana} onComplete={() => setInterludeComplete(true)} checkRef={listenOrderCheckRef} onCanCheckChange={setListenOrderCanCheck} /> : null}
         </div>
         <div className="sticky bottom-0 z-10 -mx-4 border-t-2 border-line bg-paper px-4 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
           {interludeComplete ? (
             <Button data-enter-action size="lg" className="w-full" onClick={advanceInterlude}>Lanjut ke soal</Button>
+          ) : interlude.kind === "tulis" && !writingStarted ? (
+            <div className="flex items-center gap-3">
+              <Button data-enter-action size="lg" className="min-w-0 flex-1" onClick={startWriting}>Tulis sekarang</Button>
+              <Button size="lg" variant="ghost" className="session-flush shrink-0" onClick={advanceInterlude}>Lewati</Button>
+            </div>
           ) : interlude.kind === "listen_order" ? (
             <div className="flex items-center gap-3">
               <Button size="lg" className="min-w-0 flex-1" disabled={!listenOrderCanCheck} onClick={() => listenOrderCheckRef.current?.()}>Cek susunan</Button>
@@ -542,11 +579,7 @@ export function PracticeSession() {
   const tapCorrect = tapActivity ? sameOrder(responseOrder, tapActivity.correctOrder) : false;
   const isCorrect = existingAnswer?.correct ?? (tapActivity ? tapCorrect : selected === question.answerIndex);
   const selectedChoice = selected === null ? undefined : question.choices[selected];
-  const kanjiPanelText = question.type === "kanji_reading"
-    ? getMarkedWords(question.prompt)[0]
-    : question.type === "kanji_writing"
-      ? stripFurigana(answerChoice?.text ?? "")
-      : undefined;
+  const wordTested = testedWord(question);
   const correctAnswerText = tapActivity ? sentenceFromTokenOrder(tapActivity, tapActivity.correctOrder) : answerChoice?.text ?? answerChoice?.imageAlt ?? "";
   const selectedAnswerText = tapActivity ? sentenceFromTokenOrder(tapActivity, responseOrder) : selectedChoice?.text ?? selectedChoice?.imageAlt ?? "";
   const canCheck = tapActivity ? responseOrder.length === tapActivity.correctOrder.length : selected !== null;
@@ -588,16 +621,21 @@ export function PracticeSession() {
     {question.type === "sentence_ordering" && !tapActivity ? <p className="mt-2 text-sm text-ink/75">Bintang ★ ada di posisi {question.starPosition}.</p> : null}
   </>;
 
+  function canLaunch(activity: SessionInterlude): boolean {
+    if (seenInterludeIds.includes(activity.id)) return false;
+    return activity.kind !== "tulis" || (!session?.recall && writingCharacter?.char === activity.char);
+  }
+
   function interludeAfter(index: number): SessionInterlude | null {
     if (!session) return null;
     if (session.mode === "level") {
       if (index === 1 && index < originalCount - 1 && levelInterlude && !seenInterludeIds.includes(levelInterlude.id)) {
         return levelInterlude;
       }
-      return null;
+      return index === levelWritingIndex && levelWriting && canLaunch(levelWriting) ? levelWriting : null;
     }
     if (session.mode === "random") {
-      const found = randomInterludes.find((item) => item.afterIndex === index && !seenInterludeIds.includes(item.activity.id));
+      const found = randomInterludes.find((item) => item.afterIndex === index && canLaunch(item.activity));
       return found?.activity ?? null;
     }
     return null;
@@ -610,7 +648,20 @@ export function PracticeSession() {
     setListenOrderCanCheck(false);
     listenOrderCheckRef.current = null;
     setInterludeComplete(false);
+    setWritingStarted(false);
     setInterlude(activity);
+  }
+
+  function startWriting() {
+    setWritingStarted(true);
+    headingRef.current?.focus({ preventScroll: true });
+  }
+
+  function completeWriting() {
+    const fromPad = document.activeElement?.closest(".selingan-tulis-kotak");
+    setInterludeComplete(true);
+    // Yang memakai keyboard langsung sampai di tombol lanjutannya.
+    if (fromPad) requestAnimationFrame(() => document.querySelector<HTMLElement>("[data-enter-action]")?.focus({ preventScroll: true }));
   }
 
   function advanceInterlude() {
@@ -820,9 +871,10 @@ export function PracticeSession() {
             {voice?.sentence ? <QuestionVoice key={`jawaban-${questionKey}`} file={voice.sentence} label="Dengarkan kalimatnya" auto={state.settings.autoRead} autoDelay={650} /> : null}
             {storyReaction ? <StoryLineView line={storyReaction} furigana={state.settings.furigana} /> : null}
             {!storyReaction && !isCorrect && state.settings.story && session.mode === "level" && story ? <Lulu scene="pembahasan" className="h-20 w-20" /> : null}
-            {kanjiPanelText ? <div><h3 className="font-display font-bold">{question.type === "kanji_writing" ? "Jawaban kanji" : "Kata yang diuji"}</h3><Genkouyoushi text={kanjiPanelText} className="mt-2" /></div> : null}
+            {wordTested && isKanjiQuestion(question) ? <div><h3 className="font-display font-bold">{question.type === "kanji_writing" ? "Jawaban kanji" : "Kata yang diuji"}</h3><div className="mt-1 flex flex-wrap items-center gap-x-5"><Genkouyoushi text={wordTested} className="my-1" /><WritingButton word={wordTested} /></div></div> : null}
             <div data-explanation><h3 className="font-display font-bold">Alasan</h3><p className="mt-1 text-sm text-ink/80 lg:text-base"><Furigana text={question.explanation} enabled={state.settings.furigana} /></p></div>
             <div><h3 className="font-display font-bold">Arti kalimat</h3><p className="mt-1 whitespace-pre-line text-sm text-ink/80 lg:text-base"><Furigana text={question.translation} enabled={state.settings.furigana} /></p></div>
+            {wordTested && !isKanjiQuestion(question) ? <WritingButton word={wordTested} className="self-start">Cara nulis <span lang="ja">{wordTested}</span></WritingButton> : null}
             {materialCard ? <button ref={materialLinkRef} type="button" onClick={() => setReferenceCardId(materialCard.id)} className={linkButton}>Lihat lagi materinya</button> : null}
             <div className="border-t-2 border-line empty:hidden">
               {otherReasons.length > 0 ? <details className="rincian border-b-2 border-line"><summary className="min-h-13 py-2 font-bold text-ink focus-visible:-outline-offset-2">Kenapa pilihan lain salah</summary><ul className="flex flex-col gap-3 pb-4 pt-1">{otherReasons.map((entry) => <li key={entry.choiceIndex} className="text-sm text-ink/75"><span className="font-medium text-ink">{entry.choiceIndex + 1}. <Furigana text={question.choices[entry.choiceIndex]?.text ?? ""} enabled={state.settings.furigana} /></span><p className="mt-1"><Furigana text={entry.reason} enabled={state.settings.furigana} /></p></li>)}</ul></details> : null}

@@ -1,4 +1,4 @@
-import { InfoPage, InfoSection } from "@/components/InfoPage";
+import { InfoPage, InfoSection, infoLink } from "@/components/InfoPage";
 import { StationNumber } from "@/components/StationSign";
 import { brand } from "@/config/brand";
 import { EXAM_IDS, EXAM_INFO } from "@/config/exams";
@@ -34,6 +34,11 @@ export default function AboutPage() {
       </InfoSection>
       <InfoSection title="Suara">
         <p>Suara di soal mendengar dibuat dengan VOICEVOX Nemo. Suara Raka dibuat dengan ElevenLabs.</p>
+      </InfoSection>
+      <InfoSection title="Data latihan menulis">
+        <p>Urutan goresan memakai data <a className={infoLink} href="https://kanjivg.tagaini.net">KanjiVG</a>, hak cipta Ulrich Apel, dengan lisensi <a className={infoLink} href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+        <p>Bacaan kanji memakai data KANJIDIC2 milik <a className={infoLink} href="https://www.edrdg.org/edrdg/licence.html">Electronic Dictionary Research and Development Group</a>, dengan lisensi <a className={infoLink} href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+        <p>Datanya kami pilih dan susun ulang per stasiun. Arti bahasa Indonesia dan contoh katanya kami tambahkan sendiri. Hasilnya juga dibagikan dengan lisensi CC BY-SA 4.0, <a className={infoLink} href="/goresan/LISENSI.txt">keterangannya ada di sini</a>.</p>
       </InfoSection>
     </InfoPage>
   );

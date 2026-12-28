@@ -12,7 +12,7 @@ for (const size of [{ width: 320, height: 568 }, { width: 844, height: 390 }, { 
     await page.keyboard.press("Enter");
     const map = page.getByRole("dialog", { name: "Pindah jalur ujian" });
     await expect(map.locator('[data-stop="n5"]')).toBeFocused();
-    await expect(map.getByRole("listitem")).toHaveCount(6);
+    await expect(map.getByRole("listitem")).toHaveCount(7);
     await expectNoHorizontalOverflow(page);
     await page.keyboard.press("Escape");
     await expect(map).toHaveCount(0);

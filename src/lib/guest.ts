@@ -121,6 +121,8 @@ export interface GuestState {
     step: OnboardingStep;
     exam: ExamId;
     unknownLevel: boolean;
+    /** Belum bisa baca huruf Jepang, jadi mulai dari hiragana. Ujiannya tetap N5. */
+    kanaFirst: boolean;
     targetMinutes: DailyTarget | null;
     startMode: "basic" | "check" | null;
     levelCheckIndex: number;
@@ -159,6 +161,7 @@ export function createDefaultGuestState(): GuestState {
       step: "welcome",
       exam: "n5",
       unknownLevel: false,
+      kanaFirst: false,
       targetMinutes: null,
       startMode: null,
       levelCheckIndex: 0,

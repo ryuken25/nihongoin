@@ -64,6 +64,7 @@
 [data-line="n2"] { --c-action: #865800; }
 [data-line="n1"] { --c-action: #33406b; }
 [data-line="jft"] { --c-action: #b4470f; }
+[data-line="kana"] { --c-action: #6a3fa0; }
 [data-theme="dark"][data-line="n5"],
 [data-theme="dark"] [data-line="n5"] { --c-action: #9db4f5; }
 [data-theme="dark"][data-line="n4"],
@@ -76,6 +77,8 @@
 [data-theme="dark"] [data-line="n1"] { --c-action: #b9c5f2; }
 [data-theme="dark"][data-line="jft"],
 [data-theme="dark"] [data-line="jft"] { --c-action: #ffa877; }
+[data-theme="dark"][data-line="kana"],
+[data-theme="dark"] [data-line="kana"] { --c-action: #cdb1ff; }
 
 @theme inline {
   --color-paper: var(--c-paper);
@@ -637,6 +640,184 @@
   position: absolute;
   inset: -1px 16px auto;
   border-top: 2px dashed color-mix(in srgb, var(--c-ink) 35%, transparent);
+}
+
+/* Lembar cara nulis dan selingan menulis. Di HP miring kotaknya di kanan dan sisanya di kiri, supaya tidak ada yang terpotong. */
+.lembar-tulis {
+  max-height: 96dvh;
+}
+
+.lembar-tulis-kotak [data-kotak-tulis] {
+  max-width: clamp(11rem, 96dvh - 20.5rem, 19rem);
+}
+
+.lembar-tulis-jalur {
+  scrollbar-width: none;
+}
+
+.lembar-tulis-jalur > :first-child {
+  margin-left: auto;
+}
+
+.lembar-tulis-jalur > :last-child {
+  margin-right: auto;
+}
+
+.selingan-tulis-kotak [data-kotak-tulis] {
+  max-width: clamp(10rem, 100dvh - 24.5rem, 22rem);
+}
+
+@media (orientation: landscape) and (max-height: 31.25rem) {
+  .lembar-tulis {
+    max-width: 52rem;
+  }
+
+  .lembar-tulis-isi:has(.lembar-tulis-kotak) {
+    --sisi: min(96dvh - 3rem, 100vw - 26rem);
+    display: grid;
+    grid-template: auto auto auto 1fr / minmax(0, 1fr) calc(var(--sisi) + 10.5rem);
+    column-gap: 1.5rem;
+  }
+
+  .selingan-tulis {
+    --sisi: min(100dvh - 11.5rem, 100vw - 26rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) calc(var(--sisi) + 10.5rem);
+    column-gap: 1.5rem;
+  }
+
+  .lembar-tulis-kotak {
+    grid-area: 1 / 2 / -1 / 3;
+    align-self: center;
+  }
+
+  .lembar-tulis-kotak [data-kotak-tulis],
+  .selingan-tulis-kotak [data-kotak-tulis] {
+    max-width: none;
+    flex: 0 0 var(--sisi);
+  }
+}
+
+/* Sesi menulis: di HP semuanya bertumpuk, di layar lebar dan HP miring kotaknya di kiri dan teksnya di kanan. */
+.writing-pad {
+  min-width: 0;
+}
+
+.writing-pad [data-kotak-tulis] {
+  flex: none;
+  width: min(100%, 26rem, max(14rem, 100dvh - 33rem));
+  max-width: none;
+}
+
+@media (width >= 64rem), (orientation: landscape) and (max-height: 31.25rem) {
+  .writing-layout {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+  }
+
+  .writing-top,
+  .writing-prompt,
+  .writing-action,
+  .writing-info {
+    grid-column: 2;
+  }
+
+  .writing-pad {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    align-self: start;
+  }
+
+  .writing-pad [data-kotak-tulis] {
+    width: min(34rem, 38vw, 100dvh - 12rem);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 31.25rem) {
+  .writing-pad [data-kotak-tulis] {
+    width: min(34vw, 100dvh - 5rem);
+  }
+}
+
+/* Kotak tulis: goresan ditarik seperti ditulis, coretan yang diganti memudar. */
+.kotak-tulis {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.goresan-tarik {
+  stroke-dasharray: 1 2;
+  animation: goresan-tarik var(--lama, 400ms) cubic-bezier(0.4, 0, 0.35, 1) var(--tunda, 0ms) both;
+}
+
+/* Sebelum mulai, garisnya disembunyikan supaya ujung bulatnya tidak jadi titik. */
+@keyframes goresan-tarik {
+  0% {
+    stroke-dashoffset: 1;
+    visibility: hidden;
+  }
+  1% {
+    visibility: visible;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    visibility: visible;
+  }
+}
+
+.goresan-nomor {
+  animation: goresan-nomor 120ms ease-out var(--tunda, 0ms) both;
+}
+
+@keyframes goresan-nomor {
+  from {
+    opacity: 0;
+  }
+}
+
+.goresan-jadi {
+  animation: goresan-jadi 200ms ease-out;
+}
+
+@keyframes goresan-jadi {
+  from {
+    opacity: 0.2;
+    stroke-width: 7.5;
+  }
+}
+
+.goresan-hilang {
+  opacity: 0;
+  animation: goresan-hilang var(--lama, 200ms) ease-in;
+}
+
+@keyframes goresan-hilang {
+  from {
+    opacity: 1;
+  }
+}
+
+.goresan-bantu {
+  opacity: 0;
+  animation: goresan-bantu 2000ms linear;
+}
+
+@keyframes goresan-bantu {
+  0%,
+  80% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goresan-tarik,
+  .goresan-nomor,
+  .goresan-jadi {
+    animation: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

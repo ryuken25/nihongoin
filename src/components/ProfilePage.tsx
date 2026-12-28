@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
@@ -22,6 +23,7 @@ import { createId } from "@/lib/id";
 import { createSessionSeed, makeActiveSession, selectPracticeQuestions } from "@/lib/practice";
 import { formatReviewDue, toLocalDateKey } from "@/lib/review";
 import { changeSavedQuestion } from "@/lib/progress";
+import { finishedUnits, kanjiMapOf, unitsOfMap } from "@/lib/writing-progress";
 
 export function ProfilePage() {
   const router = useRouter();
@@ -42,6 +44,9 @@ export function ProfilePage() {
   const percentage = answered > 0 ? Math.round((correct / answered) * 100) : 0;
   const reviewQuestions = questions.filter((question) => state.reviews[question.id]);
   const savedQuestions = questions.filter((question) => state.savedQuestions.includes(question.id));
+  const kanaUnits = unitsOfMap("kana");
+  const kanjiMap = kanjiMapOf(exam, state.stamps);
+  const kanjiUnits = unitsOfMap(kanjiMap);
   const earnedStories = stories.filter((story) => state.stamps[story.lessonId]);
 
   function startReview() {
@@ -130,6 +135,8 @@ export function ProfilePage() {
               })}
             </ul>
           </>}
+          <p className="mt-5 text-ink/75">Latihan menulis sudah dicap di {finishedUnits(state.stamps, kanaUnits)} dari {kanaUnits.length} stasiun kana dan {finishedUnits(state.stamps, kanjiUnits)} dari {kanjiUnits.length} stasiun kanji {kanjiMap.toUpperCase()}.</p>
+          <Link href="/menulis" prefetch={false} className="inline-flex min-h-11 items-center font-bold text-action underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">Buka peta menulis</Link>
         </section>
 
         <section aria-labelledby="soal-salah">

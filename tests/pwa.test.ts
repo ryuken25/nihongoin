@@ -91,6 +91,15 @@ describe("aturan penyimpanan PWA", () => {
     expect(core.canCacheExamContent("/konten/n5", { ...json, hasSetCookie: true })).toBe(false);
   });
 
+  it("menyimpan halaman dan data goresan latihan menulis", () => {
+    const json = { ...html, contentType: "application/json; charset=utf-8" };
+    for (const path of ["/menulis", "/menulis/kana", "/menulis/hiragana-01"]) expect(core.canCachePage(path, html, false), path).toBe(true);
+    expect(core.canCachePage("/menulis/hiragana-01/lain", html, false)).toBe(false);
+    expect(core.canCacheWritingData("/goresan/n5-02.json", json)).toBe(true);
+    expect(core.canCacheWritingData("/goresan/n5-02.json", html)).toBe(false);
+    expect(core.isWritingDataPath("/goresan/LISENSI.txt")).toBe(false);
+  });
+
   it("mengenali RSC tanpa mencampur kunci HTML", () => {
     expect(core.isRscRequest(true, "")).toBe(true);
     expect(core.isRscRequest(false, "?_rsc=abc")).toBe(true);

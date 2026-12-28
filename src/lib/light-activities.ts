@@ -1,10 +1,12 @@
-import { QUESTION_TYPE_META } from "@/config/exams";
+import { QUESTION_TYPE_META, type ExamId, type QuestionType } from "@/config/exams";
 import type {
   ChatReplyCard,
   LessonLevel,
   OrderingCard,
 } from "@/content/lesson-schema";
 import type { AudioSegment, Question } from "@/content/schema";
+import { getMarkedWords, stripFurigana } from "@/lib/furigana";
+import { canWrite, WRITING_UNITS, type WritingLine } from "@/lib/goresan";
 import { isQuestionReadyForSession } from "@/lib/lesson-session";
 import { shuffleWithSeed } from "@/lib/seeded-random";
 
@@ -214,4 +216,102 @@ export function buildLightweightActivities(
     sentenceTaps: buildTapSentenceActivities(questions, seed),
     listenChoices: buildListenChooseActivities(questions),
   };
+}
+
+export interface WritingActivity {
+  kind: "tulis";
+  id: string;
+  prompt: string;
+  char: string;
+  /** Kata yang tadi muncul, supaya jelas huruf ini dari mana. */
+  word: string;
+}
+
+/** Jenis soal yang menguji satu kata: katanya ditandai di soal, atau jadi jawabannya. */
+const markedWordTypes = new Set<QuestionType>([
+  "kanji_reading", "vocabulary_paraphrase", "vocabulary_usage",
+  "jft_kanji_reading", "jft_kanji_meaning_usage", "jft_word_meaning",
+]);
+const answerWordTypes = new Set<QuestionType>([
+  "kanji_writing", "word_formation", "vocabulary_context", "jft_word_usage",
+]);
+const kanjiTypes = new Set<QuestionType>(["kanji_reading", "kanji_writing", "jft_kanji_reading", "jft_kanji_meaning_usage"]);
+const MAX_WORD_LENGTH = 12;
+
+const SMALL_KANA = /[ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮー]/;
+
+const isKanji = (char: string) => /\p{Script=Han}/u.test(char);
+
+export function isKanjiQuestion(question: Pick<Question, "type">): boolean {
+  return kanjiTypes.has(question.type);
+}
+
+/** Huruf yang bisa dilatih dari satu kata, sesuai urutan dan tanpa dobel. */
+export function writableCharacters(word: string): string[] {
+  return [...new Set(Array.from(stripFurigana(word)).filter(canWrite))];
+}
+
+/** Kata yang diuji soal ini. Memuat jawaban, jadi hanya boleh tampil setelah soalnya dijawab. */
+export function testedWord(question: Question): string | null {
+  const raw = markedWordTypes.has(question.type)
+    ? getMarkedWords(question.prompt)[0]
+    : answerWordTypes.has(question.type) ? question.choices[question.answerIndex]?.text : undefined;
+  const word = stripFurigana(raw ?? "").trim();
+  // Jawaban berupa kalimat bukan kata yang diuji.
+  if (!word || word.length > MAX_WORD_LENGTH || /[。、？！\s]/.test(word)) return null;
+  return writableCharacters(word).length > 0 ? word : null;
+}
+
+const LINES: WritingLine[] = ["n5", "n4", "n3", "n2", "n1"];
+const lineByCharacter = new Map(WRITING_UNITS.flatMap((unit) => Array.from(unit.chars, (char) => [char, unit.line] as const)));
+
+/** Kanji yang wajar dilatih di ujian ini. N5 dan JFT boleh naik sampai kanji N4. */
+function suitableKanji(char: string, exam: ExamId): boolean {
+  const line = lineByCharacter.get(char);
+  if (!line || !isKanji(char)) return false;
+  return LINES.indexOf(line) <= (exam === "jft" ? 1 : Math.max(1, LINES.indexOf(exam)));
+}
+
+/**
+ * Selingan menulis satu huruf dari kata yang sudah lewat di sesi ini.
+ * Kanji yang masih diuji di soal berikutnya tidak pernah dipilih.
+ */
+export function buildWritingInterlude({ exam, questions, afterIndex, lesson, seed }: {
+  exam: ExamId;
+  /** Soal asli sesi, sesuai urutan. */
+  questions: readonly Question[];
+  afterIndex: number;
+  lesson?: LessonLevel | null;
+  seed: string;
+}): WritingActivity | null {
+  const answered = questions.slice(0, afterIndex + 1);
+  const upcoming = new Set(questions.slice(afterIndex + 1).flatMap((question) => [
+    ...getMarkedWords(question.prompt),
+    ...(isKanjiQuestion(question) || answerWordTypes.has(question.type) ? question.choices.map((choice) => stripFurigana(choice.text ?? "")) : []),
+  ]).flatMap((word) => Array.from(word)).filter(isKanji));
+  const tested = answered.map(testedWord).filter((word): word is string => Boolean(word));
+  const taught = (lesson?.cards ?? []).flatMap((card) => card.type === "term" ? card.terms.flatMap((term) => stripFurigana(term.word).split("、")) : []);
+
+  const pick = (words: readonly string[], allowed: (char: string) => boolean): { char: string; word: string } | null => {
+    const options = words.flatMap((word) => writableCharacters(word)
+      .filter((char) => allowed(char) && !upcoming.has(char))
+      .map((char) => ({ char, word })));
+    return shuffleWithSeed(options, `${seed}:selingan:tulis`)[0] ?? null;
+  };
+  const kanji = (char: string) => suitableKanji(char, exam);
+  const kana = (char: string) => exam === "n5" && !isKanji(char) && !SMALL_KANA.test(char);
+  const found = pick(taught, kanji) ?? pick(tested, kanji) ?? pick(taught, kana) ?? pick(tested, kana);
+  if (!found) return null;
+  return {
+    kind: "tulis",
+    id: `tulis/${found.char}`,
+    prompt: "Tidak masuk nilai.",
+    ...found,
+  };
+}
+
+/** Selingan menulis di latihan level: di paruh akhir, tidak menempel ke selingan pertama. */
+export function writingPositionInLevel(count: number): number | null {
+  const position = Math.floor((count * 2) / 3);
+  return count >= 5 ? position : null;
 }

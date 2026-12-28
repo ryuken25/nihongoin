@@ -25,6 +25,7 @@ import { makePlannedSession } from "@/lib/planned-session";
 import { createSessionSeed, makeActiveSession, selectPracticeQuestions } from "@/lib/practice";
 import { canRecall } from "@/lib/recall";
 import { addDaysToDateKey, isReviewDue, toLocalDateKey } from "@/lib/review";
+import { finishedUnits, isStudyDay, kanaComesFirst, kanjiMapOf, nextWritingUnit, unitsOfMap, writingUnitsOn, type WritingMapId } from "@/lib/writing-progress";
 
 const WEEK = [
   { id: "Senin", kanji: "月" },
@@ -61,7 +62,10 @@ export function HomeDashboard({ chapters }: { chapters: LessonChapterListing[] }
   const weekDays = Array.from({ length: daysSinceMonday + 1 }, (_, index) =>
     addDaysToDateKey(today, index - daysSinceMonday),
   );
-  const studyDays = weekDays.filter((day) => (state.activity[day]?.answered ?? 0) > 0).length;
+  const studyDays = weekDays.filter((day) => isStudyDay(state, day)).length;
+  const writtenToday = writingUnitsOn(state.stamps, today);
+  const kanaFirst = kanaComesFirst(exam, state.stamps);
+  const writingMaps: WritingMapId[] = [...(kanaFirst ? ["kana" as const] : []), kanjiMapOf(exam, state.stamps)];
   const visibleChapters = chapters.filter((chapter) => chapter.exam === exam);
 
   function startRandom() {
@@ -158,14 +162,14 @@ export function HomeDashboard({ chapters }: { chapters: LessonChapterListing[] }
       <section aria-labelledby="progres-hari-ini" className="grid gap-x-10 gap-y-5 sm:grid-cols-2 sm:items-end xl:grid-cols-1">
         <div className="min-w-0">
           <h2 id="progres-hari-ini" className="font-display text-2xl font-extrabold xl:text-xl">Progres hari ini</h2>
-          <p className="mt-1 text-ink/75">{minutes} dari {target} menit. {activity.answered > 0 ? `${activity.answered} soal dijawab, ${activity.correct} benar.` : "Belum ada soal yang dijawab."}</p>
+          <p className="mt-1 text-ink/75">{minutes} dari {target} menit. {activity.answered > 0 ? `${activity.answered} soal dijawab, ${activity.correct} benar.` : writtenToday > 0 ? "" : "Belum ada soal yang dijawab."}{writtenToday > 0 ? ` ${writtenToday} stasiun menulis selesai.` : ""}</p>
           <ProgressBar className="mt-3" value={minutes} max={target} ariaLabel="Progres target harian" />
         </div>
         {/* Kartu cap mingguan. Hari yang ada latihannya dapat cap merah. */}
         <ol aria-label={`${studyDays} hari belajar minggu ini`} className="grid grid-cols-7 divide-x-2 divide-line overflow-hidden rounded-md border-2 border-line bg-surface">
           {WEEK.map((day, index) => {
             const key = weekDays[index];
-            const studied = key ? (state.activity[key]?.answered ?? 0) > 0 : false;
+            const studied = key ? isStudyDay(state, key) : false;
             const isToday = index === daysSinceMonday;
             return (
               <li key={day.id} aria-label={`${day.id}${studied ? ", belajar" : ""}`}>
@@ -205,6 +209,7 @@ export function HomeDashboard({ chapters }: { chapters: LessonChapterListing[] }
       </aside>
 
       <div className="flex min-w-0 flex-col gap-9">
+      {kanaFirst ? <WritingRows maps={writingMaps} /> : null}
       {visibleChapters.map((chapter) => (
         <section key={chapter.id} aria-labelledby={`bab-${chapter.id}`}>
           <h2 id={`bab-${chapter.id}`} className="font-display text-2xl font-extrabold"><Furigana text={chapter.title} enabled={state.settings.furigana} /></h2>
@@ -240,6 +245,8 @@ export function HomeDashboard({ chapters }: { chapters: LessonChapterListing[] }
         </section>
       ))}
 
+      {kanaFirst ? null : <WritingRows maps={writingMaps} />}
+
       <section aria-labelledby="jalur-latihan">
         <h2 id="jalur-latihan" className="font-display text-2xl font-extrabold">Jalur {EXAM_INFO[exam].name}</h2>
         <p className="mt-1 text-ink/75">Tiap stasiun satu jenis soal. Pilih yang mau kamu kuatkan.</p>
@@ -260,5 +267,34 @@ export function HomeDashboard({ chapters }: { chapters: LessonChapterListing[] }
       </section>
       </div>
     </div>
+  );
+}
+
+/** Pintu ke latihan menulis: satu baris per jalur, isinya stasiun yang menunggu dikerjakan. */
+function WritingRows({ maps }: { maps: WritingMapId[] }) {
+  const { state } = useGuest();
+  return (
+    <section aria-labelledby="belajar-menulis">
+      <h2 id="belajar-menulis" className="font-display text-2xl font-extrabold">Belajar menulis</h2>
+      <ul className="mt-2">
+        {maps.map((map) => {
+          const units = unitsOfMap(map);
+          const next = nextWritingUnit(state.stamps, units);
+          const finished = finishedUnits(state.stamps, units);
+          return (
+            <li key={map} data-line={map}>
+              <Link href={`/menulis/${map}`} prefetch={false} className="flex min-h-18 items-center gap-4 rounded-lg py-2 pr-3 hover:bg-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">
+                <StationNumber line={map === "kana" ? "あ" : map.toUpperCase()} />
+                <span className="min-w-0 flex-1">
+                  <span className="block font-display text-lg font-bold leading-snug">{map === "kana" ? "Hiragana dan katakana" : `Kanji ${map.toUpperCase()}`}</span>
+                  <span className="mt-0.5 block text-sm text-ink/75">{next ? <>{finished > 0 ? "Berikutnya" : "Mulai dari"} <span lang="ja">{next.chars.slice(0, 5)}</span></> : "Semua stasiun sudah dicap"}</span>
+                </span>
+                <span className="shrink-0 text-sm font-bold tabular-nums"><span aria-hidden>{finished}/{units.length}</span><span className="sr-only">{finished} dari {units.length} stasiun selesai</span></span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }

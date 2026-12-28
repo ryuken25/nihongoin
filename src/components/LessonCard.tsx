@@ -9,6 +9,7 @@ import { ChatReplyBoard, DialogPlayer, OrderingBoard } from "@/components/LightA
 import { PracticeAudio, WordAudio } from "@/components/PracticeAudio";
 import { StationSign } from "@/components/StationSign";
 import { StoryLineView } from "@/components/StoryLineView";
+import { WritingButton } from "@/components/WritingSheet";
 import type { LessonCard as LessonCardData } from "@/content/lesson-schema";
 import { chatReplyActivityFromCard, orderingActivityFromCard } from "@/lib/light-activities";
 import { stripFurigana } from "@/lib/furigana";
@@ -108,7 +109,10 @@ export function LessonCardBody({ card, furigana }: { card: LessonCardData; furig
                   <p className="min-w-0 break-words font-display text-3xl font-extrabold" lang="ja">
                     <Furigana text={term.word === term.reading || stripFurigana(term.word) !== term.word ? term.word : `{${term.word}|${term.reading}}`} enabled={furigana} />
                   </p>
-                  <WordAudio audioSrc={term.audioSegments[0]?.audioSrc} label={`Putar suara ${stripFurigana(term.word)}`} />
+                  <div className="flex shrink-0 items-center">
+                    <WordAudio audioSrc={term.audioSegments[0]?.audioSrc} label={`Putar suara ${stripFurigana(term.word)}`} />
+                    <WritingButton compact word={term.word} />
+                  </div>
                 </div>
                 <div className="min-w-0 sm:pt-2">
                   <p className="mb-2 font-bold"><Furigana text={term.meaning} enabled={furigana} /></p>

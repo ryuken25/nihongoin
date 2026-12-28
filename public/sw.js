@@ -182,16 +182,17 @@ async function cacheFirst(event, request, cacheName, limit) {
   return response;
 }
 
-async function handleExamContent(event, request, url) {
+/** Selalu coba versi terbaru dulu. Salinan hanya dipakai saat internet putus. */
+async function networkFirst(event, request, cacheName, limit, allowed) {
   try {
     const response = await fetch(request);
-    if (core.canCacheExamContent(url.pathname, detailsFromResponse(response))) {
+    if (allowed(detailsFromResponse(response))) {
       const copy = response.clone();
-      saveInBackground(event, () => putWithLimit(core.CACHE_NAMES.content, request.url, copy, core.CONTENT_CACHE_LIMIT));
+      saveInBackground(event, () => putWithLimit(cacheName, request.url, copy, limit));
     }
     return response;
   } catch (error) {
-    const cache = await caches.open(core.CACHE_NAMES.content);
+    const cache = await caches.open(cacheName);
     const cached = await cache.match(request.url);
     if (cached) return cached;
     throw error;
@@ -281,7 +282,12 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (core.isExamContentPath(url.pathname)) {
-    event.respondWith(handleExamContent(event, request, url));
+    event.respondWith(networkFirst(event, request, core.CACHE_NAMES.content, core.CONTENT_CACHE_LIMIT, (details) => core.canCacheExamContent(url.pathname, details)));
+    return;
+  }
+
+  if (core.isWritingDataPath(url.pathname)) {
+    event.respondWith(networkFirst(event, request, core.CACHE_NAMES.writing, core.WRITING_CACHE_LIMIT, (details) => core.canCacheWritingData(url.pathname, details)));
     return;
   }
 

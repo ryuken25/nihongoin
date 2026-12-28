@@ -4,6 +4,11 @@ import { createDefaultGuestState, type GuestState } from "@/lib/guest";
 
 export const e2eBaseURL = `http://127.0.0.1:${process.env.E2E_PORT ?? 3100}`;
 
+/** Judul semua selingan di sesi latihan. */
+export const interludeHeading = /^(Pasangkan kata dengan artinya|Cocokkan kata|Dengar lalu susun|Urutkan kartunya|Balas chat|Tulis .)$/u;
+/** Selingan yang di tes cukup dilewati. */
+export const skippedInterludeHeading = /^(Cocokkan kata|Dengar lalu susun|Tulis .)$/u;
+
 export async function startBasicOnboarding(page: Page) {
   await page.goto("/");
   await page.getByRole("button", { name: "Mulai belajar" }).click();

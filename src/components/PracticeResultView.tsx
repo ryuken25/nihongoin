@@ -12,11 +12,13 @@ import { SaveStatus } from "@/components/SaveStatus";
 import { StationSign } from "@/components/StationSign";
 import { StampBook } from "@/components/StampBook";
 import { StoryLineView } from "@/components/StoryLineView";
+import { WritingButton } from "@/components/WritingSheet";
 import type { Question } from "@/content/schema";
 import type { LessonStory } from "@/content/story-schema";
 import type { CompletedSession } from "@/lib/guest";
 import { EXAM_INFO } from "@/config/exams";
 import { cn } from "@/lib/cn";
+import { isKanjiQuestion, testedWord } from "@/lib/light-activities";
 import { sentenceEnd } from "@/lib/practice-display";
 import { toLocalDateKey } from "@/lib/review";
 import { playSound, setSoundEnabled } from "@/lib/sound";
@@ -103,6 +105,7 @@ export function PracticeResultView({
       row,
       question,
       index,
+      kanjiWord: isKanjiQuestion(question) ? testedWord(question) : null,
       correctText: row.sentence?.correct ?? correctChoice?.text ?? correctChoice?.imageAlt ?? "",
       selectedText: row.sentence?.selected ?? selectedChoice?.text ?? selectedChoice?.imageAlt ?? "",
     }];
@@ -198,6 +201,7 @@ export function PracticeResultView({
                       <h3 className="font-display font-bold">Arti kalimat</h3>
                       <p className="mt-1 break-words text-ink/80"><Furigana text={item.question.translation} enabled={furigana} /></p>
                     </div>
+                    {item.kanjiWord ? <WritingButton word={item.kanjiWord} className="self-start">Cara nulis <span lang="ja">{item.kanjiWord}</span></WritingButton> : null}
                   </div>
                 </details>
               </li>

@@ -1,0 +1,976 @@
+{
+ "units": [
+  {
+   "id": "hiragana-01",
+   "line": "hiragana",
+   "title": "Deret A",
+   "chars": "あいうえお"
+  },
+  {
+   "id": "hiragana-02",
+   "line": "hiragana",
+   "title": "Deret KA",
+   "chars": "かきくけこ"
+  },
+  {
+   "id": "hiragana-03",
+   "line": "hiragana",
+   "title": "Deret SA",
+   "chars": "さしすせそ"
+  },
+  {
+   "id": "hiragana-04",
+   "line": "hiragana",
+   "title": "Deret TA",
+   "chars": "たちつてと"
+  },
+  {
+   "id": "hiragana-05",
+   "line": "hiragana",
+   "title": "Deret NA",
+   "chars": "なにぬねの"
+  },
+  {
+   "id": "hiragana-06",
+   "line": "hiragana",
+   "title": "Deret HA",
+   "chars": "はひふへほ"
+  },
+  {
+   "id": "hiragana-07",
+   "line": "hiragana",
+   "title": "Deret MA",
+   "chars": "まみむめも"
+  },
+  {
+   "id": "hiragana-08",
+   "line": "hiragana",
+   "title": "Deret YA",
+   "chars": "やゆよ"
+  },
+  {
+   "id": "hiragana-09",
+   "line": "hiragana",
+   "title": "Deret RA",
+   "chars": "らりるれろ"
+  },
+  {
+   "id": "hiragana-10",
+   "line": "hiragana",
+   "title": "WA, WO, dan N",
+   "chars": "わをん"
+  },
+  {
+   "id": "hiragana-11",
+   "line": "hiragana",
+   "title": "Deret GA",
+   "chars": "がぎぐげご"
+  },
+  {
+   "id": "hiragana-12",
+   "line": "hiragana",
+   "title": "Deret ZA",
+   "chars": "ざじずぜぞ"
+  },
+  {
+   "id": "hiragana-13",
+   "line": "hiragana",
+   "title": "Deret DA",
+   "chars": "だぢづでど"
+  },
+  {
+   "id": "hiragana-14",
+   "line": "hiragana",
+   "title": "Deret BA",
+   "chars": "ばびぶべぼ"
+  },
+  {
+   "id": "hiragana-15",
+   "line": "hiragana",
+   "title": "Deret PA",
+   "chars": "ぱぴぷぺぽ"
+  },
+  {
+   "id": "hiragana-16",
+   "line": "hiragana",
+   "title": "Huruf kecil",
+   "chars": "ゃゅょっ"
+  },
+  {
+   "id": "katakana-01",
+   "line": "katakana",
+   "title": "Deret A",
+   "chars": "アイウエオ"
+  },
+  {
+   "id": "katakana-02",
+   "line": "katakana",
+   "title": "Deret KA",
+   "chars": "カキクケコ"
+  },
+  {
+   "id": "katakana-03",
+   "line": "katakana",
+   "title": "Deret SA",
+   "chars": "サシスセソ"
+  },
+  {
+   "id": "katakana-04",
+   "line": "katakana",
+   "title": "Deret TA",
+   "chars": "タチツテト"
+  },
+  {
+   "id": "katakana-05",
+   "line": "katakana",
+   "title": "Deret NA",
+   "chars": "ナニヌネノ"
+  },
+  {
+   "id": "katakana-06",
+   "line": "katakana",
+   "title": "Deret HA",
+   "chars": "ハヒフヘホ"
+  },
+  {
+   "id": "katakana-07",
+   "line": "katakana",
+   "title": "Deret MA",
+   "chars": "マミムメモ"
+  },
+  {
+   "id": "katakana-08",
+   "line": "katakana",
+   "title": "Deret YA",
+   "chars": "ヤユヨ"
+  },
+  {
+   "id": "katakana-09",
+   "line": "katakana",
+   "title": "Deret RA",
+   "chars": "ラリルレロ"
+  },
+  {
+   "id": "katakana-10",
+   "line": "katakana",
+   "title": "WA, WO, dan N",
+   "chars": "ワヲン"
+  },
+  {
+   "id": "katakana-11",
+   "line": "katakana",
+   "title": "Deret GA",
+   "chars": "ガギグゲゴ"
+  },
+  {
+   "id": "katakana-12",
+   "line": "katakana",
+   "title": "Deret ZA",
+   "chars": "ザジズゼゾ"
+  },
+  {
+   "id": "katakana-13",
+   "line": "katakana",
+   "title": "Deret DA",
+   "chars": "ダヂヅデド"
+  },
+  {
+   "id": "katakana-14",
+   "line": "katakana",
+   "title": "Deret BA",
+   "chars": "バビブベボ"
+  },
+  {
+   "id": "katakana-15",
+   "line": "katakana",
+   "title": "Deret PA",
+   "chars": "パピプペポ"
+  },
+  {
+   "id": "katakana-16",
+   "line": "katakana",
+   "title": "Huruf kecil",
+   "chars": "ャュョッ"
+  },
+  {
+   "id": "n5-01",
+   "line": "n5",
+   "title": "一、人、十",
+   "chars": "一人十二九入八七大三"
+  },
+  {
+   "id": "n5-02",
+   "line": "n5",
+   "title": "上、子、下",
+   "chars": "上子下小山女川千口土万"
+  },
+  {
+   "id": "n5-03",
+   "line": "n5",
+   "title": "日、中、月",
+   "chars": "日中月分五今手円六午"
+  },
+  {
+   "id": "n5-04",
+   "line": "n5",
+   "title": "水、少、木",
+   "chars": "水少木天火友父本出生"
+  },
+  {
+   "id": "n5-05",
+   "line": "n5",
+   "title": "四、立、目",
+   "chars": "四立目外北半白古母右左"
+  },
+  {
+   "id": "n5-06",
+   "line": "n5",
+   "title": "会、年、行",
+   "chars": "会年行気多安百先名西"
+  },
+  {
+   "id": "n5-07",
+   "line": "n5",
+   "title": "毎、休、耳",
+   "chars": "毎休耳社見言来男車何"
+  },
+  {
+   "id": "n5-08",
+   "line": "n5",
+   "title": "足、花、国",
+   "chars": "足花国長東金学空店雨"
+  },
+  {
+   "id": "n5-09",
+   "line": "n5",
+   "title": "後、前、食",
+   "chars": "後前食南時高書校週魚間"
+  },
+  {
+   "id": "n5-10",
+   "line": "n5",
+   "title": "道、買、飲",
+   "chars": "道買飲新話電語聞読駅"
+  },
+  {
+   "id": "n4-01",
+   "line": "n4",
+   "title": "力、工、夕",
+   "chars": "力工夕方不区心文元引"
+  },
+  {
+   "id": "n4-02",
+   "line": "n4",
+   "title": "止、切、太",
+   "chars": "止切太牛犬民市代田主"
+  },
+  {
+   "id": "n4-03",
+   "line": "n4",
+   "title": "用、以、世",
+   "chars": "用以世正台広仕去写冬"
+  },
+  {
+   "id": "n4-04",
+   "line": "n4",
+   "title": "兄、同、自",
+   "chars": "兄同自地合回考死有早"
+  },
+  {
+   "id": "n4-05",
+   "line": "n4",
+   "title": "好、字、光",
+   "chars": "好字光色池肉体作近売"
+  },
+  {
+   "id": "n4-06",
+   "line": "n4",
+   "title": "別、私、村",
+   "chars": "別私村住町究声低医図"
+  },
+  {
+   "id": "n4-07",
+   "line": "n4",
+   "title": "赤、走、弟",
+   "chars": "赤走弟事者明京画知物"
+  },
+  {
+   "id": "n4-08",
+   "line": "n4",
+   "title": "使、所、始",
+   "chars": "使所始英味門夜注歩青"
+  },
+  {
+   "id": "n4-09",
+   "line": "n4",
+   "title": "林、服、妹",
+   "chars": "林服妹姉発首度持思県"
+  },
+  {
+   "id": "n4-10",
+   "line": "n4",
+   "title": "界、重、海",
+   "chars": "界重海品計建急送研乗待"
+  },
+  {
+   "id": "n4-11",
+   "line": "n4",
+   "title": "映、音、室",
+   "chars": "映音室風春屋秋便洋昼"
+  },
+  {
+   "id": "n4-12",
+   "line": "n4",
+   "title": "茶、洗、員",
+   "chars": "茶洗員通家院特真料起"
+  },
+  {
+   "id": "n4-13",
+   "line": "n4",
+   "title": "病、帰、紙",
+   "chars": "病帰紙夏旅借弱勉問動"
+  },
+  {
+   "id": "n4-14",
+   "line": "n4",
+   "title": "理、強、野",
+   "chars": "理強野都進産教終転族"
+  },
+  {
+   "id": "n4-15",
+   "line": "n4",
+   "title": "悪、黒、習",
+   "chars": "悪黒習堂鳥菜場開集朝"
+  },
+  {
+   "id": "n4-16",
+   "line": "n4",
+   "title": "運、着、答",
+   "chars": "運着答森短軽貸飯暑寒"
+  },
+  {
+   "id": "n4-17",
+   "line": "n4",
+   "title": "業、意、楽",
+   "chars": "業意楽試働遠暗漢説銀"
+  },
+  {
+   "id": "n4-18",
+   "line": "n4",
+   "title": "歌、質、親",
+   "chars": "歌質親頭館薬題験顔曜"
+  },
+  {
+   "id": "n3-01",
+   "line": "n3",
+   "title": "政、議、連",
+   "chars": "政議連対部内相定選米"
+  },
+  {
+   "id": "n3-02",
+   "line": "n3",
+   "title": "実、関、決",
+   "chars": "実関決全表戦経最現調"
+  },
+  {
+   "id": "n3-03",
+   "line": "n3",
+   "title": "化、当、約",
+   "chars": "化当約法性的要制治務"
+  },
+  {
+   "id": "n3-04",
+   "line": "n3",
+   "title": "成、期、公",
+   "chars": "成期公取和機平加受続"
+  },
+  {
+   "id": "n3-05",
+   "line": "n3",
+   "title": "設、保、改",
+   "chars": "設保改数記初指支第"
+  },
+  {
+   "id": "n3-06",
+   "line": "n3",
+   "title": "結、点、報",
+   "chars": "結点報済活原共得解交"
+  },
+  {
+   "id": "n3-07",
+   "line": "n3",
+   "title": "資、予、向",
+   "chars": "資予向際査勝面告軍反"
+  },
+  {
+   "id": "n3-08",
+   "line": "n3",
+   "title": "判、認、参",
+   "chars": "判認参利組案信在件団"
+  },
+  {
+   "id": "n3-09",
+   "line": "n3",
+   "title": "側、任、次",
+   "chars": "側任次昨増係感情示変"
+  },
+  {
+   "id": "n3-10",
+   "line": "n3",
+   "title": "打、基、各",
+   "chars": "打基各島直両式確果減"
+  },
+  {
+   "id": "n3-11",
+   "line": "n3",
+   "title": "容、必、応",
+   "chars": "容必応演歳談能無位置"
+  },
+  {
+   "id": "n3-12",
+   "line": "n3",
+   "title": "流、格、過",
+   "chars": "流格過局放検常状球営"
+  },
+  {
+   "id": "n3-13",
+   "line": "n3",
+   "title": "職、与、供",
+   "chars": "職与供可役構割身費付"
+  },
+  {
+   "id": "n3-14",
+   "line": "n3",
+   "title": "由、比、難",
+   "chars": "由比難防夫収断石違消"
+  },
+  {
+   "id": "n3-15",
+   "line": "n3",
+   "title": "境、番、規",
+   "chars": "境番規術備宅配算条"
+  },
+  {
+   "id": "n3-16",
+   "line": "n3",
+   "title": "警、育、席",
+   "chars": "警育席残想線域助労例"
+  },
+  {
+   "id": "n3-17",
+   "line": "n3",
+   "title": "然、張、限",
+   "chars": "然張限額環追商葉伝景"
+  },
+  {
+   "id": "n3-18",
+   "line": "n3",
+   "title": "落、担、退",
+   "chars": "落担退準辺技復負渡失"
+  },
+  {
+   "id": "n3-19",
+   "line": "n3",
+   "title": "移、個、評",
+   "chars": "移個評課末守若極種美"
+  },
+  {
+   "id": "n3-20",
+   "line": "n3",
+   "title": "命、含、蔵",
+   "chars": "命含蔵量非観察整段横"
+  },
+  {
+   "id": "n3-21",
+   "line": "n3",
+   "title": "深、製、申",
+   "chars": "深製申様財港識呼達良"
+  },
+  {
+   "id": "n3-22",
+   "line": "n3",
+   "title": "史、階、敗",
+   "chars": "史階敗管値突接器路科"
+  },
+  {
+   "id": "n3-23",
+   "line": "n3",
+   "title": "授、細、効",
+   "chars": "授細効積録処省橋客周"
+  },
+  {
+   "id": "n3-24",
+   "line": "n3",
+   "title": "師、材、登",
+   "chars": "師材登易健速飛央券号"
+  },
+  {
+   "id": "n3-25",
+   "line": "n3",
+   "title": "単、座、除",
+   "chars": "単座除完降責並療修"
+  },
+  {
+   "id": "n3-26",
+   "line": "n3",
+   "title": "危、故、給",
+   "chars": "危故給介苦迎園具歴辞"
+  },
+  {
+   "id": "n3-27",
+   "line": "n3",
+   "title": "将、因、彼",
+   "chars": "将因彼冷適鉄寄込類印"
+  },
+  {
+   "id": "n3-28",
+   "line": "n3",
+   "title": "返、標、換",
+   "chars": "返標換久油妻暴輪植熱"
+  },
+  {
+   "id": "n3-29",
+   "line": "n3",
+   "title": "宿、清、険",
+   "chars": "宿清険頼覚倍途芸許伸"
+  },
+  {
+   "id": "n3-30",
+   "line": "n3",
+   "title": "留、停、玉",
+   "chars": "留停玉帯延努精則乱普"
+  },
+  {
+   "id": "n3-31",
+   "line": "n3",
+   "title": "散、司、康",
+   "chars": "散司康測静婚喜齢卒順"
+  },
+  {
+   "id": "n3-32",
+   "line": "n3",
+   "title": "級、練、押",
+   "chars": "級練押倒了救版令絡募"
+  },
+  {
+   "id": "n3-33",
+   "line": "n3",
+   "title": "曲、裏、払",
+   "chars": "曲裏払庭徒績貨混勤遅"
+  },
+  {
+   "id": "n3-34",
+   "line": "n3",
+   "title": "居、温、雑",
+   "chars": "居温雑招困星誌庫像"
+  },
+  {
+   "id": "n3-35",
+   "line": "n3",
+   "title": "香、更、刻",
+   "chars": "香更刻布息宇戻震願絵"
+  },
+  {
+   "id": "n3-36",
+   "line": "n3",
+   "title": "越、欲、痛",
+   "chars": "越欲痛触汚枚笑複郵束"
+  },
+  {
+   "id": "n3-37",
+   "line": "n3",
+   "title": "仲、札、似",
+   "chars": "仲札似板探逃届遊迷夢"
+  },
+  {
+   "id": "n3-38",
+   "line": "n3",
+   "title": "燃、閉、緒",
+   "chars": "燃閉緒包駐賃折紹草暮"
+  },
+  {
+   "id": "n3-39",
+   "line": "n3",
+   "title": "替、預、焼",
+   "chars": "替預焼簡章宙酒薄秒操"
+  },
+  {
+   "id": "n3-40",
+   "line": "n3",
+   "title": "奥、晴、双",
+   "chars": "奥晴双到寝壁純吸看翌"
+  },
+  {
+   "id": "n3-41",
+   "line": "n3",
+   "title": "快、片、敬",
+   "chars": "快片敬悩泉歯埋祭袋忘"
+  },
+  {
+   "id": "n3-42",
+   "line": "n3",
+   "title": "雪、筆、訓",
+   "chars": "雪筆訓浴胸娘塩誤畑慣"
+  },
+  {
+   "id": "n3-43",
+   "line": "n3",
+   "title": "緑、祝、礼",
+   "chars": "緑祝礼窓昔濃肩怒泳祖"
+  },
+  {
+   "id": "n3-44",
+   "line": "n3",
+   "title": "荷、泊、杯",
+   "chars": "荷泊杯黄甘浅掃雲疲"
+  },
+  {
+   "id": "n3-45",
+   "line": "n3",
+   "title": "捨、皆、鳴",
+   "chars": "捨皆鳴乳踊冊眠械珍卵"
+  },
+  {
+   "id": "n3-46",
+   "line": "n3",
+   "title": "狭、干、頂",
+   "chars": "狭干頂虫刷湯箱暖泣匹"
+  },
+  {
+   "id": "n3-47",
+   "line": "n3",
+   "title": "晩、忙、拾",
+   "chars": "晩忙拾粉咲靴恥偶灯辛"
+  },
+  {
+   "id": "n3-48",
+   "line": "n3",
+   "title": "磨、筒、机",
+   "chars": "磨筒机濯猫菓帽符皿坊"
+  },
+  {
+   "id": "n2-01",
+   "line": "n2",
+   "title": "協、総、領",
+   "chars": "協総領委求論価勢争再"
+  },
+  {
+   "id": "n2-02",
+   "line": "n2",
+   "title": "疑、補、優",
+   "chars": "疑補優神展導害副独訪"
+  },
+  {
+   "id": "n2-03",
+   "line": "n2",
+   "title": "述、率、農",
+   "chars": "述率農念象形賞造被差"
+  },
+  {
+   "id": "n2-04",
+   "line": "n2",
+   "title": "福、望、型",
+   "chars": "福望型況針専谷候程満"
+  },
+  {
+   "id": "n2-05",
+   "line": "n2",
+   "title": "丸、他、旧",
+   "chars": "丸他旧岸否批戸存破編"
+  },
+  {
+   "id": "n2-06",
+   "line": "n2",
+   "title": "捜、超、捕",
+   "chars": "捜超捕採競拡根販異愛"
+  },
+  {
+   "id": "n2-07",
+   "line": "n2",
+   "title": "幅、般、未",
+   "chars": "幅般未講装亡航婦児余"
+  },
+  {
+   "id": "n2-08",
+   "line": "n2",
+   "title": "禁、逆、占",
+   "chars": "禁逆占背船均圧署抜罪"
+  },
+  {
+   "id": "n2-09",
+   "line": "n2",
+   "title": "波、豊、善",
+   "chars": "波豊善厚囲略承浮絶等"
+  },
+  {
+   "id": "n2-10",
+   "line": "n2",
+   "title": "角、損、志",
+   "chars": "角損志昇血季著欠坂底"
+  },
+  {
+   "id": "n2-11",
+   "line": "n2",
+   "title": "賛、抱、恐",
+   "chars": "賛抱恐希依互栄恵列節"
+  },
+  {
+   "id": "n2-12",
+   "line": "n2",
+   "title": "傾、巻、君",
+   "chars": "傾巻君臓照群悲詰刺仮"
+  },
+  {
+   "id": "n2-13",
+   "line": "n2",
+   "title": "盗、皮、荒",
+   "chars": "盗皮荒柱童封砂較兆床"
+  },
+  {
+   "id": "n2-14",
+   "line": "n2",
+   "title": "毛、柔、衣",
+   "chars": "毛柔衣零幼臣掘軟腹紅"
+  },
+  {
+   "id": "n2-15",
+   "line": "n2",
+   "title": "腰、怖、湖",
+   "chars": "腰怖湖喫孫鋭枝軒毒乾"
+  },
+  {
+   "id": "n2-16",
+   "line": "n2",
+   "title": "糸、綿、肌",
+   "chars": "糸綿肌隅胃畳枯燥曇伺"
+  },
+  {
+   "id": "n1-01",
+   "line": "n1",
+   "title": "統、派、策",
+   "chars": "統派策提挙企藤証援施"
+  },
+  {
+   "id": "n1-02",
+   "line": "n1",
+   "title": "井、護、態",
+   "chars": "井護態鮮視幹衛審義姿"
+  },
+  {
+   "id": "n1-03",
+   "line": "n1",
+   "title": "岡、影、松",
+   "chars": "岡影松撃佐核票渉響阪"
+  },
+  {
+   "id": "n1-04",
+   "line": "n1",
+   "title": "請、士、討",
+   "chars": "請士討攻催及離激摘系郎"
+  },
+  {
+   "id": "n1-05",
+   "line": "n1",
+   "title": "従、隊、振",
+   "chars": "従隊振弁就献厳維素抗"
+  },
+  {
+   "id": "n1-06",
+   "line": "n1",
+   "title": "模、益、緊",
+   "chars": "模益緊宣廃僚盛臨踏壊"
+  },
+  {
+   "id": "n1-07",
+   "line": "n1",
+   "title": "興、源、儀",
+   "chars": "興源儀創障継筋狙避迫"
+  },
+  {
+   "id": "n1-08",
+   "line": "n1",
+   "title": "惑、崩、脱",
+   "chars": "惑崩脱患締執房撤削密"
+  },
+  {
+   "id": "n1-09",
+   "line": "n1",
+   "title": "措、載、我",
+   "chars": "措載我為抑染傷択徴弾"
+  },
+  {
+   "id": "n1-10",
+   "line": "n1",
+   "title": "償、功、拠",
+   "chars": "償功拠拒刑繰描盤項喪"
+  },
+  {
+   "id": "n1-11",
+   "line": "n1",
+   "title": "伴、養、懸",
+   "chars": "伴養懸街契掲躍棄縮属"
+  },
+  {
+   "id": "n1-12",
+   "line": "n1",
+   "title": "慮、沖、緩",
+   "chars": "慮沖緩需射購揮充貢却端"
+  },
+  {
+   "id": "n1-13",
+   "line": "n1",
+   "title": "獲、徹、貴",
+   "chars": "獲徹貴災譲納挑誘紛至"
+  },
+  {
+   "id": "n1-14",
+   "line": "n1",
+   "title": "促、慎、控",
+   "chars": "促慎控握銭渋携診撮誕"
+  },
+  {
+   "id": "n1-15",
+   "line": "n1",
+   "title": "侵、謝、透",
+   "chars": "侵謝透排裕訳典扱顧戒"
+  },
+  {
+   "id": "n1-16",
+   "line": "n1",
+   "title": "歓、勧、騒",
+   "chars": "歓勧騒縄免既隣華範隠"
+  },
+  {
+   "id": "n1-17",
+   "line": "n1",
+   "title": "里、釈、己",
+   "chars": "里釈己妥威滞症倉肝沿"
+  },
+  {
+   "id": "n1-18",
+   "line": "n1",
+   "title": "妙、索、襲",
+   "chars": "妙索襲俳柄驚剤趣貫序"
+  },
+  {
+   "id": "n1-19",
+   "line": "n1",
+   "title": "旨、即、偽",
+   "chars": "旨即偽詳抵距飾嫌斉敷"
+  },
+  {
+   "id": "n1-20",
+   "line": "n1",
+   "title": "礎、潮、僕",
+   "chars": "礎潮僕桜滑頑励縦蓄巡誇"
+  },
+  {
+   "id": "n1-21",
+   "line": "n1",
+   "title": "唆、賄、絞",
+   "chars": "唆賄絞縁耐塾漏芳剣幌"
+  },
+  {
+   "id": "n1-22",
+   "line": "n1",
+   "title": "丁、揚、冒",
+   "chars": "丁揚冒憶概黙偏雰卓簿"
+  },
+  {
+   "id": "n1-23",
+   "line": "n1",
+   "title": "輩、穴、慢",
+   "chars": "輩穴慢丈寛覆浄暇鑑飼"
+  },
+  {
+   "id": "n1-24",
+   "line": "n1",
+   "title": "陰、随、尋",
+   "chars": "陰随尋丘棟玄悟舗熟恩"
+  },
+  {
+   "id": "n1-25",
+   "line": "n1",
+   "title": "往、遂、緯",
+   "chars": "往遂緯培淡抽奨霊帳悔"
+  },
+  {
+   "id": "n1-26",
+   "line": "n1",
+   "title": "惨、据、肥",
+   "chars": "惨据肥盾妨荘懐駄添鏡"
+  },
+  {
+   "id": "n1-27",
+   "line": "n1",
+   "title": "覧、眼、瓶",
+   "chars": "覧眼瓶穏顕巧矛缶葛架稚"
+  },
+  {
+   "id": "n1-28",
+   "line": "n1",
+   "title": "煮、把、疎",
+   "chars": "煮把疎菌巣班棚潔廊伏"
+  },
+  {
+   "id": "n1-29",
+   "line": "n1",
+   "title": "漠、邪、墨",
+   "chars": "漠邪墨履惜穫乏搬吐陶"
+  },
+  {
+   "id": "n1-30",
+   "line": "n1",
+   "title": "鐘、粗、訂",
+   "chars": "鐘粗訂傘寧循怠如寮凝"
+  },
+  {
+   "id": "n1-31",
+   "line": "n1",
+   "title": "苗、獣、澄",
+   "chars": "苗獣澄眺憩睡霧弊粋炊"
+  },
+  {
+   "id": "n1-32",
+   "line": "n1",
+   "title": "飽、冗、鼓",
+   "chars": "飽冗鼓猶鍋紺慌舌蓮汁"
+  },
+  {
+   "id": "n1-33",
+   "line": "n1",
+   "title": "閲、遮、泡",
+   "chars": "閲遮泡濁迅誰錠渇堪袖"
+  },
+  {
+   "id": "n1-34",
+   "line": "n1",
+   "title": "甚、唇、炒",
+   "chars": "甚唇炒頃鍵呂渓褒煩凧"
+  },
+  {
+   "id": "n1-35",
+   "line": "n1",
+   "title": "厄、暢、箸",
+   "chars": "厄暢箸匂衷椅叱挨濡餌肢"
+  },
+  {
+   "id": "n1-36",
+   "line": "n1",
+   "title": "叩、膝、噛",
+   "chars": "叩膝噛溢拭厨貼倣諦宛"
+  },
+  {
+   "id": "n1-37",
+   "line": "n1",
+   "title": "些、恰、柵",
+   "chars": "些恰柵拶昧疹捗紐梱戚"
+  },
+  {
+   "id": "n1-38",
+   "line": "n1",
+   "title": "揉、碗、噌",
+   "chars": "揉碗噌賑箋擢曖濾璧籠"
+  }
+ ]
+}

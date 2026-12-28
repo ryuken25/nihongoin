@@ -60,7 +60,7 @@ export function LessonReader({ lesson }: { lesson: LessonLevel }) {
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
-      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.altKey || event.ctrlKey || event.metaKey || document.querySelector("dialog[open]")) return;
       if (event.key === "ArrowLeft" && cardIndex > 0) {
         event.preventDefault();
         goTo(cardIndex - 1);

@@ -9,6 +9,8 @@ import { PracticeAudio } from "@/components/PracticeAudio";
 import { SpeakerPortrait } from "@/components/SpeakerPortrait";
 import { canAutoplay, useVoice } from "@/components/useVoice";
 import { SpeakerMark, VoiceBars, VoiceButton } from "@/components/VoiceBars";
+import { WritingPad } from "@/components/WritingPad";
+import { useDemoRest } from "@/components/WritingSheet";
 import { PEMERAN } from "@/config/pemeran";
 import type { StoryLine } from "@/content/story-schema";
 import {
@@ -27,6 +29,7 @@ import type {
   TapSentenceActivity,
   WordPairActivity,
 } from "@/lib/light-activities";
+import type { WritingCharacter } from "@/lib/goresan";
 import type { ListenOrderActivity } from "@/lib/random-activities";
 import { stripFurigana } from "@/lib/furigana";
 import { cn } from "@/lib/cn";
@@ -717,6 +720,16 @@ export function OrderingBoard({ activity, furigana, onComplete }: { activity: Or
           <Furigana text={items.get(drag.id)?.text ?? ""} enabled={furigana} />
         </span>
       ) : null}
+    </div>
+  );
+}
+
+/** Selingan menulis satu huruf. Datanya sudah dimuat sebelum selingan ini dibuka. */
+export function WritingBoard({ character, started, onStart, onComplete }: { character: WritingCharacter; started: boolean; onStart: () => void; onComplete: () => void }) {
+  const rest = useDemoRest(onStart);
+  return (
+    <div className="selingan-tulis-kotak">
+      <WritingPad key={started ? "trace" : "demo"} character={character} mode={started ? "trace" : "demo"} onComplete={started ? onComplete : rest} />
     </div>
   );
 }

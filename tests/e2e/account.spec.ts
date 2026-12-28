@@ -48,7 +48,8 @@ test("tautan dari email langsung masuk dan tab lama ikut masuk", async ({ page, 
   const opened = await context.newPage();
   await opened.goto(link!);
   await expect(opened).toHaveURL(/\/latihan$/);
-  await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+  // Tab lama bisa saja sudah pindah sendiri lebih dulu, jadi pemicu ini boleh gagal. Alamatnya tetap dicek di bawah.
+  await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange"))).catch(() => undefined);
   await expect(page).toHaveURL(/\/latihan$/);
   await opened.goto("about:blank");
   await opened.goto(link!);

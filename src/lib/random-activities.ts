@@ -3,7 +3,7 @@ import type { ActivityFile } from "@/content/activity-schema";
 import type { Question } from "@/content/schema";
 import { stripFurigana } from "@/lib/furigana";
 import { shuffleWithSeed } from "@/lib/seeded-random";
-import type { ReadyAudioSegment, SentenceToken, WordPairActivity } from "@/lib/light-activities";
+import { buildWritingInterlude, type ReadyAudioSegment, type SentenceToken, type WordPairActivity, type WritingActivity } from "@/lib/light-activities";
 
 export interface ListenOrderActivity {
   kind: "listen_order";
@@ -15,7 +15,7 @@ export interface ListenOrderActivity {
   correctOrder: number[];
 }
 
-export type RandomInterludeActivity = WordPairActivity | ListenOrderActivity;
+export type RandomInterludeActivity = WordPairActivity | ListenOrderActivity | WritingActivity;
 
 export interface RandomInterlude {
   afterIndex: number;
@@ -109,12 +109,32 @@ function buildListenOrder(
   };
 }
 
+/** Menulis datang paling akhir, sebelum soal penutup. Sesi pendek tidak kebagian supaya tidak kepenuhan. */
+function buildRandomWriting(
+  exam: ExamId,
+  questions: readonly Question[],
+  sessionQuestionIds: readonly string[],
+  seed: string,
+  previousIndex: number,
+): RandomInterlude | null {
+  const afterIndex = sessionQuestionIds.length - 2;
+  if (afterIndex - previousIndex < 2) return null;
+  const byId = new Map(questions.map((question) => [question.id, question]));
+  const sessionQuestions = sessionQuestionIds.map((id) => byId.get(id));
+  // Tanpa isi semua soal, tidak bisa dipastikan hurufnya tidak membocorkan jawaban.
+  if (sessionQuestions.some((question) => !question)) return null;
+  const activity = buildWritingInterlude({ exam, questions: sessionQuestions as Question[], afterIndex, seed });
+  return activity ? { afterIndex, activity } : null;
+}
+
 export function buildRandomInterludes(input: BuildRandomInterludesInput): RandomInterlude[] {
   const { exam, bank, questions, sessionQuestionIds, seed } = input;
-  if (!bank) return [];
   const positions = interludePositions(sessionQuestionIds.length);
   if (!positions) return [];
   const interludes: RandomInterlude[] = [];
+  const writing = buildRandomWriting(exam, questions, sessionQuestionIds, seed, positions.second);
+  if (writing) interludes.push(writing);
+  if (!bank) return interludes;
   const match = buildMatchWords(exam, bank, seed);
   if (match) {
     interludes.push({ afterIndex: positions.first, activity: match });

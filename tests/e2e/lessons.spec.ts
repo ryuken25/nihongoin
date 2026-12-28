@@ -9,6 +9,8 @@ import {
   activateWithKeyboard,
   expectNoHorizontalOverflow,
   seedCompletedGuest,
+  interludeHeading,
+  skippedInterludeHeading,
 } from "./helpers";
 
 const lesson = loadLessonLevel("n5", "baru-sampai", "belanja-konbini")!;
@@ -17,7 +19,6 @@ const questionMap = new Map(questions.map((question) => [question.id, question])
 const allCards = listLessonChapters("n5").flatMap((chapter) =>
   chapter.levels.flatMap((level) => loadLessonLevel("n5", chapter.id, level.id)?.cards ?? []),
 );
-const interludeTitle = /^(Pasangkan kata dengan artinya|Cocokkan kata|Dengar lalu susun|Urutkan kartunya|Balas chat)$/;
 const retryIntroTitle = /^Yuk, coba lagi \d+ soal$/;
 const levelPath = "/belajar/n5/baru-sampai/belanja-konbini";
 
@@ -153,7 +154,7 @@ async function completeChat(page: Page, keyboard: boolean) {
 }
 
 async function completeInterlude(page: Page, keyboard: boolean) {
-  if (await page.getByRole("heading", { name: /^(Cocokkan kata|Dengar lalu susun)$/ }).count()) {
+  if (await page.getByRole("heading", { name: skippedInterludeHeading }).count()) {
     await press(page, page.getByRole("button", { name: "Lewati", exact: true }), keyboard);
     await expect(page.locator("[data-question-id]")).toBeVisible();
     return;
@@ -172,7 +173,7 @@ async function continueAfterAnswer(page: Page, keyboard: boolean) {
   else await next.click();
   const ready = page.locator("[data-question-id]")
     .or(page.locator("[data-session-result]"))
-    .or(page.getByRole("heading", { name: interludeTitle }))
+    .or(page.getByRole("heading", { name: interludeHeading }))
     .or(page.getByRole("heading", { name: retryIntroTitle }));
   await expect(ready.first()).toBeVisible();
   if (await page.getByRole("heading", { name: retryIntroTitle }).count()) {
@@ -180,7 +181,7 @@ async function continueAfterAnswer(page: Page, keyboard: boolean) {
     await expect(page.locator("[data-question-id]")).toBeVisible();
     return;
   }
-  if (await page.getByRole("heading", { name: interludeTitle }).count()) {
+  if (await page.getByRole("heading", { name: interludeHeading }).count()) {
     await completeInterlude(page, keyboard);
     await expect(page.locator("[data-question-id]")).toBeVisible();
   }
