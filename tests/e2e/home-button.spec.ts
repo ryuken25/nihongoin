@@ -8,7 +8,7 @@ for (const width of [360, 1280]) {
     await seedCompletedGuest(page);
     const home = page.getByRole("link", { name: "Kembali ke beranda" });
     for (const path of [
-      "/latihan", "/ujian", "/ujian/simulasi", "/aku", "/tentang", "/privasi", "/masuk", "/halaman-yang-tidak-ada",
+      "/latihan", "/ujian", "/ujian/simulasi", "/aku", "/tentang", "/privasi", "/halaman-yang-tidak-ada",
       "/belajar/n5/baru-sampai/belanja-konbini", "/belajar/n5/baru-sampai/belanja-konbini/materi",
     ]) {
       await page.goto(path);

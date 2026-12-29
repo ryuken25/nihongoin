@@ -27,6 +27,8 @@ interface AccountContextValue {
   /** Status akun gagal dimuat, biasanya karena internet putus. */
   unreachable: boolean;
   syncStatus: SyncStatus;
+  /** Baru saja keluar atau menghapus akun di tab ini, supaya layar masuk bisa bilang. */
+  farewell: "logout" | "deleted" | null;
   refresh: () => Promise<void>;
   sync: (options?: { snapshot?: boolean }) => Promise<void>;
   logout: (allDevices?: boolean) => Promise<void>;
@@ -62,6 +64,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
   const [unreachable, setUnreachable] = useState(false);
   const [syncStatus, setSyncStatus] = useState<SyncStatus>("idle");
+  const [farewell, setFarewell] = useState<AccountContextValue["farewell"]>(null);
   const stateRef = useRef(state);
   const userRef = useRef<PublicUserRecord | null>(null);
   const epochRef = useRef(0);
@@ -89,6 +92,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     }
     userRef.current = next;
     setUser(next);
+    if (next) setFarewell(null);
   }, []);
 
   const refresh = useCallback(async () => {
@@ -219,11 +223,12 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("online", online);
   }, [refresh, sync]);
 
-  const clearLocalAccount = useCallback(() => {
+  const clearLocalAccount = useCallback((reason: "logout" | "deleted") => {
     epochRef.current += 1;
     initialAccountRef.current = null;
     userRef.current = null;
     setUser(null);
+    setFarewell(reason);
     setSyncStatus("idle");
     applyGuest(clearAccountProgress);
     channelRef.current?.postMessage(null);
@@ -262,10 +267,12 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       body: "{}",
     });
     if (!response.ok) throw new Error("Keluar belum berhasil");
-    clearLocalAccount();
+    clearLocalAccount("logout");
   }, [clearLocalAccount, sync]);
 
-  return <AccountContext.Provider value={{ user, capabilities, loading, unreachable, syncStatus, refresh, sync, logout, accountDeleted: clearLocalAccount }}>
+  const accountDeleted = useCallback(() => clearLocalAccount("deleted"), [clearLocalAccount]);
+
+  return <AccountContext.Provider value={{ user, capabilities, loading, unreachable, syncStatus, farewell, refresh, sync, logout, accountDeleted }}>
     {children}
   </AccountContext.Provider>;
 }

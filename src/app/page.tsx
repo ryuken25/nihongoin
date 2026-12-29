@@ -1,5 +1,6 @@
+import { LoginGate } from "@/components/LoginGate";
 import { RootGuest } from "@/components/RootGuest";
 
 export default function HomePage() {
-  return <RootGuest />;
+  return <LoginGate><RootGuest /></LoginGate>;
 }

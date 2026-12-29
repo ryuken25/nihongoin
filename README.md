@@ -10,6 +10,7 @@ Nihongoin tidak terafiliasi dengan Japan Foundation atau JEES.
 - Latihan N5 dengan pilihan bagian, jenis soal, dan jumlah soal. Soal yang memakai stimulus yang sama tetap dipilih sebagai satu kelompok.
 - Furigana dengan elemen `ruby`, pembahasan jawaban, sesi yang dapat dilanjutkan, serta navigasi keyboard.
 - Progres tamu di IndexedDB, aktivitas harian, simpanan soal, dan jadwal ulangan dengan interval 1, 3, 7, 14, dan 30 hari menurut tanggal lokal perangkat.
+- Isi app terbuka setelah masuk. Tanpa konfigurasi login, misalnya di laptop pengembang, app tetap terbuka.
 - Login dengan Google, tautan email, atau kode email jika database dan konfigurasi terkait tersedia. Sesi login, logout, logout dari semua perangkat, ekspor data JSON, dan hapus akun sudah memiliki implementasi server.
 - Sinkronisasi progres akun ke Postgres, termasuk penggabungan progres tamu dan penghapusan simpanan soal antarperangkat.
 - Simulasi mini 12 soal untuk N5 atau JFT-Basic jika kontennya tersedia. Sesi, jawaban, batas waktu, dan jumlah putar audio dikelola server. Riwayat tamu disimpan di perangkat, sedangkan riwayat akun dibaca dari database.

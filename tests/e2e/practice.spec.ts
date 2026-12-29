@@ -12,7 +12,7 @@ import {
   finishFirstPractice,
   seedCompletedGuest,
   startBasicOnboarding,
-  waitForProgressSaved, pickStop } from "./helpers";
+  waitForProgressSaved, pickStop, withoutLogin } from "./helpers";
 
 const practiceContent = loadPracticeContent("n5");
 
@@ -60,6 +60,7 @@ test("tamu menyelesaikan sambutan sampai latihan pertama", async ({ page }) => {
 test("tamu menutup lalu melanjutkan onboarding dan sesi latihan", async ({ context }) => {
   test.setTimeout(60000);
   let page = await context.newPage();
+  await withoutLogin(page);
   await page.goto("/");
   await page.getByRole("button", { name: "Mulai belajar" }).click();
   await page.getByRole("button", { name: "JLPT N5" }).click();
@@ -89,6 +90,7 @@ test("tamu menutup lalu melanjutkan onboarding dan sesi latihan", async ({ conte
 });
 
 test("tamu bisa langsung melihat isi app dan membuka tab lain", async ({ page }) => {
+  await withoutLogin(page);
   await page.goto("/");
   await page.getByRole("button", { name: "Mulai belajar" }).click();
   await page.getByRole("button", { name: "JLPT N5" }).click();
@@ -118,6 +120,7 @@ test("latihan pertama bisa ditinggalkan lalu dilanjutkan dari Belajar", async ({
 });
 
 test("cek level bisa ditinggalkan tanpa mengunci tab lain", async ({ page }) => {
+  await withoutLogin(page);
   await page.goto("/");
   await page.getByRole("button", { name: "Mulai belajar" }).click();
   await page.getByRole("button", { name: "JLPT N5" }).click();
@@ -200,6 +203,7 @@ test("bagian audio hanya tampil dengan berkas dan tanpa transkrip sebelum dicek"
 });
 
 test("status simpan menunggu adanya progres", async ({ page }) => {
+  await withoutLogin(page);
   await page.goto("/");
   await expect(page.getByText("Progres tersimpan", { exact: true })).toHaveCount(0);
   await page.getByRole("button", { name: "Mulai belajar" }).click();

@@ -30,7 +30,7 @@ export default function AboutPage() {
         <p>App ini tidak terafiliasi dengan Japan Foundation atau JEES.</p>
       </InfoSection>
       <InfoSection title="Progresmu">
-        <p>Kamu bisa belajar sebagai tamu tanpa login. Progres tamu disimpan di perangkat. Kalau login tersedia, progres bisa disimpan ke akun lewat Google atau tautan email.</p>
+        <p>Kamu perlu masuk dulu sebelum belajar, lewat Google atau tautan email. Progresmu disimpan di akun, jadi bisa dilanjutkan di HP atau laptop lain. Setelah pernah masuk, app tetap bisa dibuka tanpa internet.</p>
       </InfoSection>
       <InfoSection title="Suara">
         <p>Suara di soal mendengar dibuat dengan VOICEVOX Nemo. Suara Raka dibuat dengan ElevenLabs.</p>

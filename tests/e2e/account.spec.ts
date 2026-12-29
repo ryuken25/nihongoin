@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 
-import { e2eBaseURL, finishFirstPractice, startBasicOnboarding, waitForProgressSaved } from "./helpers";
+import { e2eBaseURL, finishFirstPractice, startBasicOnboarding, waitForProgressSaved, withLogin } from "./helpers";
 
 const email = `playwright-${Date.now()}@example.test`;
 const logFile = path.join(process.cwd(), "test-results", "development-email.log");
@@ -18,6 +18,7 @@ async function latestCode(): Promise<string | null> {
 }
 
 async function loginWithDevelopmentCode(page: Page) {
+  await withLogin(page);
   await page.goto("/masuk?next=/aku");
   await page.getByLabel("Alamat email").fill(email);
   await page.getByRole("button", { name: "Kirim tautan masuk" }).click();
@@ -70,7 +71,7 @@ test("login kode development, gabung progres, keluar, dan hapus akun", async ({ 
 
   await page.getByRole("button", { name: "Keluar", exact: true }).click();
   await expect(page.getByText(/Kamu sudah keluar/)).toBeVisible();
-  await expect(page.getByRole("button", { name: "Simpan progres ke akun" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Kirim tautan masuk" })).toBeVisible();
 
   await loginWithDevelopmentCode(page);
   expect((await page.request.post("/api/mock/session", {

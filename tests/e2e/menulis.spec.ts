@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { expect, test, type Page } from "@playwright/test";
 
-import { expectNoHorizontalOverflow, pickStop, seedCompletedGuest, waitForProgressSaved } from "./helpers";
+import { expectNoHorizontalOverflow, pickStop, seedCompletedGuest, waitForProgressSaved, withoutLogin } from "./helpers";
 
 const unitFile = (id: string) => JSON.parse(readFileSync(path.join(process.cwd(), "public", "goresan", `${id}.json`), "utf8")) as { characters: Array<{ char: string; strokes: string[] }> };
 
@@ -98,6 +98,7 @@ test("huruf bisa ditulis dengan mengikuti goresannya", async ({ page }) => {
 
 test("pemula mulai dari hiragana lewat pertanyaan awal", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
+  await withoutLogin(page);
   await page.goto("/");
   await page.getByRole("button", { name: "Mulai belajar" }).click();
   await page.getByRole("button", { name: /^Hiragana dan katakana/ }).click();

@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
+import { useAccount } from "@/components/AccountProvider";
 import { useGuest } from "@/components/GuestProvider";
 import { Onboarding } from "@/components/Onboarding";
 import { WelcomeActions } from "@/components/WelcomeActions";
@@ -10,7 +11,8 @@ import { WelcomeScreen } from "@/components/WelcomeScreen";
 
 export function RootGuest() {
   const router = useRouter();
-  const { state, loading, storageError } = useGuest();
+  const { state, loading, storageError, updateGuest } = useGuest();
+  const { user } = useAccount();
   const complete = state.onboarding.step === "complete";
 
   useEffect(() => {
@@ -19,7 +21,13 @@ export function RootGuest() {
     }
   }, [complete, loading, router]);
 
-  const waiting = loading || complete;
+  // Yang sudah masuk tidak perlu layar sambutan lagi.
+  const skipWelcome = !loading && user !== null && state.onboarding.step === "welcome";
+  useEffect(() => {
+    if (skipWelcome) updateGuest((current) => ({ ...current, onboarding: { ...current.onboarding, step: "exam" } }));
+  }, [skipWelcome, updateGuest]);
+
+  const waiting = loading || complete || skipWelcome;
   return (
     <>
       {storageError ? <p role="alert" className="border-b border-wrong px-4 py-2 text-sm text-wrong">Progres belum bisa disimpan di perangkat ini. Coba lagi.</p> : null}

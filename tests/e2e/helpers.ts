@@ -9,7 +9,18 @@ export const interludeHeading = /^(Pasangkan kata dengan artinya|Cocokkan kata|D
 /** Selingan yang di tes cukup dilewati. */
 export const skippedInterludeHeading = /^(Cocokkan kata|Dengar lalu susun|Tulis .)$/u;
 
+/** Pura-pura server tanpa cara masuk, supaya tes yang tidak menguji akun langsung sampai ke isi app. */
+export async function withoutLogin(page: Page) {
+  await page.context().route("**/api/auth/session", (route) => route.fulfill({ json: { user: null, capabilities: { email: false, google: false } } }));
+}
+
+/** Kembalikan status akun yang asli sebelum masuk. */
+export async function withLogin(page: Page) {
+  await page.context().unroute("**/api/auth/session");
+}
+
 export async function startBasicOnboarding(page: Page) {
+  await withoutLogin(page);
   await page.goto("/");
   await page.getByRole("button", { name: "Mulai belajar" }).click();
   await page.getByRole("button", { name: "JLPT N5" }).click();
@@ -93,6 +104,7 @@ export function completedGuestState(overrides: Partial<GuestState> = {}): GuestS
 }
 
 export async function seedGuestState(page: Page, state: GuestState) {
+  await withoutLogin(page);
   await page.goto("/dev/komponen");
   await page.evaluate(async (guestState) => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => {

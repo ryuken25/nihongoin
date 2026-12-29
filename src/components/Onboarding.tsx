@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 
+import { useAccount } from "@/components/AccountProvider";
 import { AnswerChoice } from "@/components/AnswerChoice";
 import { BackSign } from "@/components/BackSign";
 import { Button } from "@/components/Button";
@@ -29,6 +30,7 @@ const targets: DailyTarget[] = [5, 10, 15, 20];
 export function Onboarding() {
   const router = useRouter();
   const { state, updateGuest } = useGuest();
+  const { user } = useAccount();
   const [notice, setNotice] = useState<string | null>(null);
   useSessionKeys();
   const { onboarding } = state;
@@ -176,7 +178,7 @@ export function Onboarding() {
 
   return (
     <div data-line={onboarding.kanaFirst && step !== "exam" ? "kana" : undefined} className="mx-auto flex w-full max-w-3xl flex-col px-4 pb-10 pt-5 lg:min-h-dvh lg:max-w-5xl lg:justify-center lg:px-10 lg:py-10 pendek:pt-2">
-      <BackSign onClick={() => goBack(step === "exam" ? "welcome" : step === "target" ? "exam" : "target")}>Kembali</BackSign>
+      {step === "exam" && user ? null : <BackSign onClick={() => goBack(step === "exam" ? "welcome" : step === "target" ? "exam" : "target")}>Kembali</BackSign>}
       <div className="mb-6 mt-3 flex flex-col gap-6 md:mb-8 md:flex-row-reverse md:items-end md:justify-between pendek:mb-4 pendek:mt-1">
         <OnboardingTicket step={stepNumber} line={onboarding.unknownLevel ? "?" : onboarding.kanaFirst ? "あ" : EXAM_INFO[onboarding.exam].shortName} minutes={onboarding.targetMinutes} />
         <div className="min-w-0">

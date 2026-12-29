@@ -3,8 +3,7 @@ import { expect, test } from "@playwright/test";
 import {
   expectNoHorizontalOverflow,
   finishFirstPractice,
-  seedCompletedGuest,
-} from "./helpers";
+  seedCompletedGuest, withoutLogin } from "./helpers";
 
 for (const width of [360, 1280]) {
   test(`tidak ada geser samping di lebar ${width}`, async ({ page }) => {
@@ -42,6 +41,7 @@ for (const width of [360, 1280]) {
     test(`halaman tanpa geser samping ${width}px tema ${theme}`, async ({ page }) => {
       test.setTimeout(90000);
       await page.setViewportSize({ width, height: 900 });
+      await withoutLogin(page);
       await page.goto("/");
       await expect(page.getByRole("button", { name: "Mulai belajar" })).toBeVisible();
       await page.evaluate((selectedTheme) => {

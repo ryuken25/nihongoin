@@ -6,13 +6,13 @@ export const metadata = { title: "Privasi" };
 export default function PrivacyPage() {
   return <InfoPage title="Privasi">
     <InfoSection title="Yang disimpan di perangkatmu">
-      <p>Kalau kamu belajar tanpa login, semua progres disimpan di perangkat ini: jawaban, jadwal ulangan, pengaturan, soal yang disimpan, dan laporan soal. Halaman dan audio latihan yang sudah dibuka juga disimpan supaya bisa dipakai tanpa internet. Kamu bisa menghapus progres lewat <a className={infoLink} href="/aku">tab Aku</a>. Kalau data browser dihapus, progres tamu ikut hilang.</p>
+      <p>Jawaban, jadwal ulangan, pengaturan, soal yang disimpan, dan laporan soal juga disimpan di perangkat ini. Halaman dan audio latihan yang sudah dibuka ikut disimpan supaya bisa dipakai tanpa internet. Saat kamu keluar dari akun, progres di perangkat ini dihapus.</p>
     </InfoSection>
-    <InfoSection title="Kalau kamu login">
-      <p>Alamat email yang sudah diverifikasi, jawaban, latihan selesai, soal tersimpan, dan stempel disimpan di server supaya bisa dibuka dari perangkat lain. Saat pertama login, progres tamu berupa jawaban, latihan selesai, soal tersimpan, dan stempel digabungkan ke akun. Kalau login dengan Google, app hanya memakai alamat email, status verifikasinya, dan ID akun Google. Kode dan tautan masuk dari email tidak disimpan dalam bentuk aslinya.</p>
+    <InfoSection title="Yang disimpan di akunmu">
+      <p>Alamat email yang sudah diverifikasi, jawaban, latihan selesai, soal tersimpan, dan stempel disimpan di server supaya bisa dibuka dari perangkat lain. Kalau di perangkatmu sudah ada progres dari sebelum login diwajibkan, isinya digabungkan ke akun saat pertama masuk. Kalau login dengan Google, app hanya memakai alamat email, status verifikasinya, dan ID akun Google. Kode dan tautan masuk dari email tidak disimpan dalam bentuk aslinya.</p>
     </InfoSection>
     <InfoSection title="Simulasi">
-      <p>Jawaban, waktu, dan jumlah putar audio disimpan di server saat simulasi berjalan. Karena itu simulasi menyimpan dua tanda pengenal acak di browser, juga untuk tamu. Ringkasan riwayat simulasi tamu yang ditampilkan hanya ada di perangkat. Riwayat simulasi akun bisa dibuka dari perangkat lain.</p>
+      <p>Jawaban, waktu, dan jumlah putar audio disimpan di server saat simulasi berjalan. Karena itu simulasi menyimpan dua tanda pengenal acak di browser. Riwayat simulasi akun bisa dibuka dari perangkat lain.</p>
     </InfoSection>
     <InfoSection title="Laporan soal">
       <p>Laporan yang kamu kirim dipakai untuk memperbaiki soal. Untuk mencegah penyalahgunaan, app membatasi jumlah permintaan memakai kode samaran yang dibuat dari alamat IP atau email, bukan alamat aslinya.</p>

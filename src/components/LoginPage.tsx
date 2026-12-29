@@ -1,14 +1,17 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/Button";
 import { GoogleMark } from "@/components/GoogleMark";
-import { HomeButton } from "@/components/HomeButton";
+import { useGuest } from "@/components/GuestProvider";
 import { StationScene } from "@/components/StationScene";
+import { StationSign } from "@/components/StationSign";
 import { TrainLoading } from "@/components/TrainLoading";
 import { useAccount } from "@/components/AccountProvider";
+import { brand } from "@/config/brand";
 import type { PublicUserRecord } from "@/server/auth/accounts";
 
 const oauthMessages = {
@@ -16,7 +19,7 @@ const oauthMessages = {
   batal: "Login Google dibatalkan. Kamu bisa coba lagi atau pakai email.",
 } as const;
 
-const textLink = "inline-flex min-h-11 items-center self-start font-bold text-action underline underline-offset-4";
+const textLink = "inline-flex min-h-11 min-w-11 items-center font-bold text-action underline underline-offset-4";
 
 function readableError(cause: unknown, fallback: string): string {
   if (cause instanceof TypeError) return `${fallback}. Cek internetmu, lalu coba lagi.`;
@@ -25,7 +28,9 @@ function readableError(cause: unknown, fallback: string): string {
 }
 
 export function LoginPage({ next, oauthError }: { next: string; oauthError: keyof typeof oauthMessages | null }) {
-  const { user, capabilities, loading, unreachable, refresh } = useAccount();
+  const { user, capabilities, loading, unreachable, farewell, refresh } = useAccount();
+  const { state } = useGuest();
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [codeRequested, setCodeRequested] = useState(false);
@@ -122,20 +127,26 @@ export function LoginPage({ next, oauthError }: { next: string; oauthError: keyo
   const errorInForm = showForms && capabilities.email && error !== (oauthError ? oauthMessages[oauthError] : null);
   const errorNote = error ? <p role="alert" className="border-b-[6px] border-wrong bg-soft px-3 py-3 font-medium text-wrong">{error}</p> : null;
 
-  return <div className="mx-auto grid min-h-dvh w-full max-w-3xl grid-cols-[minmax(0,1fr)] content-start gap-7 px-4 pb-10 lg:max-w-none lg:grid-cols-2 lg:content-stretch lg:gap-0 lg:px-0 lg:pb-0">
-    <StationScene lulu={codeRequested ? "belajar" : "sambutan"} className="-mx-4 min-w-0 h-[30dvh] min-h-52 sm:mx-0 sm:mt-6 sm:rounded-lg lg:mt-0 lg:h-full lg:rounded-none">
-      <HomeButton className="absolute left-4 top-4" />
-    </StationScene>
-    <div className="mx-auto flex w-full min-w-0 max-w-md flex-col gap-6 lg:justify-center lg:py-10">
-    <header>
-      <h1 className="font-display text-3xl font-extrabold leading-tight">{signedIn ? "Kamu sudah masuk" : "Masuk dan simpan progres"}</h1>
-      <p className="mt-2 break-words text-ink/80">{signedIn ? `Progresmu disimpan ke akun${user.email ? ` ${user.email}` : ""}.` : "Tanpa password. Progres di perangkat ini ikut masuk ke akunmu."}</p>
-    </header>
+  const localProgress = !state.accountOwnerId && (state.practiceAttempts.length > 0 || Object.keys(state.stamps).length > 0);
+  const intro = signedIn ? `Progresmu disimpan ke akun${user.email ? ` ${user.email}` : ""}.`
+    : farewell === "deleted" ? "Akun dan semua datanya sudah dihapus."
+      : farewell === "logout" ? "Kamu sudah keluar. Progresmu tersimpan di akun."
+        : state.accountOwnerId ? "Kamu perlu masuk lagi. Progres di perangkat ini masih ada."
+          : `Masuk dulu untuk mulai belajar, tanpa password.${localProgress ? " Progres di perangkat ini ikut masuk ke akunmu." : ""}`;
+
+  return <div className="mx-auto grid min-h-dvh w-full max-w-3xl grid-cols-[minmax(0,1fr)] content-start gap-6 px-4 pb-6 lg:max-w-none lg:grid-cols-2 lg:content-stretch lg:gap-0 lg:px-0 lg:pb-0">
+    <StationScene lulu={codeRequested ? "belajar" : "sambutan"} className="-mx-4 min-w-0 h-[32dvh] min-h-56 sm:mx-0 sm:mt-6 sm:rounded-lg lg:mt-0 lg:h-full lg:rounded-none" />
+    <div className="relative z-10 mx-auto -mt-16 flex w-full min-w-0 max-w-md flex-col gap-5 lg:mt-0 lg:justify-center lg:py-10">
+    <StationSign>
+      <h1 className="font-display text-3xl font-extrabold leading-tight">{brand.name}</h1>
+      <p className="mt-1 text-sm font-medium">Latihan soal JLPT dan JFT-Basic, dibahas pakai bahasa Indonesia.</p>
+    </StationSign>
+    {waiting ? null : <p role={farewell ? "status" : undefined} className="break-words text-ink/80">{intro}</p>}
     {errorInForm ? null : errorNote}
     {waiting ? <TrainLoading label={openingLink ? "Sedang masuk" : "Memeriksa cara masuk"} className="min-h-72 justify-center" /> : null}
-    {signedIn ? <Link href="/aku" className={textLink}>Buka tab Aku</Link> : null}
+    {signedIn ? <Button size="lg" onClick={() => router.push("/")}>Lanjut belajar</Button> : null}
     {showForms && unreachable ? <div role="alert" className="flex flex-col items-start gap-3"><p>Cara masuk belum bisa dimuat. Cek internetmu, lalu coba lagi.</p><Button variant="secondary" onClick={() => void refresh()}>Coba lagi</Button></div> : null}
-    {showForms && !available && !unreachable ? <p>Login belum tersedia. Kamu tetap bisa belajar dan progres tamu tersimpan di perangkat ini.</p> : null}
+    {showForms && !available && !unreachable ? <p>Login belum tersedia di sini. Kamu tetap bisa belajar, dan progresnya tersimpan di perangkat ini.</p> : null}
     {showForms && capabilities.google && !codeRequested ? <a href={`/api/auth/google/start?next=${encodeURIComponent(next)}`} className="press-light inline-flex min-h-16 items-center justify-center gap-3 rounded-lg border-2 border-line bg-surface px-3 font-bold sm:text-lg hover:border-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"><GoogleMark />Lanjutkan dengan Google</a> : null}
     {showForms && capabilities.email ? <section aria-labelledby="login-email" className={codeRequested || !capabilities.google ? "" : "border-t-2 border-dashed border-line pt-6"}>
       <h2 id="login-email" className="font-display text-xl font-extrabold">{codeRequested ? "Cek emailmu" : "Masuk lewat email"}</h2>
@@ -152,7 +163,8 @@ export function LoginPage({ next, oauthError }: { next: string; oauthError: keyo
         <Button type="submit" size="lg" disabled={busy}>{busy ? "Memproses…" : codeRequested ? "Masuk" : "Kirim tautan masuk"}</Button>
       </form>
     </section> : null}
-    {!user ? <Link href="/" className={textLink}>Lanjut belajar tanpa akun</Link> : null}
+    {showForms && !available && !unreachable ? <Button variant="secondary" onClick={() => router.push("/")}>Mulai belajar</Button> : null}
+    <nav aria-label="Informasi" className="flex flex-wrap items-center gap-x-5 border-t-2 border-line pt-2 text-sm"><Link href="/tentang" className={textLink}>Tentang</Link><Link href="/privasi" className={textLink}>Privasi</Link></nav>
     </div>
   </div>;
 }

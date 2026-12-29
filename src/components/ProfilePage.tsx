@@ -202,7 +202,7 @@ export function ProfilePage() {
             </div>
           </> : <>
             <SaveStatus showSaved />
-            <p className="mt-2 text-ink/75">Tanpa akun pun kamu bisa belajar. Akun berguna kalau progresmu mau dibuka di perangkat lain.</p>
+            <p className="mt-2 text-ink/75">Kalau sudah masuk, progresmu bisa dibuka di perangkat lain.</p>
             {capabilities.email || capabilities.google ? <Button className="mt-3" onClick={() => router.push("/masuk")}>Simpan progres ke akun</Button> : unreachable ? <><p className="mt-3">Status akun belum bisa dimuat. Cek internetmu. Progres tetap tersimpan di perangkat ini.</p><Button variant="secondary" className="mt-3" onClick={() => void refresh()}>Coba lagi</Button></> : <p className="mt-3 font-medium">Login belum tersedia.</p>}
           </>}
           {accountMessage && !confirmAccountDelete ? <p role="status" className="mt-3 text-sm">{accountMessage}</p> : null}

@@ -2,11 +2,9 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 
 import { useGuest } from "@/components/GuestProvider";
-import { useAccount } from "@/components/AccountProvider";
-import { Button } from "@/components/Button";
 import { HomeButton, guardLinkClick } from "@/components/HomeButton";
 import { LinePicker, type LineStop } from "@/components/LinePicker";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -46,8 +44,6 @@ export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const { state, loading, storageError, updateGuest } = useGuest();
-  const { user, capabilities, loading: accountLoading } = useAccount();
-  const [accountPromptOpen, setAccountPromptOpen] = useState(false);
   const complete = isOnboardingComplete(state);
   const productionExamNotice = process.env.NODE_ENV === "production" && pathname.startsWith("/ujian");
 
@@ -61,16 +57,6 @@ export function AppShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (arrivedToWrite) updateGuest((current) => ({ ...current, onboarding: { ...current.onboarding, step: "complete" } }));
   }, [arrivedToWrite, updateGuest]);
-
-  const accountPromptEligible = !accountLoading && !user && !state.accountPromptSeen && state.completedSessions.length >= 3 && (capabilities.email || capabilities.google);
-  useEffect(() => {
-    if (!accountPromptEligible) return;
-    const timer = window.setTimeout(() => {
-      setAccountPromptOpen(true);
-      updateGuest((current) => current.accountPromptSeen ? current : { ...current, accountPromptSeen: true });
-    }, 0);
-    return () => window.clearTimeout(timer);
-  }, [accountPromptEligible, updateGuest]);
 
   if ((loading || !complete) && !productionExamNotice) {
     return <TrainLoading label="Memuat progres" />;
@@ -144,7 +130,6 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <div className={cn("mx-auto w-full min-w-0 max-w-3xl flex-1 px-4 py-6 pb-8 lg:max-w-[72rem] lg:px-10 lg:py-8", inWritingSession && "pt-3 pendek:max-lg:py-2")}>
           {storageError ? <p role="alert" className="mb-4 border-b border-wrong pb-2 text-sm text-wrong">Penyimpanan gagal. Progres terbaru mungkin belum tersimpan.</p> : null}
-          {accountPromptOpen && !user ? <aside aria-label="Simpan progres ke akun" className="mb-5 rounded-lg border-2 border-line bg-surface p-4"><h2 className="font-display text-lg font-bold">Simpan progres di akun?</h2><p className="mt-1 text-sm text-ink/70">Kamu sudah menyelesaikan 3 sesi. Akun membantu memindahkan progres ke perangkat lain.</p><div className="mt-3 flex flex-wrap gap-2"><Button onClick={() => router.push("/masuk")}>Simpan progres ke akun</Button><Button variant="ghost" onClick={() => setAccountPromptOpen(false)}>Nanti saja</Button></div></aside> : null}
           {children}
         </div>
         <SiteFooter />
