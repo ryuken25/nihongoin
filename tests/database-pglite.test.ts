@@ -1,5 +1,5 @@
 import { generateKeyPairSync, sign } from "node:crypto";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
 import type { DbClient } from "@/server/db/types";
 import { createTestDatabase } from "./helpers/pglite";
@@ -264,6 +264,35 @@ function inputFor(device: string, attempts: ProgressSyncInput["attempts"]): Prog
     savedQuestions: [`question-${device}`],
   };
 }
+
+describe("akun peninjau toko aplikasi", () => {
+  const email = "peninjau@example.test";
+  const verify = (code: string, target = email) => verifyEmailCode({ database, email: target, code, ip: null, secret: SECRET, now: NOW });
+
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("memakai kode tetap berkali-kali tanpa mengirim email", async () => {
+    vi.stubEnv("REVIEW_EMAIL", email);
+    vi.stubEnv("REVIEW_CODE", "482915");
+    const send = vi.fn();
+    for (let index = 0; index < 8; index += 1) {
+      await requestEmailCode({ database, email, ip: null, secret: SECRET, sender: { send }, now: NOW });
+    }
+    expect(send).not.toHaveBeenCalled();
+    const first = await verify("482915");
+    const second = await verify("482915");
+    expect(second.user.id).toBe(first.user.id);
+    expect(second.token).not.toBe(first.token);
+    await expectHttpCode(verify("000000"), "CODE_INVALID");
+    await expectHttpCode(verify("482915", "orang-lain@example.test"), "CODE_INVALID");
+  });
+
+  it("mati kalau pengaturannya kosong", async () => {
+    vi.stubEnv("REVIEW_EMAIL", "");
+    vi.stubEnv("REVIEW_CODE", "");
+    await expectHttpCode(verify("482915"), "CODE_INVALID");
+  });
+});
 
 describe("progres akun, isolasi, dan penghapusan", () => {
   it("menggabungkan dua kali dan dari dua perangkat lalu menghitung ulang jadwal", async () => {

@@ -6,7 +6,7 @@ import { isOnboardingComplete } from "@/lib/guest";
 import { usePathname } from "next/navigation";
 
 const appPaths = new Set(["/belajar", "/latihan", "/ujian", "/aku"]);
-const infoPaths = new Set(["/tentang", "/privasi"]);
+const infoPaths = new Set(["/tentang", "/privasi", "/hapus-akun"]);
 
 /** Halaman app menaruh footer di dalam kerangkanya, halaman info memakainya dari layout utama. */
 export function SiteFooter({ info = false }: { info?: boolean }) {

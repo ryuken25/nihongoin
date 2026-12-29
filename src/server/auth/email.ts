@@ -96,6 +96,16 @@ export function configuredEmailSender(): EmailSender {
 
 export const emailSchema = z.string().trim().toLowerCase().pipe(z.email().max(320));
 
+/**
+ * Akun contoh untuk peninjau Google Play. Mereka tidak bisa membuka kotak masuk kita,
+ * jadi satu alamat ini memakai kode tetap. Batas percobaan kodenya sama dengan akun lain.
+ */
+export function reviewAccount(): { email: string; code: string } | null {
+  const email = emailSchema.safeParse(process.env.REVIEW_EMAIL ?? "");
+  const code = process.env.REVIEW_CODE ?? "";
+  return email.success && /^\d{6}$/.test(code) ? { email: email.data, code } : null;
+}
+
 function codeHmac(secret: string, email: string, code: string): string {
   return createHmac("sha256", secret).update(`${email}:${code}`).digest("hex");
 }
@@ -119,6 +129,8 @@ export async function requestEmailCode(options: {
   const now = options.now ?? Date.now();
   const email = emailSchema.parse(options.email);
   await consumeIpRateLimit(options.database, "email-request-ip", options.ip, 20, EMAIL_REQUEST_WINDOW_MS, now);
+  // Kode akun peninjau tetap, jadi tidak ada email yang perlu dikirim.
+  if (reviewAccount()?.email === email) return;
   await consumeRateLimit(options.database, "email-request-address", email, EMAIL_REQUEST_LIMIT, EMAIL_REQUEST_WINDOW_MS, now);
   const code = randomInt(0, 1_000_000).toString().padStart(6, "0");
   const id = randomUUID();
@@ -200,6 +212,16 @@ export async function verifyEmailCode(options: {
     await consumeIpRateLimit(options.database, "email-verify-ip", options.ip, 30, EMAIL_REQUEST_WINDOW_MS, now);
     await consumeRateLimit(options.database, "email-verify-address", email, EMAIL_VERIFY_LIMIT, EMAIL_REQUEST_WINDOW_MS, now);
     await consumeRateLimit(options.database, "email-verify-address-daily", email, EMAIL_VERIFY_DAILY_LIMIT, DAY_MS, now);
+  }
+  const review = reviewAccount();
+  if (review && !options.viaLink && email === review.email) {
+    if (!sameHash(codeHmac(options.secret, email, review.code), codeHmac(options.secret, email, code))) {
+      throw new HttpError(400, "CODE_INVALID", "Kode tidak valid");
+    }
+    return options.database.transaction(async (transaction) => {
+      const user = await upsertEmailUser(transaction, email, now);
+      return { user, ...await createAuthSession(transaction, user.id, now, options.previousToken) };
+    });
   }
   const outcome = await options.database.transaction(async (transaction) => {
     const rows = await transaction.query<CodeRow>(

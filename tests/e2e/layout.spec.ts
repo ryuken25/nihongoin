@@ -1,3 +1,4 @@
+import { brand } from "@/config/brand";
 import { expect, test } from "@playwright/test";
 
 import {
@@ -73,7 +74,7 @@ for (const width of [360, 1280]) {
         await expect(page.getByRole("heading", { name: heading })).toBeVisible();
         await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
         await expect(page.locator("footer")).toBeVisible();
-        await expect(page.getByText("Ada masukan?", { exact: false })).toHaveCount(0);
+        await expect(page.getByText("Ada masukan?", { exact: false })).toHaveCount(1);
         await expectNoHorizontalOverflow(page);
       }
 
@@ -90,15 +91,14 @@ for (const width of [360, 1280]) {
   }
 }
 
-test("footer hanya ada di halaman utama, Tentang, dan Privasi tanpa kontak contoh", async ({ page }) => {
+test("footer hanya ada di halaman utama, Tentang, Privasi, dan Hapus akun dengan kontak asli", async ({ page }) => {
   await seedCompletedGuest(page);
-  for (const path of ["/tentang", "/privasi"]) {
+  for (const path of ["/tentang", "/privasi", "/hapus-akun"]) {
     await page.goto(path);
-    await expect(page.locator("footer")).toBeVisible();
+    await expect(page.locator("footer")).toContainText("Ada masukan?");
+    await expect(page.locator("body")).not.toContainText(".example");
+    await expect(page.locator(`a[href^="mailto:${brand.contactEmail}"]`).first()).toBeVisible();
   }
-  await expect(page.locator("body")).not.toContainText("Ada masukan?");
-  await expect(page.locator("body")).not.toContainText("halo@nihongoin.example");
-  await expect(page.locator("body")).not.toContainText("Pertanyaan privasi dapat dikirim");
 
   await page.goto("/belajar/n5/baru-sampai/belanja-konbini");
   await expect(page.getByRole("heading", { name: "Belanja di konbini" })).toBeVisible();
