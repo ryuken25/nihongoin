@@ -46,12 +46,12 @@ function EmptyRail({ widths }: { widths: string[] }) {
 /** Satu layar penuh selama soal dimuat. Judul halaman tetap ada, jadi isinya tidak melompat. */
 export function ExamContentScreen({ state, children }: { state: ExamContentValue; children: ReactNode }) {
   return (
-    <div className="flex min-w-0 flex-col gap-6">
-      <header>{children}</header>
+    <div className="flex min-h-dvh min-w-0 flex-col gap-6">
+      {children}
       {state.error ? (
         <div role="alert" className="flex flex-col items-start gap-3">
           <Lulu scene="offline" className="h-36 w-36" />
-          <h2 className="font-display text-2xl font-extrabold">Soalnya belum sampai</h2>
+          <h2 className="font-judul text-2xl">Soalnya belum sampai</h2>
           <p className="text-ink/75">{state.error}</p>
           <Button size="lg" onClick={state.retry}>Coba lagi</Button>
         </div>

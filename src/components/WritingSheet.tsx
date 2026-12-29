@@ -216,7 +216,7 @@ function WritingSheet({ word, chars, onClosed }: { word: string; chars: string[]
     >
       <div className="lembar-tulis-isi px-4 pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-2 sm:px-6">
         <div className="lembar-tulis-judul flex items-center justify-between gap-3">
-          <h2 id={titleId} ref={titleRef} tabIndex={-1} className="min-w-0 break-words font-display text-xl font-extrabold leading-tight focus:outline-none"><span className="sr-only">Cara nulis </span><span lang="ja">{word}</span></h2>
+          <h2 id={titleId} ref={titleRef} tabIndex={-1} className="min-w-0 break-words font-judul text-xl leading-tight focus:outline-none"><span className="sr-only">Cara nulis </span><span lang="ja">{word}</span></h2>
           <button type="button" onClick={() => dialogRef.current?.close()} className="-mr-2 min-h-11 shrink-0 px-2 font-bold text-action underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-action">Tutup</button>
         </div>
         <SheetBody chars={chars} onClose={() => dialogRef.current?.close()} />

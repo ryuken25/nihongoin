@@ -110,7 +110,8 @@ test("pemula mulai dari hiragana lewat pertanyaan awal", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveURL(/\/belajar$/);
   await expect(page.getByRole("button", { name: /^Pilih ujian/ })).toContainText("JLPT N5");
-  const writing = page.getByRole("region", { name: "Belajar menulis" });
+  await page.getByRole("button", { name: /^Menulis/ }).click();
+  const writing = page.getByRole("dialog");
   await expect(writing.getByRole("link")).toHaveCount(2);
   await writing.getByRole("link", { name: /Hiragana dan katakana/ }).click();
   await expect(page).toHaveURL(/\/menulis\/kana$/);

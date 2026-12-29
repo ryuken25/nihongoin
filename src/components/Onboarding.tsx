@@ -98,7 +98,7 @@ export function Onboarding() {
         <div data-line={suggested} className="mx-auto flex w-full max-w-md flex-col gap-6 px-4 py-10 lg:min-h-dvh lg:justify-center pendek:py-5">
           <StationSign previous={before ? EXAM_INFO[before].name : undefined} next={after ? EXAM_INFO[after].name : undefined}>
             <StationNumber line={EXAM_INFO[suggested].shortName} size="lg" />
-            <h1 className="mt-2 font-display text-3xl font-extrabold leading-tight">Saran mulai dari {EXAM_INFO[suggested].name}</h1>
+            <h1 className="mt-2 font-judul text-3xl leading-tight">Saran mulai dari {EXAM_INFO[suggested].name}</h1>
           </StationSign>
           <p className="text-ink/80">Ini saran belajar dari 12 soal, bukan penilaian resmi atau prediksi kelulusan.</p>
           <div className="flex flex-col gap-3">
@@ -136,7 +136,7 @@ export function Onboarding() {
           </button>
         </div>
         <SessionProgressTrack value={index} max={LEVEL_CHECK_QUESTIONS.length} currentIndex={index} label={`Cek level, soal ${index + 1} dari ${LEVEL_CHECK_QUESTIONS.length}`} ariaLabel="Progres cek level" />
-        <h1 lang="ja" className="mt-2 font-display text-2xl font-bold leading-relaxed pendek:mt-0 pendek:text-xl"><Furigana text={question.prompt} enabled={false} /></h1>
+        <h1 lang="ja" className="mt-2 font-judul text-2xl font-bold leading-relaxed pendek:mt-0 pendek:text-xl"><Furigana text={question.prompt} enabled={false} /></h1>
         <div data-answer-choices className="flex flex-col gap-3 pendek:grid pendek:grid-cols-2" role="group" aria-label="Pilihan cek level">
           {question.choices.map((choice, choiceIndex) => (
             <AnswerChoice key={choice} marker={String(choiceIndex + 1)} selected={selected === choiceIndex} onSelect={() => updateGuest((current) => {
@@ -183,7 +183,7 @@ export function Onboarding() {
         <OnboardingTicket step={stepNumber} line={onboarding.unknownLevel ? "?" : onboarding.kanaFirst ? "あ" : EXAM_INFO[onboarding.exam].shortName} minutes={onboarding.targetMinutes} />
         <div className="min-w-0">
           <p className="sr-only">Langkah {stepNumber} dari 3</p>
-          <h1 className="font-display text-3xl font-extrabold leading-tight lg:text-4xl">{step === "exam" ? "Mau belajar apa?" : step === "target" ? "Target harianmu?" : "Mulai dari mana?"}</h1>
+          <h1 className="font-judul text-3xl leading-tight lg:text-4xl">{step === "exam" ? "Mau belajar apa?" : step === "target" ? "Target harianmu?" : "Mulai dari mana?"}</h1>
           {step === "target" ? <p className="mt-2 text-ink/80">Bisa diubah lagi dari tab Aku.</p> : null}
         </div>
       </div>

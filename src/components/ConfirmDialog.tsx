@@ -48,7 +48,7 @@ export function ConfirmDialog({ id, title, children, actions, onCancel }: {
           }
         }}
       >
-        <h2 id={id} className="font-display text-2xl font-extrabold leading-tight">{title}</h2>
+        <h2 id={id} className="font-judul text-2xl leading-tight">{title}</h2>
         {children}
         <div className="mt-5 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">{actions}</div>
       </section>

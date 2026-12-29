@@ -10,6 +10,8 @@ import { useExamContent } from "@/components/ExamContentProvider";
 import { Furigana } from "@/components/Furigana";
 import { SpeakerPortrait } from "@/components/SpeakerPortrait";
 import { StampBook } from "@/components/StampBook";
+import { PlaceArt } from "@/components/TownArt";
+import { LEVEL_PLACES } from "@/config/places";
 import { StationNumber, StationSign } from "@/components/StationSign";
 import { StoryLineView } from "@/components/StoryLineView";
 import { useGuest } from "@/components/GuestProvider";
@@ -52,6 +54,7 @@ export function LessonOverview({ lesson, story, questionCount }: {
 
   const showStory = story && state.settings.story ? story : null;
   const furigana = state.settings.furigana;
+  const place = LEVEL_PLACES[lesson.id.split("/").at(-1) ?? ""] ?? "asrama";
   // Baru ada setelah materi pernah dibuka.
   const reachedCard = state.lessonProgress[lesson.id]?.cardIndex ?? -1;
 
@@ -60,12 +63,13 @@ export function LessonOverview({ lesson, story, questionCount }: {
       <BackSign href="/belajar">Kembali ke Belajar</BackSign>
       <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_19rem] lg:grid-rows-[auto_1fr] lg:gap-x-10 xl:grid-cols-[minmax(0,1fr)_22rem]">
         <header className="min-w-0">
+          <PlaceArt place={place} lit className="block h-40 w-full rounded-t-2xl !overflow-hidden sm:h-48" />
           <StationSign previous={siblings[position - 1]} next={siblings[position + 1]}>
             <div className="flex items-center gap-4 text-left">
               <StationNumber line="R" number={String(position + 1).padStart(2, "0")} size="lg" />
               <div className="min-w-0">
                 {showStory ? <p className="text-sm font-medium"><Furigana text={showStory.title} enabled={furigana} /></p> : null}
-                <h1 className="mt-1 break-words font-display text-3xl font-extrabold"><Furigana text={lesson.title} enabled={furigana} /></h1>
+                <h1 className="mt-1 break-words font-judul text-3xl"><Furigana text={lesson.title} enabled={furigana} /></h1>
               </div>
             </div>
           </StationSign>
@@ -95,8 +99,8 @@ export function LessonOverview({ lesson, story, questionCount }: {
               </ul>
             </div>
           ) : null}
-          <section aria-labelledby="isi-level">
-            <h2 id="isi-level" className="font-display text-xl font-extrabold">Isi level ini</h2>
+          <section aria-labelledby="isi-level" className="panel">
+            <h2 id="isi-level" className="font-judul text-xl">Isi level ini</h2>
             <ol className="relative mt-3">
               <span aria-hidden className="absolute bottom-6 left-[1.0625rem] top-6 w-2.5 bg-action" />
               {lesson.cards.map((card, index) => (

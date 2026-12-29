@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./dunia.css";
 
 /* HP yang dimiringkan, tingginya cuma sekitar 390 px. */
 @custom-variant pendek (@media (orientation: landscape) and (max-height: 31.25rem));
@@ -6,58 +7,40 @@
 
 :root,
 [data-theme="light"] {
-  --c-paper: #ffffff;
-  --c-surface: #ffffff;
-  --c-ink: #16202c;
-  --c-line: #cdd5da;
-  --c-soft: #eef2f3;
-  --c-action: #1f4fb0;
-  --c-action-contrast: #ffffff;
   --c-accent: #f26b3a;
-  --c-correct: #1f7a4d;
-  --c-wrong: #b92f27;
   --c-overlay: rgb(7 11 23 / 0.62);
   --c-hanamaru: #d14b43;
-  --sky: #bfe3f2;
-  --sky-low: #e6f4f3;
-  --hill: #8fbfae;
-  --town: #7fa3b5;
-  --town-window: #dff1f6;
-  --platform: #d9dcd8;
-  --platform-side: #aeb5b3;
-  --train: #f4f6f5;
-  --train-shade: #cfd6d7;
+  --train: #f8faf9;
+  --train-shade: #d3dadb;
   --train-window: #2c4356;
+  --merah: #cf3b36;
+  --biru: #2f6fc0;
+  --putih: #fffdf8;
+  --awan: #ffffff;
+  --matahari: #fff3c2;
+  --laut: #74b9d8;
+  --tinta: #26313f;
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --c-paper: #101820;
-  --c-surface: #18232e;
-  --c-ink: #eef1f8;
-  --c-line: #3a4a59;
-  --c-soft: #22303d;
-  --c-action: #9db4f5;
-  --c-action-contrast: #101820;
   --c-accent: #f26b3a;
-  --c-correct: #5bc793;
-  --c-wrong: #f08a80;
   --c-overlay: rgb(3 6 16 / 0.7);
   --c-hanamaru: #f27a70;
-  --sky: #16283c;
-  --sky-low: #29435a;
-  --hill: #1c3a40;
-  --town: #1a2d3e;
-  --town-window: #f3cf7a;
-  --platform: #47535b;
-  --platform-side: #2c363d;
-  --train: #aeb9be;
-  --train-shade: #7f8c93;
+  --train: #b9c3c8;
+  --train-shade: #87949b;
   --train-window: #f6dc9c;
+  --merah: #b8423d;
+  --biru: #3b69a8;
+  --putih: #dcd8d0;
+  --awan: rgb(255 255 255 / 0.14);
+  --matahari: #f7e6b0;
+  --laut: #1b4160;
+  --tinta: #141b26;
   color-scheme: dark;
 }
 
-/* Warna jalur tiap ujian. Seluruh app ikut warna ini. */
+/* Warna jalur tiap ujian, dipakai di lambang ujiannya saja. Warna app ikut dunia yang dipilih. */
 [data-line="n5"] { --c-action: #1f4fb0; }
 [data-line="n4"] { --c-action: #00737a; }
 [data-line="n3"] { --c-action: #b0246c; }
@@ -79,6 +62,10 @@
 [data-theme="dark"] [data-line="jft"] { --c-action: #ffa877; }
 [data-theme="dark"][data-line="kana"],
 [data-theme="dark"] [data-line="kana"] { --c-action: #cdb1ff; }
+
+:root {
+  --kaca: var(--kaca-mati);
+}
 
 @theme inline {
   --color-paper: var(--c-paper);
@@ -849,4 +836,176 @@
   .match-shake {
     animation: none;
   }
+}
+
+/* Bangunan kota. */
+[data-nyala] {
+  --kaca: var(--lampu);
+}
+
+.salju {
+  display: none;
+}
+
+[data-dunia="yuki"] .salju {
+  display: inline;
+}
+
+.papan-toko {
+  font-family: var(--font-judul), var(--font-mplus), sans-serif;
+  font-weight: 400;
+}
+
+[data-dunia="matsuri"][data-theme="light"] {
+  --matahari: #f0653f;
+}
+
+[data-dunia="matsuri"][data-theme="dark"] {
+  --matahari: #a93a35;
+}
+
+/* Cuaca tiap dunia. Hanya transform dan opacity, dan berhenti saat tidak kelihatan. */
+.cuaca > i {
+  position: absolute;
+  top: -5%;
+  animation: jatuh 10s linear infinite;
+  will-change: transform;
+}
+
+.kelopak {
+  width: 0.7rem;
+  height: 0.55rem;
+  border-radius: 90% 10% 90% 30%;
+  background: var(--daun);
+}
+
+.daun {
+  width: 0.8rem;
+  height: 0.8rem;
+  background: var(--daun);
+  clip-path: polygon(50% 0, 62% 26%, 92% 18%, 80% 46%, 100% 62%, 68% 68%, 56% 100%, 50% 74%, 44% 100%, 32% 68%, 0 62%, 20% 46%, 8% 18%, 38% 26%);
+}
+
+.serpih {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+@keyframes jatuh {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(1.5rem, 11rem, 0) rotate(160deg);
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-1rem, 23rem, 0) rotate(330deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ayun-lampion {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+.lampion {
+  animation: ayun-lampion 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cuaca {
+    display: none;
+  }
+
+  .lampion {
+    animation: none;
+  }
+}
+
+/* Judul besar memakai huruf papan toko. Hurufnya cuma punya satu ketebalan. */
+@utility font-judul {
+  font-family: var(--font-judul), var(--font-mplus), sans-serif;
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+/* Petak jalan di kota: bangunannya sedikit maju saat disentuh. */
+.petak > svg {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: 50% 86%;
+}
+
+@media (hover: hover) {
+  .petak:hover > svg {
+    transform: scale(1.05);
+  }
+}
+
+.petak:active > svg {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petak > svg {
+    transition: none;
+  }
+}
+
+[data-theme="dark"] .hanko-terang .hanko-stamp {
+  color: var(--stamp-ink);
+}
+
+/* Matahari dan bulan cuma satu, jadi tidak ikut di sambungan kiri dan kanan. */
+.samping {
+  --sembunyi: hidden;
+}
+
+.matahari {
+  visibility: var(--sembunyi, visible);
+}
+
+/* Lembar isi di atas warna tema. */
+@utility panel {
+  border-radius: 1rem;
+  background: var(--c-surface);
+  padding: 1.25rem 1rem;
+
+  @media (min-width: 40rem) {
+    padding: 1.5rem;
+  }
+}
+
+.naik-level {
+  animation: naik-level 520ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@keyframes naik-level {
+  from {
+    transform: translateY(1.5rem) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .naik-level {
+    animation: none;
+  }
+}
+
+.langit-kepala {
+  --langit2: var(--sky);
 }

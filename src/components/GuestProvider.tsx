@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 
+import { rememberLook } from "@/lib/look";
 import {
   commitGuestState,
   loadGuestState,
@@ -110,12 +111,13 @@ export function GuestProvider({ children }: { children: ReactNode }) {
   }, [apply, show]);
 
   useEffect(() => {
-    document.documentElement.dataset.theme = state.settings.theme;
-  }, [state.settings.theme]);
-
-  useEffect(() => {
-    document.documentElement.dataset.line = state.onboarding.exam;
-  }, [state.onboarding.exam]);
+    // Sebelum datanya terbaca, tampilan dari kunjungan terakhir yang dipakai (lihat LOOK_SCRIPT).
+    if (loading) return;
+    const { theme, world } = state.settings;
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.dunia = world;
+    rememberLook(theme, world);
+  }, [loading, state.settings]);
 
   useEffect(() => {
     document.documentElement.dataset.saving = pendingWrites > 0 ? "true" : "false";

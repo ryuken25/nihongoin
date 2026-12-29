@@ -6,7 +6,8 @@ import { Button } from "@/components/Button";
 import { DateStamp } from "@/components/DateStamp";
 import { Furigana } from "@/components/Furigana";
 import { HomeButton } from "@/components/HomeButton";
-import { Lulu } from "@/components/Lulu";
+import { LevelUp } from "@/components/LevelUp";
+import { LuluStage } from "@/components/LuluStage";
 import { ResultTrain, type CarOutcome } from "@/components/ResultTrain";
 import { SaveStatus } from "@/components/SaveStatus";
 import { StationSign } from "@/components/StationSign";
@@ -145,12 +146,11 @@ export function PracticeResultView({
       <div className={wrongItems.length > 0 ? "contents lg:flex lg:flex-col lg:items-start lg:gap-6" : "contents"}>
       <HomeButton />
       <header className="w-full">
-        <div className="flex items-end gap-3 sm:gap-5">
-          <Lulu scene={luluScene} className="h-28 w-28 shrink-0 sm:h-36 sm:w-36" />
-          <p className="min-w-0 flex-1 self-center font-display text-xl font-extrabold leading-8" data-lulu-line>{luluLineFor(luluScene)}</p>
-        </div>
+        <LuluStage scene={luluScene} className="rounded-b-none">
+          <p className="font-display text-lg font-extrabold leading-snug sm:text-xl" data-lulu-line>{luluLineFor(luluScene)}</p>
+        </LuluStage>
         <StationSign previous="Latihan selesai" next={EXAM_INFO[result.exam].name}>
-          <h1 ref={headingRef} tabIndex={-1} data-result-heading className="py-1 font-display text-3xl font-extrabold focus:outline-none sm:text-4xl">{result.correct} dari {result.total} benar</h1>
+          <h1 ref={headingRef} tabIndex={-1} data-result-heading className="py-1 font-judul text-3xl focus:outline-none sm:text-4xl">{result.correct} dari {result.total} benar</h1>
         </StationSign>
         <div className="mt-6"><ResultTrain cars={cars} /></div>
         <div className="mt-4 flex items-center justify-between gap-4">
@@ -161,6 +161,8 @@ export function PracticeResultView({
           </div>
         </div>
       </header>
+      {/* Stempel yang sudah ada sebelum latihan ini tidak ikut dihitung sebagai hasilnya. */}
+      <LevelUp sessionId={result.id} stampIds={resultStory && earnedAt === result.completedAt ? [resultStory.lessonId] : []} className="w-full" />
       {resultDetails?.mode === "level" && resultStory && storyEnabled ? (
         <StoryLineView line={resultStory.closing} furigana={furigana} />
       ) : null}
@@ -169,7 +171,7 @@ export function PracticeResultView({
       {wrongItems.length > 0 ? (
         <section className="w-full min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1" aria-labelledby="soal-salah">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 id="soal-salah" className="font-display text-2xl font-extrabold">Soal yang perlu diulang</h2>
+            <h2 id="soal-salah" className="font-judul text-2xl">Soal yang perlu diulang</h2>
             {onRetryWrong ? (
               <Button onClick={() => onRetryWrong(wrongItems.map((item) => item.row.questionId))}>Ulangi soal salah</Button>
             ) : null}

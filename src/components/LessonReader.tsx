@@ -101,7 +101,7 @@ export function LessonReader({ lesson }: { lesson: LessonLevel }) {
           <article key={card.id} aria-labelledby="judul-kartu" className="min-w-0">
             {/* Judul berdiri di tepi peron bersama Lulu. */}
             <div className="mb-6 flex items-end justify-between gap-3 border-b-[6px] border-action">
-              <h1 id="judul-kartu" ref={headingRef} tabIndex={-1} className="min-w-0 break-words pb-3 font-display text-2xl font-extrabold focus:outline-none lg:text-3xl"><Furigana text={card.title} enabled={state.settings.furigana} /></h1>
+              <h1 id="judul-kartu" ref={headingRef} tabIndex={-1} className="min-w-0 break-words pb-3 font-judul text-2xl focus:outline-none lg:text-3xl"><Furigana text={card.title} enabled={state.settings.furigana} /></h1>
               <Lulu scene="belajar" className="-mb-1 h-20 w-20 shrink-0 object-bottom lg:h-24 lg:w-24" />
             </div>
             <LessonCardBody key={card.id} card={card} furigana={state.settings.furigana} />

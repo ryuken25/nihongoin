@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 import { Button } from "@/components/Button";
 import { useGuest } from "@/components/GuestProvider";
 import { TrainMark } from "@/components/LinePicker";
+import { PlaceHeader } from "@/components/PlaceHeader";
 import { StationNumber, StationSign } from "@/components/StationSign";
 import { cn } from "@/lib/cn";
 import { unitsOfLine, type WritingLine, type WritingUnit } from "@/lib/goresan";
@@ -40,13 +41,14 @@ export function WritingMap({ map: chosen }: { map?: WritingMapId }) {
   const onward = map === "kana" ? kanjiMapOf(exam, stamps) : WRITING_MAPS[WRITING_MAPS.indexOf(map) + 1];
 
   return (
-    <div className="flex min-w-0 flex-col gap-6 lg:grid lg:grid-cols-[19rem_minmax(0,1fr)] lg:items-start lg:gap-x-12 lg:gap-y-8 xl:grid-cols-[21rem_minmax(0,1fr)]">
-      <div className="flex min-w-0 flex-col gap-6 lg:sticky lg:top-8">
-        <h1 className="font-display text-3xl font-extrabold leading-tight">Belajar menulis</h1>
+    <div className="flex min-w-0 flex-col gap-6">
+    <PlaceHeader place="shodo" title="Belajar menulis">Lihat urutan goresannya, tebalkan, lalu tulis sendiri dari ingatan.</PlaceHeader>
+    <div className="flex min-w-0 flex-col gap-6 lg:grid lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start xl:grid-cols-[23rem_minmax(0,1fr)]">
+      <div className="panel flex min-w-0 flex-col gap-6 lg:sticky lg:top-8">
         <MapSwitch current={map} />
         <section aria-labelledby="jalur-menulis" className="flex min-w-0 flex-col gap-4">
           <div>
-            <h2 id="jalur-menulis" className="font-display text-2xl font-extrabold">{writingMapName(map)}</h2>
+            <h2 id="jalur-menulis" className="font-judul text-2xl">{writingMapName(map)}</h2>
             <p className="mt-1 text-ink/75">{finishedUnits(stamps, units)} dari {units.length} stasiun selesai.</p>
           </div>
           {next ? <NextStation unit={next} units={units} /> : (
@@ -57,7 +59,7 @@ export function WritingMap({ map: chosen }: { map?: WritingMapId }) {
           )}
         </section>
       </div>
-      <div className="flex min-w-0 flex-col gap-6">
+      <div className="panel flex min-w-0 flex-col gap-6">
         {map === "kana" ? <>
           <Part title="Hiragana" units={unitsOfLine("hiragana")} next={next} />
           <Part title="Katakana" units={unitsOfLine("katakana")} next={next} />
@@ -66,6 +68,7 @@ export function WritingMap({ map: chosen }: { map?: WritingMapId }) {
           <p className="text-sm text-ink/75">JLPT tidak punya daftar kanji resmi. Daftar tiap level di sini pilihan kami sendiri.</p>
         </>}
       </div>
+    </div>
     </div>
   );
 }

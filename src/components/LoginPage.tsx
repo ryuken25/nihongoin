@@ -138,7 +138,7 @@ export function LoginPage({ next, oauthError }: { next: string; oauthError: keyo
     <StationScene lulu={codeRequested ? "belajar" : "sambutan"} className="-mx-4 min-w-0 h-[32dvh] min-h-56 sm:mx-0 sm:mt-6 sm:rounded-lg lg:mt-0 lg:h-full lg:rounded-none" />
     <div className="relative z-10 mx-auto -mt-16 flex w-full min-w-0 max-w-md flex-col gap-5 lg:mt-0 lg:justify-center lg:py-10">
     <StationSign>
-      <h1 className="font-display text-3xl font-extrabold leading-tight">{brand.name}</h1>
+      <h1 className="font-judul text-3xl leading-tight">{brand.name}</h1>
       <p className="mt-1 text-sm font-medium">Latihan soal JLPT dan JFT-Basic, dibahas pakai bahasa Indonesia.</p>
     </StationSign>
     {waiting ? null : <p role={farewell ? "status" : undefined} className="break-words text-ink/80">{intro}</p>}
@@ -149,7 +149,7 @@ export function LoginPage({ next, oauthError }: { next: string; oauthError: keyo
     {showForms && !available && !unreachable ? <p>Login belum tersedia di sini. Kamu tetap bisa belajar, dan progresnya tersimpan di perangkat ini.</p> : null}
     {showForms && capabilities.google && !codeRequested ? <a href={`/api/auth/google/start?next=${encodeURIComponent(next)}`} className="press-light inline-flex min-h-16 items-center justify-center gap-3 rounded-lg border-2 border-line bg-surface px-3 font-bold sm:text-lg hover:border-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"><GoogleMark />Lanjutkan dengan Google</a> : null}
     {showForms && capabilities.email ? <section aria-labelledby="login-email" className={codeRequested || !capabilities.google ? "" : "border-t-2 border-dashed border-line pt-6"}>
-      <h2 id="login-email" className="font-display text-xl font-extrabold">{codeRequested ? "Cek emailmu" : "Masuk lewat email"}</h2>
+      <h2 id="login-email" className="font-judul text-xl">{codeRequested ? "Cek emailmu" : "Masuk lewat email"}</h2>
       <form className="mt-3 flex flex-col gap-5" onSubmit={codeRequested ? verifyCode : requestCode}>
         {codeRequested ? <>
           <div className="flex min-h-16 flex-wrap items-center gap-x-3 border-b-[6px] border-action bg-soft px-3">

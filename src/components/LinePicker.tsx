@@ -72,7 +72,7 @@ export function LinePicker({ label, title, stops, value, onChange, disabled = fa
         >
           <div className="px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 sm:px-6 sm:pt-5">
             <div className="flex items-start justify-between gap-3">
-              <h2 id={titleId} className="font-display text-2xl font-extrabold leading-tight">{title}</h2>
+              <h2 id={titleId} className="font-judul text-2xl leading-tight">{title}</h2>
               <button type="button" onClick={() => dialogRef.current?.close()} className="-mr-2 -mt-1.5 min-h-11 shrink-0 px-2 font-bold text-action underline underline-offset-4">Tutup</button>
             </div>
             <ol className="mt-3">

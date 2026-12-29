@@ -23,6 +23,10 @@ import { createId } from "@/lib/id";
 import { createSessionSeed, makeActiveSession, selectPracticeQuestions } from "@/lib/practice";
 import { formatReviewDue, toLocalDateKey } from "@/lib/review";
 import { changeSavedQuestion } from "@/lib/progress";
+import { levelProgress } from "@/lib/level";
+import { PlaceHeader } from "@/components/PlaceHeader";
+import { WorldChoices, WorldView } from "@/components/WorldPicker";
+import type { WorldId } from "@/config/worlds";
 import { finishedUnits, kanjiMapOf, forgetWriting, unitsOfMap } from "@/lib/writing-progress";
 
 export function ProfilePage() {
@@ -104,12 +108,12 @@ export function ProfilePage() {
 
   return (
     <div className="flex min-w-0 flex-col gap-8">
-      <header><h1 className="font-display text-3xl font-extrabold">Progres dan pengaturan</h1><p className="mt-2 text-ink/75">{user ? "Progresmu ikut akun, jadi bisa dibuka di perangkat lain." : "Data tamu tersimpan di perangkat ini."}</p></header>
-      <div className="grid min-w-0 gap-11 xl:grid-cols-[minmax(0,1fr)_24rem] xl:items-start xl:gap-14">
-      <div className="flex min-w-0 flex-col gap-11">
+      <PlaceHeader place="asrama" title="Progres dan pengaturan">{user ? "Progresmu ikut akun, jadi bisa dibuka di perangkat lain." : "Data tamu tersimpan di perangkat ini."}</PlaceHeader>
+      <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1fr)_25rem] xl:items-start">
+      <div className="flex min-w-0 flex-col gap-6">
         {/* Papan jadwal stasiun dengan angka balik. */}
-        <section aria-labelledby="total-progres" className="rounded-md border-2 border-[#3a4a59] bg-[#16202c] px-4 pb-4 pt-4 text-white sm:px-6 sm:pb-5">
-          <h2 id="total-progres" className="font-display text-xl font-extrabold">Progres latihan</h2>
+        <section aria-labelledby="total-progres" className="rounded-2xl border-2 border-[#3a4a59] bg-[#16202c] px-4 pb-4 pt-4 text-white sm:px-6 sm:pb-5">
+          <h2 id="total-progres" className="font-judul text-xl">Progres latihan</h2>
           <dl className="mt-3 divide-y divide-white/20">
             <BoardRow name="Soal dijawab" value={String(answered)} />
             <BoardRow name="Benar" value={String(correct)} />
@@ -118,8 +122,8 @@ export function ProfilePage() {
           <p className="mt-3 text-sm text-white/80">Hasil latihan saja, bukan nilai resmi.</p>
         </section>
 
-        <section aria-labelledby="stempel-aku" className="min-w-0">
-          <h2 id="stempel-aku" className="font-display text-2xl font-extrabold">Buku stempel</h2>
+        <section aria-labelledby="stempel-aku" className="panel min-w-0">
+          <h2 id="stempel-aku" className="font-judul text-2xl">Buku stempel</h2>
           {!contentState.content ? <ExamContentNotice state={contentState} className="mt-3" /> : stories.length === 0 ? <p className="mt-2 text-ink/75">Jalur {EXAM_INFO[exam].name} belum punya level cerita, jadi belum ada stempelnya.</p> : <>
             {earnedStories.length === 0 ? <p className="mt-2 text-ink/75">Belum ada stempel. Selesaikan latihan level untuk mendapatkannya.</p> : null}
             <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-6 min-[22.5rem]:grid-cols-3 sm:grid-cols-5">
@@ -141,8 +145,8 @@ export function ProfilePage() {
           <Link href="/menulis" prefetch={false} className="inline-flex min-h-11 items-center font-bold text-action underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">Buka peta menulis</Link>
         </section>
 
-        <section aria-labelledby="soal-salah">
-          <h2 id="soal-salah" className="font-display text-2xl font-extrabold">Soal salah dan ulangan</h2>
+        <section aria-labelledby="soal-salah" className="panel min-w-0">
+          <h2 id="soal-salah" className="font-judul text-2xl">Soal salah dan ulangan</h2>
           {!contentState.content ? <ExamContentNotice quiet state={contentState} className="mt-3" /> : reviewQuestions.length === 0 ? <div className="mt-2 flex items-center gap-4"><Lulu scene="kosong" lazy className="h-28 w-28 shrink-0" /><p className="text-ink/75">Belum ada soal yang perlu diulang.</p></div> : <>
             <p className="mt-1 text-ink/75">Kalau benar, jarak ulangannya makin jauh. Kalau salah, mulai lagi dari awal.</p>
             <Button className="mt-4" size="lg" onClick={startReview}>Latih ulang soal salah</Button>
@@ -153,38 +157,41 @@ export function ProfilePage() {
           </>}
         </section>
 
-        <section aria-labelledby="soal-tersimpan">
-          <h2 id="soal-tersimpan" className="font-display text-2xl font-extrabold">Soal tersimpan</h2>
+        <section aria-labelledby="soal-tersimpan" className="panel min-w-0">
+          <h2 id="soal-tersimpan" className="font-judul text-2xl">Soal tersimpan</h2>
           {!contentState.content ? <ExamContentNotice quiet state={contentState} className="mt-3" /> : savedQuestions.length === 0 ? <p className="mt-2 text-ink/75">Belum ada soal tersimpan. Tekan Simpan saat latihan, soalnya masuk ke sini.</p> : <QuestionRows questions={savedQuestions} furigana={state.settings.furigana} aside={(question) => (
             <button type="button" className="-my-2 min-h-11 shrink-0 px-2 font-medium text-action underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-action" onClick={() => updateGuest((current) => changeSavedQuestion(current, question.id, true, new Date().toISOString(), createId()))}>Hapus<span className="sr-only"> dari simpanan</span></button>
           )} />}
         </section>
       </div>
 
-      <div className="flex min-w-0 flex-col gap-11">
-        <section aria-labelledby="target-harian">
-          <h2 id="target-harian" className="font-display text-2xl font-extrabold">Target harian</h2>
+      <div className="flex min-w-0 flex-col gap-6">
+        <section aria-labelledby="target-harian" className="panel min-w-0">
+          <h2 id="target-harian" className="font-judul text-2xl">Target harian</h2>
           <RailChoice className="mt-3" values={[5, 10, 15, 20]} value={state.onboarding.targetMinutes} unit="menit" onChange={(target) => updateGuest((current) => ({ ...current, onboarding: { ...current.onboarding, targetMinutes: target as DailyTarget } }))} />
         </section>
 
-        <section aria-labelledby="tampilan">
-          <h2 id="tampilan" className="font-display text-2xl font-extrabold">Tampilan</h2>
+        <section aria-labelledby="tampilan" className="panel min-w-0">
+          <h2 id="tampilan" className="font-judul text-2xl">Tampilan</h2>
           <div className="mt-1 divide-y divide-line">
             <SwitchRow checked={state.settings.furigana} onChange={(furigana) => setting({ furigana })}>Tampilkan furigana</SwitchRow>
             <SwitchRow checked={state.settings.story} onChange={(story) => setting({ story })}>Tampilkan cerita Raka</SwitchRow>
             <SwitchRow checked={state.settings.sound} onChange={(sound) => setting({ sound })}>Suara efek</SwitchRow>
             <SwitchRow checked={state.settings.autoRead} onChange={(autoRead) => setting({ autoRead })}>Bacakan soal otomatis</SwitchRow>
             <div className="pt-4">
-              <p id="tema" className="font-medium">Tema</p>
+              <p id="dunia" className="font-medium">Tema</p>
+              <p className="mt-0.5 text-sm text-ink/75">Naik level untuk membuka yang lain. Kamu sekarang di level {levelProgress(state).level}.</p>
+              <div role="group" aria-labelledby="dunia"><WorldChoices className="mt-3" /></div>
+              <p id="tema" className="mt-5 font-medium">Waktu</p>
               <div role="group" aria-labelledby="tema" className="mt-2 grid grid-cols-2 gap-3">
-                {(["light", "dark"] as const).map((theme) => <ThemeTile key={theme} theme={theme} line={exam} chosen={state.settings.theme === theme} onChoose={() => setting({ theme })} />)}
+                {(["light", "dark"] as const).map((theme) => <ThemeTile key={theme} theme={theme} world={state.settings.world} chosen={state.settings.theme === theme} onChoose={() => setting({ theme })} />)}
               </div>
             </div>
           </div>
         </section>
 
-        <section aria-labelledby="akun">
-          <h2 id="akun" className="font-display text-2xl font-extrabold">Akun dan penyimpanan</h2>
+        <section aria-labelledby="akun" className="panel min-w-0">
+          <h2 id="akun" className="font-judul text-2xl">Akun dan penyimpanan</h2>
           {loading ? <p role="status" className="mt-2 text-ink/75">Memeriksa akun…</p> : user ? <>
             {/* Kartu langganan kereta atas nama pemilik akun. */}
             <div className="mt-3 overflow-hidden rounded-lg border-2 border-action bg-surface">
@@ -285,27 +292,12 @@ function SwitchRow({ checked, onChange, children }: { checked: boolean; onChange
   return <label className="flex min-h-13 cursor-pointer items-center justify-between gap-4 py-1 font-medium">{children}<input type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} className="sakelar" /></label>;
 }
 
-/** Peron kecil, siang atau malam. Keretanya berhenti di tema yang sedang dipakai. */
-function ThemeTile({ theme, line, chosen, onChoose }: { theme: "light" | "dark"; line: string; chosen: boolean; onChoose: () => void }) {
+/** Pemandangan tema yang dipakai, siang atau malam. */
+function ThemeTile({ theme, world, chosen, onChoose }: { theme: "light" | "dark"; world: WorldId; chosen: boolean; onChoose: () => void }) {
   return (
     <button type="button" aria-pressed={chosen} onClick={onChoose} className={cn("overflow-hidden rounded-md border-4 bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action", chosen ? "border-action" : "border-line hover:border-action")}>
-      <svg aria-hidden data-theme={theme} data-line={line} viewBox="0 0 160 84" className="warna-terang block w-full">
-        <path d="M0 0h160v84H0z" fill="var(--sky)" />
-        <path d="M0 34h160v30H0z" fill="var(--sky-low)" />
-        {theme === "light" ? <circle cx="132" cy="17" r="8" fill="#ffffff" /> : <path d="M136 9a9 9 0 1 0 5 15 11 11 0 0 1-5-15Z" fill="var(--town-window)" />}
-        <path d="M34 58 62 22q4-4 8 0l28 36Z" fill="var(--town)" />
-        <path d="M0 58q24-14 52-8 28-12 58-2 26-10 50 0v16H0Z" fill="var(--hill)" />
-        <path d="M8 34h16v26H8zM132 38h20v22h-20z" fill="var(--town)" />
-        <path d="M11 38h4v4h-4zM17 38h4v4h-4zM11 46h4v4h-4zM136 42h4v4h-4zM144 42h4v4h-4z" fill="var(--town-window)" />
-        {chosen ? <g>
-          <path d="M0 40h112q8 0 13 8l7 13q2 5-4 5H0Z" fill="var(--train)" />
-          <path d="M0 58h130l3 5H0Z" fill="var(--c-action)" />
-          <path d="M8 44h20v9H8zM34 44h20v9H34zM60 44h20v9H60zM86 44h14v9H86zM106 44h6q4 0 7 5l2 4h-15z" fill="var(--train-window)" />
-        </g> : null}
-        <path d="M0 66h160v18H0z" fill="var(--platform)" />
-        <path d="M0 70h160v4H0z" fill="#f0b400" />
-      </svg>
-      <span className={cn("flex min-h-11 items-center justify-center font-display font-extrabold", chosen ? "bg-action text-action-contrast" : "text-ink")}>{theme === "light" ? "Terang" : "Gelap"}</span>
+      <WorldView world={world} theme={theme} className="block h-20 w-full" />
+      <span className={cn("flex min-h-11 items-center justify-center font-display font-extrabold", chosen ? "bg-action text-action-contrast" : "text-ink")}>{theme === "light" ? "Siang" : "Malam"}</span>
     </button>
   );
 }
@@ -340,7 +332,7 @@ function DangerDialog({ id, title, children, action, locked = false, onCancel }:
     >
       <span aria-hidden className="garis-aman block h-4" />
       <div className="px-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-5 sm:px-6">
-        <h2 id={id} className="font-display text-2xl font-extrabold leading-tight">{title}</h2>
+        <h2 id={id} className="font-judul text-2xl leading-tight">{title}</h2>
         <div className="mt-3">{children}</div>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row-reverse sm:justify-start [&>button]:min-h-13">
           <Button variant="secondary" autoFocus disabled={locked} onClick={onCancel}>Batal</Button>

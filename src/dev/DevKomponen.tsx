@@ -37,7 +37,7 @@ function Section({
 }) {
   return (
     <section className="min-w-0 border-t border-line pt-6">
-      <h2 className="font-display text-xl font-bold text-ink">{title}</h2>
+      <h2 className="font-judul text-xl font-bold text-ink">{title}</h2>
       {description ? (
         <p className="mt-1 break-words text-sm text-ink/70">{description}</p>
       ) : null}
@@ -266,7 +266,7 @@ export function DevKomponen({ samples }: DevKomponenProps) {
           <Info aria-hidden size={16} />
           Halaman development, tidak tampil di production.
         </p>
-        <h1 className="font-display text-3xl font-bold text-ink">
+        <h1 className="font-judul text-3xl font-bold text-ink">
           Komponen dan contoh soal
         </h1>
         <p className="break-words text-base text-ink/80">

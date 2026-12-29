@@ -503,7 +503,7 @@ export function PracticeSession() {
         <SessionHeader sound={state.settings.sound} onSound={toggleSound} onLeave={() => router.push(session.firstPractice || session.mode ? "/belajar" : "/latihan")} />
         <div className="flex flex-1 flex-col justify-center gap-4 py-10">
           <Lulu scene="pembahasan" className="h-36 w-36" />
-          <h1 ref={headingRef} tabIndex={-1} className="font-display text-3xl font-extrabold focus:outline-none">Yuk, coba lagi {retryCount} soal</h1>
+          <h1 ref={headingRef} tabIndex={-1} className="font-judul text-3xl focus:outline-none">Yuk, coba lagi {retryCount} soal</h1>
           <p className="text-ink/80">Gerbong yang masih kosong itu soal yang meleset. Nilaimu tetap, jadi santai saja.</p>
           <TrainCars cars={originalQuestionIds.map((id) => session.answers[id]?.correct ? "right" : "missed")} />
           <div className="mt-2 flex flex-col gap-3 sm:flex-row">
@@ -540,7 +540,7 @@ export function PracticeSession() {
         <SessionHeader sound={state.settings.sound} onSound={toggleSound} onLeave={() => router.push("/belajar")} />
         <div className={interlude.kind === "tulis" ? "selingan-tulis flex flex-1 flex-col gap-3 py-3 sm:flex-none" : "flex flex-1 flex-col gap-5 py-6 sm:flex-none"}>
           <div className="flex flex-col gap-1">
-            <h1 ref={headingRef} tabIndex={-1} className="font-display text-2xl font-extrabold focus:outline-none">{interludeTitle(interlude)}</h1>
+            <h1 ref={headingRef} tabIndex={-1} className="font-judul text-2xl focus:outline-none">{interludeTitle(interlude)}</h1>
             {interlude.kind === "tulis" && writingCharacter ? <CharacterNote character={writingCharacter} /> : null}
             <p className="text-ink/75">{interlude.kind === "tulis" && interlude.word !== interlude.char ? <>Dari kata <span lang="ja" className="font-bold text-ink">{interlude.word}</span>. </> : null}<Furigana text={interlude.prompt} enabled={state.settings.furigana} /></p>
           </div>

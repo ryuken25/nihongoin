@@ -452,7 +452,7 @@ test("latihan acak dan aktivitas ringan dapat diselesaikan dengan keyboard", asy
 
 test("pilihan tanpa cerita menyembunyikan tokoh dan reaksi tanpa menghilangkan stempel", async ({ page }) => {
   test.setTimeout(120000);
-  await seedCompletedGuest(page, { settings: { furigana: true, theme: "light", story: false, sound: true, autoRead: false } });
+  await seedCompletedGuest(page, { settings: { furigana: true, theme: "light", world: "langit", story: false, sound: true, autoRead: false } });
   await page.goto(levelPath);
   await expect(page.getByText(/Raka baru mulai kerja di Jepang/)).toHaveCount(0);
   await expect(page.locator('img[src="/pemeran/raka.webp"]')).toHaveCount(0);
@@ -472,7 +472,7 @@ for (const width of [360, 1280]) {
     test(`materi dan pembahasan tanpa geser samping ${width}px tema ${theme}`, async ({ page }) => {
       test.setTimeout(90000);
       await page.setViewportSize({ width, height: 900 });
-      await seedCompletedGuest(page, { settings: { furigana: true, theme, story: true, sound: true, autoRead: false } });
+      await seedCompletedGuest(page, { settings: { furigana: true, theme, world: "langit", story: true, sound: true, autoRead: false } });
       await page.goto(levelPath);
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
       await expectNoHorizontalOverflow(page);

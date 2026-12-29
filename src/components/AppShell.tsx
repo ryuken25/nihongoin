@@ -79,7 +79,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div data-line={writing ?? undefined} className="flex min-h-dvh min-w-0 flex-col lg:flex-row">
+    <div className="flex min-h-dvh min-w-0 flex-col lg:flex-row">
       {/* Di HP pembungkus ini hilang, jadi kepala ada di atas dan menu ada di bawah. Di layar lebar keduanya jadi menu samping. */}
       <div className="contents lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-60 lg:shrink-0 lg:flex-col lg:overflow-y-auto lg:border-r-2 lg:border-line lg:bg-surface xl:w-64">
         {/* Kepala halaman adalah potongan peta jalur: papan nama di kiri, ujianmu jadi stasiun di kanan, relnya lewat di belakang. */}
@@ -90,7 +90,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <div className="flex min-w-0 items-center gap-1 bg-surface pr-3 lg:flex-col-reverse lg:items-start lg:gap-2 lg:pr-0">
                 {pathname !== "/belajar" ? <HomeButton className="-ml-1 lg:hidden" /> : null}
                 <Link href="/belajar" onClick={(event) => guardLinkClick(event, "/belajar")} className="flex min-h-11 min-w-0 flex-col justify-center text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action lg:w-full lg:overflow-hidden lg:rounded-md lg:border-2 lg:border-[#16202c] lg:bg-white lg:pt-3 lg:text-center lg:text-[#16202c]">
-                  <span className="font-display text-xl font-black leading-none lg:text-2xl">{brand.name}</span>
+                  <span className="font-judul text-[1.375rem] leading-none lg:text-2xl">{brand.name}</span>
                   <span lang="ja" aria-hidden className="mt-1 text-[0.6875rem] font-bold leading-none tracking-[0.18em] lg:text-xs">にほんごいん</span>
                   <span aria-hidden className="relative mt-3 hidden h-3 bg-action lg:block"><span className="absolute left-1/2 h-3 w-3 -translate-x-1/2 bg-[#f0b400]" /></span>
                 </Link>

@@ -1,6 +1,3 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
-
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
@@ -8,7 +5,9 @@ import { AnswerChoice } from "@/components/AnswerChoice";
 import { BottomPanel } from "@/components/BottomPanel";
 import { PracticeResultView } from "@/components/PracticeResultView";
 import { SessionProgressTrack } from "@/components/SessionProgressTrack";
+import { createDefaultGuestState } from "@/lib/guest";
 
+vi.mock("@/components/GuestProvider", () => ({ useGuest: () => ({ state: createDefaultGuestState(), updateGuest: () => undefined }) }));
 vi.mock("@/components/SaveStatus", () => ({ SaveStatus: () => null }));
 
 describe("jalur kemajuan sesi", () => {
@@ -95,55 +94,5 @@ describe("kalimat Lulu di hasil", () => {
       />,
     );
     expect(html).toContain(line);
-  });
-});
-
-function luminance(hex: string): number {
-  const value = hex.replace("#", "");
-  const channels = [0, 2, 4]
-    .map((index) => Number.parseInt(value.slice(index, index + 2), 16) / 255)
-    .map((channel) =>
-      channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4,
-    );
-  return 0.2126 * channels[0]! + 0.7152 * channels[1]! + 0.0722 * channels[2]!;
-}
-
-function contrast(first: string, second: string): number {
-  const high = Math.max(luminance(first), luminance(second));
-  const low = Math.min(luminance(first), luminance(second));
-  return (high + 0.05) / (low + 0.05);
-}
-
-function readVariables(block: string): Record<string, string> {
-  return Object.fromEntries(
-    [...block.matchAll(/--c-([\w-]+):\s*(#[0-9a-fA-F]{6});/g)].map((match) => [match[1]!, match[2]!]),
-  );
-}
-
-describe("kontras warna jalur", () => {
-  const css = readFileSync(path.join(process.cwd(), "src", "app", "globals.css"), "utf8");
-  const lightBlock = /:root,\s*\[data-theme="light"\]\s*\{([^}]*)\}/.exec(css)?.[1] ?? "";
-  const darkBlock = /\[data-theme="dark"\]\s*\{([^}]*)\}/.exec(css)?.[1] ?? "";
-  const light = readVariables(lightBlock);
-  const dark = readVariables(darkBlock);
-  const lineIds = ["n5", "n4", "n3", "n2", "n1", "jft"] as const;
-
-  it("memenuhi 4.5 untuk keenam jalur di dua tema", () => {
-    for (const id of lineIds) {
-      const lightAction = new RegExp(
-        `\\[data-line="${id}"\\]\\s*\\{\\s*--c-action:\\s*(#[0-9a-fA-F]{6});`,
-      ).exec(css)?.[1];
-      const darkAction = new RegExp(
-        `\\[data-theme="dark"\\]\\[data-line="${id}"\\][\\s\\S]*?--c-action:\\s*(#[0-9a-fA-F]{6});`,
-      ).exec(css)?.[1];
-      expect(lightAction, `action terang ${id}`).toBeTruthy();
-      expect(darkAction, `action gelap ${id}`).toBeTruthy();
-      for (const background of ["paper", "surface", "soft"] as const) {
-        expect(contrast(lightAction!, light[background]!), `${id} terang di ${background}`).toBeGreaterThanOrEqual(4.5);
-        expect(contrast(darkAction!, dark[background]!), `${id} gelap di ${background}`).toBeGreaterThanOrEqual(4.5);
-      }
-      expect(contrast(light["action-contrast"]!, lightAction!), `${id} terang kontras`).toBeGreaterThanOrEqual(4.5);
-      expect(contrast(dark["action-contrast"]!, darkAction!), `${id} gelap kontras`).toBeGreaterThanOrEqual(4.5);
-    }
   });
 });

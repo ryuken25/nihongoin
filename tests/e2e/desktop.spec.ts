@@ -30,7 +30,7 @@ test("menu ada di samping pada layar lebar dan di bawah pada HP", async ({ page 
   await expect(page.getByRole("heading", { name: "Mau belajar apa hari ini?" })).toBeVisible();
   const nav = 'nav[aria-label="Navigasi utama"]';
   const side = await box(page, nav);
-  const heading = await page.getByRole("heading", { name: "Latihan acak" }).boundingBox();
+  const heading = await page.getByRole("heading", { name: "Mau belajar apa hari ini?" }).boundingBox();
   expect(side.x + side.width).toBeLessThan(heading!.x);
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   expect((await box(page, nav)).y).toBeCloseTo(side.y, 0);

@@ -5,6 +5,7 @@ import { useEffect, useState, type ReactNode } from "react";
 
 import { Button } from "@/components/Button";
 import { Lulu } from "@/components/Lulu";
+import { PlaceHeader } from "@/components/PlaceHeader";
 import { StationNumber } from "@/components/StationSign";
 import { TrainLoading } from "@/components/TrainLoading";
 import { useAccount } from "@/components/AccountProvider";
@@ -59,14 +60,14 @@ export function ExamInfoPage({ simulationAvailable, availableExams }: { simulati
   const blocks = timedSections[exam];
   const totalMinutes = blocks.reduce((sum, block) => sum + (block.minutes ?? 0), 0);
   return (
-    <div className="flex min-w-0 flex-col gap-8">
-      <header><h1 className="font-display text-3xl font-extrabold">Simulasi dan format ujian</h1></header>
-      <div className="grid min-w-0 gap-10 xl:grid-cols-2 xl:items-start xl:gap-12">
-        <div className="flex min-w-0 flex-col gap-10">
+    <div className="flex min-w-0 flex-col gap-6">
+      <PlaceHeader place="balai" title="Simulasi dan format ujian" />
+      <div className="grid min-w-0 gap-6 xl:grid-cols-2 xl:items-start">
+        <div className="flex min-w-0 flex-col gap-6">
           {/* Kartu peserta seperti yang dibawa ke ruang ujian di Jepang. Kertasnya tetap putih di tema gelap. */}
-          <section aria-labelledby="simulasi-mini" data-theme="light" data-line={exam} className="warna-terang border-2 border-[#16202c] bg-white text-[#16202c]">
+          <section aria-labelledby="simulasi-mini" data-theme="light" data-dunia={state.settings.world} className="warna-terang overflow-hidden rounded-xl border-2 border-[#16202c] bg-white text-[#16202c]">
             <div className="flex items-end justify-between gap-3 border-b-2 border-[#16202c] px-4 py-3 sm:px-5">
-              <h2 id="simulasi-mini" className="font-display text-2xl font-extrabold leading-tight">Simulasi mini</h2>
+              <h2 id="simulasi-mini" className="font-judul text-2xl leading-tight">Simulasi mini</h2>
               <span lang="ja" aria-hidden className="shrink-0 font-display text-lg font-extrabold tracking-[0.2em]">受験票</span>
             </div>
             <div className="flex items-stretch">
@@ -87,8 +88,8 @@ export function ExamInfoPage({ simulationAvailable, availableExams }: { simulati
             </div>
           </section>
 
-          <section aria-labelledby="riwayat-simulasi" className="min-w-0">
-            <h2 id="riwayat-simulasi" className="font-display text-2xl font-extrabold">Riwayat simulasi</h2>
+          <section aria-labelledby="riwayat-simulasi" className="panel min-w-0">
+            <h2 id="riwayat-simulasi" className="font-judul text-2xl">Riwayat simulasi</h2>
             {historyLoading ? <TrainLoading label="Memuat riwayat" className="!mx-0 !px-0 !py-4" /> : historyError ? <p role="alert" className="mt-2 text-wrong">Riwayat akun belum bisa dimuat.</p> : history.length === 0 ? (
               <div className="mt-4">
                 <MarkRow total={info.mockQuestionCount} filled={0} />
@@ -112,8 +113,8 @@ export function ExamInfoPage({ simulationAvailable, availableExams }: { simulati
           </section>
         </div>
 
-        <section aria-labelledby="format-ujian" className="min-w-0">
-          <h2 id="format-ujian" className="font-display text-2xl font-extrabold">Format {info.name} yang asli</h2>
+        <section aria-labelledby="format-ujian" className="panel min-w-0">
+          <h2 id="format-ujian" className="font-judul text-2xl">Format {info.name} yang asli</h2>
           <h3 className="mt-5 font-display text-lg font-bold">Urutan bagian</h3>
           <p className="mt-1 text-ink/75">{exam === "jft" ? "Total 60 menit untuk semua bagian, tanpa batas waktu per bagian." : `Total ${totalMinutes} menit.`}</p>
           <ol className="mt-4">

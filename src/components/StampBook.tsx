@@ -90,7 +90,7 @@ export function StampBook({ story, earnedAt, furigana }: { story: LessonStory; e
     <section aria-labelledby="buku-stempel" className="flex w-full items-center gap-4 rounded-lg bg-soft p-4 sm:gap-6 sm:p-5">
       <HankoStamp story={story} className="h-28 w-28 -rotate-12" />
       <div className="min-w-0">
-        <h2 id="buku-stempel" className="font-display text-xl font-extrabold">Buku stempel</h2>
+        <h2 id="buku-stempel" className="font-judul text-xl">Buku stempel</h2>
         <p className="mt-1 break-words font-medium"><Furigana text={story.title} enabled={furigana} /></p>
         <p className="mt-1 text-sm text-ink/75">Stempel didapat {new Intl.DateTimeFormat("id-ID", { dateStyle: "long" }).format(new Date(earnedAt))}.</p>
       </div>

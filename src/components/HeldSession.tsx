@@ -14,7 +14,7 @@ export function HeldSession({ session, title }: { session: ActiveSession; title:
   return (
     <section aria-labelledby="sesi-tertahan" className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-end sm:gap-8">
       <div className="min-w-0 flex-1">
-        <h2 id="sesi-tertahan" className="font-display text-2xl font-extrabold">{title}</h2>
+        <h2 id="sesi-tertahan" className="font-judul text-2xl">{title}</h2>
         <p className="mt-1 text-ink/75">{inRetry ? "Tinggal mengulang soal yang tadi salah." : `Kamu berhenti di soal ${session.currentIndex + 1} dari ${total}.`} Jawabanmu masih ada.</p>
         <ProgressBar className="mt-3" value={session.currentIndex} max={total} ariaLabel="Posisi sesi tersimpan" />
       </div>

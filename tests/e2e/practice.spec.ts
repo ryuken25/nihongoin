@@ -326,7 +326,7 @@ test("hasil tanpa genkouyoushi memakai hanamaru tinta dan footer sejajar", async
 
   await page.getByRole("button", { name: "Kembali ke Belajar" }).click();
   await expect(page.getByRole("heading", { name: "Mau belajar apa hari ini?" })).toBeVisible();
-  const heading = await page.getByRole("heading", { name: "Latihan acak" }).boundingBox();
+  const heading = await page.getByRole("region", { name: "Progres hari ini" }).boundingBox();
   const footerText = await page.getByText(/Nihongoin tidak terafiliasi dengan Japan Foundation/).boundingBox();
   expect(heading).not.toBeNull();
   expect(footerText).not.toBeNull();

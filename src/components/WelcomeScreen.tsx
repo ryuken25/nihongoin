@@ -11,7 +11,7 @@ export function WelcomeScreen({ children }: { children: ReactNode }) {
       <StationScene lulu="sambutan" className="-mx-4 -mt-10 h-[46dvh] min-h-72 sm:mx-0 sm:mt-0 sm:rounded-lg lg:row-span-5 lg:h-full lg:rounded-none" />
       <StationSign previous="JFT-Basic" next="JLPT N5 sampai N1" className="relative z-10 mx-auto -mt-20 w-full max-w-md lg:col-start-2 lg:row-start-2 lg:mt-0">
         <p lang="ja" className="font-display text-lg font-bold">にほんごいん</p>
-        <h1 className="mt-1 font-display text-4xl font-extrabold">{brand.name}</h1>
+        <h1 className="mt-1 font-judul text-4xl">{brand.name}</h1>
       </StationSign>
       <p className="mx-auto max-w-md text-center text-lg text-ink/80 lg:col-start-2 lg:row-start-3">Latihan soal JLPT dan JFT-Basic, dibahas pakai bahasa Indonesia.</p>
       <div className="mx-auto flex min-h-31 w-full max-w-md flex-col gap-3 lg:col-start-2 lg:row-start-4">{children}</div>

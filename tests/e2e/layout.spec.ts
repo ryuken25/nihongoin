@@ -58,7 +58,7 @@ for (const width of [360, 1280]) {
 
       if (theme === "dark") {
         await page.goto("/aku");
-        await page.getByRole("button", { name: "Gelap", exact: true }).click();
+        await page.getByRole("button", { name: "Malam", exact: true }).click();
       }
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
 

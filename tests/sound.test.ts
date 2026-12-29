@@ -22,6 +22,7 @@ describe("pengaturan suara", () => {
       theme: "dark",
       story: false,
       sound: true,
+      world: "langit",
     });
   });
 

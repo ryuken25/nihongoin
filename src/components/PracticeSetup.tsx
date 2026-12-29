@@ -8,6 +8,7 @@ import { ExamContentScreen } from "@/components/ExamContentNotice";
 import { useExamContent } from "@/components/ExamContentProvider";
 import { LinePicker, type LineStop } from "@/components/LinePicker";
 import { HeldSession } from "@/components/HeldSession";
+import { PlaceHeader } from "@/components/PlaceHeader";
 import { RailChoice } from "@/components/RailChoice";
 import { StationNumber } from "@/components/StationSign";
 import { TicketStub } from "@/components/TicketStub";
@@ -21,7 +22,7 @@ import { toLocalDateKey } from "@/lib/review";
 export function PracticeSetup() {
   const { state } = useGuest();
   const contentState = useExamContent();
-  if (!contentState.content) return <ExamContentScreen state={contentState}><h1 className="font-display text-3xl font-extrabold">Atur latihan</h1></ExamContentScreen>;
+  if (!contentState.content) return <ExamContentScreen state={contentState}><PlaceHeader place="sekolah" title="Atur latihan" /></ExamContentScreen>;
   return <PracticeSetupForm key={state.onboarding.exam} questions={contentState.content.questions} exam={state.onboarding.exam} />;
 }
 
@@ -82,10 +83,10 @@ function PracticeSetupForm({ questions, exam }: { questions: Question[]; exam: E
 
   return (
     <div className="flex min-w-0 flex-col gap-6 lg:gap-8">
-      <header><h1 className="font-display text-3xl font-extrabold">Atur latihan</h1><p className="mt-2 text-ink/70">Pilih sendiri soal {EXAM_INFO[exam].name} yang mau kamu kerjakan.</p></header>
+      <PlaceHeader place="sekolah" title="Atur latihan">Pilih sendiri soal {EXAM_INFO[exam].name} yang mau kamu kerjakan.</PlaceHeader>
       {state.activeSession ? <HeldSession session={state.activeSession} title="Ada sesi yang belum selesai" /> : null}
       <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-10 xl:grid-cols-[minmax(0,1fr)_21rem]">
-      <div className="flex min-w-0 flex-col gap-5">
+      <div className="panel flex min-w-0 flex-col gap-5">
         <SetupPicker label="Bagian" title="Mau latihan bagian mana?" stops={sectionStops} value={section} onChange={chooseSection} />
         <SetupPicker label="Jenis soal" title="Turun di stasiun mana?" stops={typeStops} value={type} onChange={setType} />
         <fieldset><legend className="font-medium">Jumlah soal</legend><RailChoice className="mt-2" values={[5, 10, 20]} value={count} unit="soal" onChange={setCount} /></fieldset>
@@ -94,7 +95,7 @@ function PracticeSetupForm({ questions, exam }: { questions: Question[]; exam: E
         <TicketStub top={
           <div className="flex items-center gap-4">
             <StationNumber line={exam === "jft" ? "JFT" : exam.toUpperCase()} number={String(selected.length)} size="lg" />
-            <h2 id="tiket-latihan" className="font-display text-xl font-extrabold">Tiket latihanmu</h2>
+            <h2 id="tiket-latihan" className="font-judul text-xl">Tiket latihanmu</h2>
           </div>
         }>
           <p className="text-sm text-ink/75">{available} soal tersedia untuk pilihan ini. Kamu akan mengerjakan {selected.length} soal.</p>
@@ -111,10 +112,10 @@ function SetupPicker({ label, title, stops, value, onChange }: { label: string; 
   return (
     <div>
       <p className="font-medium">{label}</p>
-      <LinePicker label={label} title={title} stops={stops} value={value} onChange={onChange} className="mt-2 flex min-h-16 w-full items-center gap-3 border-b-[6px] border-action bg-soft px-3 py-2 text-left">
+      <LinePicker label={label} title={title} stops={stops} value={value} onChange={onChange} className="mt-2 flex min-h-16 w-full items-center gap-3 rounded-xl border-2 border-b-4 border-line bg-surface px-3 py-2 text-left hover:border-action">
         <StationNumber line={current.badge} />
         <span className="min-w-0 flex-1 break-words font-display text-lg font-extrabold leading-snug">{current.name}</span>
-        <span className="shrink-0 font-bold text-action underline underline-offset-4">Ganti</span>
+        <span className="shrink-0 rounded-full bg-soft px-3 py-1.5 font-display text-sm font-extrabold text-ink">Ganti</span>
       </LinePicker>
     </div>
   );

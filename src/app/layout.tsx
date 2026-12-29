@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { M_PLUS_Rounded_1c, Noto_Sans_JP } from "next/font/google";
+import { M_PLUS_Rounded_1c, Noto_Sans_JP, RocknRoll_One } from "next/font/google";
 import type { ReactNode } from "react";
 
 import { brand } from "@/config/brand";
@@ -8,6 +8,7 @@ import { ExamContentProvider } from "@/components/ExamContentProvider";
 import { AccountProvider } from "@/components/AccountProvider";
 import { ServiceWorkerRegistration } from "@/components/ServiceWorkerRegistration";
 import { SiteFooter } from "@/components/SiteFooter";
+import { LOOK_SCRIPT } from "@/lib/look";
 import "./globals.css";
 
 const displayFont = M_PLUS_Rounded_1c({
@@ -16,6 +17,15 @@ const displayFont = M_PLUS_Rounded_1c({
   variable: "--font-mplus",
   display: "swap",
   // Font Jepang dipecah ratusan berkas. Biarkan browser mengambil yang dipakai saja.
+  preload: false,
+});
+
+/** Huruf judul dan papan toko, gayanya seperti papan nama di jalan pertokoan Jepang. */
+const titleFont = RocknRoll_One({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-judul",
+  display: "swap",
   preload: false,
 });
 
@@ -49,9 +59,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="id"
-      className={`${displayFont.variable} ${bodyFont.variable}`}
+      suppressHydrationWarning
+      className={`${titleFont.variable} ${displayFont.variable} ${bodyFont.variable}`}
     >
       <body className="flex min-h-dvh flex-col">
+        <script dangerouslySetInnerHTML={{ __html: LOOK_SCRIPT }} />
         <ServiceWorkerRegistration />
         <GuestProvider>
           <ExamContentProvider>

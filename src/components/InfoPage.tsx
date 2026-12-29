@@ -9,7 +9,7 @@ export function InfoPage({ title, children }: { title: string; children: ReactNo
   return (
     <article className="mx-auto w-full max-w-3xl px-4 pb-12 pt-5 lg:max-w-[72rem] lg:px-10 lg:pt-8">
       <HomeButton showLabel />
-      <h1 className="mb-7 mt-6 font-display text-4xl font-extrabold leading-tight lg:mb-10 lg:text-5xl">{title}</h1>
+      <h1 className="mb-7 mt-6 font-judul text-4xl leading-tight lg:mb-10 lg:text-5xl">{title}</h1>
       {children}
     </article>
   );
@@ -18,7 +18,7 @@ export function InfoPage({ title, children }: { title: string; children: ReactNo
 export function InfoSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="border-t-2 border-line py-5 lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-10 lg:py-7">
-      <h2 className="font-display text-xl font-extrabold leading-snug">{title}</h2>
+      <h2 className="font-judul text-xl leading-snug">{title}</h2>
       <div className="mt-2 flex max-w-[42rem] flex-col gap-3 leading-relaxed lg:mt-0">{children}</div>
     </section>
   );

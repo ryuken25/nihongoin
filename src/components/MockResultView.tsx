@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Button } from "@/components/Button";
 import { DateStamp } from "@/components/DateStamp";
 import { Furigana } from "@/components/Furigana";
-import { Lulu } from "@/components/Lulu";
+import { LuluStage } from "@/components/LuluStage";
 import { ResultTrain } from "@/components/ResultTrain";
 import type { ExamId } from "@/config/exams";
 import { PEMERAN } from "@/config/pemeran";
@@ -77,19 +77,18 @@ export function MockResultView({ exam, result, furigana, onDone }: { exam: ExamI
     <div data-mock-result className="flex min-w-0 flex-col gap-10 pb-6">
       <header className="flex min-w-0 flex-col gap-5 lg:max-w-3xl">
         <div className="flex items-center gap-4 sm:gap-6">
-          <Lulu scene={scene} className="h-28 w-28 shrink-0 sm:h-40 sm:w-40" />
-          <div className="min-w-0 flex-1">
-            <h1 className="font-display text-2xl font-black sm:text-5xl">{result.correct} dari {result.total} benar</h1>
-            <p className="mt-1 text-lg text-ink/75">{result.percentage}% jawaban benar</p>
-          </div>
+          <LuluStage scene={scene} className="min-w-0 flex-1">
+            <h1 className="font-judul text-2xl sm:text-4xl">{result.correct} dari {result.total} benar</h1>
+            <p className="mt-1 text-ink/75">{result.percentage}% jawaban benar</p>
+          </LuluStage>
           <span className="max-sm:hidden"><DateStamp exam={exam} dateKey={toLocalDateKey(new Date(result.submittedAt))} seed={String(result.submittedAt)} animate /></span>
         </div>
         <ResultTrain cars={result.reviews.map((review) => review.correct ? "right" : "missed")} />
         <p className="text-ink/75">{result.automatic ? "Waktu habis, jadi simulasi dikumpulkan otomatis. " : ""}Ini hasil soal latihan, bukan nilai resmi atau prediksi kelulusan.</p>
       </header>
-      <div className="grid min-w-0 gap-10 lg:grid-cols-2">
-        <section aria-labelledby="nilai-bagian">
-          <h2 id="nilai-bagian" className="font-display text-xl font-extrabold">Nilai per kelompok</h2>
+      <div className="grid min-w-0 gap-6 lg:grid-cols-2">
+        <section aria-labelledby="nilai-bagian" className="panel">
+          <h2 id="nilai-bagian" className="font-judul text-xl">Nilai per kelompok</h2>
           <ul className="mt-4 flex flex-col gap-5">
             {result.scoringSections.map((part) => (
               <li key={part.id}>
@@ -104,14 +103,14 @@ export function MockResultView({ exam, result, furigana, onDone }: { exam: ExamI
             ))}
           </ul>
         </section>
-        <section aria-labelledby="perlu-dilatih">
-          <h2 id="perlu-dilatih" className="font-display text-xl font-extrabold">Bagian yang perlu dilatih</h2>
+        <section aria-labelledby="perlu-dilatih" className="panel">
+          <h2 id="perlu-dilatih" className="font-judul text-xl">Bagian yang perlu dilatih</h2>
           {weak.length ? <ul className="mt-2 divide-y-2 divide-line">{weak.map((part) => <li key={part.id} className="flex items-center justify-between gap-4 py-2"><span className="min-w-0 font-medium"><Furigana text={part.label} enabled={furigana} /><span className="block text-sm font-normal text-ink/75">{part.correct} dari {part.total} benar</span></span><Link href={`/latihan?bagian=${part.id}`} aria-label={`Latih ${stripFurigana(part.label)}`} className="group inline-flex min-h-11 shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"><span className="papan-maju flex h-10 items-center bg-action pl-4 pr-6 font-display font-extrabold text-action-contrast transition-transform duration-100 group-hover:translate-x-0.5 motion-reduce:transition-none">Latih</span></Link></li>)}</ul> : <p className="mt-3 text-ink/75">Semua bagian benar. Tidak ada yang perlu dilatih dari sesi ini.</p>}
         </section>
       </div>
       <Button size="lg" className="self-start" onClick={onDone}>Kembali ke Ujian</Button>
       <section aria-labelledby="pembahasan-simulasi">
-        <h2 id="pembahasan-simulasi" className="font-display text-2xl font-extrabold">Pembahasan tiap soal</h2>
+        <h2 id="pembahasan-simulasi" className="font-judul text-2xl">Pembahasan tiap soal</h2>
         <p className="mt-1 text-ink/75">Soal yang sudah benar dilipat. Ketuk untuk membukanya.</p>
         <div className="mt-4 border-t-2 border-line">{result.reviews.map((review, index) => <Review key={review.question.id} review={review} index={index} furigana={furigana} />)}</div>
       </section>

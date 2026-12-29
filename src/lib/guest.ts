@@ -1,3 +1,4 @@
+import { DEFAULT_WORLD, isWorld, type WorldId } from "@/config/worlds";
 import type { ExamId } from "@/config/exams";
 import type { ReviewRecord } from "@/lib/review";
 
@@ -132,6 +133,8 @@ export interface GuestState {
   settings: {
     furigana: boolean;
     theme: Theme;
+    /** Dunia yang dipilih: warna dan pemandangan seluruh app. */
+    world: WorldId;
     story: boolean;
     sound: boolean;
     /** Soal dibacakan begitu muncul. */
@@ -168,7 +171,7 @@ export function createDefaultGuestState(): GuestState {
       levelCheckAnswers: [],
       suggestedExam: null,
     },
-    settings: { furigana: true, theme: "light", story: true, sound: true, autoRead: false },
+    settings: { furigana: true, theme: "light", world: DEFAULT_WORLD, story: true, sound: true, autoRead: false },
     reviews: {},
     lastAnsweredAt: {},
     activity: {},
@@ -221,7 +224,7 @@ export function normalizeGuestState(value: unknown): GuestState {
     ...candidate,
     schemaVersion: GUEST_SCHEMA_VERSION,
     onboarding,
-    settings: { ...defaults.settings, ...candidate.settings },
+    settings: { ...defaults.settings, ...candidate.settings, world: isWorld(candidate.settings?.world) ? candidate.settings.world : DEFAULT_WORLD },
     reviews: candidate.reviews ?? {},
     lastAnsweredAt: candidate.lastAnsweredAt ?? {},
     activeSession: candidate.activeSession ? {

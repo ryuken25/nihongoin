@@ -7,6 +7,7 @@ import { BackSign } from "@/components/BackSign";
 import { Button } from "@/components/Button";
 import { Furigana } from "@/components/Furigana";
 import { useGuest } from "@/components/GuestProvider";
+import { LevelUp } from "@/components/LevelUp";
 import { Lulu } from "@/components/Lulu";
 import { StationSign } from "@/components/StationSign";
 import { TrainLoading } from "@/components/TrainLoading";
@@ -28,6 +29,7 @@ import {
   saveWritingRound,
   unitAfter,
   wordWithReading,
+  writingLessonId,
   writingStamp,
 } from "@/lib/writing-progress";
 
@@ -55,6 +57,7 @@ export function WritingSession({ unit }: { unit: WritingUnit }) {
   const [attempt, setAttempt] = useState(0);
   const [loaded, setLoaded] = useState<{ characters: WritingCharacter[] } | { failed: true; offline: boolean } | null>(null);
   const [round, setRound] = useState<Round | null>(null);
+  const [stampedBefore] = useState(() => Boolean(writingStamp(state.stamps, unitId)));
   const [results, setResults] = useState<Record<string, WritingResult>>({});
   const [finished, setFinished] = useState(false);
 
@@ -96,7 +99,7 @@ export function WritingSession({ unit }: { unit: WritingUnit }) {
         <BackToMap unit={unit} />
         <div role="alert" className="flex flex-col items-start gap-3">
           <Lulu scene="offline" className="h-36 w-36 pendek:h-24 pendek:w-24" />
-          <h1 className="font-display text-2xl font-extrabold">Goresannya belum sampai</h1>
+          <h1 className="font-judul text-2xl">Goresannya belum sampai</h1>
           <p className="text-ink/75">{loaded.offline ? "Kamu sedang offline. Stasiun yang pernah dibuka tetap bisa dipakai tanpa internet." : "Datanya belum bisa dimuat. Cek internetmu, lalu coba lagi."}</p>
         </div>
         <Button size="lg" onClick={() => { setLoaded(null); setAttempt((count) => count + 1); }}>Coba lagi</Button>
@@ -114,6 +117,7 @@ export function WritingSession({ unit }: { unit: WritingUnit }) {
         characters={loaded.characters}
         results={results}
         repeated={round.repeated}
+        newStampId={stampedBefore || round.repeated ? undefined : writingLessonId(unitId)}
         earnedAt={writingStamp(state.stamps, unit.id)?.earnedAt}
         onRepeat={(characters) => {
           setRound(freshRound(characters, true));
@@ -335,7 +339,7 @@ function BackToMap({ unit }: { unit: WritingUnit }) {
   return <BackSign href={`/menulis/${mapOfLine(unit.line)}`}>Ke peta</BackSign>;
 }
 
-function WritingUnitResult({ unit, characters, results, repeated, earnedAt, onRepeat }: { unit: WritingUnit; characters: WritingCharacter[]; results: Record<string, WritingResult>; repeated: boolean; earnedAt?: string; onRepeat: (characters: WritingCharacter[]) => void }) {
+function WritingUnitResult({ unit, characters, results, repeated, newStampId, earnedAt, onRepeat }: { unit: WritingUnit; characters: WritingCharacter[]; results: Record<string, WritingResult>; repeated: boolean; newStampId?: string; earnedAt?: string; onRepeat: (characters: WritingCharacter[]) => void }) {
   const router = useRouter();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const units = unitsOfLine(unit.line);
@@ -359,9 +363,10 @@ function WritingUnitResult({ unit, characters, results, repeated, earnedAt, onRe
     <div data-writing-result className="flex min-w-0 flex-col gap-7 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start lg:gap-12 pendek:grid pendek:grid-cols-2 pendek:items-start pendek:gap-6">
       <div className="flex min-w-0 flex-col gap-6">
         <StationSign previous={units[place - 1]?.chars.slice(0, 5)} next={units[place + 1]?.chars.slice(0, 5)}>
-          <h1 ref={headingRef} tabIndex={-1} lang="ja" className="font-display text-3xl font-extrabold leading-snug text-balance focus:outline-none sm:text-4xl">{unit.chars}</h1>
+          <h1 ref={headingRef} tabIndex={-1} lang="ja" className="font-judul text-3xl leading-snug text-balance focus:outline-none sm:text-4xl">{unit.chars}</h1>
           <p className="mt-1 font-bold">{characters.length} huruf selesai ditulis</p>
         </StationSign>
+        {newStampId ? <LevelUp sessionId={null} stampIds={[newStampId]} /> : null}
         <div className="flex items-center gap-5">
           {earnedAt ? <WritingStamp unit={unit} earnedAt={earnedAt} /> : null}
           <p className="min-w-0 text-ink/80">{missed.length > 0
@@ -375,7 +380,7 @@ function WritingUnitResult({ unit, characters, results, repeated, earnedAt, onRe
         <BackToMap unit={unit} />
       </div>
       <section aria-labelledby="tulisanmu" className="min-w-0">
-        <h2 id="tulisanmu" className="font-display text-2xl font-extrabold">Tulisanmu</h2>
+        <h2 id="tulisanmu" className="font-judul text-2xl">Tulisanmu</h2>
         <ul className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(5.25rem,1fr))] gap-x-3 gap-y-4 lg:grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))]">
           {characters.map((character) => {
             const result = results[character.char];

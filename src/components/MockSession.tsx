@@ -10,6 +10,7 @@ import { BackSign } from "@/components/BackSign";
 import { Button } from "@/components/Button";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { Furigana } from "@/components/Furigana";
+import { PlaceHeader } from "@/components/PlaceHeader";
 import { Lulu } from "@/components/Lulu";
 import { MockAudio } from "@/components/MockAudio";
 import { MockResultView } from "@/components/MockResultView";
@@ -50,7 +51,7 @@ function UnavailableScreen({ title, children, onBack }: { title: string; childre
   return (
     <div className="flex max-w-2xl flex-col items-start gap-4">
       <Lulu scene="kosong" className="h-36 w-36" />
-      <h1 className="font-display text-3xl font-extrabold">{title}</h1>
+      <h1 className="font-judul text-3xl">{title}</h1>
       <p className="text-ink/75">{children}</p>
       <Button size="lg" onClick={onBack}>Kembali ke Ujian</Button>
     </div>
@@ -258,7 +259,7 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
     return (
       <div className="flex max-w-2xl flex-col items-start gap-4">
         <Lulu scene="offline" className="h-36 w-36" />
-        <h1 className="font-display text-3xl font-extrabold">Simulasi belum bisa dibuka</h1>
+        <h1 className="font-judul text-3xl">Simulasi belum bisa dibuka</h1>
         <p role="alert" className="text-ink/75">Cek internetmu, lalu coba lagi. Kalau simulasimu sedang berjalan, jawabannya aman tapi waktunya tetap jalan.</p>
         <div className="flex flex-wrap gap-3">
           <Button size="lg" onClick={() => { setLoading(true); void refresh(true); }}>Coba lagi</Button>
@@ -273,13 +274,10 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
     const contentAvailable = availableExams[exam];
     return (
       <div className="flex max-w-3xl flex-col gap-7">
-        <header>
-          <h1 className="font-display text-3xl font-extrabold sm:text-4xl">Simulasi mini 12 soal</h1>
-          <p className="mt-2 text-ink/75">Soal contoh untuk latihan, bukan soal resmi.</p>
-        </header>
-        <div className="grid gap-7 sm:grid-cols-2 sm:gap-10">
+        <PlaceHeader place="balai" title="Simulasi mini 12 soal">Soal contoh untuk latihan, bukan soal resmi.</PlaceHeader>
+        <div className="panel grid gap-7 sm:grid-cols-2 sm:gap-10">
           <section aria-labelledby="urutan-simulasi">
-            <h2 id="urutan-simulasi" className="font-display text-xl font-extrabold">Urutan {EXAM_INFO[exam].name}</h2>
+            <h2 id="urutan-simulasi" className="font-judul text-xl">Urutan {EXAM_INFO[exam].name}</h2>
             <ol className="relative mt-3">
               <span aria-hidden className="absolute bottom-7 left-[1.0625rem] top-7 w-2.5 bg-action" />
               {timedSections[exam].map((item, index) => (
@@ -291,7 +289,7 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
             </ol>
           </section>
           <section aria-labelledby="aturan-simulasi">
-            <h2 id="aturan-simulasi" className="font-display text-xl font-extrabold">Aturan mainnya</h2>
+            <h2 id="aturan-simulasi" className="font-judul text-xl">Aturan mainnya</h2>
             <ul className="mt-3 flex flex-col gap-3 text-ink/85">
               <li className="font-bold text-ink">Waktu tetap berjalan walaupun halaman ini ditutup atau dimuat ulang.</li>
               <li>Jawaban tersimpan setiap kali kamu memilih.</li>
@@ -347,7 +345,7 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
     <div className="flex min-w-0 flex-col gap-5 pb-5">
       <div className="sticky top-0 z-10 -mx-4 -mt-6 flex items-center justify-between gap-3 border-b-2 border-line bg-paper px-4 py-2 pt-[calc(0.5rem+env(safe-area-inset-top))] sm:mx-0 sm:px-0 lg:mt-0">
         <div className="min-w-0">
-          <h1 className="font-display text-xl font-extrabold leading-tight sm:text-2xl">{section.label}</h1>
+          <h1 className="font-judul text-xl leading-tight sm:text-2xl">{section.label}</h1>
           <p className="text-sm text-ink/75">Soal {position + 1} dari {section.questionCount}, {sectionWord} {view.activeSectionIndex + 1} dari {view.sections.length}</p>
         </div>
         <div className="shrink-0 text-right"><p aria-hidden className="text-xs text-ink/75">{view.exam === "jft" ? "Sisa waktu total" : "Sisa waktu blok"}</p><p aria-label={view.exam === "jft" ? "Sisa waktu total" : "Sisa waktu blok"} role="timer" className={`font-display text-2xl font-extrabold leading-tight tabular-nums sm:text-3xl ${(deadline ?? now) - now < 60_000 ? "text-wrong" : ""}`}>{formatClock((deadline ?? now) - now)}</p></div>
