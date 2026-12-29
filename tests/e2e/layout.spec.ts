@@ -104,7 +104,7 @@ test("footer hanya ada di halaman utama, Tentang, dan Privasi tanpa kontak conto
   await expect(page.getByRole("heading", { name: "Belanja di konbini" })).toBeVisible();
   await expect(page.locator("footer")).toHaveCount(0);
   await page.getByRole("button", { name: "Baca materi dulu" }).click();
-  await expect(page.getByRole("button", { name: "Keluar dari materi" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Keluar dari materi" })).toBeVisible();
   await expect(page.locator("footer")).toHaveCount(0);
 });
 

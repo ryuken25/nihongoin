@@ -253,7 +253,7 @@ test("keluar di tengah materi lalu melanjutkan kartu yang sama", async ({ page }
   await page.getByRole("button", { name: "Lanjut", exact: true }).click();
   await page.getByRole("button", { name: "Lanjut", exact: true }).click();
   await expect(page.getByRole("heading", { name: lesson.cards[2]!.title })).toBeVisible();
-  await page.getByRole("button", { name: "Keluar dari materi" }).click();
+  await page.getByRole("link", { name: "Keluar dari materi" }).click();
   await page.getByRole("button", { name: "Baca materi dulu" }).click();
   await expect(page.getByRole("heading", { name: lesson.cards[2]!.title })).toBeVisible();
   await page.reload();
@@ -421,7 +421,7 @@ test("lewati materi, keluar, dan lanjut dapat dipakai dengan keyboard", async ({
   await expectMaterialReady(page);
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("ArrowRight");
-  await activateWithKeyboard(page, page.getByRole("button", { name: "Keluar dari materi" }));
+  await activateWithKeyboard(page, page.getByRole("link", { name: "Keluar dari materi" }));
   await activateWithKeyboard(page, page.getByRole("button", { name: "Baca materi dulu" }));
   await expect(page.getByRole("heading", { name: lesson.cards[2]!.title })).toBeVisible();
   await activateWithKeyboard(page, page.getByRole("button", { name: "Lewati, langsung latihan" }));

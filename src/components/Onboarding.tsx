@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 
 import { AnswerChoice } from "@/components/AnswerChoice";
+import { BackSign } from "@/components/BackSign";
 import { Button } from "@/components/Button";
 import { examContentLoadingLabel, useExamContent, type ExamContentValue } from "@/components/ExamContentProvider";
 import { Furigana } from "@/components/Furigana";
@@ -104,10 +105,10 @@ export function Onboarding() {
             {notice ? <p role="alert" className="font-medium text-wrong">{notice}</p> : null}
             <Button variant="secondary" size="lg" onClick={leaveForDashboard}>Simpan dan keluar</Button>
           </div>
-          <TextButton className="self-center" onClick={() => updateGuest((current) => ({
+          <BackSign onClick={() => updateGuest((current) => ({
             ...current,
             onboarding: { ...current.onboarding, suggestedExam: null, levelCheckIndex: LEVEL_CHECK_QUESTIONS.length - 1 },
-          }))}>Kembali ke soal terakhir</TextButton>
+          }))}>Kembali ke soal terakhir</BackSign>
         </div>
       );
     }
@@ -120,15 +121,17 @@ export function Onboarding() {
     const selected = onboarding.levelCheckAnswers[index];
     return (
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-5 px-4 py-5 lg:py-10 pendek:gap-3 pendek:py-2">
-        <div className="flex items-center justify-between gap-3">
-          <TextButton onClick={() => {
+        <div className="flex items-center justify-between gap-2">
+          <BackSign onClick={() => {
             if (index === 0) {
               goBack("start");
             } else {
               updateGuest((current) => ({ ...current, onboarding: { ...current.onboarding, levelCheckIndex: index - 1 } }));
             }
-          }}>Kembali</TextButton>
-          <TextButton onClick={leaveForDashboard}>Simpan dan keluar</TextButton>
+          }}>Kembali</BackSign>
+          <button type="button" onClick={leaveForDashboard} className="group inline-flex min-h-11 min-w-0 items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">
+            <span className="flex h-10 items-center border-2 border-action whitespace-nowrap bg-surface px-2 font-display text-sm font-extrabold text-action group-hover:bg-soft sm:px-4 sm:text-base">Simpan dan keluar</span>
+          </button>
         </div>
         <SessionProgressTrack value={index} max={LEVEL_CHECK_QUESTIONS.length} currentIndex={index} label={`Cek level, soal ${index + 1} dari ${LEVEL_CHECK_QUESTIONS.length}`} ariaLabel="Progres cek level" />
         <h1 lang="ja" className="mt-2 font-display text-2xl font-bold leading-relaxed pendek:mt-0 pendek:text-xl"><Furigana text={question.prompt} enabled={false} /></h1>
@@ -173,7 +176,7 @@ export function Onboarding() {
 
   return (
     <div data-line={onboarding.kanaFirst && step !== "exam" ? "kana" : undefined} className="mx-auto flex w-full max-w-3xl flex-col px-4 pb-10 pt-5 lg:min-h-dvh lg:max-w-5xl lg:justify-center lg:px-10 lg:py-10 pendek:pt-2">
-      <TextButton className="self-start" onClick={() => goBack(step === "exam" ? "welcome" : step === "target" ? "exam" : "target")}>Kembali</TextButton>
+      <BackSign onClick={() => goBack(step === "exam" ? "welcome" : step === "target" ? "exam" : "target")}>Kembali</BackSign>
       <div className="mb-6 mt-3 flex flex-col gap-6 md:mb-8 md:flex-row-reverse md:items-end md:justify-between pendek:mb-4 pendek:mt-1">
         <OnboardingTicket step={stepNumber} line={onboarding.unknownLevel ? "?" : onboarding.kanaFirst ? "あ" : EXAM_INFO[onboarding.exam].shortName} minutes={onboarding.targetMinutes} />
         <div className="min-w-0">
@@ -231,10 +234,6 @@ export function Onboarding() {
       ) : null}
     </div>
   );
-}
-
-function TextButton({ className, children, onClick }: { className?: string; children: string; onClick: () => void }) {
-  return <button type="button" onClick={onClick} className={cn("min-h-11 min-w-11 font-bold text-action underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action", className)}>{children}</button>;
 }
 
 /** Pemberhentian di peta jalur. Yang `upright` berdiri tegak di rel mendatar saat layarnya cukup lebar. */

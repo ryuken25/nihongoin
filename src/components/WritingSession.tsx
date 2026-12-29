@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
+import { BackSign } from "@/components/BackSign";
 import { Button } from "@/components/Button";
 import { Furigana } from "@/components/Furigana";
 import { useGuest } from "@/components/GuestProvider";
@@ -229,7 +229,7 @@ function WritingRound({ unit, round, onSkipLearning, onWritten, onAllRecalled, o
     <div ref={layoutRef} data-writing-session className="writing-layout grid min-w-0 gap-x-10 gap-y-3 pendek:gap-x-6 pendek:gap-y-2">
       {element}
       <div className="writing-top min-w-0">
-        <div className="flex items-center justify-between gap-3">
+        <div className="mb-2 flex items-center justify-between gap-3">
           <BackToMap unit={unit} />
           {onSkipLearning && index === round.start && !recalling && !done ? <button type="button" className={cn(textButton, "text-right")} onClick={onSkipLearning}>Aku sudah hafal</button> : null}
         </div>
@@ -332,7 +332,7 @@ function CharacterRail({ list, place, done, hidden, value, total }: { list: Writ
 }
 
 function BackToMap({ unit }: { unit: WritingUnit }) {
-  return <Link href={`/menulis/${mapOfLine(unit.line)}`} prefetch={false} className={textButton}>Ke peta</Link>;
+  return <BackSign href={`/menulis/${mapOfLine(unit.line)}`}>Ke peta</BackSign>;
 }
 
 function WritingUnitResult({ unit, characters, results, repeated, earnedAt, onRepeat }: { unit: WritingUnit; characters: WritingCharacter[]; results: Record<string, WritingResult>; repeated: boolean; earnedAt?: string; onRepeat: (characters: WritingCharacter[]) => void }) {

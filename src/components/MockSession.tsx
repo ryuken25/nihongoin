@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
 import { AnswerChoice } from "@/components/AnswerChoice";
+import { BackSign } from "@/components/BackSign";
 import { Button } from "@/components/Button";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { Furigana } from "@/components/Furigana";
@@ -308,7 +309,7 @@ export function MockSession({ simulationAvailable, availableExams }: { simulatio
         {error ? <p role="alert" className="font-medium text-wrong">{error}</p> : null}
         <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-6">
           {!contentAvailable ? <p role="status" className="font-bold">Masih disiapkan</p> : <Button size="lg" className="sm:min-w-56" disabled={busy} onClick={() => void start()}>{busy ? "Menyiapkan simulasi…" : "Mulai simulasi"}</Button>}
-          <button type="button" className={textButton} onClick={() => router.push("/ujian")}>Kembali ke Ujian</button>
+          <BackSign href="/ujian">Kembali ke Ujian</BackSign>
         </div>
       </div>
     );

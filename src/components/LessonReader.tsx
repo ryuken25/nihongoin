@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, type ReactNode } from "react";
 
+import { BackSign } from "@/components/BackSign";
 import { ExamContentNotice } from "@/components/ExamContentNotice";
 import { useExamContent } from "@/components/ExamContentProvider";
 import { Furigana } from "@/components/Furigana";
@@ -78,7 +79,7 @@ export function LessonReader({ lesson }: { lesson: LessonLevel }) {
   return (
     <div className="flex min-w-0 flex-col gap-4 lg:gap-6">
       <div className="flex flex-wrap items-center justify-between gap-x-6">
-        <button type="button" className={textButton} onClick={() => router.push(basePath)}>Keluar dari materi</button>
+        <BackSign href={basePath}>Keluar dari materi</BackSign>
         <p className="hidden font-medium text-ink/75 xl:block">Kartu {cardIndex + 1} dari {lesson.cards.length}</p>
       </div>
       <SessionProgressTrack className="xl:hidden" value={cardIndex} max={lesson.cards.length} currentIndex={cardIndex} label={`Kartu ${cardIndex + 1} dari ${lesson.cards.length}`} ariaLabel="Posisi kartu materi" />

@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
+import { BackSign } from "@/components/BackSign";
 import { Button } from "@/components/Button";
 import { ExamContentNotice } from "@/components/ExamContentNotice";
 import { useExamContent } from "@/components/ExamContentProvider";
@@ -56,7 +57,7 @@ export function LessonOverview({ lesson, story, questionCount }: {
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
-      <button type="button" onClick={() => router.push("/belajar")} className="min-h-11 self-start font-bold text-action underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">Kembali ke Belajar</button>
+      <BackSign href="/belajar">Kembali ke Belajar</BackSign>
       <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_19rem] lg:grid-rows-[auto_1fr] lg:gap-x-10 xl:grid-cols-[minmax(0,1fr)_22rem]">
         <header className="min-w-0">
           <StationSign previous={siblings[position - 1]} next={siblings[position + 1]}>
