@@ -24,7 +24,7 @@ export function LevelUp({ sessionId, stampIds, className }: { sessionId: string 
   return (
     <section aria-labelledby="naik-level" className={cn("naik-level relative overflow-hidden rounded-2xl border-4 border-[var(--lampu)] bg-surface text-left text-ink", className)}>
       {world ? <WorldView world={world.id} theme={state.settings.theme} className="block h-32 w-full" /> : null}
-      <Lulu scene="sambutan" className={cn("absolute right-2 h-24 w-24", world ? "top-11" : "bottom-0")} />
+      <Lulu scene="sambutan" wearing={world?.id} className={cn("absolute right-2 h-24 w-24", world ? "top-11" : "bottom-0")} />
       <div className="px-5 pb-5 pr-28 pt-4">
         <h2 id="naik-level" className="font-judul text-2xl leading-snug">Naik ke level {level}</h2>
         <p className="mt-1 text-ink/75">{world ? `Tema ${world.name} sekarang bisa kamu pakai.` : "Terus kumpulkan poin untuk membuka tema berikutnya."}</p>

@@ -1,9 +1,9 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { isWorld, WORLDS, worldsOpenedBetween } from "@/config/worlds";
+import { DEFAULT_WORLD, isWorld, WORLDS, worldsOpenedBetween } from "@/config/worlds";
 import { createDefaultGuestState, normalizeGuestState, type PracticeAttempt } from "@/lib/guest";
 import { levelOfPoints, levelProgress, levelWithout, pointsForLevel, studyPoints } from "@/lib/level";
 
@@ -88,5 +88,13 @@ describe("pilihan tema", () => {
     expect(normalizeGuestState({ ...state, settings: { ...state.settings, world: "yuki" } }).settings.world).toBe("yuki");
     expect(normalizeGuestState({ ...state, settings: { ...state.settings, world: "bulan" } } as never).settings.world).toBe("langit");
     expect(isWorld("bulan")).toBe(false);
+  });
+});
+
+describe("baju Lulu", () => {
+  it.each(WORLDS.filter((world) => world.id !== DEFAULT_WORLD).map((world) => world.id))("lengkap untuk tema %s", (world) => {
+    for (const pose of ["welcome", "finish", "rest", "review", "study", "correct", "retry"]) {
+      expect(existsSync(path.join(process.cwd(), "public", "lulu", `${pose}-${world}.webp`)), pose).toBe(true);
+    }
   });
 });
