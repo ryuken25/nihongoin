@@ -34,7 +34,7 @@ test("situs langsung membuka layar masuk dan isi app tertutup", async ({ page })
     expect(new URL(page.url()).pathname).toBe(url);
   }
   await expect(page.getByRole("link", { name: /tanpa akun/ })).toHaveCount(0);
-  for (const [url, title] of [["/tentang", "Tentang Nihongoin"], ["/privasi", /privasi/i]] as const) {
+  for (const [url, title] of [["/tentang", "Tentang Nihongoin"], ["/privasi", /privasi/i], ["/hapus-akun", "Hapus akun Nihongoin"]] as const) {
     await page.goto(url);
     await expect(page.getByRole("heading", { name: title, level: 1 })).toBeVisible();
   }

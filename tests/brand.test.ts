@@ -12,8 +12,8 @@ describe("alamat kontak", () => {
     expect(hasUsableContactEmail("halo@example.com")).toBe(true);
   });
 
-  it("tidak menawarkan alamat bawaan yang bukan alamat asli", () => {
-    expect(brand.contactEmail.endsWith(".example")).toBe(true);
-    expect(contactEmailAvailable).toBe(false);
+  it("menampilkan alamat kontak asli di halaman privasi dan hapus akun", () => {
+    expect(hasUsableContactEmail(brand.contactEmail)).toBe(true);
+    expect(contactEmailAvailable).toBe(true);
   });
 });

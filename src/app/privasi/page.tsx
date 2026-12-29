@@ -5,6 +5,7 @@ export const metadata = { title: "Privasi" };
 
 export default function PrivacyPage() {
   return <InfoPage title="Privasi">
+    <p className="mb-7 max-w-[42rem] leading-relaxed">Halaman ini berlaku untuk situs dan app Android {brand.name} yang dibuat oleh Wyna Dev.</p>
     <InfoSection title="Yang disimpan di perangkatmu">
       <p>Jawaban, jadwal ulangan, pengaturan, soal yang disimpan, dan laporan soal juga disimpan di perangkat ini. Halaman dan audio latihan yang sudah dibuka ikut disimpan supaya bisa dipakai tanpa internet. Saat kamu keluar dari akun, progres di perangkat ini dihapus.</p>
     </InfoSection>
@@ -21,7 +22,7 @@ export default function PrivacyPage() {
       <p>App ini tidak memasang iklan atau alat pelacak.</p>
     </InfoSection>
     <InfoSection title="Menghapus data">
-      <p>Di <a className={infoLink} href="/aku">tab Aku</a> kamu bisa mengunduh datamu, keluar dari semua perangkat, atau menghapus akun. Menghapus akun akan menghapus progres, laporan, dan simulasi yang tertaut ke akun itu. Beberapa catatan pembatas permintaan tanpa alamat IP atau email asli bisa tersisa sementara sebelum dibersihkan.</p>
+      <p>Di <a className={infoLink} href="/aku">tab Aku</a> kamu bisa mengunduh datamu, keluar dari semua perangkat, atau menghapus akun. Kalau app-nya sudah tidak terpasang, ikuti <a className={infoLink} href="/hapus-akun">cara hapus akun</a>. Menghapus akun akan menghapus progres, laporan, dan simulasi yang tertaut ke akun itu. Beberapa catatan pembatas permintaan tanpa alamat IP atau email asli bisa tersisa sementara sebelum dibersihkan.</p>
     </InfoSection>
     {contactEmailAvailable ? <p className="border-t-2 border-line pt-5">Pertanyaan privasi dapat dikirim ke <a className={infoLink} href={`mailto:${brand.contactEmail}`}>{brand.contactEmail}</a>.</p> : null}
   </InfoPage>;
