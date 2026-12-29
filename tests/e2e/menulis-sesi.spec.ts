@@ -241,3 +241,18 @@ test("soal kanji yang meleset menawarkan cara nulis di halaman hasil", async ({ 
   await page.getByRole("button", { name: "Cara nulis 起きます" }).click();
   await expect(page.getByRole("dialog", { name: "Cara nulis 起きます" }).locator("[data-kotak-tulis]")).toBeVisible();
 });
+
+test("sesi yang ditinggal lanjut dari huruf berikutnya, dan Ulangi huruf ini membuka huruf lagi", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await seedCompletedGuest(page);
+  await page.goto("/menulis/hiragana-01");
+  await page.getByRole("button", { name: "Langsung tiru" }).click();
+  await fillWithExamples(page, page.locator("[data-writing-session]"));
+  await expect(page.getByRole("button", { name: "Lanjut", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Ulangi huruf ini" }).click();
+  await expect(page.getByRole("button", { name: "Lanjut", exact: true })).toHaveCount(0);
+  await fillWithExamples(page, page.locator("[data-writing-session]"));
+  await page.getByRole("button", { name: "Lanjut", exact: true }).click();
+  await page.reload();
+  await expect(page.locator("[data-kotak-tulis]")).toHaveAttribute("aria-label", /い/);
+});

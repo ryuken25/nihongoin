@@ -1,24 +1,31 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { unitsOfLine } from "@/lib/goresan";
 import { createDefaultGuestState, type GuestState } from "@/lib/guest";
 import { progressPayload } from "@/lib/progress";
 import { progressSyncSchema } from "@/lib/progress-schema";
 import { toLocalDateKey } from "@/lib/review";
+import { studyMinutes } from "@/lib/study-time";
 import {
+  addWritingTime,
   defaultWritingMap,
   finishedUnits,
   finishWritingUnit,
+  forgetWriting,
   formatKun,
   isStudyDay,
   kanaComesFirst,
   kanjiMapOf,
   nextWritingUnit,
   recallOrder,
+  savedWritingRound,
+  saveWritingRound,
+  storedWritingTimes,
   unitAfter,
   unitsOfMap,
   wordWithReading,
   writingMapOfPath,
+  writingTimesOf,
   WRITING_MAPS,
 } from "@/lib/writing-progress";
 
@@ -99,5 +106,36 @@ describe("soal menulis dari ingatan", () => {
     expect(wordWithReading("大人", "おとな")).toBe("{大人|おとな}");
     expect(formatKun("い.れる")).toBe("い(れる)");
     expect(formatKun("ひと")).toBe("ひと");
+  });
+});
+
+describe("sesi menulis yang ditinggal", () => {
+  function memory() {
+    const items = new Map<string, string>();
+    return { getItem: (key: string) => items.get(key) ?? null, setItem: (key: string, value: string) => void items.set(key, value), removeItem: (key: string) => void items.delete(key) };
+  }
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("hanya melanjutkan stasiun yang sama dan menolak isi yang rusak", () => {
+    vi.stubGlobal("sessionStorage", memory());
+    const round = { unit: "hiragana-01", learn: "あいうえお", recall: "おえういあ", index: 2, results: {}, repeated: false };
+    saveWritingRound(round);
+    expect(savedWritingRound("hiragana-01", "あいうえお")).toEqual(round);
+    expect(savedWritingRound("hiragana-02", "かきくけこ")).toBeNull();
+    saveWritingRound({ ...round, index: 10 });
+    expect(savedWritingRound("hiragana-01", "あいうえお")).toBeNull();
+  });
+
+  it("menghitung waktu menulis ke target harian dan bisa dilupakan", () => {
+    vi.stubGlobal("sessionStorage", memory());
+    vi.stubGlobal("localStorage", memory());
+    const start = new Date(2026, 11, 29, 9, 0, 0).getTime();
+    for (let letter = 0; letter < 10; letter += 1) addWritingTime(new Date(start + letter * 20_000));
+    expect(studyMinutes(writingTimesOf(storedWritingTimes()), "2026-12-29")).toBe(3);
+    addWritingTime(new Date(start + 86_400_000));
+    expect(writingTimesOf(storedWritingTimes())).toHaveLength(1);
+    forgetWriting();
+    expect(writingTimesOf(storedWritingTimes())).toEqual([]);
+    expect(writingTimesOf("{rusak")).toEqual([]);
   });
 });

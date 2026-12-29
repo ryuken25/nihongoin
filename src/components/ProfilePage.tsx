@@ -23,7 +23,7 @@ import { createId } from "@/lib/id";
 import { createSessionSeed, makeActiveSession, selectPracticeQuestions } from "@/lib/practice";
 import { formatReviewDue, toLocalDateKey } from "@/lib/review";
 import { changeSavedQuestion } from "@/lib/progress";
-import { finishedUnits, kanjiMapOf, unitsOfMap } from "@/lib/writing-progress";
+import { finishedUnits, kanjiMapOf, forgetWriting, unitsOfMap } from "@/lib/writing-progress";
 
 export function ProfilePage() {
   const router = useRouter();
@@ -70,6 +70,7 @@ export function ProfilePage() {
     setAccountBusy(true);
     try {
       await logout(allDevices);
+      forgetWriting();
       setAccountMessage(allDevices ? "Kamu sudah keluar dari semua perangkat. Progres akun di perangkat ini dihapus; pengaturan tampilan tetap ada." : "Kamu sudah keluar. Progres akun di perangkat ini dihapus; pengaturan tampilan tetap ada.");
     } catch (error) {
       setAccountMessage(error instanceof TypeError ? "Keluar belum berhasil. Cek internetmu, lalu coba lagi." : error instanceof Error ? error.message : "Keluar belum berhasil");
@@ -88,6 +89,7 @@ export function ProfilePage() {
       });
       if (!response.ok) throw new Error("Akun belum bisa dihapus");
       accountDeleted();
+      forgetWriting();
       setConfirmAccountDelete(false);
       setConfirmation("");
       setAccountMessage("Akun dan semua datanya sudah dihapus. Pengaturan tampilan tetap ada.");
@@ -221,7 +223,7 @@ export function ProfilePage() {
         </DangerDialog>
       ) : null}
       {confirmDelete ? (
-        <DangerDialog id="hapus-data" title="Hapus semua data tamu di perangkat?" onCancel={() => setConfirmDelete(false)} action={<Button onClick={async () => { await resetGuest(); router.push("/"); }}>Ya, hapus data di perangkat</Button>}>
+        <DangerDialog id="hapus-data" title="Hapus semua data tamu di perangkat?" onCancel={() => setConfirmDelete(false)} action={<Button onClick={async () => { await resetGuest(); forgetWriting(); router.push("/"); }}>Ya, hapus data di perangkat</Button>}>
           <p>Pilihan awal, progres, ulangan, simpanan, riwayat simulasi, dan laporan di perangkat ini akan dihapus. Akunmu tidak dihapus lewat tombol ini.</p>
         </DangerDialog>
       ) : null}

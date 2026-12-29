@@ -20,9 +20,12 @@ import { toLocalDateKey } from "@/lib/review";
 import { playSound, setSoundEnabled } from "@/lib/sound";
 import {
   finishWritingUnit,
+  addWritingTime,
   formatKun,
   mapOfLine,
   recallOrder,
+  savedWritingRound,
+  saveWritingRound,
   unitAfter,
   wordWithReading,
   writingStamp,
@@ -32,13 +35,22 @@ interface Round {
   /** Huruf yang ditiru dulu. Kosong kalau langsung menulis dari ingatan. */
   learn: WritingCharacter[];
   recall: WritingCharacter[];
+  /** Huruf pertama yang ditampilkan. Lebih dari nol kalau melanjutkan sesi yang ditinggal. */
+  start: number;
+  /** Putaran untuk huruf yang tadi meleset. */
+  repeated: boolean;
 }
 
 const textButton = "inline-flex min-h-11 items-center font-bold text-action underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action";
 
+function freshRound(characters: WritingCharacter[], repeated = false): Round {
+  return { learn: characters, recall: recallOrder(characters), start: 0, repeated };
+}
+
 const needsRepeat = (result?: WritingResult) => Boolean(result && (result.misses > 0 || result.helped > 0));
 
 export function WritingSession({ unit }: { unit: WritingUnit }) {
+  const { id: unitId, chars } = unit;
   const { state, updateGuest } = useGuest();
   const [attempt, setAttempt] = useState(0);
   const [loaded, setLoaded] = useState<{ characters: WritingCharacter[] } | { failed: true; offline: boolean } | null>(null);
@@ -48,17 +60,20 @@ export function WritingSession({ unit }: { unit: WritingUnit }) {
 
   useEffect(() => {
     let active = true;
-    loadWritingUnit(unit.id).then((characters) => {
+    loadWritingUnit(unitId).then((characters) => {
       if (!active) return;
+      const saved = savedWritingRound<WritingResult>(unitId, chars);
+      const pick = (letters: string) => [...letters].flatMap((char) => characters.find((item) => item.char === char) ?? []);
       setLoaded({ characters });
-      setRound({ learn: characters, recall: recallOrder(characters) });
+      setResults(saved?.results ?? {});
+      setRound(saved ? { learn: pick(saved.learn), recall: pick(saved.recall), start: saved.index, repeated: saved.repeated } : freshRound(characters));
     }).catch(() => {
       if (active) setLoaded({ failed: true, offline: !navigator.onLine });
     });
     return () => {
       active = false;
     };
-  }, [attempt, unit.id]);
+  }, [attempt, chars, unitId]);
 
   const failed = loaded !== null && "failed" in loaded;
   useEffect(() => {
@@ -98,13 +113,25 @@ export function WritingSession({ unit }: { unit: WritingUnit }) {
         unit={unit}
         characters={loaded.characters}
         results={results}
+        repeated={round.repeated}
         earnedAt={writingStamp(state.stamps, unit.id)?.earnedAt}
         onRepeat={(characters) => {
-          setRound({ learn: characters, recall: recallOrder(characters) });
+          setRound(freshRound(characters, true));
           setFinished(false);
         }}
       />
     );
+  }
+
+  function written(char: string, result: WritingResult | null, next: number) {
+    if (!round) return;
+    const updated = result ? { ...results, [char]: result } : results;
+    setResults(updated);
+    addWritingTime(new Date());
+    const letters = (list: WritingCharacter[]) => list.map((item) => item.char).join("");
+    saveWritingRound(next < round.learn.length + round.recall.length
+      ? { unit: unit.id, learn: letters(round.learn), recall: letters(round.recall), index: next, results: updated, repeated: round.repeated }
+      : null);
   }
 
   return (
@@ -112,24 +139,25 @@ export function WritingSession({ unit }: { unit: WritingUnit }) {
       key={round.recall.map((item) => item.char).join("") + round.learn.length}
       unit={unit}
       round={round}
-      onSkipLearning={round.learn.length === loaded.characters.length ? () => setRound({ learn: [], recall: recallOrder(loaded.characters) }) : undefined}
-      onRecalled={(char, result) => setResults((current) => ({ ...current, [char]: result }))}
+      onSkipLearning={round.learn.length === loaded.characters.length ? () => setRound({ ...freshRound(loaded.characters, round.repeated), learn: [] }) : undefined}
+      onWritten={written}
       onAllRecalled={() => updateGuest((current) => finishWritingUnit(current, unit.id, new Date().toISOString()))}
       onClose={() => setFinished(true)}
     />
   );
 }
 
-function WritingRound({ unit, round, onSkipLearning, onRecalled, onAllRecalled, onClose }: {
+function WritingRound({ unit, round, onSkipLearning, onWritten, onAllRecalled, onClose }: {
   unit: WritingUnit;
   round: Round;
   onSkipLearning?: () => void;
-  onRecalled: (char: string, result: WritingResult) => void;
+  /** Hasilnya kosong untuk huruf yang ditiru. `next` huruf setelah ini. */
+  onWritten: (char: string, result: WritingResult | null, next: number) => void;
   onAllRecalled: () => void;
   onClose: () => void;
 }) {
   const { state } = useGuest();
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(round.start);
   const [demo, setDemo] = useState(true);
   const [replay, setReplay] = useState(0);
   const [done, setDone] = useState<WritingResult | null>(null);
@@ -162,10 +190,10 @@ function WritingRound({ unit, round, onSkipLearning, onRecalled, onAllRecalled, 
 
   // Di layar pendek kotaknya bisa tergulir keluar layar waktu tombol Lanjut ditekan.
   useEffect(() => {
-    if (index === 0 && mode === "demo") return;
+    if (index === round.start && mode === "demo") return;
     layoutRef.current?.querySelector("[data-kotak-tulis]")?.scrollIntoView({ block: "nearest", behavior: "instant" });
     promptRef.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
-  }, [index, mode]);
+  }, [index, mode, round.start]);
 
   useEffect(() => {
     if (done) actionRef.current?.querySelector("button")?.focus({ preventScroll: true });
@@ -178,8 +206,8 @@ function WritingRound({ unit, round, onSkipLearning, onRecalled, onAllRecalled, 
     }
     setDone(result);
     if (!needsRepeat(result)) playSound("correct", place);
+    onWritten(character.char, recalling ? result : null, index + 1);
     if (!recalling) return;
-    onRecalled(character.char, result);
     if (last) onAllRecalled();
   }
 
@@ -203,7 +231,7 @@ function WritingRound({ unit, round, onSkipLearning, onRecalled, onAllRecalled, 
       <div className="writing-top min-w-0">
         <div className="flex items-center justify-between gap-3">
           <BackToMap unit={unit} />
-          {onSkipLearning && index === 0 && !done ? <button type="button" className={cn(textButton, "text-right")} onClick={onSkipLearning}>Aku sudah hafal</button> : null}
+          {onSkipLearning && index === round.start && !recalling && !done ? <button type="button" className={cn(textButton, "text-right")} onClick={onSkipLearning}>Aku sudah hafal</button> : null}
         </div>
         <CharacterRail list={list} place={place} done={done !== null} hidden={recalling} value={index + (done ? 1 : 0)} total={total} />
       </div>
@@ -221,7 +249,7 @@ function WritingRound({ unit, round, onSkipLearning, onRecalled, onAllRecalled, 
         </div>
       </div>
 
-      <WritingPad key={`${index}-${mode}-${replay}`} character={character} mode={mode} onComplete={complete} className="writing-pad" />
+      <WritingPad key={`${index}-${mode}-${replay}`} character={character} mode={mode} onComplete={complete} onRestart={() => setDone(null)} className="writing-pad" />
 
       <div ref={actionRef} className="writing-action flex min-h-14 min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <p role="status" className="min-w-0 flex-1 basis-40 font-medium">{statusText(mode, done)}</p>
@@ -307,7 +335,7 @@ function BackToMap({ unit }: { unit: WritingUnit }) {
   return <Link href={`/menulis/${mapOfLine(unit.line)}`} prefetch={false} className={textButton}>Ke peta</Link>;
 }
 
-function WritingUnitResult({ unit, characters, results, earnedAt, onRepeat }: { unit: WritingUnit; characters: WritingCharacter[]; results: Record<string, WritingResult>; earnedAt?: string; onRepeat: (characters: WritingCharacter[]) => void }) {
+function WritingUnitResult({ unit, characters, results, repeated, earnedAt, onRepeat }: { unit: WritingUnit; characters: WritingCharacter[]; results: Record<string, WritingResult>; repeated: boolean; earnedAt?: string; onRepeat: (characters: WritingCharacter[]) => void }) {
   const router = useRouter();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const units = unitsOfLine(unit.line);
@@ -338,7 +366,7 @@ function WritingUnitResult({ unit, characters, results, earnedAt, onRepeat }: { 
           {earnedAt ? <WritingStamp unit={unit} earnedAt={earnedAt} /> : null}
           <p className="min-w-0 text-ink/80">{missed.length > 0
             ? <>Yang masih perlu diulang <span lang="ja" className="font-bold text-ink">{missed.map((character) => character.char).join("、")}</span></>
-            : "Semua huruf langsung benar dari ingatan."}</p>
+            : repeated ? "Yang tadi meleset sekarang sudah benar." : "Semua huruf langsung benar dari ingatan."}</p>
         </div>
         <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap pendek:flex-col">
           {following ? <Button size="lg" onClick={() => router.push(`/menulis/${following.id}`)}>Lanjut ke <span lang="ja">{following.chars.slice(0, 5)}</span></Button> : null}

@@ -326,11 +326,11 @@
     ],
     "answerIndex": 1,
     "translation": "Manakah balasan yang tepat?",
-    "explanation": "Dia bilang mau beli perangko di kantor pos lalu menarik uang di bank. Jadi balasan yang menyebut setelah kantor pos pergi ke bank adalah yang tepat.",
+    "explanation": "Dia bilang mau beli prangko di kantor pos lalu menarik uang di bank. Jadi balasan yang menyebut setelah kantor pos pergi ke bank adalah yang tepat.",
     "whyWrong": [
       {
         "choiceIndex": 0,
-        "reason": "Pilihan ini berarti membeli perangko di bank, padahal perangko dibeli di kantor pos."
+        "reason": "Pilihan ini berarti membeli prangko di bank, padahal prangko dibeli di kantor pos."
       },
       {
         "choiceIndex": 2,
@@ -1905,7 +1905,7 @@
     "whyWrong": [
       {
         "choiceIndex": 0,
-        "reason": "郵便局で切手を買います artinya membeli perangko di kantor pos, tetapi percakapan tidak menyebut perangko sama sekali."
+        "reason": "郵便局で切手を買います artinya membeli prangko di kantor pos, tetapi percakapan tidak menyebut prangko sama sekali."
       },
       {
         "choiceIndex": 1,

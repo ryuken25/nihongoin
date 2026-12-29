@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 import { Button } from "@/components/Button";
 import { ExamContentScreen } from "@/components/ExamContentNotice";
@@ -25,7 +25,7 @@ import { makePlannedSession } from "@/lib/planned-session";
 import { createSessionSeed, makeActiveSession, selectPracticeQuestions } from "@/lib/practice";
 import { canRecall } from "@/lib/recall";
 import { addDaysToDateKey, isReviewDue, toLocalDateKey } from "@/lib/review";
-import { finishedUnits, isStudyDay, kanaComesFirst, kanjiMapOf, nextWritingUnit, unitsOfMap, writingUnitsOn, type WritingMapId } from "@/lib/writing-progress";
+import { finishedUnits, isStudyDay, kanaComesFirst, kanjiMapOf, nextWritingUnit, storedWritingTimes, unitsOfMap, writingTimesOf, writingUnitsOn, type WritingMapId } from "@/lib/writing-progress";
 
 const WEEK = [
   { id: "Senin", kanji: "月" },
@@ -41,6 +41,9 @@ function formatTicketDate(iso: string): string {
   return new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long" }).format(new Date(iso));
 }
 
+/** Waktu menulis hanya berubah di halaman menulis, jadi cukup dibaca saat halaman ini dibuka. */
+const ignoreChanges = () => () => undefined;
+
 export function HomeDashboard({ chapters }: { chapters: LessonChapterListing[] }) {
   const router = useRouter();
   const { state, updateGuest } = useGuest();
@@ -50,7 +53,8 @@ export function HomeDashboard({ chapters }: { chapters: LessonChapterListing[] }
   const questions = contentState.content?.questions ?? [];
   const today = toLocalDateKey(new Date());
   const activity = state.activity[today] ?? { answered: 0, correct: 0 };
-  const minutes = studyMinutes(state.practiceAttempts, today);
+  const writingTimes = useSyncExternalStore(ignoreChanges, storedWritingTimes, () => null);
+  const minutes = studyMinutes([...state.practiceAttempts, ...writingTimesOf(writingTimes)], today);
   const target = state.onboarding.targetMinutes ?? 5;
   const dueIds = Object.entries(state.reviews)
     .filter(([, review]) => isReviewDue(review, today))

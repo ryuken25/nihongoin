@@ -94,7 +94,7 @@ function WritingSteps({ character, onTraced, next }: {
 
   return (
     <>
-      <div ref={padRef} className="lembar-tulis-kotak"><WritingPad key={step} character={character} mode={step} onComplete={complete} /></div>
+      <div ref={padRef} className="lembar-tulis-kotak"><WritingPad key={step} character={character} mode={step} onComplete={complete} onRestart={() => setDone(false)} /></div>
       <div ref={actionsRef} className="lembar-tulis-tombol flex min-h-13 items-center justify-between gap-x-3 pendek:flex-col pendek:items-start pendek:justify-end">
         <button type="button" onClick={() => go(other.target)} className="min-h-11 text-left font-bold text-action underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">{other.label}</button>
         {done ? <Button data-next size="lg" className="shrink-0" onClick={next.onClick}>{next.label}</Button> : null}

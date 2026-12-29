@@ -28,6 +28,9 @@ const WINDOW = 5;
 /** Selisih jarak yang dianggap jelas lebih dekat ke goresan lain. */
 const CLEARLY_CLOSER = 6.5;
 
+/** Goresan yang kurang dari bagian ini dari acuannya dianggap berhenti di tengah jalan. */
+const SHORTEST = 0.55;
+
 const ARGUMENTS: Record<string, number> = { M: 2, L: 2, H: 1, V: 1, C: 6, S: 4 };
 
 /** Titik di sepanjang jalur, rapat dan belum berjarak sama. Mendukung M L H V C S, absolut dan relatif. */
@@ -172,6 +175,37 @@ function referenceOf(d: string): Shape {
   return shape;
 }
 
+/** Kait di ujung yang berbalik arah, seperti di こ, boleh tidak ditulis. Belokan siku seperti di 口 tetap wajib. */
+function withoutHook({ points, length }: Shape): Shape | null {
+  const last = points.length - 1;
+  const [endX, endY] = points[last]!;
+  let corner = 0;
+  let sharpest = -0.72;
+  for (let at = Math.ceil(last * 0.62); at <= last - 2; at += 1) {
+    const [x, y] = points[at]!;
+    const [beforeX, beforeY] = points[at - 2]!;
+    const turn = ((x - beforeX) * (endX - x) + (y - beforeY) * (endY - y)) / (Math.hypot(x - beforeX, y - beforeY) * Math.hypot(endX - x, endY - y) || 1);
+    if (turn < sharpest) { sharpest = turn; corner = at; }
+  }
+  return corner > 0 && length * (1 - corner / last) <= 20 ? shapeOf(points.slice(0, corner + 1)) : null;
+}
+
+const hookless = new Map<string, Shape | null>();
+
+/** Acuan yang dipakai menilai: bentuk lengkap, atau yang tanpa kait kalau tulisannya lebih mirip itu. */
+function targetOf(user: Shape, d: string): Shape {
+  const full = referenceOf(d);
+  let plain = hookless.get(d);
+  if (plain === undefined) {
+    plain = withoutHook(full);
+    hookless.set(d, plain);
+  }
+  // Tanpa kait pun sisanya harus ditulis sampai ujung, bukan berhenti di tengah.
+  if (!plain || user.length < plain.length * 0.8) return full;
+  const nearest = (shape: Shape) => Math.min(compare(user, shape).form, compare(user, shape, true).form);
+  return nearest(plain) < nearest(full) ? plain : full;
+}
+
 /** Panjang goresan acuan. */
 export function strokeLength(d: string): number {
   return referenceOf(d).length;
@@ -294,7 +328,7 @@ function fits(user: Shape, reference: Shape, comparison: Comparison, mode: Match
   // Awal dan akhir yang berdekatan membuat arah keseluruhan tidak berarti, bentuknya yang menentukan.
   const headingCounts = reference.chord > reference.length * 0.35;
   return (
-    user.length >= length * 0.55 - 2 &&
+    user.length >= length * SHORTEST &&
     user.length <= length * 1.6 + 8 * ease &&
     comparison.bent &&
     comparison.place <= ease * clamp(10 + length * 0.05, 11, 14) &&
@@ -323,7 +357,7 @@ export function matchStroke(
   const user = shapeOf(smoothPoints(points));
   if (user.length < TAP_LENGTH) return { kind: "too-short" };
 
-  const reference = referenceOf(expected);
+  const reference = targetOf(user, expected);
   const forward = compare(user, reference);
   const backward = compare(user, reference, true);
   const flipped = backward.form < forward.form && backward.place < forward.place;
@@ -350,9 +384,9 @@ export function matchStroke(
   if (otherIndex > index) return { kind: "wrong-order", stroke: otherIndex + 1 };
   if (
     otherIndex === -1 &&
-    user.length < reference.length * 0.55 &&
+    user.length < reference.length * SHORTEST &&
     forward.start <= 22 &&
-    forward.end > 12 &&
+    forward.end > Math.min(12, reference.length * 0.35) &&
     forward.heading > 0
   ) return { kind: "too-short" };
   return { kind: "off" };

@@ -21,8 +21,10 @@ export interface WritingResult {
 interface WritingPadProps {
   character: Pick<WritingCharacter, "char" | "strokes">;
   mode: "demo" | "trace" | "recall";
-  /** Untuk demo dipanggil saat animasi selesai, untuk mode lain saat goresan terakhir benar. */
+  /** Untuk demo dipanggil saat animasi selesai (tanpa animasi tidak dipanggil, pengguna lanjut sendiri), untuk mode lain saat goresan terakhir benar. */
   onComplete?: (result: WritingResult) => void;
+  /** Dipanggil saat huruf yang sudah selesai ditulis lagi dari awal. */
+  onRestart?: () => void;
   className?: string;
 }
 
@@ -43,10 +45,10 @@ const textButton = "min-h-11 px-2 font-bold text-action underline underline-offs
  * recall: kotak kosong, bantuan baru muncul kalau diminta atau meleset dua kali.
  * Ganti huruf atau mode dengan memberi `key` baru.
  */
-export function WritingPad({ character, mode, onComplete, className }: WritingPadProps) {
+export function WritingPad({ character, mode, onComplete, onRestart, className }: WritingPadProps) {
   return mode === "demo"
     ? <DemoPad character={character} onComplete={onComplete} className={className} />
-    : <DrawPad character={character} mode={mode} onComplete={onComplete} className={className} />;
+    : <DrawPad character={character} mode={mode} onComplete={onComplete} onRestart={onRestart} className={className} />;
 }
 
 function subscribeMotion(notify: () => void) {
@@ -127,7 +129,7 @@ function planDemo(strokes: readonly string[]) {
   return { steps, total: Math.round(start) };
 }
 
-function DemoPad({ character, onComplete, className }: Omit<WritingPadProps, "mode">) {
+function DemoPad({ character, onComplete, className }: Omit<WritingPadProps, "mode" | "onRestart">) {
   const { char, strokes } = character;
   const reduced = useReducedMotion();
   const [run, setRun] = useState(0);
@@ -139,11 +141,11 @@ function DemoPad({ character, onComplete, className }: Omit<WritingPadProps, "mo
   const numbers = useMemo(() => placeNumbers(strokes), [strokes]);
 
   useEffect(() => {
-    if (finished.current) return;
+    if (finished.current || reduced) return;
     const timer = window.setTimeout(() => {
       finished.current = true;
       latest.current?.({ misses: 0, helped: 0, ink: [] });
-    }, reduced ? FINISH_DELAY : total + 150);
+    }, total + 150);
     return () => window.clearTimeout(timer);
   }, [reduced, run, total]);
 
@@ -203,11 +205,12 @@ interface Drawing {
   pointerId: number;
   type: string;
   points: Point[];
+  /** Dibaca ulang tiap gerakan, karena kotaknya bisa tergulir atau berubah ukuran di tengah goresan. */
   toCell: DOMMatrix;
   frame: number;
 }
 
-function DrawPad({ character, mode, onComplete, className }: Omit<WritingPadProps, "mode"> & { mode: "trace" | "recall" }) {
+function DrawPad({ character, mode, onComplete, onRestart, className }: Omit<WritingPadProps, "mode"> & { mode: "trace" | "recall" }) {
   const { char, strokes } = character;
   const [progress, setProgress] = useState<Progress>(FRESH);
   const { ink, message, ghost, hint, turn } = progress;
@@ -277,6 +280,7 @@ function DrawPad({ character, mode, onComplete, className }: Omit<WritingPadProp
     const active = drawing.current;
     if (!active || active.pointerId !== event.pointerId) return;
     if (active.type === "pen") lastPen.current = event.timeStamp;
+    active.toCell = event.currentTarget.getScreenCTM()?.inverse() ?? active.toCell;
     const coalesced = event.nativeEvent.getCoalescedEvents?.() ?? [];
     for (const item of coalesced.length > 0 ? coalesced : [event.nativeEvent]) {
       const point = pointAt(item, active.toCell);
@@ -296,7 +300,7 @@ function DrawPad({ character, mode, onComplete, className }: Omit<WritingPadProp
     if (!active || active.pointerId !== event.pointerId) return;
     if (active.type === "pen") lastPen.current = event.timeStamp;
     const { points } = active;
-    points.push(pointAt(event, active.toCell));
+    points.push(pointAt(event, event.currentTarget.getScreenCTM()?.inverse() ?? active.toCell));
     drop();
     if (complete) return;
 
@@ -346,7 +350,12 @@ function DrawPad({ character, mode, onComplete, className }: Omit<WritingPadProp
 
   function restart() {
     drop();
-    setProgress((before) => ({ ...FRESH, turn: before.turn + 1 }));
+    // Di mode ingatan, yang tadi meleset tetap dihitung supaya hurufnya masih muncul di daftar ulangan.
+    setProgress((before) => ({ ...FRESH, turn: before.turn + 1, ...(mode === "recall" ? { misses: before.misses, helped: before.helped } : {}) }));
+    if (finished.current) {
+      finished.current = false;
+      onRestart?.();
+    }
   }
 
   const step = complete ? "Selesai" : `Goresan ${index + 1} dari ${count}`;

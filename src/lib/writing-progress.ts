@@ -130,3 +130,83 @@ export function wordWithReading(text: string, reading: string, hide?: string): s
   let group = 0;
   return parts.map((part) => KANA_ONLY.test(part) ? show(part) : `{${show(part)}|${found[(group += 1)]}}`).join("");
 }
+
+/** Sesi menulis yang belum selesai, supaya pindah halaman atau memuat ulang tidak mengulang dari huruf pertama. */
+export interface SavedWritingRound<R> {
+  unit: string;
+  learn: string;
+  recall: string;
+  /** Huruf berikutnya, dihitung dari awal putaran. */
+  index: number;
+  results: Record<string, R>;
+  repeated: boolean;
+}
+
+/** Hanya sesi terakhir di tab ini. Cap tetap disimpan bersama progres lain. */
+const SAVED_ROUND = "nihongoin-menulis";
+
+export function saveWritingRound<R>(round: SavedWritingRound<R> | null): void {
+  try {
+    if (round) sessionStorage.setItem(SAVED_ROUND, JSON.stringify(round));
+    else sessionStorage.removeItem(SAVED_ROUND);
+  } catch {
+    // Penyimpanan tab penuh atau dimatikan. Sesinya tetap jalan, hanya tidak bisa dilanjutkan.
+  }
+}
+
+/** Kosong kalau tidak ada, dari stasiun lain, atau hurufnya sudah tidak cocok. */
+export function savedWritingRound<R>(unitId: string, chars: string): SavedWritingRound<R> | null {
+  try {
+    const round = JSON.parse(sessionStorage.getItem(SAVED_ROUND) ?? "null") as SavedWritingRound<R> | null;
+    if (!round || round.unit !== unitId) return null;
+    const letters = [...round.learn, ...round.recall];
+    const valid = letters.every((char) => chars.includes(char)) && round.recall.length > 0
+      && Number.isInteger(round.index) && round.index > 0 && round.index < letters.length;
+    return valid ? round : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Kapan tiap huruf selesai ditulis hari ini, supaya menulis ikut dihitung ke target harian. Hanya di perangkat ini. */
+const WRITING_TIMES = "nihongoin-menulis-waktu";
+
+export interface WritingTime { localDate: string; answeredAt: string }
+
+export function writingTimesOf(stored: string | null): WritingTime[] {
+  try {
+    const times: unknown = JSON.parse(stored ?? "[]");
+    return Array.isArray(times) ? times.filter((time): time is WritingTime => typeof time?.localDate === "string" && typeof time?.answeredAt === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Isi mentah, supaya aman dipakai useSyncExternalStore. */
+export function storedWritingTimes(): string | null {
+  try {
+    return localStorage.getItem(WRITING_TIMES);
+  } catch {
+    return null;
+  }
+}
+
+export function addWritingTime(now: Date): void {
+  const localDate = toLocalDateKey(now);
+  const today = writingTimesOf(storedWritingTimes()).filter((time) => time.localDate === localDate);
+  try {
+    localStorage.setItem(WRITING_TIMES, JSON.stringify([...today, { localDate, answeredAt: now.toISOString() }]));
+  } catch {
+    // Penyimpanan penuh atau dimatikan. Hurufnya tetap tersimpan sebagai cap.
+  }
+}
+
+/** Lupakan sesi yang belum selesai dan waktu menulis, saat data dihapus atau ganti akun. */
+export function forgetWriting(): void {
+  saveWritingRound(null);
+  try {
+    localStorage.removeItem(WRITING_TIMES);
+  } catch {
+    // Tidak ada yang tersimpan kalau penyimpanannya dimatikan.
+  }
+}

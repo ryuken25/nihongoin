@@ -220,7 +220,7 @@ export function Onboarding() {
           <ul className="overflow-hidden rounded-md bg-[#16202c] text-white dark:border-2 dark:border-line">
             {/* Yang belum tahu levelnya ditawari cek level lebih dulu. */}
             {onboarding.kanaFirst ? <>
-              <BoardRow title="Mulai dari hiragana" note="Belajar baca dan tulis あいうえお" side="5 huruf" onClick={() => startWriting("/menulis/hiragana-01")} />
+              <BoardRow title="Mulai dari hiragana" note="Baca dan tulis あいうえお" side="5 huruf" onClick={() => startWriting("/menulis/hiragana-01")} />
               <BoardRow title="Pilih huruf sendiri" note="Buka peta hiragana dan katakana" onClick={() => startWriting("/menulis/kana")} />
             </> : onboarding.unknownLevel ? [checkRow, basicRow] : [basicRow, checkRow]}
             <BoardRow title="Lewati dulu, lihat isi app" note="Latihannya bisa kapan saja" onClick={leaveForDashboard} />

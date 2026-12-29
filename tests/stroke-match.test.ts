@@ -108,6 +108,34 @@ describe("matchStroke", () => {
     expect(matchStroke([points[0]!], strokes, 0)).toEqual({ kind: "too-short" });
   });
 
+  it("menolak goresan yang berhenti sebelum setengah jalan, juga goresan pendek", () => {
+    for (const [char, strokes] of sample) {
+      strokes.forEach((d, index) => {
+        const points = resample(parseStrokePath(d), 101);
+        for (const part of [36, 49]) expect(matchStroke(points.slice(0, part), strokes, index).kind, `${char} ${index + 1}`).not.toBe("ok");
+      });
+    }
+    for (const char of ["ツ", "ぱ"]) {
+      const strokes = strokesOf(char);
+      const at = char === "ツ" ? 0 : 1;
+      const points = resample(parseStrokePath(strokes[at]!), 101);
+      expect(matchStroke(points.slice(0, 40), strokes, at), char).toEqual({ kind: "too-short" });
+    }
+  });
+
+  it("menerima こ tanpa kait, tapi belokan siku tetap wajib", () => {
+    for (const mode of ["trace", "recall"] as const) {
+      const strokes = strokesOf("こ");
+      const flat = strokePoints(strokes[0]!).slice(0, 21);
+      expect(matchStroke(flat, strokes, 0, mode)).toEqual({ kind: "ok" });
+      expect(matchStroke([...flat].reverse(), strokes, 0, mode)).toEqual({ kind: "reversed" });
+      expect(matchStroke(strokePoints(strokes[0]!), strokes, 0, mode)).toEqual({ kind: "ok" });
+    }
+    const box = strokesOf("口");
+    const corner = strokePoints(box[1]!);
+    expect(matchStroke(corner.slice(0, 19), box, 1).kind).not.toBe("ok");
+  });
+
   it("menolak garis lurus untuk goresan yang berbelok", () => {
     for (const char of ["く", "へ", "つ"]) {
       const strokes = strokesOf(char);
