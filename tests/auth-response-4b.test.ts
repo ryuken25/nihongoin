@@ -49,6 +49,7 @@ vi.mock("@/server/auth/email", async (importOriginal) => {
 import { GET as sessionGet } from "@/app/api/auth/session/route";
 import { POST as emailVerifyPost } from "@/app/api/auth/email/verify/route";
 import { GET as googleStartGet } from "@/app/api/auth/google/start/route";
+import { loginAppUrl } from "@/server/auth/origin";
 import { GET as googleCallbackGet } from "@/app/api/auth/google/callback/route";
 
 beforeEach(() => {
@@ -111,6 +112,22 @@ describe("redirect dan respons login", () => {
   it("memakai origin GOOGLE_REDIRECT_URI untuk redirect callback", async () => {
     const response = await googleCallbackGet(new Request("https://internal.example/api/auth/google/callback?code=code&state=state"));
     expect(response.headers.get("location")).toBe("https://app.example/aku");
+  });
+
+  it.each(["nihongoin.com", "nihongoin.vercel.app"])("menyelesaikan login Google di alamat awal: %s", async (host) => {
+    const headers = { host };
+    const start = await googleStartGet(new Request(`https://${host}/api/auth/google/start?next=/aku`, { headers }));
+    expect(new URL(start.headers.get("location")!).searchParams.get("redirect_uri")).toBe(`https://${host}/api/auth/google/callback`);
+    const done = await googleCallbackGet(new Request(`https://${host}/api/auth/google/callback?code=code&state=state`, { headers }));
+    expect(done.headers.get("location")).toBe(`https://${host}/aku`);
+    expect(mocks.completeGoogleLogin.mock.lastCall?.[0].config.redirectUri).toBe(`https://${host}/api/auth/google/callback`);
+  });
+
+  it("mengabaikan host yang tidak dikenal", async () => {
+    const headers = { host: "evil.example", "x-forwarded-host": "nihongoin.com.evil.example" };
+    const done = await googleCallbackGet(new Request("https://evil.example/api/auth/google/callback?code=code&state=state", { headers }));
+    expect(done.headers.get("location")).toBe("https://app.example/aku");
+    expect(loginAppUrl(new Request("https://evil.example/", { headers }))).toBe(process.env.APP_URL);
   });
 
   it("menangkap kegagalan pada route Google start", async () => {

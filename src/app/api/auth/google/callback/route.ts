@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 
 import { googleAuthenticationConfigured } from "@/server/auth/config";
 import { completeGoogleLogin } from "@/server/auth/google";
+import { googleRedirectUri } from "@/server/auth/origin";
 import { currentSessionToken, setAuthCookie } from "@/server/auth/session";
 import { getDatabase } from "@/server/db/client";
 import { safeInternalPath } from "@/server/http";
@@ -23,7 +24,7 @@ export async function GET(request: Request) {
   let callbackOrigin: string | null = null;
   const cancelled = url.searchParams.get("error") === "access_denied";
   try {
-    callbackOrigin = new URL(process.env.GOOGLE_REDIRECT_URI!).origin;
+    callbackOrigin = new URL(googleRedirectUri(request)).origin;
     const database = await getDatabase();
     if (!database || !googleAuthenticationConfigured(true)) throw new Error("Login Google belum tersedia");
     const result = await completeGoogleLogin({
@@ -31,7 +32,7 @@ export async function GET(request: Request) {
       config: {
         clientId: process.env.GOOGLE_CLIENT_ID!,
         clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
-        redirectUri: process.env.GOOGLE_REDIRECT_URI!,
+        redirectUri: googleRedirectUri(request),
       },
       code: url.searchParams.get("code") ?? "",
       state: url.searchParams.get("state") ?? undefined,

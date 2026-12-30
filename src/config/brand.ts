@@ -8,6 +8,9 @@ export const brand = {
   backgroundColor: "#f7f8fa",
 } as const;
 
+// Alamat yang melayani situs ini. Aplikasi Android masih memakai alamat vercel.app.
+export const siteHosts = ["nihongoin.com", "nihongoin.vercel.app"] as const;
+
 export function hasUsableContactEmail(value: string): boolean {
   const email = value.trim();
   return email.length > 0 && !email.toLocaleLowerCase("en-US").endsWith(".example");

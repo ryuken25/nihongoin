@@ -8,6 +8,7 @@ import {
   requestEmailCode,
 } from "@/server/auth/email";
 import { requireAuthSecret } from "@/server/auth/config";
+import { loginAppUrl } from "@/server/auth/origin";
 import { getDatabase } from "@/server/db/client";
 import { assertSameOrigin, requestIp, safeInternalPath } from "@/server/http";
 
@@ -27,7 +28,7 @@ export async function POST(request: Request) {
       ip: requestIp(request),
       secret: requireAuthSecret(),
       sender: configuredEmailSender(),
-      appUrl: process.env.APP_URL,
+      appUrl: loginAppUrl(request),
       next: safeInternalPath(body.next),
     });
     return apiJson({ message: "Email sudah dikirim dan berlaku 10 menit. Belum kelihatan? Cek folder spam." }, 202);
