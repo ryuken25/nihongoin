@@ -1,0 +1,707 @@
+[
+  {
+    "kind": "stimulus",
+    "id": "n3-stim-to-barang-lama",
+    "exam": "n3",
+    "title": "物を減らす",
+    "text": "去年、引っ越しをきっかけに、持ち物を半分に減らした。最初は、使わない物を捨てる( 1 )簡単なことだと思っていた。ところが、実際に始めてみると、一つ一つの物に思い出があり、なかなか決められない。\nそこで、友人に教えてもらった方法を試すことにした。迷った物は箱に入れ、三か月間そのままにしておく。その間に一度も使わなければ、手放す( 2 )方法だ。\n三か月後、箱を開けて驚いた。何を入れたのか、ほとんど覚えていなかったのである。大切だと思っていた物は、( 3 )なくても困らない物だったのだ。\nもちろん、残した物もある。祖母にもらった古い時計は、もう動かないが、見る( 4 )祖母の声を思い出す。必要かどうかだけでは決められない物もあるのだと思う。",
+    "translation": "Tahun lalu, karena pindah rumah, saya mengurangi barang sampai setengahnya. Awalnya saya kira itu mudah, ( 1 ) membuang barang yang tidak dipakai. Ternyata setelah mulai, setiap barang punya kenangan dan sulit diputuskan.\nLalu saya mencoba cara dari teman. Barang yang meragukan dimasukkan ke kotak dan dibiarkan tiga bulan. ( 2 ) cara melepas barang itu kalau tidak sekali pun dipakai selama itu.\nTiga bulan kemudian saya membuka kotak dan kaget. Saya hampir tidak ingat isinya. Barang yang saya kira penting ( 3 ) adalah barang yang tidak masalah kalau tidak ada.\nTentu ada juga yang saya simpan. Jam tua dari nenek sudah tidak jalan, tetapi ( 4 ) melihatnya saya teringat suara nenek. Menurut saya ada barang yang tidak bisa diputuskan hanya dari perlu atau tidaknya.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n3-to-barang-lama-1",
+    "exam": "n3",
+    "type": "grammar_in_text",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "stimulusId": "n3-stim-to-barang-lama",
+    "order": 601,
+    "prompt": "最初は、使わない物を捨てる( 1 )簡単なことだと思っていた。",
+    "choices": [
+      {
+        "text": "だけの"
+      },
+      {
+        "text": "までの"
+      },
+      {
+        "text": "ほどの"
+      },
+      {
+        "text": "ころの"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Awalnya saya kira itu mudah, ( 1 ) membuang barang yang tidak dipakai.",
+    "explanation": "だけの berarti cuma, yaitu hal mudah yang isinya cuma membuang barang.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "までの menunjukkan batas waktu atau tempat, padahal tidak ada batas di kalimat ini."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ほどの menunjukkan tingkat yang cukup besar, sehingga bertentangan dengan 簡単な."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "ころの menunjukkan waktu tertentu, padahal yang dijelaskan adalah isi pekerjaannya."
+      }
+    ],
+    "evidence": "簡単なこと dijelaskan oleh 捨てるだけの.",
+    "tags": [
+      "tata-bahasa-teks",
+      "batasan"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n3-to-barang-lama-2",
+    "exam": "n3",
+    "type": "grammar_in_text",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "stimulusId": "n3-stim-to-barang-lama",
+    "order": 602,
+    "prompt": "その間に一度も使わなければ、手放す( 2 )方法だ。",
+    "choices": [
+      {
+        "text": "ような"
+      },
+      {
+        "text": "らしい"
+      },
+      {
+        "text": "という"
+      },
+      {
+        "text": "みたいな"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "( 2 ) cara melepas barang itu kalau tidak sekali pun dipakai selama itu.",
+    "explanation": "という menjelaskan isi dari 方法 dengan tepat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ような berarti seperti, membuat isinya jadi perumpamaan, padahal ini cara yang pasti."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "らしい berarti kabarnya, padahal penulis sedang menjelaskan cara yang ia jalankan sendiri."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "みたいな berarti mirip, juga membuat aturan yang jelas menjadi samar."
+      }
+    ],
+    "evidence": "Isi 方法 dijelaskan langsung, jadi 手放すという方法.",
+    "tags": [
+      "tata-bahasa-teks",
+      "penjelasan-isi"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n3-to-barang-lama-3",
+    "exam": "n3",
+    "type": "grammar_in_text",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "stimulusId": "n3-stim-to-barang-lama",
+    "order": 603,
+    "prompt": "大切だと思っていた物は、( 3 )なくても困らない物だったのだ。",
+    "choices": [
+      {
+        "text": "必ずしも"
+      },
+      {
+        "text": "実は"
+      },
+      {
+        "text": "まさか"
+      },
+      {
+        "text": "せっかく"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Barang yang saya kira penting ( 3 ) adalah barang yang tidak masalah kalau tidak ada.",
+    "explanation": "実は memperkenalkan kenyataan yang berbeda dari dugaan sebelumnya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "必ずしも berpasangan dengan bentuk seperti とは限らない, yang tidak ada di sini."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "まさか dipakai untuk hal yang tidak disangka dan biasanya diikuti dugaan negatif seperti とは思わなかった."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "せっかく berarti sudah susah payah, tidak sesuai dengan hubungan dugaan dan kenyataan."
+      }
+    ],
+    "evidence": "Kalimat sebelumnya bercerita soal kaget, lalu のだ menjelaskan kenyataannya.",
+    "tags": [
+      "tata-bahasa-teks",
+      "keterangan"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n3-to-barang-lama-4",
+    "exam": "n3",
+    "type": "grammar_in_text",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "stimulusId": "n3-stim-to-barang-lama",
+    "order": 604,
+    "prompt": "もう動かないが、見る( 4 )祖母の声を思い出す。",
+    "choices": [
+      {
+        "text": "うちに"
+      },
+      {
+        "text": "ついでに"
+      },
+      {
+        "text": "とおりに"
+      },
+      {
+        "text": "たびに"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Sudah tidak jalan, tetapi ( 4 ) melihatnya saya teringat suara nenek.",
+    "explanation": "たびに berarti setiap kali.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "うちに berarti selagi atau lama-lama, bukan kejadian yang terulang tiap kali."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "ついでに berarti sekalian, padahal mengingat suara nenek bukan kegiatan sampingan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "とおりに berarti sesuai dengan, tidak cocok dengan melihat jam."
+      }
+    ],
+    "evidence": "Melihat jam selalu diikuti ingatan yang sama, jadi 見るたびに.",
+    "tags": [
+      "tata-bahasa-teks",
+      "pengulangan"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n3-stim-to-kelas-masak",
+    "exam": "n3",
+    "title": "料理教室で学んだこと",
+    "text": "半年前から、月に二回、料理教室に通っている。一人暮らしを始めてから、外食ばかり( 1 )、体の調子が悪くなったからだ。\n教室では、毎回四人で一つの料理を作る。最初の日、私は失敗しない( 2 )、先生の説明を細かくノートに書いていた。すると、先生に「書くのは後でいいですから、まず手を動かしてください」と言われてしまった。\n言われたとおりにしてみて、わかったことがある。野菜の固さや油の音は、いくらノートを読んでも覚えられない。自分で何度もやってみる( 3 )のだ。\n今では、週に四日は自分で夕食を作っている。まだ先生の( 4 )上手にはできないが、昨日の自分より少しよくなれば、それで十分だと思っている。",
+    "translation": "Sejak setengah tahun lalu saya ikut kelas memasak dua kali sebulan. Sebabnya, sejak tinggal sendiri saya ( 1 ) makan di luar terus dan kondisi badan jadi buruk.\nDi kelas, setiap kali kami berempat memasak satu masakan. Hari pertama, ( 2 ) tidak gagal, saya mencatat penjelasan guru dengan rinci. Lalu guru berkata, \"Mencatatnya nanti saja, gerakkan tangan dulu.\"\nSetelah menurut, ada yang saya pahami. Kerasnya sayur dan bunyi minyak tidak bisa dihafal walau membaca catatan berkali-kali. ( 3 ) mencobanya sendiri berulang kali.\nSekarang empat hari seminggu saya memasak makan malam sendiri. Saya belum bisa sepandai ( 4 ) guru, tetapi kalau sedikit lebih baik daripada diri saya kemarin, itu sudah cukup.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n3-to-kelas-masak-1",
+    "exam": "n3",
+    "type": "grammar_in_text",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "stimulusId": "n3-stim-to-kelas-masak",
+    "order": 606,
+    "prompt": "一人暮らしを始めてから、外食ばかり( 1 )、体の調子が悪くなったからだ。",
+    "choices": [
+      {
+        "text": "していても"
+      },
+      {
+        "text": "しようと"
+      },
+      {
+        "text": "していて"
+      },
+      {
+        "text": "したくて"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Sejak tinggal sendiri saya ( 1 ) makan di luar terus dan kondisi badan jadi buruk.",
+    "explanation": "Bentuk て di sini menunjukkan sebab. Makan di luar terus menyebabkan badan tidak enak.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "していても berarti walaupun, padahal makan di luar justru menjadi sebabnya."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "しようと menunjukkan niat atau usaha, padahal kebiasaan itu sudah berjalan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "したくて berarti karena ingin, padahal keinginan saja tidak membuat badan sakit."
+      }
+    ],
+    "evidence": "外食ばかりしていて adalah sebab dari 調子が悪くなった.",
+    "tags": [
+      "tata-bahasa-teks",
+      "sebab"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n3-to-kelas-masak-2",
+    "exam": "n3",
+    "type": "grammar_in_text",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "stimulusId": "n3-stim-to-kelas-masak",
+    "order": 607,
+    "prompt": "最初の日、私は失敗しない( 2 )、先生の説明を細かくノートに書いていた。",
+    "choices": [
+      {
+        "text": "とおりに"
+      },
+      {
+        "text": "ように"
+      },
+      {
+        "text": "ことに"
+      },
+      {
+        "text": "ところに"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Hari pertama, ( 2 ) tidak gagal, saya mencatat penjelasan guru dengan rinci.",
+    "explanation": "Tujuan dengan bentuk negatif seperti 失敗しない memakai ように.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "とおりに berarti sesuai dengan sesuatu yang dijadikan contoh, padahal di sini penulis menyebut tujuannya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ことに tidak menyatakan tujuan kalau dipasang di posisi ini."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "ところに menunjukkan saat sesuatu terjadi, bukan tujuan."
+      }
+    ],
+    "evidence": "失敗しないように menunjukkan tujuan mencatat.",
+    "tags": [
+      "tata-bahasa-teks",
+      "tujuan"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n3-to-kelas-masak-3",
+    "exam": "n3",
+    "type": "grammar_in_text",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "stimulusId": "n3-stim-to-kelas-masak",
+    "order": 608,
+    "prompt": "自分で何度もやってみる( 3 )のだ。",
+    "choices": [
+      {
+        "text": "しかない"
+      },
+      {
+        "text": "わけがない"
+      },
+      {
+        "text": "ほどではない"
+      },
+      {
+        "text": "ことはない"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "( 3 ) mencobanya sendiri berulang kali.",
+    "explanation": "Catatan saja tidak cukup, jadi satu-satunya cara adalah mencoba. しかない berarti tidak ada cara lain selain.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "わけがない berarti tidak mungkin, padahal penulis justru menyarankan mencoba."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ほどではない berarti tidak sampai sejauh itu, tidak membentuk kesimpulan di sini."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "ことはない berarti tidak perlu, berlawanan dengan pelajaran yang didapat penulis."
+      }
+    ],
+    "evidence": "いくらノートを読んでも覚えられない diikuti kesimpulan やってみるしかない.",
+    "tags": [
+      "tata-bahasa-teks",
+      "keharusan"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n3-to-kelas-masak-4",
+    "exam": "n3",
+    "type": "grammar_in_text",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "stimulusId": "n3-stim-to-kelas-masak",
+    "order": 609,
+    "prompt": "まだ先生の( 4 )上手にはできないが、昨日の自分より少しよくなれば、それで十分だと思っている。",
+    "choices": [
+      {
+        "text": "くせに"
+      },
+      {
+        "text": "かわりに"
+      },
+      {
+        "text": "せいで"
+      },
+      {
+        "text": "ように"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Saya belum bisa sepandai ( 4 ) guru.",
+    "explanation": "先生のように berarti seperti guru.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "くせに berarti padahal dengan nada mencela, tidak cocok untuk membandingkan kemampuan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "かわりに berarti sebagai pengganti, padahal penulis tidak menggantikan guru."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "せいで berarti gara-gara, padahal guru bukan penyebab penulis belum pandai."
+      }
+    ],
+    "evidence": "Guru menjadi pembanding kemampuan, jadi 先生のように.",
+    "tags": [
+      "tata-bahasa-teks",
+      "perbandingan"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n3-stim-to-perpustakaan-kecil",
+    "exam": "n3",
+    "title": "駅の小さな本だな",
+    "text": "私が毎日使う駅に、小さな本だなが置かれたのは二年前のことだ。だれでも自由に本を借りることができ、返す日も決められていない。名前を書く必要もない。読み終わった本を置いていってもいい。始めたのは、駅の近くで長く本屋をしていた木村さんという人だ。店を閉めることになり、残った本を何かに役立てられないかと考えたそうだ。\n正直に言うと、私はうまくいかないだろうと思っていた。返す日も名前も決めなければ、本はすぐになくなってしまうに違いない。実際、最初の一か月で、百冊あった本は四十冊ぐらいになった。駅の人も心配して、「名前を書いてもらったらどうですか」と木村さんに言ったという。しかし、木村さんは「急いでいる人が名前を書くでしょうか。面倒だと思ったら、だれも借りなくなりますよ」と答え、やり方を変えなかった。\nすると、三か月が過ぎたころから、少しずつ本が増え始めた。返ってきた本もあったが、多くは見たことのない本だった。だれかが自分の本を置いていってくれたのである。今、本だなには二百冊以上の本が並んでいる。\n先日、木村さんに会ったとき、「本がなくなって、心配ではありませんでしたか」と聞いてみた。木村さんは笑って、「なくなったのは、だれかが読んでいるということですから。店にあったころは、だれにも読まれない本のほうが心配でした」と言った。\nその言葉を聞いて、私は自分の考え方が少しはずかしくなった。私は本が何冊残っているかばかり気にしていた。だが、木村さんが見ていたのは、本がどれだけ読まれているかだったのだ。来週、私も好きな本を一冊、あの本だなに置いてこようと思っている。",
+    "translation": "Dua tahun lalu, di stasiun yang saya pakai setiap hari, dipasang rak buku kecil. Siapa saja bebas meminjam, tanggal kembali pun tidak ditentukan. Tidak perlu menulis nama. Boleh juga meninggalkan buku yang sudah selesai dibaca. Yang memulai adalah Kimura, orang yang lama punya toko buku di dekat stasiun. Tokonya akan tutup, lalu ia berpikir apakah sisa bukunya bisa bermanfaat.\nJujur saja, saya kira ini tidak akan berhasil. Kalau tanggal kembali dan nama tidak ditentukan, bukunya pasti cepat habis. Benar saja, dalam sebulan pertama seratus buku tinggal sekitar empat puluh. Petugas stasiun pun khawatir dan menyarankan agar peminjam menulis nama. Namun Kimura menjawab, \"Apa orang yang terburu-buru mau menulis nama? Kalau merasa repot, tidak ada yang mau meminjam lagi,\" dan tidak mengubah caranya.\nSetelah lewat tiga bulan, buku mulai bertambah sedikit demi sedikit. Ada yang kembali, tetapi kebanyakan buku yang belum pernah saya lihat. Rupanya ada orang yang menaruh bukunya sendiri. Sekarang lebih dari dua ratus buku berjajar di rak.\nBeberapa hari lalu saat bertemu Kimura, saya bertanya apakah ia tidak khawatir ketika buku menghilang. Ia tertawa dan berkata, \"Kalau hilang, berarti ada yang membacanya. Waktu masih di toko, saya lebih khawatir pada buku yang tidak dibaca siapa pun.\"\nMendengar itu saya agak malu dengan cara berpikir saya. Saya hanya memikirkan berapa buku yang tersisa. Yang dilihat Kimura adalah seberapa banyak buku itu dibaca. Minggu depan saya juga mau menaruh satu buku kesukaan saya di rak itu.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n3-to-perpustakaan-kecil-1",
+    "exam": "n3",
+    "type": "reading_long",
+    "timedSection": "grammar_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n3-stim-to-perpustakaan-kecil",
+    "order": 611,
+    "prompt": "木村さんが本だなを始めたのは、どうしてですか。",
+    "choices": [
+      {
+        "text": "駅の人に、本を置いてほしいと頼まれたから。"
+      },
+      {
+        "text": "店に来る客を、もっと増やしたいと思ったから。"
+      },
+      {
+        "text": "家にある本が多くなって、置く場所がなくなったから。"
+      },
+      {
+        "text": "店を閉めるとき、残った本を役立てたいと思ったから。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Mengapa Kimura memulai rak buku itu?",
+    "explanation": "Alasannya ada di akhir paragraf pertama, yaitu toko akan tutup dan ia ingin sisa bukunya bermanfaat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Petugas stasiun hanya memberi saran soal menulis nama, bukan meminta rak dibuat."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Tokonya justru akan ditutup, jadi bukan untuk menambah pelanggan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Yang disebut adalah sisa buku toko, bukan buku di rumah yang menumpuk."
+      }
+    ],
+    "evidence": "店を閉めることになり、残った本を何かに役立てられないかと考えたそうだ.",
+    "tags": [
+      "membaca",
+      "alasan"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n3-to-perpustakaan-kecil-2",
+    "exam": "n3",
+    "type": "reading_long",
+    "timedSection": "grammar_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n3-stim-to-perpustakaan-kecil",
+    "order": 612,
+    "prompt": "木村さんが、名前を書いてもらうやり方に変えなかったのは、どうしてですか。",
+    "choices": [
+      {
+        "text": "面倒だと感じると、借りる人がいなくなると思ったから。"
+      },
+      {
+        "text": "名前を書いてもらっても、本は返ってこないと思ったから。"
+      },
+      {
+        "text": "借りた人の名前を、駅の人に知られたくなかったから。"
+      },
+      {
+        "text": "本がなくなっても、また買えばいいと思ったから。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Mengapa Kimura tidak mengubah caranya menjadi menulis nama?",
+    "explanation": "Kimura bilang kalau orang merasa repot, tidak ada yang mau meminjam lagi.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Kimura tidak membahas apakah buku akan kembali kalau nama ditulis."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Soal merahasiakan nama tidak disebut dalam teks."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Membeli buku lagi tidak pernah disebut."
+      }
+    ],
+    "evidence": "面倒だと思ったら、だれも借りなくなりますよ.",
+    "tags": [
+      "membaca",
+      "alasan"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n3-to-perpustakaan-kecil-3",
+    "exam": "n3",
+    "type": "reading_long",
+    "timedSection": "grammar_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n3-stim-to-perpustakaan-kecil",
+    "order": 613,
+    "prompt": "三か月が過ぎたころから本が増えたのは、どうしてですか。",
+    "choices": [
+      {
+        "text": "木村さんが、新しい本を買って置いたから。"
+      },
+      {
+        "text": "借りた人が、全員本を返しに来たから。"
+      },
+      {
+        "text": "駅を使う人が、自分の本を置いていったから。"
+      },
+      {
+        "text": "駅の人が、ほかの駅から本を集めたから。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Mengapa buku bertambah setelah lewat tiga bulan?",
+    "explanation": "Kebanyakan buku belum pernah dilihat penulis, lalu dijelaskan ada orang yang meninggalkan bukunya sendiri.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Kimura tidak disebut membeli buku baru."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Ada buku yang kembali, tetapi tidak semua, dan yang terbanyak adalah buku lain."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Petugas stasiun hanya khawatir dan memberi saran."
+      }
+    ],
+    "evidence": "だれかが自分の本を置いていってくれたのである.",
+    "tags": [
+      "membaca",
+      "sebab"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n3-to-perpustakaan-kecil-4",
+    "exam": "n3",
+    "type": "reading_long",
+    "timedSection": "grammar_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n3-stim-to-perpustakaan-kecil",
+    "order": 614,
+    "prompt": "「私」が自分の考え方をはずかしいと思ったのは、どうしてですか。",
+    "choices": [
+      {
+        "text": "木村さんの店で、一度も本を買ったことがなかったから。"
+      },
+      {
+        "text": "本が読まれることより、残っている数を気にしていたから。"
+      },
+      {
+        "text": "本だなから借りた本を、まだ返していなかったから。"
+      },
+      {
+        "text": "木村さんに、失礼な質問をして怒らせてしまったから。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Mengapa \"saya\" malu dengan cara berpikirnya?",
+    "explanation": "Di paragraf terakhir penulis sadar ia hanya memikirkan jumlah buku yang tersisa, sedangkan Kimura memikirkan seberapa banyak buku dibaca.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Kebiasaan membeli buku di toko Kimura tidak disebut."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Penulis tidak menyebut punya pinjaman yang belum dikembalikan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Kimura menjawab sambil tertawa, jadi tidak marah."
+      }
+    ],
+    "evidence": "私は本が何冊残っているかばかり気にしていた.",
+    "tags": [
+      "membaca",
+      "isi-pikiran"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  }
+]

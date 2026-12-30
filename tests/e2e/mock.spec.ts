@@ -313,7 +313,7 @@ test("tombol beranda bertanya dulu saat simulasi jalan dan jawaban tetap ada", a
   await expect(home).toHaveCount(0);
 
   await page.getByRole("link", { name: "Ujian", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Simulasi dan format ujian" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Try out dan format ujian" })).toBeVisible();
   await page.getByRole("button", { name: "Mulai simulasi mini" }).click();
   await expect(choices.nth(1)).toHaveAttribute("aria-pressed", "true");
 });

@@ -1,17 +1,17 @@
 import "server-only";
 
-import type { ExamId } from "@/config/exams";
 import type { MockHistoryEntry } from "@/lib/guest";
 import { mockHistoryId, type MockSessionRecord } from "@/lib/mock/types";
 import type { DbClient } from "@/server/db/types";
 import {
   loadOwnedSession,
+  mockModeOf,
   MockRuleError,
   toPublicMockSession,
   type MockContent,
 } from "@/server/mock/service";
 import { PostgresMockSessionStore } from "@/server/mock/store";
-import { readMockContent } from "@/content/mock-reader";
+import { loadMockContent } from "@/server/mock/runtime";
 
 interface AccountSession {
   session: MockSessionRecord;
@@ -25,13 +25,14 @@ async function readAccountSessions(
 ): Promise<AccountSession[]> {
   const store = new PostgresMockSessionStore(database);
   const records = await store.listForUser(userId);
-  const content = new Map<ExamId, MockContent>();
+  const content = new Map<string, MockContent>();
   const result: AccountSession[] = [];
   for (const record of records) {
-    let examContent = content.get(record.exam);
+    const mode = mockModeOf(record);
+    let examContent = content.get(`${record.exam}:${mode}`);
     if (!examContent) {
-      examContent = await readMockContent(record.exam);
-      content.set(record.exam, examContent);
+      examContent = await loadMockContent(record.exam, mode);
+      content.set(`${record.exam}:${mode}`, examContent);
     }
     // Menyelesaikan sesi kedaluwarsa memakai aturan settle yang sama dengan GET.
     try {
@@ -65,6 +66,7 @@ function historyEntry({ session, content }: AccountSession): MockHistoryEntry | 
     completedAt: new Date(result.submittedAt).toISOString(),
     percentage: result.percentage,
     focusAreas: result.focusAreas,
+    ...(result.estimate ? { estimate: { total: result.estimate.total, max: result.estimate.max, passed: result.estimate.passed } } : {}),
     sectionPercentages: result.scoringSections.map(({ id, label, percentage }) => ({
       id,
       label,
@@ -95,6 +97,7 @@ export async function accountMockExport(
     const publicResult = toPublicMockSession(session, content, now).result;
     return {
       exam: session.exam,
+      mode: mockModeOf(session),
       status: session.status,
       startedAt: new Date(session.startedAt).toISOString(),
       submittedAt: session.submittedAt === null ? null : new Date(session.submittedAt).toISOString(),

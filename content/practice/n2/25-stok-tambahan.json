@@ -1,0 +1,791 @@
+[
+  {
+    "id": "n2-seor-401",
+    "exam": "n2",
+    "type": "sentence_ordering",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 700,
+    "prompt": "★ ＿＿ ＿＿ ＿＿。",
+    "choices": [
+      {
+        "text": "ことになる"
+      },
+      {
+        "text": "クラウドに保存しておかないと"
+      },
+      {
+        "text": "大事な写真を消してしまう前に"
+      },
+      {
+        "text": "後で後悔する"
+      }
+    ],
+    "answerIndex": 2,
+    "starPosition": 1,
+    "correctOrder": [
+      2,
+      1,
+      3,
+      0
+    ],
+    "translation": "Sebelum foto penting terhapus, kalau tidak menyimpannya ke cloud, nanti akhirnya menyesal.",
+    "explanation": "Pola ないと menuntut klausa akibat tepat setelahnya, dan ことになる menempel pada 後悔する. Karena ★ ada di posisi pertama, yang pas adalah 大事な写真を消してしまう前に, sebab klausa 前に membuka kalimat dan menerangkan kapan hal itu harus dilakukan. Kalau クラウドに保存しておかないと dipakai di situ, kalimat dibuka dengan syarat yang akibatnya belum ada. Kalau 後で後悔する dipakai di situ, arti 'nanti menyesal' muncul sebelum syaratnya. Kalau ことになる dipakai di situ, kalimat dimulai dengan penutup yang belum punya kata kerja di depannya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ことになる ada di posisi keempat, sedangkan ★ ada di posisi pertama yang diisi 大事な写真を消してしまう前に."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "クラウドに保存しておかないと ada di posisi kedua, sedangkan ★ ada di posisi pertama yang diisi 大事な写真を消してしまう前に."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "後で後悔する ada di posisi ketiga, sedangkan ★ ada di posisi pertama yang diisi 大事な写真を消してしまう前に."
+      }
+    ],
+    "evidence": "大事な写真を消してしまう前に、クラウドに保存しておかないと、後で後悔することになる。★は一番目なので、ここには「大事な写真を消してしまう前に」が入る。",
+    "tags": [
+      "susun-kalimat",
+      "teknologi",
+      "ないと"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n2-seor-402",
+    "exam": "n2",
+    "type": "sentence_ordering",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 701,
+    "prompt": "＿＿ ＿＿ ＿＿ ★。",
+    "choices": [
+      {
+        "text": "毎晩少しずつ読むうちに"
+      },
+      {
+        "text": "先生に勧められた参考書を"
+      },
+      {
+        "text": "文法の違いが"
+      },
+      {
+        "text": "分かるようになった"
+      }
+    ],
+    "answerIndex": 3,
+    "starPosition": 4,
+    "correctOrder": [
+      1,
+      0,
+      2,
+      3
+    ],
+    "translation": "Dengan membaca sedikit demi sedikit setiap malam buku referensi yang disarankan guru, saya jadi bisa memahami perbedaan tata bahasanya.",
+    "explanation": "Partikel を menuntut kata kerja 読む, dan うちに mengunci klausa kebiasaan sebelum klausa utama. Karena ★ ada di posisi keempat, yang pas adalah 分かるようになった, sebab 文法の違いが butuh predikat dan ようになった menutup kalimat. Kalau 先生に勧められた参考書を dipakai di situ, を menggantung tanpa kata kerja. Kalau 毎晩少しずつ読むうちに dipakai di situ, klausa うちに muncul setelah klausa utama sehingga hubungan waktunya rusak. Kalau 文法の違いが dipakai di situ, partikel が tidak punya predikat setelahnya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "毎晩少しずつ読むうちに ada di posisi kedua, sedangkan ★ ada di posisi keempat yang diisi 分かるようになった."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "先生に勧められた参考書を ada di posisi pertama, sedangkan ★ ada di posisi keempat yang diisi 分かるようになった."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "文法の違いが ada di posisi ketiga, sedangkan ★ ada di posisi keempat yang diisi 分かるようになった."
+      }
+    ],
+    "evidence": "先生に勧められた参考書を、毎晩少しずつ読むうちに、文法の違いが分かるようになった。★は四番目なので、ここには「分かるようになった」が入る。",
+    "tags": [
+      "susun-kalimat",
+      "kursus",
+      "うちに"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n2-seor-403",
+    "exam": "n2",
+    "type": "sentence_ordering",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 702,
+    "prompt": "＿＿ ★ ＿＿ ＿＿。",
+    "choices": [
+      {
+        "text": "日本語の勉強は"
+      },
+      {
+        "text": "文化の"
+      },
+      {
+        "text": "文法だけでなく"
+      },
+      {
+        "text": "理解も大切だ"
+      }
+    ],
+    "answerIndex": 2,
+    "starPosition": 2,
+    "correctOrder": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "translation": "Belajar bahasa Jepang bukan hanya soal tata bahasa, pemahaman budaya juga penting.",
+    "explanation": "Urutannya terkunci oleh pola だけでなく yang menuntut も di bagian belakang, dan 文化の harus menempel pada 理解. Karena bintang ada di posisi kedua, 文法だけでなく yang berada di situ.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "日本語の勉強は ada di posisi pertama, sedangkan ★ ada di posisi kedua yang diisi 文法だけでなく."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "文化の ada di posisi ketiga, sedangkan ★ ada di posisi kedua yang diisi 文法だけでなく."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "理解も大切だ ada di posisi keempat, sedangkan ★ ada di posisi kedua yang diisi 文法だけでなく."
+      }
+    ],
+    "evidence": "日本語の勉強は文法だけでなく文化の理解も大切だ。★は二番目なので、文法だけでなくを選ぶ。",
+    "tags": [
+      "susun-kalimat",
+      "budaya",
+      "だけでなく"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n2-seor-404",
+    "exam": "n2",
+    "type": "sentence_ordering",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 703,
+    "prompt": "＿＿ ＿＿ ★ ＿＿。",
+    "choices": [
+      {
+        "text": "作っておけば"
+      },
+      {
+        "text": "買い物リストを"
+      },
+      {
+        "text": "買わずに済む"
+      },
+      {
+        "text": "セールで余計な物を"
+      }
+    ],
+    "answerIndex": 3,
+    "starPosition": 3,
+    "correctOrder": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "translation": "Kalau membuat daftar belanja dulu, saat obral jadi tidak perlu membeli barang yang tidak perlu.",
+    "explanation": "Bintang ada di posisi ketiga, jadi setelah 買い物リストを作っておけば harus muncul objek untuk 買わずに済む, yaitu セールで余計な物を. 買わずに済む berarti 'cukup tanpa membeli' dan harus berada di akhir karena merupakan predikat. 作っておけば adalah bentuk syarat dan tidak bisa diletakkan di posisi bintang karena kalimat sudah punya syarat di depan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "作っておけば ada di posisi kedua, sedangkan ★ ada di posisi ketiga yang diisi セールで余計な物を."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "買い物リストを ada di posisi pertama, sedangkan ★ ada di posisi ketiga yang diisi セールで余計な物を."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "買わずに済む ada di posisi keempat, sedangkan ★ ada di posisi ketiga yang diisi セールで余計な物を."
+      }
+    ],
+    "evidence": "買い物リストを作っておけばセールで余計な物を買わずに済む。★は三番目なので、セールで余計な物を選ぶ。",
+    "tags": [
+      "susun-kalimat",
+      "belanja",
+      "syarat"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n2-seor-405",
+    "exam": "n2",
+    "type": "sentence_ordering",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 704,
+    "prompt": "＿＿ ＿＿ ★ ＿＿。",
+    "choices": [
+      {
+        "text": "駅前の広場で開かれることになっており"
+      },
+      {
+        "text": "当日は午後六時から花火が"
+      },
+      {
+        "text": "市の夏祭りは"
+      },
+      {
+        "text": "打ち上げられる予定だ"
+      }
+    ],
+    "answerIndex": 1,
+    "starPosition": 3,
+    "correctOrder": [
+      2,
+      0,
+      1,
+      3
+    ],
+    "translation": "Festival musim panas kota akan diadakan di lapangan depan stasiun, dan pada hari itu pukul enam malam kembang api dijadwalkan diluncurkan.",
+    "explanation": "Chunk 当日は午後六時から花火が berarti pada hari itu mulai pukul enam malam kembang api, dan pas di posisi ketiga karena ことになっており menutup klausa pertama lalu 予定だ menutup kalimat. Chunk 市の夏祭りは berarti festival musim panas kota, tidak bisa di ★ ketiga karena itu topik yang harus membuka kalimat. Chunk 駅前の広場で開かれることになっており berarti akan diadakan di lapangan depan stasiun, tidak bisa di ★ ketiga karena sudah menutup klausa pertama. Chunk 打ち上げられる予定だ berarti dijadwalkan diluncurkan, tidak bisa di ★ ketiga karena masih ada 花火が yang harus mendahuluinya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "駅前の広場で開かれることになっており ada di posisi kedua, sedangkan ★ ada di posisi ketiga yang diisi 当日は午後六時から花火が."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "市の夏祭りは ada di posisi pertama, sedangkan ★ ada di posisi ketiga yang diisi 当日は午後六時から花火が."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "打ち上げられる予定だ ada di posisi keempat, sedangkan ★ ada di posisi ketiga yang diisi 当日は午後六時から花火が."
+      }
+    ],
+    "evidence": "市の夏祭りは駅前の広場で開かれることになっており、当日は午後六時から花火が打ち上げられる予定だ。★は三番目なので、当日は午後六時から花火がを選ぶ。",
+    "tags": [
+      "susun-kalimat",
+      "acara-kota",
+      "rencana"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n2-seor-406",
+    "exam": "n2",
+    "type": "sentence_ordering",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 705,
+    "prompt": "＿＿ ★ ＿＿ ＿＿。",
+    "choices": [
+      {
+        "text": "あった"
+      },
+      {
+        "text": "電車の中で財布を落としてしまったので"
+      },
+      {
+        "text": "駅の忘れ物センターに問い合わせたところ"
+      },
+      {
+        "text": "届いているとの返事が"
+      }
+    ],
+    "answerIndex": 2,
+    "starPosition": 2,
+    "correctOrder": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "translation": "Karena saya menjatuhkan dompet di kereta, ketika saya menghubungi pusat barang hilang stasiun, ada jawaban bahwa dompet itu sudah diserahkan.",
+    "explanation": "Chunk 駅の忘れ物センターに問い合わせたところ berarti ketika saya menghubungi pusat barang hilang stasiun, dan pas di posisi kedua karena ので di chunk pertama menuntut kelanjutan tindakan. Chunk 電車の中で財布を落としてしまったので berarti karena saya menjatuhkan dompet di kereta, harus di awal. Chunk 届いているとの返事が berarti jawaban bahwa barangnya sudah sampai, tidak bisa di ★ kedua karena が menunggu あった. Chunk あった berarti ada, tidak bisa di ★ kedua karena masih ada が yang harus mendahuluinya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "あった ada di posisi keempat, sedangkan ★ ada di posisi kedua yang diisi 駅の忘れ物センターに問い合わせたところ."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "電車の中で財布を落としてしまったので ada di posisi pertama, sedangkan ★ ada di posisi kedua yang diisi 駅の忘れ物センターに問い合わせたところ."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "届いているとの返事が ada di posisi ketiga, sedangkan ★ ada di posisi kedua yang diisi 駅の忘れ物センターに問い合わせたところ."
+      }
+    ],
+    "evidence": "電車の中で財布を落としてしまったので、駅の忘れ物センターに問い合わせたところ、届いているとの返事があった。★は二番目なので、駅の忘れ物センターに問い合わせたところを選ぶ。",
+    "tags": [
+      "susun-kalimat",
+      "barang-hilang",
+      "sebab-akibat"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n2-seor-407",
+    "exam": "n2",
+    "type": "sentence_ordering",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "order": 706,
+    "prompt": "＿＿ ＿＿ ＿＿ ★。",
+    "choices": [
+      {
+        "text": "すぐに音を消して"
+      },
+      {
+        "text": "送った"
+      },
+      {
+        "text": "後でかけ直す旨のメッセージを"
+      },
+      {
+        "text": "会議中に携帯電話が鳴ったので"
+      }
+    ],
+    "answerIndex": 1,
+    "starPosition": 4,
+    "correctOrder": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "translation": "Karena ponsel berbunyi saat rapat, saya langsung mematikan suaranya dan mengirim pesan bahwa saya akan menelepon kembali nanti.",
+    "explanation": "Chunk 送った berarti mengirim dan menjadi predikat akhir, jadi pas di ★ keempat. Chunk 会議中に携帯電話が鳴ったので berarti karena ponsel berbunyi saat rapat, harus di awal karena ので. Chunk すぐに音を消して berarti langsung mematikan ponsel dan menyambung dengan て, tidak bisa di ★ keempat karena kalimat belum selesai. Chunk 後でかけ直す旨のメッセージを berarti pesan bahwa akan menelepon lagi nanti, tidak bisa di ★ keempat karena を menunggu kata kerja 送った.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "すぐに音を消して ada di posisi kedua, sedangkan ★ ada di posisi keempat yang diisi 送った."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "後でかけ直す旨のメッセージを ada di posisi ketiga, sedangkan ★ ada di posisi keempat yang diisi 送った."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "会議中に携帯電話が鳴ったので ada di posisi pertama, sedangkan ★ ada di posisi keempat yang diisi 送った."
+      }
+    ],
+    "evidence": "会議中に携帯電話が鳴ったので、すぐに音を消して、後でかけ直す旨のメッセージを送った。★は四番目なので、送ったを選ぶ。",
+    "tags": [
+      "susun-kalimat",
+      "telepon-pesan",
+      "urutan-tindakan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-reme-401",
+    "exam": "n2",
+    "title": "Belajar memasak lewat catatan sendiri",
+    "text": "私が一人暮らしを始めたころ、料理は苦手だった。作っても味が薄かったり、野菜を焦がしたりして、同じ失敗を繰り返していた。ある日、母に相談すると、母は「失敗した料理を捨てる前に、なぜそうなったか考えなさい」と言った。私は面倒だと思ったが、ノートに材料の量と火加減、気づいたことを書くようにした。すると、同じ野菜でも切り方で火の通りが違うことや、調味料を入れる順番で味が変わることに気づいた。三か月ほどで、レシピを見なくても簡単な料理は作れるようになった。\nしかし、うまく作れるようになっても、毎日きちんと作るのは難しかった。仕事で帰りが遅い日は、台所に立つ気になれない。そこで、休みの日に二、三日分の野菜を切って保存し、忙しい日はそれを鍋に入れて煮るだけにした。また、冷蔵庫に何があるか分からずに同じ材料を買ってしまうことがあったので、買った日と使う予定を扉に貼るようにした。料理を続けるために大切なのは、特別な道具をそろえることではなく、自分が続けやすい形を決めることだと思う。味を褒められることも増えたが、私にとって一番の変化は、失敗しても次にどうすればよいか考えるようになったことだ。",
+    "translation": "Ketika saya mulai hidup sendiri, saya tidak pandai memasak. Masakan yang saya buat rasanya hambar atau sayurnya gosong, dan saya mengulangi kesalahan yang sama. Suatu hari saya bertanya kepada ibu, lalu ibu berkata, \"Sebelum membuang masakan yang gagal, pikirkan dulu mengapa bisa begitu.\" Saya merasa merepotkan, tetapi saya mulai mencatat jumlah bahan, besar api, dan hal-hal yang saya sadari di buku catatan. Ternyata saya menyadari bahwa sayur yang sama bisa berbeda tingkat matangnya tergantung cara memotong, dan rasa berubah tergantung urutan memasukkan bumbu. Sekitar tiga bulan kemudian, saya bisa memasak masakan sederhana tanpa melihat resep.\nNamun, meskipun sudah bisa memasak dengan baik, memasak dengan rapi setiap hari tetap sulit. Pada hari pulang kerja terlambat, saya tidak bersemangat berdiri di dapur. Karena itu, pada hari libur saya memotong sayur untuk dua atau tiga hari dan menyimpannya, lalu pada hari sibuk saya hanya memasukkan sayur itu ke panci dan merebusnya. Selain itu, karena pernah membeli bahan yang sama tanpa tahu apa yang ada di kulkas, saya menempelkan tanggal pembelian dan rencana pemakaian di pintu kulkas. Menurut saya, yang penting untuk terus memasak bukanlah menyiapkan peralatan khusus, melainkan menentukan cara yang mudah saya lanjutkan sendiri. Saya makin sering dipuji soal rasa, tetapi perubahan terbesar bagi saya adalah sekarang saya berpikir bagaimana sebaiknya dilakukan berikutnya meskipun gagal.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n2-reme-401",
+    "exam": "n2",
+    "type": "reading_medium",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 707,
+    "prompt": "筆者が料理を続けるために一番大切だと考えていることは何か。",
+    "choices": [
+      {
+        "text": "自分が無理なく続けられる方法を決めることだ。"
+      },
+      {
+        "text": "失敗した料理を捨てずに、味を調えて食べることだ。"
+      },
+      {
+        "text": "特別な道具をそろえて、短い時間で作れるようにすることだ。"
+      },
+      {
+        "text": "母に教わったレシピを覚えて、毎日同じ料理を作ることだ。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Apa yang menurut penulis paling penting agar bisa terus memasak?",
+    "explanation": "Kunci jawabannya ada di bagian akhir teks. Penulis menegaskan bahwa yang penting bukan menyiapkan peralatan khusus, melainkan menentukan cara yang membuat dirinya mudah melanjutkan memasak. Pilihan yang benar merangkum gagasan itu dengan ungkapan sendiri.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini berarti tidak membuang masakan gagal dan membumbuinya lalu memakannya, padahal nasihat ibu adalah memikirkan penyebabnya sebelum membuang, bukan memakannya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti menyiapkan peralatan khusus agar bisa memasak dalam waktu singkat, padahal teks justru menyebut peralatan khusus bukan hal yang penting."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini berarti menghafal resep dari ibu dan memasak menu yang sama setiap hari, sedangkan teks tidak menyarankan menu yang sama dan penulis belajar dari catatan sendiri."
+      }
+    ],
+    "evidence": "料理を続けるために大切なのは、特別な道具をそろえることではなく、自分が続けやすい形を決めることだと思う。",
+    "tags": [
+      "bacaan-sedang",
+      "memasak",
+      "kebiasaan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n2-stim-reme-401"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-reme-402",
+    "exam": "n2",
+    "title": "Upaya kota mengurangi sampah makanan",
+    "text": "市では、家庭から出る生ごみを減らすため、二年前から、生ごみを集めて堆肥にする取り組みを始めた。最初は、住民に専用の容器を配り、週に一度、決められた場所に出すという方法だった。しかし、参加する家庭は思ったほど増えなかった。夏になるとにおいが気になるという声や、容器を洗う手間が負担だという意見が多かったからだ。また、集めた生ごみを堆肥にしても、使い道がはっきりしていなかった。\nそこで市は、集める日を週二回に増やし、容器を洗わなくてもよい丈夫な袋に変えた。さらに、できた堆肥を公園の花壇や市民農園で使うと決め、その結果を毎月の便りで知らせるようにした。すると、参加する家庭は一年で倍以上に増えた。生ごみを出す量を調べると、燃えるごみ全体の量も少し減った。ただし、市が目標にしていた量にはまだ届いていない。\n市の担当者は、生ごみを出す家庭が増えたのは、堆肥がどこで使われるかが見えるようになったからだと話す。一方で、面倒だからと途中でやめる家庭もまだ多い。市は、来年から、生ごみを出すと地域の店で使える券がもらえる制度も加える予定だが、お金をかけてまで続ける必要があるかどうか、住民の意見を聞いて決めたいとしている。",
+    "translation": "Di kota ini, untuk mengurangi sampah makanan dari rumah tangga, dua tahun lalu dimulai upaya mengumpulkan sampah makanan dan mengubahnya menjadi kompos. Awalnya, warga diberi wadah khusus, lalu membuangnya sekali seminggu di tempat yang ditentukan. Namun, rumah tangga yang ikut tidak bertambah sebanyak yang diharapkan. Banyak yang mengeluh bau pada musim panas dan merasa mencuci wadah merepotkan. Selain itu, kompos yang dihasilkan belum jelas akan dipakai untuk apa.\nKarena itu, kota menambah hari pengumpulan menjadi dua kali seminggu dan mengganti wadah dengan kantong kuat yang tidak perlu dicuci. Lebih jauh, komposnya diputuskan untuk dipakai di taman bunga kota dan kebun warga, dan hasilnya diberitakan lewat surat edaran bulanan. Akibatnya, rumah tangga peserta meningkat lebih dari dua kali lipat dalam setahun. Ketika jumlah sampah makanan yang dibuang diperiksa, jumlah seluruh sampah mudah terbakar juga sedikit berkurang. Namun, jumlahnya belum mencapai target kota.\nPetugas kota menjelaskan bahwa bertambahnya rumah tangga yang membuang sampah makanan terjadi karena sekarang terlihat di mana kompos itu dipakai. Di sisi lain, masih banyak rumah tangga yang berhenti di tengah jalan karena merasa merepotkan. Kota berencana menambahkan sistem kupon yang bisa dipakai di toko setempat bagi warga yang membuang sampah makanan mulai tahun depan, tetapi ingin mendengar pendapat warga dulu untuk memutuskan apakah perlu melanjutkannya sampai mengeluarkan biaya.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n2-reme-402",
+    "exam": "n2",
+    "type": "reading_medium",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 708,
+    "prompt": "市の担当者は、生ごみを出す家庭が増えた理由をどのように説明しているか。",
+    "choices": [
+      {
+        "text": "集める日が週に二回になり、容器を洗う手間がなくなったので、夏のにおいも気にならなくなったから。"
+      },
+      {
+        "text": "地域の店で使える券がもらえる制度が始まり、参加する家庭がさらに増えたから。"
+      },
+      {
+        "text": "生ごみから作った堆肥が公園の花壇や市民農園で使われ、その結果が住民に知らされるようになったから。"
+      },
+      {
+        "text": "燃えるごみ全体の量が目標まで減り、住民が取り組みの効果を実感できるようになったから。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Bagaimana petugas kota menjelaskan alasan bertambahnya rumah tangga yang membuang sampah makanan?",
+    "explanation": "Kunci ada pada pernyataan petugas di paragraf terakhir. Petugas menyebut alasan utamanya adalah kompos yang dihasilkan kini terlihat jelas dipakai di taman bunga kota dan kebun warga, dan hasilnya diberitakan lewat surat edaran setiap bulan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini berarti bau pada musim panas juga tidak lagi mengganggu, padahal teks hanya menyebut wadah diganti kantong agar tidak perlu dicuci. Petugas tidak menyebut hilangnya bau sebagai alasan bertambahnya peserta."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini berarti sistem kupon sudah dimulai dan menambah peserta, padahal kupon baru direncanakan mulai tahun depan dan keputusannya masih menunggu pendapat warga."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini berarti jumlah sampah mudah terbakar turun sampai target, padahal teks justru menyebut jumlahnya belum mencapai target yang ditetapkan kota."
+      }
+    ],
+    "evidence": "堆肥がどこで使われるかが見えるようになったからだと話す",
+    "tags": [
+      "bacaan-sedang",
+      "alasan-perubahan",
+      "lingkungan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n2-stim-reme-402"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-reme-403",
+    "exam": "n2",
+    "title": "Hobi Memperbaiki Barang Lama",
+    "text": "私の趣味は、古い道具を直すことだ。休みの日には、近所の店やインターネットで、使えなくなった時計や椅子を安く買い、家でゆっくり直す。最初は、直した物を自分の部屋に並べて楽しんでいた。しかし、部屋が狭くなり、家族から「もう置く場所がない」と言われた。それで、直した物を友人にあげたり、町の小さな店に頼んで売ってもらったりするようになった。\n直す作業は簡単ではない。部品が見つからない時は、形の近い物を削って合わせる。うまく動いた時はうれしいが、何日もかけて失敗することもある。以前は、失敗すると、もっと高い道具を買ってやり直そうとした。だが、高い道具を買っても、技術が足りなければ同じ失敗を繰り返すと気づいた。今は、まず同じ工程を何度も練習し、分からないことは修理の会で聞くようにしている。会では、直した物を見せ合うので、自分のやり方の悪い点も分かりやすい。また、道具を貸し合うこともあり、無理に買わなくてよい。\n先月、古いラジオを直して店に持って行ったところ、店の人が「また来てください」と言ってくれた。売るためではなく、誰かが使ってくれることが励みになっている。これからも、物を増やすより、直す力を身につけたい。",
+    "translation": "Hobi saya adalah memperbaiki barang lama. Pada hari libur, saya membeli jam atau kursi yang sudah tidak bisa dipakai dengan harga murah di toko sekitar atau internet, lalu memperbaikinya perlahan di rumah. Awalnya saya menikmati dengan menata barang yang sudah diperbaiki di kamar saya. Namun kamar menjadi sempit dan keluarga mengatakan sudah tidak ada tempat untuk menaruhnya. Karena itu, saya mulai memberikan barang yang sudah diperbaiki kepada teman atau meminta toko kecil di kota menjualkannya.\nPekerjaan memperbaiki tidak mudah. Saat suku cadang tidak ditemukan, saya mengikis benda yang bentuknya mirip lalu menyesuaikannya. Senang rasanya ketika barang bergerak dengan baik, tetapi ada juga kegagalan yang memakan waktu berhari-hari. Dulu, kalau gagal, saya mencoba membeli alat yang lebih mahal lalu mengulanginya. Tetapi saya menyadari bahwa meskipun membeli alat mahal, kalau keterampilannya kurang, kegagalan yang sama akan terulang. Sekarang saya berlatih pada proses yang sama berulang kali, dan hal yang tidak saya mengerti saya tanyakan di perkumpulan reparasi. Di perkumpulan itu kami saling menunjukkan barang yang sudah diperbaiki, jadi bagian yang buruk dari cara saya mudah terlihat. Kami juga kadang saling meminjamkan alat, jadi tidak perlu memaksakan diri membeli.\nBulan lalu, setelah memperbaiki radio lama dan membawanya ke toko, orang di toko berkata datang lagi. Bukan untuk dijual, tetapi ada yang memakainya membuat saya bersemangat. Mulai sekarang pun, daripada menambah barang, saya ingin menguasai kemampuan memperbaiki.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n2-reme-403",
+    "exam": "n2",
+    "type": "reading_medium",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 709,
+    "prompt": "筆者が修理の方法を変えたのはなぜか。",
+    "choices": [
+      {
+        "text": "修理の会の人が、もっと高い道具を買うように勧めてくれたから。"
+      },
+      {
+        "text": "家族に「もう置く場所がない」と言われ、直した物を人にあげることにしたから。"
+      },
+      {
+        "text": "高い道具を買っても、技術が足りなければ同じ失敗を繰り返すと気づいたから。"
+      },
+      {
+        "text": "部品が見つからず、形の近い物を削る作業に時間がかかりすぎるようになったから。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Mengapa penulis mengubah cara memperbaiki barang?",
+    "explanation": "Kunci ada pada bagian yang menceritakan pengalaman gagal. Penulis menyadari bahwa membeli alat mahal tidak cukup kalau keterampilannya belum memadai, jadi sekarang ia berlatih pada proses yang sama berulang kali dan bertanya di perkumpulan reparasi.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini berarti orang di perkumpulan reparasi menyarankan membeli alat yang lebih mahal. Teks justru menyebut penulis bertanya di perkumpulan, bukan mendapat saran membeli alat mahal."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini berarti penulis memberikan barang yang sudah diperbaiki karena keluarga mengatakan tidak ada tempat lagi. Itu menjelaskan alasan barang tidak disimpan di kamar, bukan alasan cara memperbaiki berubah."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini berarti pekerjaan mengikis dan menyesuaikan benda yang bentuknya mirip jadi memakan waktu terlalu lama. Teks menyebut cara itu sebagai langkah saat suku cadang tidak ditemukan, bukan alasan penulis mengubah cara memperbaiki."
+      }
+    ],
+    "evidence": "高い道具を買っても、技術が足りなければ同じ失敗を繰り返すと気づいた menjelaskan alasan penulis mengubah cara memperbaiki.",
+    "tags": [
+      "bacaan-sedang",
+      "hobi",
+      "alasan-perubahan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n2-stim-reme-403"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-reme-405",
+    "exam": "n2",
+    "title": "Waktu konsultasi di kantor",
+    "text": "私の勤める会社では、今年の四月から、仕事の相談に応じる時間を毎週火曜と木曜の午後に設けている。きっかけは、入社二年目の社員が、分からないことを聞けずに一人で抱え込み、納品が遅れたことだった。上司は忙しそうで声をかけにくい、という声も多かった。そこで会社は、部署の違う先輩一人と後輩二人を組にして、月に一度、三十分話す機会を作った。\n最初の二か月は、ほとんど話すことがなく、時間だけが過ぎた組もあった。後輩から「何を聞けばよいか分からない」という意見が出たため、会社は相談の前に、後輩が今週困ったことを三つ書いて送ることにした。先輩も、その内容を見てから会うので、答えを準備できる。また、話した内容は報告書にまとめず、気軽に聞けるようにした。\n半年たつと、後輩だけでなく、先輩にも変化が見られた。自分の仕事の進め方を説明するうちに、無駄な手順に気づくようになったという。私の部署でも、後輩から質問が来るようになり、以前より相談しやすいと感じている。もちろん、すべての組でうまくいったわけではない。ただ、会社はこの仕組みを全社に広げるかどうかは決めていない。先輩の負担が増えるのを心配する声もあるからだ。来月、試験的に始めた三つの部署の結果を集め、続けるかどうかを話し合う予定である。",
+    "translation": "Di perusahaan tempat saya bekerja, sejak April tahun ini, waktu untuk menerima konsultasi kerja disediakan setiap Selasa dan Kamis sore. Pemicunya adalah seorang karyawan tahun kedua yang menahan sendiri masalah yang tidak dipahaminya sehingga pengiriman terlambat. Banyak juga yang merasa sulit menyapa atasan karena terlihat sibuk. Karena itu perusahaan memasangkan satu senior dengan dua junior dari departemen berbeda dan membuat kesempatan berbicara selama tiga puluh menit sebulan sekali.\nPada dua bulan pertama, ada kelompok yang hampir tidak berbicara apa pun dan waktunya hanya lewat. Karena muncul pendapat dari junior bahwa mereka tidak tahu apa yang harus ditanyakan, perusahaan meminta junior menuliskan tiga hal yang mereka hadapi minggu itu lalu mengirimkannya sebelum konsultasi. Senior juga melihat isinya sebelum bertemu, jadi bisa menyiapkan jawaban. Selain itu, isi pembicaraan tidak dibuat laporan agar mudah ditanyakan.\nSetelah setengah tahun, perubahan terlihat bukan hanya pada junior, tetapi juga pada senior. Katanya, saat menjelaskan cara kerja mereka, mereka mulai menyadari langkah yang tidak perlu. Di departemen saya juga, junior mulai mengajukan pertanyaan dan saya merasa lebih mudah berkonsultasi dibanding sebelumnya. Tentu saja, tidak semua kelompok berjalan lancar. Namun perusahaan belum memutuskan apakah sistem ini akan diperluas ke seluruh perusahaan. Sebab ada suara yang khawatir beban senior bertambah. Bulan depan mereka berencana mengumpulkan hasil tiga departemen yang dimulai secara percobaan dan membicarakan apakah sistem ini dilanjutkan.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n2-reme-405",
+    "exam": "n2",
+    "type": "reading_medium",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 710,
+    "prompt": "この会社が、後輩に困ったことを三つ書いて送らせることにしたのはなぜか。",
+    "choices": [
+      {
+        "text": "試験的に始めた三つの部署の結果を、来月集めやすくするため。"
+      },
+      {
+        "text": "相談の内容を報告書にまとめなくてもよいことを、先輩に伝えるため。"
+      },
+      {
+        "text": "後輩が忙しい上司に遠慮せず、直接質問できるようにするため。"
+      },
+      {
+        "text": "後輩が何を聞けばよいか分からないという意見があったので、先輩が内容を見て準備できるようにするため。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Mengapa perusahaan ini meminta karyawan junior menuliskan tiga hal yang mereka hadapi lalu mengirimkannya sebelum konsultasi?",
+    "explanation": "Alasannya ada pada keluhan karyawan junior yang tidak tahu apa yang harus ditanyakan. Setelah mereka menuliskan tiga hal yang sedang dihadapi, senior bisa melihat isinya lebih dulu dan menyiapkan jawaban sebelum bertemu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "三つの部署の結果を集めやすくするため berarti agar hasil tiga departemen lebih mudah dikumpulkan. Tiga departemen itu baru disebut di bagian akhir sebagai bahan evaluasi bulan depan, jadi bukan alasan junior diminta menulis tiga hal."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "報告書にまとめなくてもよいことを伝えるため berarti agar memberi tahu senior bahwa isi pembicaraan tidak perlu dibuat laporan. Aturan itu memang ada, tetapi merupakan hal terpisah setelah kebiasaan menulis tiga hal dimulai, bukan alasan kebiasaan itu dibuat."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "直接質問できるようにするため berarti agar bisa bertanya langsung. Teks memang menyebut junior sulit bertanya karena atasan terlihat sibuk, tetapi yang dibuat bukan cara agar mereka langsung bertanya, melainkan pasangan senior dan junior dari departemen berbeda."
+      }
+    ],
+    "evidence": "後輩から「何を聞けばよいか分からない」という意見が出たため、会社は相談の前に、後輩が今週困ったことを三つ書いて送ることにした。先輩も、その内容を見てから会うので、答えを準備できる。",
+    "tags": [
+      "bacaan-sedang",
+      "alasan-kebijakan",
+      "rekan-kerja"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n2-stim-reme-405"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-reme-406",
+    "exam": "n2",
+    "title": "Pindah ke kamar baru",
+    "text": "引っ越しを決めたとき、私はまず、今の部屋にある物を全部出して並べてみた。すると、使っていない物が思ったより多かった。母からもらった食器や、一度しか着ていない服などである。捨てるのはもったいないが、新しい部屋は今より狭い。そこで、友人にあげる物、売る物、捨てる物に分け、二週間かけて少しずつ片づけた。\n次に困ったのは、新しい部屋の広さではなく、駅からの道だった。不動産屋の説明では歩いて十分と聞いていたが、実際に歩くと十五分以上かかった。しかも、途中に長い坂がある。雨の日や荷物の多い日を考えると、その道を毎日通うのは大変だと思った。しかし、家賃が今より安く、近くに安いスーパーがある点は気に入った。結局、私はその部屋を借りることにした。\n引っ越してから一週間は、荷物の整理で終わった。まだ段ボール箱が二つ残っているが、必要な物はほとんど取り出せたので、週末にゆっくり片づけるつもりだ。台所の物をどこに置くか決められず、料理も簡単なものばかり作った。でも、窓から見える公園の木が思ったより近く、朝に鳥の声で目が覚めるのは気持ちがよかった。今では、坂の大変さにも慣れ、前より歩くのが速くなった気がする。",
+    "translation": "Ketika memutuskan pindah rumah, pertama-tama saya mengeluarkan semua barang di kamar sekarang dan menyusunnya. Ternyata barang yang tidak terpakai lebih banyak dari yang saya kira. Ada piring pemberian ibu dan pakaian yang hanya pernah saya pakai sekali. Membuangnya sayang, tetapi kamar baru lebih sempit dari sekarang. Maka saya membaginya menjadi barang untuk diberikan kepada teman, barang untuk dijual, dan barang untuk dibuang, lalu membereskannya sedikit demi sedikit selama dua minggu.\nYang kemudian membuat saya bingung bukanlah luas kamar baru, melainkan jalan dari stasiun. Menurut penjelasan agen properti, jalannya sepuluh menit dengan kaki, tetapi setelah benar-benar berjalan ternyata lebih dari lima belas menit. Lagipula ada tanjakan panjang di tengah jalan. Kalau membayangkan hari hujan atau hari membawa banyak barang, saya merasa berat melewati jalan itu setiap hari. Namun, saya menyukai harga sewanya yang lebih murah dari sekarang dan adanya supermarket murah di dekat situ. Akhirnya saya memutuskan menyewa kamar itu.\nSeminggu setelah pindah, waktu habis untuk merapikan barang. Masih ada dua kardus yang tersisa, tetapi barang yang diperlukan hampir semuanya sudah bisa dikeluarkan, jadi akhir pekan nanti saya berencana membereskannya pelan-pelan. Saya tidak bisa memutuskan tempat untuk barang dapur, dan masakan yang saya buat pun hanya yang sederhana. Tetapi pohon di taman yang terlihat dari jendela ternyata lebih dekat dari dugaan, dan bangun karena suara burung pada pagi hari terasa menyenangkan. Sekarang saya sudah terbiasa dengan beratnya tanjakan, dan rasanya saya berjalan lebih cepat daripada sebelumnya.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n2-reme-406",
+    "exam": "n2",
+    "type": "reading_medium",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 711,
+    "prompt": "この文章から、筆者が新しい部屋を借りることにした理由として最も合うものはどれか。",
+    "choices": [
+      {
+        "text": "駅から遠く坂もあるが、家賃が安くて安いスーパーが近いから。"
+      },
+      {
+        "text": "不動産屋が駅から歩いて十分と言ったので、毎日の通勤が楽になると考えたから。"
+      },
+      {
+        "text": "今の部屋が狭く、新しい部屋のほうが広かったから。"
+      },
+      {
+        "text": "新しい部屋の近くに公園があり、朝の鳥の声を楽しみたかったから。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Dari teks ini, alasan mana yang paling sesuai dengan keputusan penulis menyewa kamar baru?",
+    "explanation": "Kuncinya ada pada bagian yang menyebut penulis menyukai harga sewa yang lebih murah dan supermarket murah di dekat situ, lalu akhirnya memutuskan menyewa kamar itu. Walaupun jalannya lebih jauh dan ada tanjakan, dua hal itu yang membuatnya memilih.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini berarti perjalanan harian menjadi mudah karena agen bilang sepuluh menit, tetapi teks menyebut jalan sebenarnya lebih lama dan ada tanjakan, sehingga penulis justru menganggapnya berat."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti kamar sekarang sempit dan kamar baru lebih luas, padahal teks justru menyebut kamar baru lebih sempit dari sekarang, jadi isinya terbalik."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini berarti penulis ingin menikmati suara burung di pagi hari, tetapi hal itu baru dirasakan setelah pindah, bukan alasan saat memilih kamar."
+      }
+    ],
+    "evidence": "家賃が今より安く、近くに安いスーパーがある点は気に入った。結局、私はその部屋を借りることにした menjelaskan alasan penulis memilih kamar baru.",
+    "tags": [
+      "bacaan-sedang",
+      "pindah-rumah",
+      "alasan-pilihan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n2-stim-reme-406"
+  }
+]

@@ -1,0 +1,832 @@
+[
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-to-peta-kertas",
+    "exam": "n1",
+    "title": "紙の地図",
+    "text": "目的地までの道を調べるのに、紙の地図を広げる人はめっきり減った。携帯電話の案内に従えば、初めての町でも迷うことなく歩ける。便利( 1 )が、その便利さと引き換えに、私は町の形を覚えなくなった。\n先日、旅先で電池が切れ、やむを得ず駅で紙の地図をもらった。初めは自分がどこにいるの( 2 )見当がつかなかったが、川の位置と坂の向きを手がかりに歩くうち、町の全体が少しずつ頭の中に組み上がっていった。\n案内の画面が示すのは、私を中心にした道筋だけだ。それに対し、紙の地図は、私がいようといる( 3 )、町をそこにあるものとして描いている。自分の用事とは関わりのない寺や市場の名が目に入り、つい足を延ばしたくなる。\n効率を求める( 4 )、寄り道の余地まで切り捨ててはいなかったか。折り目の増えた地図を眺めながら、そんなことを考えた。",
+    "translation": "Orang yang membentangkan peta kertas untuk mencari jalan sudah jauh berkurang. Dengan mengikuti panduan ponsel, kita bisa berjalan di kota baru tanpa tersesat. ( 1 ) praktis, tetapi sebagai gantinya saya jadi tidak lagi mengingat bentuk kota.\nBeberapa hari lalu baterai habis saat bepergian, dan terpaksa saya minta peta kertas di stasiun. Awalnya saya tidak bisa menebak ( 2 ) saya berada, tetapi saat berjalan dengan patokan letak sungai dan arah tanjakan, keseluruhan kota perlahan tersusun di kepala.\nLayar panduan hanya menampilkan rute dengan saya sebagai pusatnya. Sebaliknya, peta kertas menggambarkan kota apa adanya, saya ada di situ ( 3 ). Nama kuil dan pasar yang tidak terkait urusan saya ikut terlihat dan membuat saya ingin mampir.\n( 4 ) mengejar efisiensi, jangan-jangan saya juga membuang ruang untuk mampir. Saya memikirkan itu sambil memandangi peta yang lipatannya makin banyak.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n1-to-peta-kertas-1",
+    "exam": "n1",
+    "type": "grammar_in_text",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "stimulusId": "n1-stim-to-peta-kertas",
+    "order": 601,
+    "prompt": "便利( 1 )が、その便利さと引き換えに、私は町の形を覚えなくなった。",
+    "choices": [
+      {
+        "text": "ならでは"
+      },
+      {
+        "text": "きわまりない"
+      },
+      {
+        "text": "なきにしもあらずだ"
+      },
+      {
+        "text": "べくもない"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "( 1 ) praktis, tetapi sebagai gantinya saya jadi tidak lagi mengingat bentuk kota.",
+    "explanation": "きわまりない menguatkan kata sifat, artinya amat sangat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ならでは berarti khas dari sesuatu dan dipasang pada kata benda, bukan pada 便利."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "なきにしもあらず berarti bukannya tidak ada sama sekali, tidak dipasang langsung pada 便利."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "べくもない dipasang pada kata kerja dan berarti mustahil."
+      }
+    ],
+    "evidence": "迷うことなく歩ける mendukung penilaian sangat praktis, yaitu 便利きわまりない.",
+    "tags": [
+      "tata-bahasa-teks",
+      "penekanan"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n1-to-peta-kertas-2",
+    "exam": "n1",
+    "type": "grammar_in_text",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "stimulusId": "n1-stim-to-peta-kertas",
+    "order": 602,
+    "prompt": "初めは自分がどこにいるの( 2 )見当がつかなかった",
+    "choices": [
+      {
+        "text": "かたがた"
+      },
+      {
+        "text": "とあって"
+      },
+      {
+        "text": "こととて"
+      },
+      {
+        "text": "やら"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Awalnya saya tidak bisa menebak ( 2 ) saya berada.",
+    "explanation": "のやら setelah kata tanya menunjukkan kebingungan pembicara.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "かたがた berarti sekalian, dipasang pada kata benda seperti お礼."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "とあって berarti karena keadaan khusus, tidak bisa mengikuti どこにいるの."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "こととて berarti karena, dipakai sebagai alasan dan bukan untuk pertanyaan tidak langsung."
+      }
+    ],
+    "evidence": "どこにいるのやら見当がつかない berarti sama sekali tidak tahu ada di mana.",
+    "tags": [
+      "tata-bahasa-teks",
+      "kebingungan"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n1-to-peta-kertas-3",
+    "exam": "n1",
+    "type": "grammar_in_text",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "stimulusId": "n1-stim-to-peta-kertas",
+    "order": 603,
+    "prompt": "紙の地図は、私がいようといる( 3 )、町をそこにあるものとして描いている。",
+    "choices": [
+      {
+        "text": "まいと"
+      },
+      {
+        "text": "べきと"
+      },
+      {
+        "text": "はずと"
+      },
+      {
+        "text": "ものと"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Peta kertas menggambarkan kota apa adanya, saya ada di situ ( 3 ).",
+    "explanation": "Pola ようと〜まいと berarti entah begitu atau tidak.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "べきと berarti seharusnya, tidak berpasangan dengan いようと."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "はずと menyatakan dugaan kuat, bukan dua kemungkinan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "ものと menyatakan anggapan, bukan pasangan dari いようと."
+      }
+    ],
+    "evidence": "いようといるまいと berarti ada ataupun tidak ada.",
+    "tags": [
+      "tata-bahasa-teks",
+      "dua-kemungkinan"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n1-to-peta-kertas-4",
+    "exam": "n1",
+    "type": "grammar_in_text",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "stimulusId": "n1-stim-to-peta-kertas",
+    "order": 604,
+    "prompt": "効率を求める( 4 )、寄り道の余地まで切り捨ててはいなかったか。",
+    "choices": [
+      {
+        "text": "ゆえんで"
+      },
+      {
+        "text": "かたわらで"
+      },
+      {
+        "text": "あまり"
+      },
+      {
+        "text": "べく"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "( 4 ) mengejar efisiensi, jangan-jangan saya juga membuang ruang untuk mampir.",
+    "explanation": "あまり berarti karena terlalu, dan diikuti akibat yang kurang baik.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ゆえんで tidak dipakai begini. ゆえん berarti alasan mengapa sesuatu disebut begitu."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "かたわらで berarti di samping melakukan kegiatan lain, tidak menunjukkan akibat berlebihan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "べく berarti dengan tujuan, padahal membuang ruang mampir bukan tujuan penulis."
+      }
+    ],
+    "evidence": "切り捨ててはいなかったか adalah penyesalan akibat terlalu mengejar efisiensi.",
+    "tags": [
+      "tata-bahasa-teks",
+      "akibat-berlebihan"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-to-suara-pabrik",
+    "exam": "n1",
+    "title": "音で知る",
+    "text": "町工場で四十年働いてきた職人に話を聞いた。機械の調子は、計器を見る( 1 )、音を聞けばわかるという。わずかに音が濁れば、部品がすり減ってきた証拠だ。数字に異常が出るのは、それから何日も後のことらしい。\nこうした勘は、言葉で教えられるものではない。若いころ、先輩に尋ねても「聞いていればわかる」と言われる( 2 )だったそうだ。突き放されたように感じたが、毎日耳を澄ますうち、ある朝ふいに違いが聞こえたという。\n今、その工場では、音を記録して異常を知らせる装置の導入が進んでいる。長年の技が不要になるのかと思い( 3 )、装置に正しい音と濁った音を教えたのは、ほかならぬその職人だった。\n技術が人に取って代わるという言い方は、いささか乱暴に過ぎる。装置の耳は、職人の四十年( 4 )成り立たなかったのだから。",
+    "translation": "Saya mewawancarai perajin yang sudah 40 tahun bekerja di pabrik kecil. Katanya kondisi mesin bisa diketahui dari suaranya, ( 1 ) melihat alat ukur. Kalau suaranya sedikit keruh, itu tanda suku cadang mulai aus. Angka yang tidak normal baru muncul berhari-hari setelahnya.\nNaluri seperti ini tidak bisa diajarkan dengan kata-kata. Waktu muda, saat ia bertanya kepada seniornya, ia ( 2 ) dijawab, \"Dengarkan saja, nanti tahu.\" Ia merasa tidak dipedulikan, tetapi setelah memasang telinga setiap hari, suatu pagi ia tiba-tiba mendengar perbedaannya.\nSekarang pabrik itu mulai memakai alat yang merekam suara dan memberi tahu kelainan. ( 3 ) keterampilan bertahun-tahun itu jadi tidak diperlukan, ternyata yang mengajari alat itu suara yang benar dan yang keruh tidak lain adalah perajin itu.\nUngkapan bahwa teknologi menggantikan manusia agak terlalu kasar. Sebab, telinga alat itu tidak akan terwujud ( 4 ) 40 tahun sang perajin.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n1-to-suara-pabrik-1",
+    "exam": "n1",
+    "type": "grammar_in_text",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "stimulusId": "n1-stim-to-suara-pabrik",
+    "order": 606,
+    "prompt": "機械の調子は、計器を見る( 1 )、音を聞けばわかるという。",
+    "choices": [
+      {
+        "text": "までもなく"
+      },
+      {
+        "text": "ともなく"
+      },
+      {
+        "text": "そばから"
+      },
+      {
+        "text": "なり"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Kondisi mesin bisa diketahui dari suaranya, ( 1 ) melihat alat ukur.",
+    "explanation": "までもなく berarti tidak perlu sampai melakukan sesuatu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "ともなく berarti tanpa sengaja, seperti 見るともなく見る, dan maknanya tidak cocok di sini."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "そばから berarti baru saja dilakukan sudah terjadi lagi."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "なり berarti begitu melakukan langsung, padahal alat ukur tidak dilihat."
+      }
+    ],
+    "evidence": "Suara sudah cukup sehingga alat ukur tidak perlu dilihat.",
+    "tags": [
+      "tata-bahasa-teks",
+      "tidak-perlu"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n1-to-suara-pabrik-2",
+    "exam": "n1",
+    "type": "grammar_in_text",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "stimulusId": "n1-stim-to-suara-pabrik",
+    "order": 607,
+    "prompt": "若いころ、先輩に尋ねても「聞いていればわかる」と言われる( 2 )だったそうだ。",
+    "choices": [
+      {
+        "text": "かぎり"
+      },
+      {
+        "text": "ごとき"
+      },
+      {
+        "text": "のみ"
+      },
+      {
+        "text": "までも"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Waktu muda, saat ia bertanya kepada seniornya, ia ( 2 ) dijawab begitu.",
+    "explanation": "のみ berarti hanya. Tidak ada penjelasan lain selain kalimat itu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "かぎりだ berarti sangat merasakan sesuatu dan dipasang pada kata perasaan seperti うれしい."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "ごとき berarti seperti dan harus menerangkan kata benda."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "までも tidak bisa langsung diikuti だった dengan arti hanya."
+      }
+    ],
+    "evidence": "突き放されたように感じた menunjukkan jawabannya cuma itu.",
+    "tags": [
+      "tata-bahasa-teks",
+      "batasan"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n1-to-suara-pabrik-3",
+    "exam": "n1",
+    "type": "grammar_in_text",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "stimulusId": "n1-stim-to-suara-pabrik",
+    "order": 608,
+    "prompt": "長年の技が不要になるのかと思い( 3 )、装置に正しい音と濁った音を教えたのは、ほかならぬその職人だった。",
+    "choices": [
+      {
+        "text": "ながらに"
+      },
+      {
+        "text": "きや"
+      },
+      {
+        "text": "つつも"
+      },
+      {
+        "text": "がてら"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "( 3 ) keterampilan bertahun-tahun itu jadi tidak diperlukan, ternyata yang mengajari alat itu adalah perajin itu.",
+    "explanation": "と思いきや berarti dikira begitu, ternyata tidak.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ながらに dipakai pada ungkapan seperti 涙ながらに atau 生まれながらに."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "つつも berarti sambil tetap, menunjukkan pertentangan dalam diri pelaku yang sama, bukan dugaan yang meleset."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "がてら berarti sekalian melakukan kegiatan lain."
+      }
+    ],
+    "evidence": "Dugaan penulis berbalik oleh kenyataan bahwa perajin itu yang mengajari alat.",
+    "tags": [
+      "tata-bahasa-teks",
+      "dugaan-meleset"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n1-to-suara-pabrik-4",
+    "exam": "n1",
+    "type": "grammar_in_text",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "stimulusId": "n1-stim-to-suara-pabrik",
+    "order": 609,
+    "prompt": "装置の耳は、職人の四十年( 4 )成り立たなかったのだから。",
+    "choices": [
+      {
+        "text": "をおいて"
+      },
+      {
+        "text": "をかぎりに"
+      },
+      {
+        "text": "といえども"
+      },
+      {
+        "text": "なくして"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Telinga alat itu tidak akan terwujud ( 4 ) 40 tahun sang perajin.",
+    "explanation": "なくして diikuti bentuk negatif berarti tanpa itu tidak mungkin.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "をおいて berpasangan dengan ほかにない dan berarti selain itu tidak ada."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "をかぎりに berarti mulai saat itu berakhir, seperti 今日をかぎりに."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "といえども berarti sekalipun, sehingga syarat mutlaknya hilang."
+      }
+    ],
+    "evidence": "成り立たなかった membutuhkan syarat mutlak, yaitu 四十年なくして.",
+    "tags": [
+      "tata-bahasa-teks",
+      "syarat-mutlak"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-to-kata-gagal",
+    "exam": "n1",
+    "title": "失敗を語る場",
+    "text": "近ごろ、失敗談を共有しようという催しをよく目にする。成功した経営者や研究者が、過去のつまずきを明るく語り、会場は笑いと拍手に包まれる。失敗を恥として隠す風潮に比べれば、はるかに健全だろう。私も何度か足を運び、励まされて帰ってきた。だが、回を重ねるうちに、ある種の居心地の悪さを覚えるようになった。\nそこで語られる失敗は、すでに成功によって意味を与えられた失敗なのである。倒産も不採用も、今の自分を形づくった貴重な一歩として語り直される。聴衆は結末を知っているから、安心して笑える。裏を返せば、まだ何にもつながっていない失敗、これからも報われないかもしれない失敗は、その場に席を持たない。\nもとより、語り手を責めるつもりはない。人は過去を筋の通った話にしなければ、抱えて生きていくことが難しい。問題は、聞く側がその筋を失敗一般に当てはめてしまうことにある。失敗は成功のもとだと信じる社会は、寛容に見えて、実は失敗に対して一つの条件を課している。いつか役に立つのなら許そう、という条件である。その期限を過ぎても実を結ばなかった人に向けられるまなざしは、失敗を恥とした時代より温かいとは言い切れない。\n以前勤めていた研究所に、十年続けた実験を成果のないまま終えた同僚がいた。最後の報告会で、彼は教訓めいたことを何も言わず、試した条件と得られなかった結果だけを淡々と読み上げた。拍手はまばらだったが、私はあれほど誠実な発表をほかに知らない。彼は失敗を成功の手前にも、教訓の材料にも置かず、ただ起きたこととして差し出したのだ。\n失敗を語る場が増えるのは喜ばしい。しかし、本当に必要なのは、うまく語れる失敗のための舞台ではなく、まだ意味の見つからない失敗を、意味のないまま置いておける場所ではないか。役に立つかどうかを問わずに耳を傾けること。寛容とは、おそらくそこから始まるものである。",
+    "translation": "Belakangan sering ada acara berbagi cerita kegagalan. Pengusaha atau peneliti sukses menceritakan kesandungnya dengan ceria, dan ruangan dipenuhi tawa serta tepuk tangan. Dibanding menyembunyikan kegagalan sebagai aib, ini jauh lebih sehat. Saya pun beberapa kali datang dan pulang dengan semangat. Namun lama-lama saya merasa kurang nyaman.\nKegagalan yang diceritakan di sana adalah kegagalan yang sudah diberi makna oleh kesuksesan. Bangkrut atau ditolak kerja diceritakan ulang sebagai langkah berharga. Penonton tahu akhirnya, jadi bisa tertawa dengan tenang. Sebaliknya, kegagalan yang belum menghasilkan apa-apa dan mungkin tidak akan pernah terbalas tidak punya tempat di sana.\nTentu saya tidak menyalahkan penceritanya. Orang sulit menanggung masa lalu tanpa menjadikannya cerita yang runtut. Masalahnya, pendengar menerapkan alur itu pada semua kegagalan. Masyarakat yang percaya kegagalan adalah pangkal keberhasilan terlihat toleran, padahal memasang satu syarat, yaitu boleh gagal asalkan kelak berguna. Tatapan pada orang yang tidak juga berbuah setelah batas itu belum tentu lebih hangat daripada masa ketika kegagalan dianggap aib.\nDi lembaga riset tempat saya dulu bekerja, ada rekan yang mengakhiri percobaan sepuluh tahun tanpa hasil. Pada laporan terakhir ia tidak mengucapkan pelajaran apa pun, hanya membacakan dengan tenang kondisi yang dicoba dan hasil yang tidak didapat. Tepuk tangannya jarang, tetapi saya tidak tahu presentasi lain yang sejujur itu. Ia tidak menaruh kegagalan sebagai pendahulu sukses maupun bahan pelajaran, hanya menyampaikannya sebagai hal yang terjadi.\nBertambahnya tempat membicarakan kegagalan itu menggembirakan. Namun yang benar-benar diperlukan bukan panggung untuk kegagalan yang bisa diceritakan dengan bagus, melainkan tempat untuk menaruh kegagalan yang belum ditemukan maknanya, apa adanya. Mendengarkan tanpa menanyakan gunanya. Toleransi mungkin bermula dari situ.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n1-to-kata-gagal-1",
+    "exam": "n1",
+    "type": "reading_main_idea",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n1-stim-to-kata-gagal",
+    "order": 611,
+    "prompt": "筆者が催しに居心地の悪さを覚えたのは、なぜか。",
+    "choices": [
+      {
+        "text": "成功者が、自分の失敗を実際より大げさに語っていたから"
+      },
+      {
+        "text": "聴衆が、他人の失敗を笑いものにしていたから"
+      },
+      {
+        "text": "失敗を恥として隠す風潮が、会場にも残っていたから"
+      },
+      {
+        "text": "成功につながった失敗だけが語られていたから"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Mengapa penulis merasa kurang nyaman di acara itu?",
+    "explanation": "Paragraf kedua menjelaskan bahwa kegagalan yang diceritakan sudah diberi makna oleh kesuksesan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Penulis tidak menuduh pencerita melebih-lebihkan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Penonton tertawa karena tenang mengetahui akhirnya, bukan karena mengejek."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Budaya menyembunyikan kegagalan disebut sebagai pembanding yang lebih buruk, bukan keadaan di ruangan itu."
+      }
+    ],
+    "evidence": "そこで語られる失敗は、すでに成功によって意味を与えられた失敗なのである.",
+    "tags": [
+      "membaca",
+      "alasan"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n1-to-kata-gagal-2",
+    "exam": "n1",
+    "type": "reading_main_idea",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n1-stim-to-kata-gagal",
+    "order": 612,
+    "prompt": "「一つの条件」とは、どのようなことか。",
+    "choices": [
+      {
+        "text": "失敗した理由を、人前で明らかにすること"
+      },
+      {
+        "text": "失敗が、いずれ何かの役に立つこと"
+      },
+      {
+        "text": "失敗を、二度と繰り返さないこと"
+      },
+      {
+        "text": "失敗しても、恥ずかしいと感じないこと"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Apa yang dimaksud dengan \"satu syarat\"?",
+    "explanation": "Kalimat setelahnya menjelaskan syarat itu, yaitu boleh dimaafkan kalau kelak berguna.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Mengungkap alasan di depan umum tidak dijadikan syarat dalam teks."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Tidak mengulang kegagalan tidak disebut."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Rasa malu dibahas untuk masa lalu, bukan isi syaratnya."
+      }
+    ],
+    "evidence": "いつか役に立つのなら許そう、という条件である.",
+    "tags": [
+      "membaca",
+      "rujukan"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n1-to-kata-gagal-3",
+    "exam": "n1",
+    "type": "reading_main_idea",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n1-stim-to-kata-gagal",
+    "order": 613,
+    "prompt": "この文章で筆者が最も言いたいことは何か。",
+    "choices": [
+      {
+        "text": "意味を求めずに失敗を受け止められる場こそが必要だ。"
+      },
+      {
+        "text": "失敗の経験は、成功してから語るほうが人を励ませる。"
+      },
+      {
+        "text": "失敗を記録に残せば、次の研究に役立てることができる。"
+      },
+      {
+        "text": "失敗談を語る催しは、社会に悪い影響を与えている。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Apa yang paling ingin disampaikan penulis?",
+    "explanation": "Paragraf terakhir menyatakan perlunya tempat untuk kegagalan yang maknanya belum ditemukan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Penulis justru mempertanyakan cerita gagal yang hanya diterima setelah sukses."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Laporan rekannya dihargai karena jujur, bukan karena berguna untuk riset berikutnya."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Penulis menyebut bertambahnya acara itu menggembirakan."
+      }
+    ],
+    "evidence": "まだ意味の見つからない失敗を、意味のないまま置いておける場所ではないか.",
+    "tags": [
+      "membaca",
+      "gagasan-utama"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-to-toko-jam",
+    "exam": "n1",
+    "title": "時計店の椅子",
+    "text": "父の時計が止まったのは、父が亡くなって三年目の冬だった。形見として受け取ったものの、私は腕にはめたことがなく、引き出しの奥で動き続けているのを、時おり確かめるだけだった。止まったのなら、そのままにしておけばよい。そう思いながら、なぜか私は駅裏の小さな時計店の戸を押していた。\n店主は七十を過ぎた女性で、時計を受け取ると、裏蓋を開ける前に、長いこと手のひらに載せていた。「重さを見ているんです」と彼女は言った。「使っていた方の癖が、なんとなくわかるものですから」。私は曖昧にうなずいた。商売上の決まり文句だろうと、半ば疑っていたのである。\n修理には一時間ほどかかると言われ、私は窓際の椅子に腰を下ろした。壁には大小の時計が並んでいたが、どれも少しずつ違う時刻を指している。正確さを売る店がこれでよいのかと尋ねると、店主は手を休めずに答えた。「お預かりしている時計は、直す前の時刻のままにしてあるんですよ。合わせてしまうと、持ち主の時間が消えてしまうようで」。\nやがて差し出された時計は、確かに動いていた。油が切れていただけだという。礼を言って財布を出そうとしたとき、店主がふと付け加えた。「内側に、細かい傷がたくさんありました。何度も開けて、ご自分で直そうとなさったんでしょう。器用ではなかったようですけれど」。\n私は言葉を失った。父は、壊れたものはすぐに買い替える人だと思っていた。家電も車も、故障すればためらいなく手放し、物に執着しない人間だと自ら言ってもいた。その父が、夜中に一人、慣れない手つきで裏蓋をこじ開けていた。その姿を、私は一度も見たことがなかった。いや、見ようとしなかったのかもしれない。\n思い返せば、その時計は、私が初めての給料で贈ったものだった。安物だから、壊れたら捨ててくれと言った覚えがある。父は「そうする」とだけ答え、それきり時計の話はしなかった。\n店を出ると、日はすっかり暮れていた。私は時計を腕にはめ、店主が合わせてくれた時刻を見た。そして、しばらく迷ってから、もう一度店の戸を開けた。止まっていたときの時刻を、書き留めておいてもらえばよかったと思ったのだ。店主は何も聞かず、帳面の端を破って渡してくれた。そこにはもう、数字が記してあった。",
+    "translation": "Jam ayah berhenti pada musim dingin tahun ketiga setelah ia meninggal. Saya menerimanya sebagai peninggalan, tetapi tidak pernah memakainya, hanya sesekali memastikan jam itu masih berjalan di dalam laci. Kalau berhenti, biarkan saja. Begitu pikir saya, tetapi entah mengapa saya mendorong pintu toko jam kecil di belakang stasiun.\nPemiliknya perempuan berusia lebih dari 70 tahun. Sebelum membuka tutup belakang, ia lama menaruh jam itu di telapak tangan. \"Saya sedang melihat beratnya,\" katanya. \"Kebiasaan pemakainya jadi agak terasa.\" Saya mengangguk ragu, setengah curiga itu cuma ucapan dagang.\nPerbaikannya butuh sekitar satu jam, jadi saya duduk di kursi dekat jendela. Di dinding berjajar jam besar dan kecil, semuanya menunjukkan waktu yang sedikit berbeda. Saat saya bertanya apakah tidak apa-apa toko yang menjual ketepatan begini, ia menjawab tanpa berhenti bekerja, \"Jam titipan saya biarkan pada waktu sebelum diperbaiki. Kalau disamakan, rasanya waktu pemiliknya hilang.\"\nTak lama, jam yang disodorkan sudah berjalan. Katanya hanya kehabisan minyak. Saat saya hendak membayar, ia menambahkan, \"Di bagian dalam banyak goresan halus. Rupanya beliau berkali-kali membukanya dan mencoba memperbaiki sendiri, walaupun sepertinya tidak terampil.\"\nSaya kehilangan kata-kata. Saya kira ayah orang yang langsung membeli baru kalau barang rusak. Ia sendiri bilang tidak terikat pada barang. Ayah yang itu ternyata sendirian di tengah malam mencongkel tutup belakang dengan tangan yang tidak terbiasa. Saya tidak pernah melihatnya. Atau mungkin saya tidak mau melihatnya.\nKalau diingat, jam itu hadiah dari gaji pertama saya. Saya ingat berkata, ini barang murah, buang saja kalau rusak. Ayah hanya menjawab, \"Ya,\" dan tidak pernah membahas jam itu lagi.\nSaat keluar toko hari sudah gelap. Saya memakai jam itu dan melihat waktu yang sudah disetelkan. Setelah ragu sebentar, saya membuka lagi pintu toko. Saya berpikir seharusnya tadi minta dicatatkan waktu saat jam itu berhenti. Pemilik toko tidak bertanya apa pun, ia merobek ujung bukunya dan memberikannya kepada saya. Angkanya sudah tertulis di sana.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n1-to-toko-jam-1",
+    "exam": "n1",
+    "type": "reading_long",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n1-stim-to-toko-jam",
+    "order": 615,
+    "prompt": "店の時計が少しずつ違う時刻を指しているのは、なぜか。",
+    "choices": [
+      {
+        "text": "古い時計が多く、正確に動かすことが難しいから"
+      },
+      {
+        "text": "客に、修理の必要性を感じてもらいたいから"
+      },
+      {
+        "text": "持ち主が使っていたときの時間を残しておきたいから"
+      },
+      {
+        "text": "修理の順番が、一目でわかるようにしているから"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Mengapa jam-jam di toko menunjukkan waktu yang sedikit berbeda?",
+    "explanation": "Pemilik toko merasa waktu pemiliknya hilang kalau jamnya disamakan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pemilik toko sengaja membiarkannya, bukan karena tidak mampu menyetel."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Tidak ada maksud menawarkan perbaikan lewat jam di dinding."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Urutan perbaikan tidak disebut."
+      }
+    ],
+    "evidence": "合わせてしまうと、持ち主の時間が消えてしまうようで.",
+    "tags": [
+      "membaca",
+      "alasan"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n1-to-toko-jam-2",
+    "exam": "n1",
+    "type": "reading_long",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n1-stim-to-toko-jam",
+    "order": 616,
+    "prompt": "「私は言葉を失った」とあるが、なぜか。",
+    "choices": [
+      {
+        "text": "父が時計を大切にしていたことを、初めて知ったから"
+      },
+      {
+        "text": "父が時計を何度も落としていたと聞かされたから"
+      },
+      {
+        "text": "店主が、父のことを器用ではないと批判したから"
+      },
+      {
+        "text": "自分が贈った時計が、安物だと見抜かれたから"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Mengapa \"saya\" kehilangan kata-kata?",
+    "explanation": "Goresan di dalam jam menunjukkan ayah berkali-kali mencoba memperbaikinya, berlawanan dengan anggapan penulis selama ini.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Goresannya berasal dari usaha membuka jam, bukan karena jatuh."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Komentar soal tidak terampil disampaikan ringan dan bukan inti kagetnya."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Harga jam baru diingat penulis sendiri, bukan ditebak pemilik toko."
+      }
+    ],
+    "evidence": "父は、壊れたものはすぐに買い替える人だと思っていた.",
+    "tags": [
+      "membaca",
+      "perasaan"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n1-to-toko-jam-3",
+    "exam": "n1",
+    "type": "reading_long",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n1-stim-to-toko-jam",
+    "order": 617,
+    "prompt": "「私」がもう一度店の戸を開けたのは、なぜか。",
+    "choices": [
+      {
+        "text": "時計の時刻が、正しく合っていなかったから"
+      },
+      {
+        "text": "修理の代金を払うのを、忘れていたから"
+      },
+      {
+        "text": "父の傷について、もっと詳しく聞きたかったから"
+      },
+      {
+        "text": "父の時計が止まった時刻を、残しておきたかったから"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Mengapa \"saya\" membuka lagi pintu toko?",
+    "explanation": "Penulis berharap waktu saat jam berhenti dicatat, karena ia mulai memahami maksud pemilik toko.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Jamnya sudah disetel benar oleh pemilik toko."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pembayaran tidak disebut sebagai alasan kembali."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Penulis tidak bertanya lagi soal goresan."
+      }
+    ],
+    "evidence": "止まっていたときの時刻を、書き留めておいてもらえばよかったと思ったのだ.",
+    "tags": [
+      "membaca",
+      "alasan"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  }
+]

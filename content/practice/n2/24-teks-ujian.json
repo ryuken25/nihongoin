@@ -1,0 +1,652 @@
+[
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-to-rapat-berdiri",
+    "exam": "n2",
+    "title": "立ったままの会議",
+    "text": "うちの部署では、今年の春から、短い会議を立ったまま行うことになった。資料を読み上げるだけの会議が多すぎるという声を( 1 )、課長が提案したのだ。\n初めのうちは評判が悪かった。足が疲れるうえに、メモも取りにくい。しかし、続けていくうちに、思わぬ変化が現れた。話が長くなり( 2 )と、だれかが自然に「では、結論は」と口をはさむようになったのである。\nもちろん、すべての会議を立って行えばよいという( 3 )。新しい企画をじっくり練るときには、やはり座って資料を広げたほうがいい。大事なのは、姿勢そのものではなく、何のために集まるのかを毎回確かめることだろう。\nそう考えると、変わったのは立ち方ではなく、時間に対する私たちの意識だった( 4 )。",
+    "translation": "Di bagian kami, sejak musim semi tahun ini rapat pendek dilakukan sambil berdiri. ( 1 ) suara bahwa terlalu banyak rapat yang isinya cuma membacakan dokumen, kepala seksi mengusulkannya.\nAwalnya tanggapannya buruk. Kaki pegal dan sulit mencatat. Namun setelah berjalan, muncul perubahan yang tidak disangka. Saat pembicaraan ( 2 ) jadi panjang, seseorang dengan wajar menyela, \"Jadi, kesimpulannya?\"\nTentu, ( 3 ) semua rapat sebaiknya dilakukan berdiri. Untuk mematangkan rencana baru, duduk dan membentangkan dokumen tetap lebih baik. Yang penting bukan posisinya, melainkan memastikan setiap kali untuk apa kita berkumpul.\nKalau dipikir begitu, yang berubah ( 4 ) bukan cara berdiri, melainkan kesadaran kami terhadap waktu.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n2-to-rapat-berdiri-1",
+    "exam": "n2",
+    "type": "grammar_in_text",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "stimulusId": "n2-stim-to-rapat-berdiri",
+    "order": 601,
+    "prompt": "資料を読み上げるだけの会議が多すぎるという声を( 1 )、課長が提案したのだ。",
+    "choices": [
+      {
+        "text": "受けて"
+      },
+      {
+        "text": "めぐって"
+      },
+      {
+        "text": "問わず"
+      },
+      {
+        "text": "込めて"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "( 1 ) suara bahwa terlalu banyak rapat yang isinya cuma membacakan dokumen, kepala seksi mengusulkannya.",
+    "explanation": "を受けて berarti menanggapi sesuatu. Usul itu muncul sebagai tanggapan atas keluhan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "をめぐって dipakai untuk pokok perdebatan, padahal tidak ada pihak yang berdebat di sini."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "を問わず berarti tanpa memandang, sedangkan keluhan itu justru diperhatikan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "を込めて berarti dengan sepenuh perasaan, tidak cocok dengan 声 yang berarti keluhan orang."
+      }
+    ],
+    "evidence": "Keluhan karyawan mendorong usul kepala seksi, jadi 声を受けて.",
+    "tags": [
+      "tata-bahasa-teks",
+      "ungkapan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n2-to-rapat-berdiri-2",
+    "exam": "n2",
+    "type": "grammar_in_text",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "stimulusId": "n2-stim-to-rapat-berdiri",
+    "order": 602,
+    "prompt": "話が長くなり( 2 )と、だれかが自然に「では、結論は」と口をはさむようになったのである。",
+    "choices": [
+      {
+        "text": "きる"
+      },
+      {
+        "text": "かねる"
+      },
+      {
+        "text": "かける"
+      },
+      {
+        "text": "える"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Saat pembicaraan ( 2 ) jadi panjang, seseorang dengan wajar menyela.",
+    "explanation": "かける menunjukkan sesuatu baru mulai atau hampir terjadi.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "きる berarti sampai tuntas, dan 長くなりきる tidak wajar untuk pembicaraan yang langsung disela."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "かねる berarti sulit melakukan, tidak cocok dengan pembicaraan yang memanjang."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "える berarti bisa terjadi, sehingga hilang makna saat mulai memanjang."
+      }
+    ],
+    "evidence": "Orang menyela ketika pembicaraan mulai panjang, jadi 長くなりかける.",
+    "tags": [
+      "tata-bahasa-teks",
+      "awal-kejadian"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n2-to-rapat-berdiri-3",
+    "exam": "n2",
+    "type": "grammar_in_text",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "stimulusId": "n2-stim-to-rapat-berdiri",
+    "order": 603,
+    "prompt": "もちろん、すべての会議を立って行えばよいという( 3 )。",
+    "choices": [
+      {
+        "text": "ことになる"
+      },
+      {
+        "text": "わけではない"
+      },
+      {
+        "text": "ほかない"
+      },
+      {
+        "text": "にすぎない"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Tentu, ( 3 ) semua rapat sebaiknya dilakukan berdiri.",
+    "explanation": "Kalimat berikutnya memberi pengecualian, jadi penulis menolak kesimpulan umum dengan わけではない.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ことになる berarti jadi kesimpulannya begitu, berlawanan dengan contoh rapat yang lebih baik duduk."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ほかない berarti tidak ada pilihan lain, padahal rapat sambil duduk tetap dianjurkan untuk rencana baru."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "にすぎない berarti cuma, tidak membentuk penolakan terhadap pendapat itu."
+      }
+    ],
+    "evidence": "やはり座って資料を広げたほうがいい menunjukkan pengecualian.",
+    "tags": [
+      "tata-bahasa-teks",
+      "penyangkalan-sebagian"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n2-to-rapat-berdiri-4",
+    "exam": "n2",
+    "type": "grammar_in_text",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "stimulusId": "n2-stim-to-rapat-berdiri",
+    "order": 604,
+    "prompt": "そう考えると、変わったのは立ち方ではなく、時間に対する私たちの意識だった( 4 )。",
+    "choices": [
+      {
+        "text": "ものか"
+      },
+      {
+        "text": "ばかりだ"
+      },
+      {
+        "text": "おそれがある"
+      },
+      {
+        "text": "のかもしれない"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Yang berubah ( 4 ) bukan cara berdiri, melainkan kesadaran kami terhadap waktu.",
+    "explanation": "Penulis menutup dengan renungan yang lembut. のかもしれない berarti mungkin begitu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ものか menolak dengan kuat, sehingga maknanya terbalik."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "ばかりだ setelah bentuk lampau berarti baru saja, tidak cocok dengan 意識だった."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "おそれがある dipakai untuk kemungkinan buruk, padahal perubahan ini baik."
+      }
+    ],
+    "evidence": "そう考えると membuka kesimpulan pribadi yang tidak dipastikan.",
+    "tags": [
+      "tata-bahasa-teks",
+      "dugaan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-to-bangku-taman",
+    "exam": "n2",
+    "title": "ベンチの向き",
+    "text": "駅前の公園が新しくなったとき、住民の間で話題になったのは、花壇でも遊具でもなく、ベンチの向きだった。以前は広場を見渡すように並んでいたのに、工事の後は、二つずつ向かい合う形に変わっていたのである。\n市の担当者によれば、これは高齢者の声( 1 )決めたことだという。一人で座っていると話しかけにくいが、向かい合っていれば、自然にあいさつが生まれる。そういう意見が多かったそうだ。\n( 2 )、反対する人もいた。知らない人と目が合うと落ち着かない、静かに本を読みたい、という人たちだ。確かに、公園は人と話す( 3 )場所ではない。\nそこで市は、広場から離れた木の下に、一人用のいすも置くことにした。どちらに座るかは、その日の気分で選べばいい。公共の場所をつくるとは、全員に同じ使い方をさせること( 4 )、違う使い方が並んでいられるようにすることなのだろう。",
+    "translation": "Saat taman depan stasiun diperbarui, yang jadi bahan pembicaraan warga bukan petak bunga atau alat bermain, melainkan arah bangkunya. Dulu bangku berjajar menghadap lapangan, tetapi setelah direnovasi jadi berhadapan dua-dua.\nMenurut petugas kota, ini diputuskan ( 1 ) suara warga lansia. Kalau duduk sendirian sulit diajak bicara, tetapi kalau berhadapan sapaan muncul dengan wajar. Katanya banyak pendapat seperti itu.\n( 2 ), ada juga yang menolak, yaitu orang yang tidak nyaman bertatapan dengan orang tak dikenal atau ingin membaca dengan tenang. Memang, taman bukan tempat ( 3 ) mengobrol.\nMaka kota juga menaruh kursi untuk satu orang di bawah pohon yang jauh dari lapangan. Mau duduk di mana, tinggal pilih sesuai suasana hati hari itu. Membangun tempat umum mungkin ( 4 ) membuat semua orang memakainya dengan cara yang sama, melainkan membuat cara pakai yang berbeda bisa berdampingan.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n2-to-bangku-taman-1",
+    "exam": "n2",
+    "type": "grammar_in_text",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "stimulusId": "n2-stim-to-bangku-taman",
+    "order": 606,
+    "prompt": "市の担当者によれば、これは高齢者の声( 1 )決めたことだという。",
+    "choices": [
+      {
+        "text": "に反して"
+      },
+      {
+        "text": "をもとに"
+      },
+      {
+        "text": "はともかく"
+      },
+      {
+        "text": "のわりに"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Menurut petugas kota, ini diputuskan ( 1 ) suara warga lansia.",
+    "explanation": "をもとに berarti berdasarkan sesuatu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "に反して berarti bertentangan dengan, padahal keputusan itu mengikuti pendapat lansia."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "はともかく berarti terlepas dari, padahal pendapat itu dijadikan alasan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "のわりに berarti kalau dibandingkan dengan, tidak menyatakan dasar keputusan."
+      }
+    ],
+    "evidence": "Pendapat lansia dijelaskan sebagai alasan perubahan arah bangku.",
+    "tags": [
+      "tata-bahasa-teks",
+      "dasar"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n2-to-bangku-taman-2",
+    "exam": "n2",
+    "type": "grammar_in_text",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "stimulusId": "n2-stim-to-bangku-taman",
+    "order": 607,
+    "prompt": "( 2 )、反対する人もいた。知らない人と目が合うと落ち着かない、静かに本を読みたい、という人たちだ。",
+    "choices": [
+      {
+        "text": "したがって"
+      },
+      {
+        "text": "すなわち"
+      },
+      {
+        "text": "そのうえ"
+      },
+      {
+        "text": "一方で"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "( 2 ), ada juga yang menolak.",
+    "explanation": "Setelah pendapat yang setuju, muncul pendapat yang menolak. 一方で menyambung dua sisi itu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "したがって berarti oleh karena itu, padahal penolakan bukan akibat dari pendapat yang setuju."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "すなわち berarti dengan kata lain, padahal isinya berbeda."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "そのうえ menambah hal yang searah, padahal di sini arahnya berlawanan."
+      }
+    ],
+    "evidence": "高齢者の声 dan 反対する人もいた adalah dua pihak yang berbeda.",
+    "tags": [
+      "tata-bahasa-teks",
+      "penghubung"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n2-to-bangku-taman-3",
+    "exam": "n2",
+    "type": "grammar_in_text",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "stimulusId": "n2-stim-to-bangku-taman",
+    "order": 608,
+    "prompt": "確かに、公園は人と話す( 3 )場所ではない。",
+    "choices": [
+      {
+        "text": "ための"
+      },
+      {
+        "text": "うえでの"
+      },
+      {
+        "text": "といった"
+      },
+      {
+        "text": "からの"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Memang, taman bukan tempat ( 3 ) mengobrol.",
+    "explanation": "ための menunjukkan tujuan atau kegunaan tempat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "うえでの berarti dalam rangka atau dari segi, tidak dipakai untuk kegunaan tempat seperti ini."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "といった dipakai untuk memberi contoh, padahal ini membahas tujuan taman."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "からの menunjukkan asal, dan tidak bisa dipasang setelah 話す dengan arti tujuan."
+      }
+    ],
+    "evidence": "人と話すための場所 berarti tempat yang gunanya untuk mengobrol.",
+    "tags": [
+      "tata-bahasa-teks",
+      "tujuan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n2-to-bangku-taman-4",
+    "exam": "n2",
+    "type": "grammar_in_text",
+    "timedSection": "language_reading",
+    "scoringSection": "language",
+    "stimulusId": "n2-stim-to-bangku-taman",
+    "order": 609,
+    "prompt": "公共の場所をつくるとは、全員に同じ使い方をさせること( 4 )、違う使い方が並んでいられるようにすることなのだろう。",
+    "choices": [
+      {
+        "text": "にかけて"
+      },
+      {
+        "text": "に応じて"
+      },
+      {
+        "text": "ではなく"
+      },
+      {
+        "text": "どころか"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Membangun tempat umum mungkin ( 4 ) membuat semua orang memakainya dengan cara yang sama, melainkan membuat cara pakai yang berbeda bisa berdampingan.",
+    "explanation": "Pola AではなくB menolak yang pertama dan memilih yang kedua.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "にかけて menunjukkan rentang waktu atau tempat."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "に応じて berarti sesuai dengan, sehingga pertentangan dua cara itu hilang."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "どころか berarti jangankan, dipakai untuk membandingkan tingkat dan bukan untuk membuat definisi seperti ini."
+      }
+    ],
+    "evidence": "同じ使い方 dan 違う使い方 dipertentangkan dalam satu definisi.",
+    "tags": [
+      "tata-bahasa-teks",
+      "pertentangan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n2-stim-to-jawaban-lambat",
+    "exam": "n2",
+    "title": "すぐに答えないということ",
+    "text": "先日、後輩から仕事の進め方について相談を受けた。私はいつものように、頭に浮かんだ解決策をすぐに伝えた。後輩は礼を言って席に戻ったが、その表情はどこか晴れなかった。後になって、別の同僚から「彼は答えがほしかったのではなく、自分の考えを聞いてほしかったらしい」と聞き、私は少なからずショックを受けた。\n私たちは、質問にはできるだけ早く答えるのがよいと教えられてきた。職場でも、返事の速い人は有能だと見なされる。携帯電話の画面には、相手が文章を読んだかどうかまで表示され、返事が遅れれば、何か理由があるのかと疑われることさえある。速さは、いつの間にか誠実さの証拠のように扱われるようになった。\nもちろん、急ぎの連絡にすぐ応じるのは大切なことだ。火事の知らせを受けて、じっくり考える人はいない。だが、相談や議論のように、相手の考えがまだ形になっていない場面では、速い答えがかえって相手の考える時間を奪ってしまうことがある。答えを受け取った側は、そこで考えるのをやめてしまうからだ。たとえその答えが正しくても、自分でたどり着いたものでなければ、次に同じような問題にぶつかったとき、また人に聞くことになる。\nそれ以来、私は相談を受けると、すぐに答える代わりに「あなたはどう思う」と聞くことにしている。沈黙が続くこともあり、初めはその間が苦しかった。しかし、待っていると、相手は少しずつ自分の言葉で話し始める。話しているうちに、自分で答えを見つけてしまう人も少なくない。私がしたことといえば、うなずいていただけである。\n答えを持っていることと、それを今すぐ口にすることとは別の話だ。相手のために黙って待つというのも、一つの立派な返事なのではないだろうか。",
+    "translation": "Beberapa hari lalu junior saya berkonsultasi soal cara bekerja. Seperti biasa saya langsung memberi jawaban yang terlintas. Ia berterima kasih dan kembali ke mejanya, tetapi wajahnya tampak kurang lega. Kemudian rekan lain memberi tahu bahwa ia sebenarnya bukan ingin jawaban, melainkan ingin pikirannya didengarkan. Saya cukup terpukul.\nKita diajari bahwa pertanyaan sebaiknya dijawab secepat mungkin. Di tempat kerja, orang yang cepat membalas dianggap cakap. Layar ponsel bahkan menunjukkan apakah pesan sudah dibaca, dan kalau balasan terlambat orang bisa curiga. Tanpa disadari, kecepatan diperlakukan sebagai bukti ketulusan.\nTentu, menanggapi kabar mendesak dengan cepat itu penting. Tidak ada orang yang berpikir lama saat menerima kabar kebakaran. Namun pada konsultasi atau diskusi, ketika pikiran lawan bicara belum terbentuk, jawaban cepat justru bisa merampas waktu berpikirnya. Orang yang menerima jawaban berhenti berpikir di situ. Walaupun jawabannya benar, kalau bukan hasil pikirannya sendiri, ia akan bertanya lagi saat menghadapi masalah serupa.\nSejak itu, saat dimintai pendapat saya bertanya, \"Menurutmu bagaimana?\" alih-alih langsung menjawab. Kadang hening lama, dan awalnya jeda itu menyiksa. Namun kalau ditunggu, lawan bicara pelan-pelan mulai berbicara dengan kata-katanya sendiri. Tidak sedikit yang menemukan jawabannya sambil bercerita. Yang saya lakukan cuma mengangguk.\nPunya jawaban dan langsung mengucapkannya adalah dua hal berbeda. Menunggu dalam diam demi lawan bicara pun bukankah termasuk jawaban yang baik?",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n2-to-jawaban-lambat-1",
+    "exam": "n2",
+    "type": "reading_main_idea",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n2-stim-to-jawaban-lambat",
+    "order": 611,
+    "prompt": "後輩の表情が晴れなかったのは、なぜだと考えられるか。",
+    "choices": [
+      {
+        "text": "筆者の答えが、仕事の役に立たない内容だったから"
+      },
+      {
+        "text": "筆者が忙しそうで、礼を言う時間もなかったから"
+      },
+      {
+        "text": "答えよりも、自分の考えを聞いてほしかったから"
+      },
+      {
+        "text": "別の同僚に、先に相談しておけばよかったと思ったから"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Mengapa wajah junior itu tampak kurang lega?",
+    "explanation": "Rekan lain menjelaskan bahwa junior itu ingin pikirannya didengarkan, bukan ingin jawaban.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Mutu jawaban penulis tidak dinilai buruk dalam teks."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Junior itu sempat berterima kasih, dan kesibukan penulis tidak disebut."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Rekan lain hanya menyampaikan cerita, bukan pilihan tempat berkonsultasi."
+      }
+    ],
+    "evidence": "答えがほしかったのではなく、自分の考えを聞いてほしかったらしい.",
+    "tags": [
+      "membaca",
+      "alasan"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n2-to-jawaban-lambat-2",
+    "exam": "n2",
+    "type": "reading_main_idea",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n2-stim-to-jawaban-lambat",
+    "order": 612,
+    "prompt": "筆者によると、相談の場面で速い答えにはどのような問題があるか。",
+    "choices": [
+      {
+        "text": "相手が自分で考えることをやめてしまう。"
+      },
+      {
+        "text": "相手に、誠実ではないという印象を与える。"
+      },
+      {
+        "text": "急ぎの連絡に応じる時間がなくなる。"
+      },
+      {
+        "text": "間違った答えを伝えてしまうことが増える。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Menurut penulis, apa masalah dari jawaban cepat saat orang berkonsultasi?",
+    "explanation": "Penulis bilang orang yang menerima jawaban berhenti berpikir di situ.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Justru kecepatan dianggap bukti ketulusan oleh banyak orang."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Kabar mendesak disebut sebagai hal lain yang memang perlu cepat ditanggapi."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Penulis menyebut masalahnya tetap ada walaupun jawabannya benar."
+      }
+    ],
+    "evidence": "答えを受け取った側は、そこで考えるのをやめてしまうからだ.",
+    "tags": [
+      "membaca",
+      "masalah"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n2-to-jawaban-lambat-3",
+    "exam": "n2",
+    "type": "reading_main_idea",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "stimulusId": "n2-stim-to-jawaban-lambat",
+    "order": 613,
+    "prompt": "この文章で筆者が最も言いたいことは何か。",
+    "choices": [
+      {
+        "text": "職場では、返事の速さで人の能力を判断すべきではない。"
+      },
+      {
+        "text": "相談を受けたら、相手が答えを出すまで話しかけてはいけない。"
+      },
+      {
+        "text": "携帯電話の普及によって、人の話を聞く力が落ちてしまった。"
+      },
+      {
+        "text": "相手が考えられるように待つことも、大切な応じ方である。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Apa yang paling ingin disampaikan penulis?",
+    "explanation": "Kalimat terakhir menyimpulkan bahwa menunggu demi lawan bicara juga merupakan jawaban yang baik.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Penilaian di tempat kerja disebut sebagai latar, bukan kesimpulan."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Penulis justru bertanya lebih dulu, jadi tidak melarang bicara."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Ponsel hanya contoh budaya serba cepat, dan penurunan kemampuan mendengar tidak dibahas."
+      }
+    ],
+    "evidence": "相手のために黙って待つというのも、一つの立派な返事なのではないだろうか.",
+    "tags": [
+      "membaca",
+      "gagasan-utama"
+    ],
+    "difficulty": 4,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  }
+]

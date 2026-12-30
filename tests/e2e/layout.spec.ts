@@ -66,7 +66,7 @@ for (const width of [360, 1280]) {
       const pages = [
         ["/belajar", "Mau belajar apa hari ini?"],
         ["/latihan", "Atur latihan"],
-        ["/ujian", "Simulasi dan format ujian"],
+        ["/ujian", "Try out dan format ujian"],
         ["/aku", "Progres dan pengaturan"],
       ] as const;
       for (const [path, heading] of pages) {

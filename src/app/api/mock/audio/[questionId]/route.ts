@@ -12,7 +12,7 @@ import {
   mockServerNow,
   mockStoreOrThrow,
 } from "@/server/mock/runtime";
-import { loadOwnedSession, MockRuleError } from "@/server/mock/service";
+import { loadOwnedSession, mockModeOf, MockRuleError, mockSectionRules } from "@/server/mock/service";
 import { timedSections } from "@/config/exams";
 import { audioContentType, parseByteRange } from "@/lib/audio-response";
 import { readRequestUser } from "@/server/auth/session";
@@ -40,19 +40,20 @@ export async function GET(
     const { questionId } = await context.params;
     const existing = await store.get(sessionId);
     if (!existing) return error("Simulasi tidak ditemukan", 404);
-    const content = await loadMockContent(existing.exam);
+    const content = await loadMockContent(existing.exam, mockModeOf(existing));
     const user = await readRequestUser();
     const session = await loadOwnedSession(store, content, ownerId, sessionId, mockServerNow(), user?.id);
     if (session.status !== "active") return error("Simulasi sudah dikumpulkan", 409);
     const section = timedSections[session.exam][session.activeSectionIndex];
     const question = content.questions.find((item) => item.id === questionId);
     const questionIndex = session.questionIds.indexOf(questionId);
-    const linear = section && section.canGoBackward === false && section.canSkip === false;
+    const rules = section ? mockSectionRules(session, section) : null;
+    const linear = rules?.canGoBackward === false && rules.canSkip === false;
     if (!section || !question || question.timedSection !== section.id || (linear && questionIndex !== session.currentQuestionIndex)) {
       return error("Audio ini bukan bagian dari soal yang sedang dikerjakan", 403);
     }
     const plays = session.audioPlays[questionId] ?? 0;
-    const limit = section.maxAudioPlays ?? 2;
+    const limit = rules?.maxAudioPlays ?? 2;
     if (plays < 1 || plays > limit) return error("Izin putar audio tidak tersedia", 403);
     const audioSrc = question.audioSegments.find((segment) => segment.audioSrc)?.audioSrc;
     if (!audioSrc?.startsWith("/media/mock/")) return error("Audio tidak ditemukan", 404);

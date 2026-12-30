@@ -1,0 +1,312 @@
+[
+  {
+    "id": "n4-seor-401",
+    "exam": "n4",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 700,
+    "prompt": "＿＿ ＿＿ ★ ＿＿。",
+    "choices": [
+      {
+        "text": "手伝ってもらいました"
+      },
+      {
+        "text": "引っ越しの荷物が"
+      },
+      {
+        "text": "多いので"
+      },
+      {
+        "text": "友だちに"
+      }
+    ],
+    "answerIndex": 3,
+    "starPosition": 3,
+    "correctOrder": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "translation": "Karena barang bawaan pindahannya banyak, saya minta tolong teman.",
+    "explanation": "引っ越しの荷物が 多いので adalah klausa alasan, jadi harus di awal dan diikuti 友だちに 手伝ってもらいました. 友だちに menandai orang yang membantu dan harus tepat sebelum 手伝ってもらいました. Kalau 手伝ってもらいました ditaruh di ★, predikat jadi tidak di akhir. 多いので tidak bisa di ★ karena alasan harus sebelum akibat, dan 引っ越しの荷物が tidak bisa karena itu subjek untuk 多いので. Jadi ★ adalah 友だちに.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "手伝ってもらいました ada di posisi keempat, sedangkan ★ ada di posisi ketiga yang diisi 友だちに."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "引っ越しの荷物が ada di posisi pertama, sedangkan ★ ada di posisi ketiga yang diisi 友だちに."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "多いので ada di posisi kedua, sedangkan ★ ada di posisi ketiga yang diisi 友だちに."
+      }
+    ],
+    "evidence": "Bentuk yang benar adalah 引っ越しの荷物が多いので、友だちに手伝ってもらいました. 多いので menyatakan alasan dan 友だちに手伝ってもらいました adalah akibatnya.",
+    "tags": [
+      "susun-kalimat",
+      "pindah-rumah",
+      "teman"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n4-seor-402",
+    "exam": "n4",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 701,
+    "prompt": "＿＿ ★ ＿＿ ＿＿。",
+    "choices": [
+      {
+        "text": "ください"
+      },
+      {
+        "text": "注文して"
+      },
+      {
+        "text": "見てから"
+      },
+      {
+        "text": "メニューを"
+      }
+    ],
+    "answerIndex": 2,
+    "starPosition": 2,
+    "correctOrder": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "translation": "Setelah melihat menu, silakan pesan.",
+    "explanation": "Pola 〜てから menunjukkan tindakan yang dilakukan lebih dulu, jadi 見てから harus setelah メニューを dan sebelum 注文してください. Kalau 注文して ditaruh di ★, kalimat jadi berarti memesan menu lalu melihat, dan itu tidak wajar. ください tidak bisa di ★ karena harus mengikuti kata kerja, dan メニューを tidak bisa karena itu objek untuk 見てから. Jadi ★ adalah 見てから.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ください ada di posisi keempat, sedangkan ★ ada di posisi kedua yang diisi 見てから."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "注文して ada di posisi ketiga, sedangkan ★ ada di posisi kedua yang diisi 見てから."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "メニューを ada di posisi pertama, sedangkan ★ ada di posisi kedua yang diisi 見てから."
+      }
+    ],
+    "evidence": "Bentuk yang benar adalah メニューを見てから、注文してください. 見てから menyatakan urutan tindakan dan 注文してください adalah permintaan utamanya.",
+    "tags": [
+      "susun-kalimat",
+      "restoran",
+      "memesan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n4-seor-403",
+    "exam": "n4",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 702,
+    "prompt": "＿＿ ＿＿ ＿＿ ★。",
+    "choices": [
+      {
+        "text": "ゴミを"
+      },
+      {
+        "text": "いけない場所です"
+      },
+      {
+        "text": "ここは"
+      },
+      {
+        "text": "捨てては"
+      }
+    ],
+    "answerIndex": 1,
+    "starPosition": 4,
+    "correctOrder": [
+      2,
+      0,
+      3,
+      1
+    ],
+    "translation": "Tempat ini adalah tempat yang tidak boleh dipakai untuk membuang sampah.",
+    "explanation": "★ ada di posisi terakhir. いけない場所です adalah predikat yang menutup kalimat dan menerima klausa ゴミを捨てては. Kalau ここは (di sini) di posisi akhir, partikel は menggantung tanpa predikat; kalau ゴミを (sampah) di situ, partikel を menggantung; kalau 捨てては (membuang lalu) di situ, kalimat berhenti di tengah pola ては dan belum selesai.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ゴミを ada di posisi kedua, sedangkan ★ ada di posisi keempat yang diisi いけない場所です."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ここは ada di posisi pertama, sedangkan ★ ada di posisi keempat yang diisi いけない場所です."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "捨てては ada di posisi ketiga, sedangkan ★ ada di posisi keempat yang diisi いけない場所です."
+      }
+    ],
+    "evidence": "Bentuk yang benar adalah ここはゴミを捨ててはいけない場所です. ここは menjadi topik, ゴミを adalah objek dari 捨てては, dan いけない場所です menjadi predikatnya.",
+    "tags": [
+      "susun-kalimat",
+      "sampah",
+      "aturan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n4-seor-404",
+    "exam": "n4",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 703,
+    "prompt": "★ ＿＿ ＿＿ ＿＿。",
+    "choices": [
+      {
+        "text": "ください"
+      },
+      {
+        "text": "電気を"
+      },
+      {
+        "text": "忘れないで"
+      },
+      {
+        "text": "消すことを"
+      }
+    ],
+    "answerIndex": 1,
+    "starPosition": 1,
+    "correctOrder": [
+      1,
+      3,
+      2,
+      0
+    ],
+    "translation": "Jangan lupa mematikan lampu.",
+    "explanation": "★ ada di posisi pertama. 電気を adalah objek dari 消す, jadi harus muncul sebelum 消すことを. Kalau 消すことを (mematikan) di depan, partikel を belum punya objek yang jelas; kalau 忘れないで (jangan lupa) di depan, kalimat terasa menggantung karena objeknya belum disebut; kalau ください (tolong) di depan, permintaan tidak bisa dibuka dengan kata itu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ください ada di posisi keempat, sedangkan ★ ada di posisi pertama yang diisi 電気を."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "忘れないで ada di posisi ketiga, sedangkan ★ ada di posisi pertama yang diisi 電気を."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "消すことを ada di posisi kedua, sedangkan ★ ada di posisi pertama yang diisi 電気を."
+      }
+    ],
+    "evidence": "Bentuk yang benar adalah 電気を消すことを忘れないでください. 電気を adalah objek dari 消す, lalu 忘れないでください meminta lawan bicara untuk tidak lupa.",
+    "tags": [
+      "susun-kalimat",
+      "lingkungan",
+      "listrik"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n4-seor-405",
+    "exam": "n4",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "order": 704,
+    "prompt": "＿＿ ＿＿ ★ ＿＿。",
+    "choices": [
+      {
+        "text": "帰ることに"
+      },
+      {
+        "text": "しました"
+      },
+      {
+        "text": "夏休みは"
+      },
+      {
+        "text": "実家へ"
+      }
+    ],
+    "answerIndex": 0,
+    "starPosition": 3,
+    "correctOrder": [
+      2,
+      3,
+      0,
+      1
+    ],
+    "translation": "Untuk libur musim panas, saya memutuskan pulang ke rumah orang tua.",
+    "explanation": "★ ada di posisi ketiga, setelah 実家へ. 帰ることに adalah isi keputusan yang disambungkan ke しました. Kalau 夏休みは (libur musim panas) di situ, topik muncul setelah tujuan sehingga kalimat terasa terbalik; kalau 実家へ (ke rumah orang tua) di situ, partikel へ tidak punya tujuan yang jelas; kalau しました (melakukan) di situ, kalimat berakhir sebelum keputusan disebutkan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "しました ada di posisi keempat, sedangkan ★ ada di posisi ketiga yang diisi 帰ることに."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "夏休みは ada di posisi pertama, sedangkan ★ ada di posisi ketiga yang diisi 帰ることに."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "実家へ ada di posisi kedua, sedangkan ★ ada di posisi ketiga yang diisi 帰ることに."
+      }
+    ],
+    "evidence": "Bentuk yang benar adalah 夏休みは実家へ帰ることにしました. 夏休みは menjadi topik, 実家へ menunjukkan tujuan, dan 帰ることにしました menyatakan keputusan.",
+    "tags": [
+      "susun-kalimat",
+      "liburan",
+      "rencana"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  }
+]

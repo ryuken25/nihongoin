@@ -1,0 +1,570 @@
+[
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-reme-401",
+    "exam": "n1",
+    "title": "古い切符",
+    "text": "先週の金曜、私は終電近くの電車で黒い革の財布を落とした。家に着いて気づき、すぐ駅に電話したが、届けはまだなかった。財布を落としたのは初めてではなかったが、これほど落ち込んだことはなかった。私はその晩、何度も駅の電話番号を確かめた。財布には現金のほか、通勤定期と、亡くなった父からもらった古い切符が入っていた。現金や定期は作り直せるが、その切符だけは手に入らない。私は翌朝、始発で駅へ行き、紛失届に「古い切符が入った財布」と書いた。\n二日後、駅から連絡があり、財布が見つかったという。受け取りに行くと、係員は「中身を確認してください」と透明な袋を差し出した。現金はそのまま、定期も無事だった。ところが、切符だけがない。係員に尋ねると、財布を届けた人が、切符は期限切れで使えないから代わりに新しい切符を入れておいた、と駅に伝えていたという。私は思わず笑ってしまった。その人は、古い切符が思い出の品だとは知らず、親切のつもりで入れ替えたらしい。私は新しい切符を返し、古い切符を探してもらった。結局、古い切符は見つからなかったが、なぜか腹は立たなかった。失くしたものは切符だが、その人が届けてくれたのは、私が忘れかけていた「人の親切」だったのかもしれない。",
+    "translation": "Jumat pekan lalu, saya kehilangan dompet kulit hitam di kereta yang mendekati kereta terakhir. Setelah sampai rumah dan menyadarinya, saya langsung menelepon stasiun, tetapi laporannya belum ada. Saya memang bukan pertama kali kehilangan dompet, tetapi belum pernah merasa sesedih ini. Malam itu saya berkali-kali memeriksa nomor telepon stasiun. Dompet itu berisi uang tunai, kartu komuter, dan tiket lama pemberian ayah saya yang sudah meninggal. Uang dan kartu komuter bisa dibuat ulang, tetapi tiket itu saja tidak bisa didapat lagi. Keesokan paginya saya pergi ke stasiun dengan kereta pertama dan menulis \"dompet berisi tiket lama\" di formulir kehilangan.\nDua hari kemudian, stasiun menghubungi dan mengatakan dompetnya ditemukan. Ketika saya datang mengambilnya, petugas menyerahkan kantong plastik bening sambil berkata, \"Tolong periksa isinya.\" Uang tunainya masih utuh dan kartu komuternya juga aman. Namun, tiketnya saja tidak ada. Ketika saya bertanya kepada petugas, ternyata orang yang menyerahkan dompet memberi tahu stasiun bahwa tiketnya sudah kedaluwarsa dan tidak bisa dipakai, jadi ia menggantinya dengan tiket baru. Saya tanpa sadar tertawa. Rupanya orang itu tidak tahu bahwa tiket lama itu barang kenangan dan menggantinya dengan niat baik. Saya mengembalikan tiket baru dan meminta mereka mencarikan tiket lama. Akhirnya tiket lama tidak ditemukan, tetapi entah mengapa saya tidak merasa kesal. Yang hilang memang tiket, tetapi yang diserahkan orang itu mungkin adalah \"kebaikan orang lain\" yang hampir saya lupakan.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n1-reme-401",
+    "exam": "n1",
+    "type": "reading_medium",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 700,
+    "prompt": "筆者が腹を立てなかったのはなぜか。",
+    "choices": [
+      {
+        "text": "財布の中の現金と定期が無事に戻ってきたから。"
+      },
+      {
+        "text": "届けた人が古い切符を思い出の品と知らず、親切で入れ替えたと分かったから。"
+      },
+      {
+        "text": "古い切符は期限切れで使えないため、なくても困らないと気づいたから。"
+      },
+      {
+        "text": "新しい切符を返してもらい、古い切符を探してもらえたから。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Mengapa penulis tidak merasa kesal?",
+    "explanation": "Inti jawabannya ada di bagian akhir bacaan. Penulis tidak marah bukan karena uang atau kartu komuternya aman, melainkan karena ia tahu orang yang menyerahkan dompet tidak mengerti bahwa tiket lama itu barang kenangan. Orang itu menggantinya dengan tiket baru karena berniat baik, dan kesadaran itulah yang membuat penulis tidak kesal.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "「現金と定期が無事に戻ってきた」 berarti uang tunai dan kartu komuter kembali dengan aman. Itu memang benar, tetapi bukan alasan penulis tidak kesal, sebab yang paling ia sayangkan adalah tiket lama pemberian ayahnya."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "「期限切れで使えないため、なくても困らない」 berarti tiket itu sudah kedaluwarsa sehingga tidak diperlukan. Padahal penulis menyebut tiket itu satu-satunya benda yang tidak bisa didapat lagi, jadi pilihan ini berlawanan dengan isi teks."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "「新しい切符を返してもらい」 berarti mendapat kembali tiket baru, padahal penulis justru mengembalikan tiket baru itu dan meminta stasiun mencarikan tiket lama. Tindakan itu tidak menjelaskan mengapa penulis tidak marah."
+      }
+    ],
+    "evidence": "「その人は、古い切符が思い出の品だとは知らず、親切のつもりで入れ替えたらしい」の直後に「なぜか腹は立たなかった」とある。",
+    "tags": [
+      "membaca",
+      "kehilangan",
+      "alasan"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n1-stim-reme-401"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-reme-402",
+    "exam": "n1",
+    "title": "分かれた会場",
+    "text": "毎年秋に開かれる市民祭りについて、実行委員会は今年、会場を駅前の広場一つに集めるのをやめ、商店街や公園など六か所に分けて催しを開いた。中心の広場に大きな舞台を組めば人が集まりやすいが、店の前は通れず、近隣の住民からは騒音の苦情も絶えなかった。そこで、各会場の運営を町内会に任せ、舞台より小さな演奏や工作の体験など、通りかかった人が立ち寄りやすい内容に変えた。\nふたを開けると、来場者は前年の倍近くに増え、店で買い物をする人も多くなった。だが、ごみの分別が追いつかず、会場近くの駐車場も足りなくなった。さらに、どの催しがどこで開かれているか分からないという声が多く寄せられた。委員会は、会場を増やせば祭りが身近になるとは限らないと認め、来年は、各会場を結ぶ巡回バスを走らせ、住民が作った案内板を駅と公園に置くことを決めた。\n会場を分けること自体が目的ではなく、普段は祭りに来ない人が安心して歩ける道を作ることが大切だと、委員長は話している。",
+    "translation": "Setiap musim gugur, kota kami mengadakan festival warga. Tahun ini panitia pelaksana berhenti memusatkan lokasi di satu alun-alun depan stasiun dan menyebarkan acara ke enam tempat, antara lain pusat perbelanjaan dan taman. Memang lebih mudah mengumpulkan orang jika panggung besar didirikan di alun-alun pusat, tetapi depan toko menjadi tidak bisa dilewati dan warga sekitar terus mengeluh soal kebisingan. Karena itu, penyelenggaraan tiap lokasi diserahkan kepada paguyuban lingkungan, dan isi acaranya diubah menjadi pertunjukan kecil atau kegiatan mencoba kerajinan yang mudah diikuti orang yang kebetulan lewat.\nTernyata, jumlah pengunjung meningkat hampir dua kali lipat dibanding tahun sebelumnya, dan lebih banyak orang berbelanja di toko. Namun, pemilahan sampah tidak tertangani, dan tempat parkir di dekat lokasi juga tidak mencukupi. Selain itu, banyak yang mengeluh tidak tahu acara apa yang diadakan di mana. Panitia mengakui bahwa menambah lokasi belum tentu membuat festival lebih dekat ke warga, lalu memutuskan untuk tahun depan menjalankan bus keliling yang menghubungkan tiap lokasi dan memasang papan petunjuk buatan warga di stasiun serta taman.\nKetua panitia mengatakan bahwa membagi lokasi bukanlah tujuan itu sendiri, dan yang penting ialah menciptakan jalan yang aman dilalui orang yang biasanya tidak datang ke festival.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n1-reme-402",
+    "exam": "n1",
+    "type": "reading_medium",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 701,
+    "prompt": "この市民祭りの今年の取り組みについて、実行委員会が来年行うと決めたことは何か。",
+    "choices": [
+      {
+        "text": "ごみの分別を各町内会に任せ、会場近くの駐車場を増やす。"
+      },
+      {
+        "text": "会場を駅前の広場一つに戻し、大きな舞台を再び組む。"
+      },
+      {
+        "text": "催しの内容を減らして、商店街の店の前だけを使う。"
+      },
+      {
+        "text": "各会場を結ぶ巡回バスを走らせ、住民が作った案内板を置く。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Terkait upaya festival warga tahun ini, apa yang diputuskan panitia pelaksana untuk dilakukan tahun depan?",
+    "explanation": "Inti bacaan ada pada bagian akhir. Panitia mengakui bahwa menambah jumlah lokasi tidak otomatis membuat festival lebih dekat ke warga, lalu memutuskan menjalankan bus keliling yang menghubungkan tiap lokasi dan memasang papan petunjuk buatan warga di stasiun serta taman.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "「ごみの分別を各町内会に任せ、駐車場を増やす」 berarti menyerahkan pemilahan sampah ke tiap paguyuban lingkungan dan menambah tempat parkir, sedangkan yang diserahkan ke町内会 adalah penyelenggaraan tiap lokasi, dan kekurangan parkir hanya dicatat sebagai masalah tanpa keputusan untuk menambahnya."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "「会場を駅前の広場一つに戻し、大きな舞台を再び組む」 berarti mengembalikan lokasi ke satu alun-alun depan stasiun dan memasang panggung besar lagi, padahal cara itulah yang tahun ini dihentikan karena menghalangi toko dan memicu keluhan suara."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "「催しの内容を減らして、商店街の店の前だけを使う」 berarti mengurangi isi acara dan hanya memakai depan toko di pusat perbelanjaan, padahal tahun ini mereka justru menjauh dari depan toko dan mengganti isi acara dengan pertunjukan kecil serta lokakarya, bukan menguranginya."
+      }
+    ],
+    "evidence": "「委員会は、会場を増やせば祭りが身近になるとは限らないと認め、来年は、各会場を結ぶ巡回バスを走らせ、住民が作った案内板を駅と公園に置くことを決めた。」",
+    "tags": [
+      "membaca",
+      "festival",
+      "detail"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n1-stim-reme-402"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-reme-403",
+    "exam": "n1",
+    "title": "銀行支店と郵便局",
+    "text": "町の中心にあった銀行の支店が、今年の春に閉鎖された。代わりに、駅前の郵便局が預金の入出金や送金の窓口を引き継ぐことになり、銀行と郵便局は「地域連携」を掲げた。高齢の住民からは、家の近くで手続きができると喜ぶ声が上がった。\nしかし、窓口が残っても、郵便局で扱えるのは日常の手続きに限られる。融資や相続、資産運用の相談は銀行の担当者が対応するため、郵便局員は電話相談の番号を渡すことしかできない。電話で済む人もいるが、書類を広げながら対面で説明を受けたい人は、隣町の支店まで出かけることになった。\n町は当初、「銀行機能の維持」をうたっていた。だが実際に保たれたのは入出金の便利さであり、相談機能は確実に縮小した。筆者は連携そのものを否定しない。ただ、窓口の数が残れば金融機能を守ったことになる、という考え方には疑問を呈する。必要なのは、相談が必要な場面をあらかじめ分け、郵便局員が銀行の担当者につなぐ仕組みと、月に一度の出張相談を組み合わせることだった。制度の名前ではなく、住民が困ったときに誰に相談できるかが問われている。",
+    "translation": "Cabang bank di pusat kota ditutup pada musim semi tahun ini. Sebagai gantinya, kantor pos di depan stasiun mengambil alih loket setoran, penarikan, dan pengiriman uang, lalu bank dan kantor pos mengusung kerja sama daerah. Warga lanjut usia pun bersuara senang karena bisa mengurus administrasi dekat rumah.\nNamun, meskipun loketnya tetap ada, kantor pos hanya dapat menangani prosedur sehari-hari. Konsultasi pinjaman, warisan, dan pengelolaan aset ditangani petugas bank, sehingga petugas pos hanya bisa memberikan nomor konsultasi telepon. Sebagian orang cukup terbantu lewat telepon, tetapi mereka yang ingin penjelasan tatap muka sambil membuka dokumen harus pergi ke cabang di kota sebelah.\nAwalnya kota mengklaim telah menjaga fungsi bank. Namun yang benar-benar terjaga hanyalah kemudahan setoran dan penarikan, sedangkan fungsi konsultasi jelas menyusut. Penulis tidak menolak kerja sama itu sendiri. Ia hanya mempertanyakan anggapan bahwa fungsi keuangan sudah terjaga cukup dengan masih adanya loket. Yang diperlukan adalah memilah lebih dulu situasi yang membutuhkan konsultasi, lalu memadukan mekanisme penghubung antara petugas pos dan petugas bank dengan konsultasi berkala sebulan sekali. Yang dipertanyakan bukan nama program, melainkan kepada siapa warga dapat berkonsultasi ketika menghadapi masalah.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n1-reme-403",
+    "exam": "n1",
+    "type": "reading_medium",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 702,
+    "prompt": "この町の銀行と郵便局の連携について、筆者が言いたいことは何か。",
+    "choices": [
+      {
+        "text": "窓口の数や制度の名前より、住民が困ったときに相談できる相手と仕組みを整えることが大切だ。"
+      },
+      {
+        "text": "郵便局の窓口が残れば、融資や相続の相談も町内で完結するようになる。"
+      },
+      {
+        "text": "銀行の支店が閉鎖された以上、郵便局が金融機能のすべてを引き継ぐべきだ。"
+      },
+      {
+        "text": "電話相談を増やせば、対面の相談は不要になり、住民の負担はなくなる。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Apa yang ingin penulis sampaikan tentang kerja sama bank dan kantor pos di kota ini?",
+    "explanation": "Inti bacaan ada pada pergeseran penilaian. Cabang bank tutup, kantor pos mengambil alih setoran dan transfer, tetapi konsultasi pinjaman serta warisan tetap harus lewat bank. Penulis tidak menolak kerja sama itu. Ia hanya menegaskan bahwa keberadaan loket belum berarti fungsi keuangan terjaga. Yang perlu disiapkan adalah cara memilah kasus yang butuh konsultasi, menghubungkan petugas pos dengan petugas bank, dan menyediakan konsultasi berkala. Jadi pilihan yang tepat ialah yang menekankan siapa yang bisa dihubungi dan bagaimana mekanismenya, bukan jumlah loket atau nama program.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini berarti konsultasi pinjaman dan warisan juga selesai di dalam kota. Itu keliru karena teks menyebut kantor pos hanya menangani transaksi harian, sedangkan konsultasi tetap dilakukan bank dan warga yang ingin tatap muka harus pergi ke cabang kota sebelah."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti kantor pos harus mengambil alih seluruh fungsi keuangan. Teks tidak menuntut pemindahan seluruh fungsi; penulis menekankan mekanisme rujukan ke petugas bank dan konsultasi berkala, bukan memindahkan semuanya ke kantor pos."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini berarti telepon menggantikan konsultasi tatap muka sehingga beban warga hilang. Teks justru menyebut sebagian warga tetap ingin penjelasan tatap muka sambil membuka dokumen, jadi telepon hanya membantu sebagian orang."
+      }
+    ],
+    "evidence": "必要なのは、相談が必要な場面をあらかじめ分け、郵便局員が銀行の担当者につなぐ仕組みと、月に一度の出張相談を組み合わせることだった。制度の名前ではなく、住民が困ったときに誰に相談できるかが問われている。",
+    "tags": [
+      "membaca",
+      "bank",
+      "gagasan-utama"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n1-stim-reme-403"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-reme-404",
+    "exam": "n1",
+    "title": "案内を自動化したあとで",
+    "text": "昨年、私の働く自治体の窓口では、来庁者からの問い合わせに答えるチャットシステムを導入した。よくある手続きの質問を自動で処理し、職員は複雑な相談に集中できるという狙いだった。導入前の試算では、電話と窓口の対応時間が三割減るはずだった。ところが、実際に動かしてみると、削減できたのは単純な質問の時間だけで、職員の負担はそれほど軽くならなかった。自動の回答で済まなかった人が、かえって詳しい説明を求めて窓口に来るようになったからである。さらに、機械では判断しにくい事情を抱えた相談が残り、一件あたりの対応時間は以前より長くなった。\nそれでも、私たちはこの仕組みをやめなかった。短いやり取りが減った分、職員が一人の話を最後まで聞けるようになったからだ。ある職員は、以前は答えを急ぐあまり、相手が本当に困っている点を聞き逃していたと話す。今は、機械が下書きした回答を確認しながら、制度の例外に当たる場合を丁寧に説明している。評価の基準も、処理件数ではなく、相談が解決したかどうかに変えた。技術を入れる目的は、人を減らすことではなく、人の時間をどこに使うかを選び直すことにある。",
+    "translation": "Tahun lalu, di loket kantor pemerintah daerah tempat saya bekerja, kami memperkenalkan sistem chat untuk menjawab pertanyaan warga yang datang. Tujuannya agar pertanyaan prosedur yang umum ditangani otomatis, sementara petugas bisa lebih berkonsentrasi pada konsultasi yang rumit. Menurut perhitungan sebelum penerapan, waktu tanggap telepon dan loket seharusnya turun tiga puluh persen. Namun, setelah benar-benar dijalankan, yang berkurang hanya waktu untuk pertanyaan sederhana, sedangkan beban petugas tidak banyak menjadi lebih ringan. Sebab, orang yang tidak selesai dengan jawaban otomatis justru datang ke loket untuk meminta penjelasan yang lebih terperinci. Selain itu, tersisa konsultasi yang memuat keadaan khusus yang sulit dinilai mesin, sehingga waktu penanganan per kasus menjadi lebih lama daripada sebelumnya.\nMeski begitu, kami tidak menghentikan sistem ini. Karena obrolan singkat berkurang, petugas bisa mendengarkan cerita seseorang sampai selesai. Seorang petugas mengatakan bahwa dulu, karena tergesa-gesa menjawab, ia sempat melewatkan hal yang benar-benar membuat lawan bicaranya kesulitan. Sekarang, sambil memeriksa jawaban yang dibuat drafnya oleh mesin, ia menjelaskan dengan teliti kasus yang termasuk pengecualian aturan. Dasar penilaian pun kami ubah, bukan dari jumlah kasus yang diproses, melainkan dari apakah konsultasi itu selesai. Tujuan memasukkan teknologi bukanlah mengurangi jumlah orang, melainkan memilih ulang ke mana waktu manusia akan digunakan.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n1-reme-404",
+    "exam": "n1",
+    "type": "reading_medium",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 703,
+    "prompt": "筆者がこの取り組みについて最も言いたいことは何か。",
+    "choices": [
+      {
+        "text": "処理件数で評価する基準に戻さなければ、制度は定着しない。"
+      },
+      {
+        "text": "自動回答の精度を高めれば、職員の対応時間はさらに大きく減らせる。"
+      },
+      {
+        "text": "窓口に来る人が増えたため、自動化は職員の負担を重くしただけだった。"
+      },
+      {
+        "text": "機械が簡単な質問を引き受けることで、職員は相談の中身に時間を使えるようになった。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Apa hal yang paling ingin penulis sampaikan tentang upaya ini?",
+    "explanation": "Inti bacaan ada pada pergeseran tujuan. Sistem otomatis memang tidak banyak mengurangi beban karena pertanyaan rumit justru membuat waktu per kasus bertambah. Namun, karena obrolan singkat berkurang, petugas bisa mendengarkan satu orang sampai selesai dan menangani isi keluhan dengan lebih teliti. Penulis menegaskan bahwa teknologi dipakai untuk memilih ulang ke mana waktu manusia diarahkan, bukan cuma mengurangi jumlah petugas atau mempercepat penyelesaian.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "「処理件数で評価する基準に戻さなければ定着しない」 berarti harus kembali menilai dari jumlah kasus agar sistem bertahan. Padahal teks menyatakan sebaliknya, penilaian diubah dari jumlah penyelesaian menjadi apakah konsultasi benar-benar selesai."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "「精度を高めれば対応時間はさらに大きく減らせる」 berarti jika akurasi ditingkatkan waktu tanggap bisa jauh berkurang. Teks tidak menjanjikan itu. Justru disebut bahwa sisa pertanyaan yang sulit dinilai mesin membuat satu kasus lebih lama, dan fokus penulis bukan pada peningkatan akurasi."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "「負担を重くしただけだった」 berarti otomatisasi hanya memberatkan petugas. Teks memang menyebut beban tidak banyak berkurang dan waktu per kasus naik, tetapi lembaga tetap mempertahankan sistem karena petugas kini bisa mendengarkan keluhan lebih utuh, jadi bukan cuma memberatkan."
+      }
+    ],
+    "evidence": "「短いやり取りが減った分、職員が一人の話を最後まで聞けるようになったからだ」に続き、「評価の基準も、処理件数ではなく、相談が解決したかどうかに変えた」と述べられている。",
+    "tags": [
+      "membaca",
+      "teknologi",
+      "gagasan-utama"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n1-stim-reme-404"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-reme-405",
+    "exam": "n1",
+    "title": "電話とメッセージ",
+    "text": "昨年、私が勤める工務店では、電話に出られない時間が増えたため、社内の連絡をすべてスマートフォンのメッセージに移し、電話は緊急時だけに限ることにした。導入直後は、伝言を残す手間がなく、いつ誰が何を書いたか履歴に残ると好評だった。ところが、現場から「今すぐ確認してほしい」という用件が文章で届くと、読む前に他の通知に埋もれてしまい、かえって返事が遅れる例が出た。長い説明を打つのに時間がかかり、結局電話をかける社員もいた。さらに、顔が見えない分、依頼の背景が伝わらず、受け手が独断で動いてしまう懸念も指摘された。\nそこで会社は、電話をなくすのではなく、メッセージには用件と期限を最初の一行に書くこと、返事が要るものは電話すること、の二つを決まりに加えた。緊急でない連絡は文章で残し、相手の判断が必要なものは声で確かめる。半年たつと、返事の遅れは減り、若手からも「電話をかける前に何を伝えるか整理できる」という声が上がった。\n大切なのは、道具を入れ替えることではなく、相手がどう受け取るかまで考えて、連絡の形を選ぶことである。メッセージは記録に残るが、緊迫した用件や微妙な相談には向かない。電話はすぐ伝わるが、相手の都合を無視すれば迷惑になる。どちらか一方に統一するのではなく、用件の性質に応じて使い分ける必要がある。",
+    "translation": "Tahun lalu, di perusahaan konstruksi tempat saya bekerja, karena waktu untuk mengangkat telepon makin sedikit, semua komunikasi internal dipindahkan ke pesan di ponsel pintar dan telepon dibatasi hanya untuk keadaan darurat. Sesaat setelah penerapan, sistem itu dinilai baik karena tidak perlu repot meninggalkan pesan dan riwayat siapa menulis apa dan kapan tetap tersimpan. Namun, ketika urusan \"tolong segera periksa\" dari lapangan datang dalam bentuk tulisan, pesan itu tenggelam di antara notifikasi lain sebelum dibaca, dan muncul kasus balasan yang justru makin lambat. Ada juga karyawan yang akhirnya menelepon karena mengetik penjelasan panjang memakan waktu. Selain itu, karena wajah tidak terlihat, latar belakang permintaan tidak tersampaikan dan muncul kekhawatiran bahwa penerima bertindak berdasarkan keputusan sendiri.\nKarena itu, perusahaan tidak menghapus telepon, melainkan menambahkan dua aturan, yaitu menulis urusan dan tenggat di baris pertama pesan, serta menelepon untuk hal yang memerlukan balasan. Komunikasi yang tidak mendesak ditinggalkan dalam bentuk tulisan, sedangkan hal yang membutuhkan keputusan lawan dipastikan dengan suara. Setelah setengah tahun, keterlambatan balasan berkurang, dan karyawan muda pun bersuara bahwa mereka bisa merapikan dulu apa yang ingin disampaikan sebelum menelepon.\nYang penting bukan mengganti alat, melainkan memilih bentuk komunikasi dengan mempertimbangkan bagaimana penerima akan menangkapnya. Pesan meninggalkan catatan, tetapi tidak cocok untuk urusan mendesak atau konsultasi yang peka. Telepon cepat tersampaikan, tetapi bisa mengganggu jika mengabaikan keadaan penerima. Kita tidak perlu menyeragamkan ke salah satu pihak, melainkan perlu memakai keduanya sesuai sifat urusan.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n1-reme-405",
+    "exam": "n1",
+    "type": "reading_medium",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 704,
+    "prompt": "この文章で筆者が最も言いたいことは何か。",
+    "choices": [
+      {
+        "text": "社内の連絡をメッセージに統一すれば、伝言の手間も返事の遅れもなくなる。"
+      },
+      {
+        "text": "連絡の道具を入れ替えるのではなく、相手の受け取り方と用件に応じて電話とメッセージを使い分けるべきだ。"
+      },
+      {
+        "text": "電話は緊急時だけに限り、長い用件は必ず文章で送るべきだ。"
+      },
+      {
+        "text": "顔が見えないメッセージは誤解を招くので、社内では電話を優先するほうがよい。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Apa gagasan utama yang ingin disampaikan penulis dalam bacaan ini?",
+    "explanation": "Penulis menunjukkan bahwa memindahkan semua kontak ke pesan sempat terasa praktis, tetapi kemudian menimbulkan masalah seperti pesan penting tenggelam dan balasan makin lambat. Setelah perusahaan menambahkan aturan soal pesan dan telepon, penulis menyimpulkan bahwa yang penting bukan mengganti alat, melainkan memilih bentuk komunikasi dengan mempertimbangkan cara penerima memahami pesan dan sifat urusannya. Karena itu, jawaban yang tepat adalah pilihan yang menekankan penggunaan telepon dan pesan secara terpisah sesuai keadaan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini berarti menyatukan semua komunikasi internal ke pesan akan menghilangkan repotnya meninggalkan pesan dan keterlambatan balasan. Padahal teks justru menyebut bahwa setelah dipindahkan ke pesan, urusan mendesak bisa tenggelam dan balasan malah terlambat, sehingga perusahaan tidak menghapus telepon."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti membatasi telepon hanya untuk keadaan darurat dan mengirim urusan panjang selalu lewat tulisan. Teks menyebut aturan serupa pernah dicoba, tetapi menulis penjelasan panjang memakan waktu dan urusan yang perlu balasan justru harus dikonfirmasi dengan suara, jadi pilihan ini terlalu berat sebelah."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Pilihan ini berarti pesan tanpa tatap muka menimbulkan salah paham sehingga telepon sebaiknya diprioritaskan. Teks memang menyebut kekhawatiran itu, tetapi juga menulis telepon bisa mengganggu jika mengabaikan keadaan penerima. Kesimpulannya bukan memprioritaskan telepon, melainkan memakai keduanya sesuai sifat urusan."
+      }
+    ],
+    "evidence": "「大切なのは、道具を入れ替えることではなく、相手がどう受け取るかまで考えて、連絡の形を選ぶことである。」の後に、メッセージと電話のそれぞれの長所と短所が述べられ、「用件の性質に応じて使い分ける必要がある」と結ばれている。",
+    "tags": [
+      "membaca",
+      "komunikasi",
+      "gagasan-utama"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n1-stim-reme-405"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-reme-406",
+    "exam": "n1",
+    "title": "雨水タンクの教訓",
+    "text": "うちの市では、五年前の大雨で川が氾濫したあと、各家庭に雨水タンクを置く補助制度を作った。工事の費用の半分は市が負担し、設置を希望する家には業者を紹介した。屋根に降った雨をため、少しずつ庭や側溝に流せば、急に川へ出る水を減らせるという考えである。町の半分の家が制度を使い、市は「これで浸水は防げる」と説明した。\nしかし、翌年の大雨では、タンクを置いた地区でも道路が冠水した。調べてみると、前の晩から雨が続いていたため、多くのタンクがすでに満水だった。市は最初、タンクの容量を増やすことを検討したが、すべての家の屋根に大きなタンクを置くには費用がかかりすぎた。さらに、タンクの水を一度に流す家が多かった時間帯と、川の水位が上がる時間帯が重なっていた。設備があるだけでは、水の出方を変えることはできない。\n市は方針を変え、雨の予報が出たら住民がタンクを空ける日を決め、空けた水を公園の地下にためることにした。学校や工場にも同じ時刻に水を使ってもらうよう頼み、川へ流れる水の量を地域全体で調整した。三年後、同じ規模の雨でも浸水する道路は減った。設備を増やすだけで安心せず、雨が降る前に水をどう動かすかまで考えなければならない。",
+    "translation": "Di kota kami, setelah sungai meluap akibat hujan lebat lima tahun lalu, dibuat sistem subsidi untuk memasang tangki air hujan di rumah warga. Separuh biaya pengerjaan ditanggung kota, dan warga yang ingin memasang tangki diperkenalkan kepada penyedia jasa. Gagasannya ialah menampung air hujan yang turun di atap lalu mengalirkannya sedikit demi sedikit ke halaman atau saluran samping agar air yang mendadak mengalir ke sungai berkurang. Separuh rumah di kota memakai sistem itu, dan kota menjelaskan bahwa dengan cara ini banjir dapat dicegah.\nNamun, pada hujan lebat tahun berikutnya, jalan tetap tergenang di daerah yang sudah memasang tangki. Setelah diperiksa, karena hujan turun terus sejak malam sebelumnya, banyak tangki sudah penuh. Kota sempat mempertimbangkan memperbesar kapasitas tangki, tetapi biaya untuk memasang tangki besar di atap semua rumah terlalu tinggi. Selain itu, waktu banyak rumah mengalirkan air tangki sekaligus bertabrakan dengan waktu naiknya permukaan air sungai. Sekadar memiliki peralatan tidak dapat mengubah cara air keluar.\nKota mengubah kebijakan. Jika prakiraan hujan muncul, warga menentukan hari untuk mengosongkan tangki, dan air yang dikosongkan ditampung di bawah tanah taman. Sekolah dan pabrik juga diminta memakai air pada waktu yang sama, sehingga jumlah air yang mengalir ke sungai diatur oleh seluruh kawasan. Tiga tahun kemudian, jalan yang tergenang berkurang meskipun hujannya sama besarnya. Kita tidak boleh merasa aman hanya karena menambah peralatan, tetapi harus memikirkan sampai bagaimana air digerakkan sebelum hujan turun.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n1-reme-406",
+    "exam": "n1",
+    "type": "reading_medium",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 705,
+    "prompt": "筆者が最も伝えたいことは何か。",
+    "choices": [
+      {
+        "text": "市が補助制度を作ったこと自体が誤りで、住民にタンクを置かせるべきではなかった。"
+      },
+      {
+        "text": "雨水タンクの容量を増やせば、大雨による浸水はほぼ防げる。"
+      },
+      {
+        "text": "浸水を減らすには、設備を増やすだけでなく、雨が降る前に地域全体で水の流れを調整する必要がある。"
+      },
+      {
+        "text": "道路の冠水を防ぐには、タンクの水を一度に流さず、各家庭で庭にまくようにすればよい。"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Apa hal yang paling ingin penulis sampaikan?",
+    "explanation": "Inti bacaan ada pada bagian akhir. Tangki sudah dipasang di separuh rumah, tetapi banjir tetap terjadi karena banyak tangki sudah penuh dan waktu pembuangan air bertabrakan dengan naiknya air sungai. Setelah kota mengatur kapan warga mengosongkan tangki dan mengajak sekolah serta pabrik memakai air pada waktu yang sama, jalan yang tergenang berkurang. Jadi yang ditekankan bukan menambah alat, melainkan mengatur aliran air sebelum hujan turun.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "「補助制度が誤りで置かせるべきではなかった」 berarti sistem subsidi itu salah dan seharusnya tidak memasang tangki, padahal tangki tetap dipakai dan kota hanya mengubah cara mengosongkan serta mengatur airnya."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "「容量を増やせば浸水はほぼ防げる」 berarti memperbesar kapasitas hampir mencegah banjir, padahal teks menyebut gagasan itu sempat dipertimbangkan tetapi biayanya terlalu besar, sedangkan perbaikan yang berhasil adalah pengaturan waktu dan tempat aliran air."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "「一度に流さず庭にまく」 berarti tidak mengalirkan sekaligus dan menyiramkan ke halaman, tetapi teks menyoroti waktu pembuangan yang bertabrakan dengan kenaikan sungai serta pengaturan air oleh seluruh kawasan, bukan cara menyiram per rumah."
+      }
+    ],
+    "evidence": "「設備を増やすだけで安心せず、雨が降る前に水をどう動かすかまで考えなければならない。」の直前に、学校や工場にも同じ時刻に水を使ってもらい、川へ流れる水の量を地域全体で調整したことが述べられている。",
+    "tags": [
+      "membaca",
+      "lingkungan",
+      "gagasan-utama"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n1-stim-reme-406"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-reme-407",
+    "exam": "n1",
+    "title": "短い運動教室",
+    "text": "市民体育館で、忙しい大人向けに一回二十分の短い運動教室を始めた。長い時間を確保できない人でも続けられるようにという狙いだった。最初の三か月は参加者が倍に増えたが、半年後には半分近くが来なくなった。聞き取りをすると、「短くて楽だが、やった気がしない」「一人で黙々と動くので飽きる」という声が多かった。\nそこで、時間を延ばすのではなく、参加者同士が小さな目標を決め、月に一度だけ記録を比べる時間を設けた。教室の終わりには五分間だけ、今日できたことを一人ずつ言う時間も置いた。最初は照れていた参加者も、回を重ねるうちに、先週より長く歩けた、階段で息が切れにくくなったなど、小さな変化を言葉にするようになった。指導者も、運動の強さを上げるよりも、その変化を本人が意識できるように声をかけることを心がけた。\nすると、仕事が忙しくても顔を出す人が増え、以前は無口だった人も自分の調子を話すようになった。運動を続けるかどうかは、時間の長さや強さだけで決まるのではない。自分の変化に気づき、それを分かち合える相手がいるかどうかが大きく影響する。体育館の役割は、器具を貸すことではなく、続けたくなる関係を作ることにある。",
+    "translation": "Di gedung olahraga kota, kami memulai kelas olahraga singkat dua puluh menit sekali untuk orang dewasa yang sibuk. Tujuannya agar orang yang tidak bisa menyediakan waktu lama tetap dapat melanjutkannya. Tiga bulan pertama jumlah peserta meningkat dua kali lipat, tetapi setelah setengah tahun hampir separuhnya berhenti datang. Ketika ditanya, banyak yang menjawab, “Singkat dan ringan, tetapi rasanya tidak seperti berolahraga” dan “Karena bergerak sendiri dalam diam, cepat bosan.”\nKarena itu, kami tidak memperpanjang waktu. Sebagai gantinya, peserta menentukan target kecil bersama dan kami menyediakan waktu sebulan sekali untuk membandingkan catatan. Di akhir kelas kami juga memberi waktu lima menit agar setiap orang menyebutkan apa yang bisa dilakukan hari itu. Peserta yang awalnya malu, seiring berjalannya pertemuan, mulai mengucapkan perubahan kecil seperti bisa berjalan lebih jauh dari minggu lalu atau tidak mudah terengah di tangga. Pelatih pun lebih berusaha memberi komentar agar peserta menyadari perubahan itu, bukan menaikkan intensitas gerakan.\nHasilnya, orang yang tetap datang meski sibuk bertambah, dan orang yang dulu pendiam mulai menceritakan kondisi dirinya. Apakah seseorang melanjutkan olahraga tidak ditentukan hanya oleh panjang waktu atau kuatnya gerakan. Yang sangat berpengaruh ialah apakah ia menyadari perubahan pada dirinya dan punya orang untuk berbagi hal itu. Peran gedung olahraga bukan meminjamkan alat, melainkan membangun hubungan yang membuat orang ingin terus datang.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n1-reme-407",
+    "exam": "n1",
+    "type": "reading_medium",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 706,
+    "prompt": "筆者がこの教室について最も言いたいことは何か。",
+    "choices": [
+      {
+        "text": "忙しい大人でも、一人で黙々と運動すれば続けられる。"
+      },
+      {
+        "text": "参加者を増やすには、教室の時間を長くし、運動の強さを上げるべきだ。"
+      },
+      {
+        "text": "記録を比べる回数を増やせば、参加者のやる気は必ず高まる。"
+      },
+      {
+        "text": "運動を続けてもらうには、自分の変化を実感し、それを共有できる場を作ることが大切だ。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Apa yang paling ingin penulis sampaikan tentang kelas ini?",
+    "explanation": "Inti bacaan ada pada pergeseran dari sekadar menyediakan waktu singkat menjadi menciptakan kesempatan bagi peserta untuk merasakan perubahan dan membagikannya. Penulis menekankan bahwa kelanjutan olahraga tidak ditentukan oleh durasi atau intensitas, melainkan oleh kesadaran akan perubahan diri dan adanya orang untuk berbagi. Karena itu, peran gedung olahraga bukan cuma meminjamkan alat, melainkan membangun hubungan yang membuat orang ingin terus datang.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini berarti orang sibuk tetap bisa berolahraga sendiri dengan tekun. Teks mencatat keluhan bahwa bergerak sendiri tanpa bicara membuat bosan, lalu kelas mengubahnya dengan target kecil dan berbagi cerita."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini berarti memperpanjang waktu kelas dan menaikkan intensitas agar peserta bertambah. Teks justru menyebut waktu tidak diperpanjang dan hasil tidak ditentukan oleh panjang waktu atau kuatnya gerakan, jadi ini bertentangan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti menambah frekuensi membandingkan catatan pasti menaikkan semangat. Teks hanya menyebut catatan dibandingkan sebulan sekali sebagai salah satu cara, bukan jaminan kalau frekuensinya ditambah."
+      }
+    ],
+    "evidence": "「運動を続けるかどうかは、時間の長さや強さだけで決まるのではない。自分の変化に気づき、それを分かち合える相手がいるかどうかが大きく影響する。」の部分に筆者の主張がまとまっている。",
+    "tags": [
+      "membaca",
+      "olahraga",
+      "gagasan-utama"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n1-stim-reme-407"
+  },
+  {
+    "kind": "stimulus",
+    "id": "n1-stim-reme-408",
+    "exam": "n1",
+    "title": "昼の看板を一つにした店",
+    "text": "私の店は駅前で定食を出している。五年前に開いたときは、客に喜んでもらおうと、日替わりを含めて三十種類の料理を用意した。だが、仕入れの手間が増え、昼の混雑時に注文を聞いてから出すまで客を待たせることになった。料理人は二人しかいないため、あまり出ない品まで材料をそろえると、使わずに捨てる量も増えた。\nそこで、三年前から看板を「おまかせ定食」一つに絞り、その日の仕入れで作れるものを二品選んで出すようにした。最初は、選べないことに不満を言う客もいた。しかし、仕込みに余裕ができたことで、味付けを確かめる時間が取れるようになり、常連から「以前よりおいしい」と言われるようになった。待ち時間も短くなり、昼休みに来る会社員が増え、昼の客数は二割ほど伸びた。材料の廃棄も半分に減った。\nもちろん、一品ずつ注文したい客の要望は残る。だから、夜はこれまでどおり短い品書きを用意し、昼の方式を無理に広げないことにした。客に選ばせる自由を減らしたのに満足度が上がったのは、裏で料理人が同じ品質を守る時間を確保できたからだ。メニューを減らすこと自体が目的ではなく、限られた人数で何を大切にするかを決めることが、店を続ける力になる。",
+    "translation": "Restoran saya menyajikan set meal di depan stasiun. Lima tahun lalu saat membuka, agar pelanggan senang, kami menyiapkan tiga puluh jenis masakan termasuk menu harian. Namun, pekerjaan berbelanja bertambah, dan saat sibuk makan siang pelanggan harus menunggu setelah pesanan didengar sampai makanan disajikan. Karena juru masak hanya dua orang, ketika menyiapkan bahan bahkan untuk menu yang jarang terjual, jumlah bahan yang terbuang tanpa dipakai pun bertambah.\nKarena itu, tiga tahun lalu kami mempersempit papan menu menjadi satu omakase teishoku, lalu memilih dan menyajikan dua macam makanan yang bisa dibuat dengan bahan belanja hari itu. Awalnya ada pelanggan yang mengeluh karena tidak bisa memilih. Namun, karena persiapan menjadi lebih longgar, kami bisa menyediakan waktu untuk memastikan bumbu, dan pelanggan tetap mulai berkata lebih enak dari sebelumnya. Waktu tunggu juga memendek, karyawan kantor yang datang saat istirahat makan siang bertambah, dan jumlah pelanggan siang naik sekitar dua puluh persen. Pembuangan bahan juga turun setengah.\nTentu saja, keinginan pelanggan yang ingin memesan satu per satu masih ada. Karena itu, untuk malam kami tetap menyiapkan daftar menu singkat seperti sebelumnya, dan memutuskan tidak memaksakan cara siang ke waktu malam. Meskipun kebebasan pelanggan memilih berkurang, kepuasan meningkat karena di belakang layar juru masak bisa mengamankan waktu untuk menjaga kualitas yang sama. Mengurangi menu itu sendiri bukan tujuan; menentukan apa yang penting dengan jumlah orang terbatas menjadi kekuatan untuk melanjutkan restoran.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n1-reme-408",
+    "exam": "n1",
+    "type": "reading_medium",
+    "timedSection": "language_reading",
+    "scoringSection": "reading",
+    "order": 707,
+    "prompt": "筆者は、メニューを減らした経験から何を最も伝えたいか。",
+    "choices": [
+      {
+        "text": "料理人を増やせない店ほど、客に選ばせることを優先すべきだ。"
+      },
+      {
+        "text": "昼と夜で同じ品書きをそろえ、客が選べる範囲を広げるべきだ。"
+      },
+      {
+        "text": "料理の種類を減らせば、どの店でも客の満足度と売り上げが必ず上がる。"
+      },
+      {
+        "text": "提供する品を絞るだけでなく、限られた人数で何を大切にするかを決めることが店の継続につながる。"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Apa yang paling ingin penulis sampaikan dari pengalaman restorannya mengurangi menu?",
+    "explanation": "Inti bacaan ada di bagian akhir. Restoran ini memang memangkas menu siang dan hasilnya membaik, tetapi penulis menegaskan pengurangan menu bukan tujuan. Yang penting ialah memutuskan apa yang diprioritaskan dengan tenaga terbatas, termasuk tetap menyiapkan menu malam yang singkat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pilihan ini berarti restoran dengan juru masak terbatas sebaiknya mengutamakan kebebasan pelanggan memilih. Teks menunjukkan hal sebaliknya, justru pilihan siang dipersempit agar kualitas dan waktu penyajian terjaga."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Pilihan ini berarti menu siang dan malam harus disamakan serta pilihan pelanggan diperluas. Padahal teks justru menyebut cara siang tidak dipaksakan ke malam dan menu malam tetap singkat."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Pilihan ini berarti mengurangi jenis masakan akan pasti menaikkan kepuasan dan penjualan di semua restoran. Teks hanya menunjukkan hasil di restoran penulis, dan penulis sendiri menegaskan pengurangan menu bukan tujuan."
+      }
+    ],
+    "evidence": "「メニューを減らすこと自体が目的ではなく、限られた人数で何を大切にするかを決めることが、店を続ける力になる。」の前に、昼の客数増加や廃棄減少だけでなく、夜は短い品書きを残して昼の方式を広げない判断が述べられている。",
+    "tags": [
+      "membaca",
+      "restoran",
+      "gagasan-utama"
+    ],
+    "difficulty": 5,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    },
+    "stimulusId": "n1-stim-reme-408"
+  }
+]

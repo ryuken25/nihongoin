@@ -17,6 +17,12 @@ const mockFiles = EXAM_IDS.flatMap((exam) => {
       .map((file) => path.posix.join("content/mock", exam, file))
     : [];
 });
+const tryoutFiles = EXAM_IDS.flatMap((exam) => [
+  ...readdirSync(path.join(root, "content", "practice", exam))
+    .filter((file) => file.endsWith(".json"))
+    .map((file) => path.posix.join("content/practice", exam, file)),
+  path.posix.join("content/suara", `${exam}.json`),
+]);
 const presentMockFiles: string[] = [];
 for (const file of mockFiles) {
   if (existsSync(path.join(root, file))) {
@@ -29,11 +35,11 @@ for (const file of mockFiles) {
 const requirements: Array<{ route: string; files: string[] }> = [
   {
     route: ".next/server/app/api/mock/session/route.js.nft.json",
-    files: [...presentMockFiles, "db/migrations/001_initial.sql", "db/migrations/002_security_and_progress.sql"],
+    files: [...presentMockFiles, ...tryoutFiles, "db/migrations/001_initial.sql", "db/migrations/002_security_and_progress.sql"],
   },
   {
     route: ".next/server/app/api/mock/audio/[questionId]/route.js.nft.json",
-    files: ["private/media/mock/contoh-audio.wav", ...presentMockFiles, "db/migrations/002_security_and_progress.sql"],
+    files: ["private/media/mock/contoh-audio.wav", ...presentMockFiles, ...tryoutFiles, "db/migrations/002_security_and_progress.sql"],
   },
   {
     route: ".next/server/app/api/auth/email/request/route.js.nft.json",
@@ -41,11 +47,11 @@ const requirements: Array<{ route: string; files: string[] }> = [
   },
   {
     route: ".next/server/app/(app)/ujian/page.js.nft.json",
-    files: presentMockFiles,
+    files: [...presentMockFiles, ...tryoutFiles],
   },
   {
     route: ".next/server/app/(app)/ujian/simulasi/page.js.nft.json",
-    files: presentMockFiles,
+    files: [...presentMockFiles, ...tryoutFiles],
   },
 ];
 const missing: string[] = [];

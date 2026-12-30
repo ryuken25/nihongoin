@@ -1,0 +1,560 @@
+[
+  {
+    "id": "n3-seor-401",
+    "exam": "n3",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "order": 700,
+    "prompt": "＿＿ ＿＿ ★ ＿＿。",
+    "choices": [
+      {
+        "text": "私が楽しいと感じるのは"
+      },
+      {
+        "text": "カメラで風景を撮ること"
+      },
+      {
+        "text": "父が買ってくれた"
+      },
+      {
+        "text": "だ"
+      }
+    ],
+    "answerIndex": 1,
+    "starPosition": 3,
+    "correctOrder": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "translation": "Yang membuat saya merasa senang adalah memotret pemandangan dengan kamera yang dibelikan ayah.",
+    "explanation": "Pola のは...だ menunggu frasa nomina sebelum だ, dan 父が買ってくれた menerangkan カメラ. Jadi urutannya 私が楽しいと感じるのは lalu 父が買ってくれた lalu カメラで風景を撮ること lalu だ. Bintang di posisi ketiga, jadi カメラで風景を撮ること yang pas. Kalau だ ditaruh lebih awal kalimat jadi menggantung, dan 父が買ってくれた tidak bisa berdiri sendiri tanpa kata benda setelahnya.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "私が楽しいと感じるのは ada di posisi pertama, sedangkan ★ ada di posisi ketiga yang diisi カメラで風景を撮ること."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "父が買ってくれた ada di posisi kedua, sedangkan ★ ada di posisi ketiga yang diisi カメラで風景を撮ること."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "だ ada di posisi keempat, sedangkan ★ ada di posisi ketiga yang diisi カメラで風景を撮ること."
+      }
+    ],
+    "evidence": "私が楽しいと感じるのは、父が買ってくれたカメラで風景を撮ることだ。",
+    "tags": [
+      "susun-kalimat",
+      "hobi",
+      "kamera"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n3-seor-402",
+    "exam": "n3",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "order": 701,
+    "prompt": "＿＿ ★ ＿＿ ＿＿。",
+    "choices": [
+      {
+        "text": "仕事が予定より早く"
+      },
+      {
+        "text": "同僚が手伝ってくれた"
+      },
+      {
+        "text": "終わった"
+      },
+      {
+        "text": "おかげで"
+      }
+    ],
+    "answerIndex": 3,
+    "starPosition": 2,
+    "correctOrder": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "translation": "Berkat rekan kerja yang membantu, pekerjaan selesai lebih cepat dari rencana.",
+    "explanation": "おかげで harus menempel pada klausa sebab 同僚が手伝ってくれた, lalu hasilnya 仕事が予定より早く終わった. Bintang di posisi kedua, jadi おかげで yang pas. Kalau 仕事が予定より早く ditaruh sebelum おかげで, hubungan sebab akibat jadi terbalik, dan 終わった tidak bisa mendahului おかげで.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "仕事が予定より早く ada di posisi ketiga, sedangkan ★ ada di posisi kedua yang diisi おかげで."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "同僚が手伝ってくれた ada di posisi pertama, sedangkan ★ ada di posisi kedua yang diisi おかげで."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "終わった ada di posisi keempat, sedangkan ★ ada di posisi kedua yang diisi おかげで."
+      }
+    ],
+    "evidence": "同僚が手伝ってくれたおかげで、仕事が予定より早く終わった。",
+    "tags": [
+      "susun-kalimat",
+      "kantor",
+      "rekan-kerja"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n3-seor-403",
+    "exam": "n3",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "order": 702,
+    "prompt": "＿＿ ★ ＿＿ ＿＿。",
+    "choices": [
+      {
+        "text": "野菜を炒めてから"
+      },
+      {
+        "text": "スープを入れると"
+      },
+      {
+        "text": "出る"
+      },
+      {
+        "text": "味がしっかり"
+      }
+    ],
+    "answerIndex": 1,
+    "starPosition": 2,
+    "correctOrder": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "translation": "Kalau setelah menumis sayur lalu memasukkan kuah, rasanya keluar dengan mantap.",
+    "explanation": "てから menunjukkan urutan tindakan pertama, lalu と mengunci klausa syarat スープを入れると sebelum hasil 味がしっかり出る. Bintang di posisi kedua, jadi スープを入れると yang pas. Kalau 味がしっかり ditaruh sebelum スープを入れると, と tidak punya klausa syarat, dan 出る tidak bisa mendahului 味がしっかり karena 出る butuh subjek 味が.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "野菜を炒めてから ada di posisi pertama, sedangkan ★ ada di posisi kedua yang diisi スープを入れると."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "出る ada di posisi keempat, sedangkan ★ ada di posisi kedua yang diisi スープを入れると."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "味がしっかり ada di posisi ketiga, sedangkan ★ ada di posisi kedua yang diisi スープを入れると."
+      }
+    ],
+    "evidence": "野菜を炒めてからスープを入れると、味がしっかり出る。",
+    "tags": [
+      "susun-kalimat",
+      "memasak",
+      "rasa"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n3-seor-404",
+    "exam": "n3",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "order": 703,
+    "prompt": "＿＿ ＿＿ ★ ＿＿。",
+    "choices": [
+      {
+        "text": "あのアプリが"
+      },
+      {
+        "text": "私が驚いたのは"
+      },
+      {
+        "text": "ことだ"
+      },
+      {
+        "text": "声を文字に変えられる"
+      }
+    ],
+    "answerIndex": 3,
+    "starPosition": 3,
+    "correctOrder": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "translation": "Yang membuat saya kagum adalah aplikasi itu bisa mengubah suara menjadi teks.",
+    "explanation": "Bintang di posisi ketiga, jadi potongan yang tepat adalah 声を文字に変えられる, artinya 'bisa mengubah suara menjadi teks'. 私が驚いたのは berarti 'yang membuat saya kagum' dan salah kalau ditaruh di posisi bintang karena membuka pola のは...ことだ; あのアプリが berarti 'aplikasi itu' dan salah karena subjek harus muncul sebelum predikat; ことだ berarti 'adalah hal bahwa' dan salah karena harus menutup kalimat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "あのアプリが ada di posisi kedua, sedangkan ★ ada di posisi ketiga yang diisi 声を文字に変えられる."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "私が驚いたのは ada di posisi pertama, sedangkan ★ ada di posisi ketiga yang diisi 声を文字に変えられる."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ことだ ada di posisi keempat, sedangkan ★ ada di posisi ketiga yang diisi 声を文字に変えられる."
+      }
+    ],
+    "evidence": "私が驚いたのは、あのアプリが声を文字に変えられることだ。",
+    "tags": [
+      "susun-kalimat",
+      "teknologi",
+      "aplikasi"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n3-seor-405",
+    "exam": "n3",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "order": 704,
+    "prompt": "＿＿ ＿＿ ★ ＿＿。",
+    "choices": [
+      {
+        "text": "あの選手が試合に出られないのは"
+      },
+      {
+        "text": "けがした"
+      },
+      {
+        "text": "ひざを"
+      },
+      {
+        "text": "からだ"
+      }
+    ],
+    "answerIndex": 1,
+    "starPosition": 3,
+    "correctOrder": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "translation": "Alasan pemain itu tidak bisa ikut pertandingan adalah karena cedera lutut.",
+    "explanation": "Bintang di posisi ketiga, jadi yang tepat adalah けがした, artinya 'mengalami cedera'. あの選手が試合に出られないのは berarti 'pemain itu tidak bisa ikut pertandingan' dan salah di posisi bintang karena membuka pola のは...からだ; ひざを berarti 'lutut' sebagai objek dan salah karena harus tepat sebelum kata kerja; からだ berarti 'karena' dan salah karena harus di akhir kalimat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "あの選手が試合に出られないのは ada di posisi pertama, sedangkan ★ ada di posisi ketiga yang diisi けがした."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ひざを ada di posisi kedua, sedangkan ★ ada di posisi ketiga yang diisi けがした."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "からだ ada di posisi keempat, sedangkan ★ ada di posisi ketiga yang diisi けがした."
+      }
+    ],
+    "evidence": "あの選手が試合に出られないのは、ひざをけがしたからだ。",
+    "tags": [
+      "susun-kalimat",
+      "olahraga",
+      "cedera"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n3-seor-406",
+    "exam": "n3",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "order": 705,
+    "prompt": "＿＿ ＿＿ ★ ＿＿。",
+    "choices": [
+      {
+        "text": "返す前に"
+      },
+      {
+        "text": "読み終わらなければならないのは"
+      },
+      {
+        "text": "本だ"
+      },
+      {
+        "text": "図書館で借りた"
+      }
+    ],
+    "answerIndex": 3,
+    "starPosition": 3,
+    "correctOrder": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "translation": "Yang harus selesai kubaca sebelum dikembalikan adalah buku yang kupinjam di perpustakaan.",
+    "explanation": "Pola のは...だ menunggu kata benda sebelum だ, dan 図書館で借りた menerangkan 本. Bintang di posisi ketiga, jadi 図書館で借りた. Kalau 本だ diletakkan lebih awal, pola のは...だ tidak selesai dengan benar.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "返す前に ada di posisi pertama, sedangkan ★ ada di posisi ketiga yang diisi 図書館で借りた."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "読み終わらなければならないのは ada di posisi kedua, sedangkan ★ ada di posisi ketiga yang diisi 図書館で借りた."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "本だ ada di posisi keempat, sedangkan ★ ada di posisi ketiga yang diisi 図書館で借りた."
+      }
+    ],
+    "evidence": "返す前に読み終わらなければならないのは、図書館で借りた本だ。",
+    "tags": [
+      "susun-kalimat",
+      "perpustakaan",
+      "buku"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n3-seor-407",
+    "exam": "n3",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "order": 706,
+    "prompt": "＿＿ ＿＿ ★ ＿＿。",
+    "choices": [
+      {
+        "text": "町だ"
+      },
+      {
+        "text": "夏休みに家族と"
+      },
+      {
+        "text": "海の近くの"
+      },
+      {
+        "text": "行きたいのは"
+      }
+    ],
+    "answerIndex": 2,
+    "starPosition": 3,
+    "correctOrder": [
+      1,
+      3,
+      2,
+      0
+    ],
+    "translation": "Yang ingin kudatangi bersama keluarga saat libur musim panas adalah kota dekat laut.",
+    "explanation": "Pola のは...だ menunggu 町だ, dan 海の近くの menerangkan 町. 夏休みに家族と mengunci 行きたいのは di belakangnya. Bintang di posisi ketiga, jadi 海の近くの. Kalau 町だ ditaruh sebelum 海の近くの, penerangnya tidak lagi menjelaskan kata benda.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "町だ ada di posisi keempat, sedangkan ★ ada di posisi ketiga yang diisi 海の近くの."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "夏休みに家族と ada di posisi pertama, sedangkan ★ ada di posisi ketiga yang diisi 海の近くの."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "行きたいのは ada di posisi kedua, sedangkan ★ ada di posisi ketiga yang diisi 海の近くの."
+      }
+    ],
+    "evidence": "夏休みに家族と行きたいのは、海の近くの町だ。",
+    "tags": [
+      "susun-kalimat",
+      "liburan",
+      "rencana"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n3-seor-408",
+    "exam": "n3",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "order": 707,
+    "prompt": "＿＿ ＿＿ ★ ＿＿。",
+    "choices": [
+      {
+        "text": "言われている"
+      },
+      {
+        "text": "先生が話したことを"
+      },
+      {
+        "text": "日本語のクラスでは"
+      },
+      {
+        "text": "ノートに書くように"
+      }
+    ],
+    "answerIndex": 3,
+    "starPosition": 3,
+    "correctOrder": [
+      2,
+      1,
+      3,
+      0
+    ],
+    "translation": "Di kelas bahasa Jepang, kami disuruh menulis di buku catatan apa yang dikatakan guru.",
+    "explanation": "Pola ように言われている 'disuruh untuk' menunggu bentuk 書くように, dan 先生が話したことを adalah objek dari 書く. Bintang di posisi ketiga, jadi ノートに書くように. Kalau 先生が話したことを ditaruh di ★, objek muncul setelah ように dan tidak tersambung. Kalau 言われている di ★, kalimat berhenti sebelum isi perintah. Kalau 日本語のクラスでは di ★, topik tidak di awal.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "言われている ada di posisi keempat, sedangkan ★ ada di posisi ketiga yang diisi ノートに書くように."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "先生が話したことを ada di posisi kedua, sedangkan ★ ada di posisi ketiga yang diisi ノートに書くように."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "日本語のクラスでは ada di posisi pertama, sedangkan ★ ada di posisi ketiga yang diisi ノートに書くように."
+      }
+    ],
+    "evidence": "日本語のクラスでは、先生が話したことをノートに書くように言われている。",
+    "tags": [
+      "susun-kalimat",
+      "sekolah",
+      "kursus"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  },
+  {
+    "id": "n3-seor-409",
+    "exam": "n3",
+    "type": "sentence_ordering",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language",
+    "order": 708,
+    "prompt": "＿＿ ★ ＿＿ ＿＿。",
+    "choices": [
+      {
+        "text": "早めに"
+      },
+      {
+        "text": "ほうがいい"
+      },
+      {
+        "text": "家に帰った"
+      },
+      {
+        "text": "台風が近づいているので"
+      }
+    ],
+    "answerIndex": 0,
+    "starPosition": 2,
+    "correctOrder": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "translation": "Karena topan mendekat, sebaiknya pulang ke rumah lebih awal.",
+    "explanation": "ので menyambungkan alasan di depan, lalu ほうがいい menunggu bentuk た dari 帰った. 早めに adalah keterangan yang menerangkan 帰った. Bintang di posisi kedua, jadi 早めに. Kalau 家に帰った ditaruh di ★, 早めに muncul setelah kata kerja dan tidak bisa menerangkannya. Kalau ほうがいい di ★, pola saran belum lengkap. Kalau 台風が近づいているので di ★, alasan tidak di awal.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "ほうがいい ada di posisi keempat, sedangkan ★ ada di posisi kedua yang diisi 早めに."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "家に帰った ada di posisi ketiga, sedangkan ★ ada di posisi kedua yang diisi 早めに."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "台風が近づいているので ada di posisi pertama, sedangkan ★ ada di posisi kedua yang diisi 早めに."
+      }
+    ],
+    "evidence": "台風が近づいているので、早めに家に帰ったほうがいい。",
+    "tags": [
+      "susun-kalimat",
+      "cuaca",
+      "bencana"
+    ],
+    "difficulty": 3,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:18:47.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak, lalu tinjauan editor AI."
+    }
+  }
+]

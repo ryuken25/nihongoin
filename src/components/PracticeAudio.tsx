@@ -92,12 +92,18 @@ export function PracticeAudio({ segments, framed = true, playLimit = 2 }: { segm
         }}
       />
       <PlayButton plays={plays} limit={playLimit} playing={playing} onPlay={() => void play()} />
-      {/* Kereta berangkat saat suara mulai dan sampai di ujung rel saat suara habis. */}
-      <div aria-hidden className="relative mt-4 h-7">
-        <span className="absolute inset-x-0 bottom-0 h-1.5 bg-ink/20" />
-        <span className="absolute inset-x-0 bottom-0 h-1.5 origin-left bg-action" style={{ scale: `${ratio} 1` }} />
-        <span className="absolute bottom-0 h-7 w-10" style={{ left: `calc((100% - 2.5rem) * ${ratio})` }}><AudioTrain /></span>
-      </div>
+      <TrainTrack ratio={ratio} className="mt-4" />
+    </div>
+  );
+}
+
+/** Kereta berangkat saat suara mulai dan sampai di ujung rel saat suara habis. */
+export function TrainTrack({ ratio, className }: { ratio: number; className?: string }) {
+  return (
+    <div aria-hidden className={cn("relative h-7", className)}>
+      <span className="absolute inset-x-0 bottom-0 h-1.5 bg-ink/20" />
+      <span className="absolute inset-x-0 bottom-0 h-1.5 origin-left bg-action" style={{ scale: `${ratio} 1` }} />
+      <span className="absolute bottom-0 h-7 w-10" style={{ left: `calc((100% - 2.5rem) * ${ratio})` }}><AudioTrain /></span>
     </div>
   );
 }

@@ -9,8 +9,12 @@ export interface MockSectionClock {
   deadlineAt: number | null;
 }
 
+/** `full` adalah try out dengan jumlah soal dan waktu ujian asli. Sesi lama tanpa mode berarti `mini`. */
+export type MockMode = "mini" | "full";
+
 export interface MockSessionRecord {
   id: string;
+  mode?: MockMode;
   ownerId: string;
   userId: string | null;
   exam: ExamId;
@@ -57,6 +61,18 @@ export interface PublicMockQuestion {
   choices: PublicMockChoice[];
   starPosition?: number;
   audio: { speakers: PemeranId[]; audioSrc?: string } | null;
+  /** Try out JLPT: nomor 問題 dan tempat soal ini di dalamnya. */
+  part?: { number: number; position: number; count: number };
+  /** Pilihan yang cuma dibacakan. Teksnya baru dikirim setelah dikumpulkan. */
+  spokenChoices?: { file: string; marks: Array<[number, number]> };
+}
+
+/** Isi satu 問題 di lembar jawaban. */
+export interface MockSheetPart {
+  number: number;
+  type: QuestionType;
+  firstQuestionIndex: number;
+  count: number;
 }
 
 export interface PublicMockStimulus {
@@ -84,6 +100,24 @@ export interface MockResultReview {
   transcript: Array<{ speaker: PemeranId; reading: string; script: string }>;
 }
 
+export interface MockTypeScore {
+  type: QuestionType;
+  timedSection: string;
+  number: number;
+  correct: number;
+  total: number;
+}
+
+/** Perkiraan nilai try out. Skala ujian asli dihitung dengan cara lain. */
+export interface MockEstimate {
+  total: number;
+  max: number;
+  passScore: number | null;
+  passed: boolean;
+  level: string | null;
+  sections: Array<{ id: string; label: string; score: number; max: number; minimum: number | null; correct: number; total: number }>;
+}
+
 export interface MockResult {
   correct: number;
   total: number;
@@ -94,10 +128,15 @@ export interface MockResult {
   reviews: MockResultReview[];
   submittedAt: number;
   automatic: boolean;
+  /** Hanya untuk try out penuh. */
+  estimate?: MockEstimate;
+  types?: MockTypeScore[];
+  usedMs?: number;
 }
 
 export interface PublicMockSession {
   exam: ExamId;
+  mode: MockMode;
   status: "active" | "submitted";
   startedAt: number;
   deadlineAt: number;
@@ -118,6 +157,7 @@ export interface PublicMockSession {
     canSkip: boolean;
     canMark: boolean;
     maxAudioPlays: number;
+    parts?: MockSheetPart[];
   }>;
   answers: Record<string, number>;
   markedQuestionIds: string[];

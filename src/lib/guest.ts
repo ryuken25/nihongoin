@@ -92,6 +92,8 @@ export interface MockHistoryEntry {
   percentage: number;
   focusAreas: string[];
   sectionPercentages: Array<{ id: string; label: string; percentage: number }>;
+  /** Ada kalau ini try out penuh. Hasil lama dan simulasi mini tidak punya. */
+  estimate?: { total: number; max: number; passed: boolean };
 }
 
 export interface ActivityDay {

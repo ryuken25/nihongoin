@@ -17,10 +17,10 @@ export function trainSummary(cars: readonly CarOutcome[]): string {
 }
 
 /** Deretan gerbong saja, tanpa keterangan. */
-export function TrainCars({ cars }: { cars: readonly CarOutcome[] }) {
+export function TrainCars({ cars, label }: { cars: readonly CarOutcome[]; label?: string }) {
   if (cars.length === 0) return null;
   return (
-    <div role="img" aria-label={`Kereta hasil sesi. ${trainSummary(cars)}.`} className="w-full overflow-hidden border-b-[6px] border-ink/70 pb-1">
+    <div role="img" aria-label={label ?? `Kereta hasil sesi. ${trainSummary(cars)}.`} className="w-full overflow-hidden border-b-[6px] border-ink/70 pb-1">
       <div className="train-arrive flex items-end gap-0.5">
         {cars.map((car, index) => (
           <span

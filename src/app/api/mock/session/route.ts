@@ -20,8 +20,11 @@ import {
   applyMockAction,
   createMockSession,
   loadOwnedSession,
+  mockModeOf,
   toPublicMockSession,
 } from "@/server/mock/service";
+import { pickTryoutQuestions } from "@/server/mock/tryout";
+import type { MockMode } from "@/lib/mock/types";
 
 export const dynamic = "force-dynamic";
 
@@ -47,7 +50,7 @@ function errorResponse(error: unknown) {
 
 const actionSchema = z.discriminatedUnion("type", [
   z.strictObject({ type: z.literal("answer"), questionId: z.string().min(1), choiceIndex: z.number().int().min(0).max(3) }),
-  z.strictObject({ type: z.literal("navigate"), questionIndex: z.number().int().min(0).max(11) }),
+  z.strictObject({ type: z.literal("navigate"), questionIndex: z.number().int().min(0).max(199) }),
   z.strictObject({ type: z.literal("navigateSection"), sectionId: z.string().min(1) }),
   z.strictObject({ type: z.literal("finishSection"), sectionId: z.string().min(1).max(100).optional() }),
   z.strictObject({ type: z.literal("mark"), questionId: z.string().min(1), marked: z.boolean() }),
@@ -72,7 +75,7 @@ export async function GET() {
     const now = mockServerNow();
     const existing = await store.get(sessionId);
     if (!existing) return json({ code: "SESSION_NOT_FOUND", message: "Simulasi tidak ditemukan. Mulai simulasi baru." }, 404);
-    const content = await loadMockContent(existing.exam);
+    const content = await loadMockContent(existing.exam, mockModeOf(existing));
     const user = await readRequestUser();
     const session = await loadOwnedSession(store, content, ownerId, sessionId, now, user?.id);
     return json(toPublicMockSession(session, content, now));
@@ -91,6 +94,11 @@ export async function POST(request: Request) {
     if (!isSupportedMockExam(exam)) {
       return json({ code: "EXAM_UNAVAILABLE", message: "Simulasi untuk ujian ini masih disiapkan" }, 400);
     }
+    const requestedMode = typeof body === "object" && body !== null && "mode" in body ? body.mode : "mini";
+    if (requestedMode !== "mini" && requestedMode !== "full") {
+      return json({ code: "REQUEST_INVALID", message: "Permintaan tidak valid" }, 400);
+    }
+    const mode: MockMode = requestedMode;
     const database = await getDatabase();
     if (database) {
       await consumeIpRateLimit(database, "mock-create-ip", requestIp(request), 20, 60 * 60 * 1000, Date.now());
@@ -98,9 +106,21 @@ export async function POST(request: Request) {
     const previous = await identity();
     const ownerId = previous.ownerId ?? createMockToken();
     const now = mockServerNow();
-    const content = await loadMockContent(exam);
+    const content = await loadMockContent(exam, mode);
     const user = database ? await readRequestUser() : null;
-    const session = await createMockSession(store, content, exam, ownerId, createMockToken(), now, user?.id);
+    let tryout: ReturnType<typeof pickTryoutQuestions> | undefined;
+    if (mode === "full") {
+      // Soal dari try out sebelumnya ditaruh di belakang, jadi sesi baru terasa baru.
+      const earlier = user ? await store.listForUser(user.id) : [];
+      const last = previous.sessionId ? await store.get(previous.sessionId) : undefined;
+      if (last && last.ownerId === ownerId) earlier.push(last);
+      tryout = pickTryoutQuestions(content, exam, new Set(earlier
+        .filter((item) => item.exam === exam && mockModeOf(item) === "full")
+        .sort((a, b) => b.startedAt - a.startedAt)
+        .slice(0, 2)
+        .flatMap((item) => item.questionIds)));
+    }
+    const session = await createMockSession(store, content, exam, ownerId, createMockToken(), now, user?.id, tryout);
     const response = json(toPublicMockSession(session, content, now));
     const cookieOptions = {
       httpOnly: true,
@@ -130,7 +150,7 @@ export async function PATCH(request: Request) {
     const now = mockServerNow();
     const existing = await store.get(sessionId);
     if (!existing) return json({ code: "SESSION_NOT_FOUND", message: "Simulasi tidak ditemukan. Mulai simulasi baru." }, 404);
-    const content = await loadMockContent(existing.exam);
+    const content = await loadMockContent(existing.exam, mockModeOf(existing));
     const user = await readRequestUser();
     const session = await applyMockAction(store, content, ownerId, sessionId, parsed.data, now, user?.id);
     return json(toPublicMockSession(session, content, now));

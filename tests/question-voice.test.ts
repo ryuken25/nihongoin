@@ -33,7 +33,11 @@ describe("suara soal", () => {
     for (const [id, voice] of Object.entries(voices)) {
       const question = byId.get(id);
       expect(question, id).toBeDefined();
-      expect(QUESTION_TYPE_META[question!.type].listening ?? false, id).toBe(false);
+      // Suara pilihan hanya untuk soal mendengar, selain itu hanya untuk soal tulis.
+      const listening = QUESTION_TYPE_META[question!.type].listening;
+      expect(Boolean(voice.options), id).toBe(listening);
+      expect(Boolean(voice.question || voice.sentence), id).toBe(!listening);
+      if (voice.options) expect(voice.optionMarks!.map(([index]) => index), id).toEqual(question!.choices.map((_, index) => index));
       if (voice.question) expect(spoken.has(question!.type), id).toBe(false);
       for (const [choiceIndex] of voice.marks ?? []) expect(choiceIndex, id).toBeLessThan(question!.choices.length);
     }

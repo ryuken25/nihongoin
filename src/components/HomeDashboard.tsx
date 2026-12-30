@@ -21,6 +21,7 @@ import { useGuest } from "@/components/GuestProvider";
 import { EXAM_INFO, QUESTION_TYPE_META, practiceQuotas, type QuestionType } from "@/config/exams";
 import { STATION_NAMES } from "@/config/stations";
 import type { LessonChapterListing } from "@/content/lesson-reader";
+import { tryoutMinutes } from "@/config/tryout";
 import { cn } from "@/lib/cn";
 import { studyMinutes } from "@/lib/study-time";
 import { makePlannedSession } from "@/lib/planned-session";
@@ -152,7 +153,7 @@ export function HomeDashboard({ chapters }: { chapters: LessonChapterListing[] }
   const writingUnits = writingMaps.flatMap((map) => unitsOfMap(map));
   const written = finishedUnits(state.stamps, writingUnits);
   const kanaStop: Stop = { id: "menulis", place: "shodo", name: "Menulis", note: `${written} dari ${writingUnits.length} deret`, lit: written > 0, onOpen: () => setShop("menulis") };
-  const mockStop: Stop = { id: "simulasi", place: "balai", name: "Simulasi ujian", note: "12 soal", lit: state.mockHistory.some((entry) => entry.exam === exam), href: "/ujian" };
+  const mockStop: Stop = { id: "simulasi", place: "balai", name: "Try out ujian", note: `${tryoutMinutes(exam)} menit`, lit: state.mockHistory.some((entry) => entry.exam === exam), href: "/ujian" };
   const openShop = SHOPS.find((item) => item.id === shop);
   const openTypes = openShop ? types.filter((item) => shopOf(item.type) === openShop.id) : [];
 

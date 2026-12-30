@@ -10,15 +10,22 @@ import {
   scoringSections,
   timedSections,
   type ExamId,
+  type TimedSection,
 } from "@/config/exams";
+import { SPOKEN_CHOICE_TYPES } from "@/config/tryout";
 import type { Question, Stimulus } from "@/content/schema";
+import type { VoiceFile } from "@/content/voice-schema";
+import { estimateScore } from "@/lib/mock/estimate";
 import {
   publicChoice,
   type MockAction,
   type MockResult,
   type MockResultReview,
+  type MockMode,
   type MockScorePart,
   type MockSessionRecord,
+  type MockSheetPart,
+  type MockTypeScore,
   type PublicMockQuestion,
   type PublicMockSession,
 } from "@/lib/mock/types";
@@ -27,6 +34,8 @@ import type { MockSessionStore } from "@/server/mock/store";
 export interface MockContent {
   questions: Question[];
   stimuli: Stimulus[];
+  /** Hanya dibaca untuk try out penuh. */
+  voices?: VoiceFile;
 }
 
 function hasUsableAudio(question: Question): boolean {
@@ -71,7 +80,29 @@ export function miniJftDurationMs(questionCount: number): number {
   );
 }
 
+export function mockModeOf(session: Pick<MockSessionRecord, "mode">): MockMode {
+  return session.mode ?? "mini";
+}
+
+function fullSectionDurationMs(exam: ExamId, sectionId: string): number {
+  const minutes = timedSections[exam].find((item) => item.id === sectionId)?.minutes;
+  if (!minutes) throw new MockRuleError("CONTENT_UNAVAILABLE", "Bagian try out belum tersedia", 503);
+  return minutes * 60_000;
+}
+
+/** Di try out JLPT bagian mendengar jalan terus seperti rekaman di ruang ujian. */
+export function mockSectionRules(session: Pick<MockSessionRecord, "mode" | "exam">, section: TimedSection) {
+  const oneWay = mockModeOf(session) === "full" && session.exam !== "jft" && section.id === "listening";
+  return {
+    canGoBackward: oneWay ? false : section.canGoBackward ?? true,
+    canSkip: oneWay ? false : section.canSkip ?? true,
+    canMark: oneWay ? false : section.canMark ?? true,
+    maxAudioPlays: oneWay ? 1 : section.maxAudioPlays ?? 2,
+  };
+}
+
 function jftDeadline(session: MockSessionRecord): number {
+  if (mockModeOf(session) === "full") return session.startedAt + JFT_TOTAL_MINUTES * 60_000;
   return session.startedAt + miniJftDurationMs(session.questionIds.length);
 }
 
@@ -139,7 +170,9 @@ function startSection(
   clock.startedAt = startedAt;
   clock.deadlineAt = session.exam === "jft"
     ? jftDeadline(session)
-    : startedAt + miniSectionDurationMs(session.exam, clock.id, questionIndexes.length);
+    : startedAt + (mockModeOf(session) === "full"
+      ? fullSectionDurationMs(session.exam, clock.id)
+      : miniSectionDurationMs(session.exam, clock.id, questionIndexes.length));
   session.activeSectionIndex = sectionIndex;
   session.currentQuestionIndex = questionIndexes[0] ?? session.currentQuestionIndex;
 }
@@ -220,10 +253,11 @@ function scoreParts(
 function buildResult(session: MockSessionRecord, content: MockContent): MockResult | null {
   if (session.status !== "submitted" || session.submittedAt === null) return null;
   const questions = questionFor(session, content);
+  const parts = sheetParts(session, questions);
   const reviews = questions.map((question, questionIndex): MockResultReview => {
     const answer = session.answers[question.id];
     return {
-      question: publicQuestion(question, questionIndex),
+      question: withTryoutDetails(publicQuestion(question, questionIndex), question, session, content, parts),
       selectedIndex: answer?.choiceIndex ?? null,
       correctIndex: question.answerIndex,
       correct: answer?.choiceIndex === question.answerIndex,
@@ -252,7 +286,71 @@ function buildResult(session: MockSessionRecord, content: MockContent): MockResu
     reviews,
     submittedAt: session.submittedAt,
     automatic: session.submittedAt === activeClock(session).deadlineAt,
+    ...(mockModeOf(session) === "full" ? {
+      estimate: estimateScore(session.exam, reviews.map((review) => ({
+        scoringSection: review.question.scoringSection,
+        correct: review.correct,
+      }))),
+      types: typeScores(session, questions),
+      usedMs: session.submittedAt - session.startedAt,
+    } : {}),
   };
+}
+
+/** Nomor 問題 tiap bagian, urut seperti lembar ujian. */
+function sheetParts(session: MockSessionRecord, questions: Question[]): Map<string, MockSheetPart[]> {
+  const parts = new Map<string, MockSheetPart[]>();
+  if (mockModeOf(session) !== "full" || session.exam === "jft") return parts;
+  questions.forEach((question, index) => {
+    const list = parts.get(question.timedSection) ?? [];
+    const last = list.at(-1);
+    if (last?.type === question.type) last.count += 1;
+    else list.push({ number: list.length + 1, type: question.type, firstQuestionIndex: index, count: 1 });
+    parts.set(question.timedSection, list);
+  });
+  return parts;
+}
+
+function withTryoutDetails(
+  item: PublicMockQuestion,
+  question: Question,
+  session: MockSessionRecord,
+  content: MockContent,
+  parts: Map<string, MockSheetPart[]>,
+): PublicMockQuestion {
+  if (mockModeOf(session) !== "full") return item;
+  const part = parts.get(question.timedSection)?.find((entry) =>
+    item.questionIndex >= entry.firstQuestionIndex && item.questionIndex < entry.firstQuestionIndex + entry.count);
+  const audioSrc = question.audioSegments.find((segment) => segment.audioSrc)?.audioSrc;
+  const voice = SPOKEN_CHOICE_TYPES.has(question.type) ? content.voices?.[question.id] : undefined;
+  const spoken = voice?.options && voice.optionMarks ? { file: voice.options, marks: voice.optionMarks } : null;
+  const hidden = spoken !== null && session.status === "active";
+  return {
+    ...item,
+    // Di ujian asli pertanyaan mendengar tidak dicetak, jadi teksnya ditahan sampai dikumpulkan.
+    ...(session.status === "active" && session.exam !== "jft" && question.audioSegments.length > 0 ? { prompt: "" } : {}),
+    ...(hidden ? { choices: question.choices.map(() => ({})) } : {}),
+    ...(spoken ? { spokenChoices: spoken } : {}),
+    ...(part ? { part: { number: part.number, position: item.questionIndex - part.firstQuestionIndex + 1, count: part.count } } : {}),
+    // Audio latihan memang berkas publik. Hanya audio simulasi mini yang lewat rute berizin.
+    ...(item.audio && audioSrc && !audioSrc.startsWith("/media/mock/") ? { audio: { ...item.audio, audioSrc } } : {}),
+  };
+}
+
+function typeScores(session: MockSessionRecord, questions: Question[]): MockTypeScore[] {
+  const scores: MockTypeScore[] = [];
+  let number = 0;
+  for (const question of questions) {
+    let last = scores.at(-1);
+    if (!last || last.type !== question.type || last.timedSection !== question.timedSection) {
+      number = last?.timedSection === question.timedSection ? number + 1 : 1;
+      last = { type: question.type, timedSection: question.timedSection, number, correct: 0, total: 0 };
+      scores.push(last);
+    }
+    last.total += 1;
+    if (session.answers[question.id]?.choiceIndex === question.answerIndex) last.correct += 1;
+  }
+  return scores;
 }
 
 export function toPublicMockSession(
@@ -261,14 +359,16 @@ export function toPublicMockSession(
   serverNow: number,
 ): PublicMockSession {
   const questions = questionFor(session, content);
+  const parts = sheetParts(session, questions);
+  const full = mockModeOf(session) === "full";
   const activeSection = timedSections[session.exam][session.activeSectionIndex];
   const visibleEntries = questions
     .map((question, questionIndex) => ({ question, questionIndex }))
     .filter(({ question, questionIndex }) => {
       if (session.status === "submitted") return true;
       if (question.timedSection !== activeSection?.id) return false;
-      const linearListening =
-        activeSection?.canGoBackward === false && activeSection.canSkip === false;
+      const rules = activeSection ? mockSectionRules(session, activeSection) : null;
+      const linearListening = rules?.canGoBackward === false && rules.canSkip === false;
       return !linearListening || questionIndex <= session.currentQuestionIndex;
     });
   const visibleIds = new Set(visibleEntries.map(({ question }) => question.id));
@@ -282,6 +382,7 @@ export function toPublicMockSession(
   );
   return {
     exam: session.exam,
+    mode: mockModeOf(session),
     status: session.status,
     startedAt: session.startedAt,
     deadlineAt: activeClock(session).deadlineAt,
@@ -292,11 +393,11 @@ export function toPublicMockSession(
     totalQuestionCount: questions.length,
     unansweredCount: questions.filter((question) => !session.answers[question.id]).length,
     questions: visibleEntries.map(({ question, questionIndex }) =>
-      publicQuestion(question, questionIndex),
+      withTryoutDetails(publicQuestion(question, questionIndex), question, session, content, parts),
     ),
     stimuli: content.stimuli
       .filter((stimulus) => stimulusIds.has(stimulus.id))
-      .map((stimulus) => ({ id: stimulus.id, ...(stimulus.title ? { title: stimulus.title } : {}), text: stimulus.text })),
+      .map((stimulus) => ({ id: stimulus.id, ...(stimulus.title && (!full || /[\u3040-\u30ff\u4e00-\u9fff]/.test(stimulus.title)) ? { title: stimulus.title } : {}), text: stimulus.text })),
     sections: timedSections[session.exam].map((section, sectionIndex) => {
       const clock = session.sections[sectionIndex];
       const indexes = questions
@@ -318,10 +419,8 @@ export function toPublicMockSession(
             : sectionIndex === session.activeSectionIndex
               ? "active"
               : "upcoming",
-        canGoBackward: section.canGoBackward ?? true,
-        canSkip: section.canSkip ?? true,
-        canMark: section.canMark ?? true,
-        maxAudioPlays: section.maxAudioPlays ?? 2,
+        ...mockSectionRules(session, section),
+        ...(parts.has(section.id) ? { parts: parts.get(section.id) } : {}),
       };
     }),
     answers,
@@ -341,10 +440,13 @@ export async function createMockSession(
   sessionId: string,
   now: number,
   userId?: string,
+  /** Soal try out penuh yang sudah dipilih. Tanpa ini sesinya simulasi mini. */
+  tryoutQuestions?: Question[],
 ): Promise<MockSessionRecord> {
-  const questions = sortedQuestions(content, exam);
+  const questions = tryoutQuestions ?? sortedQuestions(content, exam);
   const session: MockSessionRecord = {
     id: sessionId,
+    ...(tryoutQuestions ? { mode: "full" as const } : {}),
     ownerId,
     userId: userId ?? null,
     exam,
@@ -363,6 +465,7 @@ export async function createMockSession(
     markedQuestionIds: [],
     audioPlays: {},
   };
+  if (exam === "jft") for (const clock of session.sections) clock.deadlineAt = jftDeadline(session);
   startSection(session, content, 0, now);
   await store.put(session, userId);
   return session;
@@ -429,8 +532,7 @@ export async function applyMockAction(
   const clock = activeClock(session);
   if (!section) throw new MockRuleError("SESSION_INVALID", "Bagian simulasi tidak valid. Muat ulang halaman.", 500);
   const activeSectionId = section.id;
-  const canGoBackward = section.canGoBackward ?? true;
-  const canSkip = section.canSkip ?? true;
+  const { canGoBackward, canSkip, canMark, maxAudioPlays } = mockSectionRules(session, section);
   const linearListening = !canGoBackward && !canSkip;
 
   function requireQuestion(questionId: string): { question: Question; index: number } {
@@ -510,7 +612,7 @@ export async function applyMockAction(
     case "mark": {
       const { question, index } = requireQuestion(action.questionId);
       requireActiveForLinear(index);
-      if (section.canMark === false) {
+      if (!canMark) {
         throw new MockRuleError("MARK_FORBIDDEN", "Soal di bagian ini tidak bisa ditandai");
       }
       const marked = new Set(session.markedQuestionIds);
@@ -525,10 +627,10 @@ export async function applyMockAction(
       if (question.audioSegments.length === 0) {
         throw new MockRuleError("AUDIO_NOT_FOUND", "Soal ini tidak punya audio", 400);
       }
-      const limit = section.maxAudioPlays ?? 2;
+      const limit = maxAudioPlays;
       const plays = session.audioPlays[question.id] ?? 0;
       if (plays >= limit) {
-        throw new MockRuleError("AUDIO_LIMIT", "Audio sudah diputar 2 kali");
+        throw new MockRuleError("AUDIO_LIMIT", `Audio sudah diputar ${limit} kali`);
       }
       session.audioPlays[question.id] = plays + 1;
       break;

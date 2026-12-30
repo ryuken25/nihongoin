@@ -10,8 +10,12 @@ export const questionVoiceSchema = z
     marks: z.array(z.tuple([z.number().int().min(-1), z.number().min(0)])).min(1).optional(),
     /** Kalimat lengkap dengan jawaban benar, diputar setelah dijawab. */
     sentence: fileSchema.optional(),
+    /** Pilihan soal mendengar, dibacakan bernomor. Dipakai try out karena pilihannya tidak dicetak. */
+    options: fileSchema.optional(),
+    optionMarks: z.array(z.tuple([z.number().int().min(0), z.number().min(0)])).min(1).optional(),
   })
-  .refine((voice) => Boolean(voice.question) === Boolean(voice.marks), "Suara soal wajib punya tanda waktu");
+  .refine((voice) => Boolean(voice.question) === Boolean(voice.marks), "Suara soal wajib punya tanda waktu")
+  .refine((voice) => Boolean(voice.options) === Boolean(voice.optionMarks), "Suara pilihan wajib punya tanda waktu");
 
 export const voiceFileSchema = z.record(z.string().min(1), questionVoiceSchema);
 

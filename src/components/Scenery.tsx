@@ -101,7 +101,7 @@ const LAYERS: Record<WorldId, ReactNode> = {
       <path d="M0 200 150 96l120 90 140-116 170 122 110-70 130 80v40H0Z" fill={far} />
       <path d="M0 232q60-60 180-46 90-40 210 0 130-44 230 4 110-28 200 14v28H0Z" fill={hill} />
       <g transform="translate(580 0)">
-        {[0, 1, 2, 3].map((i) => <g key={i} transform={`translate(0 ${200 - i * 34}) scale(${1 - i * 0.12} 1)`}><rect x="-32" y="-6" width="64" height="36" fill="var(--dinding)" /><path d="M-30-6v36M-10-6v36M10-6v36M30-6v36" stroke="var(--merah)" strokeWidth="4" /><path d="M-62-4q18-3 28-17h68q10 14 28 17v5H-62Z" fill={roof} /></g>)}
+        {Array.from({ length: 4 }, (_, i) => <g key={i} transform={`translate(0 ${200 - i * 34}) scale(${1 - i * 0.12} 1)`}><rect x="-32" y="-6" width="64" height="36" fill="var(--dinding)" /><path d="M-30-6v36M-10-6v36M10-6v36M30-6v36" stroke="var(--merah)" strokeWidth="4" /><path d="M-62-4q18-3 28-17h68q10 14 28 17v5H-62Z" fill={roof} /></g>)}
         <path d="M0 78V40M-6 72h12M-5 64H5M-4 56h8" stroke={roof2} strokeWidth="3.500" />
       </g>
       <g>{[[36, 226, 1.1], [120, 230, 0.8], [250, 228, 0.95], [470, 230, 0.8], [688, 230, 1], [786, 228, 1.150]].map(([x, y, s], i) => <g key={x} transform={`translate(${x} ${y}) scale(${s})`}><path d="M-4 0q2-20-1-36h10q-2 18 1 36Z" fill="var(--kayu2)" /><path d="M-34-28q-12-16 6-26 2-20 22-18 14-14 28 0 20 0 18 18 14 12 0 26-10 10-22 4-12 10-26 2-16 6-26-6Z" fill={i % 3 === 1 ? "var(--lampu)" : i % 3 ? "var(--daun2)" : "var(--daun)"} /></g>)}</g>

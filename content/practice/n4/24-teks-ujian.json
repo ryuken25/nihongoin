@@ -1,0 +1,652 @@
+[
+  {
+    "kind": "stimulus",
+    "id": "n4-stim-to-lomba-lari",
+    "exam": "n4",
+    "title": "はじめてのマラソン",
+    "text": "{去年|きょねん}の{秋|あき}、{会社|かいしゃ}の{人|ひと}にさそわれて、マラソン{大会|たいかい}に{出|で}る( 1 )。{走|はし}るのは{苦手|にがて}だったので、はじめは{心配|しんぱい}でした。\nそれで、{毎朝|まいあさ}三十{分|ぷん}{走|はし}るようにしました。{最初|さいしょ}の{週|しゅう}は、{足|あし}が{痛|いた}くて{階段|かいだん}も{上|あ}がれない( 2 )でした。でも、{一|いっ}か{月|げつ}ぐらい{続|つづ}けると、だんだん{楽|らく}に{走|はし}れるようになりました。\n{大会|たいかい}の{日|ひ}は{雨|あめ}でした。{寒|さむ}かった( 3 )、{道|みち}にはたくさんの{人|ひと}がいて、「がんばって」と{声|こえ}をかけてくれました。おかげで{最後|さいご}まで{走|はし}ることができました。\n{今年|ことし}は、もっと{長|なが}い{道|みち}を{走|はし}ってみる( 4 )です。",
+    "translation": "Musim gugur tahun lalu, saya diajak orang kantor dan ( 1 ) ikut lomba maraton. Saya tidak pandai berlari, jadi awalnya khawatir.\nKarena itu saya membiasakan lari 30 menit setiap pagi. Minggu pertama kaki saya sakit ( 2 ) tidak bisa naik tangga. Namun setelah sekitar sebulan, lama-lama saya bisa berlari dengan ringan.\nHari lomba turun hujan. ( 3 ) dingin, banyak orang di jalan yang menyemangati saya. Berkat mereka saya bisa berlari sampai akhir.\nTahun ini saya ( 4 ) mencoba lari dengan jarak lebih panjang.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n4-to-lomba-lari-1",
+    "exam": "n4",
+    "type": "grammar_in_text",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n4-stim-to-lomba-lari",
+    "order": 601,
+    "prompt": "{去年|きょねん}の{秋|あき}、{会社|かいしゃ}の{人|ひと}にさそわれて、マラソン{大会|たいかい}に{出|で}る( 1 )。",
+    "choices": [
+      {
+        "text": "ようになりました"
+      },
+      {
+        "text": "ところでした"
+      },
+      {
+        "text": "かもしれません"
+      },
+      {
+        "text": "ことにしました"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Musim gugur tahun lalu, saya diajak orang kantor dan ( 1 ) ikut lomba maraton.",
+    "explanation": "Setelah diajak, penulis mengambil keputusan sendiri. ことにしました berarti memutuskan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ようになりました menunjukkan perubahan kebiasaan atau kemampuan, bukan keputusan ikut satu lomba."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "ところでした berarti hampir atau baru akan, padahal cerita berlanjut dengan persiapan sampai hari lomba."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "かもしれません berarti mungkin, padahal penulis benar-benar ikut."
+      }
+    ],
+    "evidence": "Diajak lalu berlatih menunjukkan keputusan, jadi 出ることにしました.",
+    "tags": [
+      "tata-bahasa-teks",
+      "keputusan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n4-to-lomba-lari-2",
+    "exam": "n4",
+    "type": "grammar_in_text",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n4-stim-to-lomba-lari",
+    "order": 602,
+    "prompt": "{足|あし}が{痛|いた}くて{階段|かいだん}も{上|あ}がれない( 2 )でした。",
+    "choices": [
+      {
+        "text": "ほど"
+      },
+      {
+        "text": "まで"
+      },
+      {
+        "text": "だけ"
+      },
+      {
+        "text": "ばかり"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Kaki saya sakit ( 2 ) tidak bisa naik tangga.",
+    "explanation": "ほど menunjukkan tingkat, yaitu sampai-sampai tidak bisa naik tangga.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "まで tidak dipakai setelah 上がれない lalu diikuti でした untuk menyatakan tingkat."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "だけ berarti hanya, sehingga artinya jadi cuma tidak bisa naik tangga."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "ばかり berarti melulu atau baru saja, tidak menunjukkan tingkat rasa sakit."
+      }
+    ],
+    "evidence": "Sakitnya digambarkan setingkat 階段も上がれないほど.",
+    "tags": [
+      "tata-bahasa-teks",
+      "tingkat"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n4-to-lomba-lari-3",
+    "exam": "n4",
+    "type": "grammar_in_text",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n4-stim-to-lomba-lari",
+    "order": 603,
+    "prompt": "{寒|さむ}かった( 3 )、{道|みち}にはたくさんの{人|ひと}がいて、「がんばって」と{声|こえ}をかけてくれました。",
+    "choices": [
+      {
+        "text": "ので"
+      },
+      {
+        "text": "のに"
+      },
+      {
+        "text": "なら"
+      },
+      {
+        "text": "し"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "( 3 ) dingin, banyak orang di jalan yang menyemangati saya.",
+    "explanation": "Cuaca dingin biasanya membuat orang malas keluar, tetapi mereka tetap datang. のに menunjukkan hal yang di luar dugaan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "ので berarti karena, padahal dingin bukan alasan orang berkumpul di jalan."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "なら berarti kalau, sedangkan dingin itu sudah terjadi."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "し menambahkan alasan sejenis, padahal di sini ada pertentangan."
+      }
+    ],
+    "evidence": "寒かった dan たくさんの人がいて bertentangan dengan dugaan.",
+    "tags": [
+      "tata-bahasa-teks",
+      "pertentangan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n4-to-lomba-lari-4",
+    "exam": "n4",
+    "type": "grammar_in_text",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n4-stim-to-lomba-lari",
+    "order": 604,
+    "prompt": "{今年|ことし}は、もっと{長|なが}い{道|みち}を{走|はし}ってみる( 4 )です。",
+    "choices": [
+      {
+        "text": "はず"
+      },
+      {
+        "text": "よう"
+      },
+      {
+        "text": "つもり"
+      },
+      {
+        "text": "そう"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Tahun ini saya ( 4 ) mencoba lari dengan jarak lebih panjang.",
+    "explanation": "つもり menyatakan niat pembicara.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "はず berarti seharusnya, dipakai untuk dugaan yang punya dasar, bukan niat sendiri."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "よう berarti sepertinya, padahal penulis membicarakan rencananya sendiri."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "そう setelah bentuk kamus berarti katanya, padahal ini bukan kabar dari orang lain."
+      }
+    ],
+    "evidence": "今年は dan 走ってみる menunjukkan niat, yaitu つもりです.",
+    "tags": [
+      "tata-bahasa-teks",
+      "niat"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n4-stim-to-dompet-hilang",
+    "exam": "n4",
+    "title": "なくしたさいふ",
+    "text": "{先週|せんしゅう}、{電車|でんしゃ}の{中|なか}でさいふをなくしました。うちに{帰|かえ}って、かばんを{開|あ}けた( 1 )、さいふがないことに{気|き}がつきました。\nすぐに{駅|えき}に{電話|でんわ}しました。{駅|えき}の{人|ひと}は「{見|み}つかったら、お{知|し}らせします。{電話番号|でんわばんごう}を{教|おし}えて( 2 )か」と{親切|しんせつ}に{聞|き}いてくれました。\n{次|つぎ}の{日|ひ}、{電話|でんわ}がありました。{高校生|こうこうせい}がさいふを{駅|えき}に{届|とど}けて( 3 )そうです。お{金|かね}もカードも、{全部|ぜんぶ}{入|はい}っていました。\nわたしはその{高校生|こうこうせい}にお{礼|れい}が{言|い}いたかったのですが、{名前|なまえ}がわかりませんでした。{今度|こんど}、だれかの{落|お}とし{物|もの}を{見|み}つけたら、わたしも{必|かなら}ず{届|とど}けよう( 4 )。",
+    "translation": "Minggu lalu saya kehilangan dompet di kereta. ( 1 ) saya pulang dan membuka tas, saya sadar dompet saya tidak ada.\nSaya langsung menelepon stasiun. Petugas stasiun bertanya dengan ramah, \"Kalau ketemu, akan kami kabari. ( 2 ) memberi tahu nomor telepon Anda?\"\nHari berikutnya ada telepon. Katanya seorang siswa SMA ( 3 ) dompet itu ke stasiun. Uang dan kartunya lengkap.\nSaya ingin berterima kasih kepada siswa itu, tetapi tidak tahu namanya. Lain kali kalau menemukan barang orang, saya juga ( 4 ) pasti mengantarkannya.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n4-to-dompet-hilang-1",
+    "exam": "n4",
+    "type": "grammar_in_text",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n4-stim-to-dompet-hilang",
+    "order": 606,
+    "prompt": "うちに{帰|かえ}って、かばんを{開|あ}けた( 1 )、さいふがないことに{気|き}がつきました。",
+    "choices": [
+      {
+        "text": "まえに"
+      },
+      {
+        "text": "まま"
+      },
+      {
+        "text": "とき"
+      },
+      {
+        "text": "あいだ"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "( 1 ) saya pulang dan membuka tas, saya sadar dompet saya tidak ada.",
+    "explanation": "Kejadian sadar itu terjadi saat tas dibuka. 開けたとき cocok.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "まえに butuh bentuk kamus, dan sebelum tas dibuka isinya belum terlihat."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "まま berarti membiarkan tas tetap terbuka, tidak cocok untuk saat menyadari sesuatu."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "あいだ butuh keadaan yang berlangsung, seperti 開けているあいだ."
+      }
+    ],
+    "evidence": "かばんを開けた lalu 気がつきました terjadi pada saat yang sama.",
+    "tags": [
+      "tata-bahasa-teks",
+      "waktu"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n4-to-dompet-hilang-2",
+    "exam": "n4",
+    "type": "grammar_in_text",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n4-stim-to-dompet-hilang",
+    "order": 607,
+    "prompt": "{電話番号|でんわばんごう}を{教|おし}えて( 2 )か」と{親切|しんせつ}に{聞|き}いてくれました。",
+    "choices": [
+      {
+        "text": "いただけます"
+      },
+      {
+        "text": "いたします"
+      },
+      {
+        "text": "さしあげます"
+      },
+      {
+        "text": "おります"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "\"( 2 ) memberi tahu nomor telepon Anda?\"",
+    "explanation": "Petugas meminta tolong dengan sopan. 教えていただけますか berarti bolehkah saya diberi tahu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "いたします adalah bentuk rendah hati dari します, tidak dipasang setelah 教えて untuk meminta."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "さしあげます berarti saya memberi, padahal petugas yang meminta informasi."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "教えておりますか menanyakan apakah sedang mengajar atau memberi tahu, bukan permintaan."
+      }
+    ],
+    "evidence": "Petugas membutuhkan nomor telepon, jadi bentuk permintaan 教えていただけますか.",
+    "tags": [
+      "tata-bahasa-teks",
+      "permintaan-sopan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n4-to-dompet-hilang-3",
+    "exam": "n4",
+    "type": "grammar_in_text",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n4-stim-to-dompet-hilang",
+    "order": 608,
+    "prompt": "{高校生|こうこうせい}がさいふを{駅|えき}に{届|とど}けて( 3 )そうです。",
+    "choices": [
+      {
+        "text": "もらった"
+      },
+      {
+        "text": "あげた"
+      },
+      {
+        "text": "みた"
+      },
+      {
+        "text": "くれた"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Katanya seorang siswa SMA ( 3 ) dompet itu ke stasiun.",
+    "explanation": "Siswa itu melakukan kebaikan untuk penulis. Subjeknya si pemberi bantuan, jadi 届けてくれた.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "もらった memakai penerima bantuan sebagai subjek, padahal subjeknya 高校生が."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "あげた dipakai saat pembicara membantu orang lain, padahal penulis yang dibantu."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "みた berarti mencoba, padahal dompet benar-benar sampai."
+      }
+    ],
+    "evidence": "高校生が adalah pelaku dan penulis yang terbantu, jadi くれた.",
+    "tags": [
+      "tata-bahasa-teks",
+      "memberi-menerima"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n4-to-dompet-hilang-4",
+    "exam": "n4",
+    "type": "grammar_in_text",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n4-stim-to-dompet-hilang",
+    "order": 609,
+    "prompt": "わたしも{必|かなら}ず{届|とど}けよう( 4 )。",
+    "choices": [
+      {
+        "text": "とします"
+      },
+      {
+        "text": "と{思|おも}います"
+      },
+      {
+        "text": "になります"
+      },
+      {
+        "text": "にします"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Saya juga ( 4 ) pasti mengantarkannya.",
+    "explanation": "Bentuk niat 届けよう ditambah と思います berarti saya berniat.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "届けようとします berarti hampir atau mencoba melakukannya saat itu, bukan niat untuk lain waktu."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "になります tidak dipasang setelah bentuk niat 届けよう."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "にします juga tidak dipasang setelah bentuk niat. Bentuk memutuskan adalah 届けることにします."
+      }
+    ],
+    "evidence": "今度 menunjukkan niat ke depan, jadi 届けようと思います.",
+    "tags": [
+      "tata-bahasa-teks",
+      "niat"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n4-stim-to-kebun-atap",
+    "exam": "n4",
+    "title": "{屋上|おくじょう}の{畑|はたけ}",
+    "text": "わたしが{働|はたら}いている{会社|かいしゃ}の{屋上|おくじょう}には、{小|ちい}さい{畑|はたけ}があります。{二年前|にねんまえ}まで、{屋上|おくじょう}にはだれも{行|い}きませんでした。{部長|ぶちょう}の{山川|やまかわ}さんが「{野菜|やさい}を{作|つく}ってみませんか」と{言|い}って、{畑|はたけ}を{始|はじ}めたのです。\nはじめ、わたしは{反対|はんたい}でした。{仕事|しごと}が{忙|いそが}しいのに、{水|みず}をやる{時間|じかん}はないと{思|おも}ったからです。でも、{当番|とうばん}は{一週間|いっしゅうかん}に{一回|いっかい}だけで、{朝|あさ}の{十分|じゅっぷん}で{終|お}わります。やってみると、{朝|あさ}{外|そと}に{出|で}るのは{気持|きも}ちがよくて、{仕事|しごと}も{前|まえ}より{進|すす}むようになりました。\nいちばんよかったのは、ほかの{課|か}の{人|ひと}と{話|はな}すようになったことです。{同|おな}じ{会社|かいしゃ}で{五年|ごねん}{働|はたら}いていても、{名前|なまえ}を{知|し}らない{人|ひと}がたくさんいました。{今|いま}は、{畑|はたけ}で{会|あ}った{人|ひと}に{仕事|しごと}のことを{聞|き}くこともできます。\n{来月|らいげつ}はトマトができます。{全部|ぜんぶ}{食|た}べるのは{大変|たいへん}なので、{近|ちか}くの{保育園|ほいくえん}にあげる{予定|よてい}です。{子|こ}どもたちが{喜|よろこ}んでくれたらうれしいです。",
+    "translation": "Di atap kantor tempat saya bekerja ada kebun kecil. Sampai dua tahun lalu tidak ada yang pergi ke atap. Kepala bagian, Yamakawa, mengajak menanam sayur, lalu kebun itu dimulai.\nAwalnya saya tidak setuju, karena saya pikir tidak ada waktu untuk menyiram padahal pekerjaan sibuk. Namun gilirannya hanya seminggu sekali dan selesai dalam sepuluh menit di pagi hari. Setelah dicoba, keluar di pagi hari terasa nyaman, dan pekerjaan pun jadi lebih lancar daripada sebelumnya.\nYang paling bagus, saya jadi mengobrol dengan orang dari bagian lain. Walaupun sudah lima tahun bekerja di perusahaan yang sama, banyak orang yang namanya tidak saya tahu. Sekarang saya bisa bertanya soal pekerjaan kepada orang yang saya temui di kebun.\nBulan depan tomatnya jadi. Menghabiskan semuanya sulit, jadi rencananya akan diberikan ke taman penitipan anak di dekat sini. Saya senang kalau anak-anak gembira.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n4-to-kebun-atap-1",
+    "exam": "n4",
+    "type": "reading_medium",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n4-stim-to-kebun-atap",
+    "order": 611,
+    "prompt": "「わたし」は、はじめ、どうして{反対|はんたい}しましたか。",
+    "choices": [
+      {
+        "text": "{野菜|やさい}があまり{好|す}きではなかったから。"
+      },
+      {
+        "text": "{水|みず}をやる{時間|じかん}がないと{思|おも}ったから。"
+      },
+      {
+        "text": "{屋上|おくじょう}に{行|い}くのがこわかったから。"
+      },
+      {
+        "text": "{部長|ぶちょう}と{話|はな}したことがなかったから。"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Mengapa \"saya\" awalnya tidak setuju?",
+    "explanation": "Alasannya ada setelah kalimat 反対でした, yaitu 水をやる時間はないと思ったからです.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Teks tidak pernah menyebut penulis kurang suka sayur."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Atap memang jarang didatangi, tetapi tidak disebut menakutkan."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Teks hanya menyebut orang dari bagian lain yang belum dikenal, bukan kepala bagian."
+      }
+    ],
+    "evidence": "仕事が忙しいのに、水をやる時間はないと思ったからです.",
+    "tags": [
+      "membaca",
+      "alasan"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n4-to-kebun-atap-2",
+    "exam": "n4",
+    "type": "reading_medium",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n4-stim-to-kebun-atap",
+    "order": 612,
+    "prompt": "{畑|はたけ}を{始|はじ}めて、いちばんよかったことは{何|なん}ですか。",
+    "choices": [
+      {
+        "text": "{仕事|しごと}が{少|すく}なくなったこと"
+      },
+      {
+        "text": "{毎日|まいにち}トマトが{食|た}べられること"
+      },
+      {
+        "text": "{朝|あさ}{早|はや}く{起|お}きるようになったこと"
+      },
+      {
+        "text": "ほかの{課|か}の{人|ひと}と{話|はな}すようになったこと"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Apa hal terbaik setelah kebun dimulai?",
+    "explanation": "Cari kalimat いちばんよかったのは. Setelahnya tertulis ほかの課の人と話すようになったこと.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "Pekerjaan jadi lebih lancar, bukan berkurang."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "Tomat baru jadi bulan depan dan akan diberikan ke penitipan anak."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Penulis menyiram pagi hari sekali seminggu, tetapi bangun lebih awal tidak disebut sebagai hal terbaik."
+      }
+    ],
+    "evidence": "いちばんよかったのは、ほかの課の人と話すようになったことです.",
+    "tags": [
+      "membaca",
+      "informasi-utama"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n4-to-kebun-atap-3",
+    "exam": "n4",
+    "type": "reading_medium",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n4-stim-to-kebun-atap",
+    "order": 613,
+    "prompt": "{来月|らいげつ}、トマトをどうしますか。",
+    "choices": [
+      {
+        "text": "{近|ちか}くの{保育園|ほいくえん}にあげます。"
+      },
+      {
+        "text": "{会社|かいしゃ}の{人|ひと}に{売|う}ります。"
+      },
+      {
+        "text": "{会社|かいしゃ}の{人|ひと}だけで{全部|ぜんぶ}{食|た}べます。"
+      },
+      {
+        "text": "{山川|やまかわ}さんの{家|いえ}に{送|おく}ります。"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Akan diapakan tomatnya bulan depan?",
+    "explanation": "Paragraf terakhir menyebut 近くの保育園にあげる予定です.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "Menjual tomat tidak disebut sama sekali."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "Menghabiskan semuanya disebut sulit, jadi tomatnya diberikan ke tempat lain."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "Yamakawa hanya disebut sebagai orang yang mengajak membuat kebun."
+      }
+    ],
+    "evidence": "近くの保育園にあげる予定です.",
+    "tags": [
+      "membaca",
+      "rencana"
+    ],
+    "difficulty": 2,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  }
+]

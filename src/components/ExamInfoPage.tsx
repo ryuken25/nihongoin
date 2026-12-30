@@ -12,10 +12,11 @@ import { useAccount } from "@/components/AccountProvider";
 import { useGuest } from "@/components/GuestProvider";
 import { EXAM_INFO, JFT_LEVEL_THRESHOLDS, passCriteria, scoringSections, timedSections } from "@/config/exams";
 import type { ExamId } from "@/config/exams";
+import { tryoutMinutes, tryoutQuestionCount } from "@/config/tryout";
 import { cn } from "@/lib/cn";
 import type { MockHistoryEntry } from "@/lib/guest";
 
-export function ExamInfoPage({ simulationAvailable, availableExams }: { simulationAvailable: boolean; availableExams: Record<ExamId, boolean> }) {
+export function ExamInfoPage({ simulationAvailable, availableExams, tryoutExams }: { simulationAvailable: boolean; availableExams: Record<ExamId, boolean>; tryoutExams: Record<ExamId, boolean> }) {
   const router = useRouter();
   const { state } = useGuest();
   const { user } = useAccount();
@@ -61,39 +62,47 @@ export function ExamInfoPage({ simulationAvailable, availableExams }: { simulati
   const totalMinutes = blocks.reduce((sum, block) => sum + (block.minutes ?? 0), 0);
   return (
     <div className="flex min-w-0 flex-col gap-6">
-      <PlaceHeader place="balai" title="Simulasi dan format ujian" />
+      <PlaceHeader place="balai" title="Try out dan format ujian" />
       <div className="grid min-w-0 gap-6 xl:grid-cols-2 xl:items-start">
         <div className="flex min-w-0 flex-col gap-6">
           {/* Kartu peserta seperti yang dibawa ke ruang ujian di Jepang. Kertasnya tetap putih di tema gelap. */}
-          <section aria-labelledby="simulasi-mini" data-theme="light" data-dunia={state.settings.world} className="warna-terang overflow-hidden rounded-xl border-2 border-[#16202c] bg-white text-[#16202c]">
+          <section aria-labelledby="tryout-penuh" data-theme="light" data-dunia={state.settings.world} className="warna-terang overflow-hidden rounded-xl border-2 border-[#16202c] bg-white text-[#16202c]">
             <div className="flex items-end justify-between gap-3 border-b-2 border-[#16202c] px-4 py-3 sm:px-5">
-              <h2 id="simulasi-mini" className="font-judul text-2xl leading-tight">Simulasi mini</h2>
+              <h2 id="tryout-penuh" className="font-judul text-2xl leading-tight">Try out {info.shortName}</h2>
               <span lang="ja" aria-hidden className="shrink-0 font-display text-lg font-extrabold tracking-[0.2em]">受験票</span>
             </div>
             <div className="flex items-stretch">
               <dl className="min-w-0 flex-1 divide-y divide-[#16202c]/25">
                 <SlipRow name="Ujian">{info.name}</SlipRow>
-                <SlipRow name="Soal">{info.mockQuestionCount} soal contoh, bukan soal resmi</SlipRow>
-                <SlipRow name="Waktu">{exam === "jft" ? "Satu waktu untuk semua bagian" : "Dihitung per blok"}</SlipRow>
+                <SlipRow name="Soal">{tryoutQuestionCount(exam)} soal, buatan kami sendiri</SlipRow>
+                <SlipRow name="Waktu">{tryoutMinutes(exam)} menit, {exam === "jft" ? "untuk semua bagian" : `${blocks.length} sesi`}</SlipRow>
               </dl>
               <div className="flex w-26 shrink-0 items-center justify-center border-l-2 border-[#16202c] p-2 sm:w-36 sm:p-3">
                 <span className="flex aspect-[3/4] w-full items-end justify-center overflow-hidden border border-[#16202c]/50 bg-[#bfe3f2]"><Lulu scene="belajar" className="h-auto w-full" /></span>
               </div>
             </div>
             <div className="border-t-2 border-[#16202c] px-4 py-4 sm:px-5">
-              {!contentAvailable ? <p role="status" className="font-medium">Masih disiapkan</p> : !simulationAvailable ? <p role="status" className="font-medium">Simulasi belum tersedia saat ini.</p> : <>
-                <p className="text-sm">Jawaban tersimpan setiap kali kamu memilih.</p>
-                <Button size="lg" className="mt-3 w-full sm:w-auto" onClick={() => router.push("/ujian/simulasi")}>Mulai simulasi mini</Button>
+              {!tryoutExams[exam] ? <p role="status" className="font-medium">Masih disiapkan</p> : !simulationAvailable ? <p role="status" className="font-medium">Simulasi belum tersedia saat ini.</p> : <>
+                <p className="text-sm">Susunan soal dan waktunya mengikuti ujian asli. Siapkan waktu tanpa gangguan.</p>
+                <Button size="lg" className="mt-3 w-full sm:w-auto" onClick={() => router.push("/ujian/simulasi?jenis=penuh&mulai=1")}>Mulai try out</Button>
               </>}
             </div>
           </section>
 
+          <section aria-labelledby="simulasi-mini" className="panel flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <div className="min-w-0">
+              <h2 id="simulasi-mini" className="font-judul text-xl">Simulasi mini</h2>
+              <p className="text-ink/75">{info.mockQuestionCount} soal, kalau waktumu cuma sebentar.</p>
+            </div>
+            {!contentAvailable ? <p role="status" className="font-medium">Masih disiapkan</p> : !simulationAvailable ? null : <Button variant="secondary" onClick={() => router.push("/ujian/simulasi?mulai=1")}>Mulai simulasi mini</Button>}
+          </section>
+
           <section aria-labelledby="riwayat-simulasi" className="panel min-w-0">
-            <h2 id="riwayat-simulasi" className="font-judul text-2xl">Riwayat simulasi</h2>
+            <h2 id="riwayat-simulasi" className="font-judul text-2xl">Riwayat nilai</h2>
             {historyLoading ? <TrainLoading label="Memuat riwayat" className="!mx-0 !px-0 !py-4" /> : historyError ? <p role="alert" className="mt-2 text-wrong">Riwayat akun belum bisa dimuat.</p> : history.length === 0 ? (
               <div className="mt-4">
                 <MarkRow total={info.mockQuestionCount} filled={0} />
-                <p className="mt-3 text-ink/75">Belum ada hasil. Selesaikan satu simulasi, nilainya muncul di sini.</p>
+                <p className="mt-3 text-ink/75">Belum ada hasil. Selesaikan satu try out atau simulasi, nilainya muncul di sini.</p>
               </div>
             ) : (
               <ul className="mt-2 divide-y divide-line">
@@ -101,7 +110,8 @@ export function ExamInfoPage({ simulationAvailable, availableExams }: { simulati
                   <li key={entry.id} data-line={entry.exam} className="flex items-start gap-4 py-4">
                     <StationNumber line={EXAM_INFO[entry.exam].shortName} />
                     <div className="min-w-0 flex-1">
-                      <p className="font-display text-lg font-extrabold leading-snug">{entry.correct} dari {entry.total} benar ({entry.percentage ?? Math.round((entry.correct / entry.total) * 100)}%)</p>
+                      {entry.estimate ? <p className="font-display text-xl font-extrabold leading-snug tabular-nums">Try out, kira-kira {entry.estimate.total} dari {entry.estimate.max}</p> : null}
+                      <p className={entry.estimate ? "text-ink/75" : "font-display text-lg font-extrabold leading-snug"}>{entry.correct} dari {entry.total} benar ({entry.percentage ?? Math.round((entry.correct / entry.total) * 100)}%)</p>
                       {entry.total <= 24 ? <MarkRow className="mt-2" total={entry.total} filled={entry.correct} /> : null}
                       <p className="mt-2 text-sm text-ink/75">{EXAM_INFO[entry.exam].name}, {new Date(entry.completedAt).toLocaleString("id-ID", { dateStyle: "long", timeStyle: "short" })}</p>
                     </div>

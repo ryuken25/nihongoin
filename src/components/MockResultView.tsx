@@ -2,16 +2,20 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRef, useState } from "react";
 
 import { Button } from "@/components/Button";
 import { DateStamp } from "@/components/DateStamp";
 import { Furigana } from "@/components/Furigana";
 import { LuluStage } from "@/components/LuluStage";
 import { ResultTrain } from "@/components/ResultTrain";
+import { StimulusText } from "@/components/StimulusText";
+import { VoiceButton } from "@/components/VoiceBars";
+import { questionVoiceUrl } from "@/config/voice";
 import type { ExamId } from "@/config/exams";
 import { PEMERAN } from "@/config/pemeran";
 import { stripFurigana } from "@/lib/furigana";
-import type { MockResult, MockResultReview } from "@/lib/mock/types";
+import type { MockResult, MockResultReview, PublicMockStimulus } from "@/lib/mock/types";
 import { toLocalDateKey } from "@/lib/review";
 
 /** Coretan guru di lembar jawaban. Lingkaran untuk yang benar, garis miring untuk yang meleset. */
@@ -23,11 +27,11 @@ function PenMark({ kind }: { kind: "right" | "wrong" }) {
   );
 }
 
-function Review({ review, index, furigana }: { review: MockResultReview; index: number; furigana: boolean }) {
+export function Review({ review, index, furigana, startOpen = !review.correct, stimulus, replay = false }: { review: MockResultReview; index: number; furigana: boolean; startOpen?: boolean; stimulus?: PublicMockStimulus; replay?: boolean }) {
   const skipped = review.selectedIndex === null;
   const fold = "min-h-11 justify-start! font-bold text-action underline underline-offset-4";
   return (
-    <details data-mock-review open={!review.correct} className="rincian min-w-0 border-b-2 border-line">
+    <details data-mock-review open={startOpen} className="rincian min-w-0 border-b-2 border-line">
       <summary className="min-h-16 py-4 focus-visible:outline-2 focus-visible:outline-action">
         <span className="flex min-w-0 flex-1 items-start gap-3 sm:gap-5">
           <span className="relative flex h-11 w-11 shrink-0 items-center justify-center font-display text-xl font-extrabold">
@@ -42,6 +46,8 @@ function Review({ review, index, furigana }: { review: MockResultReview; index: 
         </span>
       </summary>
       <div className="grid gap-x-10 gap-y-5 pb-6 sm:pl-16 lg:grid-cols-2">
+        {stimulus ? <details className="rincian min-w-0 lg:col-span-2"><summary className={fold}>Teks bacaannya</summary><div className="border-2 border-ink/70 bg-surface p-4 sm:p-5">{stimulus.title ? <p lang="ja" className="mb-3 font-display text-lg font-bold"><Furigana text={stimulus.title} enabled={furigana} /></p> : null}<StimulusText text={stimulus.text} enabled={furigana} /></div></details> : null}
+        {replay && review.question.audio?.audioSrc?.startsWith("/media/") ? <ReplayAudio sources={[review.question.audio.audioSrc, ...(review.question.spokenChoices ? [questionVoiceUrl(review.question.spokenChoices.file)] : [])]} /> : null}
         <ol className="flex min-w-0 flex-col gap-3">
           {review.question.choices.map((choice, choiceIndex) => {
             const right = choiceIndex === review.correctIndex;
@@ -67,6 +73,35 @@ function Review({ review, index, furigana }: { review: MockResultReview; index: 
         </div>
       </div>
     </details>
+  );
+}
+
+/** Dengar lagi soal dan pilihannya, berurutan seperti saat try out. */
+function ReplayAudio({ sources }: { sources: string[] }) {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const next = useRef(0);
+  function play(index: number) {
+    const audio = audioRef.current;
+    const source = sources[index];
+    if (!audio || !source) {
+      setPlaying(false);
+      return;
+    }
+    next.current = index + 1;
+    audio.src = source;
+    setPlaying(true);
+    void audio.play().catch(() => setPlaying(false));
+  }
+  return (
+    <div className="lg:col-span-2">
+      <audio ref={audioRef} preload="none" className="hidden" aria-hidden="true" onEnded={() => play(next.current)} />
+      <VoiceButton speaking={playing} onClick={() => {
+        if (!playing) return play(0);
+        audioRef.current?.pause();
+        setPlaying(false);
+      }}>{playing ? "Hentikan suara" : "Dengar lagi"}</VoiceButton>
+    </div>
   );
 }
 

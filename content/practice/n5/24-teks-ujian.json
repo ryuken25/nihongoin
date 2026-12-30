@@ -1,0 +1,472 @@
+[
+  {
+    "kind": "stimulus",
+    "id": "n5-stim-to-kamar-baru",
+    "exam": "n5",
+    "title": "わたしの{部屋|へや}",
+    "text": "{先月|せんげつ}、{新|あたら}しいアパートに{来|き}ました。{部屋|へや}は{小|ちい}さいです( 1 )、とても{明|あか}るいです。{駅|えき}から{歩|ある}いて{五分|ごふん}ですから、{便利|べんり}です。\n{机|つくえ}の{上|うえ}に{花|はな}があります。{友|とも}だちのマリアさん( 2 )もらいました。{毎朝|まいあさ}、{花|はな}に{水|みず}をやって( 3 )、{学校|がっこう}へ{行|い}きます。\n{日曜日|にちようび}に、マリアさんがわたしの{部屋|へや}へ{来|き}ます。いっしょに{晩|ばん}ご{飯|はん}を{作|つく}ります。マリアさんは{料理|りょうり}が{上手|じょうず}です。わたしはまだ{上手|じょうず}( 4 )。",
+    "translation": "Bulan lalu saya pindah ke apartemen baru. Kamarnya kecil ( 1 ) sangat terang. Dari stasiun lima menit berjalan kaki, jadi praktis.\nDi atas meja ada bunga. Saya menerimanya ( 2 ) teman saya, Maria. Setiap pagi ( 3 ) menyiram bunga, saya pergi ke sekolah.\nHari Minggu, Maria datang ke kamar saya. Kami memasak makan malam bersama. Maria pandai memasak. Saya masih ( 4 ) pandai.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n5-to-kamar-baru-1",
+    "exam": "n5",
+    "type": "grammar_in_text",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n5-stim-to-kamar-baru",
+    "order": 601,
+    "prompt": "{部屋|へや}は{小|ちい}さいです( 1 )、とても{明|あか}るいです。",
+    "choices": [
+      {
+        "text": "から"
+      },
+      {
+        "text": "と"
+      },
+      {
+        "text": "が"
+      },
+      {
+        "text": "や"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Kamarnya kecil ( 1 ) sangat terang.",
+    "explanation": "Kecil itu kekurangan, terang itu kelebihan. Dua hal yang berlawanan disambung dengan が.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "から berarti karena, padahal kamar yang kecil bukan alasan kamarnya terang."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "と setelah です dipakai untuk mengutip atau pola lain, bukan untuk arti tetapi."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "や menyambung kata benda sebagai contoh, tidak bisa dipasang setelah です."
+      }
+    ],
+    "evidence": "小さいです dan 明るいです saling berlawanan nilai, jadi が cocok.",
+    "tags": [
+      "tata-bahasa-teks",
+      "pertentangan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n5-to-kamar-baru-2",
+    "exam": "n5",
+    "type": "grammar_in_text",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n5-stim-to-kamar-baru",
+    "order": 602,
+    "prompt": "{友|とも}だちのマリアさん( 2 )もらいました。",
+    "choices": [
+      {
+        "text": "に"
+      },
+      {
+        "text": "を"
+      },
+      {
+        "text": "で"
+      },
+      {
+        "text": "へ"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Saya menerimanya ( 2 ) teman saya, Maria.",
+    "explanation": "Orang yang memberi ditandai に pada kata kerja もらいます.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "を menandai benda yang diterima, padahal Maria adalah orang yang memberi."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "で menandai tempat kegiatan atau alat, bukan pemberi."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "へ menandai arah, sedangkan bunga datang dari Maria."
+      }
+    ],
+    "evidence": "マリアさんにもらいました berarti menerima dari Maria.",
+    "tags": [
+      "tata-bahasa-teks",
+      "partikel"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n5-to-kamar-baru-3",
+    "exam": "n5",
+    "type": "grammar_in_text",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n5-stim-to-kamar-baru",
+    "order": 603,
+    "prompt": "{毎朝|まいあさ}、{花|はな}に{水|みず}をやって( 3 )、{学校|がっこう}へ{行|い}きます。",
+    "choices": [
+      {
+        "text": "まで"
+      },
+      {
+        "text": "あとで"
+      },
+      {
+        "text": "まえに"
+      },
+      {
+        "text": "から"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Setiap pagi ( 3 ) menyiram bunga, saya pergi ke sekolah.",
+    "explanation": "Bentuk て ditambah から berarti setelah melakukan sesuatu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "まで berarti sampai, dan tidak dipasang setelah bentuk て seperti ini."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "あとで butuh bentuk た, yaitu やったあとで."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "まえに butuh bentuk kamus, yaitu やるまえに."
+      }
+    ],
+    "evidence": "やってから menunjukkan urutan menyiram dulu, lalu pergi.",
+    "tags": [
+      "tata-bahasa-teks",
+      "urutan-kegiatan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n5-to-kamar-baru-4",
+    "exam": "n5",
+    "type": "grammar_in_text",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n5-stim-to-kamar-baru",
+    "order": 604,
+    "prompt": "マリアさんは{料理|りょうり}が{上手|じょうず}です。わたしはまだ{上手|じょうず}( 4 )。",
+    "choices": [
+      {
+        "text": "でした"
+      },
+      {
+        "text": "じゃありません"
+      },
+      {
+        "text": "くないです"
+      },
+      {
+        "text": "ません"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Maria pandai memasak. Saya masih ( 4 ) pandai.",
+    "explanation": "まだ di sini menunjukkan belum pandai. Bentuk negatif 上手 adalah 上手じゃありません.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "でした berarti dulu pandai, tidak cocok dengan まだ dan perbandingan dengan Maria."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "くないです dipakai untuk kata sifat い, sedangkan 上手 adalah kata sifat な."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "ません dipasang pada kata kerja, bukan langsung pada 上手."
+      }
+    ],
+    "evidence": "まだ dan perbandingan dengan Maria meminta bentuk negatif 上手じゃありません.",
+    "tags": [
+      "tata-bahasa-teks",
+      "bentuk-negatif"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "kind": "stimulus",
+    "id": "n5-stim-to-kota-kakek",
+    "exam": "n5",
+    "title": "{冬休|ふゆやす}み",
+    "text": "{冬休|ふゆやす}みに、おじいさんの{町|まち}へ{行|い}きました。{東京|とうきょう}から{電車|でんしゃ}( 1 ){三時間|さんじかん}かかりました。\n{町|まち}には{大|おお}きい{山|やま}があります。{夏|なつ}は{人|ひと}が{多|おお}いですが、{冬|ふゆ}は( 2 ){多|おお}くないです。{静|しず}かで、いいところです。\n{朝|あさ}、おじいさんと{山|やま}を{見|み}( 3 )、お{茶|ちゃ}を{飲|の}みました。{寒|さむ}かったですが、お{茶|ちゃ}はおいしかったです。\nおじいさんは「また{来|き}て( 4 )」と{言|い}いました。{来年|らいねん}もおじいさんの{町|まち}へ{行|い}きます。",
+    "translation": "Pada liburan musim dingin saya pergi ke kota kakek. Dari Tokyo butuh tiga jam ( 1 ) kereta.\nDi kota itu ada gunung besar. Musim panas orangnya banyak, tetapi musim dingin ( 2 ) banyak. Tempatnya tenang dan menyenangkan.\nPagi hari, saya minum teh bersama kakek ( 3 ) melihat gunung. Udaranya dingin, tetapi tehnya enak.\nKakek berkata, \"Datang lagi ( 4 ).\" Tahun depan saya akan pergi ke kota kakek lagi.",
+    "version": 1,
+    "status": "ai_checked",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n5-to-kota-kakek-1",
+    "exam": "n5",
+    "type": "grammar_in_text",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n5-stim-to-kota-kakek",
+    "order": 606,
+    "prompt": "{東京|とうきょう}から{電車|でんしゃ}( 1 ){三時間|さんじかん}かかりました。",
+    "choices": [
+      {
+        "text": "に"
+      },
+      {
+        "text": "で"
+      },
+      {
+        "text": "を"
+      },
+      {
+        "text": "が"
+      }
+    ],
+    "answerIndex": 1,
+    "translation": "Dari Tokyo butuh tiga jam ( 1 ) kereta.",
+    "explanation": "Alat atau kendaraan yang dipakai ditandai で.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "に dipakai pada 電車に乗ります, tetapi di sini tidak ada kata kerja naik."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "を menandai objek, padahal kereta adalah sarana perjalanannya."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "が membuat kereta jadi subjek, padahal yang dibicarakan adalah lama perjalanan dengan kereta."
+      }
+    ],
+    "evidence": "電車で三時間 berarti tiga jam dengan kereta.",
+    "tags": [
+      "tata-bahasa-teks",
+      "partikel"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n5-to-kota-kakek-2",
+    "exam": "n5",
+    "type": "grammar_in_text",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n5-stim-to-kota-kakek",
+    "order": 607,
+    "prompt": "{夏|なつ}は{人|ひと}が{多|おお}いですが、{冬|ふゆ}は( 2 ){多|おお}くないです。",
+    "choices": [
+      {
+        "text": "とても"
+      },
+      {
+        "text": "もっと"
+      },
+      {
+        "text": "ちょうど"
+      },
+      {
+        "text": "あまり"
+      }
+    ],
+    "answerIndex": 3,
+    "translation": "Musim panas orangnya banyak, tetapi musim dingin ( 2 ) banyak.",
+    "explanation": "あまり berpasangan dengan bentuk negatif dan berarti tidak begitu.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "とても berarti sangat dan dipakai dengan bentuk positif."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "もっと berarti lebih lagi, tidak cocok karena musim dingin justru lebih sepi."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "ちょうど berarti pas, biasanya untuk waktu atau jumlah."
+      }
+    ],
+    "evidence": "多くないです adalah bentuk negatif, jadi あまり yang cocok.",
+    "tags": [
+      "tata-bahasa-teks",
+      "keterangan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n5-to-kota-kakek-3",
+    "exam": "n5",
+    "type": "grammar_in_text",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n5-stim-to-kota-kakek",
+    "order": 608,
+    "prompt": "{朝|あさ}、おじいさんと{山|やま}を{見|み}( 3 )、お{茶|ちゃ}を{飲|の}みました。",
+    "choices": [
+      {
+        "text": "ながら"
+      },
+      {
+        "text": "たり"
+      },
+      {
+        "text": "まえに"
+      },
+      {
+        "text": "たい"
+      }
+    ],
+    "answerIndex": 0,
+    "translation": "Pagi hari, saya minum teh bersama kakek ( 3 ) melihat gunung.",
+    "explanation": "ながら setelah bentuk ます tanpa ます berarti melakukan dua hal bersamaan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 1,
+        "reason": "たり butuh pasangan たりします di akhir kalimat."
+      },
+      {
+        "choiceIndex": 2,
+        "reason": "まえに butuh bentuk kamus, yaitu 見るまえに."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "たい berarti ingin, dan tidak menyambung ke kalimat berikutnya seperti ini."
+      }
+    ],
+    "evidence": "見ながら飲みました berarti minum sambil melihat.",
+    "tags": [
+      "tata-bahasa-teks",
+      "kegiatan-bersamaan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  },
+  {
+    "id": "n5-to-kota-kakek-4",
+    "exam": "n5",
+    "type": "grammar_in_text",
+    "timedSection": "grammar_reading",
+    "scoringSection": "language_reading",
+    "stimulusId": "n5-stim-to-kota-kakek",
+    "order": 609,
+    "prompt": "おじいさんは「また{来|き}て( 4 )」と{言|い}いました。",
+    "choices": [
+      {
+        "text": "います"
+      },
+      {
+        "text": "ありました"
+      },
+      {
+        "text": "ください"
+      },
+      {
+        "text": "ませんか"
+      }
+    ],
+    "answerIndex": 2,
+    "translation": "Kakek berkata, \"Datang lagi ( 4 ).\"",
+    "explanation": "Bentuk て ditambah ください dipakai untuk meminta dengan sopan.",
+    "whyWrong": [
+      {
+        "choiceIndex": 0,
+        "reason": "来ています berarti sudah datang dan masih di sini, bukan ajakan untuk datang lagi."
+      },
+      {
+        "choiceIndex": 1,
+        "reason": "来てありました bukan bentuk yang benar."
+      },
+      {
+        "choiceIndex": 3,
+        "reason": "ませんか dipasang pada 来, yaitu 来ませんか, bukan setelah 来て."
+      }
+    ],
+    "evidence": "また menunjukkan permintaan untuk datang lagi, yaitu 来てください.",
+    "tags": [
+      "tata-bahasa-teks",
+      "permintaan"
+    ],
+    "difficulty": 1,
+    "version": 1,
+    "status": "ai_checked",
+    "choiceMode": "text",
+    "review": {
+      "checkedAt": "2026-12-30T19:15:21.000Z",
+      "checkedVersion": 1,
+      "method": "Pemeriksaan buta AI dengan pilihan yang diacak."
+    }
+  }
+]
